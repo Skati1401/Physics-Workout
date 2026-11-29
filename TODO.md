@@ -51,6 +51,7 @@ Items from the claude.ai PPT-review projects go here, one line each: deck, slide
 
 **Animation ideas from the reviews.** "Link" lines: the page exists, so put its link (Copperplate hyperlink, `?level=` for the course) on the slide. "Build" lines: build the page with the `teaching-animations` skill, add its card to the course list, then link it on the slide and tick the line. Each PPT review checks these lines before suggesting new ideas.
 
+- [ ] **2d** 5.3 Oscillations deck, slide 107 (CP16 Method): video clip of `animations/simple-harmonic-motion.html?level=ial&show=exp` (spring): five masses each timed for 10 oscillations on the stopwatch, the table filling, ending on the T² against m line with k from the gradient; sped up, about 45 s. Once made, put it on slide 107 as "5.3 Oscillations - Movie CP16 Timing Oscillations.mp4" beside the "Animation: Experiment" link (review row O68, added 29 Nov 2026). If 5ag adds an unknown mass X first, end the clip on reading X off the line.
 
 
 ## 3. Alex to review
