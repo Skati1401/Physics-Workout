@@ -6,8 +6,8 @@ Spec numbers are from the three specs: IGCSE 4PH1, IAL Physics (2018) and IB Phy
 
 | # | Diagram | IGCSE (4PH1) | IB (2025) | IAL |
 |---|---|---|---|---|
-| 1 | Ray diagrams | 3.16 draw, reflection and refraction | C.3 wavefront–ray diagrams for refraction and diffraction; sketch incident, reflected and transmitted | Not stated (45–47 refraction and TIR) |
-| 2 | Wavefront diagrams | — | C.3 diffraction; C.5 Doppler, moving source or observer | 50 Huygens' construction (explain) |
+| 1 | Ray diagrams | 3.16 draw, reflection and refraction | C.3 wavefront–ray diagrams for refraction and diffraction; sketch incident, reflected and transmitted | Not stated (45–47 refraction and TIR) <br>**Task:** `animations/ripple-tank.html` Questions (9j, 30 Nov 2026): draw the reflected wavefronts and the wavefronts after refraction (direction and spacing, on the picture), all levels |
+| 2 | Wavefront diagrams | — | C.3 diffraction; C.5 Doppler, moving source or observer | 50 Huygens' construction (explain) <br>**Task:** `animations/ripple-tank.html` Questions at IAL and IB (9j, 30 Nov 2026): complete three wavefronts after a narrow or a wide gap; the reflected and refracted wavefronts at IGCSE too |
 | 3 | Magnetic field lines | 6.10P draw: wire, flat coil, solenoid; 6.6/6.7 bar magnet and uniform field | D.2 sketch: bar magnet, wire, circular coil, solenoid | — |
 | 4 | Electric field lines | — | D.2 sketch: point charge, conducting sphere (inside and outside), two charges, parallel plates including edge effects | 99 radial and uniform |
 | 5 | Equipotentials | — | HL D.1 gravitational; D.2 point charge, up to 4 charges, solid and hollow spheres, plates | 99 radial and uniform electric |

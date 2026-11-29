@@ -136,6 +136,35 @@
   .hdl.drag{cursor:grabbing;fill:#ffe14d;}
   .hdl:focus-visible{outline:none;stroke:var(--accent);stroke-width:4.5;}
   @media (max-height:700px) and (min-width:861px){ .stat{padding:4px 8px;} .stats{gap:5px;} }
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25;}
+  .frac>span{padding:0 .25em;white-space:nowrap;}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor;}
+  /* Questions (TODO 9j, Opus half) */
+  .qbox{display:flex;flex-direction:column;gap:9px;border:1px solid var(--panel-border);border-radius:10px;padding:10px 12px;background:var(--bg);}
+  .qtext{font-size:14.5px;line-height:1.45;}
+  .qtext b{color:var(--topic);}
+  .qscore{font:12px var(--font-mono);color:var(--ink-faint);}
+  .qrow{display:flex;flex-direction:column;gap:4px;}
+  .qrow .rowlab{font:12px var(--font-mono);color:var(--ink-soft);}
+  .guess-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .guess-row label{font:12.5px var(--font-mono);color:var(--ink-soft);min-width:96px;}
+  .guess-row input{width:110px;min-height:44px;font:600 15px var(--font-mono);padding:6px 8px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);}
+  .guess-row .unit{font:13px var(--font-mono);color:var(--ink-soft);}
+  .qmeas{font:13px var(--font-mono);color:var(--ink);}
+  .qmark{font-size:14px;line-height:1.45;}
+  .qmark:empty{display:none;}
+  .qmark .v{display:block;margin-top:4px;padding-left:22px;position:relative;}
+  .qmark .v i{position:absolute;left:0;top:0;font-style:normal;font-weight:700;}
+  .qmark .v.ok i{color:var(--good);} .qmark .v.no i{color:var(--bad);}
+  .qmark .eq{margin-top:8px;}
+  .qmark ul{margin:6px 0 0;padding-left:20px;} .qmark li{margin:2px 0;}
+  .seg button.is-ok{border-color:var(--good)!important;box-shadow:inset 0 0 0 2px var(--good);}
+  .seg button.is-no{border-color:var(--bad)!important;box-shadow:inset 0 0 0 2px var(--bad);}
+  .qrow .seg button:disabled{opacity:1;cursor:default;}
+  .qpk{cursor:grab;touch-action:none;}
+  .qpk:focus-visible{outline:none;stroke:var(--accent);stroke-width:4.5;}
+  @media (prefers-reduced-motion:no-preference){ .qmark:not(:empty){animation:qin .35s ease-out;} }
+  @keyframes qin{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
   .embed body{background:transparent;}
   .embed .page{padding:0;max-width:none;display:flow-root;}
   .embed .home-link,.embed .page-head{display:none;}
@@ -272,9 +301,10 @@
           <button class="btn btn-primary" id="rt-go" type="button">&#9654; Play</button>
           <button class="btn" id="rt-reset" type="button">&#8634; Reset</button>
           <button class="btn" id="rt-slow" type="button" aria-pressed="false">Slow motion</button>
+          <button class="btn" id="rt-new" type="button" hidden>New question</button>
           <button class="btn to-q" type="button" data-mode="rt-mode" hidden>Try the questions &rarr;</button>
         </div>
-        <div class="sliders">
+        <div class="sliders" id="rt-sliders">
           <div id="rt-fbox"><label class="lab" for="rt-f">Frequency, f<output id="rt-fo"></output></label><input type="range" id="rt-f" min="4" max="12" step="1" value="8"></div>
           <div id="rt-abox" hidden><label class="lab" for="rt-a">Angle of incidence<output id="rt-ao"></output></label><input type="range" id="rt-a" min="0" max="60" step="5" value="30"></div>
           <div id="rt-gbox" hidden><label class="lab" for="rt-g"><span id="rt-gl">Width of the gap</span><output id="rt-go2"></output></label><input type="range" id="rt-g" min="1" max="14" step="0.5" value="3"></div>
@@ -283,8 +313,13 @@
       </div>
     </div>
     <div class="side">
-      <!-- The Explore | Questions switch is for the second half (TODO 9j): take off "hidden" when the questions are built. -->
-      <div class="seg tabs mode" id="rt-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="seg tabs mode" id="rt-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qbox" id="rt-qbox" hidden>
+        <p class="qtext" id="rt-qtext" aria-live="polite"></p>
+        <div id="rt-qin"></div>
+        <div class="qmark" id="rt-qmark" aria-live="polite"></div>
+        <div class="qscore" id="rt-qscore"></div>
+      </div>
       <div id="rt-show-wrap">
         <div class="lab" id="rt-show-lab">Show</div>
         <div class="seg" id="rt-show" role="group" aria-labelledby="rt-show-lab"><button type="button" data-v="waves" aria-pressed="true">Wavefronts</button><button type="button" data-v="reflect" aria-pressed="false">Reflection</button><button type="button" data-v="refract" aria-pressed="false">Refraction</button><button type="button" data-v="diffract" aria-pressed="false">Diffraction</button><button type="button" data-v="two" aria-pressed="false">Two sources</button></div>
@@ -436,10 +471,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- state ----
   var svg=$('#rt-view'), goBtn=$('#rt-go'), slowBtn=$('#rt-slow');
   var st={view:'waves', f:8, water:6, angR:30, angF:40, depth:2, from:'deep', partial:false, kind:'gap', gap:3, sep:6,
-          phase:'in', src:'both', rays:true, wavelets:false, lines:false, hide:false, lock:false, P:[30,7]};
+          phase:'in', src:'both', rays:true, wavelets:false, lines:false, hide:false, lock:false, P:[30,7], bare:false, qtitle:''};
   var tw=0, playing=false, raf=0, last=0, levelSeg, showSeg;
   var PR=null, L=null, comps=[], NX=0, NY=0, cx=1, cy=1, maxArr=0, BRK=[], U=null;
-  var frameFns=[];
+  var frameFns=[], fixFns=[];
   function level(){ return levelSeg ? levelSeg.value() : 'ks4'; }
   function ks5(){ return level()!=='ks4'; }
   function ang(){ return st.view==='reflect' ? st.angR : st.angF; }
@@ -634,7 +669,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     $('#rt-c1p').setAttribute('points',c1); $('#rt-c2p').setAttribute('points',c2);
 
     // titles, and the rule along the front of the tank
-    var base=txt(x0, 15, 'The tank from above', {fs:12.5, c:'var(--ink-soft)'});
+    var base=txt(x0, 15, st.qtitle||'The tank from above', {fs:12.5, c:st.qtitle?'var(--ink)':'var(--ink-soft)', w:st.qtitle?600:null});
     base+=txt(L.side.x, L.side.y-9, 'The tank from the side', {fs:L.tall?12.5:11.5, c:'var(--ink-soft)'});
     var ry=y0+h+5;
     for(i=0;i<=TW;i++){ var big5=i%5===0; base+=ln(X(i),ry,X(i),ry+(big5?6:3.5),'var(--ink-soft)',big5?1.2:0.8); }
@@ -684,6 +719,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     $('#rt-fix').innerHTML=s;
     $('#rt-sA').innerHTML=''; sideFix();
     placeHandles();
+    fixFns.forEach(function(fn){ fn(); });
   }
 
   function raysSvg(p){
@@ -793,7 +829,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var p=PR, s='', v=st.view;
     if(tw<=0) return '';
     BRK.forEach(function(b){
-      if(b.born && st.hide) return;
+      if((b.born && st.hide) || st.bare) return;
       var k=TAU/b.lam, n=Math.floor((b.win-b.lam)/b.lam+1e-6); if(n<1) return;
       var sc=mod((th-b.P0)/k, n*b.lam);
       if(th-(b.P0+k*(sc+b.lam)) < FW) return;                          // the waves have not filled this stretch yet
@@ -925,7 +961,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var eqLam=function(vv,ll,sub){ return 'v'+sub+' = f&lambda;'+sub+'<br>'+vv+' = '+st.f+' &times; &lambda;'+sub+'<br>&lambda;'+sub+' = [['+vv+'|'+st.f+']]<br>&lambda;'+sub+' = <b>'+ll+' cm</b>'; };
     if(v==='waves'){
       S=stat('Wave speed, v',v1+' cm/s')+stat('Wavelength, &lambda;',lam1+' cm',1)+stat('Period, T',sf(1/st.f)+' s');
-      N='Each bright line is a <b>wavefront</b>: a line that joins points where the water is at the same stage of its motion, here the crests. One <b>wavelength</b> is the distance from one wavefront to the next. The wave travels at right angles to its wavefronts.'+(st.water===6?'':' In shallow water the wave is slower, so at the same frequency the wavefronts are closer together.');
+      N='Each bright line is a <b>wavefront</b>: a line joining points on the wave that are in phase (here, the crests). One <b>wavelength</b> is the distance from one wavefront to the next. The wave travels at right angles to its wavefronts.'+(st.water===6?'':' In shallow water the wave is slower, so at the same frequency the wavefronts are closer together.');
       E=eqLam(v1,lam1,'')+'<br>T = [[1|f]]<br>T = [[1|'+st.f+']]<br>T = <b>'+sf(1/st.f)+' s</b>';
     } else if(v==='reflect'){
       S=stat('Angle i',a+'&deg;')+stat('Angle r',a+'&deg;',1)+stat('Wavelength, &lambda;',lam1+' cm')+stat('Wave speed, v',v1+' cm/s');
@@ -1005,7 +1041,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(!on) readout();
   }
   function reset(){ tw=0; setPlaying(false); changed(1); }
-  goBtn.addEventListener('click', function(){ setPlaying(!playing); });
+  goBtn.addEventListener('click', function(){ if(qOn() && Q.phase==='ask'){ qGo(); return; } setPlaying(!playing); });
   $('#rt-reset').addEventListener('click', reset);
   slowBtn.addEventListener('click', function(){ toggle(slowBtn); });
 
@@ -1026,7 +1062,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     segs.water.pick(st.water); segs.from.pick(st.from); segs.depth.pick(st.depth); segs.kind.pick(st.kind); segs.src.pick(st.src); segs.phase.pick(st.phase);
   }
   function setView(v){ if(!allowed(v)) v='waves'; st.view=v; tw=0; syncUi(); changed(2); }
-  levelSeg=segGroup($('#rt-level'), function(){ if(!ks5()){ st.wavelets=false; st.partial=false; st.phase='in'; } setView(st.view); });
+  levelSeg=segGroup($('#rt-level'), function(){ if(qOn()){ Q.n=0; Q.right=0; Q.tried=0; Q.marks=0; Q.out=0; deal(); return; } if(!ks5()){ st.wavelets=false; st.partial=false; st.phase='in'; } setView(st.view); });
   showSeg=segGroup($('#rt-show'), setView);
   var segs={};
   [['water',function(v){ st.water=+v; }],['from',function(v){ st.from=v; }],['depth',function(v){ st.depth=+v; }],['kind',function(v){ st.kind=v; }],['src',function(v){ st.src=v; }],['phase',function(v){ st.phase=v; }]].forEach(function(q){
@@ -1093,6 +1129,280 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
         hide:st.hide, playing:playing, t:tw, steady:th>maxArr+FW}; }
   };
   window.RT=api;
+
+  // ---- Questions (TODO 9j, Opus half, 30 Nov 2026). The kinds come from Alex's three question indexes, the wording from
+  //  the mark schemes (read 30 Nov 2026):
+  //  refl:    draw three wavefronts after reflection (4PH1/1P May 2023 Q4(b)(i), 4PH1/1PR May 2022 Q11(a)(iii)): other side of
+  //           the normal, angle of reflection = angle of incidence, parallel, same spacing, at right angles to the ray.
+  //  refr:    draw the wavefronts after the boundary (4PH1/1P May 2019 Q9(a)(i); IB P2 HL May 2010 TZ1 B2 Pt1 (c)(i),
+  //           Nov 2006 B3 (b)(ii)): the ray bends the right way, the wavefronts closer together (further apart into deep water).
+  //  change:  what happens to the speed, the frequency and the wavelength (4PH1/1P May 2023 Q4(b)(ii), May 2019 Q9(a)(ii);
+  //           4PH0/2P Jan 2018 Q3(b)): speed decreases, frequency constant, so the wavelength decreases (v = f × λ).
+  //  measure: the wavelength from the rule, then the speed in m/s (4PH1/1P May 2025 Q8(b)(i) and (ii): convert cm to m).
+  //  gap:     complete the wavefronts after a gap (4PH0/2P Jan 2018 Q3(a); 8PH0/02 June 2019 Q13(a)(ii); WPH12 Oct 2021 Q9):
+  //           narrow gap, curved wavefronts centred on the gap; wide gap, straight with curved ends, never as long as the
+  //           incident ones; the spacing unchanged.
+  //  two:     a maximum or a minimum at P (WPH12 Jan 2021 Q12, June 2022 Q14(b)(ii), Jan 2024 Q17(b); IB P1 HL May 2005
+  //           TZ2 Q24, May 2006 TZ2 Q26): path difference nλ, in phase, constructive; (n + ½)λ, antiphase, destructive.
+  //  snell:   the angle of refraction from the two speeds (WPH12 Jan 2020 Q15(b)(i); IB P2 HL Nov 2006 B3 (b)(i)).
+  //  IGCSE has refl, change, refr and measure; IAL and IB have gap, two, refr, snell and refl.
+  //  While a question is open the note, the readings and the working are hidden (they give the answer); Go shows them.
+  var modeSeg=segGroup($('#rt-mode'), function(){ setMode(); });
+  var newBtn=$('#rt-new'), resetBtn=$('#rt-reset'), qText=$('#rt-qtext'), qIn=$('#rt-qin'), qMark=$('#rt-qmark'), qScore=$('#rt-qscore');
+  var QCOL='#ffd43b', MCOL='#37b24d';
+  var Q={n:0, kind:'', phase:'ask', ready:false, marks:0, out:0, sel:{}, saved:null};
+  function qOn(){ return modeSeg.value()==='predict'; }
+  function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function kinds(){ return ks5() ? ['gap','two','refr','snell','refl'] : ['refl','change','refr','measure']; }
+  function unit(v){ var m=Math.sqrt(v[0]*v[0]+v[1]*v[1])||1; return [v[0]/m, v[1]/m]; }
+  function dot(a,b){ return a[0]*b[0]+a[1]*b[1]; }
+  function angBetween(a,b){ return Math.acos(clamp(dot(unit(a),unit(b)),-1,1))/DEG; }
+  function fx(v,n){ return (+v).toFixed(n); }
+  function V(ok,t){ return '<span class="v '+(ok?'ok':'no')+'"><i>'+(ok?'&#10003;':'&#10007;')+'</i>'+t+'</span>'; }
+
+  function setMode(){
+    var on=qOn();
+    ['rt-show-wrap','rt-opts','rt-draw-wrap','rt-sliders'].forEach(function(id){ $('#'+id).hidden=on; });
+    $('#rt-qbox').hidden=!on; newBtn.hidden=!on; resetBtn.hidden=on;
+    if(on){ Q.saved=JSON.parse(JSON.stringify(st)); Q.n=0; Q.marks=0; Q.out=0; deal(); }
+    else {
+      Q.ready=false; $('#rt-picks').innerHTML=''; showNotes(true);
+      if(Q.saved){ var k; for(k in Q.saved) st[k]=Q.saved[k]; }
+      st.hide=false; st.lock=false; st.bare=false; st.qtitle=''; setView(st.view); reset();
+    }
+  }
+  function showNotes(on){ ['rt-note','rt-stats','rt-work'].forEach(function(id){ $('#'+id).hidden=!on; }); if(!on) $('#rt-work').open=false; }
+
+  // ---- dealing a question ----
+  function deal(){
+    setPlaying(false); Q.ready=false; Q.n++; Q.phase='ask'; Q.sel={};
+    var K=kinds(); Q.kind=K[(Q.n-1)%K.length];
+    var k=Q.kind, f, s, T='Question '+Q.n+': ', base={hide:true, lock:true, bare:true, rays:true, wavelets:false, lines:false, partial:false, src:'both', phase:'in', kind:'gap'};
+    function setup(o){ var a={}, x; for(x in base) a[x]=base[x]; for(x in o) a[x]=o[x]; api.set(a); }
+    if(k==='refl'){
+      f=rnd([8,10]); setup({view:'reflect', f:f, angle:rnd([20,25,30,35,40,45,50]), qtitle:T+'draw the reflected wavefronts'});
+      Q.d=[-PR.n[0],-PR.n[1]]; Q.sp=PR.l1*rnd([0.6,1.5]);
+    } else if(k==='refr'){
+      var from=ks5()&&Math.random()<0.4 ? 'shallow' : 'deep', dep=rnd([2,3]);
+      setup({view:'refract', f:rnd([6,8]), from:from, depth:dep, angle:from==='deep' ? rnd([25,30,35,40]) : rnd([15,20,25]),
+        qtitle:T+'draw the wavefronts in the '+(from==='deep'?'shallow':'deep')+' water'});
+      Q.d=[1,0]; Q.sp=PR.l1;
+    } else if(k==='gap'){
+      f=rnd([6,8]); var lam=SPEED[6]/f, wide=Math.random()<0.5, b=wide ? half(rnd([2.6,3.2])*lam,1,14) : half(rnd([0.6,1])*lam,1,14);
+      setup({view:'diffract', kind:'gap', f:f, gap:b, qtitle:T+'draw the wavefronts after the gap'});
+      Q.sp=PR.l1*rnd([0.6,1.5]); Q.h=11.8;
+    } else if(k==='change'){
+      var fr=ks5()&&Math.random()<0.5 ? 'shallow' : (Math.random()<0.75 ? 'deep' : 'shallow');
+      setup({view:'refract', f:rnd([6,8]), from:fr, depth:rnd([2,3]), angle:fr==='deep'?30:20, qtitle:T+(fr==='deep'?'deep into shallow water':'shallow into deep water')});
+    } else if(k==='measure'){
+      var w=rnd([6,6,2]); f = w===6 ? rnd([4,5,6,8]) : rnd([4,5]);
+      setup({view:'waves', water:w, f:f, hide:false, rays:false, qtitle:T+'measure the wavelength'});
+      Q.m1=8; Q.m2=17;
+    } else if(k==='snell'){
+      setup({view:'refract', from:'deep', f:rnd([6,8]), depth:rnd([2,3,4]), angle:rnd([30,35,40,45,50]), qtitle:T+'calculate the angle of refraction'});
+    } else if(k==='two'){
+      f=9; var sep=rnd([6,7,8,9,10]), anti=Math.random()<0.3, want=rnd(['max','min']);
+      setup({view:'two', f:f, sep:sep, phase:anti?'anti':'in', hide:false, rays:false, qtitle:T+'a maximum or a minimum at P?'});
+      var L1=PR.l1, cands=[], x, y, tg=[];
+      [0.5,1,1.5,2,2.5].forEach(function(n){ var isMax=(n%1===0)!==anti; if((want==='max')===isMax && n*L1<sep-0.4) tg.push(n); });
+      if(!tg.length) tg=[anti?1:0.5];
+      for(x=SX+9;x<=TW-1.5;x+=0.2) for(y=1.5;y<=TH-1.5;y+=0.2){
+        var a1=Math.hypot(x-SX,y-PR.S1[1]), a2=Math.hypot(x-SX,y-PR.S2[1]), pd=Math.abs(a2-a1);
+        tg.forEach(function(n){ if(Math.abs(pd-n*L1)<0.02) cands.push([x,y,n]); }); }
+      var c=cands.length ? rnd(cands) : [30,YC,0];
+      api.set({P:[Math.round(c[0]*10)/10, Math.round(c[1]*10)/10]}); api.reset();
+      var g=geomP(PR), d1=Math.round(g.s1*10)/10, d2=Math.round(g.s2*10)/10, nn=c[2];
+      // the lengths given: the nearer one to 0.1 cm, the other exactly n wavelengths further, so the numbers work out
+      if(g.s1<=g.s2) d2=d1+nn*L1; else d1=d2+nn*L1;
+      Q.d1=d1; Q.d2=d2; Q.n2=nn; Q.anti=anti; Q.isMax=(nn%1===0)!==anti;
+    }
+    if(k==='refl'||k==='refr'||k==='gap') Q.sp=spClamp(Q.sp);
+    if(k!=='two'){ api.develop(); setPlaying(false); }
+    goBtn.innerHTML='Go'; showNotes(false); qMark.innerHTML='';
+    buildPicks(); askText(); Q.ready=true; qDraw(); score();
+  }
+  function score(){ qScore.textContent = Q.out ? 'Score: '+Q.marks+' of '+Q.out+' marks' : ''; }
+
+  // ---- the words of the question, and the boxes or choices for the answer ----
+  function chips(rows){
+    return rows.map(function(r){ return '<div class="qrow"><span class="rowlab" id="rtq-'+r.id+'-l">'+r.label+'</span><div class="seg" role="group" aria-labelledby="rtq-'+r.id+'-l" data-row="'+r.id+'">'+
+      r.opts.map(function(o){ return '<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'; }).join('')+'</div></div>'; }).join(''); }
+  function box(id,label,u){ return '<div class="guess-row"><label for="rtq-'+id+'">'+label+'</label><input id="rtq-'+id+'" type="number" inputmode="decimal" step="any" autocomplete="off"><span class="unit">'+u+'</span></div>'; }
+  var CH3=[['up','Increases'],['same','Stays the same'],['down','Decreases']];
+  function askText(){
+    var k=Q.kind, p=PR, t='<b>Question '+Q.n+'.</b> ', h='';
+    var drag=' Drag the <b>round handle</b> on the yellow arrow to set the direction the waves travel, and the <b>square handle</b> to set the spacing of the wavefronts (the arrow keys move a handle too). Then press <b>Go</b>.';
+    if(k==='refl') t+='Straight waves meet a flat barrier. The angle of incidence is '+ang()+'&deg;. Draw three wavefronts after the waves are reflected.'+drag;
+    if(k==='refr'){ var into=st.from==='deep'?'shallow':'deep'; t+='Straight waves in '+st.from+' water meet the edge of a glass plate at an angle of incidence of '+ang()+'&deg; and pass into '+into+' water. Draw three wavefronts in the '+into+' water.'+drag; }
+    if(k==='gap') t+='Straight waves of wavelength '+sf(p.l1)+' cm meet a barrier with a gap '+fx(st.gap,1)+' cm wide. Draw three wavefronts after the gap. Drag the <b>square handle</b> to set the spacing of the wavefronts, and the <b>round handle</b> to set how long the straight part of each wavefront is (its ends curve round). Then press <b>Go</b>.';
+    if(k==='change'){ var a=st.from==='deep'?'deep':'shallow', b=st.from==='deep'?'shallow':'deep';
+      t+='Waves pass from '+a+' water into '+b+' water over the edge of a glass plate. What happens to the speed, the frequency and the wavelength of the waves? Choose one for each, then press <b>Go</b>.';
+      h=chips([{id:'spd',label:'Speed',opts:CH3},{id:'frq',label:'Frequency',opts:CH3},{id:'wl',label:'Wavelength',opts:CH3}]); }
+    if(k==='measure'){ t+='The bar vibrates with a frequency of '+st.f+' Hz. Drag the two dashed lines onto crests (bright lines) several wavelengths apart, and use the rule to find the wavelength. Then calculate the speed of the waves in <b>m/s</b>, and press <b>Go</b>.';
+      h='<p class="qmeas" id="rtq-meas"></p>'+box('lam','Wavelength','cm')+box('v','Wave speed','m/s'); }
+    if(k==='snell'){ t+='Waves travel at '+sf(p.v1)+' cm/s in the deep water and '+sf(p.v2)+' cm/s in the shallow water over the glass plate. They meet the edge of the plate at an angle of incidence of '+ang()+'&deg;. Calculate the angle of refraction, &theta;&#8322;. Then press <b>Go</b>.';
+      h=box('th','Angle of refraction','&deg;'); }
+    if(k==='two'){ t+='The dippers S&#8321; and S&#8322; vibrate with the same frequency, '+(Q.anti?'<b>in antiphase</b>':'<b>in phase</b>')+'. The wavelength is '+fx(p.l1,2)+' cm. P is '+fmt(Q.d1)+' cm from S&#8321; and '+fmt(Q.d2)+' cm from S&#8322;. What happens at P? Choose, then press <b>Go</b>.';
+      h=chips([{id:'mx',label:'At P there is',opts:[['max','A maximum'],['min','A minimum']]},{id:'ph',label:'The waves from S₁ and S₂ arrive at P',opts:[['in','In phase'],['anti','In antiphase']]}]); }
+    qText.innerHTML=t; qIn.innerHTML=h;
+    each(qIn.querySelectorAll('.seg'), function(g){ g.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b||Q.phase!=='ask') return;
+      each(g.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x===b)); }); Q.sel[g.dataset.row]=b.dataset.v; }); });
+    each(qIn.querySelectorAll('input'), function(i){ i.addEventListener('keydown', function(e){ if(e.key==='Enter' && Q.phase==='ask'){ e.preventDefault(); qGo(); } }); });
+  }
+  function fmt(v){ var r=Math.round(v*100)/100; return r%0.1<1e-6||Math.abs(r%0.1-0.1)<1e-6 ? r.toFixed(1) : r.toFixed(2); }
+
+  // ---- what the student draws on the picture: three wavefronts, a direction and a spacing; or two measuring lines ----
+  function buildPicks(){
+    var k=Q.kind, g=$('#rt-picks'), hs='';
+    function hc(id,lab,sq){ return sq ? '<rect class="hdl qpk" id="rtq-'+id+'" width="15" height="15" rx="2" tabindex="0" role="slider" aria-label="'+lab+'"/>'
+                                     : '<circle class="hdl qpk" id="rtq-'+id+'" r="8.5" tabindex="0" role="slider" aria-label="'+lab+'"/>'; }
+    if(k==='refl'||k==='refr') hs=hc('dir','Direction of the waves. Use the arrow keys to turn it.')+hc('sp','Spacing of the wavefronts. Use the arrow keys.',1);
+    if(k==='gap') hs=hc('flat','Length of the straight part of the wavefronts. Use the arrow keys.')+hc('sp','Spacing of the wavefronts. Use the arrow keys.',1);
+    if(k==='measure') hs=hc('m1','First measuring line. Use the left and right arrow keys.')+hc('m2','Second measuring line. Use the left and right arrow keys.');
+    g.innerHTML='<g id="rtq-lines"></g><g id="rtq-model"></g><g id="rtq-h">'+hs+'</g>';
+    each(g.querySelectorAll('.qpk'), function(e){
+      var id=e.id.slice(4), on=false;
+      e.addEventListener('pointerdown', function(ev){ if(Q.phase!=='ask') return; on=true; try{ e.setPointerCapture(ev.pointerId); }catch(x){} e.classList.add('drag'); e.focus(); ev.preventDefault(); });
+      e.addEventListener('pointermove', function(ev){ if(on) qDrag(id, toTank(ev)); });
+      var end=function(){ on=false; e.classList.remove('drag'); };
+      e.addEventListener('pointerup', end); e.addEventListener('pointercancel', end);
+      e.addEventListener('keydown', function(ev){
+        if(Q.phase!=='ask') return; var big=ev.shiftKey?5:1, kk=ev.key, s=0;
+        if(kk==='ArrowRight'||kk==='ArrowUp') s=1; else if(kk==='ArrowLeft'||kk==='ArrowDown') s=-1; else return;
+        ev.preventDefault();
+        if(id==='dir') turn(s*big*(kk==='ArrowUp'||kk==='ArrowDown'?-1:1));
+        if(id==='sp') Q.sp=spClamp(Q.sp+s*0.05*big);
+        if(id==='flat') Q.h=clamp(Math.round((Q.h+s*0.1*big)*10)/10,0,11.8);
+        if(id==='m1'||id==='m2'){ if(kk==='ArrowUp'||kk==='ArrowDown') return; Q[id]=clamp(Math.round((Q[id]+s*0.1*big)*10)/10,XB,TW); }
+        qDraw();
+      });
+    });
+  }
+  function side(){ return Q.kind==='refl' ? -1 : 1; }          // the waves after the barrier or edge are on this side of it (along the normal)
+  function okDir(d){ return side()*dot(d,PR.n) > 0.06; }
+  function turn(deg){ var a=Math.atan2(Q.d[1],Q.d[0])+deg*DEG, d=[Math.cos(a),Math.sin(a)]; if(okDir(d)){ Q.d=d; Q.sp=spClamp(Q.sp); } }
+  function spMax(){ if(Q.kind==='gap') return (TW-DX-0.6)/3; return Math.max(0.6,(rayLen(PR.B,Q.d)-2.6)/3); }   // room for the arrow's handle beyond the last wavefront
+  function spClamp(v){ return clamp(Math.round(v*20)/20, 0.6, Math.min(8, spMax())); }
+  function qDrag(id,q){
+    if(id==='dir'){ var d=unit([q[0]-PR.B[0], q[1]-PR.B[1]]), a=Math.round(Math.atan2(d[1],d[0])/DEG); d=[Math.cos(a*DEG),Math.sin(a*DEG)]; if(okDir(d)){ Q.d=d; Q.sp=spClamp(Q.sp); } }
+    if(id==='sp'){ Q.sp = Q.kind==='gap' ? spClamp(q[0]-DX) : spClamp(dot([q[0]-PR.B[0], q[1]-PR.B[1]], Q.d)/3); }
+    if(id==='flat') Q.h=clamp(Math.round((YC-q[1])*10)/10, 0, 11.8);
+    if(id==='m1'||id==='m2') Q[id]=clamp(Math.round(q[0]*10)/10, XB, TW);
+    qDraw();
+  }
+  // three wavefronts in tank cm: straight ones across direction d from O; or, past a gap, a straight part 2h long with curved ends
+  function setSvg(o){
+    var s='', k, a, w=o.model?2.2:3, hw=o.model?4.6:5.6, col=o.model?MCOL:QCOL, dash=o.model?' stroke-dasharray="7 5"':'';
+    function line(A,B){ return ln(A[0],A[1],B[0],B[1],INK,hw,' stroke-linecap="round" opacity=".55"')+ln(A[0],A[1],B[0],B[1],col,w,' stroke-linecap="round"'+dash); }
+    function arcP(C,R,a0,a1,sw){ var p0=[C[0]+R*Math.cos(a0),C[1]+R*Math.sin(a0)], p1=[C[0]+R*Math.cos(a1),C[1]+R*Math.sin(a1)], d='M'+f1(p0[0])+' '+f1(p0[1])+' A'+f1(R)+' '+f1(R)+' 0 0 '+sw+' '+f1(p1[0])+' '+f1(p1[1]);
+      return '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="'+hw+'" opacity=".55"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"'+dash+'/>'; }
+    for(k=1;k<=3;k++){ a=k*o.sp;
+      if(o.gap){ var x=DX+a, h=o.h;
+        if(h>0.05) s+=line(pt([x,YC-h]),pt([x,YC+h]));
+        s+=arcP(pt([DX,YC-h]),a*L.S,0,-0.47*PI,0)+arcP(pt([DX,YC+h]),a*L.S,0,0.47*PI,1);
+      } else { var C=add(o.O,o.d,a), e=[-o.d[1],o.d[0]]; s+=line(pt(add(C,e,-20)),pt(add(C,e,20))); }
+    }
+    var clip=o.gap||Q.kind==='refr' ? 'rt-c2' : 'rt-c1';
+    return '<g clip-path="url(#rt-clip)"><g clip-path="url(#'+clip+')">'+s+'</g></g>';
+  }
+  function place(id,P,sq){ var e=$('#rtq-'+id); if(!e) return; var q=pt(P);
+    if(sq){ e.setAttribute('x',f1(q[0]-7.5)); e.setAttribute('y',f1(q[1]-7.5)); } else { e.setAttribute('cx',f1(q[0])); e.setAttribute('cy',f1(q[1])); }
+    e.hidden = Q.phase!=='ask'; if(Q.phase!=='ask') e.setAttribute('hidden',''); else e.removeAttribute('hidden'); }
+  function qDraw(){
+    if(!Q.ready || !qOn()) return;
+    var k=Q.kind, s='', m='', p=PR;
+    if(k==='refl'||k==='refr'){
+      var tip=add(p.B,Q.d,Math.min(3*Q.sp+2.4, rayLen(p.B,Q.d)-0.8));
+      s=setSvg({O:p.B, d:Q.d, sp:Q.sp})+'<g clip-path="url(#rt-clip)">'+ray(p.B,tip,QCOL,{at:0.85,w:2.6})+'</g>';
+      place('dir',tip); place('sp',add(p.B,Q.d,3*Q.sp),1);
+      $('#rtq-dir').setAttribute('aria-valuenow', String(Math.round(angBetween(Q.d,[side()*p.n[0],side()*p.n[1]]))));
+      $('#rtq-dir').setAttribute('aria-valuetext', 'At '+Math.round(angBetween(Q.d,[side()*p.n[0],side()*p.n[1]]))+' degrees to the normal');
+      $('#rtq-sp').setAttribute('aria-valuetext', fx(Q.sp,2)+' centimetres apart');
+      if(Q.phase==='done'){ var dd = k==='refl' ? p.r : p.t; if(dd) m=setSvg({O:p.B, d:dd, sp:k==='refl'?p.l1:p.l2, model:1}); }
+    }
+    if(k==='gap'){
+      s=setSvg({gap:1, sp:Q.sp, h:Q.h}); place('sp',[DX+Q.sp,YC],1); place('flat',[DX+3*Q.sp,YC-Q.h]);
+      $('#rtq-sp').setAttribute('aria-valuetext', fx(Q.sp,2)+' centimetres apart'); $('#rtq-flat').setAttribute('aria-valuetext', 'Straight part '+fx(2*Q.h,1)+' centimetres long');
+      if(Q.phase==='done') m=setSvg({gap:1, sp:p.l1, h:st.gap/2, model:1});
+    }
+    if(k==='measure'){
+      [Q.m1,Q.m2].forEach(function(x){ var A=pt([x,0]), B=pt([x,TH]); s+=ln(A[0],A[1],B[0],B[1],'#fff',4,' opacity=".8"')+ln(A[0],A[1],B[0],B[1],INK,2,' stroke-dasharray="7 5"'); });
+      place('m1',[Q.m1,TH+0.84]); place('m2',[Q.m2,TH+0.84]);
+      var ms=$('#rtq-meas'); if(ms) ms.innerHTML='Your lines are at '+fx(Q.m1,1)+' cm and '+fx(Q.m2,1)+' cm: '+fx(Math.abs(Q.m2-Q.m1),1)+' cm apart.';
+      $('#rtq-m1').setAttribute('aria-valuetext', fx(Q.m1,1)+' centimetres'); $('#rtq-m2').setAttribute('aria-valuetext', fx(Q.m2,1)+' centimetres');
+    }
+    var lg=$('#rtq-lines'); lg.innerHTML=s; lg.setAttribute('opacity', Q.phase==='done'&&k!=='measure' ? '.5' : '1'); $('#rtq-model').innerHTML=m;
+  }
+  fixFns.push(qDraw);
+
+  // ---- Go: mark it, then show what really happens ----
+  function num(id){ var e=$('#rtq-'+id); if(!e || e.value.trim()==='') return null; var v=parseFloat(e.value); return isFinite(v)?v:null; }
+  function qGo(){
+    var k=Q.kind, p=PR, out=[], got=0, tot=0, ex='';
+    function pt1(ok,t){ tot++; if(ok) got++; out.push(V(ok,t)); }
+    if(k==='change'||k==='two'){ var need=k==='change'?['spd','frq','wl']:['mx','ph'], miss=need.filter(function(r){ return !Q.sel[r]; });
+      if(miss.length){ qMark.innerHTML='<span class="v no"><i>!</i>Choose an answer in every row first.</span>'; return; } }
+    if(k==='measure'&&(num('lam')==null||num('v')==null)){ qMark.innerHTML='<span class="v no"><i>!</i>Type the wavelength and the speed first.</span>'; return; }
+    if(k==='snell'&&num('th')==null){ qMark.innerHTML='<span class="v no"><i>!</i>Type the angle of refraction first.</span>'; return; }
+    if(k==='refl'){
+      var ri=angBetween(Q.d,[-p.n[0],-p.n[1]]), sideOk=dot(Q.d,p.tau)*dot(p.r,p.tau)>0 || ang()===0;
+      pt1(sideOk && Math.abs(ri-ang())<=4, 'Reflected wavefronts on the other side of the normal, with the angle of reflection equal to the angle of incidence ('+ang()+'&deg;).'+
+        (!sideOk?(Math.abs(dot(Q.d,p.tau))<0.02?' Yours travel straight back along the normal.':' Yours travel back on the same side of the normal.'):(Math.abs(ri-ang())>4?' Your angle of reflection is '+Math.round(ri)+'&deg;.':'')));
+      pt1(Math.abs(Q.sp/p.l1-1)<=0.12, 'Wavefronts parallel to each other, with the same spacing as the incident wavefronts: the wavelength does not change ('+sf(p.l1)+' cm).'+(Math.abs(Q.sp/p.l1-1)>0.12?' Yours are '+fx(Q.sp,1)+' cm apart.':''));
+      ex='The wavefronts are always at right angles to the direction the wave travels (the ray).';
+    }
+    if(k==='refr'){
+      var slow=p.v2<p.v1, th=angBetween(Q.d,p.n), sOk=ang()===0 || dot(Q.d,p.tau)*dot(p.t,p.tau)>=0, dOk=sOk && Math.abs(th-p.th2/DEG)<=3.5;
+      var why = !sOk ? ' Yours crossed to the other side of the normal.' : (Math.abs(th-ang())<1.5 ? ' Yours did not change direction.' : ((th<ang())!==slow ? ' Yours bent '+(th<ang()?'towards':'away from')+' the normal.' : ' Yours bent the right way, but '+(Math.abs(th-p.th2/DEG)>3.5?'by too '+((slow?th<p.th2/DEG:th>p.th2/DEG)?'much':'little'):'')+'.'));
+      pt1(dOk, 'The ray bends '+(slow?'towards':'away from')+' the normal'+(ks5()?' (&theta;&#8322; = '+deg1(p.th2)+')':'')+'.'+(dOk?'':why));
+      var spOk=Math.abs(Q.sp/p.l2-1)<=0.12;
+      pt1(spOk, 'Wavefronts '+(slow?'closer together':'further apart')+' ('+sf(p.l2)+' cm), as the wave '+(slow?'slows down':'speeds up')+' and the frequency stays the same.'+(spOk?'':' Yours are '+fx(Q.sp,1)+' cm apart.'));
+      ex='The wavefronts are always at right angles to the ray, and they join up with the wavefronts in the '+st.from+' water at the edge.';
+    }
+    if(k==='gap'){
+      var narrow=st.gap<=1.3*p.l1, hb=st.gap/2, shOk = narrow ? Q.h<=hb+0.7 : (Q.h>=0.6*hb && Q.h<=hb+1.2);
+      pt1(shOk, (narrow ? 'The gap is about as wide as the wavelength, so the waves spread out as curved wavefronts (semicircles) centred on the gap.' :
+        'The gap is several wavelengths wide, so the wavefronts stay straight across the width of the gap and curve only at their ends.')+
+        (shOk ? '' : (Q.h>=10.5 ? ' Yours are as long as the wavefronts before the barrier: past the gap the waves spread out (diffract), so they cannot stay that long.' : ' Yours have a straight part '+fx(2*Q.h,1)+' cm long; the gap is '+fx(st.gap,1)+' cm wide.')));
+      pt1(Math.abs(Q.sp/p.l1-1)<=0.12, 'The spacing of the wavefronts is unchanged: diffraction does not change the wavelength ('+sf(p.l1)+' cm).'+(Math.abs(Q.sp/p.l1-1)<=0.12?'':' Yours are '+fx(Q.sp,1)+' cm apart.'));
+      ex=ks5() ? 'Huygens: each point on the wavefront in the gap is a source of secondary wavelets, which superpose to make the new wavefront.' : '';
+    }
+    if(k==='change'){
+      var sl=p.v2<p.v1, a1=sl?'down':'up', A={spd:a1, frq:'same', wl:a1}, nm={spd:'speed',frq:'frequency',wl:'wavelength'}, w={up:'increases',same:'stays the same',down:'decreases'};
+      ['spd','frq','wl'].forEach(function(r){ pt1(Q.sel[r]===A[r], 'The '+nm[r]+' '+w[A[r]]+'.'); mark(r, A[r]); });
+      ex='<ul><li>The wave '+(sl?'slows down':'speeds up')+' in the '+(sl?'shallow':'deep')+' water.</li><li>The frequency stays the same (it is set by the vibrating bar).</li><li>v = f &times; &lambda;, so the wavelength '+(sl?'decreases':'increases')+': the wavefronts are '+(sl?'closer together':'further apart')+'.</li></ul>';
+    }
+    if(k==='measure'){
+      var lt=p.l1, vt=p.v1/100, ls=num('lam'), vs=num('v'), lOk=Math.abs(ls/lt-1)<=0.06, ecf=Math.abs(vs/(st.f*ls/100)-1)<=0.03, vOk=Math.abs(vs/vt-1)<=0.06 || (ecf && !lOk);
+      pt1(lOk, 'Wavelength = '+sf(lt)+' cm.'+(lOk?'':' Measure across several wavelengths and divide by how many: it is more accurate than one.'));
+      pt1(vOk, 'Wave speed = '+sf(vt)+' m/s'+(ecf&&!lOk?' (your working from your wavelength is right)':'')+'.'+(vOk?'':(Math.abs(vs/p.v1-1)<=0.06||Math.abs(vs/(st.f*ls)-1)<=0.03?' You gave it in cm/s: change the wavelength to metres first.':'')));
+      ex='<div class="eq" id="rtq-eq">&lambda; = '+sf(lt)+' cm<br>&lambda; = '+fx(lt/100,4)+' m<br>v = f &times; &lambda;<br>v = '+st.f+' &times; '+fx(lt/100,4)+'<br>v = <b>'+sf(vt)+' m/s</b></div>';
+    }
+    if(k==='snell'){
+      var ts=num('th'), tt=p.th2/DEG, ok=Math.abs(ts-tt)<=0.8;
+      pt1(ok, '&theta;&#8322; = '+deg1(p.th2)+'.'+(ok?'':(Math.abs(ts-Math.asin(clamp(p.v1/p.v2*p.sa,-1,1))/DEG)<=0.8?' You used the speeds the wrong way up: the wave slows down, so it bends towards the normal and &theta;&#8322; is smaller than &theta;&#8321;.':'')));
+      ex='<div class="eq" id="rtq-eq">[[sin &theta;&#8322;|sin &theta;&#8321;]] = [[v&#8322;|v&#8321;]]<br>[[sin &theta;&#8322;|sin '+ang()+'&deg;]] = [['+sf(p.v2)+'|'+sf(p.v1)+']]<br>sin &theta;&#8322; = [['+sf(p.v2)+'|'+sf(p.v1)+']] &times; sin '+ang()+'&deg;<br>sin &theta;&#8322; = '+sf(p.v2/p.v1*p.sa,4)+'<br>&theta;&#8322; = <b>'+deg1(p.th2)+'</b></div>';
+    }
+    if(k==='two'){
+      var mx=Q.isMax;
+      pt1(Q.sel.mx===(mx?'max':'min'), (mx?'A maximum: constructive interference (superposition).':'A minimum: destructive interference (superposition).')); mark('mx', mx?'max':'min');
+      pt1(Q.sel.ph===(mx?'in':'anti'), 'The waves arrive '+(mx?'in phase':'in antiphase')+'.'); mark('ph', mx?'in':'anti');
+      var pdv=Math.abs(Q.d2-Q.d1);
+      ex='<div class="eq" id="rtq-eq">path difference = '+(Q.d2>Q.d1?'S&#8322;P &minus; S&#8321;P':'S&#8321;P &minus; S&#8322;P')+'<br>path difference = '+fmt(Math.max(Q.d1,Q.d2))+' &minus; '+fmt(Math.min(Q.d1,Q.d2))+'<br>path difference = '+fmt(pdv)+' cm<br>[[path difference|&lambda;]] = [['+fmt(pdv)+'|'+fx(p.l1,2)+']]<br>[[path difference|&lambda;]] = <b>'+Q.n2+'</b></div>'+
+        '<ul><li>'+(Q.n2%1===0?'A whole number of wavelengths':'An odd number of half wavelengths')+' of path difference'+(Q.anti?', and the dippers are in antiphase,':'')+' so the waves arrive '+(mx?'in phase':'in antiphase')+'.</li><li>'+(mx?'A crest meets a crest: the waves add (constructive interference).':'A crest meets a trough: the waves cancel (destructive interference).')+'</li></ul>';
+    }
+    Q.phase='done'; Q.marks+=got; Q.out+=tot; score();
+    qMark.innerHTML='<b>'+(got===tot?'&#10003; Correct.':'&#10007; '+got+' of '+tot+(tot===1?' mark.':' marks.'))+'</b>'+out.join('')+(ex?(ex.charAt(0)==='<'?ex:'<p style="margin-top:6px">'+ex+'</p>'):'')+'<p style="margin-top:6px">Press <b>New question</b> for another.</p>';
+    each(qMark.querySelectorAll('.eq'), function(e){ e.innerHTML=FR(e.innerHTML); alignEquals(e); });
+    each(qIn.querySelectorAll('input'), function(i){ i.disabled=true; });
+    st.qtitle='Question '+Q.n+': '+(got===tot?'&#10003; correct':'&#10007; '+got+' of '+tot+(tot===1?' mark':' marks'));
+    showNotes(true); st.bare=false; if(k==='two') st.lines=true;
+    if(k==='two') api.develop();
+    api.reveal(); setPlaying(true);
+  }
+  function mark(row, ans){ var g=qIn.querySelector('[data-row="'+row+'"]'); if(!g) return;
+    each(g.querySelectorAll('button'), function(b){ b.disabled=true; if(b.dataset.v===ans) b.classList.add('is-ok'); else if(pressed(b)) b.classList.add('is-no'); }); }
+  newBtn.addEventListener('click', deal);
 
   skeleton(); wireHandles();
   watchEquals($('#rt-eq'));
@@ -1226,7 +1536,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     return {fit:fit, layout:function(){ return L; }};
   }
   // ---- end of teach kit ----
-  teachPage({svg:svg, mode:'rt-mode', strip:['rt-show-wrap','rt-opts','rt-draw-wrap'], q:null});
+  teachPage({svg:svg, mode:'rt-mode', strip:['rt-show-wrap','rt-opts','rt-draw-wrap'], q:(!PW_LEVEL||PW_LEVEL==='igcse') ? {href:'../waves.html#behaviour', label:'Student version with questions &rarr;'} : null});
 
   if(PW_LEVEL==='ial'||PW_LEVEL==='ib') levelSeg.pick(PW_LEVEL);
   var qs=location.search, m;
@@ -1244,6 +1554,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   if((m=qs.match(/[?&]phase=(in|anti|none)\b/))) st.phase=m[1];
   setView(st.view); now();
   if((m=qs.match(/[?&]t=([\d.]+|steady)\b/))){ if(m[1]==='steady') api.develop(); else { tw=+m[1]; changed(1); now(); } }
+  if(/[?&]show=predict\b/.test(qs)){ modeSeg.pick('predict'); setMode(); }
 })();
 </script>
 <script id="choice-kit-js">
