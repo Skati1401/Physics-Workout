@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitor Charge and Discharge Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive physics animation for Edexcel IAL Physics (core practical 11). A capacitor charges from a d.c. supply and discharges through a resistor: move the two-way switch, change R, C and the supply p.d., and watch V, I, Q or ln V against time with the time constant RC marked. Experiment mode logs the discharge and finds RC from the gradient of ln V against t.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5; --bg-grid:rgba(29,41,61,0.055);
+    --panel:#ffffff; --panel-border:#d7dce4;
+    --ink:#182233; --ink-soft:#4c5668; --ink-faint:#8993a5;
+    --accent:#d9720c; --accent-soft:#fdead2;
+    --good:#15803d; --good-soft:#dcf5e3;
+    --bad:#c0311a; --bad-soft:#fbe1db;
+    --shadow:0 10px 26px -14px rgba(24,34,51,0.28);
+    /* instrument kit colours */ --cur:#7c3aed; --lead:#3a4352; --lead-hi:#7d8899; --lead-v:#8791a3; --case-f:#4a5464; --case-t:#687385; --case-s:#343c4a; --lcd:#d5dec8; --lcd-ink:#1d2a1f; --plug-r:#d94444; --plug-k:#262d3a; --insul:#262d3a;
+    --steel:#66748c; --steel-hi:#c3ccda; --steel-sh:#3f4a5e; --wood-f:#c99e6a; --wood-t:#e3c08f; --wood-s:#9c7444; --brass:#c9a13b; --brass-hi:#f0d78a; --copper:#b8651b; --copper-hi:#e6a25c;
+    --glass:#9fb4c8; --glass-in:#f4f8fb; --rule-t:#f3e2ab; --rule-f:#d9c27e; --rule-ink:#5b4a1f; --ceramic:#e4e1d3; --thermo:#f3f6fa; --thread:#d7261e; --case:#3f4a5e;
+    --topic:#b45309;   --topic-soft:#fdecc8;
+    --hot:#dc2626;
+    --water:#d6e9fb;   --ice:#ffffff;
+    --font-display:'Big Shoulders',system-ui,sans-serif;
+    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+      --panel:#1b212e; --panel-border:#2c3444;
+      --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+      --accent:#ff9a3d; --accent-soft:#3a2712;
+      --good:#4ade80; --good-soft:#123321;
+      --bad:#f27159; --bad-soft:#3a1712;
+      --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+      /* instrument kit colours */ --cur:#c4a1ff; --lead:#566072; --lead-hi:#8e99ab; --lead-v:#8791a3; --case-f:#667083; --case-t:#8a94a6; --case-s:#4a5364; --lcd:#c6d0b8; --lcd-ink:#172018; --plug-r:#d95252; --plug-k:#0c1017; --insul:#0c1017;
+      --steel:#8f9db3; --steel-hi:#dfe5ee; --steel-sh:#566179; --wood-f:#8a6a43; --wood-t:#a8855a; --wood-s:#644b2d; --brass:#b8943a; --brass-hi:#e8cf86; --copper:#f0a35e; --copper-hi:#ffd0a0;
+      --glass:#7f97ad; --glass-in:#202938; --rule-t:#d9c88f; --rule-f:#b39f63; --rule-ink:#3d3214; --ceramic:#b9b6a6; --thermo:#dfe6ee; --thread:#e5392f; --case:#56617a;
+      --topic:#fbbf24; --topic-soft:#3a2a0c;
+      --hot:#f87171;
+      --water:#1c3a5a; --ice:#c9d6e6;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+    --panel:#1b212e; --panel-border:#2c3444;
+    --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+    --accent:#ff9a3d; --accent-soft:#3a2712;
+    --good:#4ade80; --good-soft:#123321;
+    --bad:#f27159; --bad-soft:#3a1712;
+    --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+    /* instrument kit colours */ --cur:#c4a1ff; --lead:#566072; --lead-hi:#8e99ab; --lead-v:#8791a3; --case-f:#667083; --case-t:#8a94a6; --case-s:#4a5364; --lcd:#c6d0b8; --lcd-ink:#172018; --plug-r:#d95252; --plug-k:#0c1017; --insul:#0c1017;
+      --steel:#8f9db3; --steel-hi:#dfe5ee; --steel-sh:#566179; --wood-f:#8a6a43; --wood-t:#a8855a; --wood-s:#644b2d; --brass:#b8943a; --brass-hi:#e8cf86; --copper:#f0a35e; --copper-hi:#ffd0a0;
+      --glass:#7f97ad; --glass-in:#202938; --rule-t:#d9c88f; --rule-f:#b39f63; --rule-ink:#3d3214; --ceramic:#b9b6a6; --thermo:#dfe6ee; --thread:#e5392f; --case:#56617a;
+    --topic:#fbbf24; --topic-soft:#3a2a0c;
+      --hot:#f87171;
+      --water:#1c3a5a; --ice:#c9d6e6;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/34px 100%,
+      var(--bg);
+    color:var(--ink); font-family:var(--font-body); font-size:14px; -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important;}
+  button{font:inherit;color:inherit;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  .page{max-width:1400px;margin-inline:auto;padding-inline:20px;padding-block:12px 40px;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:0.2px;text-wrap:balance;margin:0;}
+  p{margin:0;line-height:1.55;}
+
+  .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px var(--font-mono);color:var(--ink-soft);text-decoration:none;}
+  .home-link:hover{color:var(--accent);}
+  .page-head{margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:6px;}
+  .page-head h1{font-size:clamp(28px,5vw,38px);color:var(--ink);}
+
+  .card{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;box-shadow:var(--shadow);}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:9px;
+    padding:9px 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn:hover{border-color:var(--ink-faint);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .btn-primary:hover{opacity:.88;border-color:var(--ink);}
+  .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);}
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;}
+  /* button rows fill their width (Alex, 2 Nov 2026) */
+  .btn-group>.btn,.exp-btns>.btn{flex:1 1 0;min-width:max-content;justify-content:center;}
+  .seg:not(.tabs){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));}
+  .seg:not(.tabs)>button{padding-inline:4px;white-space:nowrap;}
+
+  /* picture on the left with its buttons under it; choices, readings and working on the right */
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,410px);gap:18px 24px;align-items:start;padding:18px;}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr);} }
+  .view{display:block;width:100%;height:auto;max-height:max(260px,calc(100vh - 318px));touch-action:pan-y;}
+  .view.tall,.embed .view.tall{max-height:none;}
+  .view text{font-family:var(--font-mono);}
+  .under{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
+  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;}
+  .side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .lab{display:block;font:12.5px var(--font-mono);color:var(--ink-soft);margin-bottom:6px;}
+  .lab output{color:var(--ink);font-weight:600;white-space:nowrap;margin-left:6px;}
+  input[type=range]{width:100%;accent-color:var(--topic);min-height:28px;}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;}
+  .seg button{font:12.5px var(--font-mono);padding:8px 11px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:var(--topic);border-color:var(--topic);color:var(--panel);}
+  .seg button:disabled{opacity:.45;cursor:default;}
+  .seg.tabs{gap:0;flex-wrap:nowrap;}
+  .seg.tabs button{white-space:nowrap;border-radius:0;margin-left:-1px;}
+  .seg.tabs button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  .seg.tabs button:last-child{border-radius:0 8px 8px 0;}
+  .cgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;}
+  .rowlab{font:11.5px var(--font-mono);color:var(--ink-faint);}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;}
+  .stat{border:1px solid var(--panel-border);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;justify-content:space-between;}
+  .stat small{display:block;font:10.5px var(--font-mono);color:var(--ink-faint);}
+  .stat strong{font:600 15px var(--font-mono);color:var(--ink);white-space:nowrap;}
+  .stat.hi strong{color:var(--topic);}
+  .note{font-size:15px;line-height:1.5;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--bg);min-height:4.6em;}
+  .note b{color:var(--topic);}
+
+  details.working summary{cursor:pointer;font:600 13px var(--font-mono);color:var(--topic);min-height:44px;display:flex;align-items:center;}
+  .eq{font-family:var(--font-mono);font-size:14px;line-height:1.75;padding:8px 12px;border-left:3px solid var(--topic);background:var(--topic-soft);border-radius:6px;color:var(--ink);}
+  .eq b{color:var(--topic);}
+  .eq + .eq{margin-top:8px;}
+  .eqnote{font-size:13.5px;color:var(--ink-soft);margin-top:8px;}
+  .eqg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.45em;row-gap:.2em;align-items:center}
+  .eqg-l{justify-self:end;text-align:right}
+  .eqg-m{justify-self:center}
+  .eqg-r{justify-self:start;min-width:0}
+  .eqg-full{grid-column:1/-1}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25;}
+  .frac>span{padding:0 .25em;white-space:nowrap;}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor;}
+  @media (max-width:560px){ .stage{padding:12px;} .view{max-height:none;} .eq{font-size:12px;padding:6px 8px;} .note{font-size:14px;} }
+
+  /* ===== Experiment kit (tools/experiment-kit/kit.css) ===== */
+  .exp-btns{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;}
+  .view.dragging,.view.dragging *{cursor:grabbing;}
+  .grab{cursor:grab;}
+  .view:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+  .rtable{width:100%;border-collapse:collapse;font:12.5px var(--font-mono);}
+  .rtable th{position:sticky;top:0;background:var(--panel);font-weight:600;font-size:11px;color:var(--ink-faint);text-align:right;padding:4px 6px;border-bottom:1px solid var(--panel-border);}
+  .rtable td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--panel-border);color:var(--ink);}
+  .rtable tr.new td{background:var(--cs, var(--accent-soft));}
+  .rtable-wrap{max-height:150px;overflow:auto;border:1px solid var(--panel-border);border-radius:8px;}
+  @media (prefers-reduced-motion: no-preference){ .rtable tr.new td{animation:rowin .35s ease-out;} }
+  @keyframes rowin{from{opacity:0}to{opacity:1}}
+  /* ===== end of Experiment kit ===== */
+
+  /* mystery-beaker answer box */
+  .guess{border:1px solid var(--panel-border);border-radius:8px;padding:8px 10px;}
+  .guess-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .guess-row input{width:110px;min-height:44px;font:600 15px var(--font-mono);padding:6px 8px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);}
+  .guess-row .unit{font:13px var(--font-mono);color:var(--ink-soft);}
+  .gfb{font-size:14px;margin-top:6px;min-height:1.4em;}
+  .gfb.ok{color:var(--good);font-weight:600;} .gfb.no{color:var(--bad);font-weight:600;}
+  .seg button sub,.stat sub{font-size:.75em;}
+  .cgrid>[hidden]{display:none!important;}
+
+  details.why summary{cursor:pointer;font:600 13px var(--font-mono);color:var(--topic);min-height:44px;display:flex;align-items:center;}
+  .ymx{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;column-gap:.5em;row-gap:.15em;font-family:var(--font-mono);font-size:14px;}
+  .ymx span{text-align:center;}
+  .ymx .k{color:var(--accent);font-weight:600;}
+  .why p{font-size:13.5px;color:var(--ink);margin-top:8px;}
+
+  /* inside a workout tab (?embed): no page heading, no outer margins */
+  .embed body{background:transparent;}
+  .embed .page{padding:0;max-width:none;display:flow-root;}
+  .embed .home-link,.embed .page-head{display:none;}
+  .embed .view{max-height:460px;}
+  .meas-off{display:none !important;}
+
+  /* Build tab: the meters to put in, and the tab switch */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{display:inline-flex;align-items:center;gap:8px;flex:1 1 auto;min-height:44px;padding:6px 12px;border:1px dashed var(--ink-faint);border-radius:8px;background:var(--panel);color:var(--ink);font:12.5px var(--font-mono);cursor:grab;touch-action:none;user-select:none;}
+  .chip[aria-pressed="true"]{border-style:solid;border-color:var(--topic);background:var(--topic-soft);}
+  .chip-m{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.8px solid var(--ink);font-weight:700;font-size:12px;}
+  .ghost{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--panel);display:grid;place-items:center;font:700 14px var(--font-mono);color:var(--ink);box-shadow:var(--shadow);}
+  .btab{align-self:flex-start;}
+  /* this page */
+  :root{--neg:#2563eb;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--neg:#8ab4ff;} }
+  :root[data-theme="dark"]{--neg:#8ab4ff;}
+  .swhit{cursor:pointer;}
+  #cd-graph,#cd-jump{grid-template-columns:repeat(4,minmax(0,1fr));}
+  #cd-read{grid-template-columns:repeat(5,minmax(0,1fr));}
+  .eq sup{font-size:.8em;}
+</style>
+<style id="choice-kit">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
+.seg.pick{background:var(--bg);box-shadow:inset 0 0 0 1px var(--panel-border);border-radius:8px;}
+.seg.pick.fit{width:fit-content;max-width:100%;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on){background:transparent;border-color:transparent;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode{display:flex;flex-wrap:nowrap;align-self:stretch;flex-grow:1;background:var(--bg);box-shadow:0 0 0 1px var(--panel-border);border-radius:11px;padding:3px;gap:3px;}
+.seg.mode>button:nth-child(n){flex:1 1 0;min-height:38px;margin-left:0;padding:6px 12px;border-radius:8px;white-space:nowrap;font:600 14.5px var(--font-body,inherit);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]){background:transparent;border-color:transparent;color:var(--ink);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode>button:nth-child(n)[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel);}
+/* Choice rows (13 Nov 2026, Alex): in a .cgrid the label sits above its group, each group is only as wide as its
+   buttons, and short groups share a row, as on dc-motor.html. The script wraps each label and its control in a .cgroup. */
+.cgrid.kit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;}
+.cgrid.kit>.cgroup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;}
+/* a row of one group (e.g. Graph under the picture) keeps its label beside it, to save height */
+.cgrid.kit.one>.cgroup{flex-direction:row;align-items:center;gap:10px;}
+.cgrid.kit>.cgroup[hidden]{display:none;}
+.cgrid.kit>.cgroup>.rowlab{font:12.5px var(--font-mono,ui-monospace,monospace);color:var(--ink-soft);}
+.cgrid.kit>.cgroup>.seg{display:flex;flex-wrap:wrap;max-width:100%;}
+.cgrid.kit>.cgroup>.seg>button{flex:0 1 auto;}
+.to-q[hidden]{display:none!important;}
+.to-q:nth-child(n){border-style:dashed;border-color:var(--ink);font-weight:600;}
+</style>
+<script>
+  // Visit counter (GoatCounter: no cookies, no personal data). Skipped when a page is embedded in a workout, so a visit counts once.
+  // pwCountTab(tab, label): counts each workout tab once per visit as a GoatCounter event (path "page#tab"), skipped in frames the same way.
+  (function(){
+    var off = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var seen = {}, queue = [];
+    function send(e){ try { window.goatcounter.count(e); } catch (x) {} }
+    window.pwCountTab = function(tab, label){
+      if (off || !tab || seen[tab]) return;
+      seen[tab] = 1;
+      var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+      var e = { path: page + '#' + tab, title: (label || tab) + ' · ' + document.title, event: true };
+      if (window.goatcounter && window.goatcounter.count) send(e); else queue.push(e);
+    };
+    if (off) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://physics-workout.goatcounter.com/count');
+    s.onload = function(){ var q = queue; queue = []; q.forEach(send); };
+    document.head.appendChild(s);
+  })();
+</script>
+<!-- pw-review -->
+<script>
+  // Draft tags and Alex's reviewer button (tools/review/drafts.py writes this block; edit tools/review/snippet.html, then run drafts.py sync).
+  // A page is Draft while its row in tools/REVIEW.md is not ✅: <meta name="pw-draft"> on the page, data-draft on its list cards.
+  // ?reviewer (once, on any page) turns on reviewer mode in this browser; ?reviewer=off turns it off.
+  (function(){
+    var on = false, embed = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var m = /[?&]reviewer(?:=([^&]*))?/.exec(location.search);
+    on = !!m && m[1] !== 'off';
+    try {
+      if (m) { if (m[1] === 'off') localStorage.removeItem('pw-reviewer'); else localStorage.setItem('pw-reviewer', '1'); }
+      else on = localStorage.getItem('pw-reviewer') === '1';
+    } catch (e) {}
+    var CSS = '.pw-draft{display:inline-block;vertical-align:middle;margin-left:10px;font:600 11.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--bad,#b42318);border:1px dashed currentColor;border-radius:5px;padding:1px 7px;white-space:nowrap}'
+      + '.act-top .pw-draft{margin-left:auto;flex:none}.act-top .pw-draft~.cp-tag,.act-top .pw-draft~.ta-tag{margin-left:0}'
+      + 'a[data-draft]{position:relative}.pw-draft.pw-corner{position:absolute;top:10px;right:10px;margin:0;background:var(--panel,#fff)}'
+      + '.pw-check{display:inline-block;vertical-align:middle;margin-left:8px;font:600 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#1a7f37;border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}'
+      + '.pw-check:hover{background:#116329}.pw-check:focus-visible{outline:2px solid #1a7f37;outline-offset:2px}'
+      + '.pw-reviewer{position:fixed;left:10px;bottom:10px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:#1d2433;color:#fff;border-radius:6px;padding:4px 9px;opacity:.85}'
+      + '.pw-reviewer a{color:#ffc83d}';
+    function tag(){ var t = document.createElement('span'); t.className = 'pw-draft'; t.title = 'Not yet checked'; t.textContent = 'Draft'; return t; }
+    function go(){
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var meta = document.querySelector('meta[name="pw-draft"]'), h1 = document.querySelector('h1');
+      if (meta && h1 && !embed) {
+        h1.appendChild(tag());
+        if (on) {
+          var page = meta.getAttribute('content'), b = document.createElement('a');
+          b.className = 'pw-check'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = '✓ Checked';
+          b.title = 'Opens a GitHub issue. Submit it and the Draft tag goes in a minute or two.';
+          b.href = 'https://github.com/Skati1401/Physics-Workout/issues/new?title=' + encodeURIComponent('Checked: ' + page)
+            + '&body=' + encodeURIComponent('Submit this issue to mark `' + page + '` as checked. The Draft tag goes in a minute or two, and the issue closes itself.');
+          h1.appendChild(b);
+        }
+      }
+      document.querySelectorAll('a[data-draft]').forEach(function(a){
+        if (a.querySelector('.pw-draft')) return;
+        var t = tag(), top = a.querySelector('.act-top');
+        if (top) top.insertBefore(t, top.querySelector('.cp-tag,.ta-tag'));
+        else { t.className += ' pw-corner'; a.appendChild(t); }
+      });
+      // No tag on a unit or theme heading (Alex, 12 Nov 2026): only the pages and their cards.
+      if (on && !embed) {
+        // Carry ?reviewer in every link to another page of the site, so reviewer mode survives
+        // browsers that clear site storage (school Chromebooks) and pages cached from before.
+        var carry = function(a){
+          try {
+            var u = new URL(a.href, location.href);
+            if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || u.searchParams.has('reviewer')) return;
+            u.searchParams.set('reviewer', ''); a.href = u.href.replace('reviewer=', 'reviewer');
+          } catch (e) {}
+        };
+        document.querySelectorAll('a[href]').forEach(carry);
+        ['click', 'auxclick', 'contextmenu'].forEach(function(ev){
+          document.addEventListener(ev, function(e){ var a = e.target.closest && e.target.closest('a[href]'); if (a) carry(a); }, true);
+        });
+        var r = document.createElement('div'); r.className = 'pw-reviewer';
+        r.innerHTML = 'Reviewer mode · <a href="' + location.pathname + '?reviewer=off">turn off</a>';
+        document.body.appendChild(r);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  })();
+</script>
+<!-- /pw-review -->
+<meta name="pw-draft" content="animations/capacitor-discharge.html">
+</head>
+<body>
+<div class="page" id="page">
+  <a class="home-link" href="ial.html">&larr; IAL animations</a>
+  <header class="page-head">
+    <div>
+      <div class="eyebrow" id="cd-eye">Animations &middot; capacitors &middot; IAL CP11</div>
+      <h1>Capacitor Charge and Discharge</h1>
+    </div>
+  </header>
+
+  <section class="card stage">
+    <div>
+      <svg class="view" id="cd-svg" viewBox="0 0 860 360" role="img" aria-label="A d.c. supply, a two-way switch, a resistor and a capacitor on a bench, with a data logger across the capacitor. With the switch at A the capacitor charges from the supply through the resistor; at B it discharges through the resistor. Beside the apparatus are a graph against time and the circuit diagram. Use the Switch buttons, or click the switch in the picture"></svg>
+      <div class="under">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="cd-play" type="button">&#9654; Play</button>
+          <button class="btn" id="cd-reset" type="button">&#8634; Reset</button>
+          <button class="btn" id="cd-slow" type="button" aria-pressed="false">Slow motion</button>
+          <button class="btn" id="cd-exp" type="button" aria-pressed="false" title="Log the p.d. as the capacitor discharges and find the time constant">Experiment</button>
+        </div>
+        <div class="sliders" id="cd-sliders">
+          <div><label class="lab" for="cd-R">Resistor, R<output id="cd-Ro"></output></label><input type="range" id="cd-R" min="0" max="5" step="1" value="5"></div>
+          <div><label class="lab" for="cd-C">Capacitor, C<output id="cd-Co"></output></label><input type="range" id="cd-C" min="0" max="5" step="1" value="2"></div>
+          <div><label class="lab" for="cd-V">Supply p.d., V<sub>0</sub><output id="cd-Vo"></output></label><input type="range" id="cd-V" min="2" max="12" step="1" value="6"></div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="cgrid" id="cd-cgrid">
+        <span class="rowlab" id="cd-swlab">Switch</span>
+        <div class="seg" id="cd-sw"><button type="button" data-v="A" aria-pressed="true">A: charge</button><button type="button" data-v="B" aria-pressed="false">B: discharge</button></div>
+        <span class="rowlab" id="cd-glab">Graph</span>
+        <div class="seg" id="cd-graph"><button type="button" data-v="V" aria-pressed="true">V</button><button type="button" data-v="I" aria-pressed="false">I</button><button type="button" data-v="Q" aria-pressed="false">Q</button><button type="button" data-v="ln" aria-pressed="false">ln V</button></div>
+        <span class="rowlab" id="cd-jlab">Jump to</span>
+        <div class="seg" id="cd-jump"><button type="button" data-v="0" aria-pressed="false">Start</button><button type="button" data-v="1" aria-pressed="false">t = RC</button><button type="button" data-v="2" aria-pressed="false">2RC</button><button type="button" data-v="5" aria-pressed="false">5RC</button></div>
+        <span class="rowlab" id="cd-rlab" hidden>Reading at</span>
+        <div class="seg" id="cd-read" hidden></div>
+      </div>
+      <p class="note" id="cd-note" aria-live="polite"></p>
+      <div class="stats" id="cd-stats"></div>
+      <div class="rtable-wrap" id="cd-tablewrap" hidden><div id="cd-table"></div></div>
+      <details class="working">
+        <summary>Show working</summary>
+        <div class="eq" id="cd-eq1"></div>
+        <div class="eq" id="cd-eq2"></div>
+        <div class="eq" id="cd-eq3"></div>
+        <p class="eqnote" id="cd-eq4"></p>
+      </details>
+      <details class="why">
+        <summary>Why plot ln V against t?</summary>
+        <div class="eq" id="cd-why1">V = V<sub>0</sub>e<sup>&minus;t/RC</sup><br>ln V = ln V<sub>0</sub> + ln e<sup>&minus;t/RC</sup><br>ln V = ln V<sub>0</sub> &minus; <span class="frac"><span>t</span><span>RC</span></span><br>ln V = &minus;<span class="frac"><span>1</span><span>RC</span></span> &times; t + ln V<sub>0</sub></div>
+        <div class="eq"><div class="ymx"><span>ln V</span><span>=</span><span>&minus;<span class="frac"><span>1</span><span>RC</span></span> &times; t</span><span>+</span><span>ln V<sub>0</sub></span><span class="k">y</span><span>=</span><span><b class="k">m</b> &times; x</span><span>+</span><span class="k">c</span></div></div>
+        <p>The p.d. falls exponentially, so a graph of V against t is a curve. Taking logs of both sides and matching to y = mx + c: plot ln V up the side and t along the bottom and you get a straight line. Its <b>gradient is &minus;1 over RC</b> and its <b>y-intercept is ln V<sub>0</sub></b>. A straight line also shows that the fall really is exponential.</p>
+      </details>
+    </div>
+  </section>
+</div>
+<script>
+// Which list this page was opened from: ?level=igcse, ial or ib sets the back link (and, on two-level pages, the starting level).
+var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+(function(){
+  var hl=document.querySelector('.home-link'); if(!hl) return;
+  var lv=PW_LEVEL;
+  if(!lv && /ial\.html/.test(hl.getAttribute('href'))){ try{ if(localStorage.getItem('pw-symbols')==='ib') lv='ib'; }catch(e){} }
+  var L={igcse:['igcse.html','IGCSE animations'],ial:['ial.html','IAL animations'],ib:['ib.html','IB animations']}[lv];
+  if(L){ hl.href=L[0]; hl.innerHTML='&larr; '+L[1]; }
+})();
+(function(){
+  // This page is the one copy of this animation. With ?embed it drops its heading so a workout tab
+  // can show it in a frame, and it tells that page its height.
+  var EMBED = /[?&]embed\b/.test(location.search);
+  if(EMBED){
+    document.documentElement.classList.add('embed');
+    var page = document.getElementById('page');
+    var sendHeight = function(){ try{ parent.postMessage({animHeight: Math.ceil(page.getBoundingClientRect().height)}, '*'); }catch(e){} };
+    if(window.ResizeObserver) new ResizeObserver(sendHeight).observe(page);
+    window.addEventListener('load', sendHeight);
+  }
+  function $(sel){ return document.querySelector(sel); }
+  var SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function sci(x, dp){   // 4.97 × 10⁻¹⁹
+    if(x===0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(x))), m = x/Math.pow(10,e);
+    if(+Math.abs(m).toFixed(dp)>=10){ m/=10; e++; }
+    return sn(m,dp)+' × 10'+String(e).replace(/./g,function(c){ return SUP[c]; });
+  }
+  function sn(x, dp){ var t = Math.abs(x).toFixed(dp); return (x<0 && +t!==0 ? '−' : '')+t; }   // real minus sign
+  function sig(x, n){   // n significant figures, as text, real minus sign
+    if(x===0) return '0';
+    x=+x.toPrecision(n); if(x===0) return '0';
+    var dp = Math.max(0, n-1-Math.floor(Math.log10(Math.abs(x))));
+    return sn(x, dp);
+  }
+  function grp(t){ return String(t).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }   // 12 345
+  function FR(t){
+    return String(t).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+  }
+  // Each line of a working readout becomes left | = | right, so the = signs sit under each other.
+  function alignEquals(el){
+    if(el.querySelector('.eqg')) return;
+    var rows = el.innerHTML.split(/<br\s*\/?>/i).map(function(line){
+      var i = line.indexOf(' = ');
+      if(i<0) return '<span class="eqg-full">'+line+'</span>';
+      return '<span class="eqg-l">'+line.slice(0,i)+'</span><span class="eqg-m">=</span><span class="eqg-r">'+line.slice(i+3)+'</span>';
+    });
+    el.innerHTML = '<div class="eqg">'+rows.join('')+'</div>';
+  }
+  function watchEquals(el){ alignEquals(el); new MutationObserver(function(){ alignEquals(el); }).observe(el, {childList:true}); }
+  // a row of choice buttons that behaves like a radio group
+  function segGroup(el, onPick){
+    el.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b||b.disabled) return; pick(b.dataset.v); onPick(b.dataset.v); });
+    function pick(v){ Array.prototype.forEach.call(el.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x.dataset.v===v)); }); }
+    function value(){ var b=el.querySelector('[aria-pressed="true"]'); return b?b.dataset.v:null; }
+    return {pick:pick, value:value};
+  }
+  function pressed(b){ return b.getAttribute('aria-pressed')==='true'; }
+  // ---- solid kit (master: tools/solid-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  function f1(n){ return (+n).toFixed(1); }
+  function pts(list){ return list.map(function(p){ return f1(p[0])+','+f1(p[1]); }).join(' '); }
+  function pl(list,col,w,extra){ return '<polyline points="'+pts(list)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'/>'; }
+  function pg(list,fill,extra){ return '<polygon points="'+pts(list)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  function ln(x1,y1,x2,y2,col,w,extra){ return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+col+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'; }
+  function rect(x,y,w,h,fill,extra){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // text in clear space: halo:1 gives it a panel-coloured edge so a line passing behind never cuts a letter
+  function txt(x,y,s,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||12)+'" fill="'+(o.c||'var(--ink-soft)')+'"'+(o.w?' font-weight="'+o.w+'"':'')+(o.halo?' paint-order="stroke" stroke="var(--panel)" stroke-width="4" stroke-linejoin="round"':'')+(o.x||'')+'>'+s+'</text>'; }
+  // a solid block: front face at (x, y), w wide and h tall, going back by (dx, dy). Lit top, plain front, darker side.
+  function box(x,y,w,h,dx,dy,col,o){ o=o||{};
+    return pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],o.top||col)+(o.top?'':pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],'#fff',' opacity=".38"'))+
+      pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],o.side||col)+(o.side?'':pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],'#000',' opacity=".28"'))+
+      rect(x,y,w,h,col); }
+  // a round bar or post: a dark core with a lighter streak along it
+  function tube(x1,y1,x2,y2,w,col,hi){ var L=Math.hypot(x2-x1,y2-y1)||1, nx=-(y2-y1)/L*w*0.22, ny=(x2-x1)/L*w*0.22; if(ny>0){ nx=-nx; ny=-ny; }
+    return ln(x1,y1,x2,y2,col,w,' stroke-linecap="round"')+ln(x1+nx,y1+ny,x2+nx,y2+ny,hi,Math.max(0.8,w*0.3),' stroke-linecap="round"'); }
+  function wrapLines(s,n){ var out=[], cur=''; String(s).split(' ').forEach(function(w){ if(cur && (cur+' '+w).length>n){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); return out; }
+  function onPick(svg, fn){
+    svg.addEventListener('click', function(e){ var t=e.target.closest('.pick'); if(t){ fn(t.getAttribute('data-pick')); } });
+    svg.addEventListener('keydown', function(e){ if(e.key!=='Enter' && e.key!==' ') return; var t=e.target.closest('.pick'); if(t){ e.preventDefault(); fn(t.getAttribute('data-pick')); } });
+  }
+  function setKeepFocus(el, html){ var f=document.activeElement, k=f && el.contains(f) ? f.getAttribute('data-pick') : null; el.innerHTML=html;
+    if(k!==null){ var n=el.querySelector('.pick[data-pick="'+k+'"]'); if(n && n.focus) n.focus(); } }
+  function ell(cx,cy,rx,ry,fill,extra){ return '<ellipse cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // a solid arrow from (x1, y1) to its tip at (x2, y2)
+  function arrow(x1,y1,x2,y2,col,w,extra){ var a=Math.atan2(y2-y1,x2-x1), s=w*2.2, bx=x2-Math.cos(a)*s*1.5, by=y2-Math.sin(a)*s*1.5;
+    return '<g'+(extra||'')+'>'+ln(x1,y1,bx,by,col,w)+'<path d="M'+f1(x2)+','+f1(y2)+' L'+f1(bx-Math.sin(a)*s)+','+f1(by+Math.cos(a)*s)+' L'+f1(bx+Math.sin(a)*s)+','+f1(by-Math.cos(a)*s)+' z" fill="'+col+'"/></g>'; }
+  // an upright cylinder (a can, a beaker of liquid): top ellipse at yt, bottom at yb. o.top fills the top; o.hi adds a streak of light.
+  function cyl(cx,yt,yb,rx,ry,fill,o){ o=o||{};
+    return '<path d="M'+f1(cx-rx)+','+f1(yt)+' L'+f1(cx-rx)+','+f1(yb)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="'+fill+'"'+(o.extra||'')+'/>'+
+      '<path d="M'+f1(cx+rx*0.45)+','+f1(yt)+' L'+f1(cx+rx*0.45)+','+f1(yb+ry*0.85)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="#000" opacity="'+(o.shade==null?0.16:o.shade)+'"/>'+
+      (o.hi?ln(cx-rx*0.62,yt+ry+4,cx-rx*0.62,yb-2,o.hi,Math.max(1.6,rx*0.11),' stroke-linecap="round" opacity="'+(o.hiop||0.7)+'"'):'')+
+      ell(cx,yt,rx,ry,o.top||fill,o.topx||'')+(o.top?'':ell(cx,yt,rx,ry,'#fff',' opacity=".3"')); }
+  // a glass thermometer standing upright: bulb at (x, yb); the scale runs from t0 at y0 up to t1 at y1, and the thread stands at T.
+  // o.step: a tick every so many degrees; o.num: a number every so many; o.side: numbers on the right (1) or the left (-1); o.from: first tick;
+  // o.nobulb: the bulb is out of sight, inside a can or a cube
+  function thermo(x,yb,y0,t0,y1,t1,T,o){ o=o||{};
+    var w=o.w||7, yT=y1-9, sc=(y1-y0)/(t1-t0), yy=function(t){ return y0+(t-t0)*sc; }, side=o.side||1, fs=o.fs||11, g='', t;
+    g+=rect(x-w/2,yT,w,yb-yT,'var(--thermo)',' rx="'+f1(w/2)+'" stroke="var(--ink-faint)" stroke-width="1"');
+    g+=ln(x,yb,x,yy(Math.max(t0-4,Math.min(t1+2,T))),'var(--thread)',w*0.36,' stroke-linecap="round"');
+    if(!o.nobulb) g+='<circle cx="'+f1(x)+'" cy="'+f1(yb)+'" r="'+f1(w*0.9)+'" fill="var(--thread)" stroke="var(--ink-faint)" stroke-width="0.8"/>'+ell(x-w*0.3,yb-w*0.3,w*0.22,w*0.22,'#fff',' opacity=".7"');
+    for(t=(o.from==null?t0:o.from); t<=t1+1e-9; t+=(o.step||10)){ var big=!(Math.round(t)%(o.num||20));
+      g+=ln(x+side*w/2,yy(t),x+side*(w/2+(big?7:4)),yy(t),'var(--ink-soft)',big?1.3:0.9);
+      if(big && !o.nonum) g+=txt(x+side*(w/2+10),yy(t)+fs*0.36,String(Math.round(t)),{a:side>0?'start':'end',fs:fs,c:'var(--ink)'}); }
+    return g; }
+  // a stopwatch showing s (for example 1:37)
+  function stopwatch(x,y,s,k){ k=k||1; var w=78*k, h=40*k;
+    return rect(x+w/2-7*k,y-7*k,14*k,9*k,'var(--steel-sh,#3f4a5e)',' rx="2"')+rect(x,y,w,h,'var(--case,#3f4a5e)',' rx="'+f1(9*k)+'"')+rect(x+2,y+2,w-4,h*0.4,'#fff',' rx="'+f1(8*k)+'" opacity=".12"')+
+      rect(x+7*k,y+8*k,w-14*k,h-16*k,'var(--panel)',' rx="3"')+txt(x+w/2,y+h/2+5.5*k,s,{a:'middle',fs:15*k,c:'var(--ink)',w:600}); }
+  // ---- end of solid kit ----
+  // ---- instrument kit (master: tools/instrument-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  // Bench instruments drawn straight on for pictures of circuits: a digital meter, a supply, leads that hang, current arrows.
+  // It needs the solid kit above (pg, pl, ln, rect, txt, ell). tri and flowMarks are the 3D kit's (dc-motor.html), flowPath is electromagnets.html's.
+  // a solid arrowhead with its tip at (x, y), pointing along ang (degrees, screen)
+  function tri(x,y,ang,size,col,extra){ return '<path d="M0,0 L'+(-size*1.7).toFixed(1)+','+(size*0.8).toFixed(1)+' L'+(-size*1.7).toFixed(1)+','+(-size*0.8).toFixed(1)+' z" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+ang.toFixed(1)+')" fill="'+col+'"'+(extra||'')+'/>'; }
+  // small arrowheads that travel along a wire the way the (conventional) current flows; pts are screen points
+  function flowMarks(pts, phase, gap, size){
+    var g='', d=[], tot=0, i;
+    for(i=1;i<pts.length;i++){ var l=Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]); d.push(l); tot+=l; }
+    for(var s=((phase%gap)+gap)%gap; s<tot; s+=gap){
+      var acc=0; for(i=0;i<d.length;i++){ if(s<=acc+d[i]) break; acc+=d[i]; }
+      if(i>=d.length || d[i]<0.5) continue;
+      var u=(s-acc)/d[i], a=pts[i], b=pts[i+1];
+      g+=tri(a[0]+(b[0]-a[0])*u+0, a[1]+(b[1]-a[1])*u+0, Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI, size, 'var(--cur)', ' stroke="var(--panel)" stroke-width="0.8" stroke-linejoin="round"');
+    }
+    return g;
+  }
+  function pathLen(p){ var t=0; for(var j=1;j<p.length;j++) t+=Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]); return t; }
+  // A path is a list of pieces [points, visible]: the current arrows are drawn on the visible pieces only (not inside a meter or a cell),
+  // in step along the whole path. back turns the current round.
+  function flowPath(pieces, phase, gap, size, back){
+    var g='', list=pieces, acc=0;
+    pieces.forEach(function(p){ p.len=pathLen(p[0]); });
+    if(back) list=pieces.slice().reverse();
+    list.forEach(function(p){ var q=back?p[0].slice().reverse():p[0]; if(p[1]) g+=flowMarks(q, phase-acc, gap, size); acc+=p.len; });
+    return g;
+  }
+  // points along a lead that hangs from a to b: its middle hangs sag below the straight line
+  function hang(a,b,sag,n){ n=n||14; var c=[(a[0]+b[0])/2,(a[1]+b[1])/2+2*sag], out=[];
+    for(var i=0;i<=n;i++){ var t=i/n, u=1-t; out.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0], u*u*a[1]+2*u*t*c[1]+t*t*b[1]]); } return out; }
+  // points along a curved lead from a to b, pulled towards c1 then c2
+  function bez(a,c1,c2,b,n){ n=n||20; var out=[];
+    for(var i=0;i<=n;i++){ var t=i/n, u=1-t, k0=u*u*u, k1=3*u*u*t, k2=3*u*t*t, k3=t*t*t; out.push([k0*a[0]+k1*c1[0]+k2*c2[0]+k3*b[0], k0*a[1]+k1*c1[1]+k2*c2[1]+k3*b[1]]); } return out; }
+  // an insulated lead with a streak of light along it
+  function lead(list,col,w){ w=w||3.4; return pl(list,col||'var(--lead)',w)+pl(list.map(function(q){ return [q[0]-0.5,q[1]-0.8]; }),'var(--lead-hi)',Math.max(0.9,w*0.3),' opacity=".85"'); }
+  // a bare metal wire or rod with a streak of light
+  function rod(list,col,hi,w){ return pl(list,col,w)+pl(list.map(function(q){ return [q[0]-0.3,q[1]-w*0.22]; }),hi,Math.max(0.7,w*0.3),' opacity=".9"'); }
+  // the soft shadow an object throws on the bench: under its base, which runs from x to x + w at height y
+  function shadow(x,y,w,h){ return ell(x+w/2+5,y+1,w/2+7,h||4.5,'#000',' opacity=".09"'); }
+  // a terminal: a brass stud, or a coloured socket
+  function stud(x,y,col){ return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="3.6" fill="'+(col||'var(--brass)')+'" stroke="var(--case-s)" stroke-width="0.8"/><circle cx="'+f1(x-0.9)+'" cy="'+f1(y-1)+'" r="1.1" fill="#fff" opacity=".6"/>'; }
+  // the case of an instrument that faces you: a front, a lit top and a darker right-hand side
+  function icase(x,t,w,h,o){ o=o||{}; var ex=10, ey=-9;
+    return pg([[x+3,t+6],[x+3+ex,t+ey],[x+w+ex,t+ey],[x+w-3,t+6]],o.top||'var(--case-t)')+
+      pg([[x+w-6,t+3],[x+w+ex,t+ey],[x+w+ex,t+h+ey-4],[x+w-6,t+h-3]],o.side||'var(--case-s)')+
+      rect(x,t,w,h,o.front||'var(--case-f)',' rx="7" stroke="'+(o.side||'var(--case-s)')+'" stroke-width="1.2"'); }
+  // A digital meter with a terminal on each side. M = {cx, top, w, h}. dmmGeom gives where the leads plug in (l and r).
+  // o.text is the reading on the display and o.unit comes after it; o.letter is printed on the case (A, V, μA); o.tl and o.tr colour the terminals.
+  // M.posts = [x1, x2] puts the two terminals on top of the case instead, at those x positions (a supply that stands under what it feeds).
+  function dmmGeom(M){ var x=M.cx-M.w/2, y=M.top+M.h*0.7;
+    return M.posts ? {l:[M.posts[0],M.top-14], r:[M.posts[1],M.top-14], x:x, base:M.top+M.h} : {l:[x-10,y], r:[x+M.w+13,y-3], x:x, base:M.top+M.h}; }
+  function dmm(M,o){ o=o||{}; var x=M.cx-M.w/2, t=M.top, w=M.w, h=M.h, T=dmmGeom(M), lh=Math.round(h*0.42), g='';
+    g+=shadow(x,t+h,w);
+    if(M.posts){ g+=icase(x,t,w,h,o); [[T.l,o.tl||'var(--plug-r)'],[T.r,o.tr||'var(--plug-k)']].forEach(function(e){
+      g+=rect(e[0][0]-4.5,e[0][1],9,11,e[1],' rx="2"')+ell(e[0][0],e[0][1],4.5,2.2,'var(--case-t)'); }); }
+    else g+=rect(T.l[0],T.l[1]-4,13,8,o.tl||'var(--plug-r)',' rx="2"')+icase(x,t,w,h,o)+rect(x+w+1,T.r[1]-4,12,8,o.tr||'var(--plug-k)',' rx="2"');
+    g+=rect(x+6,t+8,w-12,lh,'var(--lcd)',' rx="3" stroke="var(--case-s)" stroke-width="1"');
+    var ufs=String(o.unit||'').length>1?11:12, ux=x+w-10, uw=o.unit?(String(o.unit).length*ufs*0.62+3):0, by=t+8+lh/2+(o.fs||16)*0.36;
+    g+=txt(ux-uw,by,o.text==null?'':o.text,{a:'end',fs:o.fs||16,w:600,c:'var(--lcd-ink)'});
+    if(o.unit) g+=txt(ux,by,o.unit,{a:'end',fs:ufs,w:600,c:'var(--lcd-ink)'});
+    g+='<circle cx="'+f1(x+w-18)+'" cy="'+f1(t+h-(h-lh-8)/2-1)+'" r="'+f1(Math.min(9,(h-lh-14)/2))+'" fill="var(--case-s)" stroke="var(--case-t)" stroke-width="1.2"/>'+
+      ln(x+w-18,t+h-(h-lh-8)/2-1,x+w-18,t+h-(h-lh-8)/2-1-Math.min(8,(h-lh-16)/2),'var(--case-t)',1.6,' stroke-linecap="round"');
+    if(o.letter) g+=txt(x+11,t+h-(h-lh-8)/2+5,o.letter,{fs:15,w:700,c:'#fff'});
+    return g; }
+  // the picture is wide on a laptop (apparatus, then the graph and the exam diagram beside it) and tall on a phone (those go underneath)
+  function sizeView(svg, wide, tall){
+    var w=svg.getBoundingClientRect().width, t=w>0 && w<520, L=t?tall:wide, vb='0 0 '+L.VW+' '+L.VH;
+    if(svg.getAttribute('viewBox')!==vb){ svg.setAttribute('viewBox',vb); svg.classList.toggle('tall',t); }
+    return L;
+  }
+  // ---- end of instrument kit ----
+  // A small seeded random number generator (mulberry32), so the same setup gives the same readings.
+  function rng(seed){ var a = seed>>>0; return function(){ a=(a+0x6D2B79F5)>>>0; var t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+  // Least-squares straight line through points [[x,y],…]: {m, c}
+  function fitLine(p){
+    var n=p.length, sx=0, sy=0, sxx=0, sxy=0;
+    p.forEach(function(q){ sx+=q[0]; sy+=q[1]; sxx+=q[0]*q[0]; sxy+=q[0]*q[1]; });
+    var d=n*sxx-sx*sx; if(n<2 || d===0) return null;
+    var m=(n*sxy-sx*sy)/d; return {m:m, c:(sy-m*sx)/n};
+  }
+
+/* ================= Experiment kit (copy this block into an animation page's <script>) =================
+   The reusable parts of an animation's Experiment mode, taken from animations/hookes-law.html:
+   - expRun():     the run itself: step the independent variable up one interval at a time, then
+                   (optionally) back down again, measuring at every step
+   - expReading(): a reading with a small, fixed pattern of reading error, rounded to the instrument's
+                   resolution, that never goes the wrong way
+   - expTable():   the results table (sticky header, newest row highlighted, a column per run)
+   - expCross(), expRing(), expKey(): SVG marks for plotted readings (× first run, ○ return run)
+   The page keeps its own picture, physics, graph axes and notes. See tools/experiment-kit/README.md.
+   Plain ES5 so it can sit inside any animation page's IIFE. */
+
+// A fixed pattern of reading errors, in units of the instrument's resolution. Fixed (not random) so a
+// teacher sees the same results as the class, and a re-run gives the same table.
+var EXP_ERR = [0, 1, -1, 0, 2, -1, 1, -2, 0, 1, -1, 0, 1, -1, 2, 0, -1, 1, 0, -2, 1];
+function expErr(i){ return EXP_ERR[((i % EXP_ERR.length) + EXP_ERR.length) % EXP_ERR.length]; }
+
+// What the student reads off the instrument.
+//   trueVal  the value the physics gives at this step
+//   prevVal  the reading taken at the step before (or the start value)
+//   res      the instrument's resolution (0.1 cm ruler, 0.05 mm vernier, 0.01 A ammeter, 1° protractor)
+//   i        the step number (picks the error from the pattern)
+//   scale    how big the error is, in resolutions (default 1; 0.5 for a fine instrument)
+// The error is never more than a quarter of the change since the last reading, so a reading never
+// goes the wrong way (an extension never falls as the load rises, a current never drops as V rises).
+function expReading(trueVal, prevVal, res, i, scale){
+  var gap = Math.abs(trueVal - prevVal);
+  var err = i > 0 ? expErr(i) * Math.min(res * (scale == null ? 1 : scale), gap / 4) : 0;
+  var r = Math.round((trueVal + err) / res) * res;
+  var dp = Math.max(0, Math.ceil(-Math.log10(res) - 1e-9));
+  return +r.toFixed(dp);
+}
+
+// The run. cfg = {
+//   start: 0,                 value of the independent variable before the first step
+//   max: 10,                  last value of the first run (the run stops there)
+//   step: 1,                  the interval (the page can change it with setStep, which resets the run)
+//   reverse: true,            allow a return run (unloading, turning the voltage back down)
+//   measure: function(v, phase, prevReading){ return reading },   phase is 'up' or 'down'
+//   onChange: function(run, what){}  what is 'up', 'down' or 'reset'
+// }
+// run.up and run.down are arrays of {v, r}. run.phase is 'up' until the first step back, then 'down'.
+function expRun(cfg){
+  var run = { up: [], down: [], phase: 'up', value: cfg.start || 0, peak: cfg.start || 0, step: cfg.step || 1 };
+  var r6 = function(x){ return Math.round(x * 1e6) / 1e6; };
+  run.upDone = function(){ return run.phase === 'down' || run.peak >= cfg.max - 1e-9; };
+  run.downDone = function(){ return run.phase === 'down' && run.value <= (cfg.start || 0) + 1e-9; };
+  run.last = function(){ var a = run.phase === 'down' && run.down.length ? run.down : run.up; return a[a.length - 1] || null; };
+  run.stepUp = function(){
+    if(run.phase !== 'up' || run.upDone()) return false;
+    var prev = run.up.length ? run.up[run.up.length - 1].r : null;
+    var v = r6(Math.min(cfg.max, run.value + run.step));
+    run.value = run.peak = v;
+    run.up.push({ v: v, r: cfg.measure(v, 'up', prev) });
+    if(cfg.onChange) cfg.onChange(run, 'up');
+    return true;
+  };
+  run.stepDown = function(){
+    if(!cfg.reverse || run.value <= (cfg.start || 0) + 1e-9 || !run.up.length) return false;
+    run.phase = 'down';
+    var prev = run.down.length ? run.down[run.down.length - 1].r : run.up[run.up.length - 1].r;
+    var v = r6(Math.max(cfg.start || 0, run.value - run.step));
+    run.value = v;
+    run.down.push({ v: v, r: cfg.measure(v, 'down', prev) });
+    if(cfg.onChange) cfg.onChange(run, 'down');
+    return true;
+  };
+  run.reset = function(){ run.up = []; run.down = []; run.phase = 'up'; run.value = run.peak = cfg.start || 0; if(cfg.onChange) cfg.onChange(run, 'reset'); };
+  run.setStep = function(s){ run.step = s; run.reset(); };
+  return run;
+}
+
+// The results table. cols = [{label:'Load (N)', key:'v', dp:0}, {label:'Extension loading (cm)', key:'up', dp:1}, ...]
+// rows = [{v:1, up:1.6, down:''}, ...]. newKey/newV highlight the reading just taken (fades in).
+// Wrap it in .rtable-wrap so a long table scrolls under its sticky header.
+function expTable(el, cols, rows, newV){
+  var fmt = function(x, dp){ return (x === '' || x == null) ? '' : (+x).toFixed(dp || 0); };
+  var h = '<table class="rtable"><thead><tr>' + cols.map(function(c){ return '<th>' + c.label + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function(row){
+    h += '<tr' + (newV != null && row.v === newV ? ' class="new"' : '') + '>' + cols.map(function(c){ return '<td>' + fmt(row[c.key], c.dp) + '</td>'; }).join('') + '</tr>';
+  });
+  el.innerHTML = h + '</tbody></table>';
+}
+
+// Plotted readings, as SVG strings. Size 5 suits a 300px-wide graph.
+function expCross(cx, cy, s){ s = s || 5; return '<path d="M' + (cx - s) + ',' + (cy - s) + ' L' + (cx + s) + ',' + (cy + s) + ' M' + (cx + s) + ',' + (cy - s) + ' L' + (cx - s) + ',' + (cy + s) + '" stroke="var(--ink)" stroke-width="2"/>'; }
+function expRing(cx, cy, r){ return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r || 4.5) + '" fill="none" stroke="var(--accent)" stroke-width="2"/>'; }
+// A two-line key in the bottom-right corner of a graph: expKey(rightX, bottomY, 'loading', 'unloading')
+function expKey(x, y, upLabel, downLabel){
+  return '<text x="' + x + '" y="' + (y - 14) + '" text-anchor="end" font-size="10.5" fill="var(--ink)">× ' + upLabel + '</text>' +
+         '<text x="' + x + '" y="' + y + '" text-anchor="end" font-size="10.5" fill="var(--accent)">○ ' + downLabel + '</text>';
+}
+/* ================= end of Experiment kit ================= */
+
+  // ---- circuit helpers (master: tools/circuit-helpers/kit.js; copied by tools/kits.py, do not edit here) ----
+  function wire(pts, col, w){ return '<polyline points="'+pts.map(function(p){ return f1(p[0])+','+f1(p[1]); }).join(' ')+'" fill="none" stroke="'+(col||'var(--ink)')+'" stroke-width="'+(w||1.8)+'" stroke-linejoin="round"/>'; }
+  function jdot(x,y){ return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="2.8" fill="var(--ink)"/>'; }
+  // a cell: long thin plate (+) on the left, short thick plate (−) on the right; wires meet the plates at x−4 and x+4
+  function cellH(x,y,flip){
+    var a=flip?x+4:x-4, b=flip?x-4:x+4;
+    return ln(a,y-15,a,y+15,'var(--ink)',1.8)+ln(b,y-8,b,y+8,'var(--ink)',4.5);
+  }
+  function cellV(x,y){ return ln(x-15,y-4,x+15,y-4,'var(--ink)',1.8)+ln(x-8,y+4,x+8,y+4,'var(--ink)',4.5); }   // + at the top
+  function resH(x,y,w,h,fill){ w=w||44; h=h||16; return '<rect x="'+f1(x-w/2)+'" y="'+f1(y-h/2)+'" width="'+w+'" height="'+h+'" fill="'+(fill||'var(--panel)')+'" stroke="var(--ink)" stroke-width="1.8"/>'; }
+  function resV(x,y,w,h,fill){ w=w||16; h=h||44; return '<rect x="'+f1(x-w/2)+'" y="'+f1(y-h/2)+'" width="'+w+'" height="'+h+'" fill="'+(fill||'var(--panel)')+'" stroke="var(--ink)" stroke-width="1.8"/>'; }
+  function meter(cx,cy,l,hi){ return '<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="13" fill="var(--panel)" stroke="'+(hi?'var(--topic)':'var(--ink)')+'" stroke-width="'+(hi?2.4:1.8)+'"/>'+txt(cx,cy+4.5,l,{a:'middle',fs:13,w:600,c:'var(--ink)'}); }
+  function lampH(x,y,glow){
+    var g='';
+    if(glow>0.02) g+='<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(13+12*glow)+'" fill="#facc15" opacity="'+(0.15+0.45*glow).toFixed(2)+'"/>';
+    return g+'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="12" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/>'+ln(x-8.5,y-8.5,x+8.5,y+8.5,'var(--ink)',1.6)+ln(x-8.5,y+8.5,x+8.5,y-8.5,'var(--ink)',1.6);
+  }
+  function diodeH(x,y){   // conducts left to right
+    return '<path d="M'+f1(x-9)+','+f1(y-10)+' L'+f1(x+9)+','+f1(y)+' L'+f1(x-9)+','+f1(y+10)+' Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/>'+ln(x+9,y-11,x+9,y+11,'var(--ink)',2.2);
+  }
+  function ldrV(x,y){   // resistor in a circle with two arrows coming in
+    return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="26" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>'+resV(x,y,14,36)+
+      '<path d="M'+f1(x-44)+','+f1(y-30)+' L'+f1(x-24)+','+f1(y-14)+' M'+f1(x-46)+','+f1(y-16)+' L'+f1(x-26)+','+f1(y)+'" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah-ink)"/>';
+  }
+  function thermV(x,y){ return resV(x,y)+'<path d="M'+f1(x-20)+','+f1(y+20)+' H'+f1(x-14)+' L'+f1(x+14)+','+f1(y-18)+'" fill="none" stroke="var(--ink)" stroke-width="1.5"/>'; }
+  function switchH(x,y,open){   // contacts at x−14 and x+14
+    return '<circle cx="'+f1(x-14)+'" cy="'+f1(y)+'" r="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="'+f1(x+14)+'" cy="'+f1(y)+'" r="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>'+
+      (open ? ln(x-12,y-1,x+11,y-14,'var(--ink)',1.8) : ln(x-12,y-1,x+12,y-2,'var(--ink)',1.8));
+  }
+  function arrowDefs(){
+    return '<defs><marker id="ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>'+
+      '<marker id="ah-top" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--topic)"/></marker></defs>';
+  }
+  // Current shown as dots moving along a path: the dots keep their spacing, so the number passing a
+  // point each second is proportional to the current (more dots per second in a bigger current).
+  function pointAt(pts, s){
+    for(var i=1;i<pts.length;i++){
+      var d=Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]);
+      if(s<=d || i===pts.length-1){ var t=d?Math.min(1,s/d):0; return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t]; }
+      s-=d;
+    }
+    return pts[0];
+  }
+  function flow(pts, dist, spacing, col){
+    // dist: how far the charge has moved along this path (grows with I × time); negative runs backwards
+    spacing=spacing||18; var L=pathLen(pts), g='';
+    if(L<1) return '';
+    var off=((dist%spacing)+spacing)%spacing;
+    for(var s=off; s<L; s+=spacing){ var p=pointAt(pts,s); g+='<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="2.6" fill="'+(col||'var(--cur)')+'"/>'; }
+    return g;
+  }
+  // Pointer position in the SVG's own units
+  function svgPoint(svg, e){ var p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+  // Drag something in the picture: o.hit(q) says whether the press grabbed it, o.move(q) moves it, o.ok() allows it now.
+  function svgDrag(svg, o){
+    var on=false, ctm=null;
+    svg.addEventListener('pointerdown', function(e){
+      if(o.ok && !o.ok()) return;
+      var q=svgPoint(svg,e); if(!o.hit(q)) return;
+      on=true; ctm=svg.getScreenCTM().inverse();   // freeze the scale while dragging
+      svg.setPointerCapture(e.pointerId); svg.classList.add('dragging'); e.preventDefault();
+      if(o.start) o.start(q);
+    });
+    svg.addEventListener('pointermove', function(e){ if(!on) return; var p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; o.move(p.matrixTransform(ctm)); });
+    function end(){ if(!on) return; on=false; svg.classList.remove('dragging'); if(o.end) o.end(); }
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  }
+  // Graph axes. G = {x,y,w,h} in SVG units; a = {x0,x1,xs,y0,y1,ys,xl,yl,dpx,dpy,lx,ly}
+  function gx(G,a,v){ return G.x+(v-a.x0)/(a.x1-a.x0)*G.w; }
+  function gy(G,a,v){ return G.y+G.h-(v-a.y0)/(a.y1-a.y0)*G.h; }
+  function axes(G,a){
+    var g='', v, i;
+    for(v=a.x0, i=0; v<=a.x1+1e-9; v+=a.xs, i++){ var X=gx(G,a,v); g+=ln(X,G.y,X,G.y+G.h,'var(--panel-border)',1); if(!a.lx || i%a.lx===0) g+=txt(X, G.y+G.h+17, sn(v,a.dpx||0), {a:'middle',fs:11,c:'var(--ink-faint)'}); }
+    for(v=a.y0, i=0; v<=a.y1+1e-9; v+=a.ys, i++){ var Y=gy(G,a,v); g+=ln(G.x,Y,G.x+G.w,Y,'var(--panel-border)',1); if(!a.ly || i%a.ly===0) g+=txt(G.x-6, Y+3.5, sn(v,a.dpy||0), {a:'end',fs:11,c:'var(--ink-faint)'}); }
+    var X0 = a.x0<0 && a.x1>0 ? gx(G,a,0) : G.x, Y0 = a.y0<0 && a.y1>0 ? gy(G,a,0) : G.y+G.h;
+    g+=ln(X0,G.y,X0,G.y+G.h,'var(--ink-soft)',2)+ln(G.x,Y0,G.x+G.w,Y0,'var(--ink-soft)',2);
+    g+=txt(G.x, G.y-9, a.yl, {fs:12})+txt(G.x+G.w/2, G.y+G.h+33, a.xl, {a:'middle',fs:12});
+    return g;
+  }
+  function inBox(a,u,v){ return u>=a.x0-1e-9 && u<=a.x1+1e-9 && v>=a.y0-1e-9 && v<=a.y1+1e-9; }
+  function curve(G,a,fn,u0,u1,col,dash,n){
+    var pts=[]; n=n||160;
+    for(var k=0;k<=n;k++){ var u=u0+(u1-u0)*k/n, w=fn(u); if(isFinite(w) && inBox(a,u,w)) pts.push(f1(gx(G,a,u))+','+f1(gy(G,a,w))); }
+    return pts.length>1 ? '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+(dash?1.8:2.4)+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>' : '';
+  }
+  function pdot(G,a,u,v,col){ return inBox(a,u,v) ? '<circle cx="'+f1(gx(G,a,u))+'" cy="'+f1(gy(G,a,v))+'" r="5" fill="'+(col||'var(--topic)')+'" stroke="var(--panel)" stroke-width="2"/>' : ''; }
+  // A tidy axis: max and step for a range 0..v, about n steps
+  function niceAxis(v, n){
+    n=n||5; if(v<=0) v=1;
+    var raw=v/n, p=Math.pow(10,Math.floor(Math.log10(raw))), m=raw/p;
+    var st=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;
+    return {max:Math.ceil(v/st-1e-9)*st, step:st, dp:Math.max(0,-Math.floor(Math.log10(st)+1e-9)+(st/p===2.5?1:0))};
+  }
+  function stat(lab, val, hi){ return '<div class="stat'+(hi?' hi':'')+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'; }
+  // The level switch (IGCSE | IAL | IB): opens on the level of the list the page came from
+  function levelGroup(el, onPick){
+    var sg=segGroup(el, onPick);
+    if(PW_LEVEL && el.querySelector('[data-v="'+PW_LEVEL+'"]')) sg.pick(PW_LEVEL);
+    return sg;
+  }
+  // keyboard for a focusable picture that sets one value: arrows, Page Up/Down, Home/End
+  function keySlider(svg, get, set, step0, big0, min, max0, ok){
+    var step, big, max;
+    svg.addEventListener('keydown', function(e){
+      if(ok && !ok()) return;
+      var k=e.key, v=null, x=get(); var F=function(q){ return typeof q==='function'?q():q; }; step=F(step0); big=F(big0); max=F(max0);
+      if(k==='ArrowRight'||k==='ArrowUp') v=x+step; else if(k==='ArrowLeft'||k==='ArrowDown') v=x-step;
+      else if(k==='PageUp') v=x+big; else if(k==='PageDown') v=x-big; else if(k==='Home') v=min; else if(k==='End') v=max;
+      if(v!==null){ set(Math.max(min,Math.min(max,v))); e.preventDefault(); }
+    });
+  }
+  // Play runs the current dots for at most 30 s, then pauses (nothing loops forever)
+  var RUN_MAX=30, runFor=0;
+  // ---- end of circuit helpers ----
+
+  // ===== Capacitor charge and discharge: IAL 102 to 104 and core practical 11 =====
+  // The model: a capacitor C in series with a resistor R. The two-way switch joins the pair to the supply (A: the capacitor
+  // charges towards V0) or to each other (B: it discharges towards 0). Each time the switch moves, a new stretch (a seg) starts
+  // from the p.d. then on the capacitor: V = target + (V at the move − target) e^(−(t − t0)/RC). The picture, the graph, the
+  // readings and the working all come from Vof(). I = (target − V)/R: positive while charging, negative while discharging.
+  // Experiment and ?show=measure: one discharge logged every X.dt seconds, nine readings (MEAS_V at 470 kΩ, 100 μF, 6 V).
+  var MEAS=/[?&]show=measure\b/.test(location.search);
+  var RV=[47,100,150,220,330,470], CV=[22,47,100,220,330,470];      // the resistors (kΩ) and the capacitors (μF) to choose from
+  var BAND={47:[4,7,3],100:[1,0,4],150:[1,5,4],220:[2,2,4],330:[3,3,4],470:[4,7,4]}, BCOL=['#1a1a1a','#7a4a21','#d42a2a','#f08a1c','#f2d21c','#2f9e44','#2563eb','#8e44ad'];
+  var NREAD=9, MEAS_DT=10, MEAS_V=[6.00,4.91,3.99,3.27,2.68,2.17,1.79,1.45,1.18];   // must match CD_V in the practical's content.js
+  var KTRUE=1.05, EXP_E=[0,1,-1,0,1,-1,1,0,-1];     // the capacitor is 5% over its marked value; reading errors in units of 0.01 V
+  var svg=$('#cd-svg'), playBtn=$('#cd-play'), slowBtn=$('#cd-slow'), expBtn=$('#cd-exp'), RIn=$('#cd-R'), CIn=$('#cd-C'), VIn=$('#cd-V');
+  var S={sw:'A', t:0, tmax:1, rate:1, run:null}, running=false, raf=0, last=0, dist=0, lastRun=null;
+  var X={rd:[], done:false, started:false, sel:-1, dt:MEAS_DT};
+  if(MEAS){ RIn.value=5; CIn.value=2; VIn.value=6; }
+  function exp(){ return pressed(expBtn); }
+  function logMode(){ return MEAS || exp(); }
+  function slowOn(){ return pressed(slowBtn); }
+  function Rk(){ return RV[+RIn.value]; }
+  function Cu(){ return CV[+CIn.value]; }
+  function R(){ return Rk()*1e3; }
+  function C(){ return Cu()*1e-6; }
+  function V0(){ return +VIn.value; }
+  function RC(){ return R()*C(); }
+  function fmt3(x){ return Math.abs(x)<0.005 ? '0.00' : sig(x,3); }
+  function tf(t){ return t.toFixed(logMode() ? (X.dt<1?1:0) : (RC()<5?2:1)); }
+
+  // ---- the model
+  function segAt(run,u){ var s=run.segs[0]; for(var i=1;i<run.segs.length;i++) if(run.segs[i].t0<=u+1e-12) s=run.segs[i]; return s; }
+  function Vof(run,u){ var s=segAt(run,u); return s.tg+(s.v0-s.tg)*Math.exp(-(u-s.t0)/(run.R*run.C*run.k)); }
+  function Iof(run,u){ var s=segAt(run,u); return (s.tg-Vof(run,u))/run.R; }
+  function qOf(run,u,q){ var v=Vof(run,u); return q==='V' ? v : q==='I' ? Math.abs(Iof(run,u))*1e6 : q==='Q' ? run.C*v*1e6 : (v>1e-9 ? Math.log(v) : NaN); }
+  function t5(rc){ return niceAxis(5*rc,5).max; }
+  function expDt(){ if(MEAS) return MEAS_DT; var want=RC()/4.7, best=1; [0.2,0.5,1,2,5,10,20,50].forEach(function(d){ if(Math.abs(Math.log(d/want))<Math.abs(Math.log(best/want))) best=d; }); return best; }
+  function stdSetup(){ return Rk()===470 && Cu()===100 && V0()===6; }
+  function expV(k){ if(MEAS || stdSetup()) return MEAS_V[k]; return +(V0()*Math.exp(-k*X.dt/(RC()*KTRUE))+EXP_E[k]*0.01).toFixed(2); }
+  function newRun(){
+    var lg=logMode();
+    if(lg){ S.sw='A'; X.dt=expDt(); }
+    S.t=0; dist=0;
+    S.run={R:R(), C:C(), V0:V0(), k:lg?KTRUE:1, segs:[{t0:0, v0:(lg || S.sw==='B') ? V0() : 0, tg:S.sw==='A' ? V0() : 0}]};
+    S.tmax = lg ? (NREAD-1)*X.dt : t5(Math.max(RC(), lastRun ? lastRun.R*lastRun.C : 0));
+    S.rate = lg ? S.tmax/12 : t5(RC())/10;
+    X.rd=[]; X.done=false; X.started=false; X.sel=-1;
+    if(lg){ tableOut(); if(MEAS) readLock(); }
+  }
+  function keepLast(){ if(S.t>0 && !logMode()) lastRun={R:S.run.R, C:S.run.C, V0:S.run.V0, k:1, segs:S.run.segs.slice(), t:S.t}; }
+  // the switch moves: at the start it only chooses how the run begins; later the capacitor carries on from the p.d. it has
+  function flip(sw){
+    if(logMode() || sw===S.sw) return;
+    if(S.t<=0){ S.sw=sw; newRun(); draw(); return; }
+    if(S.run.segs.length>=8) return;
+    var v=Vof(S.run,S.t); S.sw=sw; S.run.segs.push({t0:S.t, v0:v, tg:sw==='A' ? V0() : 0});
+    if(S.t+5*RC()>S.tmax+1e-9) S.tmax=niceAxis(S.t+5*RC(),5).max;
+    jumpSeg.pick(null); running=true; loop();
+  }
+  function addReading(){ var k=X.rd.length; X.rd.push({t:k*X.dt, V:expV(k)}); X.sel=k; tableOut(k*X.dt); }
+  function fit(){ return X.done && !MEAS ? fitLine(X.rd.map(function(p){ return [p.t, Math.log(p.V)]; })) : null; }
+  function tableOut(newT){
+    if(MEAS) return;
+    expTable($('#cd-table'), [{key:'v',label:'t / s',dp:X.dt<1?1:0},{key:'up',label:'V / V',dp:2},{key:'down',label:'ln (V / V)',dp:2}],
+      X.rd.map(function(p){ return {v:p.t, up:p.V, down:Math.log(p.V)}; }), newT);
+    var w=$('#cd-tablewrap'); if(newT!=null) w.scrollTop=w.scrollHeight;
+  }
+
+  // ---- layout: one wide picture (the apparatus, with the graph and the circuit diagram beside it); tall on a phone, with those two underneath.
+  // The apparatus is drawn in its own 500 × 360 units inside a group (AP); FS is the size of its labels.
+  var LY=null, G, D, BIG, AP={x:0,y:0,k:1}, FS=12.5;
+  function layout(){
+    LY=sizeView(svg,{VW:860,VH:360},{VW:430,VH:MEAS?672:730});
+    if(LY.VW===430){ AP={x:0,y:0,k:0.86}; FS=14; G={x:56,y:356,w:356,h:184}; D={x:45,y:MEAS?548:606,w:340,h:118}; BIG={x:16,y:326,w:398,h:200}; }
+    else { AP={x:0,y:0,k:1}; FS=12.5; G={x:560,y:30,w:284,h:150}; D={x:512,y:238,w:340,h:118}; BIG={x:520,y:14,w:326,h:206}; }
+  }
+  var SUP={cx:74, top:52, w:104, h:66}, LOG={cx:265, top:298, w:150, h:54, posts:[222,308]};
+  var SWP={x:178,y:46,w:104,h:80}, CA=[198,70], CB=[198,108], CP=[262,89], TA=[176,70], TB=[176,108], TP=[285,89];
+  var RL=[339,100], RR=[429,100], PL=[200,226], PR=[330,226], SP=[139,95.2], SN=[12,100];
+  var lA=bez(SP,[158,100],[160,72],TA), lP=hang(TP,RL,7), lR=bez(RR,[472,150],[384,196],[332,224]), lB=bez(TB,[150,150],[196,190],[199,224]);
+  var lS=bez([197,246],[110,270],[4,254],SN,26), s1=bez([204,256],[214,268],[216,274],[222,284],10), s2=bez([326,256],[316,268],[314,274],[308,284],10);
+  function rev(p){ return p.slice().reverse(); }
+  function defs(){ return arrowDefs()+'<defs><marker id="ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>'; }
+  function loggerText(){ var rd=X.sel>=0 ? X.rd[X.sel] : null; return !logMode() ? Vof(S.run,S.t).toFixed(2) : rd ? rd.V.toFixed(2) : X.started ? '– – –' : expV(0).toFixed(2); }
+
+  // ---- the picture: the apparatus as it stands on the bench
+  function switchSVG(){
+    var P=SWP, g='', c=S.sw==='A' ? CA : CB, a=Math.atan2(c[1]-CP[1],c[0]-CP[0]), L=Math.hypot(c[0]-CP[0],c[1]-CP[1]), hx=CP[0]+Math.cos(a)*L*0.5, hy=CP[1]+Math.sin(a)*L*0.5;
+    g+=shadow(P.x,P.y+P.h+5,P.w)+rect(P.x,P.y+5,P.w,P.h,'var(--steel-sh)',' rx="7"')+rect(P.x,P.y,P.w,P.h,'var(--ceramic)',' rx="7" stroke="var(--steel-sh)" stroke-width="1"');
+    [[TA,CA],[TB,CB],[TP,CP]].forEach(function(e){ g+=ln(e[0][0],e[0][1],e[1][0],e[1][1],'var(--brass)',5,' stroke-linecap="round"'); });
+    [CA,CB,CP].forEach(function(q){ g+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="6.5" fill="var(--brass)" stroke="var(--case-s)" stroke-width="0.8"/><circle cx="'+(q[0]-1.5)+'" cy="'+(q[1]-1.5)+'" r="2" fill="var(--brass-hi)"/>'; });
+    g+=rod([CP,c],'var(--steel)','var(--steel-hi)',5)+ln(hx-Math.cos(a)*9,hy-Math.sin(a)*9,hx+Math.cos(a)*9,hy+Math.sin(a)*9,'var(--insul)',9,' stroke-linecap="round"');
+    g+=txt(CA[0]+17,CA[1]-5,'A',{a:'middle',fs:13,w:700,c:'#1d2433'})+txt(CB[0]+17,CB[1]+15,'B',{a:'middle',fs:13,w:700,c:'#1d2433'});
+    g+=stud(TA[0],TA[1])+stud(TB[0],TB[1])+stud(TP[0],TP[1]);
+    g+=txt(P.x+P.w/2,34,'two-way switch',{a:'middle',fs:FS,w:600,c:'var(--ink)'});
+    if(!logMode()){ g+=txt(P.x+P.w/2,147,'click to move',{a:'middle',fs:FS-1,c:'var(--topic)'})+'<rect class="swhit" data-sw="1" x="'+(P.x-4)+'" y="'+(P.y-4)+'" width="'+(P.w+8)+'" height="'+(P.h+14)+'" fill="transparent"/>'; }
+    return g;
+  }
+  function resistorSVG(){
+    var g='', b=BAND[Rk()], i;
+    g+=shadow(332,116,104)+box(332,108,104,8,6,-6,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+    g+=rect(336,84,6,24,'var(--brass)',' rx="1"')+rect(426,84,6,24,'var(--brass)',' rx="1"')+ln(339,88,429,88,'var(--steel-hi)',2.2);
+    g+=rect(360,79,48,18,'#d8c49a',' rx="8" stroke="#8a7446" stroke-width="0.8"');
+    for(i=0;i<3;i++) g+=rect(369+i*8,79.6,4.5,16.8,BCOL[b[i]]);
+    g+=rect(396,79.6,4.5,16.8,'#c9a13b')+rect(364,81.5,40,3.2,'#fff',' rx="1.6" opacity=".45"');
+    g+=stud(RL[0],RL[1])+stud(RR[0],RR[1]);
+    g+=txt(384,62,'resistor, R = '+Rk()+' kΩ',{a:'middle',fs:FS,w:600,c:'var(--ink)'});
+    return g;
+  }
+  function capSVG(){
+    var i=+CIn.value, L=40+7*i, d=26+2*i, cy=236, x0=265-L/2, g='';
+    g+=shadow(190,270,150)+box(190,262,150,8,6,-6,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+    g+=rect(197,222,6,40,'var(--brass)',' rx="1"')+rect(327,222,6,40,'var(--brass)',' rx="1"')+ln(200,cy,330,cy,'var(--steel-hi)',2.2);
+    g+=rect(x0,cy-d/2,L,d,'#27407a',' rx="5" stroke="#16264d" stroke-width="0.8"')+rect(x0+4,cy-d/2+0.5,10,d-1,'#c5cde0');
+    g+=txt(x0+9,cy+4.5,'−',{a:'middle',fs:12,w:700,c:'#1d2433'})+rect(x0+L-9,cy-d/2+0.5,2.2,d-1,'#000',' opacity=".35"');
+    g+=rect(x0+2,cy-d/2+2.5,L-4,d*0.2,'#fff',' rx="2" opacity=".3"')+rect(x0+2,cy+d*0.2,L-4,d*0.26,'#000',' rx="2" opacity=".22"');
+    g+=stud(PL[0],PL[1])+stud(PR[0],PR[1]);
+    g+=txt(214,230,'−',{a:'middle',fs:13,w:700,c:'var(--ink)'})+txt(316,230,'+',{a:'middle',fs:13,w:700,c:'var(--ink)'});
+    g+=txt(350,250,'capacitor',{fs:FS,w:600,c:'var(--ink)'})+txt(350,250+FS+3,(logMode() ? 'marked ' : 'C = ')+Cu()+' μF',{fs:FS,w:600,c:'var(--ink)'});
+    return g;
+  }
+  function scene(){
+    var g='', run=S.run, i=Iof(run,S.t), i0=run.V0/run.R, on=(S.t>0) && Math.abs(i)>0.02*i0;
+    g+=dmm(SUP,{text:V0().toFixed(1), unit:'V', tl:'var(--plug-k)', tr:'var(--plug-r)'})+txt(SUP.cx,36,'d.c. supply',{a:'middle',fs:FS,w:600,c:'var(--ink)'});
+    g+=txt(9,88,'−',{a:'middle',fs:13,w:700,c:'var(--ink)'})+txt(144,84,'+',{a:'middle',fs:13,w:700,c:'var(--ink)'});
+    g+=switchSVG()+resistorSVG()+capSVG();
+    g+=dmm(LOG,{text:loggerText(), unit:'V', letter:'V', tl:'var(--plug-k)', tr:'var(--plug-r)'});
+    g+=txt(360,314,'data logger:',{fs:FS})+txt(360,314+FS+2,'p.d. across',{fs:FS})+txt(360,314+2*(FS+2),'the capacitor',{fs:FS});
+    g+=lead(lA)+lead(lP)+lead(lR)+lead(lB)+lead(lS)+lead(s1,'var(--lead-v)',2.8)+lead(s2,'var(--lead-v)',2.8);
+    g+=tri(48,196,0,4.4,'var(--cur)')+txt(56,200,'current, + to −',{fs:FS-0.5});
+    if(on){
+      g+= i>0 ? flowPath([[lA,1],[[TA,CA,CP,TP],0],[lP,1],[[RL,RR],0],[lR,1],[[PR,PL],0],[lS,1],[[SN,SP],0]], dist, 30, 4.4)
+              : flowPath([[rev(lR),1],[[RR,RL],0],[rev(lP),1],[[TP,CP,CB,TB],0],[lB,1],[[PL,PR],0]], dist, 30, 4.4);
+    }
+    return g;
+  }
+  // ---- the circuit diagram of the same circuit, as an exam draws it, with the charge on the plates
+  function diagram(){
+    var g='', xl=D.x+78, xs=D.x+116, xb=xs-18, xP=D.x+152, xR=D.x+200, xc=D.x+258, xv=D.x+310, yA=D.y+16, yB=D.y+44, yc=D.y+30, y3=D.y+108, ym=D.y+68;
+    var run=S.run, v=Vof(run,S.t), i=Iof(run,S.t), on=(S.t>0) && Math.abs(i)>0.02*run.V0/run.R, c=S.sw==='A' ? [xs,yA] : [xs,yB], n=Math.round(5*v/run.V0), k;
+    g+=txt(D.x,D.y+92,'circuit',{fs:12})+txt(D.x,D.y+106,'diagram',{fs:12});
+    g+=cellV(xl,ym)+wire([[xl,ym-4],[xl,yA],[xs-4,yA]])+wire([[xl,ym+4],[xl,y3],[xc,y3]])+txt(xl-21,ym+5,V0().toFixed(0)+' V',{a:'end',fs:12,w:600,c:'var(--ink)'})+txt(xl-25,ym-10,'+',{a:'middle',fs:12,c:'var(--ink-soft)'});
+    g+=wire([[xs-4,yB],[xb,yB],[xb,y3]])+jdot(xb,y3);
+    g+=ln(xP-3,yc,c[0]+3.5,c[1]+(S.sw==='A'?1:-1),'var(--ink)',2.2,' stroke-linecap="round"');
+    [[xs,yA],[xs,yB],[xP,yc]].forEach(function(q){ g+='<circle cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" r="3.2" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>'; });
+    g+=txt(xs,yA-8,'A',{a:'middle',fs:12,w:600,c:'var(--ink)'})+txt(xs+3,yB+16,'B',{a:'middle',fs:12,w:600,c:'var(--ink)'});
+    g+=wire([[xP+3,yc],[xR-22,yc]])+resH(xR,yc,44,14)+txt(xR,yc-12,'R',{a:'middle',fs:12,w:600,c:'var(--ink)'})+wire([[xR+22,yc],[xc,yc],[xc,ym-4]])+wire([[xc,ym+4],[xc,y3]]);
+    g+=ln(xc-12,ym-4,xc+12,ym-4,'var(--ink)',2.6)+ln(xc-12,ym+4,xc+12,ym+4,'var(--ink)',2.6)+txt(xc+19,ym+4,'C',{a:'middle',fs:12,w:600,c:'var(--ink)'});
+    for(k=0;k<n;k++) g+=txt(xc-19-k*9,ym-5,'+',{a:'middle',fs:12,w:700,c:'var(--hot)'})+txt(xc-19-k*9,ym+13,'−',{a:'middle',fs:12,w:700,c:'var(--neg)'});
+    g+=wire([[xc,yc],[xv,yc],[xv,ym-13]],'var(--ink-soft)',1.5)+wire([[xv,ym+13],[xv,y3],[xc,y3]],'var(--ink-soft)',1.5)+jdot(xc,yc)+jdot(xc,y3)+meter(xv,ym,'V',true);
+    if(on){
+      g+= i>0 ? flowPath([[[[xl,ym-4],[xl,yA],[xs-4,yA]],1],[[[xs,yA],[xP,yc]],0],[[[xP+3,yc],[xR-22,yc]],1],[[[xR-22,yc],[xR+22,yc]],0],[[[xR+22,yc],[xc,yc],[xc,ym-4]],1],[[[xc,ym-4],[xc,ym+4]],0],[[[xc,ym+4],[xc,y3],[xl,y3],[xl,ym+4]],1],[[[xl,ym+4],[xl,ym-4]],0]], dist*0.8, 32, 3.8)
+              : flowPath([[[[xc,ym-4],[xc,yc],[xR+22,yc]],1],[[[xR+22,yc],[xR-22,yc]],0],[[[xR-22,yc],[xP+3,yc]],1],[[[xP,yc],[xs,yB]],0],[[[xs-4,yB],[xb,yB],[xb,y3],[xc,y3],[xc,ym+4]],1],[[[xc,ym+4],[xc,ym-4]],0]], dist*0.8, 32, 3.8);
+    }
+    return g;
+  }
+  // ---- measure mode: the data logger's display drawn large where the graph was. Its values are never written anywhere else.
+  function bigLogger(){
+    var B=BIG, g='', w=290, x=B.x+(B.w-w)/2, y=B.y+36, rd=X.sel>=0 ? X.rd[X.sel] : null;
+    g+=txt(B.x+B.w/2,B.y+16,'Close-up of the data logger',{a:'middle',fs:12.5,w:600,c:'var(--ink)'});
+    g+=shadow(x,y+140,w)+icase(x,y,w,140)+rect(x+14,y+14,w-28,88,'var(--lcd)',' rx="5" stroke="var(--case-s)" stroke-width="1"');
+    g+=txt(x+28,y+46,'time',{fs:13,c:'var(--lcd-ink)'})+txt(x+w-28,y+48,rd ? tf(rd.t)+' s' : '– – –',{a:'end',fs:22,w:600,c:'var(--lcd-ink)'});
+    g+=txt(x+28,y+86,'p.d.',{fs:13,c:'var(--lcd-ink)'})+txt(x+w-28,y+90,loggerText()+' V',{a:'end',fs:30,w:600,c:'var(--lcd-ink)'});
+    g+=txt(x+16,y+126,'readings stored: '+X.rd.length,{fs:12.5,c:'#fff'});
+    return g;
+  }
+  // ---- the graph
+  var gSeg, jumpSeg, swSeg, readSeg;
+  function quant(){ var q=gSeg.value()||'V'; return logMode() && (q==='I' || q==='Q') ? 'V' : q; }
+  function axisSpec(){
+    var q=quant(), lg=logMode(), runs=[S.run].concat(lastRun && !lg ? [lastRun] : []), nx=niceAxis(S.tmax,5), a={x0:0, x1:nx.max, xs:nx.step, dpx:nx.dp, xl:'time, t / s'}, m=0, n;
+    if(q==='ln'){
+      var top=Math.max.apply(null, runs.map(function(r){ return Math.log(r.V0); }));
+      a.y1=Math.ceil(top*2-1e-9)/2; a.ys=0.5; a.dpy=1; a.yl='ln (V / V)';
+      if(lg){ var lo=Math.log(expV(NREAD-1)); a.y0=Math.floor(lo*2+1e-9)/2; if(a.y1-a.y0>2.5){ a.y0=Math.floor(lo+1e-9); a.y1=Math.ceil(top-1e-9); a.ys=1; a.dpy=0; } }
+      else { a.y0=a.y1-5; a.ys=1; a.dpy=(a.y1%1) ? 1 : 0; }
+      return a;
+    }
+    runs.forEach(function(r){ m=Math.max(m, q==='V' ? r.V0 : q==='I' ? r.V0/r.R*1e6 : r.C*r.V0*1e6); });
+    n=niceAxis(m,4); a.y0=0; a.y1=n.max; a.ys=n.step; a.dpy=n.dp;
+    a.yl = q==='V' ? 'p.d. across capacitor, V / V' : q==='I' ? 'current, I / μA' : 'charge on capacitor, Q / μC';
+    return a;
+  }
+  // one time constant after the switch last moved: dashed lines to the axes, RC along the time axis and what the value has become
+  function marker(a,q,run){
+    var rc=run.R*run.C*run.k, g='', i, s, end, tm=0;
+    for(i=run.segs.length-1;i>=0;i--){ s=run.segs[i]; end=i+1<run.segs.length ? run.segs[i+1].t0 : Infinity; tm=s.t0+rc; if(tm<=S.t+1e-9 && tm<end && Math.abs(s.v0-s.tg)>0.02*run.V0) break; }
+    if(i<0) return '';
+    var up=s.tg>s.v0; if(q==='ln' && up) return '';
+    var y=qOf(run,tm,q); if(!isFinite(y) || !inBox(a,tm,y)) return '';
+    var X0=gx(G,a,s.t0), X1=gx(G,a,tm), Y1=gy(G,a,y), yb=G.y+G.h, col='var(--accent)', wide=X1-X0>=26;
+    g+=ln(X1,Y1,X1,yb,col,1.3,' stroke-dasharray="4 3"')+ln(G.x,Y1,X1,Y1,col,1.3,' stroke-dasharray="4 3"');
+    g+=ln(X0+(wide?2:0),yb-9,X1-(wide?2:0),yb-9,col,1.5,wide ? ' marker-start="url(#ah-acc)" marker-end="url(#ah-acc)"' : '')+txt((X0+X1)/2,yb-14,'RC',{a:'middle',fs:12,w:600,c:col,halo:1});
+    var pure=Math.abs(s.v0-(up ? 0 : run.V0))<0.01*run.V0, rising=up && (q==='V' || q==='Q'), lab='';
+    if(pure) lab = q==='ln' ? 'ln V₀ − 1' : rising ? '63% of '+(q==='V' ? 'V₀' : 'CV₀') : '37% of '+(q==='V' ? 'V₀' : q==='I' ? 'I₀' : 'Q₀');
+    if(lab && X1+12+lab.length*7.3<G.x+G.w) g+=txt(X1+7, rising ? Y1+16 : Y1-7, lab, {fs:12,w:600,c:col,halo:1});
+    return g;
+  }
+  function graph(){
+    var a=axisSpec(), g=axes(G,a), q=quant(), run=S.run, f, y;
+    if(logMode()){
+      if(!X.rd.length) g+=txt(G.x+G.w/2,G.y+G.h/2,'readings appear here',{a:'middle',fs:12,c:'var(--ink-faint)'});
+      X.rd.forEach(function(p){ var w=q==='ln' ? Math.log(p.V) : p.V; if(inBox(a,p.t,w)) g+=expCross(+f1(gx(G,a,p.t)),+f1(gy(G,a,w)),4); });
+      f=fit();
+      if(f && q==='ln') g+=curve(G,a,function(u){ return f.m*u+f.c; },0,a.x1,'var(--accent)',true)+txt(G.x+G.w-4,G.y+14,'gradient = '+sig(f.m,3)+' s⁻¹',{a:'end',fs:12,c:'var(--accent)',halo:1});
+      if(f && q!=='ln') g+=curve(G,a,function(u){ return Math.exp(f.m*u+f.c); },0,a.x1,'var(--accent)',true);
+      return g;
+    }
+    if(lastRun) g+=curve(G,a,function(u){ return qOf(lastRun,u,q); },0,Math.min(lastRun.t,a.x1),'var(--ink-faint)',true,220);
+    if(S.t>0) g+=curve(G,a,function(u){ return qOf(run,u,q); },0,S.t,'var(--topic)',false,260)+marker(a,q,run);
+    y=qOf(run,S.t,q); if(isFinite(y)) g+=pdot(G,a,S.t,y);
+    return g;
+  }
+  function draw(){
+    layout();
+    var g=defs()+'<g transform="translate('+AP.x+','+AP.y+') scale('+AP.k+')">'+scene()+'</g>'+(MEAS ? bigLogger() : graph())+diagram();
+    if(running && slowOn()) g+=txt(4,14,'slow motion',{fs:12,c:'var(--accent)'});
+    svg.innerHTML=g;
+    readings();
+  }
+
+  // ---- readings, working, note
+  var cache={};
+  function put(id, html){ if(cache[id]!==html){ cache[id]=html; var el=$(id); el.innerHTML=html; el.hidden=!html; } }
+  function working(){
+    var run=S.run, rc=RC(), s=segAt(run,S.t), tt=S.t-s.t0, v=Vof(run,S.t), i=Math.abs(Iof(run,S.t))*1e6, Rtx=Rk()+' × 10³', Ctx=Cu()+' × 10⁻⁶', f=fit(), e1, e2, e3='', e4;
+    if(logMode()){
+      if(f){
+        var rcf=-1/f.m, cf=rcf/R()*1e6, pc=Math.round(Math.abs(cf/Cu()-1)*100);
+        e1='ln V = ln V<sub>0</sub> − [[t|RC]]<br>gradient = −[[1|RC]]<br>'+sig(f.m,3)+' = −[[1|RC]]<br>RC = [[1|'+sig(-f.m,3)+']]<br>RC = '+sig(rcf,3)+' s';
+        e2='C = [[RC|R]]<br>C = [['+sig(rcf,3)+'|'+Rtx+']]<br>C = '+sig(cf,3)+' × 10⁻⁶ F<br>C = '+sig(cf,3)+' μF';
+        e4='The capacitor is marked '+Cu()+' μF, and the value from the graph is '+pc+'% '+(cf>Cu() ? 'higher' : 'lower')+'. A capacitor’s real capacitance can differ from its marked value: that range is its tolerance.';
+      } else {
+        e1='ln V = ln V<sub>0</sub> − [[t|RC]]<br>gradient = −[[1|RC]]<br>RC = ?'; e2='C = [[RC|R]]<br>C = ?';
+        e4='Log the discharge first: the gradient of ln V against t gives the time constant.';
+      }
+    } else {
+      e1='time constant = RC<br>RC = '+Rtx+' × '+Ctx+'<br>RC = '+sig(rc,3)+' s';
+      if(s.tg>0){   // charging
+        e2='V<sub>R</sub> = V<sub>0</sub> − V<br>V<sub>R</sub> = '+V0().toFixed(2)+' − '+sig(v,4)+'<br>V<sub>R</sub> = '+sig(V0()-v,4)+' V';
+        e3='I = [[V<sub>R</sub>|R]]<br>I = [['+sig(V0()-v,4)+'|'+Rtx+']]<br>I = '+fmt3(i)+' μA<br>Q = CV<br>Q = '+Ctx+' × '+sig(v,4)+'<br>Q = '+fmt3(C()*v*1e6)+' μC';
+        e4='V<sub>R</sub> is the p.d. across the resistor: the supply p.d. is shared between the resistor and the capacitor. One time constant after an uncharged capacitor starts to charge, its p.d. is 63% of the supply p.d. and the current is 37% of its first value.';
+      } else {
+        e2='V = V<sub>0</sub>e<sup>−t/RC</sup><br>V = '+sig(s.v0,3)+' × e<sup>−'+tt.toFixed(rc<5?2:1)+'/'+sig(rc,3)+'</sup><br>V = '+sig(v,4)+' V';
+        e3='I = [[V|R]]<br>I = [['+sig(v,4)+'|'+Rtx+']]<br>I = '+fmt3(i)+' μA<br>Q = CV<br>Q = '+Ctx+' × '+sig(v,4)+'<br>Q = '+fmt3(C()*v*1e6)+' μC';
+        e4='ln V = ln V<sub>0</sub> − [[t|RC]], so a graph of ln V against t is a straight line with gradient −[[1|RC]].'+(s.t0>0 ? ' Here t is the time since the switch moved to B and V<sub>0</sub> is the p.d. at that moment.' : '');
+      }
+    }
+    put('#cd-eq1',FR(e1)); put('#cd-eq2',FR(e2)); put('#cd-eq3',FR(e3)); put('#cd-eq4',FR(e4));
+  }
+  function noteText(){
+    var run=S.run, s=segAt(run,S.t), f=fit(), q=quant(), end=S.t>=S.tmax-1e-9, t='';
+    if(MEAS){
+      return X.done ? 'The data logger has stored nine readings. Choose each time in turn and record the p.d. to 0.01 V. Reset charges the capacitor again.'
+        : X.started ? 'The capacitor is discharging through the resistor, and the data logger is recording the p.d. across it.'
+        : 'The capacitor has been charged from the supply, with the switch at A. Press Start discharge: the switch moves to B and the data logger records the p.d. across the capacitor every '+X.dt+' s.';
+    }
+    if(exp()){
+      if(f) return q==='ln' ? '<b>ln V against t is a straight line</b>, so the p.d. falls exponentially. Its gradient gives the time constant: RC = '+sig(-1/f.m,3)+' s, so C = '+sig(-1/f.m/R()*1e6,3)+' μF (marked '+Cu()+' μF).'
+        : 'The readings lie on a curve that falls more and more slowly. Choose <b>ln V</b> for a straight line: its gradient gives the time constant.';
+      return X.started ? 'The capacitor is discharging through the resistor. The data logger records the p.d. across it every '+X.dt+' s.'
+        : '<b>Experiment.</b> The capacitor has been charged from the supply (switch at A). Press Start discharge: the switch moves to B and the data logger records the p.d. every '+X.dt+' s.';
+    }
+    if(S.t<=0) t = S.sw==='A' ? 'Switch at <b>A</b>: the uncharged capacitor is joined to the supply through the resistor. Press Play to charge it. To start with it charged, move the switch to B first.'
+      : 'Switch at <b>B</b>: the capacitor has been charged to '+V0().toFixed(1)+' V and is joined across the resistor. Press Play to discharge it.';
+    else if(end && s.tg>0) t='The capacitor is charged: its p.d. is almost the supply p.d., so there is almost no p.d. across the resistor and almost no current. Move the switch to B to discharge it.';
+    else if(end) t='The capacitor is discharged: almost no charge is left on it, so its p.d. and the current are almost zero. Move the switch to A to charge it.';
+    else if(s.tg>0) t='<b>Charging.</b> Charge flows on to the capacitor through the resistor. As the p.d. across the capacitor rises, the p.d. across the resistor falls, so the current falls: the capacitor charges more and more slowly.';
+    else t='<b>Discharging.</b> Charge flows off the capacitor, through the resistor the other way. As the charge falls the p.d. falls, so the current falls: V, I and Q each fall to 37% of their value in every time constant RC.';
+    if(S.t>0 && q==='ln' && s.tg>0) t+=' ln V against t is a straight line only for a discharge.';
+    if(lastRun) t+=' Dashed: the last run.';
+    return t;
+  }
+  function readings(){
+    var run=S.run, v=Vof(run,S.t), i=Math.abs(Iof(run,S.t))*1e6, f=fit(), rd=X.sel>=0 ? X.rd[X.sel] : null, lg=logMode();
+    put('#cd-Ro',Rk()+' kΩ'); put('#cd-Co',Cu()+' μF'); put('#cd-Vo',V0().toFixed(1)+' V');
+    swSeg.pick(S.sw);
+    playBtn.innerHTML = running ? '&#10074;&#10074; Pause' : lg && !(X.started && !X.done) ? '&#9654; Start discharge' : '&#9654; Play';
+    if(MEAS){ put('#cd-note',noteText()); return; }
+    put('#cd-stats', lg
+      ? stat('Time, t',tf(S.t)+' s')+stat('P.d. logged, V',rd ? rd.V.toFixed(2)+' V' : '– – –',true)+stat('Time constant, RC',f ? sig(-1/f.m,3)+' s' : '?')+stat('Capacitance, C',f ? sig(-1/f.m/R()*1e6,3)+' μF' : '?')
+      : stat('Time, t',tf(S.t)+' s')+stat('P.d. across C, V',v.toFixed(2)+' V',true)+stat('Current, I',fmt3(i)+' μA')+stat('Charge, Q',fmt3(C()*v*1e6)+' μC'));
+    put('#cd-note',noteText());
+    working();
+  }
+
+  // ---- motion
+  function frame(now){
+    var real=Math.min(0.05,(now-last)/1000)*(slowOn() ? 0.3 : 1); last=now;
+    if(running){
+      S.t+=real*S.rate;
+      if(logMode()){ while(X.rd.length<NREAD && X.rd.length*X.dt<=S.t+1e-9) addReading(); }
+      if(S.t>=S.tmax){ S.t=S.tmax; running=false; if(logMode()){ while(X.rd.length<NREAD) addReading(); X.done=true; if(MEAS){ X.sel=0; S.t=0; readLock(); } } }
+      dist+=150*Math.min(1,Math.abs(Iof(S.run,S.t))/(S.run.V0/S.run.R))*real;
+    }
+    draw();
+    if(running) raf=requestAnimationFrame(frame);
+  }
+  function loop(){ cancelAnimationFrame(raf); last=performance.now(); raf=requestAnimationFrame(frame); }
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+  function play(){
+    if(running){ stop(); draw(); return; }
+    if(logMode()){
+      if(X.done) newRun();
+      if(!X.started){ X.started=true; S.sw='B'; S.run.segs=[{t0:0, v0:V0(), tg:0}]; addReading(); }
+    } else {
+      if(S.t>=S.tmax-1e-9){ keepLast(); newRun(); }
+      jumpSeg.pick(null);
+    }
+    running=true; loop();
+  }
+  function reset(){
+    stop();
+    if(!logMode()){ if(S.t>0) keepLast(); else lastRun=null; }
+    newRun(); jumpSeg.pick(null); draw();
+  }
+  function jumpTo(n){ stop(); if(S.run.segs.length>1 || S.t>S.tmax) newRun(); S.run.segs.length=1; S.t=Math.min(S.tmax, n*RC()); dist=0; draw(); }
+  function readLock(){ Array.prototype.forEach.call($('#cd-read').querySelectorAll('button'), function(b){ b.disabled=!X.done; }); readSeg.pick(X.done ? String(X.sel) : null); }
+  function setExp(on){
+    stop(); expBtn.setAttribute('aria-pressed', String(!!on)); lastRun=null;
+    $('#cd-jlab').hidden=$('#cd-jump').hidden=on; $('#cd-tablewrap').hidden=!on;
+    Array.prototype.forEach.call($('#cd-graph').querySelectorAll('[data-v="I"],[data-v="Q"]'), function(b){ b.disabled=on; });
+    Array.prototype.forEach.call($('#cd-sw').querySelectorAll('button'), function(b){ b.disabled=on; });
+    if(on && (gSeg.value()==='I' || gSeg.value()==='Q')) gSeg.pick('V');
+    if(!on) S.sw='A';
+    newRun(); jumpSeg.pick(null); draw();
+  }
+
+  swSeg=segGroup($('#cd-sw'), function(v){ flip(v); draw(); });
+  gSeg=segGroup($('#cd-graph'), function(){ draw(); });
+  jumpSeg=segGroup($('#cd-jump'), function(v){ jumpTo(+v); });
+  $('#cd-read').innerHTML=MEAS_V.map(function(_,k){ return '<button type="button" data-v="'+k+'" aria-pressed="false" disabled>'+(k*MEAS_DT)+' s</button>'; }).join('');
+  readSeg=segGroup($('#cd-read'), function(v){ X.sel=+v; S.t=X.rd[X.sel].t; draw(); });   // the picture goes back to that moment
+  playBtn.addEventListener('click', play);
+  $('#cd-reset').addEventListener('click', reset);
+  slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!slowOn())); draw(); });
+  expBtn.addEventListener('click', function(){ setExp(!exp()); });
+  [RIn,CIn,VIn].forEach(function(el){ el.addEventListener('input', function(){ stop(); keepLast(); newRun(); jumpSeg.pick(null); draw(); }); });
+  svg.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-sw]')){ flip(S.sw==='A' ? 'B' : 'A'); draw(); } });
+  ['#cd-eq1','#cd-eq2','#cd-eq3','#cd-why1'].forEach(function(q){ watchEquals($(q)); });
+
+  if(MEAS){
+    document.documentElement.classList.add('meas');
+    ['#cd-sliders','#cd-exp','#cd-swlab','#cd-sw','#cd-glab','#cd-graph','#cd-jlab','#cd-jump','#cd-stats','#cd-tablewrap','details.working','details.why'].forEach(function(q){ $(q).classList.add('meas-off'); });
+    $('#cd-rlab').hidden=$('#cd-read').hidden=false;
+  }
+  // a link can choose the graph and the switch: ?graph=V|I|Q|ln, ?sw=B; ?show=exp starts in the Experiment
+  (function(){ var m=location.search.match(/[?&]graph=(V|I|Q|ln)\b/); if(m) gSeg.pick(m[1]); if(/[?&]sw=B\b/.test(location.search)) S.sw='B'; })();
+  newRun();
+  // for a page that frames this one (questions to come): set it up, run it and read it
+  window.CD={ RV:RV, CV:CV, MEAS:MEAS,
+    set:function(o){ o=o||{}; stop(); if(logMode() && !MEAS) setExp(false);
+      if(o.R!=null && RV.indexOf(o.R)>=0) RIn.value=RV.indexOf(o.R); if(o.C!=null && CV.indexOf(o.C)>=0) CIn.value=CV.indexOf(o.C); if(o.V0!=null) VIn.value=o.V0;
+      if(o.sw==='A' || o.sw==='B') S.sw=o.sw; if(o.graph) gSeg.pick(o.graph); lastRun=null; newRun(); if(o.t!=null) S.t=Math.max(0,Math.min(S.tmax,o.t)); jumpSeg.pick(null); draw(); },
+    play:function(){ if(!running) play(); }, pause:function(){ stop(); draw(); }, reset:reset, flip:function(sw){ flip(sw || (S.sw==='A' ? 'B' : 'A')); draw(); },
+    state:function(){ var v=Vof(S.run,S.t); return {R:Rk(), C:Cu(), V0:V0(), RC:RC(), sw:S.sw, t:S.t, tmax:S.tmax, V:v, I:Iof(S.run,S.t), Q:C()*v, running:running, ended:S.t>=S.tmax-1e-9}; } };
+  // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
+     showing it on a projector: they know the physics, so the picture is the main display and the controls are small.
+     teachPage() hides the Explore | Questions switch (the questions are for students, in the workout frame, which is not
+     changed), adds a "Student version with questions" link, puts the note, readings, hint and working behind a Notes
+     button (in a card under the stage), moves the choices into one strip under the picture (or onto it), and makes the
+     picture as big as the window allows with its controls still on screen.
+     o = {
+       svg:    the picture (svg.view),
+       mode:   id of the Explore | Questions switch (leave out on a page that has none),
+       strip:  ids of choice blocks for the strip under the picture, in order (a .cgrid, or a label and its buttons in a div),
+       pic:    ids of choice blocks the picture itself does in layout B,
+       pin:    'tr' | 'tl' | 'br' | 'bl': layout B lays the pic blocks over that corner of the picture;
+               'hide': layout B hides them, as the picture already does that job (e.g. click a bar or a planet),
+       q:      {href, label} for the student version, or null,
+       layout: 'a' | 'b' | 'c' (default 'b'); ?layout= overrides it,
+       trial:  true shows a "Layout A | B | C" picker on the title line (while Alex compares),
+       onLayout: function(L), called after each change of layout
+     }
+     A: all the choices in the strip. B: the pic blocks on the picture (or hidden), the rest in the strip. C: the choices in
+     a narrow column beside the picture. Returns {fit, layout} or null in a frame. */
+  function teachPage(o){
+    if(/[?&]embed\b/.test(location.search) || window.self!==window.top) return null;
+    var $=function(id){ return document.getElementById(id); };
+    var root=document.documentElement, svg=o.svg, stage=svg.closest('.stage'), left=svg.closest('.stage > *');
+    var under=left.querySelector('.under'), side=stage.querySelector('.side'), head=document.querySelector('.page-head');
+    var strip=(o.strip||[]).map($).filter(Boolean), pics=(o.pic||[]).map($).filter(Boolean), L='b';
+    root.classList.add('teach');
+    if(!$('teach-kit-css')){
+      var st=document.createElement('style'); st.id='teach-kit-css';
+      st.textContent=''
+        +'.teach .page{max-width:1900px;padding-block:6px 24px;}'
+        +'.teach .home-link{min-height:32px;margin:0;}'
+        +'.teach .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 16px;margin-bottom:8px;}'
+        +'.teach .page-head .eyebrow{display:none;}'
+        +'.teach .page-head h1{font-size:26px;}'
+        +'.tk-q{font:600 13px var(--font-mono,monospace);color:var(--topic,var(--accent));text-decoration:none;min-height:32px;display:inline-flex;align-items:center;}'
+        +'.tk-q:hover{text-decoration:underline;}'
+        +'.tk-lay{margin-left:auto;display:flex;align-items:center;gap:8px;font:12.5px var(--font-mono,monospace);color:var(--ink-soft);}'
+        +'.tk-lay .seg button{min-height:32px;padding:4px 12px;}'
+        +'.teach .stage{padding:12px;gap:12px 18px;grid-template-columns:minmax(0,1fr);}'
+        +'.teach .view{max-height:none;}'
+        +'.teach .side{display:none;}'
+        +'.teach .under{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:8px;gap:8px 18px;align-items:flex-end;}'
+        +'.teach .under .sliders{flex:1 1 340px;}'
+        // small controls: the picture is the display (Alex, 24 Nov 2026: zoomed in on a projector the full-size buttons were huge)
+        +'.teach .under .btn{min-height:36px;padding:5px 12px;font-size:14.5px;border-radius:8px;}'
+        +'.teach .under .btn-group{gap:6px;}'
+        // bigger text that may take two lines ("No / epicycles"), so a group stays narrow (Alex, 24 Nov 2026)
+        +'.teach .tk-strip .seg button,.teach .tk-strip .jumprow button{min-height:36px;padding:3px 9px;font-size:14.5px;line-height:1.15;white-space:normal;max-width:calc(10ch + 24px);text-align:center;flex:0 0 auto;}'
+        +'.teach .tk-strip .rowlab,.teach .under .lab{font-size:12.5px;margin-bottom:2px;}'
+        +'.teach .under input[type=range]{min-height:20px;}'
+        +'.tk-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;}'
+        +'.tk-strip:empty{display:none;}'
+        +'.tk-strip>*{margin:0;}'
+        +'.tk-pic{position:relative;margin-inline:auto;}'
+        +'.tk-on{position:absolute;display:flex;flex-direction:column;gap:4px;padding:3px;border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,transparent);max-width:calc(100% - 12px);}'
+        +'.tk-on:empty{display:none;}'
+        +'.tk-on.tr{top:6px;right:6px;align-items:flex-end;}.tk-on.tl{top:6px;left:6px;}.tk-on.br{bottom:6px;right:6px;align-items:flex-end;}.tk-on.bl{bottom:6px;left:6px;}'
+        +'.tk-on .rowlab{display:none;}'
+        +'.tk-on .cgrid.kit,.tk-on .cgrid.kit>.cgroup{gap:0;}'
+        +'.tk-on .seg button{min-height:26px;padding:2px 8px;font-size:11.5px;}'
+        +'.tk-on .seg{flex-wrap:wrap;justify-content:flex-end;}'
+        +'.tk-notes{margin-top:12px;padding:14px;}'
+        +'.tk-notes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 18px;align-items:start;}'
+        +'.tk-notes .note{min-height:0;}'
+        +'.lay-c .stage{grid-template-columns:minmax(0,1fr) 250px;}'
+        +'.lay-c .side{display:flex;}'
+        +'@media (max-width:860px){ .lay-c .stage{grid-template-columns:minmax(0,1fr);} }';
+      document.head.appendChild(st);
+    }
+    // the title line: back link, title, student version, layout picker
+    var home=document.querySelector('.home-link'); if(home && head) head.insertBefore(home, head.firstChild);
+    if(o.q && head){ var a=document.createElement('a'); a.className='tk-q'; a.href=o.q.href; a.innerHTML=o.q.label||'Student version with questions &rarr;'; head.appendChild(a); }
+    if(o.mode && $(o.mode)) $(o.mode).hidden=true;   // the Choice kit then hides "Try the questions" too
+    // Notes: everything left in the side column that is not a choice
+    var notes=document.createElement('div'); notes.className='card tk-notes'; notes.hidden=true;
+    var inner=document.createElement('div'); notes.appendChild(inner);
+    Array.prototype.slice.call(side.children).forEach(function(c){ if(c.id!==o.mode && strip.indexOf(c)<0 && pics.indexOf(c)<0) inner.appendChild(c); });
+    stage.parentNode.insertBefore(notes, stage.nextSibling);
+    // Notes goes in the main button row: the one with "Try the questions" if there is one (a page may have a hidden Questions row first)
+    var tq=under.querySelector('.btn-group .to-q'), bg=tq?tq.parentNode:under.querySelector('.btn-group'), nb=document.createElement('button');
+    nb.className='btn'; nb.type='button'; nb.textContent='Notes'; nb.setAttribute('aria-expanded','false');
+    var toq=bg.querySelector('.to-q'); bg.insertBefore(nb, toq||null);
+    nb.addEventListener('click',function(){ notes.hidden=!notes.hidden; nb.setAttribute('aria-expanded',notes.hidden?'false':'true'); if(!notes.hidden) notes.scrollIntoView({block:'nearest'}); });
+    // where the choices go
+    var row=document.createElement('div'); row.className='tk-strip'; under.insertBefore(row, under.firstChild);
+    var wrap=document.createElement('div'); wrap.className='tk-pic'; svg.parentNode.insertBefore(wrap, svg); wrap.appendChild(svg);
+    var on=document.createElement('div'); on.className='tk-on '+(o.pin||'tr'); wrap.appendChild(on);
+    function fit(){
+      svg.style.maxHeight=''; wrap.style.maxWidth='';
+      if(window.innerWidth<=560) return;
+      var r=stage.getBoundingClientRect(), sv=svg.getBoundingClientRect(), rest=r.height-sv.height;
+      if(L==='c') rest=Math.max(0, left.getBoundingClientRect().height-sv.height)+24;
+      var mh=Math.max(260, Math.floor(window.innerHeight-(r.top+window.scrollY)-rest-12));
+      svg.style.maxHeight=mh+'px';
+      // the box round the picture is only as wide as the picture drawn, so anything laid on a corner stays on it
+      var vb=svg.viewBox && svg.viewBox.baseVal;
+      if(vb && vb.height) wrap.style.maxWidth=Math.floor(mh*vb.width/vb.height)+'px';
+    }
+    function layout(x){
+      L=x; root.classList.remove('lay-a','lay-b','lay-c'); root.classList.add('lay-'+x);
+      var hide=x==='b' && o.pin==='hide';
+      if(x==='c'){ strip.concat(pics).forEach(function(e){ side.appendChild(e); }); }
+      else{
+        strip.forEach(function(e){ row.appendChild(e); });
+        pics.forEach(function(e){ (x==='b' && !hide ? on : row).appendChild(e); });
+      }
+      pics.forEach(function(e){ e.style.display=hide?'none':''; });
+      if(lp) Array.prototype.forEach.call(lp.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-l')===x?'true':'false'); });
+      if(o.trial){ try{ var u=new URL(location.href); u.searchParams.set('layout',x); history.replaceState(null,'',u.href); }catch(e){} }
+      if(o.onLayout) o.onLayout(x);
+      fit();
+    }
+    var lp=null;
+    if(o.trial && head){
+      lp=document.createElement('div'); lp.className='tk-lay';
+      lp.innerHTML='<span id="tk-lay-lab">Layout</span><div class="seg pick fit" role="group" aria-labelledby="tk-lay-lab"><button type="button" data-l="a">A</button><button type="button" data-l="b">B</button><button type="button" data-l="c">C</button></div>';
+      head.appendChild(lp);
+      lp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) layout(b.getAttribute('data-l')); });
+    }
+    layout((location.search.match(/[?&]layout=([abc])\b/)||[])[1]||o.layout||'b');
+    window.addEventListener('resize',fit); window.addEventListener('load',fit); setTimeout(fit,0);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if(window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(fit); }).observe(under);
+    return {fit:fit, layout:function(){ return L; }};
+  }
+  // ---- end of teach kit ----
+  if(!MEAS && /[?&]show=exp\b/.test(location.search)) setExp(true);
+  if(!MEAS && !/[?&]embed\b/.test(location.search) && window.self===window.top){
+    document.querySelector('.stage .under').appendChild($('#cd-tablewrap'));   // the Experiment readings stay under the picture, not behind Notes
+    teachPage({svg:svg, strip:['cd-cgrid'], q:null});   // no workout frames this page yet
+  }
+  draw();
+  // redraw when the picture changes between its wide and its tall shape
+  if(window.ResizeObserver) new ResizeObserver(function(){ var w=svg.getBoundingClientRect().width; if(LY && (w>0 && w<520)!==svg.classList.contains('tall')) draw(); }).observe(svg);
+
+})();
+</script>
+<script id="choice-kit-js">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
+   A group of choices with one chosen gets a track round it (class pick); a .to-q button opens the questions from Explore. */
+(function(){
+  function on(b){ return b.getAttribute('aria-pressed')==='true' || b.classList.contains('is-on'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function mark(s){
+    if(!s.classList.contains('pick')){
+      var n=0; Array.prototype.forEach.call(s.children, function(b){ if(b.tagName==='BUTTON' && on(b)) n++; });
+      if(n===1) s.classList.add('pick');
+    }
+    if(s.classList.contains('pick') && !s.hasAttribute('data-fit')){
+      var d=getComputedStyle(s).display;
+      if(d!=='none'){ s.setAttribute('data-fit','1'); if(d.indexOf('flex')>=0) s.classList.add('fit'); }
+    }
+  }
+  each('.seg:not(.tabs):not(.mode):not(.apps)', function(s){
+    mark(s);
+    if(window.MutationObserver) new MutationObserver(function(){ mark(s); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-pressed','class']});
+  });
+  // Choice rows: wrap each .rowlab and the control after it in a .cgroup (label above, groups side by side).
+  // A group is hidden when everything in it is hidden, so pages that hide a row's label and control still work.
+  function shown(e){ return !e.hidden && e.style.display!=='none'; }
+  each('.cgrid:not(.kit)', function(g){
+    var kids=Array.prototype.slice.call(g.children), groups=[];
+    for(var i=0;i<kids.length;i++){
+      var w=document.createElement('div'); w.className='cgroup';
+      g.insertBefore(w, kids[i]); w.appendChild(kids[i]);
+      if(kids[i].classList.contains('rowlab') && kids[i+1]){ w.appendChild(kids[i+1]); i++; }
+      groups.push(w);
+    }
+    g.classList.add('kit'); if(groups.length===1) g.classList.add('one');
+    groups.forEach(function(w){
+      function sync(){ var any=false; Array.prototype.forEach.call(w.children, function(c){ if(shown(c)) any=true; }); w.hidden=!any; }
+      sync();
+      if(window.MutationObserver) Array.prototype.forEach.call(w.children, function(c){ new MutationObserver(sync).observe(c, {attributes:true, attributeFilter:['hidden','style']}); });
+    });
+  });
+  each('.to-q[data-mode]', function(b){
+    var seg=document.getElementById(b.getAttribute('data-mode')); if(!seg) return;
+    var bs=seg.querySelectorAll('button');
+    function sync(){ b.hidden=!on(bs[0]) || !seg.getClientRects().length; }   // hidden too when the page hides its mode switch (e.g. at a level with no questions)
+    b.addEventListener('click', function(){ bs[1].click(); bs[1].focus(); });
+    if(window.MutationObserver) new MutationObserver(sync).observe(seg, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    document.addEventListener('click', function(){ setTimeout(sync, 0); });
+    sync(); setTimeout(sync, 0);
+  });
+})();
+</script>
+<footer class="pw-licence" style="max-width:1400px;margin:32px auto 0;padding:8px 20px 24px;font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-faint,#6b6b6b)">&copy; 2026 Physics Workout by Alexander Robson &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="color:inherit;display:inline-block;padding:12px 0">CC BY-NC-SA 4.0</a>: share and adapt with credit, not for sale.<script>if(/[?&]embed\b/.test(location.search)||window.self!==window.top)document.currentScript.parentNode.hidden=true;</script></footer>
+</body>
+</html>
