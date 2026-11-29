@@ -51,6 +51,9 @@ Items from the claude.ai PPT-review projects go here, one line each: deck, slide
 
 **Animation ideas from the reviews.** "Link" lines: the page exists, so put its link (Copperplate hyperlink, `?level=` for the course) on the slide. "Build" lines: build the page with the `teaching-animations` skill, add its card to the course list, then link it on the slide and tick the line. Each PPT review checks these lines before suggesting new ideas.
 
+- [ ] **2b** 8L Earth and Space deck, slides 34–36: build `animations/eclipses.html` (Year 9 8L, space kit, teacher page as the other Year 9 animations): the Sun, Earth and Moon in line; the student drags the Moon round its orbit and sees the Moon's shadow fall on the Earth (solar eclipse, a small dark spot where it is total) or the Moon pass into the Earth's shadow and turn dim red (lunar eclipse); a tilted-orbit view shows why there isn't an eclipse every month. Questions (`?show=predict`): which eclipse, where the Moon must be, why only some places see a total solar eclipse. Card on `animations/year-9.html`, frame it in the Moon tab of `space.html`, then link it on slides 34–36 (review row I21, added 29 Nov 2026).
+- [ ] **2c** 8L Earth and Space deck, slide 66: add a polar orbit to `animations/orbits.html` (Year 9 level, satellite view): a polar satellite with the Earth turning underneath and its ground track building up over several orbits, beside the geostationary one that stays over one point on the equator, so students see why polar satellites can map the whole Earth and geostationary ones suit TV and weather pictures of one region. Add one question kind (which orbit for a job: mapping, TV, weather over one country). Then link it on slides 65–66 (review row I41, added 29 Nov 2026).
+
 
 ## 3. Alex to review
 
