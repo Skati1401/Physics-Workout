@@ -198,6 +198,30 @@
   .note small{display:block;font:11.5px var(--font-mono);color:var(--ink-soft);margin-bottom:4px;}
   ol.why{margin:0;padding-left:20px;font-size:14px;line-height:1.5;}
   @media (max-height:700px){ #ec-hint{display:none;} }
+  /* the questions */
+  .seg.opts{flex-direction:column;}
+  .seg.opts button{text-align:left;font:500 14px/1.35 var(--font-body);padding:8px 12px;}
+  .seg.opts button.is-right,.build .gap.is-right{background:var(--good-soft);border-color:var(--good);color:var(--ink);opacity:1;}
+  .seg.opts button.is-wrong,.build .gap.is-wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink);opacity:1;}
+  .build{display:flex;flex-direction:column;gap:8px;}
+  .build .sent{margin:0;font-size:15px;line-height:2.05;}
+  .build .gap{display:inline-block;min-width:86px;padding:0 8px;line-height:1.6;border:1.5px dashed var(--ink-faint);border-radius:6px;background:var(--bg);color:var(--ink);font:500 14px/1.6 var(--font-body);text-align:center;cursor:pointer;vertical-align:baseline;}
+  .build .gap.filled{border-style:solid;border-color:var(--ink-soft);background:var(--panel);}
+  .build .gap.filled.is-right{background:var(--good-soft);border-color:var(--good);}
+  .build .gap.filled.is-wrong{background:var(--bad-soft);border-color:var(--bad);}
+  .build .gap:focus-visible,.build .chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .build .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .build .chips button{font:500 14px var(--font-body);padding:5px 11px;border:1px solid var(--panel-border);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .build .chips button:disabled{opacity:.35;cursor:default;}
+  .build .lab2{font:12.5px var(--font-mono);color:var(--ink-soft);}
+  @media (prefers-reduced-motion: no-preference){
+    .seg.opts button.is-right,.build .gap.is-right{animation:ec-pop .25s ease-out;}
+    .seg.opts button.is-wrong,.build .gap.is-wrong{animation:ec-shake .45s;}
+    .build .gap.filled{animation:ec-in .15s ease-out;}
+  }
+  @keyframes ec-pop{50%{transform:scale(1.05);}}
+  @keyframes ec-shake{20%,60%{transform:translateX(-4px);}40%,80%{transform:translateX(4px);}}
+  @keyframes ec-in{from{opacity:.3;transform:scale(.92);}}
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -356,7 +380,10 @@
       </div>
     </div>
     <div class="side" id="ec-side-col">
-      <div class="seg tabs mode" id="ec-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="seg tabs mode" id="ec-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <p class="note" id="ec-qnote" aria-live="polite" hidden></p>
+      <div class="seg opts" id="ec-opts" role="group" aria-label="Your answer" hidden></div>
+      <div class="build" id="ec-build" hidden></div>
       <p class="note" id="ec-note" aria-live="polite">Drag the Moon round the Earth, or press Play.</p>
       <div class="stats" id="ec-stats">
         <div class="stat"><small>Moon</small><strong id="ec-s-phase">New moon</strong></div>
@@ -373,8 +400,8 @@
       <details class="working" id="ec-working">
         <summary>Why is there not an eclipse every month?</summary>
         <ol class="why">
-          <li>In a <b>solar eclipse</b> the Moon is between the Sun and the Earth. The Moon&rsquo;s shadow falls on a small part of the Earth, and people there see the Moon cover the Sun.</li>
-          <li>In a <b>lunar eclipse</b> the Earth is between the Sun and the Moon. The Moon moves into the Earth&rsquo;s shadow and looks dim and red.</li>
+          <li>In a <b>solar eclipse</b> the Moon passes between the Earth and the Sun and blocks the Sun&rsquo;s light. The Moon&rsquo;s shadow falls on a small part of the Earth, and people there see the Moon cover the Sun.</li>
+          <li>In a <b>lunar eclipse</b> the Earth passes between the Sun and the Moon and blocks the Sun&rsquo;s light. The Moon moves into the Earth&rsquo;s shadow and looks dim and red.</li>
           <li>So a solar eclipse can only happen at <b>new moon</b>, and a lunar eclipse only at <b>full moon</b>.</li>
           <li>The Moon&rsquo;s orbit is <b>tilted</b> by about 5&deg; compared with the Earth&rsquo;s orbit round the Sun.</li>
           <li>At most new moons the Moon is a little above or below the line from the Sun to the Earth, so its shadow <b>misses</b> the Earth.</li>
@@ -968,9 +995,9 @@ var SK=(function(){
   function eclText(st,pre){ return st.level?(pre||'')+(st.level==='total'?'Total ':'Partial ')+st.kind:(pre?'':'None'); }
   function noteFor(st){
     var up=function(z){ return z>0?'above':'below'; };
-    if(st.kind==='solar' && st.level==='total') return '<b>Total solar eclipse.</b> The Moon is between the Sun and the Earth, and its shadow falls on a small part of the Earth. People in that dark spot see the Moon cover the Sun. Places outside the spot do not see a total eclipse.';
+    if(st.kind==='solar' && st.level==='total') return '<b>Total solar eclipse.</b> The Moon passes between the Earth and the Sun and blocks the Sun’s light. Its shadow falls on a small part of the Earth. People in that dark spot see the Moon cover the Sun. Places outside the spot do not see a total eclipse.';
     if(st.kind==='solar') return '<b>Partial solar eclipse.</b> Seen from the Earth, the Moon covers part of the Sun. The Moon’s shadow is '+(wrap(a)>180?'about to reach':'just leaving')+' the Earth.';
-    if(st.kind==='lunar' && st.level==='total') return '<b>Total lunar eclipse.</b> The Earth is between the Sun and the Moon, and the Moon is in the Earth’s shadow. A little sunlight is bent by the Earth’s air and still reaches the Moon, so it looks dim and red. Everyone on the night side of the Earth can see it.';
+    if(st.kind==='lunar' && st.level==='total') return '<b>Total lunar eclipse.</b> The Earth passes between the Sun and the Moon and blocks the Sun’s light, so the Moon is in the Earth’s shadow. A little sunlight is bent by the Earth’s air and still reaches the Moon, so it looks dim and red. Everyone on the night side of the Earth can see it.';
     if(st.kind==='lunar') return '<b>Partial lunar eclipse.</b> Part of the Moon is in the Earth’s shadow.';
     if(st.near==='new' && Math.abs(st.s)<RE) return '<b>New moon, but no eclipse.</b> This month the new moon is '+up(st.zN)+' the line from the Sun to the Earth, so the Moon’s shadow passes '+up(st.zN)+' the Earth. Look at the side view.';
     if(st.near==='full' && Math.abs(st.s)<SR) return '<b>Full moon, but no eclipse.</b> This month the full moon passes '+up(st.zF)+' the Earth’s shadow, so it stays bright. Look at the side view.';
@@ -1118,6 +1145,225 @@ var SK=(function(){
     geom:{TW:TW,TH:TH,SW:SW,SH:SH,KW:KW,KH:KH,EX:EX,EY:EY,RO:RO,RE:RE,RM:RM,SX:SX,SY:SY}
   };
 
+  // ---------- Questions (Opus, 29 Nov 2026, TODO 2b): a deck of eight, two of each kind ----------
+  // which: which eclipse is this? (the view from the Earth hidden until Go)
+  // where: click where the Moon must be for a solar or a lunar eclipse (picks on the orbit; the shadows hidden until Go)
+  // month: will there be an eclipse at the next new or full moon? (read the side view; the shadows and the sky hidden)
+  // why:   build the reason from words (why only some places see a total solar eclipse; why not every month)
+  // Words from the 8L deck's key words: a solar eclipse is the blocking of the Sun's light when the Moon passes between
+  // the Earth and the Sun; a lunar eclipse is the blocking of the Moon's light when the Earth passes between the Sun and the Moon.
+  var topPicks=$('ec-top-picks'), sidePicks=$('ec-side-picks');
+  var Q=null, deck=[], qn=0, right=0;
+  var QHIDE=['ec-play','ec-year','ec-reset','ec-slow','ec-sliders','ec-note','ec-stats','ec-setup','ec-hint','ec-working'];
+  var DEF={solar:'A <b>solar eclipse</b> is the blocking of the Sun’s light when the Moon passes between the Earth and the Sun.',
+           lunar:'A <b>lunar eclipse</b> is the blocking of the Moon’s light when the Earth passes between the Sun and the Moon.'};
+  var MISS=[2,3,4,5,6,8,9,10,11,12];
+  var WHY={
+    spot:{q:'Why do only some places on the Earth see a total solar eclipse?',
+      parts:['The Moon is much ',['smaller'],' than the Earth, so its ',['shadow'],' only covers a ',['small'],' part of the Earth.'],
+      extra:['bigger','light','large'],
+      demo:{month:1,from:325},
+      after:'Only people in that dark spot see the Moon cover the whole Sun. Near the spot people see a partial eclipse, and everywhere else they see nothing unusual.'},
+    month:{q:'Why is there not an eclipse every month?',
+      parts:['The Moon’s orbit is ',['tilted'],'. At most new moons and full moons the Moon is a little ',['above or below'],' the line from the Sun to the Earth, so the Sun, the Earth and the Moon are not exactly in ',['line'],'.'],
+      extra:['elliptical','behind','shadow'],
+      demo:{month:4,from:325},
+      after:'Here the new moon is above the line, so the Moon’s shadow misses the Earth. An eclipse only happens when a new or full moon comes where the orbit crosses the level of the Earth’s orbit: about twice a year.'}
+  };
+  function shuffle(x){ x=x.slice(); for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=x[i]; x[i]=x[j]; x[j]=t; } return x; }
+  function any(x){ return x[Math.floor(Math.random()*x.length)]; }
+  function newDeck(){
+    var w1=shuffle(['solar','lunar']), w2=shuffle(['solar','lunar']), ev=shuffle(['new','full']), mo=shuffle([any([1,7]),any(MISS)]), why=shuffle(['spot','month']);
+    deck=[{k:'which',e:w1[0]},{k:'which',e:w1[1]},{k:'where',e:w2[0]},{k:'where',e:w2[1]},
+          {k:'month',e:ev[0],m:mo[0]},{k:'month',e:ev[1],m:mo[1]},{k:'why',e:why[0]},{k:'why',e:why[1]}];
+  }
+  function head(){ return '<small>Question '+(qn+1)+' of '+deck.length+' &middot; '+right+' right so far</small>'; }
+  function say(h){ $('ec-qnote').innerHTML=head()+h; }
+  function clearPicks(){ topPicks.innerHTML=''; sidePicks.innerHTML=''; }
+  function ringAt(g,p){ g.insertAdjacentHTML('beforeend','<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="12" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray="4 3"/>'); }
+
+  // answer buttons (one chosen, then Go)
+  function opts(list){
+    var box=$('ec-opts'); box.innerHTML=''; box.hidden=false;
+    list.forEach(function(o){
+      var b=document.createElement('button'); b.type='button'; b.textContent=o[0]; b.setAttribute('data-v',o[1]); b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){
+        if(!Q || Q.done || Q.busy || run) return;
+        Q.chosen=o[1];
+        Array.prototype.forEach.call(box.children,function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+        $('ec-go').disabled=false;
+      });
+      box.appendChild(b);
+    });
+  }
+  function lockOpts(){
+    Array.prototype.forEach.call($('ec-opts').children,function(x){
+      var v=x.getAttribute('data-v'); x.disabled=true;
+      if(v===Q.ans) x.classList.add('is-right'); else if(v===Q.chosen) x.classList.add('is-wrong');
+    });
+  }
+
+  // picks on the orbit in the top view: eight places, the new moon is k = 0 and the full moon k = 4
+  function drawPicks(){
+    var s='';
+    for(var k=0;k<8;k++){
+      var p=moonAt(k*45);
+      s+='<g class="pick" data-k="'+k+'" tabindex="0" role="button" aria-label="Place '+(k+1)+' of 8 on the orbit"><circle class="ring" cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="18"/>'
+        +'<circle class="slot" cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+(RM+3)+'" fill="rgba(255,255,255,.06)" stroke="#c9d2e3" stroke-width="1.6" stroke-dasharray="4 4"/><g class="mark"></g></g>';
+    }
+    topPicks.innerHTML=s;
+  }
+  function choosePick(k){
+    if(!Q || Q.k!=='where' || Q.done || Q.busy || run) return;
+    Q.chosen=k;
+    Array.prototype.forEach.call(topPicks.querySelectorAll('.pick'),function(g){ g.classList.toggle('is-chosen',+g.getAttribute('data-k')===k); });
+    $('ec-go').disabled=false;
+  }
+  topPicks.addEventListener('click',function(e){ var g=e.target.closest && e.target.closest('.pick'); if(g) choosePick(+g.getAttribute('data-k')); });
+  topPicks.addEventListener('keydown',function(e){ var g=e.target.closest && e.target.closest('.pick'); if(g && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); choosePick(+g.getAttribute('data-k')); } });
+  function markPick(k,ok){
+    var g=topPicks.querySelector('.pick[data-k="'+k+'"]'); if(!g) return;
+    var slot=g.querySelector('.slot'), p=moonAt(k*45), out=k>=1&&k<=3?1:k>=5&&k<=7?-1:0;
+    slot.style.stroke=ok?'#4ade80':'#f27159'; slot.style.strokeDasharray='none'; slot.style.strokeWidth='3';
+    // the tick or cross goes outside the orbit, clear of the Moon and its label
+    var x=p[0], y=out?p[1]+out*24+5:p[1]-15;
+    g.querySelector('.mark').innerHTML=SK.txt(x,y,ok?'✓':'✗',{a:'middle',fs:17,w:700,col:ok?'#4ade80':'#f27159'});
+  }
+
+  // build a reason from words: a chip fills the first empty gap (or the chosen gap); a filled gap gives its word back
+  function build(w){
+    var box=$('ec-build'), html='<p class="sent">', n=0;
+    w.parts.forEach(function(p){ if(typeof p==='string') html+=p; else html+='<span class="gap" role="button" tabindex="0" data-g="'+(n++)+'" aria-label="Gap '+n+', empty"></span>'; });
+    html+='</p><div class="lab2" id="ec-chips-lab">Words</div><div class="chips" role="group" aria-labelledby="ec-chips-lab"></div>';
+    box.innerHTML=html; box.hidden=false;
+    Q.gaps=w.parts.filter(function(p){ return typeof p!=='string'; }).map(function(p){ return {ans:p[0], chip:null}; });
+    var chips=box.querySelector('.chips');
+    shuffle(Q.gaps.map(function(g){ return g.ans; }).concat(w.extra)).forEach(function(t,i){
+      var b=document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('data-c',i);
+      b.addEventListener('click',function(){
+        if(Q.done || Q.busy || run) return;
+        var gi=Q.sel!=null && !Q.gaps[Q.sel].chip?Q.sel:Q.gaps.findIndex(function(g){ return !g.chip; });
+        if(gi<0) return;
+        Q.gaps[gi].chip=b; b.disabled=true; Q.sel=null; showGaps();
+      });
+      chips.appendChild(b);
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.gap'),function(el){
+      function act(){
+        if(Q.done || Q.busy || run) return;
+        var g=Q.gaps[+el.getAttribute('data-g')];
+        if(g.chip){ g.chip.disabled=false; g.chip=null; Q.sel=+el.getAttribute('data-g'); }
+        else Q.sel=+el.getAttribute('data-g');
+        showGaps();
+      }
+      el.addEventListener('click',act);
+      el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+    });
+    showGaps();
+  }
+  function showGaps(){
+    var els=$('ec-build').querySelectorAll('.gap');
+    Q.gaps.forEach(function(g,i){
+      var el=els[i]; el.textContent=g.chip?g.chip.textContent:'';
+      el.classList.toggle('filled',!!g.chip);
+      el.style.outline=Q.sel===i && !g.chip?'2px solid var(--accent)':'';
+      el.setAttribute('aria-label','Gap '+(i+1)+(g.chip?': '+g.chip.textContent+'. Press to take it out.':', empty'));
+    });
+    $('ec-go').disabled=Q.gaps.some(function(g){ return !g.chip; });
+  }
+
+  function deal(){
+    stopRun();
+    if(qn>=deck.length){ newDeck(); qn=0; right=0; }
+    var it=deck[qn];
+    Q={k:it.k, e:it.e, m:it.m, chosen:null, done:false, sel:null};
+    clearPicks(); $('ec-opts').hidden=true; $('ec-build').hidden=true;
+    $('ec-go').hidden=false; $('ec-go').disabled=true; $('ec-new').textContent='New question';
+    if(it.k==='which'){
+      EC.set({tilt:true, month:any([1,7]), a:it.e==='solar'?0:180, hide:{sky:true,side:false,shadows:false}, lock:true});
+      Q.ans=it.e;
+      say('Look at where the Sun, the Earth and the Moon are, and at the shadows. Which is happening? Choose, then press Go to see it from the Earth.');
+      opts([['A solar eclipse','solar'],['A lunar eclipse','lunar'],['No eclipse','none']]);
+    }else if(it.k==='where'){
+      EC.set({tilt:true, month:1, a:70, hide:{sky:false,side:false,shadows:true}, lock:true});
+      Q.ans=it.e==='solar'?0:4;
+      drawPicks();
+      say('This month the Sun, the Earth and the Moon can line up. Click where the Moon must be on its orbit for a <b>'+it.e+' eclipse</b>, then press Go.');
+    }else if(it.k==='month'){
+      var full=it.e==='full', at=full?180:0;
+      EC.set({tilt:true, month:it.m, a:full?95:275, hide:{sky:true,side:false,shadows:true}, lock:true});
+      var z=full?EC.state(at).fullMoonHeight:EC.state(at).newMoonHeight, hit=EC.month(it.m)[full?'lunar':'solar'];
+      Q.at=at; Q.ans=hit?'yes':z>0?'above':'below';
+      ringAt(topPicks,moonAt(at)); ringAt(sidePicks,sidePt(at));
+      say('It is month '+it.m+'. In about a week it will be <b>'+(full?'full moon':'new moon')+'</b>: the ringed place on the orbit. Use the side view, where the dotted line goes from the Sun through the Earth. Will there be a '+(full?'lunar':'solar')+' eclipse?');
+      opts(full?[['Yes, a lunar eclipse','yes'],['No: the Moon passes above the Earth’s shadow','above'],['No: the Moon passes below the Earth’s shadow','below']]
+               :[['Yes, a solar eclipse','yes'],['No: the Moon’s shadow passes above the Earth','above'],['No: the Moon’s shadow passes below the Earth','below']]);
+    }else{
+      var w=WHY[it.e];
+      EC.set({tilt:true, month:w.demo.month, a:w.demo.from, hide:{sky:false,side:false,shadows:false}, lock:true});
+      say(w.q+' Put a word in each gap, then press Go.');
+      build(w);
+    }
+  }
+  function finish(ok,text){
+    Q.done=true; Q.busy=false; if(ok) right++;
+    say((ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+text);
+    qn++; $('ec-new').textContent=qn>=deck.length?'Start again':'Next question';
+    if(qn>=deck.length) $('ec-qnote').insertAdjacentHTML('beforeend',' <b>You got '+right+' out of '+deck.length+'.</b>');
+  }
+  function placeText(al){
+    var st=EC.state(al);
+    return 'it is '+st.phase.toLowerCase()+(st.kind?' and there is a '+st.kind+' eclipse':' and there is no eclipse')+'. ';
+  }
+  $('ec-go').addEventListener('click',function(){
+    if(!Q || Q.done || Q.busy || run) return;
+    $('ec-go').disabled=true; Q.busy=true;
+    if(Q.k==='which'){
+      var ok=Q.chosen===Q.ans; lockOpts();
+      H.sky=false; draw();
+      finish(ok,(Q.chosen==='none'?'The Sun, the Earth and the Moon are exactly in line, so there is an eclipse. ':'')+DEF[Q.ans]+' '
+        +(Q.ans==='solar'?'The Moon’s shadow falls on a small part of the Earth, so it can only happen at new moon.'
+                         :'The Moon is in the Earth’s shadow, so it can only happen at full moon. It looks dim and red.'));
+    }else if(Q.k==='where'){
+      var ok2=Q.chosen===Q.ans, mine=placeText(Q.chosen*45);
+      H.shadows=false; draw();
+      var done=function(){
+        markPick(Q.ans,true); if(!ok2) markPick(Q.chosen,false);
+        finish(ok2,(ok2?'':'Where you chose, '+mine+'The Moon then went to the right place. ')
+          +(Q.e==='solar'?'For a solar eclipse the Moon must be at <b>new moon</b>, between the Sun and the Earth, so its shadow falls on the Earth.'
+                         :'For a lunar eclipse the Moon must be at <b>full moon</b>, on the far side of the Earth from the Sun, in the Earth’s shadow.'));
+      };
+      goTo(Q.chosen*45,900,ok2?done:function(){ setTimeout(function(){ if(Q && Q.k==='where' && Q.busy) goTo(Q.ans*45,1000,done); },700); });
+    }else if(Q.k==='month'){
+      var ok3=Q.chosen===Q.ans, full=Q.e==='full';
+      lockOpts(); H.shadows=false; H.sky=false; draw();
+      goTo(Q.at,1600,function(){
+        finish(ok3,Q.ans==='yes'
+          ?(full?'This month the full moon comes just where the Moon’s orbit crosses the level of the Earth’s orbit. The Sun, the Earth and the Moon are exactly in line, so the Moon goes into the Earth’s shadow: a lunar eclipse.'
+                :'This month the new moon comes just where the Moon’s orbit crosses the level of the Earth’s orbit. The Sun, the Moon and the Earth are exactly in line, so the Moon’s shadow falls on the Earth: a solar eclipse.')
+          :'The Moon’s orbit is tilted. This month the '+(full?'full':'new')+' moon is '+Q.ans+' the line from the Sun to the Earth, so '
+            +(full?'the Moon passes '+Q.ans+' the Earth’s shadow and stays bright':'the Moon’s shadow passes '+Q.ans+' the Earth')+'. No eclipse.');
+      });
+    }else{
+      var w=WHY[Q.e], els=$('ec-build').querySelectorAll('.gap'), all=true;
+      Q.gaps.forEach(function(g,i){ var r=g.chip.textContent===g.ans; if(!r){ all=false; els[i].textContent=g.chip.textContent+' → '+g.ans; } els[i].classList.add(r?'is-right':'is-wrong'); els[i].style.outline=''; });
+      Array.prototype.forEach.call($('ec-build').querySelectorAll('.chips button'),function(b){ b.disabled=true; });
+      goTo(0,1500,function(){ finish(all,w.after); });
+    }
+  });
+  $('ec-new').addEventListener('click',function(){ if(Q && !Q.done) qn++; deal(); });
+
+  function setQMode(m){
+    stopRun(); mode=m;
+    Array.prototype.forEach.call($('ec-mode').children,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-v')===m?'true':'false'); });
+    var q=m==='predict';
+    QHIDE.forEach(function(id){ $(id).hidden=q; });
+    $('ec-go').hidden=!q; $('ec-new').hidden=!q; $('ec-qnote').hidden=!q;
+    if(q){ if(!deck.length) newDeck(); deal(); }
+    else{ Q=null; clearPicks(); $('ec-opts').hidden=true; $('ec-build').hidden=true; EC.set({tilt:true, hide:{sky:false,side:false,shadows:false}, lock:false}); reset(); }
+  }
+  $('ec-mode').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setQMode(b.getAttribute('data-v')); });
+
   window.addEventListener('resize',layout);
   setTilt(true);
   layout();
@@ -1251,7 +1497,8 @@ var SK=(function(){
     return {fit:fit, layout:function(){ return L; }};
   }
   // ---- end of teach kit ----
-  teachPage({svg:svg, mode:'ec-mode', strip:['ec-setup'], q:null});
+  teachPage({svg:svg, mode:'ec-mode', strip:['ec-setup'], q:{href:'../space.html#moon'}});
+  if(/[?&]show=predict\b/.test(location.search)) setQMode('predict');
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
