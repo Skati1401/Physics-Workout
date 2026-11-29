@@ -152,6 +152,42 @@
   .embed .view{max-height:460px;}
   .view.tall{max-height:none;}
   @media (max-height:700px) and (min-width:861px){ .side{gap:7px;} .side .seg button{min-height:34px;padding-block:4px;} .note{font-size:13.5px;line-height:1.4;padding:7px 10px;min-height:132px;} .side .lab{margin-bottom:3px;} }
+  /* Questions (TODO 9l, Opus half): predict (an option or a click on the picture), Check runs it, then why */
+  .qcard{display:flex;flex-direction:column;gap:10px;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .qprompt{font-size:14.5px;line-height:1.5;color:var(--ink);}
+  .qprompt b{color:var(--topic);}
+  .qsub{font-size:13px;color:var(--ink-soft);}
+  .qdata{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 14px;font:13px var(--font-mono);padding:6px 10px;border:1px solid var(--panel-border);border-radius:8px;background:var(--bg);}
+  .qverdict{padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;color:var(--ink);}
+  .qverdict.ok{background:var(--good-soft);border-left:3px solid var(--good);}
+  .qverdict.no{background:var(--bad-soft);border-left:3px solid var(--bad);}
+  .qverdict .model{display:block;margin-top:6px;color:var(--ink-soft);}
+  .qverdict .eq{margin-top:8px;}
+  .qchips,.qopts{display:flex;flex-direction:column;gap:5px;}
+  .qchips button,.qopts button{text-align:left;font:13.5px var(--font-body);line-height:1.38;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qchips button[aria-pressed="true"],.qopts button[aria-pressed="true"]{border-color:var(--topic);background:var(--topic-soft);font-weight:600;}
+  .qchips button.is-right,.qopts button.is-right{border-color:var(--good);background:var(--good-soft);}
+  .qchips button.is-wrong,.qopts button.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .qchips button.is-missed{border-style:dashed;border-color:var(--good);}
+  .qchips button:disabled,.qopts button:disabled{cursor:default;color:var(--ink);}
+  .qchips button .tag{display:block;font:600 11.5px var(--font-mono);margin-top:2px;}
+  .qchips button.is-right .tag{color:var(--good);} .qchips button.is-wrong .tag{color:var(--bad);} .qchips button.is-missed .tag{color:var(--good);}
+  .qnum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .qnum input{font:600 15px var(--font-mono);width:11em;min-height:42px;padding:6px 10px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);}
+  .qnum span{font:600 14px var(--font-mono);}
+  .qsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px;}
+  .qsum b{font-family:var(--font-mono);}
+  .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+  .qp-t{cursor:pointer;} .qp-t:focus{outline:none;} .qp-t:focus-visible .qp-ring{stroke:var(--topic);stroke-width:3;stroke-dasharray:none;}
+  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button{min-height:34px;padding-block:4px;font-size:13px;} .qcard{gap:8px;} }
+  @media (prefers-reduced-motion: no-preference){
+    .qhead .score.pop{animation:ccpop .25s ease-out;}
+    @keyframes ccpop{50%{transform:scale(1.08);}}
+    .qverdict{animation:ccin .25s ease-out;}
+    @keyframes ccin{from{opacity:0;}}
+  }
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -297,7 +333,12 @@
       </div>
     </div>
     <div class="side">
-      <div class="seg tabs mode" id="cc-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="seg tabs mode" id="cc-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qcard" id="cc-q" hidden>
+        <div class="qhead"><span id="cc-q-round"></span><span class="score" id="cc-q-score"></span></div>
+        <div id="cc-q-body"></div>
+        <div class="qbtns"><button class="btn btn-primary" id="cc-q-check" type="button">Check</button><button class="btn" id="cc-q-next" type="button">Next &rarr;</button></div>
+      </div>
       <div id="cc-mat-wrap">
         <div class="lab">Material</div>
         <div class="seg" id="cc-mat" role="group" aria-label="Material"><button type="button" data-v="metal" aria-pressed="true">Metal wire</button><button type="button" data-v="therm" aria-pressed="false">Thermistor</button><button type="button" data-v="ldr" aria-pressed="false">LDR</button><button type="button" data-v="ins" aria-pressed="false">Insulator</button></div>
@@ -586,7 +627,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var goBtn=$('#cc-go'), slowBtn=$('#cc-slow'), revBtn=$('#cc-rev'), folBtn=$('#cc-follow'), vIn=$('#cc-v'), tIn=$('#cc-t'), lIn=$('#cc-l'), noteEl=$('#cc-note'), workEl=$('#cc-work');
   function slow(){ return pressed(slowBtn); }
   var sim=new Sim(), running=false, raf=0, last=0, tall=false, L={}, flow=0, clock=0, done=false, started=false;
-  var mat='metal', V=3, T=20, lv=20, heat=true, plusLeft=true, hide={}, trail=[], folId=0, nodes={ion:[],fl:[],halo:[],el:[]}, haloA=-1;
+  var refBar=null, mat='metal', V=3, T=20, lv=20, heat=true, plusLeft=true, hide={}, trail=[], folId=0, nodes={ion:[],fl:[],halo:[],el:[]}, haloA=-1;
   // colours inside the window (the same in the light and the dark theme)
   var WBG='#0b1020', ELC='#6cc1ff', IONC='#e5484d', ATOMC='#66748c', HOT='#ffd34d', FOL='#ffe066';
   var MAT={
@@ -664,7 +705,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     g+=dmm(AMM,{text:Itext(I),unit:Iunit(),letter:'A'});
     if(mat!=='ldr') g+=txt(labX(),120,(mat==='therm'?'water bath: ':'')+Math.round(T)+' °C',{a:'end',fs:11.5,c:'var(--ink-soft)'});
     else g+=txt(labX(),120,luxText(),{a:'end',fs:11.5,c:'var(--ink-soft)'});
-    if(I>0) g+=flowPath([[Ld.a,1],[[PL,PR],0],[Ld.b,1],[[Ld.am.r,Ld.am.l],0],[Ld.c,1],[[Ld.s.l,Ld.s.r],0]], flow, 30, 4.2, !plusLeft);
+    if(I>0 && !hide.dir) g+=flowPath([[Ld.a,1],[[PL,PR],0],[Ld.b,1],[[Ld.am.r,Ld.am.l],0],[Ld.c,1],[[Ld.s.l,Ld.s.r],0]], flow, 30, 4.2, !plusLeft);
     return g; }
   function luxText(){ var E=lux(); return (E<10?sf(E,2):sf(E,2))+' lux'; }
   // the exam diagram: a cell, an ammeter and the component, with the two directions
@@ -682,7 +723,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       g+=txt(172,131,'conventional current',{a:'end',fs:11,c:'var(--cur)',w:600})+arrow(d>0?178:204,127,d>0?204:178,127,'var(--cur)',2); }
     return g; }
   function ELC2(){ return 'var(--cc-el)'; }
-  function circLive(I){ if(!(I>0)) return '';
+  function circLive(I){ if(!(I>0) || hide.dir) return '';
     return flowPath([[[[CXM-5,CY0],[CX0,CY0],[CX0,CY1],[CXM-22,CY1]],1],[[[CXM-22,CY1],[CXM+22,CY1]],0],[[[CXM+22,CY1],[CX1,CY1],[CX1,CYA+13]],1],[[[CX1,CYA+13],[CX1,CYA-13]],0],[[[CX1,CYA-13],[CX1,CY0],[CXM+5,CY0]],1],[[[CXM+5,CY0],[CXM-5,CY0]],0]], flow, 34, 4, !plusLeft); }
   function elName(){ return lvl()==='ial' ? 'conduction electron' : 'free electron'; }
   function staticAll(){ var g='', x=L.wx, y=L.wy, W=L.W, H=L.H, I=amps(), M=MAT[mat], kx, yb=y+H;
@@ -748,9 +789,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(!hide.tally) g+=txt(tall?x+W/2:x+W,tall?yb+88:16,'Across the dashed line: ← '+sim.toL+', '+sim.toR+' →',{a:tall?'middle':'end',fs:11.5,c:'var(--ink-soft)'});
     if(!hide.bar){ // how far the average electron has moved along the wire, to the scale of the window
       var d=(plusLeft?-1:1)*sim.mx, len=clamp(d,0,L.w)*L.k, y1=yb+(tall?52:34), x0=plusLeft?x+W:x, s=plusLeft?-1:1;
-      g+=txt(x+W/2,y1,'Average distance the electrons have drifted in '+clock.toFixed(0)+' s',{a:'middle',fs:11,c:'var(--ink-soft)'});
+      g+=txt(x+W/2,y1,'Average distance the electrons have drifted in '+clock.toFixed(0)+' s'+(refBar?' (dashed: '+refBar.lab+')':''),{a:'middle',fs:11,c:'var(--ink-soft)'});
       g+=ln(x,y1+8,x+W,y1+8,'var(--panel-border)',2)+ln(x0,y1+3,x0,y1+13,'var(--ink-soft)',1.6);
-      if(len>0.5) g+=rect(Math.min(x0,x0+s*len),y1+5.5,len,5,ELC2(),' rx="2"'); }
+      if(len>0.5) g+=rect(Math.min(x0,x0+s*len),y1+5.5,len,5,ELC2(),' rx="2"');
+      if(refBar){ var rl=clamp(refBar.d,0,L.w)*L.k; g+=rect(Math.min(x0,x0+s*rl),y1+4,rl,8,'none',' rx="2" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"'); } }
     g+='<g transform="translate('+L.bench[0]+','+L.bench[1]+')">'+benchLive(I)+'</g>';
     g+='<g transform="translate('+L.circ[0]+','+L.circ[1]+')">'+circLive(I)+'</g>';
     gL.innerHTML=g; }
@@ -763,17 +805,17 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(metal()){
       if(V===0) return 'No '+word()+', so <b>no current</b>. The '+carriers()+' still move at random in every direction, but on average no charge flows along the wire.';
       if(k4) return heat
-        ? '<b>Current is the rate of flow of charge.</b> The voltage makes the free electrons drift towards the positive terminal. They <b>collide with the ions</b> of the metal and transfer energy to them, so the ions vibrate more and the wire’s <b>temperature rises</b> (now '+Tt+'). More collisions means a greater resistance.'
+        ? '<b>Current is the rate of flow of charge.</b> The voltage makes the free electrons drift towards the positive terminal. They <b>collide with the lattice ions</b> and transfer energy to them, so the ions vibrate more and the wire’s <b>temperature rises</b> (now '+Tt+'). More collisions means a greater resistance.'
         : '<b>Current is the rate of flow of charge.</b> The free electrons are <b>negatively charged</b>, so they drift towards the positive terminal, the opposite way to the conventional current. In a hotter wire the ions vibrate more, the electrons collide with them more often, and the resistance is greater.';
       if(ial) return 'The p.d. makes the conduction electrons drift towards the positive terminal: <b class="nb">I = nqvA</b>. At a higher temperature the lattice ions vibrate with a <b>greater amplitude</b>, so the electrons <b>collide with them more often</b> and the drift velocity v is smaller. n, q and A do not change, so I is smaller: the <b>resistance increases</b>.';
-      return 'The potential difference makes the charge carriers (free electrons) drift towards the positive terminal. Resistance comes from their <b>collisions with the lattice ions</b>, which transfer energy to the lattice: the <b>heating effect</b>. A hotter lattice vibrates more, so there are more collisions and a <b>greater resistance</b>.';
+      return 'The potential difference makes the charge carriers (free electrons) drift towards the positive terminal. Resistance comes from their <b>collisions with the lattice ions</b>, which transfer energy to the lattice: the <b>heating effect</b>. A hotter lattice vibrates more, so the electrons collide with the ions more often, their drift speed decreases and the <b>resistance increases</b>.';
     }
     if(mat==='therm') return ial
-      ? 'A thermistor is a semiconductor: most of its electrons are held by their atoms. As the temperature rises, <b>more conduction electrons are released</b>, so n increases. The lattice vibrations increase too, which lowers the drift velocity, but the <b>increase in n is far greater</b>, so I = nqvA increases: the <b>resistance decreases</b>.'
+      ? 'A thermistor is a semiconductor: most of its electrons are held by their atoms. As the temperature rises, <b>more conduction electrons are released</b>, so n increases. The lattice vibrations increase too, which lowers the drift velocity, but the <b>increase in n is far greater</b>, so I = nqvA increases and R = V/I decreases: the <b>resistance decreases</b>.'
       : 'A thermistor is a semiconductor: most of its electrons are held by their atoms, so it has few charge carriers. As the temperature rises, <b>more electrons are set free</b>. There are more collisions too, but the rise in the number of charge carriers is far greater, so the current increases: the <b>resistance decreases</b>.';
     if(mat==='ldr') return ial
-      ? 'In an LDR, <b>light releases conduction electrons</b>: an atom that absorbs a photon sets one electron free. The brighter the light, the greater n, so I = nqvA is greater and the <b>resistance is smaller</b>. In the dark the electrons return to the atoms, and the resistance is very large.'
-      : 'In an LDR, <b>light sets electrons free</b>: an atom that absorbs a photon releases one electron. The brighter the light, the more charge carriers there are, so the current is greater and the <b>resistance is smaller</b>. In the dark the electrons return to the atoms, and the resistance is very large.';
+      ? 'In an LDR, <b>light releases conduction electrons</b>: an atom that absorbs a photon sets one electron free. Brighter light means more photons arrive each second, so <b>more electrons gain enough energy to be released</b>: n increases, so I = nqvA is greater and the <b>resistance is smaller</b>. In the dark the electrons return to the atoms, and the resistance is very large.'
+      : 'In an LDR, <b>light sets electrons free</b>: an atom that absorbs a photon releases one electron. Brighter light means more photons arrive each second, so more electrons gain enough energy to be released: there are more charge carriers, so the current is greater and the <b>resistance is smaller</b>. In the dark the electrons return to the atoms, and the resistance is very large.';
     return ial
       ? 'In an insulator the electrons are held by their atoms, so there are almost <b>no conduction electrons</b>: n is many orders of magnitude smaller than in a metal. I = nqvA is almost zero, so the <b>resistivity is very large</b>.'
       : 'In an insulator the electrons are held by their atoms, so there are almost <b>no charge carriers that are free to move</b>. However hard the atoms vibrate, almost no charge flows: the resistance is very large.';
@@ -837,11 +879,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     tIn.min=M.t[0]; tIn.max=M.t[1]; tIn.step=M.t[2]; tIn.value=T; tIn.disabled=metal()&&heat;
     $('#cc-v-lab').textContent=k4?'Voltage':'Potential difference';
     $('#cc-t-lab').textContent=metal()?(heat?'Temperature (heated by the current)':'Temperature of the wire'):mat==='therm'?'Temperature of the water bath':'Temperature';
-    revBtn.setAttribute('aria-pressed', String(!plusLeft)); }
+    revBtn.setAttribute('aria-pressed', String(!plusLeft)); if(Q && Q.on) qHide(); }
   function setMat(v){ if(ks4()) v='metal'; mat=v; matSeg.pick(v); T=mat==='therm'?20:20; if(mat!=='metal') { /* only the wire heats itself */ } showControls(); seed(); redrawStatic(); draw(); }
   function setHeat(on){ heat=!!on; heatSeg.pick(heat?'self':'set'); if(heat && metal() && !running){ T=20; } showControls(); changed(); }
   function setLevel(){ if(ks4() && mat!=='metal'){ mat='metal'; matSeg.pick('metal'); T=20; seed(); }
-    heat=ks4(); heatSeg.pick(heat?'self':'set'); if(heat && metal()) T=20; showControls(); workKey=''; redrawStatic(); changed(); }
+    heat=ks4(); heatSeg.pick(heat?'self':'set'); if(heat && metal()) T=20; showControls(); workKey=''; redrawStatic(); changed(); if(Q && Q.on && !Q.setting) qStart(); }
   levelSeg=segGroup($('#cc-level'), setLevel);
   matSeg=segGroup($('#cc-mat'), setMat);
   heatSeg=segGroup($('#cc-heat'), function(v){ setHeat(v==='self'); });
@@ -853,7 +895,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!slow())); });
   revBtn.addEventListener('click', function(){ plusLeft=!plusLeft; showControls(); changed(); });
   folBtn.addEventListener('click', function(){ folBtn.setAttribute('aria-pressed', String(!pressed(folBtn))); draw(); });
-  var rz=0; window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(function(){ var c=L.cols; layout(); if(c!==L.cols) seed(); redrawStatic(); draw(); }, 80); });
+  var rz=0; window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(function(){ var c=L.cols; layout(); if(c!==L.cols) seed(); redrawStatic(); draw(); qpDraw(); }, 80); });
 
   // ================= for the Questions (the Opus half): drive the picture and read it =================
   // set(o): mat ('metal', 'therm', 'ldr', 'ins'), V (0 to 6), T (°C), light (lux, 1 to 1000), heat (true: the current heats the wire),
@@ -871,12 +913,326 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(o.reverse!==undefined) plusLeft=!o.reverse;
       if(o.follow!==undefined) folBtn.setAttribute('aria-pressed', String(!!o.follow));
       if(o.hide) hide=o.hide;
+      if(o.run) RUN=o.run;   // the length of a run in seconds (the Questions use a shorter run)
       if(semi() && (o.T!==undefined || o.light!==undefined)){ stop(); seed(); }   // start from the steady number of free electrons
       showControls(); redrawStatic(); changed(); return CC.state(); },
     play:play, pause:function(){ stop(); readings(); }, reset:reset,
     state:function(){ var I=amps(), n=sim.els.length; return {level:lvl(), mat:mat, V:V, T:T, light:lux(), heat:heat, plusLeft:plusLeft, current:I, resistance:I>0?V/I:Rnow(), driftVelocity:metal()?I/NQA:null,
       free:n, atoms:sim.ions.length, toLeft:sim.toL, toRight:sim.toR, drifted:(plusLeft?-1:1)*sim.mx, collisionsEach:sim.elT?sim.col/sim.elT:0, time:clock, running:running, done:done}; },
-    geom:function(){ return {x:L.wx, y:L.wy, w:L.W, h:L.H, line:L.wx+L.W*sim.lineX, tall:tall}; } };
+    geom:function(){ return {x:L.wx, y:L.wy, w:L.W, h:L.H, line:L.wx+L.W*sim.lineX, tall:tall}; },
+    // ref({d, lab}) draws a dashed outline on the drift bar (d in the window's own units, as state().drifted); ref(null) removes it
+    ref:function(r){ refBar=r||null; draw(); },
+    // trial(secs, k): k quick runs of the present settings, not drawn (metal only): the mean drift and collisions for each electron each second
+    trial:function(secs,k){ var out={drifted:0,collisionsEach:0}, j, t, s2; k=k||1;
+      for(j=0;j<k;j++){ s2=new Sim(); s2.cols=L.cols; s2.rows=L.rows; s2.A=sim.A; s2.build(true); s2.A=sim.A; s2.ax=sim.ax; s2.pcap=0;
+        for(t=0;t<secs-1e-9;t+=1/60) s2.step(1/60);
+        out.drifted+=(plusLeft?-1:1)*s2.mx/k; out.collisionsEach+=(s2.elT?s2.col/s2.elT:0)/k; }
+      return out; } };
+
+  // ================= Questions (TODO 9l, Opus half, 29 Nov 2026) =================
+  // Question kinds and the mark schemes' words come from Alex's three question indexes (the papers are listed in
+  // tools/handoffs/9l-charge-carriers.md): 4PH1 (Nov 2021 1P Q2(c)(iii), Jan 2021 1P Q4(c)(iii), May 2014 1P TZ1 Q12(b)(ii);
+  // 4420 June 2006 Q10(a), June 2009 Q11(b) to (d), June 2010 Q9(c)), IAL (WPH12 Oct 2020 Q18(c), Jan 2024 Q18(b),
+  // Oct 2023 Q14(b), June 2021 Q11(b), Jan 2022 Q11(b); 8PH0/01 Specimen Q12(a), Oct 2020 Q12(c); 8PH0/02 June 2022 Q17(a))
+  // and IB (P2 May 2017 TZ1 Q4(b) and TZ2 Q5(a), May 2014 TZ2 Q8(a)(i), May 2007 TZ1 B3(c) and TZ2 B3(a)). No question is
+  // copied: the wire, the settings and the numbers are this page's own.
+  // A round is a list of steps: 'dir' (click the two directions on the picture), 'run' (an option, then Check runs the
+  // picture), 'opts' (one right), 'chips' (choose all that score; a wrong chip cancels a right one) and 'calc' (typed).
+  // ?part=charge or ?part=heat keeps only the rounds for that workout tab (2b Charge and Energy, 2a Heating Effect).
+  var QRUN=10, PART=(QS.match(/[?&]part=(heat|charge)\b/)||[])[1]||'', gQ=$('#cc-picks'), qBody=$('#cc-q-body'), qChk=$('#cc-q-check'), qNx=$('#cc-q-next'), statsEl=$('#cc-stats');
+  var Q={on:false};
+  function each(list,f){ Array.prototype.forEach.call(list,f); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+  function pickOne(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function A2(I){ return I.toFixed(2); }                                   // the ammeter's reading of the wire, in A
+  function mA(I){ return sf(I*1000,3); }                                   // the thermistor's and the LDR's, in mA
+  function el(){ return ks4() ? 'electrons' : carriers(); }
+  function hideSome(o){ return {dir:!!o.dir, bar:!!o.bar, tally:!!o.tally, line:!!o.line, follow:!!o.follow}; }
+  function teq(v){ var t=20, k; for(k=0;k<60;k++) t=clamp(20+CH*v*v/Rmetal(t),20,300); return t; }   // where the self-heated wire settles
+  function ofN(st){ return st.free+' of the '+st.atoms+' atoms '+(st.free===1?'has':'have'); }
+  function sciH(x,n){ return sci(x,n).replace(/ /g,' '); }
+
+  var ROUNDS=[
+    {id:'dir', t:'Which way?', lv:'ks4 ial ib', part:'charge',
+      setup:function(){ Q.rev=Math.random()<0.5; CC.set({mat:'metal', heat:false, T:20, V:3, reverse:Q.rev, follow:false, hide:hideSome({dir:1,bar:1,tally:1})}); },
+      steps:[
+        {kind:'dir', ask:function(){ return 'The '+word()+' is switched on. <b>Which way do the '+el()+' drift through the wire, and which way is the conventional current?</b>'; },
+          model:function(){ var s=plusLeft?'left':'right'; return 'The '+el()+' drift towards the positive terminal (to the '+s+'). Conventional current goes from + to −, the other way.'; }},
+        {kind:'chips', ask:function(){ return '<b>Explain why the electrons move this way.</b> Choose all that would score.'; },
+          r:function(){ return ['Electrons are negatively charged','They are attracted to the positive terminal']; },
+          w:function(){ return ['Electrons are positively charged','The conventional current carries them along','They are attracted to the negative terminal']; },
+          model:function(){ return 'Electrons are negative, so they are attracted to the positive terminal (and repelled by the negative one): they flow from − to +. Conventional current is the way a positive charge would flow, from + to −.'; }}]},
+
+    {id:'random', t:function(){ return ks4()?'No voltage':'No p.d.'; }, lv:'ks4 ial ib', part:'charge',
+      setup:function(){ CC.set({mat:'metal', heat:false, T:20, V:0, reverse:false, follow:true, hide:hideSome({bar:1})}); },
+      steps:[
+        {kind:'run', ask:function(){ return 'There is no '+word()+' across the wire, but the '+el()+' still move very fast in random directions. Check runs it for '+QRUN+' s and counts the electrons that cross the dashed line each way. <b>Is there a current in the wire?</b>'; },
+          opts:function(){ return [['No: as many cross each way, so there is no net flow of charge',1],['Yes: the electrons move very fast, so a large charge flows',0],['Yes: a small one, as the electrons all move towards one end',0]]; },
+          model:function(st){ return 'This run: '+st.toLeft+' crossed to the left and '+st.toRight+' to the right. On average as many cross each way, so no charge is carried along the wire: there is no current. A '+word()+' adds a slow drift towards the positive terminal, and that drift is the current.'; }}]},
+
+    {id:'pd', t:function(){ return ks4()?'Double the voltage':'Double the p.d.'; }, lv:'ks4 ial ib', part:'charge',
+      setup:function(){ CC.set({mat:'metal', heat:false, T:20, V:3, reverse:false, follow:true, hide:hideSome({tally:1})}); Q.I0=amps(); CC.ref({d:CC.trial(QRUN,4).drifted, lab:'at 3.0 V'}); },
+      steps:[
+        {kind:'run', ask:function(){ return 'At 3.0 V the average electron drifts as far as the dashed outline under the wire in '+QRUN+' s. Check raises the '+word()+' to <b>6.0 V</b> and runs it. <b>How far will the average electron drift in '+QRUN+' s now?</b>'; },
+          opts:function(){ return [['About twice as far',1],['About the same distance',0],['About four times as far',0],['About half as far',0]]; },
+          go:function(){ CC.set({V:6}); },
+          model:function(st){ return 'The current went from '+A2(Q.I0)+' A to '+A2(st.current)+' A: twice as much. '+(ks4()
+            ? 'The electrons drift twice as fast, so twice as much charge passes each point every second.'
+            : lvl()==='ial' ? 'At a constant temperature R is constant, so I doubles. In I = nqvA, n, q and A do not change, so the drift velocity v doubles too.'
+            : 'I = Δq/Δt: twice as much charge passes each point every second, so the charge carriers drift twice as fast.')+' (The bar varies a little from run to run, because the motion is random.)'; }},
+        {kind:'opts', lv:'ks4', ask:function(){ return '<b>What is meant by electric current?</b>'; },
+          opts:function(){ return [['The rate of flow of charge',1],['The energy carried by each coulomb',0],['The number of electrons in a wire',0],['The speed of the moving electrons',0]]; },
+          model:function(){ return 'Current is the rate of flow of charge: the charge that passes a point each second.'; }}]},
+
+    {id:'qit', t:'Charge passing', lv:'ks4', part:'charge',
+      setup:function(){ Q.v=pickOne([2,2.5,4,4.5,5]); Q.tm=pickOne([2,3,4,5]); CC.set({mat:'metal', heat:false, T:20, V:Q.v, reverse:Math.random()<0.5, follow:true, hide:hideSome({})}); },
+      steps:[
+        {kind:'opts', ask:function(){ return '<b>State the formula linking charge, current and time.</b>'; },
+          opts:function(){ return [['Q = I × t',1],['Q = [[I|t]]',0],['Q = [[t|I]]',0],['Q = I + t',0]]; },
+          model:function(){ return 'Charge = current × time: Q = It, with Q in coulombs (C), I in amperes (A) and t in seconds (s).'; }},
+        {kind:'calc', ask:function(){ return 'The ammeter reading stays the same for <b>'+Q.tm.toFixed(1)+' minutes</b>. Calculate the charge that flows through the wire.'; },
+          ans:function(){ return amps()*60*Q.tm; }, tol:0.02, unit:'C', unitName:'coulombs',
+          work:function(){ var I=amps(), t=60*Q.tm; return 't = '+Q.tm.toFixed(1)+' × 60<br>t = '+t+' s<br>Q = It<br>Q = '+A2(I)+' × '+t+'<br>Q = '+sf(I*t,3)+' C'; },
+          model:function(){ return 'Read the current from the ammeter, and change the time to seconds first.'; }}]},
+
+    {id:'heat', t:'Heated by the current', lv:'ks4', part:'heat',
+      setup:function(){ CC.set({mat:'metal', heat:true, T:20, V:0, reverse:false, follow:true, hide:hideSome({bar:1,tally:1})}); },
+      steps:[
+        {kind:'run', ask:function(){ return 'The wire starts at 20 °C and the current is allowed to heat it. Check switches on <b>6.0 V</b> and runs it for '+QRUN+' s. <b>What happens to the current as the wire heats up?</b>'; },
+          opts:function(){ return [['It falls as the wire gets hotter',1],['It stays the same all the time',0],['It rises as the wire gets hotter',0]]; },
+          go:function(){ CC.set({V:6}); Q.I0=amps(); },
+          model:function(st){ return 'It started at '+A2(Q.I0)+' A and is now '+A2(st.current)+' A, with the wire at '+Math.round(st.T)+' °C. As the wire heats up its resistance increases, so the current falls.'; }},
+        {kind:'chips', ask:function(){ return '<b>Explain why there is a heating effect when there is a current in the wire.</b> Choose all the points that would score.'; },
+          r:function(){ return ['The wire has resistance','Electrons collide with the ions in the lattice','Energy is transferred from the electrons to the ions','The ions vibrate more']; },
+          w:function(){ return ['The electrons rub against the wire: friction','The electrons collide with each other','The charge is used up and turned into heat']; },
+          model:function(){ return 'Any two of these four score. The mark scheme ignores friction, and charge is never used up: it is energy that is transferred.'; }},
+        {kind:'opts', ask:function(){ return '<b>Why does the resistance increase as the wire heats up?</b>'; },
+          opts:function(){ return [['Ions vibrate more, so electrons collide with them more often',1],['The electrons are used up, so fewer are left to carry charge',0],['The hot wire expands, so electrons have further to travel',0],['The electrons gain energy, so they move along the wire faster',0]]; },
+          model:function(){ return 'The ions vibrate more, so the electrons collide with them more often: the resistance increases. A filament lamp’s resistance rises for the same reason.'; }}]},
+
+    {id:'eivt', t:'Energy transferred', lv:'ks4', part:'heat',
+      setup:function(){ Q.v=pickOne([2.5,3,3.5,4]); Q.tm=pickOne([2,4,5]); CC.set({mat:'metal', heat:true, V:Q.v, T:teq(Q.v), reverse:false, follow:true, hide:hideSome({})}); },
+      steps:[
+        {kind:'opts', ask:function(){ return 'The wire has stopped heating up: it now loses energy to the room as fast as the current transfers it. <b>Which equation gives the energy transferred to the wire?</b>'; },
+          opts:function(){ return [['E = I × V × t',1],['E = [[I × V|t]]',0],['E = I × R × t',0],['E = [[V × t|I]]',0]]; },
+          model:function(){ return 'Energy transferred = current × voltage × time: E = IVt, with E in joules (J).'; }},
+        {kind:'calc', ask:function(){ return 'Read the voltage and the current from the meters. Calculate the energy transferred to the wire in <b>'+Q.tm.toFixed(1)+' minutes</b>.'; },
+          ans:function(){ return amps()*V*60*Q.tm; }, tol:0.02, unit:'J', unitName:'joules',
+          work:function(){ var I=amps(), t=60*Q.tm; return 't = '+Q.tm.toFixed(1)+' × 60<br>t = '+t+' s<br>E = IVt<br>E = '+A2(I)+' × '+V.toFixed(1)+' × '+t+'<br>E = '+sf(I*V*t,3)+' J'; },
+          model:function(){ return 'The time must be in seconds. All of this energy goes to the ions as the electrons collide with them: the heating effect.'; }}]},
+
+    {id:'hot', t:'A hotter wire', lv:'ial ib', part:'heat',
+      setup:function(){ CC.set({mat:'metal', heat:false, T:20, V:6, reverse:false, follow:true, hide:hideSome({tally:1})}); Q.I0=amps(); Q.ref=CC.trial(QRUN,4); CC.ref({d:Q.ref.drifted, lab:'at 20 °C'}); },
+      steps:[
+        {kind:'run', ask:function(){ return 'At 20 °C and 6.0 V the average electron drifts as far as the dashed outline in '+QRUN+' s. Check heats the wire to <b>300 °C</b>, with the same '+word()+', and runs it. <b>How far will the average electron drift now?</b>'; },
+          opts:function(){ return [['Less far than at 20 °C',1],['The same distance as at 20 °C',0],['Further than at 20 °C',0]]; },
+          go:function(){ CC.set({T:300}); },
+          model:function(st){ return 'At 300 °C each electron in the model hit an ion about '+st.collisionsEach.toFixed(1)+' times a second, against '+Q.ref.collisionsEach.toFixed(1)+' at 20 °C. The drift '+(ib()?'speed':'velocity')+' is smaller, so the current fell from '+A2(Q.I0)+' A to '+A2(st.current)+' A.'; }},
+        {kind:'chips', ask:function(){ return '<b>Explain why the resistance of a metal increases as its temperature increases.</b> Choose all the points that would score.'; },
+          r:function(){ return ['The lattice ions vibrate with a greater amplitude','The electrons collide with the lattice ions more often','So the drift '+(ib()?'speed':'velocity')+' of the electrons decreases', ib()?'So the current decreases: at constant V, R = V/I increases':'I = nqvA with n unchanged, so I decreases and R = V/I increases']; },
+          w:function(){ return ['The electrons collide with each other more often',ib()?'More free electrons are released':'More conduction electrons are released','The electrons move faster, so the resistance decreases']; },
+          model:function(){ return 'Greater lattice vibrations, so more frequent collisions between the electrons and the lattice ions, so a smaller drift '+(ib()?'speed':'velocity')+' and a smaller current: the resistance increases. Collisions between electrons, and “the electrons move faster”, score nothing.'; }}]},
+
+    {id:'ntc', t:'A thermistor', lv:'ial ib', part:'heat',
+      setup:function(){ CC.set({mat:'therm', T:20, V:6, reverse:false, follow:false, hide:hideSome({bar:1,tally:1})}); Q.I0=amps(); Q.n0=CC.state().free; },
+      steps:[
+        {kind:'run', ask:function(){ var st=CC.state(); return 'The thermistor’s water bath is at 20 °C: '+ofN(st)+' released an electron. Check heats the water to <b>80 °C</b> and runs it. <b>What happens to the current?</b>'; },
+          opts:function(){ return [['It increases',1],['It stays the same',0],['It decreases',0]]; },
+          go:function(){ CC.set({T:80}); },
+          model:function(st){ return 'Now '+ofN(st)+' released an electron, and the current rose from '+mA(Q.I0)+' mA to '+mA(st.current)+' mA. The thermistor’s resistance decreased.'; }},
+        {kind:'chips', ask:function(){ return '<b>Explain why the resistance of an NTC thermistor decreases as its temperature increases.</b> Choose all the points that would score.'; },
+          r:function(){ return ib()
+            ? ['More energy is transferred to the atoms','More electrons are released: more charge carriers','So the current increases at the same p.d.','R = V/I, so the resistance decreases']
+            : ['More energy is transferred to the atoms (the lattice)','More conduction electrons are released, so n increases','I = nqvA, so the current increases','R = V/I, so the resistance decreases']; },
+          w:function(){ return ['The lattice vibrates less, so there are fewer collisions','The thermistor expands, so its area A increases','The electrons move faster, so the drift '+(ib()?'speed':'velocity')+' increases']; },
+          model:function(){ return 'The lattice does vibrate more, which on its own would raise the resistance, but far more electrons are released, so '+(ib()?'the number of charge carriers':'n')+' rises much more than the drift '+(ib()?'speed':'velocity')+' falls: the current increases and the resistance decreases.'; }}]},
+
+    {id:'ldr', t:'An LDR', lv:'ial ib', part:'charge',
+      setup:function(){ CC.set({mat:'ldr', light:10, V:6, reverse:false, follow:false, hide:hideSome({bar:1,tally:1})}); Q.I0=amps(); Q.R0=CC.state().resistance; },
+      steps:[
+        {kind:'run', ask:function(){ var st=CC.state(); return 'The LDR is in dim light (10 lux): '+ofN(st)+' released an electron. Check makes the light far brighter (<b>1000 lux</b>) and runs it. <b>What happens to the resistance of the LDR?</b>'; },
+          opts:function(){ return [['It decreases',1],['It stays the same',0],['It increases',0]]; },
+          go:function(){ CC.set({light:1000}); },
+          model:function(st){ return 'Now '+ofN(st)+' released an electron. The current rose from '+mA(Q.I0)+' mA to '+mA(st.current)+' mA, so R = V/I fell from '+sf(Q.R0/1000,3)+' kΩ to '+sf(st.resistance,3)+' Ω.'; }},
+        {kind:'chips', ask:function(){ return '<b>Explain why the resistance of an LDR decreases as the light intensity increases.</b> Choose all the points that would score.'; },
+          r:function(){ return ib()
+            ? ['More photons arrive at the LDR each second','More electrons gain enough energy to be released','There are more charge carriers (free electrons)','So the current increases at the same p.d.: R = V/I decreases']
+            : ['More photons arrive at the LDR each second','More electrons gain enough energy to be released','The number of conduction electrons per unit volume, n, increases','I = nqvA, so the current increases and the resistance decreases']; },
+          w:function(){ return ['The photons push the electrons along, so they drift faster','The light heats the LDR, so its lattice vibrates more','The light makes the atoms vibrate less, so fewer collisions']; },
+          model:function(){ return 'Brighter light: more photons each second, so more electrons gain enough energy to be released. '+(ib()?'There are more charge carriers':'n increases')+', so the current increases and the resistance decreases.'; }}]},
+
+    {id:'ins', t:'An insulator', lv:'ial ib', part:'charge',
+      setup:function(){ CC.set({mat:'metal', heat:false, T:20, V:6, reverse:false, follow:false, hide:hideSome({bar:1,tally:1})}); Q.I0=amps(); },
+      steps:[
+        {kind:'run', ask:function(){ return 'The copper wire at 6.0 V carries '+A2(Q.I0)+' A. Check swaps it for a <b>plastic rod</b> of the same size, at the same '+word()+', and runs it. <b>What will the ammeter read?</b>'; },
+          opts:function(){ return [['Almost zero',1],['About half as much',0],['The same as the copper',0]]; },
+          go:function(){ CC.set({mat:'ins'}); },
+          model:function(){ return 'The ammeter reads 0.00 mA. In the plastic the electrons are held by their atoms, so there are almost no charge carriers that are free to move.'; }},
+        {kind:'chips', ask:function(){ return ib() ? '<b>Distinguish between a conductor and an insulator in terms of charge carriers.</b> Choose all the points that would score.' : '<b>Use I = nqvA to explain why plastic has a far greater resistivity than copper.</b> Choose all the points that would score.'; },
+          r:function(){ return ib()
+            ? ['A conductor has many electrons that are free to move','An insulator has few or no free electrons (charge carriers)','With a p.d., the charge carriers in a conductor move: a current']
+            : ['In plastic the electrons are held by their atoms','So n is many orders of magnitude smaller than in copper','I = nqvA is almost zero, so the resistivity is very large']; },
+          w:function(){ return ['An insulator has no electrons at all','A conductor is a good conductor of electricity','In an insulator the ions vibrate too much for a current']; },
+          model:function(){ return ib()
+            ? 'A conductor has many charge carriers (free electrons) that are free to move; an insulator has few or none. Answers that only say “good” or “bad” conductor score nothing.'
+            : 'The number of conduction electrons per unit volume, n, differs by many orders of magnitude between materials, so for the same p.d. and size I = nqvA differs as much: that is why resistivities range so widely.'; }}]},
+
+    {id:'nps', t:'Electrons each second', lv:'ial ib', part:'charge',
+      setup:function(){ Q.v=pickOne([2,2.5,4,4.5,5]); CC.set({mat:'metal', heat:false, T:20, V:Q.v, reverse:false, follow:true, hide:hideSome({})}); },
+      steps:[
+        {kind:'calc', ask:function(){ return 'Read the current from the ammeter. Calculate the number of electrons that pass a point in the wire <b>each second</b>.'; },
+          data:[['e','1.60 × 10⁻¹⁹ C']],
+          ans:function(){ return amps()/QE; }, tol:0.02, unit:'s⁻¹', unitName:'electrons each second',
+          work:function(){ var I=amps(); return (ib()?'I = [[Δq|Δt]]<br>Δq = '+A2(I)+' × 1<br>Δq = '+A2(I)+' C':'Q = It<br>Q = '+A2(I)+' × 1<br>Q = '+A2(I)+' C')+'<br>N = [['+A2(I)+'|1.60 × 10⁻¹⁹]]<br>N = '+sciH(I/QE,3)+' s⁻¹'; },
+          model:function(){ return 'In each second '+A2(amps())+' C passes, and each electron carries 1.60 × 10⁻¹⁹ C.'; }}]},
+
+    {id:'vd', t:'Drift velocity', lv:'ial', part:'charge',
+      setup:function(){ Q.v=pickOne([1.5,2,2.5,4,5]); CC.set({mat:'metal', heat:false, T:20, V:Q.v, reverse:false, follow:true, hide:hideSome({})}); },
+      steps:[
+        {kind:'calc', ask:function(){ return 'Read the current from the ammeter. Calculate the drift velocity of the conduction electrons in the copper wire.'; },
+          data:[['n','8.5 × 10²⁸ m⁻³'],['A','5.0 × 10⁻⁸ m²'],['e','1.60 × 10⁻¹⁹ C']],
+          ans:function(){ return amps()/NQA; }, tol:0.02, unit:'m s⁻¹', unitName:'metres per second',
+          work:function(){ var I=amps(); return 'I = nqvA<br>'+A2(I)+' = 8.5 × 10²⁸ × 1.60 × 10⁻¹⁹ × v × 5.0 × 10⁻⁸<br>'+A2(I)+' = 680v<br>v = [['+A2(I)+'|680]]<br>v = '+sciH(I/NQA,3)+' m s⁻¹'; },
+          model:function(){ return 'Use of I = nqvA, then rearrange for v: a few millimetres each second.'; }}]},
+
+    {id:'ratio', t:'A thinner wire', lv:'ial', part:'charge',
+      setup:function(){ CC.set({mat:'metal', heat:false, T:20, V:3, reverse:false, follow:true, hide:hideSome({tally:1})}); },
+      steps:[
+        {kind:'opts', ask:function(){ return 'This copper wire is joined in series with a second copper wire that has <b>half its diameter</b>. <b>How does the drift velocity in the thinner wire compare?</b>'; },
+          opts:function(){ return [['It is four times as great',1],['It is twice as great',0],['It is the same',0],['It is half as great',0]]; },
+          model:function(){ return 'In series the current I is the same in both, and n and q are the same (both copper). Half the diameter gives a quarter of the area A, so in I = nqvA the drift velocity v is four times as great.'; }}]}
+  ];
+  ROUNDS.forEach(function(r){ r.lv=r.lv.split(' '); r.steps.forEach(function(p){ p.lv=p.lv?p.lv.split(' '):null; }); });
+  function title(r){ return typeof r.t==='function'?r.t():r.t; }
+
+  // ---- the picture as the answer: two rows of arrows under the wire ----
+  function qpDraw(){
+    if(!Q.dirOn){ gQ.innerHTML=''; return; }
+    var x=L.wx, W=L.W, yb=L.wy+L.H, g='', sel=Q.dsel||{}, mk=Q.dmark||{};
+    function pick(px,y,k,side,lab){ var key=k+':'+side, on=sel[k]===side, m=mk[key], col=m==='ok'?'var(--good)':m==='no'?'var(--bad)':on?'var(--topic)':'var(--ink-faint)', ac=k==='e'?ELC2():'var(--cur)', d=side==='l'?-1:1;
+      return '<g class="qp-t pick" data-qp="'+key+'" data-pick="'+key+'" tabindex="0" role="button" aria-label="'+lab+(side==='l'?' to the left':' to the right')+'" aria-pressed="'+on+'">'+
+        rect(px,y,38,22,on||m?'var(--topic-soft)':'var(--panel)',' rx="6" class="qp-ring" stroke="'+col+'" stroke-width="'+(on||m?2.6:1.4)+'"'+(on||m?'':' stroke-dasharray="4 3"'))+
+        arrow(px+19-d*11,y+11,px+19+d*11,y+11,ac,2)+'</g>'; }
+    function row(px,y,k,lab,lw){ var c=k==='e'?ELC2():'var(--cur)';
+      return txt(px+lw,y+15,lab,{a:'end',fs:12,w:600,c:c})+pick(px+lw+8,y,k,'l',lab)+pick(px+lw+52,y,k,'r',lab); }
+    var lwE=9*7.2, lwC=20*7.2, wE=lwE+8+82, wC=lwC+8+82;
+    if(tall){ g+=row(x+W/2-wC/2+(lwC-lwE),yb+30,'e','Electrons',lwE)+row(x+W/2-wC/2,yb+58,'c','Conventional current',lwC); }
+    else { var x0=x+W/2-(wE+30+wC)/2; g+=row(x0,yb+25,'e','Electrons',lwE)+row(x0+wE+30,yb+25,'c','Conventional current',lwC); }
+    setKeepFocus(gQ,g); }
+  function qpChoose(key){ if(!Q.dirOn || Q.dmark || Q.stage!=='open') return; var p=key.split(':'); Q.dsel=Q.dsel||{}; Q.dsel[p[0]]=p[1]; qpDraw(); qChk.disabled=!(Q.dsel.e && Q.dsel.c); }
+  svg.addEventListener('click', function(e){ var t=e.target.closest&&e.target.closest('[data-qp]'); if(t) qpChoose(t.getAttribute('data-qp')); });
+  svg.addEventListener('keydown', function(e){ var t=e.target.closest&&e.target.closest('[data-qp]'); if(t && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); qpChoose(t.getAttribute('data-qp')); } });
+
+  // ---- the round engine ----
+  var HIDE=['cc-mat-wrap','cc-heat-wrap','cc-sliders','cc-rev','cc-follow','cc-note','cc-working'];
+  function qHide(){ HIDE.forEach(function(id){ $('#'+id).hidden=true; }); }
+  function qClear(){ clearTimeout(Q.timer); CC.onEnd=null; Q.running=false; Q.dirOn=false; Q.dsel=null; Q.dmark=null; Q.pick=null; qpDraw(); }
+  function lockGo(){ var lk=Q.on && (Q.stage==='open' || Q.running); goBtn.disabled=lk; $('#cc-reset').disabled=lk; }
+  function qScore(pop){ var e=$('#cc-q-score'); e.textContent='Score '+Q.score+' / '+Q.out; if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
+  function verdict(ok,html){ var d=document.createElement('div'); d.className='qverdict '+(ok?'ok':'no'); d.setAttribute('role','status'); d.innerHTML=FR(html); qBody.appendChild(d); return d; }
+  function lockBody(){ each(qBody.querySelectorAll('button,input'), function(b){ b.disabled=true; }); }
+  function qMark(got,of){ Q.got+=got; Q.of+=of; Q.score+=got; Q.out+=of; qScore(true); }
+  function markOpts(){ each(qBody.querySelectorAll('#cc-q-opts button'), function(b){ var k=+b.dataset.k; if(Q.opts[k][1]) b.classList.add('is-right'); else if(k===Q.pick) b.classList.add('is-wrong'); }); }
+  function rightOpt(){ for(var k=0;k<Q.opts.length;k++) if(Q.opts[k][1]) return Q.opts[k][0]; return ''; }
+  function qStart(){
+    qClear(); Q.list=ROUNDS.filter(function(r){ return r.lv.indexOf(lvl())>=0 && (!PART || r.part===PART); });
+    Q.i=0; Q.score=0; Q.out=0; Q.log=[]; qDeal(); }
+  function qDeal(){
+    var r=Q.list[Q.i]; Q.r=r; Q.got=0; Q.of=0; Q.si=0; qClear(); stop();
+    Q.steps=r.steps.filter(function(p){ return !p.lv || p.lv.indexOf(lvl())>=0; });
+    CC.ref(null); Q.setting=true; CC.set({run:QRUN}); r.setup(); Q.setting=false; started=false; seed(); draw();
+    qStage(0); }
+  function qStage(si){
+    var r=Q.r, p=si==='summary'?null:Q.steps[si], h='';
+    Q.si=si; Q.stage=p?'open':'summary'; Q.pick=null;
+    $('#cc-q-round').textContent=p?'Question '+(Q.i+1)+' of '+Q.list.length+': '+title(r):'All questions done';
+    qScore(false); qChk.hidden=true; qChk.disabled=true; qChk.textContent='Check'; qNx.hidden=true; qNx.innerHTML='Next &rarr;';
+    statsEl.hidden=true;
+    if(!p){
+      h='<p class="qprompt"><b>Score '+Q.score+' out of '+Q.out+'.</b> '+(Q.score>=0.8*Q.out?'Excellent: you can explain what the charge carriers do, in the words the mark schemes credit.':'Try again to beat it: the points that score are the ones in green.')+'</p>'+
+        '<div class="qsum">'+Q.log.map(function(l){ return '<span>'+l.t+'</span><b>'+l.got+' / '+l.of+'</b>'; }).join('')+'</div>';
+      qNx.innerHTML='Try again'; qNx.hidden=false; statsEl.hidden=false; }
+    else {
+      h='<p class="qprompt">'+(p.kind==='calc'?'<b>Calculate.</b> ':'')+p.ask()+'</p>';
+      if(p.data) h+='<div class="qdata">'+p.data.map(function(d){ return '<span>'+d[0]+'</span><b>'+d[1]+'</b>'; }).join('')+'</div>';
+      if(p.kind==='dir'){ h+='<p class="qsub">Answer on the picture: click an arrow in each row under the wire. Then Check plays it.</p>'; Q.dirOn=true; Q.dsel={}; qpDraw(); }
+      else if(p.kind==='run'||p.kind==='opts'){ Q.opts=shuffle(p.opts().slice());
+        h+='<div class="qopts" id="cc-q-opts" role="group" aria-label="Your answer">'+Q.opts.map(function(o,k){ return '<button type="button" data-k="'+k+'" aria-pressed="false">'+FR(o[0])+'</button>'; }).join('')+'</div>';
+        if(p.kind==='run') qChk.textContent='Check: run it'; }
+      else if(p.kind==='chips'){ Q.chips=shuffle(p.r().map(function(t){ return {t:t,ok:1,on:false}; }).concat(p.w().map(function(t){ return {t:t,ok:0,on:false}; })));
+        h+='<div class="qchips" id="cc-q-chips" role="group" aria-label="Points">'+Q.chips.map(function(x,j){ return '<button type="button" data-k="'+j+'" aria-pressed="false">'+x.t+'</button>'; }).join('')+'</div>'; }
+      else if(p.kind==='calc'){ h+='<div class="qnum"><input id="cc-q-in" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer in '+p.unitName+'"><span>'+p.unit+'</span></div>';
+        if(p.unit!=='C' && p.unit!=='J') h+='<p class="qsub">Standard form: type 2.6e-3 or 2.6 × 10^-3.</p>';
+        qChk.disabled=false; }
+      qChk.hidden=false; }
+    qBody.innerHTML=h; lockGo(); }
+  function qNextBtn(){
+    var last=Q.si>=Q.steps.length-1;
+    qNx.innerHTML=!last?'Next part &rarr;':(Q.i>=Q.list.length-1?'See your score &rarr;':'Next question &rarr;');
+    qNx.hidden=false; qChk.hidden=true; statsEl.hidden=false; try{ qNx.focus({preventScroll:true}); }catch(e){} }
+  function parseNum(s){
+    s=String(s).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(x){ return '^'+x.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){ return '−0123456789'.charAt('⁻⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)); }); })
+      .replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'');
+    var m=s.match(/^(-?\d*\.?\d+)(?:[x×*]10\^(-?\d+))?$/i); if(m) return parseFloat(m[1])*(m[2]!==undefined?Math.pow(10,+m[2]):1);
+    if(/^-?\d*\.?\d+e[+-]?\d+$/i.test(s)) return parseFloat(s);
+    return NaN; }
+  function qCheck(){
+    var p=Q.steps[Q.si], ok, d;
+    if(p.kind==='dir'){ var re=plusLeft?'l':'r', rc=plusLeft?'r':'l', ge=Q.dsel.e===re, gc=Q.dsel.c===rc;
+      Q.dmark={}; Q.dmark['e:'+re]='ok'; Q.dmark['c:'+rc]='ok'; if(!ge) Q.dmark['e:'+Q.dsel.e]='no'; if(!gc) Q.dmark['c:'+Q.dsel.c]='no'; qpDraw();
+      var got=(ge?1:0)+(gc?1:0); qMark(got,2); lockBody(); Q.stage='marked';
+      verdict(got===2,(got===2?'<b>✓ Both right.</b> ':'<b>'+got+' of 2.</b> ')+p.model()+' <span class="model">Watch: the arrows under the wire now show both directions.</span>');
+      CC.set({hide:hideSome({bar:1,tally:1}), follow:true}); play(); Q.running=true; lockGo();
+      Q.timer=setTimeout(function(){ stop(); readings(); Q.running=false; lockGo(); }, 6000);
+      qNextBtn(); return; }
+    if(p.kind==='run'){ var ans=Q.pick; lockBody(); qChk.hidden=true;
+      var w=document.createElement('p'); w.className='qsub'; w.textContent='Watch the run: '+QRUN+' s.'; qBody.appendChild(w);
+      Q.running=true; Q.stage='running'; lockGo();
+      CC.onEnd=function(st){ CC.onEnd=null; Q.running=false; w.remove(); ok=!!Q.opts[ans][1]; Q.pick=ans; markOpts();
+        qMark(ok?1:0,1); verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> The answer: '+rightOpt()+'. ')+p.model(st));
+        Q.stage='marked'; lockGo(); qNextBtn(); };
+      stop(); if(p.go) p.go(); CC.set({run:QRUN}); play(); return; }
+    if(p.kind==='opts'){ ok=!!Q.opts[Q.pick][1]; markOpts(); lockBody(); qMark(ok?1:0,1);
+      verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> The answer: '+rightOpt()+'. ')+p.model()); Q.stage='marked'; lockGo(); qNextBtn(); return; }
+    if(p.kind==='chips'){ var got2=0, bad=0, n=p.r().length;
+      each(qBody.querySelectorAll('#cc-q-chips button'), function(b){ var x=Q.chips[+b.dataset.k], tag=document.createElement('span'); tag.className='tag';
+        if(x.ok && x.on){ got2++; b.classList.add('is-right'); tag.textContent='✓ scores'; }
+        else if(!x.ok && x.on){ bad++; b.classList.add('is-wrong'); tag.textContent='✗ does not score'; }
+        else if(x.ok){ b.classList.add('is-missed'); tag.textContent='Missed: this scores'; }
+        else return;
+        b.appendChild(tag); });
+      var m=Math.max(0,got2-bad); qMark(m,n); lockBody();
+      verdict(m===n,(m===n?'<b>✓ All '+n+', and nothing wrong.</b>':'<b>'+m+' of '+n+'.</b> '+(bad?'A wrong point cancels a right one. ':''))+'<span class="model">'+p.model()+'</span>');
+      Q.stage='marked'; lockGo(); qNextBtn(); return; }
+    if(p.kind==='calc'){ var inp=$('#cc-q-in'), v=parseNum(inp.value), a=p.ans();
+      if(!isFinite(v)){ inp.focus(); return; }
+      ok=Math.abs(v-a)/a<=p.tol; qMark(ok?2:0,2); lockBody();
+      var aS=(p.unit==='C'||p.unit==='J')?sf(a,3):sciH(a,3);
+      d=verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite:</b> the answer is '+aS+' '+p.unit+'. ')+p.model()+'<div class="eq">'+p.work()+'</div>');
+      alignEquals(d.querySelector('.eq')); Q.stage='marked'; lockGo(); qNextBtn(); }
+  }
+  function qNext(){
+    if(Q.stage==='summary'){ qStart(); return; }
+    if(Q.si<Q.steps.length-1){ Q.dirOn=false; qpDraw(); qStage(Q.si+1); return; }   // the same round: the picture stays as it is
+    qClear(); Q.log.push({t:title(Q.r), got:Q.got, of:Q.of}); Q.i++;
+    if(Q.i>=Q.list.length){ Q.r={t:''}; stop(); readings(); qStage('summary'); } else qDeal(); }
+  qBody.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b || b.disabled || !Q.on) return; var grp=b.parentNode;
+    if(grp.id==='cc-q-opts'){ Q.pick=+b.dataset.k; each(grp.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qChk.disabled=false; }
+    else if(grp.id==='cc-q-chips'){ var x=Q.chips[+b.dataset.k]; x.on=!x.on; b.setAttribute('aria-pressed', String(x.on)); qChk.disabled=!Q.chips.some(function(y){ return y.on; }); } });
+  qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='cc-q-in'){ e.preventDefault(); if(!qChk.hidden) qCheck(); } });
+  qChk.addEventListener('click', function(){ if(!qChk.disabled) qCheck(); });
+  qNx.addEventListener('click', qNext);
+  // Explore | Questions. The note, the readings and the working give the answers away, so they are hidden in the Questions
+  // until a part is answered, with the sliders and the other choices (each question sets the picture itself).
+  function setMode(m){
+    Q.on=m==='predict'; qClear(); stop();
+    $('#cc-q').hidden=!Q.on;
+    if(Q.on){ qHide(); qStart(); }
+    else { Q.stage=''; lockGo(); statsEl.hidden=false; HIDE.forEach(function(id){ $('#'+id).hidden=false; });
+      CC.ref(null); CC.set({run:30, hide:{}, follow:true}); showControls(); reset(); }
+  }
+  var modeSeg=segGroup($('#cc-mode'), setMode);
 
   // ---------- teacher page (not in a workout frame): the teach kit ----------
   // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
@@ -1009,7 +1365,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- end of teach kit ----
   if(typeof teachPage==='function'){
     document.querySelector('.page-head').appendChild($('#cc-level'));
-    teachPage({svg:svg, mode:'cc-mode', strip:['cc-mat-wrap','cc-heat-wrap'], q:null});
+    // the student version: the 2b Charge and Energy tab at IGCSE (no IAL Unit 2 or IB B.5 workout frames this page yet)
+    teachPage({svg:svg, mode:'cc-mode', strip:['cc-mat-wrap','cc-heat-wrap'], q:(PW_LEVEL==='ial'||PW_LEVEL==='ib')?null:{href:'../circuits.html#charge'}});
   }
 
   if(PW_LEVEL==='ial'||PW_LEVEL==='ib'){ levelSeg.pick(PW_LEVEL); heat=false; heatSeg.pick('set'); }
@@ -1020,7 +1377,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   if((m=QS.match(/[?&]light=([\d.]+)/))){ lv=clamp(Math.round(10*Math.log10(Math.max(1,+m[1]))),0,30); lIn.value=lv; }
   if(/[?&]rev\b/.test(QS)) plusLeft=false;
   showControls(); layout(); seed(); redrawStatic(); draw();
-  if(window.ResizeObserver) new ResizeObserver(function(){ var was=tall, w=svg.getBoundingClientRect().width; if((w<520)!==was && w>0){ layout(); seed(); redrawStatic(); draw(); } }).observe(svg);
+  if(window.ResizeObserver) new ResizeObserver(function(){ var was=tall, w=svg.getBoundingClientRect().width; if((w<520)!==was && w>0){ layout(); seed(); redrawStatic(); draw(); qpDraw(); } }).observe(svg);
+  if(/[?&]show=predict\b/.test(QS)){ modeSeg.pick('predict'); setMode('predict'); }
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
