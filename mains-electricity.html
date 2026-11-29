@@ -496,6 +496,30 @@ table.data th{background:var(--panel-2);font-weight:500;color:var(--ink-soft);te
 .circ .lab{fill:var(--ink-soft);font-size:12px}
 .anim-wrap{margin-bottom:6px}
 .g-line.g-line-b{stroke:var(--force);stroke-dasharray:8 5}
+/* Make It Safe (TODO 4u, 30 Nov 2026): deal an appliance, work out its current, choose the fuse, decide on the earth wire */
+.mis-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 20px;align-items:start}
+@media (max-width:760px){.mis-card{grid-template-columns:minmax(0,1fr)}}
+.mis-app{border:1px solid var(--panel-border);border-radius:10px;background:var(--panel-2);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.mis-app .mis-round{font:500 12.5px var(--f-mono);color:var(--ink-soft)}
+.mis-app .mis-name{font:700 20px var(--f-head);color:var(--ink)}
+.mis-app dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:14px}
+.mis-app dt{color:var(--ink-soft);font:500 12.5px var(--f-mono);padding-top:2px}
+.mis-app dd{margin:0;font-weight:600}
+.mis-q{display:flex;flex-direction:column;gap:10px}
+.mis-row{display:flex;flex-direction:column;gap:5px}
+.mis-row>.mis-lab{font-size:14px}
+.mis-opts{display:flex;flex-wrap:wrap;gap:6px}
+.mis-opts button{font:500 13.5px var(--f-mono);min-width:64px;min-height:44px;padding:6px 14px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.mis-opts button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.mis-opts button.is-right{border-color:var(--good);background:var(--good-soft)}
+.mis-opts button.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mis-opts button:disabled{cursor:default;color:var(--ink)}
+.mis-fb{font-size:13.5px;line-height:1.5;padding:8px 12px;border-radius:8px;border-left:3px solid var(--good);background:var(--good-soft)}
+.mis-fb.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.mis-fb ul{margin:4px 0 0;padding-left:18px}
+.mis-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mis-score{font:500 13px var(--f-mono);color:var(--ink-soft)}
+.mis-sum{grid-column:1/-1}
 </style>
 <div class="page">
 <header class="page-head">
@@ -554,7 +578,7 @@ const raf=f=>requestAnimationFrame(f);
 
 // Units merge (3 Nov 2026): this unit's Units and Key Terms tabs are now one tab, so old links go there.
 try{const to={units:'unit-2-units-and-terms.html#units'}[location.hash.slice(1)];if(to){if(to[0]==='#')history.replaceState(null,'',to);else{location.replace(to);return;}}}catch(e){}
-const STORE_KEY='unit2a-v4',OLD_STORE_KEY='unit2a-v3';
+const STORE_KEY='unit2a-v5',OLD_STORE_KEY='unit2a-v4';
 const TAB_IDS=["overview","safety","heating","power","energy",'sumup'];
 let activeTab='overview';
 const reflowers=[];
@@ -1674,7 +1698,8 @@ function wordBox(panel,title,parts,extras){
 }
 
 /* ================= 3. SAFETY ================= */
-frameAct('safety','animations/electromagnets.html','breaker','Circuit breaker animation: an electromagnet in series with the circuit trips the breaker when the current is too big','circuit breaker',true);
+// 30 Nov 2026 (TODO 9k): the mains safety animation's Questions come first; they hold the earth-wire-and-fuse chain, so the Order that was here is cut.
+frameAct('safety','animations/mains-safety.html','predict&level=igcse','Mains safety animation: an appliance with a fault, the earth wire, the fuse, a circuit breaker and double insulation, with questions','mains safety',true);
 createMatchGame({host:act('safety','Match','Safety features','Select a safety feature, then select how it protects the user. Select a joined card to undo it.'),
   leftTitle:'Safety feature',rightTitle:'How it protects',narrowLeft:true,pairs:[
     {id:'i',l:'Insulation',r:'Plastic around each wire stops you touching the metal inside it'},
@@ -1683,16 +1708,82 @@ createMatchGame({host:act('safety','Match','Safety features','Select a safety fe
     {id:'f',l:'Fuse',r:'A thin wire that melts and breaks the circuit if the current is too big'},
     {id:'c',l:'Circuit breaker',r:'A switch that opens automatically if the current is too big, and can be reset'}
   ]});
-createReorder({host:act('safety','Order','How the earth wire and fuse work together','A loose live wire touches the metal case of a toaster. Put the steps in order. Drag a row or use the arrows.'),
-  steps:[
-    {id:'z',text:'The earth wire is connected to the metal case.'},
-    {id:'a',text:'In a fault, the live wire touches the metal case, so the case becomes live.'},
-    {id:'b',text:'The earth wire is a low resistance path, so a large current flows from the case through it to earth.'},
-    {id:'c',text:'This current is bigger than the fuse rating.'},
-    {id:'d',text:'The fuse wire heats up and melts.'},
-    {id:'e',text:'The circuit is broken: the appliance is isolated, so the case can no longer give a shock.'}
-  ],constraints:chain(['z','a','b','c','d','e']),
-  why:'The earth wire gives the fault current an easy path to the ground, so the current is large enough to melt the fuse and cut off the live supply.'});
+/* Make It Safe (TODO 4u, 30 Nov 2026; 2.2, 2.4). Deal an appliance: its power on the 230 V mains and its case. The student works
+   out the current from P = IV, chooses the 3 A, 5 A or 13 A fuse and says whether it needs an earth wire. Each part is marked
+   with its reason in the mark schemes' words (fuse: the lowest rating above the normal current; too small: it melts in normal
+   use; too large: a fault current may not melt it, so the cable could overheat; earth wire: a metal case could become live;
+   plastic is an insulator, so a double insulated case cannot). Energy stays in joules: no kWh or cost (not in 4PH1). */
+(function(){
+  const APPS=[
+    ['A kettle',2530,'metal'],['A toaster',920,'metal'],['A hair dryer',1380,'plastic'],['A table lamp',92,'plastic'],
+    ['An electric heater',2070,'metal'],['A microwave oven',1035,'metal'],['A television',115,'plastic'],['A food mixer',460,'plastic'],
+    ['An iron',2300,'metal'],['A metal desk lamp',46,'metal'],['A fan heater',1840,'metal'],['A games console',161,'plastic']];
+  const FUSES=[3,5,13], N=5;
+  const n=x=>calcNum(x);
+  const best=I=>FUSES.find(f=>f>I);
+  const host=act('safety','Calculate','Make it safe','Each appliance runs on the 230 V mains. Work out its current, choose its fuse and decide whether it needs an earth wire.');
+  const card=mk('div','mis-card');host.appendChild(card);
+  let list=[],i=0,res=[],cur=null;
+  function deal(){ list=shuffle(APPS.map((a,k)=>k)).slice(0,N); i=0; res=[]; show(); }
+  function show(){
+    if(i>=N){ summary(); return; }
+    const a=APPS[list[i]], P=a[1], I=+(P/230).toFixed(2), metal=a[2]==='metal';
+    cur={a,P,I,metal,fuse:null,earth:null};
+    card.innerHTML='<div class="mis-app" aria-live="polite"><span class="mis-round">Appliance '+(i+1)+' of '+N+'</span><span class="mis-name">'+a[0]+'</span>'+
+      '<dl><dt>Power</dt><dd>'+n(P)+' W</dd><dt>Voltage</dt><dd>230 V</dd><dt>Case</dt><dd>'+(metal?'Metal':'Plastic, with the double insulation symbol (a square inside a square)')+'</dd></dl></div>'+
+      '<div class="mis-q">'+
+      '<div class="mis-row"><label class="mis-lab" for="mis-i">1. The current in the appliance is</label><div class="calc-input-wrap"><input class="calc-num-input" id="mis-i" type="text" inputmode="decimal" autocomplete="off"><span class="calc-input-unit">A</span></div></div>'+
+      '<div class="mis-row"><span class="mis-lab" id="mis-fl">2. Fuses come in 3 A, 5 A and 13 A. Its fuse should be</span><div class="mis-opts" data-q="fuse" role="group" aria-labelledby="mis-fl">'+FUSES.map(f=>'<button type="button" data-v="'+f+'" aria-pressed="false">'+f+' A</button>').join('')+'</div></div>'+
+      '<div class="mis-row"><span class="mis-lab" id="mis-el">3. Does it need an earth wire?</span><div class="mis-opts" data-q="earth" role="group" aria-labelledby="mis-el"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>'+
+      '<div class="mis-btns"><button class="btn primary" type="button" data-a="check">Check</button><span class="mis-score">'+scoreText()+'</span></div>'+
+      '<div class="mis-out"></div></div>';
+  }
+  function scoreText(){ const g=res.reduce((s,r)=>s+r,0); return res.length?'Score '+g+' / '+res.length*3:''; }
+  function check(){
+    const inp=card.querySelector('#mis-i'), v=parseFloat(String(inp.value).replace(/\s+/g,'').replace(',','.').replace(/A$/i,''));
+    if(!isFinite(v)||cur.fuse==null||cur.earth==null){ const o=card.querySelector('.mis-out'); o.innerHTML='<p class="fb bad">Answer all three parts first.</p>'; if(!isFinite(v)) inp.focus(); return; }
+    const c=cur, okI=Math.abs(v-c.I)<=0.02*c.I+0.005, b=best(c.I), okF=c.fuse===b, okE=(c.earth==='yes')===c.metal;
+    const pts=[];
+    pts.push((okI?'✓ ':'✗ ')+'The current is '+n(c.I)+' A.');
+    pts.push((okF?'✓ ':'✗ ')+(okF?b+' A is the lowest rating above the normal current of '+n(c.I)+' A.'
+      :(c.fuse<c.I?'A '+c.fuse+' A fuse is below the normal current of '+n(c.I)+' A, so it would melt in normal use. ':'A '+c.fuse+' A fuse is far above the normal current of '+n(c.I)+' A: in a fault the current could rise a lot without melting it, so the cable could overheat. ')+'Choose '+b+' A, the lowest rating above '+n(c.I)+' A.'));
+    pts.push((okE?'✓ ':'✗ ')+(c.metal?'Yes: if the live wire touched the metal case, the case would become live. The earth wire gives the fault current a low-resistance path to earth, so the fuse melts.'
+      :'No: the plastic case is an insulator, so it cannot become live (double insulation). An earth wire is only needed on a metal case.'));
+    const got=(okI?1:0)+(okF?1:0)+(okE?1:0); res.push(got);
+    card.querySelectorAll('.mis-opts button,#mis-i').forEach(x=>x.disabled=true);
+    card.querySelectorAll('[data-q="fuse"] button').forEach(x=>{const f=+x.dataset.v;if(f===b)x.classList.add('is-right');else if(f===c.fuse)x.classList.add('is-wrong');});
+    card.querySelectorAll('[data-q="earth"] button').forEach(x=>{const y=x.dataset.v==='yes';if(y===c.metal)x.classList.add('is-right');else if(x.dataset.v===c.earth)x.classList.add('is-wrong');});
+    if(!okI) inp.classList.add('is-shown');
+    const out=card.querySelector('.mis-out');
+    out.innerHTML='<div class="mis-fb'+(got===3?'':' bad')+'" role="status"><b>'+got+' / 3.</b><ul>'+pts.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+
+      '<div class="calc-working"><div class="calc-working-head">Working</div><div class="cw">'+calcWork('P = '+n(c.P)+' W<br>V = 230 V<br>I = ?||P = IV<br>'+n(c.P)+' = 230I<br>I = [['+n(c.P)+'|230]]<br>I = '+n(c.I)+' A')+'</div></div>';
+    const btn=card.querySelector('[data-a="check"]'); btn.dataset.a='next'; btn.textContent=i<N-1?'Next appliance →':'See your score →';
+    card.querySelector('.mis-score').textContent=scoreText();
+    if(got===3) celebrate(card.querySelector('.mis-score'));
+    saveSoon(); btn.focus();
+  }
+  function summary(){
+    const g=res.reduce((s,r)=>s+r,0);
+    card.innerHTML='<div class="mis-sum"><p class="fb '+(g>=0.8*N*3?'good':'')+'" aria-live="polite">Score '+g+' / '+N*3+'. '+(g===N*3?'Every appliance is safe.':'The ticks show the reason for each answer: try a new set.')+'</p>'+
+      '<div class="mis-btns" style="margin-top:10px"><button class="btn primary" type="button" data-a="again">New appliances</button></div></div>';
+    celebrate(card.querySelector('.fb'));
+  }
+  card.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b||b.disabled) return;
+    const g=b.parentNode;
+    if(g.classList.contains('mis-opts')){ g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); cur[g.dataset.q]=g.dataset.q==='fuse'?+b.dataset.v:b.dataset.v; return; }
+    if(b.dataset.a==='check') check();
+    else if(b.dataset.a==='next'){ i++; show(); if(i<N) card.querySelector('#mis-i').focus(); }
+    else if(b.dataset.a==='again'){ deal(); saveSoon(); }
+  });
+  card.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='mis-i'){ e.preventDefault(); const b=card.querySelector('[data-a="check"]'); if(b) check(); } });
+  // saved: the set of appliances, how far through it, and the marks so far
+  track(host,{getState:()=>({list,i:res.length,res}),
+    setState:s=>{ if(!s||!Array.isArray(s.list)||s.list.length!==N||s.list.some(k=>!APPS[k])) return; list=s.list; res=(s.res||[]).slice(0,N); i=res.length; show(); },
+    isDone:()=>res.length>=N});
+  deal();
+})();
+frameAct('safety','animations/electromagnets.html','breaker','Circuit breaker animation: an electromagnet in series with the circuit trips the breaker when the current is too big','circuit breaker',false);
 
 /* ================= 4. THE HEATING EFFECT ================= */
 createReorder({host:act('heating','Order','Why a current heats a resistor','Put the explanation in order. Drag a row or use the arrows.'),
@@ -1883,7 +1974,8 @@ byId('tab-overview').parentNode.addEventListener('keydown',e=>{
 // Review (4 Nov 2026): fewer activities per page. Answers saved before it are carried over once for the
 // activities that did not change (old key -> new key); the rest start fresh.
 // 11 Nov 2026: repeated activities cut (tools/WORKOUTS.md section 5); answers to the activities that did not change carry over.
-const CARRY={"overview-0":"overview-0","safety-0":"safety-0","safety-4":"safety-1","heating-0":"heating-0","heating-2":"heating-1","power-0":"power-0","power-1":"power-1","energy-0":"energy-0","energy-1":"energy-1"};
+// 30 Nov 2026 (TODO 9k, 4u): the Safety Order was cut and Make It Safe added; every other activity carries over.
+const CARRY={"overview-0":"overview-0","safety-0":"safety-0","heating-0":"heating-0","heating-1":"heating-1","power-0":"power-0","power-1":"power-1","energy-0":"energy-0","energy-1":"energy-1","sumup-0":"sumup-0","sumup-1":"sumup-1"};
 function readSaved(){
   try{const s=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(s&&typeof s==='object')return s;}catch(e){}
   try{const s=JSON.parse(localStorage.getItem(OLD_STORE_KEY)||'null');

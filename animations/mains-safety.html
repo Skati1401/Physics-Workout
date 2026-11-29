@@ -154,6 +154,49 @@
   .embed body{background:transparent;}
   .embed .page{padding:0;max-width:none;display:flow-root;}
   .embed .home-link,.embed .page-head{display:none;}
+  /* Questions (TODO 9k, Opus half): predict (an option or a click on the picture), Check switches it on, then why */
+  .qcard{display:flex;flex-direction:column;gap:10px;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .qprompt{font-size:14.5px;line-height:1.5;color:var(--ink);}
+  .qprompt b{color:var(--topic);}
+  .qsub{font-size:13px;color:var(--ink-soft);}
+  .qverdict{padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;color:var(--ink);}
+  .qverdict.ok{background:var(--good-soft);border-left:3px solid var(--good);}
+  .qverdict.no{background:var(--bad-soft);border-left:3px solid var(--bad);}
+  .qverdict .model{display:block;margin-top:6px;color:var(--ink-soft);}
+  .qverdict ol,.qverdict ul{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);}
+  .qverdict .eq{margin-top:8px;}
+  .qchips,.qopts{display:flex;flex-direction:column;gap:5px;}
+  .qchips button,.qopts button,.qseq button{text-align:left;font:13.5px var(--font-body);line-height:1.38;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;width:100%;}
+  .qchips button[aria-pressed="true"],.qopts button[aria-pressed="true"]{border-color:var(--topic);background:var(--topic-soft);font-weight:600;}
+  .qchips.order button[aria-pressed="true"]{display:none;}
+  .qchips button.is-right,.qopts button.is-right,.qseq button.is-right{border-color:var(--good);background:var(--good-soft);}
+  .qchips button.is-wrong,.qopts button.is-wrong,.qseq button.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .qchips button.is-missed,.qseq button.is-late{border-style:dashed;border-color:var(--good);}
+  .qchips button:disabled,.qopts button:disabled,.qseq button:disabled{cursor:default;color:var(--ink);}
+  .qchips button .tag,.qseq button .tag{display:block;font:600 11.5px var(--font-mono);margin-top:2px;}
+  .qchips button.is-right .tag,.qseq button.is-right .tag{color:var(--good);} .qchips button.is-wrong .tag,.qseq button.is-wrong .tag{color:var(--bad);} .qchips button.is-missed .tag,.qseq button.is-late .tag{color:var(--good);}
+  .qseq{margin:0;padding:6px;list-style:none;display:flex;flex-direction:column;gap:5px;border:1px dashed var(--panel-border);border-radius:9px;min-height:44px;counter-reset:qs;}
+  .qseq li{display:flex;gap:6px;align-items:flex-start;counter-increment:qs;}
+  .qseq li::before{content:counter(qs);font:600 12.5px var(--font-mono);color:var(--topic);min-width:1.4em;padding-top:9px;text-align:right;}
+  .qseq .empty{font-size:13px;color:var(--ink-faint);padding:6px 4px;}
+  .qseq .empty::before{content:none;}
+  .qnum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .qnum input{font:600 15px var(--font-mono);width:9em;min-height:42px;padding:6px 10px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);}
+  .qnum span{font:600 14px var(--font-mono);}
+  .qsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px;}
+  .qsum b{font-family:var(--font-mono);}
+  .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+  .view .pick.qp .qp-ring{transition:stroke .15s;}
+  .view .pick.qp:focus-visible .qp-ring{stroke:var(--accent);stroke-width:3.5;stroke-dasharray:none;}
+  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button,.qseq button{min-height:34px;padding-block:4px;font-size:13px;} .qcard{gap:8px;} }
+  @media (prefers-reduced-motion: no-preference){
+    .qhead .score.pop{animation:mspop .25s ease-out;}
+    @keyframes mspop{50%{transform:scale(1.08);}}
+    .qverdict{animation:msin .25s ease-out;}
+    @keyframes msin{from{opacity:0;}}
+  }
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -287,6 +330,7 @@
           <button class="btn" id="ms-reset" type="button">&#8634; Reset</button>
           <button class="btn" id="ms-slow" type="button" aria-pressed="false">Slow motion</button>
           <button class="btn" id="ms-touch" type="button" aria-pressed="false">Meera touches the case</button>
+          <button class="btn to-q" type="button" data-mode="ms-mode" hidden>Try the questions &rarr;</button>
         </div>
         <div class="stats" id="ms-stats">
           <div class="stat"><small>Current in the live wire</small><strong id="ms-s1">0 A</strong></div>
@@ -297,6 +341,12 @@
       </div>
     </div>
     <div class="side">
+      <div class="seg tabs mode" id="ms-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qcard" id="ms-q" hidden>
+        <div class="qhead"><span id="ms-q-round"></span><span class="score" id="ms-q-score"></span></div>
+        <div id="ms-q-body"></div>
+        <div class="qbtns"><button class="btn btn-primary" id="ms-q-check" type="button">Check</button><button class="btn" id="ms-q-next" type="button">Next &rarr;</button></div>
+      </div>
       <div class="cgrid" id="ms-cgrid">
         <span class="rowlab">Appliance</span>
         <div class="seg" id="ms-app" role="group" aria-label="Appliance"><button type="button" data-v="kettle" aria-pressed="true">Kettle</button><button type="button" data-v="toaster" aria-pressed="false">Toaster</button><button type="button" data-v="dryer" aria-pressed="false">Hair dryer</button></div>
@@ -945,6 +995,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   slowBtn.addEventListener('click', function(){ toggle(slowBtn); });
   touchBtn.addEventListener('click', function(){ setTouch(!S.touch); });
   onPick(svg, function(id){
+    if(MS.locked && id.indexOf('q-')!==0) return;      // in the Questions the picture's own switches are off
     if(id==='switch'){ if(phase==='idle'||phase==='pause'||phase==='run') play(); else reset(); }
     else if(id==='touch') setTouch(!S.touch);
     else if(id==='earth'){ if(app().metal){ S.earth=!S.earth; syncUI(); reset(); } }
@@ -970,8 +1021,238 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       return {fuse:G.fuseAt, switch:G.swAt, breaker:G.brk, live:[mx,G.cabL[1][1]], earth:[mx,G.cabE[1][1]], neutral:[mx,G.cabN[0][1]],
         plugLive:G.plugL[3], plugNeutral:G.plugN[1], plugEarth:[G.plugE[0][0],G.plugE[0][1]-50], pinE:G.pinE, pinN:G.pinN, pinL:G.pinL,
         element:G.elem[4], fault:G.strand[1], case:[L.ax+app().w*KA/2,L.base-80*KA], touch:G.touch, person:[L.person,L.floor-40*L.k], rod:[L.xE,L.floor+24], circuit:[L.cx,L.cy], layout:L}; },
-    overlay:null, onPick:null };
+    overlay:null, onPick:null, locked:false };
   Object.defineProperty(MS,'overlay',{get:function(){ return overlay; }, set:function(f){ overlay=f; draw(); }});
+
+  // ================= the questions (TODO 9k, Opus half, 30 Nov 2026) =================
+  // Question kinds and mark-scheme words from Alex's IGCSE Physics Question Index and the 4PH0/4PH1 mark schemes:
+  //   earth wire and fuse together: 4PH0 1P May 2014 TZ1 Q6(c); 2P May 2015 TZ1; 4PH1 1P Nov 2025 Q3(c) and 2PR May 2026 Q2(b)(ii) (mocks:
+  //     wording only) ("low resistance path to earth", "large/surge current in earth wire", "fuse melts", "appliance isolated";
+  //     "the electricity goes to the ground" is not credited);
+  //   how a fuse protects: 4PH0 1P May 2014 TZ2 Q7(a)(iii), May 2015 TZ2 Q?(c), May 2018 TZ2 Q3(b)(iii); 4PH1 1P Jan 2021 Q4(d), May 2023 Q3(b)(i) (TT);
+  //   choose the fuse, "a little bigger than the current": 4PH0 1P May 2014 TZ1 Q6(a), TZ2 Q7(b)(iii); 4PH1 2P Nov 2020 Q8(c)(ii) (TT);
+  //   why 13 A is too big: 4PH1 1P May 2023 Q3(b)(ii) (TT); current from P = IV: 1P Jan 2021 Q4(c), Nov 2021 Q2(c), 1PR Nov 2020 Q5(b) (TT);
+  //   double insulation: 4PH0 1P May 2016 TZ2 Q8(b)(iii); 4PH1 1P Nov 2024 Q3(a) (TT), 2PR May 2026 Q2(b)(i) (mock);
+  //   circuit breaker over a fuse: 4PH0 1P May 2014 TZ2 Q7(b)(iv); 4PH1 1PR May 2024 Q2(a), 1P Nov 2024 Q3(c) (TT), 1P Nov 2025 Q3(b) (mock).
+  // No question is copied: the appliances, Meera and the numbers are this page's own.
+  // A round has stages: pred (an option, or a click on the picture; Check switches it on and marks it), calc (the current from
+  // P = IV), fuse (choose the rating; Check fits it and switches on), why (one option, all the chips that score, or the chain in order).
+  var Q={on:false}, qBody=$('#ms-q-body'), qChk=$('#ms-q-check'), qNx=$('#ms-q-next'), statsEl=$('#ms-stats'), noteEl=$('#ms-note'), workEl=$('#ms-work');
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+  var WIRES={pinL:'The live wire', pinN:'The neutral wire', pinE:'The earth wire', case:'The metal case'};
+  var ROUNDS=[
+    {id:'earthed', t:'An earth fault', set:{app:'kettle',earth:true,fault:true,prot:'fuse',rating:13,touch:false},
+      pred:{kind:'pick', targets:['pinL','pinN','pinE'], right:'pinE',
+        ask:function(){ return 'The kettle’s live wire has come loose and touches its <b>metal case</b>. The earth wire is connected. <b>When it is switched on, which wire carries a very large current from the case to the ground?</b>'; },
+        model:function(){ return 'The earth wire is a <b>low-resistance path</b> from the case to the ground, so a <b>very large current</b> (about 200 A) flows through it. That is far above the 13 A rating, so the fuse melts and the circuit is broken.'; }},
+      why:{kind:'order', ask:function(){ return '<b>Explain how the earth wire and the fuse protect someone who touches the kettle.</b> Click the points in order. Leave out any that are wrong.'; },
+        r:['The earth wire is connected to the metal case','The live wire touches the case, so the case becomes live','The earth wire provides a low-resistance path to earth','So a very large current flows in the earth wire, above the fuse rating','The fuse wire melts','The circuit is broken, so the kettle is isolated from the live supply'],
+        w:['The electricity goes into the ground and is used up','The earth wire raises the voltage of the case above 230 V','The fuse melts because the voltage is too high'],
+        model:'Earth wire joined to the case; the live wire touches the case; low-resistance path to earth; very large current in the earth wire (above the fuse rating); the fuse melts; the circuit is broken, so the appliance is isolated. “The electricity goes to the ground” does not score.'}},
+    {id:'noearth', t:'No earth wire', set:{app:'kettle',earth:false,fault:true,prot:'fuse',rating:13,touch:true},
+      pred:{kind:'pick', targets:['case','pinN','pinE'], right:'case',
+        ask:function(){ return 'Now the kettle’s <b>earth wire is not connected</b>, and its live wire touches the metal case. Meera touches the case. <b>When it is switched on, which part is live (at 230 V)?</b>'; },
+        model:function(){ return 'With no earth wire the <b>metal case is live</b>. The kettle works as normal, and a current flows through Meera to the ground: she gets an <b>electric shock</b>.'; }},
+      why:{kind:'opts', ask:function(){ return '<b>Why does the fuse not melt?</b>'; },
+        opts:['The current through Meera is far below the fuse rating','A fuse only melts when the neutral wire is broken','Meera’s body lowers the voltage of the case to 0 V','A fuse cannot melt while the kettle is switched on'], right:0,
+        model:'About 0.1 A through a person can kill, but it is far too small to melt a 13 A fuse. Without the earth wire there is no large current, so nothing cuts off the supply.'}},
+    {id:'small', t:'A fuse that is too small', set:{app:'kettle',earth:true,fault:false,prot:'fuse',rating:5,touch:false},
+      pred:{kind:'opts', ask:function(){ return 'Someone has fitted a <b>5 A fuse</b> in the kettle’s plug. The kettle takes 10 A. <b>What happens when it is switched on?</b>'; },
+        opts:['The fuse melts and the kettle stops working','The kettle works, but at half its power','It works as normal: a 5 A fuse is safer','A large current flows in the earth wire'], right:0,
+        model:function(){ return 'The normal current, 10 A, is above the 5 A rating, so the fuse wire heats up, melts and breaks the circuit, even though there is no fault.'; }},
+      why:{kind:'chips', ask:function(){ return '<b>Explain how a fuse protects an appliance.</b> Choose all the points that would score.'; },
+        r:['The current is higher than the fuse rating','The fuse wire heats up and melts','This breaks the circuit','So the wires cannot overheat and cause a fire'],
+        w:['The fuse keeps the voltage below 230 V','The fuse slows the electrons down to a safe speed','The fuse burns and gives off a warning smell'],
+        model:'If the current is higher than the fuse rating, the fuse wire melts, breaking the circuit, so the wires cannot overheat. A fuse does nothing to the voltage.'}},
+    {id:'toaster', t:'Choose the fuse: toaster', set:{app:'toaster',earth:true,fault:false,prot:'fuse',rating:13,touch:false,hideRating:true},
+      calc:{P:920, ans:4, ask:'The toaster is rated <b>920 W</b> on the <b>230 V</b> mains. <b>Calculate the current in the toaster.</b>'},
+      fuse:{right:5},
+      why:{kind:'chips', ask:function(){ return 'Why would a <b>13 A</b> fuse <b>not</b> be suitable for the toaster? Choose all the points that would score.'; },
+        r:['The rating is much higher than the normal current of 4 A','If a fault makes the current rise, the fuse may not melt','So the cable or the toaster could overheat and catch fire'],
+        w:['A 13 A fuse would melt as soon as it is switched on','A 13 A fuse makes the toaster take a larger current','The fuse should be the rating just below the normal current'],
+        model:'Choose the lowest rating above the normal current. 13 A is far above 4 A, so a fault current could flow without melting the fuse, and the cable could overheat.'}},
+    {id:'dryer', t:'Choose the fuse: hair dryer', set:{app:'dryer',earth:true,fault:false,prot:'fuse',rating:13,touch:false,hideRating:true},
+      calc:{P:1380, ans:6, ask:'The hair dryer is rated <b>1380 W</b> on the <b>230 V</b> mains. <b>Calculate the current in the hair dryer.</b>'},
+      fuse:{right:13}},
+    {id:'double', t:'Double insulation', set:{app:'dryer',earth:true,fault:true,prot:'fuse',rating:13,touch:true},
+      pred:{kind:'opts', ask:function(){ return 'The hair dryer has a <b>plastic case</b> and only two wires in its cable. Its live wire has come loose and touches the inside of the case, and Meera is holding it. <b>When it is switched on…</b>'; },
+        opts:['It works as normal and Meera is safe','Meera gets an electric shock','The fuse melts at once','A large current flows to the ground'], right:0,
+        model:function(){ return 'Plastic is an insulator, so the case cannot become live: no current flows through Meera, and the hair dryer works as normal.'; }},
+      why:{kind:'chips', ask:function(){ return '<b>Explain why the hair dryer does not need an earth wire.</b> Choose all the points that would score.'; },
+        r:['The case is plastic, which is an electrical insulator','So the case cannot become live','So the user cannot get an electric shock'],
+        w:['Plastic conducts the current safely to the ground','The fuse in the plug does the job of the earth wire','A hair dryer takes too small a current to be dangerous'],
+        model:'The plastic case is an insulator (double insulation: the square inside a square), so it cannot become live and cannot give a shock. An earth wire is only needed on a metal case.'}},
+    {id:'breaker', t:'A circuit breaker', set:{app:'kettle',earth:true,fault:true,prot:'breaker',rating:13,touch:false},
+      pred:{kind:'opts', ask:function(){ return 'The house has a <b>circuit breaker</b> in the live wire, as well as the 13 A fuse in the plug. The kettle has the same earth fault as before. <b>What happens when it is switched on?</b>'; },
+        opts:['The circuit breaker trips, and the fuse does not melt','The fuse melts, and the circuit breaker does not trip','Neither: the earth wire takes all of the current','The circuit breaker trips once the fuse has melted'], right:0,
+        model:function(){ return 'Both are in the live wire, but the circuit breaker acts faster, so it trips first and breaks the circuit. Once the fault is mended it is simply reset.'; }},
+      why:{kind:'chips', ask:function(){ return '<b>Give the advantages of a circuit breaker over a fuse.</b> Choose all the points that would score.'; },
+        r:['It can be reset, so it does not need to be replaced','It breaks the circuit more quickly','It is more sensitive'],
+        w:['It lets a larger current flow safely','It makes the earth wire unnecessary','It keeps the appliance working during the fault'],
+        model:'A circuit breaker can be reset (a fuse must be replaced), and it breaks the circuit faster and is more sensitive.'}}
+  ];
+
+  // ---- the picture as the answer: rings round the wires and the case ----
+  function qOverlay(){
+    if(!Q.pickOn) return '';
+    var P=MS.parts(); if(!P) return '';
+    var mk=Q.mark||{}, g='';
+    Q.r.pred.targets.forEach(function(k){
+      var at=P[k]; if(!at) return; if(k==='case') at=[at[0],at[1]-30];   // the top of the case, clear of the rating plate
+      var col=mk[k]==='ok'?'var(--good)':(mk[k]==='no'?'var(--bad)':(Q.pick===k?'var(--accent)':'var(--ink-soft)')), sel=Q.pick===k||!!mk[k];
+      var r=k==='case'?16:14;
+      g+='<g class="pick qp" data-pick="q-'+k+'" tabindex="0" role="button" aria-pressed="'+(Q.pick===k)+'" aria-label="'+WIRES[k]+'">'+
+        circ(at[0],at[1],r+4,'rgba(255,255,255,0.001)')+circ(at[0],at[1],r,sel?'rgba(255,154,61,0.12)':'none',' class="qp-ring" stroke="'+col+'" stroke-width="'+(sel?3:1.8)+'"'+(sel?'':' stroke-dasharray="4 3"'))+'</g>';
+    });
+    return g; }
+  MS.onPick=function(id){ if(!Q.pickOn || Q.mark || Q.stage!=='pred' || id.indexOf('q-')!==0) return; Q.pick=id.slice(2); qChk.disabled=false; draw(); };
+
+  // ---- the round engine ----
+  var HIDE=['ms-cgrid','ms-try-wrap','ms-touch','ms-slow'];
+  function reveal(on){ noteEl.hidden=!on; statsEl.hidden=!on; }
+  function qClear(){ clearInterval(Q.poll); Q.running=false; Q.pickOn=false; Q.mark=null; Q.pick=null; overlay=Q.on?qOverlay:null; }
+  // Switch on and Reset stay off until a round is over, so the picture cannot give an answer away
+  function lockGo(){ var lk=Q.on && (Q.running || !(Q.stage==='summary' || (Q.stage==='marked' && Q.si>=Q.stages.length-1))); goBtn.disabled=lk; $('#ms-reset').disabled=lk; }
+  function qScore(pop){ var e=$('#ms-q-score'); e.textContent='Score '+Q.score+' / '+Q.out; if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
+  function optsHtml(o){ return '<div class="qopts" id="ms-q-opts" role="group" aria-label="Your answer">'+o.map(function(t,k){ return '<button type="button" data-k="'+k+'" aria-pressed="false">'+t+'</button>'; }).join('')+'</div>'; }
+  function verdict(ok,html){ var d=document.createElement('div'); d.className='qverdict '+(ok?'ok':'no'); d.setAttribute('role','status'); d.innerHTML=html; qBody.appendChild(d); return d; }
+  function lockBody(){ each(qBody.querySelectorAll('button,input'), function(b){ b.disabled=true; }); }
+  function qMark(got,of){ Q.got+=got; Q.of+=of; Q.score+=got; Q.out+=of; qScore(true); }
+  function markOpts(right){ each(qBody.querySelectorAll('#ms-q-opts button'), function(b){ var k=+b.dataset.k; if(k===right) b.classList.add('is-right'); else if(k===Q.pick) b.classList.add('is-wrong'); }); }
+  // switch it on and wait: until the fuse or breaker has operated, or for a few seconds when nothing will trip
+  function qRun(done){
+    var trips=plan().trips; Q.running=true; lockGo(); MS.play();
+    Q.poll=setInterval(function(){ var st=MS.state();
+      if(st.phase==='done' || (!trips && st.t>=3.2)){ clearInterval(Q.poll); if(st.phase==='run') MS.play(); Q.running=false; lockGo(); done(); } }, 150); }
+  function qStart(){
+    qClear(); Q.list=ROUNDS.slice(); Q.i=0; Q.score=0; Q.out=0; Q.log=[]; qDeal(); }
+  function qDeal(){
+    var r=Q.list[Q.i]; Q.r=r; Q.got=0; Q.of=0; Q.si=0; qClear();
+    Q.stages=[]; ['pred','calc','fuse','why'].forEach(function(k){ if(r[k]) Q.stages.push(k); });
+    var o={hideRating:false}; for(var k in r.set) o[k]=r.set[k]; set(o);
+    workEl.open=false; workEl.hidden=true; reveal(false);
+    qStage(Q.stages[0]); }
+  function qStage(st){
+    var r=Q.r, h='', p;
+    Q.stage=st; Q.pick=null;
+    $('#ms-q-round').textContent=st==='summary'?'All questions done':'Question '+(Q.i+1)+' of '+Q.list.length+': '+r.t;
+    qScore(false); qChk.hidden=true; qChk.disabled=false; qChk.textContent='Check'; qNx.hidden=true; qNx.innerHTML='Next &rarr;';
+    if(st==='pred'){ p=r.pred;
+      h='<p class="qprompt">'+p.ask()+'</p>';
+      if(p.kind==='pick'){ h+='<p class="qsub">Answer on the picture: click one of the dashed rings (a pin of the plug, or the case). Then Check switches it on.</p>'; Q.pickOn=true; }
+      else h+=optsHtml(p.opts);
+      qChk.textContent='Check: switch it on'; qChk.hidden=false; qChk.disabled=true; }
+    else if(st==='calc'){ p=r.calc;
+      h='<p class="qprompt"><b>Calculate.</b> '+p.ask+'</p><div class="qnum"><input id="ms-q-in" type="text" inputmode="decimal" autocomplete="off" aria-label="The current in amps"><span>A</span></div>';
+      qChk.hidden=false; }
+    else if(st==='fuse'){
+      h='<p class="qprompt">Fuses come in <b>3 A</b>, <b>5 A</b> and <b>13 A</b>. <b>Which fuse should the '+APPS[S.app].name+' have?</b></p>'+optsHtml(FUSES.map(function(f){ return f+' A'; }));
+      qChk.textContent='Check: fit it and switch on'; qChk.hidden=false; qChk.disabled=true; }
+    else if(st==='why'){ p=r.why;
+      h='<p class="qprompt">'+p.ask()+'</p>';
+      if(p.kind==='chips' || p.kind==='order'){
+        Q.chips=shuffle(p.r.map(function(t,i){ return {t:t,ok:1,at:i,on:false}; }).concat(p.w.map(function(t){ return {t:t,ok:0,on:false}; })));
+        Q.seq=[];
+        if(p.kind==='order') h+='<ol class="qseq" id="ms-q-seq" aria-label="Your answer, in order"></ol>';
+        h+='<div class="qchips'+(p.kind==='order'?' order':'')+'" id="ms-q-chips" role="group" aria-label="Points">'+Q.chips.map(function(x,j){ return '<button type="button" data-k="'+j+'" aria-pressed="false">'+x.t+'</button>'; }).join('')+'</div>'; }
+      else h+=optsHtml(p.opts);
+      qChk.hidden=false; qChk.disabled=true; }
+    else if(st==='summary'){
+      h='<p class="qprompt"><b>Score '+Q.score+' out of '+Q.out+'.</b> '+(Q.score>=0.8*Q.out?'Excellent: you can say what each safety feature does and explain it in the words the mark schemes credit.':'Try again to beat it: the points that score are the ones in green.')+'</p>'+
+        '<div class="qsum">'+Q.log.map(function(l){ return '<span>'+l.t+'</span><b>'+l.got+' / '+l.of+'</b>'; }).join('')+'</div>';
+      qNx.innerHTML='Try again'; qNx.hidden=false; }
+    qBody.innerHTML=h; if(st==='why' && r.why.kind==='order') seqDraw(); lockGo(); draw(); }
+  function seqDraw(){
+    var ol=$('#ms-q-seq'); if(!ol) return;
+    ol.innerHTML=Q.seq.length ? Q.seq.map(function(j,n){ return '<li><button type="button" data-s="'+n+'" aria-label="'+Q.chips[j].t+': click to take it out">'+Q.chips[j].t+'</button></li>'; }).join('')
+      : '<li class="empty">Click the points below, in order.</li>';
+    each(qBody.querySelectorAll('#ms-q-chips button'), function(b){ b.setAttribute('aria-pressed', String(Q.seq.indexOf(+b.dataset.k)>=0)); });
+    qChk.disabled=!Q.seq.length; }
+  function qNextBtn(){
+    var last=Q.si>=Q.stages.length-1, nxt=Q.stages[Q.si+1];
+    qNx.innerHTML=!last?({calc:'Next: calculate',fuse:'Next: choose the fuse',why:'Next: explain'}[nxt]||'Next')+' &rarr;':(Q.i>=Q.list.length-1?'See your score &rarr;':'Next question &rarr;');
+    if(last){ working(); workEl.hidden=false; }
+    qNx.hidden=false; qChk.hidden=true; try{ qNx.focus({preventScroll:true}); }catch(e){} }
+  function parseNum(s){ s=String(s).replace(/\s+/g,'').replace(/,/g,'.').replace(/A$/i,''); return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):NaN; }
+  function qCheck(){
+    var r=Q.r, p, ok;
+    if(Q.stage==='pred'){ p=r.pred; var pk=Q.pick; lockBody(); qChk.hidden=true;
+      if(p.kind==='pick'){ ok=pk===p.right; Q.mark={}; Q.mark[p.right]='ok'; if(!ok) Q.mark[pk]='no'; }
+      else { ok=pk===p.right; markOpts(p.right); }
+      Q.stage='running'; draw();
+      var w=document.createElement('p'); w.className='qsub'; w.textContent='Switched on: watch the picture.'; qBody.appendChild(w);
+      qRun(function(){ w.remove(); qMark(ok?1:0,1); reveal(true);
+        var right=p.kind==='pick'?WIRES[p.right].toLowerCase():p.opts[p.right].toLowerCase();
+        verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite: '+right+'.</b> ')+p.model()); Q.stage='marked'; lockGo(); qNextBtn(); });
+      return; }
+    if(Q.stage==='calc'){ p=r.calc; var inp=$('#ms-q-in'), v=parseNum(inp.value);
+      if(!isFinite(v)){ inp.focus(); return; }
+      ok=Math.abs(v-p.ans)<=0.05*p.ans; qMark(ok?2:0,2); lockBody();
+      var d=verdict(ok,(ok?'<b>✓ Right.</b>':'<b>✗ Not quite:</b> the current is '+p.ans+' A.')+'<div class="eq">'+FR('P = IV<br>'+p.P+' = I × 230<br>I = [['+p.P+'|230]]<br>I = '+p.ans+' A')+'</div>');
+      alignEquals(d.querySelector('.eq')); Q.stage='marked'; lockGo(); qNextBtn(); return; }
+    if(Q.stage==='fuse'){ var f=FUSES[Q.pick], best=r.fuse.right, I=In(); ok=f===best;
+      each(qBody.querySelectorAll('#ms-q-opts button'), function(b){ var k=+b.dataset.k; if(FUSES[k]===best) b.classList.add('is-right'); else if(k===Q.pick) b.classList.add('is-wrong'); });
+      lockBody(); qChk.hidden=true; set({rating:f, hideRating:false}); Q.stage='running';
+      qRun(function(){ qMark(ok?1:0,1); reveal(true);
+        var why = f<I ? 'A '+f+' A fuse is below the normal current of '+I+' A, so it melts in normal use.'
+          : (f===best ? best+' A is the lowest rating above the normal current of '+I+' A: it lets the '+APPS[S.app].name+' work and melts if a fault makes the current much larger.'
+          : 'The '+APPS[S.app].name+' works, but '+f+' A is far above its normal current of '+I+' A: the lowest rating above '+I+' A is '+best+' A.');
+        verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite: '+best+' A.</b> ')+why); Q.stage='marked'; lockGo(); qNextBtn(); });
+      return; }
+    if(Q.stage==='why' && r.why.kind==='opts'){ p=r.why; ok=Q.pick===p.right; markOpts(p.right); lockBody(); qMark(ok?1:0,1);
+      verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+p.model); Q.stage='marked'; lockGo(); qNextBtn(); return; }
+    if(Q.stage==='why' && r.why.kind==='chips'){ p=r.why; var got=0, bad=0, n=p.r.length;
+      each(qBody.querySelectorAll('#ms-q-chips button'), function(b){ var x=Q.chips[+b.dataset.k], tag=document.createElement('span'); tag.className='tag';
+        if(x.ok && x.on){ got++; b.classList.add('is-right'); tag.textContent='✓ scores'; }
+        else if(!x.ok && x.on){ bad++; b.classList.add('is-wrong'); tag.textContent='✗ does not score'; }
+        else if(x.ok){ b.classList.add('is-missed'); tag.textContent='Missed: this scores'; }
+        else return;
+        b.appendChild(tag); });
+      var m=Math.max(0,got-bad); qMark(m,n); lockBody();
+      verdict(m===n,(m===n?'<b>✓ All '+n+', and nothing wrong.</b>':'<b>'+m+' of '+n+'.</b> '+(bad?'A wrong point cancels a right one. ':''))+'<span class="model">'+p.model+'</span>');
+      Q.stage='marked'; lockGo(); qNextBtn(); return; }
+    if(Q.stage==='why'){ p=r.why; var n2=p.r.length, rights=Q.seq.filter(function(j){ return Q.chips[j].ok; }), wrong=Q.seq.length-rights.length;
+      // point by point, in order: the longest run of right points in the right order scores
+      var L=[], keep={}, i, j2;
+      for(i=0;i<rights.length;i++){ L[i]={n:1,prev:-1}; for(j2=0;j2<i;j2++) if(Q.chips[rights[j2]].at<Q.chips[rights[i]].at && L[j2].n+1>L[i].n) L[i]={n:L[j2].n+1,prev:j2}; }
+      var bi=-1; for(i=0;i<L.length;i++) if(bi<0||L[i].n>L[bi].n) bi=i;
+      for(i=bi;i>=0;i=L[i].prev) keep[rights[i]]=1;
+      var inOrder=Object.keys(keep).length;
+      each(qBody.querySelectorAll('#ms-q-seq button'), function(b){ var k=Q.seq[+b.dataset.s], x=Q.chips[k], tag=document.createElement('span'); tag.className='tag';
+        if(!x.ok){ b.classList.add('is-wrong'); tag.textContent='✗ does not score'; }
+        else if(keep[k]){ b.classList.add('is-right'); tag.textContent='✓ scores'; }
+        else { b.classList.add('is-late'); tag.textContent='Right point, out of order'; }
+        b.appendChild(tag); });
+      each(qBody.querySelectorAll('#ms-q-chips button'), function(b){ var x=Q.chips[+b.dataset.k]; if(x.ok && Q.seq.indexOf(+b.dataset.k)<0){ b.classList.add('is-missed'); var tag=document.createElement('span'); tag.className='tag'; tag.textContent='Missed: this scores'; b.appendChild(tag); } });
+      var m2=Math.max(0,inOrder-wrong); qMark(m2,n2); lockBody();
+      verdict(m2===n2,(m2===n2?'<b>✓ All '+n2+', in order.</b>':'<b>'+m2+' of '+n2+'.</b> '+(wrong?'A wrong point cancels a right one. ':''))+'<span class="model">The chain:</span><ol>'+p.r.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ol>');
+      Q.stage='marked'; lockGo(); qNextBtn(); }
+  }
+  function qNext(){
+    if(Q.stage==='summary'){ qStart(); return; }
+    if(Q.si<Q.stages.length-1){ Q.si++; Q.pickOn=false; Q.mark=null; qStage(Q.stages[Q.si]); return; }
+    Q.log.push({t:Q.r.t, got:Q.got, of:Q.of}); Q.i++;
+    if(Q.i>=Q.list.length){ qClear(); Q.r={t:''}; reset(); qStage('summary'); } else qDeal(); }
+  qBody.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b || b.disabled || !Q.on) return; var grp=b.parentNode;
+    if(grp.id==='ms-q-opts'){ Q.pick=+b.dataset.k; each(grp.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qChk.disabled=false; }
+    else if(grp.id==='ms-q-chips' && Q.r.why && Q.r.why.kind==='order'){ var k=+b.dataset.k, at=Q.seq.indexOf(k); if(at>=0) Q.seq.splice(at,1); else Q.seq.push(k); seqDraw(); }
+    else if(grp.id==='ms-q-chips'){ var x=Q.chips[+b.dataset.k]; x.on=!x.on; b.setAttribute('aria-pressed', String(x.on)); qChk.disabled=!Q.chips.some(function(y){ return y.on; }); }
+    else if(b.hasAttribute('data-s')){ Q.seq.splice(+b.dataset.s,1); seqDraw(); } });
+  qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='ms-q-in'){ e.preventDefault(); if(!qChk.hidden) qCheck(); } });
+  qChk.addEventListener('click', qCheck);
+  qNx.addEventListener('click', qNext);
+
+  // Explore | Questions. The note, the readings and the working give the answers away, so they stay hidden until each part is
+  // answered; the choices and Try these are hidden (each question sets the picture itself), and the picture's own switches are off.
+  function setMode(m){
+    Q.on=m==='predict'; MS.locked=Q.on; qClear(); svg.classList.toggle('qlock', Q.on);
+    $('#ms-q').hidden=!Q.on;
+    HIDE.forEach(function(id){ $('#'+id).hidden=Q.on; });
+    if(Q.on){ slowBtn.setAttribute('aria-pressed','false'); qStart(); }
+    else { Q.stage=''; overlay=null; reveal(true); workEl.hidden=false; lockGo(); set({hideRating:false}); }
+  }
+  var modeSeg=segGroup($('#ms-mode'), setMode);
 
   // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
   /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
@@ -1101,7 +1382,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     return {fit:fit, layout:function(){ return L; }};
   }
   // ---- end of teach kit ----
-  teachPage({svg:svg, strip:['ms-cgrid','ms-try-wrap'], q:null});
+  teachPage({svg:svg, mode:'ms-mode', strip:['ms-cgrid','ms-try-wrap'], q:{href:'../mains-electricity.html#safety'}});
 
   var qs=location.search, m;
   if((m=qs.match(/[?&]app=(kettle|toaster|dryer)\b/))) S.app=m[1];
@@ -1111,6 +1392,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   if((m=qs.match(/[?&]rating=(3|5|13)\b/))) S.rating=+m[1];
   if(/[?&]touch\b/.test(qs)) S.touch=true;
   syncUI(); reset();
+  if(/[?&]show=predict\b/.test(qs)){ modeSeg.pick('predict'); setMode('predict'); }
 })();
 </script>
 <script id="choice-kit-js">
