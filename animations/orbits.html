@@ -367,7 +367,7 @@
       <div class="seg tabs mode" id="ob-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
       <div class="cgrid" id="ob-setup">
         <div class="rowlab" id="ob-scene-lab">Orbit</div>
-        <div class="seg" id="ob-scene" role="group" aria-labelledby="ob-scene-lab"><button type="button" data-s="planet" aria-pressed="true">Planet</button><button type="button" data-s="moon" aria-pressed="false">Moon</button><button type="button" data-s="comet" aria-pressed="false">Comet</button><button type="button" data-s="satellite" aria-pressed="false">Satellite</button></div>
+        <div class="seg" id="ob-scene" role="group" aria-labelledby="ob-scene-lab"><button type="button" data-s="planet" aria-pressed="true">Planet</button><button type="button" data-s="moon" aria-pressed="false">Moon</button><button type="button" data-s="comet" aria-pressed="false">Comet</button><button type="button" data-s="satellite" aria-pressed="false">Satellite</button><button type="button" data-s="polar" aria-pressed="false">Polar</button></div>
       </div>
       <div class="cgrid" id="ob-setup2" hidden>
         <div class="rowlab" id="ob-orb-lab">Height</div>
@@ -377,10 +377,10 @@
       <div class="seg opts" id="ob-opts" role="group" aria-label="Your answer" hidden></div>
       <div class="ans" id="ob-ans" hidden><label for="ob-in">Your answer</label><input id="ob-in" type="number" inputmode="decimal" step="any" autocomplete="off"><span class="unit" id="ob-unit"></span></div>
       <div class="stats" id="ob-stats">
-        <div class="stat hi"><small>Speed</small><strong id="ob-s-v"></strong></div>
+        <div class="stat hi"><small id="ob-s-v-lab">Speed</small><strong id="ob-s-v"></strong></div>
         <div class="stat"><small id="ob-s-d-lab">From the Sun</small><strong id="ob-s-d"></strong></div>
         <div class="stat" id="ob-s-f-box" hidden><small id="ob-s-f-lab">Gravitational force</small><strong id="ob-s-f"></strong></div>
-        <div class="stat"><small>One orbit takes</small><strong id="ob-s-p"></strong></div>
+        <div class="stat"><small id="ob-s-p-lab">One orbit takes</small><strong id="ob-s-p"></strong></div>
       </div>
       <details class="working" id="ob-working">
         <summary id="ob-sum">Why does an orbit need gravity?</summary>
@@ -773,7 +773,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     comet:{label:'Comet', body:'the comet', Body:'The comet', centre:'the Sun', P:3.30*365.25, unit:'years', C:COMET.sun, v:null, a0:0,
       dlab:'From the Sun', period:'3.3 years', g:'Sun', view:[90,0,680,380]},
     satellite:{label:'Satellite', body:'the satellite', Body:'The satellite', centre:'the Earth', P:92.7, unit:'minutes', C:[430,190], R:159.4, v:7.67, a0:200,
-      dlab:'Height', period:'93 minutes', g:'Earth', view:[230,0,400,380]}
+      dlab:'Height', period:'93 minutes', g:'Earth', view:[230,0,400,380]},
+    polar:{label:'Polar', body:'the polar satellite', Body:'The polar satellite', centre:'the Earth', P:24, unit:'hours', C:[215,198], v:7.46, a0:0,
+      dlab:'Polar orbits so far', period:'101 minutes', g:'Earth', view:[0,0,860,380]}
   };
   var scene='planet', mode='explore', slow=false, arrows=true, run=null, narrow=false;
   var t=0, off=null;         // off: {t, p, v (px per time unit), speed (km/s), d0} once gravity is turned off
@@ -825,6 +827,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function pos(sc,tt){
     var S=SC[sc];
     if(sc==='comet') return cometAt(tt).p;
+    if(sc==='polar') return pSatPt(tt);
     var a=S.a0*RAD+TAU*tt/S.P;
     return [S.C[0]+S.R*Math.cos(a), S.C[1]-S.R*Math.sin(a)];
   }
@@ -851,7 +854,35 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var S=SC[sc];
     if(sc==='comet') return (tt/365.25).toFixed(2)+' years';
     if(sc==='satellite') return S.unit==='hours'?tt.toFixed(1)+' hours':Math.round(tt)+' minutes';
+    if(sc==='polar') return tt.toFixed(1)+' hours';
     return (S.P<100?tt.toFixed(1):Math.round(tt))+' days';
+  }
+
+  // ---------- the polar view (Year 9, TODO 2c, 29 Nov 2026) ----------
+  // A polar orbit beside a geostationary one, both seen from the side (20° above the equator) and to scale, on one clock in hours.
+  // The Earth turns once in 23.93 hours (spin grows: the land moves east). The polar satellite is 800 km up (once round in 100.7
+  // minutes, 7.46 km/s), its orbit fixed in space while the Earth turns under it, so its ground track and the strip its camera
+  // sees (2800 km wide, like a weather satellite's) build up over the day. The geostationary one is 35 786 km up and goes round
+  // the same way as the Earth turns, once in 23.93 hours, so it stays above longitude 0 on the equator.
+  var PO={L:[215,198], RL:104, R:[650,198], RR:29, h:800, P:100.7/60, day:23.93, lam:55, geoLon:0, swath:12.6, tilt:20};
+  PO.RO=PO.RL*(RE+PO.h)/RE; PO.RG=PO.RR*(RE+35786)/RE;
+  var PN=[0,-Math.cos(PO.tilt*RAD),Math.sin(PO.tilt*RAD)];     // the North Pole in picture terms [right, down, towards you]
+  function pSpin(tt){ return 360*tt/PO.day; }
+  function pUnit(lat,lon){ var q=SK.place(0,0,1,{N:PN,spin:0},lat,lon); return [q.x,q.y,q.z]; }   // a direction from the centre, not turning
+  function pProj(C,R,u){ return [C[0]+R*u[0], C[1]+R*u[1], u[2]]; }
+  function pSat(tt){ var th=TAU*tt/PO.P, sn=Math.sin(th); return {lat:Math.asin(Math.max(-1,Math.min(1,sn)))/RAD, lon:Math.cos(th)>=0?PO.lam:PO.lam+180, th:th}; }
+  function pRing(th){ var e=pUnit(0,PO.lam), c=Math.cos(th), sn=Math.sin(th); return [c*e[0]+sn*PN[0], c*e[1]+sn*PN[1], c*e[2]+sn*PN[2]]; }
+  function pSatPt(tt){ return pProj(PO.L,PO.RO,pRing(TAU*tt/PO.P)); }
+  function pGeoPt(tt){ return pProj(PO.R,PO.RG,pUnit(0,PO.geoLon+pSpin(tt))); }
+  // how much of the Earth the polar satellite's camera has seen: the equator is the last place to be covered, so count 1° steps
+  // of longitude on the equator within half the strip's width of a crossing (one going north, one going south on each orbit)
+  function pCover(tt){
+    var bins=new Uint8Array(360), n=0;
+    for(var k=0;k*PO.P/2<=tt+1e-9;k++){
+      var lonE=(k%2?PO.lam+180:PO.lam)-pSpin(k*PO.P/2);
+      for(var d=-PO.swath;d<=PO.swath;d++){ var b=((Math.round(lonE+d)%360)+360)%360; if(!bins[b]){ bins[b]=1; n++; } }
+    }
+    return n/360;
   }
 
   // ---------- drawing ----------
@@ -899,6 +930,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // the whole scene at time tt. o: {arrows, hidePath, ghost}
   function sceneSvg(sc,tt,o){
     o=o||{};
+    if(sc==='polar') return polarSvg(tt);
     var S=SC[sc], s=SK.sky(0,0,W,H,{seed:sc.length*5+2,n:110,rx:10});
     s+='<defs><clipPath id="ob-clip"><rect x="0" y="0" width="'+W+'" height="'+H+'" rx="10"/></clipPath></defs><g clip-path="url(#ob-clip)">';
     // the orbits
@@ -938,10 +970,68 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     s+='</g>';
     return s;
   }
+  // the polar view at time tt (hours): the two Earths, both orbits, the satellites and the polar satellite's strip of ground
+  function polarSvg(tt){
+    var C=PO.L, R=PO.RL, D=PO.R, RR=PO.RR, sp=pSpin(tt), i;
+    var s=SK.sky(0,0,W,H,{seed:23,n:110,rx:10});
+    s+='<defs><clipPath id="ob-clip"><rect x="0" y="0" width="'+W+'" height="'+H+'" rx="10"/></clipPath><clipPath id="ob-pclip"><circle cx="'+C[0]+'" cy="'+C[1]+'" r="'+R+'"/></clipPath></defs><g clip-path="url(#ob-clip)">';
+    var po=[], go=[];
+    for(i=0;i<=144;i++){ po.push(pProj(C,PO.RO,pRing(TAU*i/144))); go.push(pProj(D,PO.RG,pUnit(0,360*i/144))); }
+    // the part of a ring in front of (or behind) its Earth's centre
+    function half(pts,front,o){
+      var out='', run=[];
+      for(var j=0;j<pts.length-1;j++){ var a=pts[j], b=pts[j+1];
+        if((a[2]+b[2]>=0)===front){ if(!run.length) run.push(a); run.push(b); } else if(run.length){ out+=pline(run,o); run=[]; } }
+      return out+pline(run,o);
+    }
+    var sat=pSatPt(tt), sd=unit([pSatPt(tt+PO.P/500)[0]-sat[0], pSatPt(tt+PO.P/500)[1]-sat[1]]);
+    var geo=pGeoPt(tt), gd=unit([pGeoPt(tt+0.05)[0]-geo[0], pGeoPt(tt+0.05)[1]-geo[1]]), gp=pProj(D,RR,pUnit(0,PO.geoLon+sp));
+    function geoLine(){ return '<line x1="'+f(geo[0])+'" y1="'+f(geo[1])+'" x2="'+f(gp[0])+'" y2="'+f(gp[1])+'" stroke="#ff9d6b" stroke-width="1.6" stroke-dasharray="4 4"/>'; }
+    // behind: the far halves of the orbits, and a satellite that is behind its Earth
+    s+=half(po,false,{col:'#8f9bb5',w:1.4,op:.45})+half(go,false,{col:'#8f9bb5',w:1.4,op:.45});
+    if(sat[2]<0) s+=satIcon(sat[0],sat[1],sd);
+    if(geo[2]<0) s+=geoLine()+satIcon(geo[0],geo[1],gd);
+    // the two Earths, turning together
+    var E={N:PN,spin:sp,S:[-1,0,0],night:.4};
+    s+=SK.earth(C[0],C[1],R,Object.assign({axis:true,poles:true,axisLen:1.2},E));
+    s+=SK.earth(D[0],D[1],RR,Object.assign({equator:true},E));
+    // the polar satellite's strip of ground (wide, faint) and its ground track (the line under it), on the near side only
+    var runs=[], run=[], step=Math.max(1/60,tt/900);
+    for(var u=0;u<=tt+1e-9;u+=step){
+      var a=pSat(u), q=pProj(C,R,pUnit(a.lat,a.lon-pSpin(u)+sp));
+      if(q[2]>=0) run.push(q); else if(run.length){ runs.push(run); run=[]; }
+    }
+    var a1=pSat(tt), q1=pProj(C,R,pUnit(a1.lat,a1.lon)); if(q1[2]>=0) run.push(q1);
+    if(run.length) runs.push(run);
+    var wide=2*R*Math.sin(PO.swath*RAD);
+    s+='<g clip-path="url(#ob-pclip)"><g opacity=".3">'+runs.map(function(r){ return pline(r,{col:'#ffe27a',w:wide}); }).join('')+'</g>'
+      +runs.map(function(r){ return pline(r,{col:'#ffd84a',w:1.8}); }).join('')+'</g>';
+    // in front: the near halves of the orbits and the satellites
+    s+=half(po,true,{col:'#ffffff',w:2.2,op:.95})+half(go,true,{col:'#c9d2e3',w:1.6,op:.85});
+    if(gp[2]>=0) s+='<circle cx="'+f(gp[0])+'" cy="'+f(gp[1])+'" r="3" fill="#ff9d6b" stroke="#fff" stroke-width=".8"/>';
+    if(geo[2]>=0) s+=geoLine()+satIcon(geo[0],geo[1],gd);
+    if(sat[2]>=0){
+      // a line straight down to the ground under it
+      s+='<line x1="'+f(sat[0])+'" y1="'+f(sat[1])+'" x2="'+f(q1[0])+'" y2="'+f(q1[1])+'" stroke="#ffd84a" stroke-width="1.4" stroke-dasharray="3 3"/>';
+      s+=satIcon(sat[0],sat[1],sd);
+    }
+    s+='</g>';
+    return s;
+  }
   // text that sits in the corners of the visible part of the picture
   function hudSvg(sc,tt){
     if(Q && (Q.k==='shape'||Q.pic)) return '';
     var x0=VB[0]+14, x1=VB[0]+VB[2]-14, s='', S=SC[sc];
+    if(sc==='polar'){
+      var cov=Math.round(100*Math.min(1,pCover(tt)));
+      s+=SK.txt(x0,24,'A polar orbit and a geostationary orbit',{fs:13.5,w:600});
+      s+=SK.txt(x0,41,'Seen from the side · to scale · the Earth turns once a day',{fs:11.5,col:'#9aa6bd'});
+      s+=SK.txt(PO.L[0],H-30,'Polar orbit: 800 km up, once round in 101 minutes',{a:'middle',fs:12,w:600});
+      s+=SK.txt(PO.L[0],H-13,'Yellow: seen so far, '+cov+'% of the Earth · '+timeTxt('polar',tt),{a:'middle',fs:12,col:'#ffd84a'});
+      s+=SK.txt(PO.R[0],H-30,'Geostationary orbit: 35 800 km up',{a:'middle',fs:12,w:600});
+      s+=SK.txt(PO.R[0],H-13,'once round in 24 hours: it stays above one place',{a:'middle',fs:12,col:'#ff9d6b'});
+      return s;
+    }
     var title={planet:'A planet: the Earth round the Sun', moon:'The Moon round the Earth', comet:'A comet round the Sun', satellite:'An artificial satellite round the Earth'}[sc];
     s+=SK.txt(x0,24,title,{fs:13.5,w:600});
     s+=SK.txt(x0,41,sc==='satellite'?'Seen from above the North Pole · to scale':'Seen from above · not to scale',{fs:11.5,col:'#9aa6bd'});
@@ -956,6 +1046,17 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     return s;
   }
   function bodyLabel(sc,p){
+    if(sc==='polar'){
+      // each name goes outwards from its Earth, kept clear of the captions at the bottom
+      var g=pGeoPt(Q?Q.tt:t), pd=unit([p[0]-PO.L[0],p[1]-PO.L[1]]), gd=unit([g[0]-PO.R[0],g[1]-PO.R[1]]);
+      var px=p[0]+pd[0]*20, py=Math.max(76,Math.min(H-52,p[1]+pd[1]*20+4)), gx=g[0]+gd[0]*18, gy=Math.max(76,Math.min(H-52,g[1]+gd[1]*18+4));
+      if(Math.abs(pd[1])>0.75){ px=p[0]+16; py=p[1]+(pd[1]<0?18:-6); pd=[1,0]; }      // near a pole: beside it, clear of N and S
+      else if(pd[0]<-0.3 && px-112<VB[0]+6){ px=VB[0]+6; py=p[1]+(pd[1]<0?-14:22); pd=[1,0]; }   // no room on the left: above or below it
+      return SK.txt(px,py,'Polar satellite',{a:pd[0]>0.3?'start':pd[0]<-0.3?'end':'middle',fs:12,w:600})
+        +(g[0]>PO.R[0]+60?SK.txt(g[0]-14,g[1]+(g[1]<PO.R[1]?-12:20),'Geostationary satellite',{a:'end',fs:12,w:600})
+          :g[0]<PO.R[0]-60?SK.txt(g[0]+14,g[1]+(g[1]<PO.R[1]?-12:20),'Geostationary satellite',{fs:12,w:600})
+          :SK.txt(g[0],gy+(gd[1]>0?8:-4),'Geostationary satellite',{a:'middle',fs:12,w:600}));
+    }
     var n={planet:'Earth',moon:'Moon',comet:'Comet',satellite:'Satellite'}[sc], C=SC[sc].C, d=unit([p[0]-C[0],p[1]-C[1]]);
     var x=p[0]+d[0]*26, y=p[1]+d[1]*26+4, a=d[0]>0.3?'start':d[0]<-0.3?'end':'middle';
     if(x<VB[0]+40||x>VB[0]+VB[2]-40||y<54||y>H-8) return '';
@@ -981,7 +1082,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     art.innerHTML=sceneSvg(scene,t,{arrows:arrows,p:p});
     hud.innerHTML=hudSvg(scene,t)+bodyLabel(scene,p);
     handle.setAttribute('transform','translate('+f(p[0])+','+f(p[1])+')');
-    handle.style.display=(mode==='explore' && !off)?'':'none';
+    handle.style.display=(mode==='explore' && !off && !(scene==='polar' && p[2]<0))?'':'none';
     handle.setAttribute('aria-valuenow',Math.round(100*t/SC[scene].P)); handle.setAttribute('aria-valuetext',timeTxt(scene,t));
     readings(p);
   }
@@ -1053,7 +1154,20 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     comet:'The Sun&rsquo;s pull on the comet changes as 1/r&sup2;, so it speeds up as it falls in towards the Sun and slows down as it climbs away. Its orbit is a long ellipse, not a circle.'
   };
   var lastEq='';
+  function polarReadings(){
+    var cov=Math.min(1,pCover(t)), n=Math.floor(t/PO.P+1e-9), note;
+    $('ob-s-v-lab').textContent='Time'; $('ob-s-v').textContent=timeTxt('polar',t);
+    $('ob-s-d-lab').textContent='Polar orbits so far'; $('ob-s-d').textContent=String(n);
+    $('ob-s-p-lab').textContent='Earth the polar satellite has seen'; $('ob-s-p').textContent=Math.round(100*cov)+'%';
+    $('ob-time').value=t; $('ob-time-o').textContent=timeTxt('polar',t);
+    if(t<2) note='The <b>polar satellite</b> (left) goes over the <b>North Pole</b> and the <b>South Pole</b>. It is low, 800 km up, and goes round in 101 minutes. The <b>Earth turns</b> underneath it, so each orbit passes over a <b>new strip</b> of the Earth (yellow).';
+    else if(cov<1) note='Each time round, the Earth has turned a bit further, so the polar satellite passes over a <b>new strip</b>. The <b>geostationary satellite</b> (right) goes round once a day, the same way as the Earth turns, so it stays above the <b>same place</b> on the equator.';
+    else note='The polar satellite has now passed over <b>every part of the Earth</b>, so polar satellites are used to make <b>maps</b> and weather pictures of the whole Earth. The geostationary satellite is still above the same place, so it is used for <b>TV</b> and for weather pictures of <b>one region</b>, all the time.';
+    if(note!==lastNote){ $('ob-note').innerHTML=note; lastNote=note; }
+  }
   function readings(p){
+    if(scene==='polar'){ polarReadings(); return; }
+    $('ob-s-v-lab').textContent='Speed'; $('ob-s-p-lab').textContent='One orbit takes';
     var S=SC[scene], v=off&&t>off.t?off.speed:speed(scene,t), k5=ks5();
     $('ob-s-v').textContent=speedTxt(v);
     $('ob-s-d-lab').textContent=k5?(scene==='comet'?'From the Sun, r':scene==='satellite'?'Height (r from the centre)':'Orbit radius, r'):S.dlab;
@@ -1086,7 +1200,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
 
   // ---------- Play, Reset, gravity off, drag ----------
   function stopRun(){ if(run){ cancelAnimationFrame(run.id); run=null; } $('ob-play').innerHTML='&#9654; Play'; }
-  function rate(){ return SC[scene].P/(scene==='comet'?14:8); }      // one orbit in 8 s (the comet in 14 s)
+  function rate(){ return scene==='polar'?PO.P/3:SC[scene].P/(scene==='comet'?14:8); }      // polar: one polar orbit in 3 s, a day in 43 s      // one orbit in 8 s (the comet in 14 s)
   function inView(p){ return p[0]>VB[0]-30 && p[0]<VB[0]+VB[2]+30 && p[1]>-30 && p[1]<H+30; }
   function play(){
     if(run){ stopRun(); draw(); return; }
@@ -1098,7 +1212,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(last===null) last=ts;
       var dt=Math.min(0.05,(ts-last)/1000); last=ts;
       t+=dt*rate()*(slow?0.3:1);
-      if(!off && t>=SC[scene].P){ t=SC[scene].P; stopRun(); draw(); $('ob-note').innerHTML=lastNote=SC[scene].Body+' has gone once round its orbit. That took '+SC[scene].period+'.'; return; }
+      if(!off && t>=SC[scene].P){ t=SC[scene].P; stopRun(); draw(); $('ob-note').innerHTML=lastNote=scene==='polar'?'<b>One day has passed.</b> The polar satellite went round about 14 times and passed over <b>the whole Earth</b>. The geostationary satellite went round once, with the Earth, so it stayed above <b>the same place</b> all day.':SC[scene].Body+' has gone once round its orbit. That took '+SC[scene].period+'.'; return; }
       draw();
       if(off && !inView(where(t))){ stopRun(); draw(); $('ob-note').innerHTML=lastNote='<b>No gravity.</b> '+SC[scene].Body+' went off in a <b>straight line</b> and has left the picture. Without gravity, nothing keeps it in orbit. Press Reset to start again.'; return; }
       run.id=requestAnimationFrame(frame);
@@ -1124,7 +1238,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     Array.prototype.forEach.call($('ob-scene').children,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-s')===s?'true':'false'); });
     var S=SC[s], ti=$('ob-time');
     $('ob-time-lab').textContent='Time ('+S.unit+')';
-    ti.max=s==='comet'?3.3:S.P; ti.step=s==='comet'?0.01:s==='satellite'?(S.unit==='hours'?0.1:0.5):S.P<100?0.1:1;
+    ti.max=s==='comet'?3.3:S.P; ti.step=s==='comet'?0.01:s==='polar'?0.05:s==='satellite'?(S.unit==='hours'?0.1:0.5):S.P<100?0.1:1;
+    $('ob-off').hidden=$('ob-arrows').hidden=mode!=='explore'||s==='polar';
     $('ob-setup2').hidden=!(ks5() && s==='satellite' && mode==='explore');
     $('ob-off').disabled=false; syncOff(); lastEq=''; draw();
   }
@@ -1135,6 +1250,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     Array.prototype.forEach.call($('ob-level').children,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-v')===l?'true':'false'); });
     $('ob-eye').innerHTML=EYE[l];
     setOrb(ks5()?orb:'iss');
+    $('ob-scene').querySelector('[data-s="polar"]').hidden=l!=='y9';
+    if(l!=='y9' && scene==='polar') scene='satellite';
     $('ob-s-f-box').hidden=!ks5(); $('ob-stats').classList.toggle('four',ks5());
     $('ob-sum').textContent=l==='y9'?'Why does an orbit need gravity?':'Show working';
     $('ob-eq').hidden=l==='y9'; lastEq='';
@@ -1148,6 +1265,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function svgPt(e){ var m=svg.getScreenCTM().inverse(), p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(m); }
   function timeFor(p){
     var S=SC[scene], P=S.P;
+    if(scene==='polar'){      // the nearest point of the polar orbit (the near side first), in the orbit closest to now
+      var best=0, bd=1e18, n0=Math.floor(t/PO.P);
+      for(var i=0;i<240;i++){ var q=pSatPt(i/240*PO.P), dd=(q[0]-p.x)*(q[0]-p.x)+(q[1]-p.y)*(q[1]-p.y)+(q[2]<0?900:0); if(dd<bd){ bd=dd; best=i/240; } }
+      var c=[n0-1,n0,n0+1].map(function(n){ return (n+best)*PO.P; }).filter(function(x){ return x>=0 && x<=24; });
+      c.sort(function(a,b){ return Math.abs(a-t)-Math.abs(b-t); });
+      return c.length?c[0]:t;
+    }
     if(scene!=='comet'){ var a=Math.atan2(-(p.y-S.C[1]),p.x-S.C[0])-S.a0*RAD; return ((a/TAU)%1+1)%1*P; }
     var nu=Math.atan2(-(p.y-COMET.sun[1]),p.x-COMET.sun[0])-Math.PI, e=COMET.e;
     var E=2*Math.atan(Math.sqrt((1-e)/(1+e))*Math.tan(nu/2)), M=E-e*Math.sin(E);
@@ -1162,7 +1286,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   handle.addEventListener('keydown',function(e){
     var st={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
     if(st===undefined || mode!=='explore' || off) return;
-    e.preventDefault(); stopRun(); var P=SC[scene].P; t=((t+st*P/72)%P+P)%P; draw();
+    e.preventDefault(); stopRun(); var P=SC[scene].P;
+    if(scene==='polar') t=Math.max(0,Math.min(P,t+st*PO.P/12)); else t=((t+st*P/72)%P+P)%P;
+    draw();
   });
 
   // ---------- Questions ----------
@@ -1197,6 +1323,21 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       ['Its tail pushes it along like a rocket','The tail points away from the Sun and does not push the comet along.'],
       ['There is less air to slow it down near the Sun','There is no air in space to slow anything down.']],
     ok:'The Sun’s gravity pulls the comet towards the Sun. As it falls in, the pull speeds it up, and the pull is stronger the closer it gets. Going away again, the pull slows it down.'};
+  // Year 9 (TODO 2c): which orbit for a job? Answered on the polar view, which then runs for a few hours.
+  var JOB=[
+    {q:'A satellite will take photographs of <b>every part of the Earth</b> to make maps. Which orbit should it use?', a:'polar',
+      no:'A geostationary satellite stays above one place on the equator, so it always sees the same part of the Earth and never sees the poles.',
+      ok:'In a polar orbit the satellite passes over the poles, and the Earth turns underneath it, so each orbit passes over a new strip. In about a day it has passed over the whole Earth.'},
+    {q:'A satellite sends <b>TV programmes</b> to dishes on houses. The dishes are fixed and never move. Which orbit should it use?', a:'geo',
+      no:'A polar satellite crosses the sky in a few minutes and then goes below the horizon, so a fixed dish would lose it.',
+      ok:'A geostationary satellite goes round once a day, the same way as the Earth turns, so it stays above the same place. A fixed dish can point at it all the time.'},
+    {q:'Weather forecasters want a new picture of the clouds over <b>one country</b> every 15 minutes, all day. Which orbit should the satellite use?', a:'geo',
+      no:'A polar satellite passes over one country only a few times a day, so it cannot send a new picture every 15 minutes.',
+      ok:'A geostationary satellite stays above the same place, so it can watch the same region all the time and send a new picture every few minutes.'},
+    {q:'Scientists want to measure the <b>ice at the North Pole and the South Pole</b>. Which orbit should their satellite use?', a:'polar',
+      no:'A geostationary satellite is above the equator, so it can hardly see the poles at all.',
+      ok:'A satellite in a polar orbit passes over both poles every time it goes round, about every 100 minutes.'}
+  ];
   var deck=[], qn=0, right=0;
   function newDeck(){
     var sc=shuffle(['planet','moon','comet','satellite']);
@@ -1205,7 +1346,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
         {k:'cv'},{k:'cT'},{k:pickOne(['ch','cn'])},{k:'why'}]);
     else if(ks5())             // IAL Past Paper Index, 154 to 160 (the same kinds suit IB D.1)
       deck=shuffle([{k:'aF'},{k:'aT'},{k:'aM'},{k:pickOne(['av','ag'])},{k:'higher'},{k:pickOne(['mass','ratio'])},{k:'weightless'},{k:pickOne(['aT','aF'])}]);
-    else deck=shuffle([{k:'path',sc:sc[0]},{k:'path',sc:sc[1]},{k:'path',sc:sc[2]},{k:'speed',want:pickOne(['fast','slow'])},{k:'pull'},{k:'shape',want:pickOne(['comet','earth'])},{k:'cmp',i:Math.floor(Math.random()*CMP.length)},{k:'why'}]);
+    else deck=shuffle([{k:'path',sc:sc[0]},{k:'path',sc:sc[1]},{k:'job',i:Math.floor(Math.random()*JOB.length)},{k:'speed',want:pickOne(['fast','slow'])},{k:'pull'},{k:'shape',want:pickOne(['comet','earth'])},{k:'cmp',i:Math.floor(Math.random()*CMP.length)},{k:'why'}]);
   }
   // ---------- calculation questions (IGCSE: v = 2πr/T; IAL and IB: F = Gm1m2/r², gravity as the centripetal force) ----------
   // Every orbit is worked out from the body's real mass, so the numbers are realistic; the answer is worked from the rounded data given.
@@ -1359,7 +1500,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var saveOff=off; off=x.off||null;
     art.innerHTML=sceneSvg(x.sc,x.tt,{arrows:false});
     off=saveOff;
-    var h=hudSvg(x.sc,x.tt);
+    var h=hudSvg(x.sc,x.tt)+(x.sc==='polar'?bodyLabel('polar',pSatPt(x.tt)):'');
     if(x.k==='path' && !narrow) h+=SK.txt(VB[0]+VB[2]-14,H-13,'Arrowheads on the orbit: the way it goes',{a:'end',fs:11.5,col:'#c9d2e3'});
     hud.innerHTML=h;
     handle.style.display='none';
@@ -1483,6 +1624,15 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     }else if(it.k==='shape'){
       Q.order=shuffle(['circle','comet','sunmid']); Q.want=it.want; Q.ans=Q.order.indexOf(it.want==='comet'?'comet':'circle'); Q.lpos=[];
       Q.prompt='Which drawing shows the orbit of <b>'+(it.want==='comet'?'a comet':'the Earth')+'</b> round the Sun? Click it, then press Go.';
+    }else if(it.k==='job'){
+      var J=JOB[it.i], OPT={polar:'A polar orbit',geo:'A geostationary orbit'};
+      Q.sc='polar'; Q.tt=0.2; $('ob-go').hidden=true; Q.prompt=J.q;
+      opts([['A polar orbit',J.a==='polar'?'':J.no],['A geostationary orbit',J.a==='geo'?'':J.no]],function(o,b){
+        if(Q.done) return; var ok=o[1]==='';
+        lockOpts(OPT[J.a],b,ok);
+        finish(ok,(ok?'':o[1]+' ')+J.ok);
+        sweep(Q.tt,Q.tt+(J.a==='polar'?12:6),6000);
+      });
     }else{
       var X=it.k==='why'?WHYC:CMP[it.i];
       Q.sc=it.k==='why'?'comet':X.sc; Q.tt=it.k==='why'?0.85*SC.comet.P:(Q.sc==='comet'?0.7*SC.comet.P:0.2*SC[Q.sc].P);
@@ -1590,6 +1740,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   if(EMBED) $('ob-level').hidden=true;
   setLevel(level);
   setScene('planet');
+  // ?scene=polar (Year 9 slides 65 and 66) and the like open that orbit
+  (function(){ var m=location.search.match(/[?&]scene=(planet|moon|comet|satellite|polar)\b/); if(m && !(m[1]==='polar' && level!=='y9')) setScene(m[1]); })();
   // ---------- teacher page (not in a workout frame): the teach kit ----------
   // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
   /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
