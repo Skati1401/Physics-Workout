@@ -157,6 +157,7 @@
   sup{line-height:0;font-size:.72em;}
   #em-stats{grid-template-columns:repeat(3,minmax(0,1fr));}
   #em-stats .stat strong{font-size:13px;}
+  @media (max-width:400px){ #em-stats{grid-template-columns:repeat(2,minmax(0,1fr));} #em-stats .stat:last-child{grid-column:1/-1;} }
   .note{min-height:132px;}
   #em-part button{min-height:36px;padding:5px 9px;}
   .note .cue{display:block;margin-top:7px;font-weight:400;font-size:13px;line-height:1.4;color:var(--ink-soft);}
@@ -168,6 +169,31 @@
   .teach .page-head #em-level{margin-top:0;}
   .teach .page-head #em-level button{min-height:32px;padding:4px 12px;}
   .teach .tk-strip #em-show button{max-width:calc(15ch + 24px);}
+  /* Questions (TODO 9i, Opus half) */
+  .qnote{min-height:0;}
+  .qnote .v{display:block;margin-top:8px;font-weight:400;}
+  .qnote .eq{margin-top:8px;}
+  .qopts{display:flex;flex-direction:column;gap:6px;}
+  .qopts button{display:flex;align-items:center;gap:8px;text-align:left;min-height:40px;padding:7px 12px;border:1.5px solid var(--panel-border);border-radius:10px;background:var(--panel);color:var(--ink);font:500 14px var(--font-body);cursor:pointer;}
+  .qopts button:hover:not(:disabled){border-color:var(--ink-soft);}
+  .qopts button[aria-pressed="true"]{border-color:var(--ink);background:var(--bg);font-weight:600;}
+  .qopts button.ok{border-color:var(--good);background:var(--good-soft);}
+  .qopts button.no{border-color:var(--bad);background:var(--bad-soft);}
+  .qopts button .tick{flex:none;width:18px;height:18px;border:1.5px solid var(--ink-soft);border-radius:4px;display:inline-grid;place-items:center;font-size:13px;}
+  .qopts button[aria-pressed="true"] .tick::after{content:"\2713";}
+  .qnum{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 15px var(--font-body);}
+  .qnum label{width:100%;font-size:13px;color:var(--ink-soft);}
+  .qnum input{width:84px;min-height:38px;padding:4px 8px;border:1.5px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);font:500 15px var(--font-mono,monospace);}
+  .qnum input#em-qe{width:52px;min-height:30px;height:30px;font-size:13px;margin-left:-4px;transform:translateY(-9px);}
+  .qnum input.ok{border-color:var(--good);background:var(--good-soft);}
+  .qnum input.no{border-color:var(--bad);background:var(--bad-soft);}
+  .qhead{display:block;font:600 12px var(--font-mono,monospace);color:var(--ink-soft);margin-bottom:4px;}
+  @media (prefers-reduced-motion: no-preference){
+    .qopts button.ok,.qnum input.ok{animation:qpop .25s ease-out;}
+    .qopts button.no,.qnum input.no{animation:qshake .45s ease-out;}
+    @keyframes qpop{50%{transform:scale(1.04);}}
+    @keyframes qshake{20%{transform:translateX(-4px);}40%{transform:translateX(4px);}60%{transform:translateX(-3px);}80%{transform:translateX(2px);}}
+  }
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -301,6 +327,8 @@
           <button class="btn btn-primary" id="em-go" type="button">&#9654; Play</button>
           <button class="btn" id="em-reset" type="button">&#8634; Reset</button>
           <button class="btn" id="em-slow" type="button" aria-pressed="false">Slow motion</button>
+          <button class="btn btn-primary" id="em-qgo" type="button" hidden>Go</button>
+          <button class="btn" id="em-qnew" type="button" hidden>New question</button>
           <button class="btn to-q" type="button" data-mode="em-mode" hidden>Try the questions &rarr;</button>
         </div>
         <div class="sliders">
@@ -309,8 +337,7 @@
       </div>
     </div>
     <div class="side">
-      <!-- The Explore | Questions switch is for the second half (TODO 9i): take off "hidden" when the questions are built. -->
-      <div class="seg tabs mode" id="em-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="seg tabs mode" id="em-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
       <div id="em-part-wrap">
         <div class="lab" id="em-part-lab">Part of the spectrum</div>
         <div class="seg" id="em-part" role="group" aria-labelledby="em-part-lab"><button type="button" data-v="radio" aria-pressed="true">Radio</button><button type="button" data-v="micro" aria-pressed="false">Microwave</button><button type="button" data-v="ir" aria-pressed="false">Infrared</button><button type="button" data-v="vis" aria-pressed="false">Visible</button><button type="button" data-v="uv" aria-pressed="false">Ultraviolet</button><button type="button" data-v="xray" aria-pressed="false">X-ray</button><button type="button" data-v="gamma" aria-pressed="false">Gamma</button></div>
@@ -322,6 +349,9 @@
         <div class="seg" id="em-prot" role="group" aria-labelledby="em-prot-lab" hidden><button type="button" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div>
       </div>
       <p class="note" id="em-note" aria-live="polite"></p>
+      <div class="note qnote" id="em-qnote" aria-live="polite" hidden></div>
+      <div class="qopts" id="em-qopts" role="group" aria-label="Answers" hidden></div>
+      <div class="qnum" id="em-qnum" hidden><label for="em-qm" id="em-qlab">Your answer</label><input id="em-qm" type="text" inputmode="decimal" autocomplete="off" aria-label="Number"><span>&times; 10</span><input id="em-qe" type="text" inputmode="numeric" autocomplete="off" aria-label="Power of ten (leave empty for none)"><span id="em-qu">Hz</span></div>
       <div class="stats" id="em-stats"></div>
       <details class="working" id="em-work">
         <summary id="em-work-sum">Show working</summary>
@@ -475,7 +505,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
       uses:[{k:'Heaters', sc:'heater', note:'A hot object emits infrared. Skin absorbs the infrared and warms up, so you feel it as heat.'},
             {k:'Night vision', title:'night vision equipment', sc:'night', note:'Warm objects emit more infrared than their cooler surroundings. A night vision camera detects it and makes an image, even in the dark.'}],
       danger:{src:'heater', effect:['skin','burns'], note:'Skin absorbs infrared and heats up. Too much exposure causes skin burns.',
-        plab:['insulating','gloves and','clothing'], pnote:'Wear insulating gloves and protective clothing, and keep your distance from the source. A shiny surface reflects infrared.'}},
+        plab:['keep away;','gloves, shiny','clothing'], pnote:'Keep your distance from the source and do not stay near it for long. Gloves protect the hands, and shiny, reflective clothing reflects infrared.'}},
     {id:'vis', name:'Visible light', hi:VR, lo:VV, col:'#2aa84a', w:'', sp:'', jump:-6.25,
       uses:[{k:'Optical fibres', sc:'fibre', note:'Pulses of light carry information along a glass fibre. The light stays inside the fibre by total internal reflection.'},
             {k:'Photography', sc:'camera', note:'The lens of a camera focuses visible light onto a sensor or a film, which records the image.'}]},
@@ -890,6 +920,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
     return '<g transform="translate('+S.x+' '+S.y+') scale('+S.s.toFixed(4)+')" clip-path="url(#em-clip)">'+g+'</g>'; }
   function frame(){
     $('#em-live').innerHTML=(hid('race')?'':'<g transform="translate('+LY.race.x+' '+LY.race.y+')">'+raceLive()+'</g>')+(hid('scene')?'':sceneLive());
+    if(hid('race') && hid('scene') && st.lock){ var R=LY.race, S=LY.scene, x2=S.x+SW*S.s, y2=S.y+SH*S.s;      // a question: the space for its answer
+      $('#em-live').innerHTML+=rect(R.x,R.y,x2-R.x,y2-R.y,'none',' rx="10" stroke="var(--panel-border)" stroke-width="1.5" stroke-dasharray="6 5"')+
+        txt((R.x+x2)/2,(R.y+y2)/2+5,'Answer, then press Go to see it here.',{a:'middle',fs:13*TSC,c:'var(--ink-faint)'}); }
     for(var i=0;i<frameFns.length;i++){ try{ frameFns[i](api.state()); }catch(e){} }
   }
 
@@ -992,6 +1025,243 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
   skeleton();
   watchEquals($('#em-eq'));
   var rsz=0; window.addEventListener('resize', function(){ clearTimeout(rsz); rsz=setTimeout(function(){ if(!LY || isTall()!==LY.tall) redraw(); }, 120); });
+
+  // ---- Questions (TODO 9i, Opus half; 4t Which Wave? is the job round) ----
+  // Kinds from Alex's IGCSE and IB Physics Question Indexes (4PH1 3.10 to 3.13; IB C.2). Model papers for the kinds:
+  // 4PH1 May 2024 P1R Q1 (name the missing parts), Jan 2023 P1 Q9 and Jan 2021 P2 Q1 (the part with a lower frequency
+  // or a longer wavelength), Jan 2023 P2R Q2 (the colour with the shortest wavelength), May 2023 P1R Q1 and Nov 2023 P1
+  // Q4 (tick the true statements), May 2024 P1 Q3 (properties in common, differences), May 2022 P1R Q2 and Jan 2020 P2R
+  // Q1 (match a use), Nov 2023 P1 Q3, May 2024 P1 Q3, Jan 2023 P2R Q2, May 2023 P1 Q6 (harmful effects), May 2022 P1R
+  // Q2(c) and 2011 May P1 Q2(e) (protection); IB P1 Nov 2011 Q14, P1 May 2022 TZ1 Q1, P2 Nov 2023 TZ2 Q5, P2 May 2026
+  // TZ2 Q8 (order, order of magnitude, the region of a wavelength, c = f lambda). Answer words are the mark schemes':
+  // microwaves "internal heating of body tissue" (reject cancer), infrared "skin burns" (reject skin cancer, cell
+  // mutation, sunburn), ultraviolet "damage to surface cells / skin cancer, blindness", X-rays and gamma "cell mutation,
+  // cancer" (damage alone is not enough), protection "aimed at" the harm (2026 May P1 ignores "protective clothing").
+  // No paper's scenario or numbers are used. ?q=spectrum or ?q=uses picks the set a frame deals; with neither, all.
+  var QM={on:false, set:'all', deck:[], n:0, marks:0, out:0, Q:null};
+  var qNote=$('#em-qnote'), qOpts=$('#em-qopts'), qNum=$('#em-qnum'), qGo=$('#em-qgo'), qNew=$('#em-qnew'), qIn=$('#em-qm'), qExp=$('#em-qe');
+  (function(){ var m=location.search.match(/[?&]q=(spectrum|uses)\b/); if(m) QM.set=m[1]; })();
+  function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function nameL(id){ var n=RID[id].name; return n==='X-rays'?'X-rays':n.charAt(0).toLowerCase()+n.slice(1); }
+  var HIDE_ALL={trend:true, axis:true, icons:true, about:true, pointer:true, race:true, scene:true, note:true};
+  function hideWith(o){ var h={}, k; for(k in HIDE_ALL) h[k]=true; for(k in (o||{})) h[k]=o[k]; return h; }
+  // where a part sits on the screen, for the picks (visible light is narrow, so it also takes the strip of colours above it)
+  var ORDER=['radio','micro','ir','vis','uv','xray','gamma'];
+  // the jobs for Which Wave? (TODO 4t): the part, which of its uses, the reason (mark-scheme words) and two wrong reasons
+  var JOBS=[
+    {job:'Heat up a bowl of soup quickly', part:'micro', u:'use1', why:'Water in the food absorbs the microwaves', wrong:['The microwaves make the food radioactive','The microwaves are ionising, so they heat the food']},
+    {job:'Send television pictures up to a satellite and back down', part:'micro', u:'use2', why:'Microwaves pass through the atmosphere', wrong:['Microwaves are reflected by the atmosphere','Microwaves travel faster than radio waves in a vacuum']},
+    {job:'Spot a lost hiker on a dark hillside from a drone', part:'ir', u:'use2', why:'Warm objects emit more infrared than their cooler surroundings', wrong:['People reflect ultraviolet in the dark','Infrared is absorbed by cold rocks and grass']},
+    {job:'Warm up a cold room', part:'ir', u:'use1', why:'Skin absorbs infrared and warms up', wrong:['Infrared heats the air by ionising it','Infrared is reflected by skin']},
+    {job:'Sterilise surgical instruments sealed in plastic packs', part:'gamma', u:'use2', why:'Gamma rays pass through the packaging and kill bacteria', wrong:['Gamma rays heat the instruments until bacteria melt','Gamma rays make the instruments radioactive']},
+    {job:'Keep strawberries fresh for longer', part:'gamma', u:'use1', why:'Gamma rays kill bacteria on the food', wrong:['Gamma rays cook the food','Gamma rays make the food radioactive, so bacteria stay away']},
+    {job:'Check what is inside a suitcase at an airport', part:'xray', u:'use2', why:'X-rays pass through soft materials, but dense materials absorb them', wrong:['X-rays are reflected by everything in the case','X-rays make metal objects glow']},
+    {job:'Check a climber’s wrist for a broken bone', part:'xray', u:'use1', why:'X-rays pass through soft tissue, but bone absorbs them', wrong:['Bone emits X-rays when it is broken','X-rays pass through bone, but soft tissue absorbs them']},
+    {job:'Make a lamp that glows when its coating is hit by radiation', part:'uv', u:'use1', why:'The coating absorbs ultraviolet and emits visible light', wrong:['The coating turns visible light into ultraviolet','Ultraviolet can be seen by the human eye']},
+    {job:'Take a photograph of a rocket launch', part:'vis', u:'use2', why:'The lens focuses visible light onto the sensor', wrong:['The lens focuses gamma rays onto the sensor','The camera emits light that bounces back from the rocket']},
+    {job:'Send internet data along a glass fibre under the sea', part:'vis', u:'use1', why:'The light stays in the fibre by total internal reflection', wrong:['The light is absorbed by the glass and given out again at the end','The light is refracted out of the fibre at every bend']},
+    {job:'Broadcast a radio programme to a whole country', part:'radio', u:'use1', why:'An aerial picks up the radio waves from the transmitter', wrong:['Radio waves have the shortest wavelength','Radio waves are ionising, so they carry more information']},
+    {job:'Talk to a team of divers’ support boat from a helicopter', part:'radio', u:'use2', why:'Two-way radios send and receive speech as radio waves', wrong:['Radio waves travel faster than light in a vacuum','Radio waves need air to travel through']}
+  ];
+  // the harmful effects and the protection, in the mark schemes' words
+  var EFFECT={micro:'Internal heating of body tissue', ir:'Skin burns', uv:'Damage to surface cells (skin cancer) and blindness', xray:'Cell mutation, which can lead to cancer', gamma:'Cell mutation, which can lead to cancer'};
+  var PROTECT={micro:'A metal case and a metal mesh in the door reflect the microwaves', ir:'Keep your distance from the heater and wear shiny, reflective clothing',
+    uv:'Sun cream, a hat and sunglasses', xray:'A lead screen or a lead apron, and short exposure times', gamma:'Thick lead or concrete shielding, and long tongs to handle the source'};
+  var WHO=['a chef','a welder','a lifeguard','a radiographer','a technician','an astronaut'];
+  var DANGER_CASE={micro:'A microwave oven’s door is damaged and lets microwaves leak out.', ir:'A steel worker stands close to a furnace all day.', uv:'Somchai spends all day on a sunny beach.',
+    xray:'A radiographer takes X-ray images of patients all day.', gamma:'A technician works with a gamma source on a space probe.'};
+  var SAME_OK=['They all travel at the same speed in a vacuum','They are all transverse waves','They can all travel through a vacuum','They all transfer energy'];
+  var SAME_NO=['They all have the same frequency','They are all ionising','They all need a medium to travel through','They are all longitudinal waves','They all have the same wavelength'];
+  var CALC=[
+    {f:4.0e8, ctx:'A radio transmitter on a Mars rover sends radio waves with a frequency of 4.0 &times; 10<sup>8</sup> Hz.', find:'lam'},
+    {f:5.0e9, ctx:'A Wi-Fi router sends microwaves with a frequency of 5.0 &times; 10<sup>9</sup> Hz.', find:'lam'},
+    {f:1.2e10, ctx:'A satellite sends television signals down to a dish as microwaves with a frequency of 1.2 &times; 10<sup>10</sup> Hz.', find:'lam'},
+    {f:1.0e8, ctx:'A radio station broadcasts at a frequency of 1.0 &times; 10<sup>8</sup> Hz.', find:'lam'},
+    {lam:1.0e-5, ctx:'The thermal camera on a rescue drone detects infrared with a wavelength of 1.0 &times; 10<sup>&minus;5</sup> m.', find:'f'},
+    {lam:5.2e-7, ctx:'A robot’s green laser emits light with a wavelength of 5.2 &times; 10<sup>&minus;7</sup> m.', find:'f'},
+    {lam:2.5e-7, ctx:'A lamp emits ultraviolet with a wavelength of 2.5 &times; 10<sup>&minus;7</sup> m.', find:'f'},
+    {lam:1.5e-10, ctx:'An X-ray machine produces X-rays with a wavelength of 1.5 &times; 10<sup>&minus;10</sup> m.', find:'f'},
+    {lam:6.0e-13, ctx:'A detector on a space probe picks up gamma rays with a wavelength of 6.0 &times; 10<sup>&minus;13</sup> m.', find:'f'}
+  ];
+  var REGION_L=[50, 2.0e-2, 5.0e-6, 4.5e-7, 1.5e-7, 3.0e-9, 2.0e-12];          // IB: the part a wavelength is in
+  var OOM={micro:-2, ir:-5, vis:-7, xray:-10, gamma:-12};                          // IB: orders of magnitude of a wavelength (m)
+  var CLICK=[
+    {p:'Click the part of the spectrum with the <b>longest wavelength</b>.', a:'radio'},
+    {p:'Click the part of the spectrum with the <b>highest frequency</b>.', a:'gamma'},
+    {p:'Click the part of the spectrum with the <b>lowest frequency</b>.', a:'radio'},
+    {p:'Click the part of the spectrum with the <b>shortest wavelength</b>.', a:'gamma'},
+    {p:'Click the part of the spectrum next to microwaves that has a <b>lower frequency</b>.', a:'radio'},
+    {p:'Click the part of the spectrum next to infrared that has a <b>longer wavelength</b>.', a:'micro'},
+    {p:'Click the part of the spectrum next to visible light that has a <b>higher frequency</b>.', a:'uv'},
+    {p:'Click the part of the spectrum next to ultraviolet that has a <b>shorter wavelength</b>.', a:'xray'},
+    {p:'Click the part of the spectrum next to visible light that has a <b>longer wavelength</b>.', a:'ir'}
+  ];
+  var COLQ=[{p:'Click the colour of visible light with the <b>shortest wavelength</b>.', a:6},{p:'Click the colour of visible light with the <b>longest wavelength</b>.', a:0},
+    {p:'Click the colour of visible light with the <b>highest frequency</b>.', a:6},{p:'Click the colour of visible light with the <b>lowest frequency</b>.', a:0}];
+
+  function deckFor(){ var ib=ks5(), s=QM.set, d=[], i;
+    var spec=ib ? ['click','click','region','region','oom','oom','calc','calc','same'] : ['name','click','click','colour','same','diff','calc','calc'];
+    var uses=['job','job','job','job','job','danger','danger','danger'];
+    if(s==='spectrum' || ib && s!=='uses') d=spec; else if(s==='uses') d=uses; else d=shuffle(spec).slice(0,6).concat(shuffle(uses).slice(0,4));
+    return shuffle(d); }
+  function used(kind){ QM.used=QM.used||{}; QM.used[kind]=QM.used[kind]||[]; return QM.used[kind]; }
+  function pickFresh(kind, list){ var u=used(kind), free=list.map(function(x,i){ return i; }).filter(function(i){ return u.indexOf(i)<0; });
+    if(!free.length){ u.length=0; free=list.map(function(x,i){ return i; }); }
+    var i=rnd(free); u.push(i); return i; }
+
+  function head(){ return '<span class="qhead">Question '+(Math.min(QM.n+1,QM.deck.length))+' of '+QM.deck.length+' &middot; '+QM.marks+' of '+QM.out+' marks</span>'; }
+  function say(html){ qNote.innerHTML=head()+html; var e=qNote.querySelector('.eq'); if(e) alignEquals(e); }
+  function setOpts(list, multi){ qOpts.innerHTML=''; qOpts.hidden=!list; if(!list) return;
+    list.forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.dataset.i=i;
+      b.innerHTML=(multi?'<span class="tick" aria-hidden="true"></span>':'')+t; qOpts.appendChild(b); });
+    qOpts.setAttribute('aria-label', multi?'Answers: choose two':'Answers'); }
+  qOpts.addEventListener('click', function(e){ var b=e.target.closest('button'), Q=QM.Q; if(!b || b.disabled || !Q || Q.stageDone) return;
+    if(Q.multi){ var on=b.getAttribute('aria-pressed')!=='true', n=qOpts.querySelectorAll('[aria-pressed="true"]').length; if(on && n>=Q.multi) return; b.setAttribute('aria-pressed',String(on)); }
+    else each(qOpts.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+    qGo.disabled=false; });
+
+  // the picks on the strip: one target for each part (visible light also takes its strip of colours)
+  function drawPicks(){ var L=$('#em-picks'), Q=QM.Q; if(!QM.on || !Q || !Q.pickParts){ L.innerHTML=''; return; }
+    var G=api.geom(), b=G.band, g='';
+    var order=ORDER.slice().sort(function(a,c){ return a==='vis'?1:(c==='vis'?-1:0); });           // visible light last, so it is on top
+    order.forEach(function(id){ var p=G.parts.filter(function(x){ return x.id===id; })[0], x0=p.x0, x1=p.x1, cx=(x0+x1)/2, w=Math.max(x1-x0,18), r=RID[id];
+      var st2=Q.sel===id ? (Q.stageDone ? (id===Q.ans?'var(--good)':'var(--bad)') : 'var(--ink)') : (Q.stageDone && id===Q.ans ? 'var(--good)' : 'none');
+      var dash=(Q.sel===id && !Q.stageDone)?' stroke-dasharray="5 3"':'';
+      g+='<g class="pick" data-pick="qp-'+id+'" tabindex="0" role="button" aria-label="'+(Q.namesHidden?'This part':r.name)+'">';
+      g+=rect(cx-w/2,b.y-2,w,b.h+4,'transparent',' rx="6" stroke="'+st2+'" stroke-width="3"'+dash);
+      if(id==='vis'){ var c=G.colours, cx0=Math.min(c[0].x0,c[6].x0), cx1=Math.max(c[0].x1,c[6].x1); g+=rect(cx0,c[0].y,cx1-cx0,c[0].h,'transparent'); }
+      g+='</g>'; });
+    setKeepFocus(L,g); }
+  // a colour question marks its strip of colours instead
+  function drawColPicks(){ var L=$('#em-picks'), Q=QM.Q; if(!Q || Q.kind!=='colour'){ return; }
+    var G=api.geom(), g='';
+    G.colours.forEach(function(c,k){ var col=Q.sel===k ? (Q.stageDone ? (k===Q.ans?'var(--good)':'var(--bad)') : 'var(--ink)') : (Q.stageDone && k===Q.ans ? 'var(--good)' : 'none');
+      g+='<g class="pick" data-pick="qc-'+k+'" tabindex="0" role="button" aria-label="Colour '+(k+1)+' of 7">'+rect(c.x0,c.y-2,c.x1-c.x0,c.h+4,'transparent',' rx="4" stroke="'+col+'" stroke-width="3"'+(Q.sel===k&&!Q.stageDone?' stroke-dasharray="5 3"':''))+'</g>'; });
+    setKeepFocus(L,g); }
+  function picksNow(){ if(QM.Q && QM.Q.kind==='colour') drawColPicks(); else drawPicks(); }
+  onPick(svg, function(p){ var Q=QM.Q; if(!QM.on || !Q || Q.stageDone) return; var m;
+    if((m=/^qp-(\w+)$/.exec(p)) && Q.pickParts){ Q.sel=m[1]; qGo.disabled=false; drawPicks(); }
+    else if((m=/^qc-(\d)$/.exec(p)) && Q.kind==='colour'){ Q.sel=+m[1]; qGo.disabled=false; drawColPicks(); } });
+  // a click on the strip itself (outside a pick) while locked
+  api.onPick(function(id){ var Q=QM.Q; if(!QM.on || !Q || Q.stageDone || !Q.pickParts) return; Q.sel=id; qGo.disabled=false; drawPicks(); });
+
+  function base(o){ o=o||{}; return api.set({rev:ks5(), part:o.part||'radio', show:o.show||'use1', protect:false, lock:true, hide:hideWith(o.hide)}); }
+  function deal(){
+    var kind=QM.deck[QM.n], Q={kind:kind, stage:1, sel:null, stageDone:false, marks:1}, ib=ks5(), i, c;
+    QM.Q=Q; api.pause(); api.reset(); setOpts(null); qNum.hidden=true; qIn.value=''; qExp.value=''; qIn.className=''; qExp.className='';
+    qGo.disabled=true; qGo.hidden=false; qNew.textContent='Skip';
+    if(kind==='name'){ i=pickFresh('name',['micro','ir','uv','xray']); var id=['micro','ir','uv','xray'][i]; Q.ans=id; Q.namesHidden=true;
+      base({hide:{names:[id], trend:false, axis:false, icons:false}});
+      var others=shuffle(ORDER.filter(function(x){ return x!==id; })).slice(0,3); Q.opts=shuffle([id].concat(others)); Q.ansI=Q.opts.indexOf(id);
+      setOpts(Q.opts.map(function(x){ return RID[x].name; }));
+      Q.prompt='One part of the spectrum is marked <b>?</b>. Name it.'; }
+    else if(kind==='click'){ i=pickFresh('click',CLICK); c=CLICK[i]; Q.ans=c.a; Q.pickParts=true; base(); Q.prompt=c.p+' Then press Go.'; }
+    else if(kind==='colour'){ i=pickFresh('colour',COLQ); c=COLQ[i]; Q.ans=c.a; base({hide:{colours:true, trend:true}}); Q.prompt=c.p+' Then press Go.'; }
+    else if(kind==='same'){ var ok=shuffle(SAME_OK).slice(0,2), no=shuffle(SAME_NO).slice(0,3); Q.opts=shuffle(ok.concat(no)); Q.ansSet=ok; Q.multi=2; Q.marks=2;
+      base({part:'micro'}); setOpts(Q.opts,true); Q.prompt='Which <b>two</b> statements are true for <b>all</b> electromagnetic waves?'; }
+    else if(kind==='diff'){ var pairs=[['ir','vis'],['micro','ir'],['radio','micro'],['uv','xray']], pr=pairs[pickFresh('diff',pairs)], A=nameL(pr[0]), B=nameL(pr[1]);
+      var okD=[cap(A)+' has a longer wavelength', cap(A)+' has a lower frequency'], noD=[cap(A)+' travels faster in a vacuum', cap(A)+' has a shorter wavelength', cap(A)+' has a higher frequency', cap(A)+' is a longitudinal wave'];
+      Q.opts=shuffle(okD.concat(shuffle(noD).slice(0,3))); Q.ansSet=okD; Q.multi=2; Q.marks=2; Q.pair=pr; base({part:pr[0]}); setOpts(Q.opts,true);
+      Q.prompt='Give <b>two</b> differences between '+A+' and '+B+'.'; }
+    else if(kind==='calc'){ i=pickFresh('calc',CALC); c=CALC[i]; Q.c=c; Q.marks=2; base(); qNum.hidden=false;
+      $('#em-qu').textContent=c.find==='f'?'Hz':'m'; $('#em-qlab').textContent=c.find==='f'?'Frequency':'Wavelength';
+      Q.lam=c.lam||+(CV/c.f).toPrecision(2); Q.f=c.f||+(CV/c.lam).toPrecision(2); Q.ans=c.find==='f'?Q.f:Q.lam;
+      Q.prompt=c.ctx+' Calculate its '+(c.find==='f'?'frequency':'wavelength')+'. Electromagnetic waves travel at 3.0 &times; 10<sup>8</sup> m/s in a vacuum. Give your answer to 2 significant figures.'; qGo.disabled=false; }
+    else if(kind==='region'){ i=pickFresh('region',REGION_L); Q.L=Math.log10(REGION_L[i]); Q.ans=regOf(Q.L).id; Q.pickParts=true; base({hide:{axis:false}});
+      Q.prompt='Electromagnetic radiation has a wavelength of <b>'+lamHtml(REGION_L[i])+'</b>. Click its part of the spectrum, then press Go.'; }
+    else if(kind==='oom'){ var ids=Object.keys(OOM); i=pickFresh('oom',ids); var id2=ids[i]; Q.ans=OOM[id2]; Q.part=id2;
+      var vals=shuffle(ids.map(function(k){ return OOM[k]; }).filter(function(v){ return v!==Q.ans; })).slice(0,3).concat([Q.ans]).sort(function(a,b){ return b-a; });
+      Q.opts=vals; Q.ansI=vals.indexOf(Q.ans); base(); setOpts(vals.map(function(v){ return '10<sup>'+minus(v)+'</sup> m'; }));
+      Q.prompt='What is the order of magnitude of the wavelength of <b>'+nameL(id2)+'</b>?'; }
+    else if(kind==='job'){ i=pickFresh('job',JOBS); c=JOBS[i]; Q.job=c; Q.ans=c.part; Q.pickParts=true; Q.marks=2; base();
+      Q.prompt='<b>Which wave?</b> The job: <b>'+c.job.charAt(0).toLowerCase()+c.job.slice(1)+'</b>. Click the part of the spectrum you would use, then press Go.'; }
+    else if(kind==='danger'){ var ds=Object.keys(EFFECT); i=pickFresh('danger',ds); var dp=ds[i]; Q.part=dp; Q.marks=2;
+      base({part:dp, show:'danger', hide:{scene:true, names:false}});
+      var effs=[]; Object.keys(EFFECT).forEach(function(k){ if(effs.indexOf(EFFECT[k])<0) effs.push(EFFECT[k]); });
+      Q.opts=shuffle(effs); Q.ansI=Q.opts.indexOf(EFFECT[dp]); setOpts(Q.opts);
+      Q.prompt=DANGER_CASE[dp]+' What harmful effect can too much <b>'+nameL(dp)+'</b> cause?'; }
+    say(Q.prompt); picksNow();
+  }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function chosen(){ var a=[]; each(qOpts.children, function(b,i){ if(b.getAttribute('aria-pressed')==='true') a.push(i); }); return a; }
+  function markOpts(okI){ each(qOpts.children, function(b,i){ b.disabled=true; var on=b.getAttribute('aria-pressed')==='true'; if(okI.indexOf(i)>=0) b.classList.add('ok'); else if(on) b.classList.add('no'); }); }
+  function readNum(){ var m=parseFloat(String(qIn.value).replace(',','.').replace(/\s/g,'')), e=String(qExp.value).replace(/[−–]/g,'-').trim();
+    if(isNaN(m)) return null; if(e===''){ return m; } var ee=parseInt(e,10); if(isNaN(ee)) return null; return m*Math.pow(10,ee); }
+  function verdict(ok, extra){ return (ok?'<b>&#10003; Right.</b> ':'<b>&#10007; Not quite.</b> ')+(extra||''); }
+  function reveal(o){ return api.set({rev:ks5(), part:o.part, L:o.L, show:o.show||'use1', protect:!!o.protect, lock:true, hide:o.hide||{trend:false, pointer:false, note:true}}); }
+
+  function go(){
+    var Q=QM.Q; if(!Q || Q.stageDone) return; var ok, s='', got, r;
+    if(Q.kind==='name' || Q.kind==='oom'){ got=chosen()[0]; if(got==null) return; ok=got===Q.ansI; markOpts([Q.ansI]);
+      if(Q.kind==='name'){ r=RID[Q.ans]; s=verdict(ok,'It is <b>'+r.name.toLowerCase()+'</b>. '+'From radio waves to gamma rays the wavelength gets shorter and the frequency higher.'); reveal({part:Q.ans}); }
+      else { r=RID[Q.part]; s=verdict(ok,'The wavelength of '+nameL(Q.part)+' is about <b>10<sup>'+minus(Q.ans)+'</sup> m</b>: '+about(Math.pow(10,Q.ans))+'.'); reveal({part:Q.part, hide:{note:true}}); } }
+    else if(Q.kind==='click' || Q.kind==='region' || (Q.kind==='job' && Q.stage===1)){ if(!Q.sel) return; ok=Q.sel===Q.ans; Q.stageDone=true; r=RID[Q.ans];
+      if(Q.kind==='job'){ var u=Q.job.u;
+        s=verdict(ok, ok ? 'Use <b>'+r.name.toLowerCase()+'</b>.' : 'You would use <b>'+r.name.toLowerCase()+'</b>, not '+nameL(Q.sel)+'.');
+        reveal({part:Q.ans, show:u}); drawPicks();
+        QM.marks+=ok?1:0; QM.out+=1;
+        // the second part: why it works
+        Q.stage=2; Q.stageDone=false; Q.opts=shuffle([Q.job.why].concat(Q.job.wrong)); Q.ansI=Q.opts.indexOf(Q.job.why); setOpts(Q.opts); qGo.disabled=true;
+        say(s+'<span class="v"><b>Why does it work?</b> Choose the reason, then press Go.</span>'); return; }
+      s=verdict(ok, Q.kind==='region' ? 'A wavelength of '+lamHtml(Math.pow(10,Q.L))+' is in the <b>'+r.name.toLowerCase()+'</b> part of the spectrum.' : 'It is <b>'+r.name.toLowerCase()+'</b>.');
+      if(Q.kind==='click') s+=' From radio waves to gamma rays the wavelength gets shorter and the frequency higher.';
+      reveal(Q.kind==='region' ? {L:Q.L, hide:{note:true}} : {part:Q.ans}); drawPicks(); }
+    else if(Q.kind==='colour'){ if(Q.sel==null) return; ok=Q.sel===Q.ans; Q.stageDone=true; var c=COLS[Q.ans];
+      s=verdict(ok,'It is <b>'+c.n+'</b>. Red has the longest wavelength and the lowest frequency; violet has the shortest wavelength and the highest frequency.');
+      reveal({L:Math.log10((c.hi+c.lo)/2*1e-9)}); drawColPicks(); }
+    else if(Q.kind==='same' || Q.kind==='diff'){ var ch=chosen(); if(ch.length<2){ say(Q.prompt+'<span class="v"><i>Choose two.</i></span>'); return; }
+      var okI=Q.opts.map(function(t,i){ return Q.ansSet.indexOf(t)>=0?i:-1; }).filter(function(i){ return i>=0; });
+      got=ch.filter(function(i){ return okI.indexOf(i)>=0; }).length; ok=got===2; markOpts(okI);
+      if(Q.kind==='same'){ s=verdict(ok,got+' of 2. All electromagnetic waves are transverse, transfer energy and travel through a vacuum at the same speed, 3.0 &times; 10<sup>8</sup> m/s. Watch two of them cross a vacuum.');
+        reveal({part:'micro', show:'use1', hide:{trend:false, pointer:false, note:true, scene:true}}); api.play(); }
+      else { s=verdict(ok,got+' of 2. '+cap(nameL(Q.pair[0]))+' has a longer wavelength and a lower frequency than '+nameL(Q.pair[1])+'. In a vacuum they travel at the same speed, and both are transverse.');
+        reveal({part:Q.pair[0], hide:{trend:false, pointer:false, note:true}}); }
+      QM.marks+=got; QM.out+=2; finish(s, true); return; }
+    else if(Q.kind==='calc'){ var v=readNum(); if(v==null){ say(Q.prompt+'<span class="v"><i>Type a number first. Use the small box for the power of ten, e.g. 7 for &times; 10<sup>7</sup>.</i></span>'); return; }
+      ok=Math.abs(v-Q.ans)<=Math.abs(Q.ans)*0.021; qIn.className=qExp.className=ok?'ok':'no';
+      var c2=Q.c, lamT=isPlain(Q.lam)?plain(Q.lam):'('+sci(Q.lam)+')', fT=sci(Q.f), lamS=isPlain(Q.lam)?plain(Q.lam):sci(Q.lam), V=ib5();
+      var eq=c2.find==='f' ? V+'<br>3.0 &times; 10<sup>8</sup> = f &times; '+lamT+'<br>f = [[3.0 &times; 10<sup>8</sup>|'+lamS+']]<br>f = '+sci(Q.f,'Hz')
+                           : V+'<br>3.0 &times; 10<sup>8</sup> = '+fT+' &times; &lambda;<br>&lambda; = [[3.0 &times; 10<sup>8</sup>|'+fT+']]<br>&lambda; = '+lamHtml(Q.lam);
+      var ans=c2.find==='f' ? sci(Q.f,'Hz') : lamHtml(Q.lam);
+      s=verdict(ok, ok ? '' : 'The answer is '+ans+'.')+' This is <b>'+regOf(Math.log10(Q.lam)).name.toLowerCase()+'</b>: the pointer shows where it is on the spectrum.<div class="eq">'+FR(eq)+'</div>';
+      QM.marks+=ok?2:0; QM.out+=2; reveal({L:Math.log10(Q.lam), hide:{trend:false, pointer:false, note:true}}); finish(s,true); return; }
+    else if(Q.kind==='job' && Q.stage===2){ got=chosen()[0]; if(got==null) return; ok=got===Q.ansI; markOpts([Q.ansI]);
+      var nt=RID[Q.ans].uses[Q.job.u==='use2'?1:0].note;
+      QM.marks+=ok?1:0; QM.out+=1; finish(verdict(ok, nt), true); return; }
+    else if(Q.kind==='danger' && Q.stage===1){ got=chosen()[0]; if(got==null) return; ok=got===Q.ansI; markOpts([Q.ansI]);
+      QM.marks+=ok?1:0; QM.out+=1; reveal({part:Q.part, show:'danger', hide:{trend:false, pointer:false, note:true}});
+      s=verdict(ok, RID[Q.part].danger.note);
+      Q.stage=2; Q.opts=shuffle(Object.keys(PROTECT).filter(function(k){ return k!==Q.part && !(/xray|gamma/.test(k) && /xray|gamma/.test(Q.part)); })).slice(0,2).map(function(k){ return PROTECT[k]; }).concat([PROTECT[Q.part]]);
+      Q.opts=shuffle(Q.opts); Q.ansI=Q.opts.indexOf(PROTECT[Q.part]); setOpts(Q.opts); qGo.disabled=true;
+      say(s+'<span class="v"><b>How can the risk be reduced?</b> Choose one, then press Go.</span>'); return; }
+    else if(Q.kind==='danger' && Q.stage===2){ got=chosen()[0]; if(got==null) return; ok=got===Q.ansI; markOpts([Q.ansI]);
+      QM.marks+=ok?1:0; QM.out+=1; reveal({part:Q.part, show:'danger', protect:true, hide:{trend:false, pointer:false, note:true}});
+      finish(verdict(ok, RID[Q.part].danger.pnote), true); return; }
+    QM.marks+=ok?1:0; QM.out+=1; finish(s, true);
+  }
+  function ib5(){ return ks5() ? 'c = f&lambda;' : 'v = f &times; &lambda;'; }
+  function finish(s){ var Q=QM.Q; Q.stageDone=true; Q.done=true; qGo.disabled=true; QM.n++;
+    say(s); qNew.textContent=QM.n>=QM.deck.length ? 'Start again' : 'Next question'; picksNow(); }
+  qGo.addEventListener('click', go);
+  [qIn,qExp].forEach(function(el){ el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } }); });
+  qNew.addEventListener('click', function(){
+    if(QM.Q && !QM.Q.done){ QM.out+=QM.Q.marks-(QM.Q.stage===2?1:0); QM.n++; }               // a skipped question counts as 0 out of its marks
+    if(QM.n>=QM.deck.length){ QM.deck=deckFor(); QM.n=0; QM.marks=0; QM.out=0; }
+    deal(); });
+
+  // Explore | Questions
+  var EXPLORE_ONLY=['#em-go','#em-reset','#em-slow','#em-lbox','#em-part-wrap','#em-opts','#em-note','#em-stats','#em-work'];
+  function setMode(m){ var q=m==='predict'; QM.on=q; modeSeg.pick(m);
+    EXPLORE_ONLY.forEach(function(sel){ var e=$(sel); if(e) e.hidden=q; });
+    qNote.hidden=!q; qGo.hidden=!q; qNew.hidden=!q; if(!q){ qOpts.hidden=true; qNum.hidden=true; }
+    if(q){ QM.deck=deckFor(); QM.n=0; QM.marks=0; QM.out=0; deal(); }
+    else { QM.Q=null; $('#em-picks').innerHTML=''; api.pause(); api.set({rev:ks5(), lock:false, hide:{}}); }
+  }
+  var modeSeg=segGroup($('#em-mode'), function(v){ setMode(v); });
+  api.quiz=QM;                                                                              // for the checks
+  $('#em-level').addEventListener('click', function(e){ if(e.target.closest('button') && QM.on) setTimeout(function(){ setMode('predict'); },0); });
+  window.addEventListener('resize', function(){ setTimeout(function(){ if(QM.on) picksNow(); }, 200); });
 
   // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
   /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
@@ -1121,7 +1391,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
     return {fit:fit, layout:function(){ return L; }};
   }
   // ---- end of teach kit ----
-  teachPage({svg:svg, mode:'em-mode', pic:['em-part-wrap'], pin:'hide', strip:['em-opts'], q:null});
+  teachPage({svg:svg, mode:'em-mode', pic:['em-part-wrap'], pin:'hide', strip:['em-opts'],
+    q:(!PW_LEVEL||PW_LEVEL==='igcse')?{href:'../waves.html#spectrum'}:null});
 
   var qs=location.search, m;
   if(PW_LEVEL==='ib') levelSeg.pick('ib');
@@ -1133,6 +1404,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
   if(/[?&]protect\b/.test(qs)) st.protect=true;
   syncUi(); redraw();
   if((m=qs.match(/[?&]t=([\d.]+)/))){ T=+m[1]; frame(); }
+  if(/[?&]show=predict\b/.test(qs)) setMode('predict');
 })();
 </script>
 <script id="choice-kit-js">
