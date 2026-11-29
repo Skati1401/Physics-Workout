@@ -68,6 +68,15 @@ Every sim that is useful in lesson time (including ones that need the teacher ta
 
 **Gotcha: ids inside SVG.** An `arrowHead('fa-d', …)` marker id and an element id like `fa-d` collide; `querySelector('#fa-d')` finds the marker first, so the reading silently never updates and the arrowhead disappears. Give markers and elements different ids.
 
+## Recording a clip for a slide (Alex, 29 Nov 2026)
+
+A lesson deck's standard animation fix is a short clip of the animation on the slide plus the link to the page (`deck-review-lesson-pass`). Record it in the workspace: Playwright with the installed Chrome, then ffmpeg (both already there).
+- **Source:** the page from the repo served on `http://localhost` (or the live site), the teacher view (not `?embed`), Notes closed, at the settings the review row names (`?level=`, `?show=`, slider values, choice buttons).
+- **Script the run, never hand-time it:** set the choices, press Reset, then Play, and step through the fixed points the row names, holding each about 2 s; use Slow motion for any moment the row says is fast. Same run every time the script is run; keep the script in the topic's `Claude outputs\scripts\`.
+- **Frame:** window 1366×768, clip to the picture card (the `.stage` picture and its readings), not the page chrome or buttons. No cursor.
+- **Encode:** Playwright's recording → `ffmpeg -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -r 25 -an -movflags +faststart`, 1280×720 (or the picture's own aspect, even dimensions), 10–30 s, silent. Aim at 1–3 MB so it carries on the pen drive and plays on the school thin client.
+- **Check:** pull the first, middle and last frames and look at them (labels readable, nothing cut off, the run reaches the point the row describes); `ffprobe` for length and size.
+
 ## Practical page layouts (sub-skills)
 The layout of a practical page depends on the course. Load the matching skill as well as this one; pure animation work needs neither.
 - IAL and IB (the CP15 gamma-absorption model): `ial-ib-practical-pages`.
