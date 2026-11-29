@@ -361,7 +361,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   //   the car stops in TC.rigid (0.02 s), or TC.crumple (0.10 s) with a crumple zone
   //   seat belt: the dummy slows with the car and the belt stretches: T = the car's time + T_BELT (+ T_BELT_BAG with an airbag too)
   //   no seat belt: the dummy carries on at u until it has moved GAP_BAG (airbag) or GAP_WHEEL (steering wheel) further than the
-  //   car, then stops in what is left of the car's time + T_BAG (airbag) or T_HARD (steering wheel)
+  //   car, then stops in what is left of the car's time + T_BAG (airbag) or T_HARD (steering wheel); with a crumple zone and
+  //   nothing else this is never less than T_HARD_CZ, so a crumple zone alone always helps a little, even at low speed
   //   the car itself (Graph of the force on: the car): mass from the slider, T = the car's time
   //   the Mars lander: T = TL.rigid + TL.legs (crushable legs) + TL.bags (airbags)
   // The crash is shown in slow motion: CR seconds on screen whatever the collision time.
@@ -469,7 +470,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ================= the model =================
   var MD=75;                                             // the dummy's mass, kg
   var TC={rigid:0.02, crumple:0.10};                     // time the car takes to stop, s
-  var T_BELT=0.04, T_BELT_BAG=0.01, T_BAG=0.04, T_HARD=0.006;
+  var T_BELT=0.04, T_BELT_BAG=0.01, T_BAG=0.04, T_HARD=0.006, T_HARD_CZ=0.010;   // T_HARD_CZ: the least a crumple zone alone gives (Alex, 29 Nov 2026: it must always help a little)
   var GAP_WHEEL=0.40, GAP_BAG=0.15;                      // how far a dummy with no seat belt slides before it hits, m
   var TL={rigid:0.01, legs:0.05, bags:0.12};             // the lander
   var AP=0.9, CR=3.4, HOLD=0.45;                         // seconds on screen: the approach, the crash, a pause at the end
@@ -496,7 +497,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       else{
         var gap=o.airbag?GAP_BAG:GAP_WHEEL, lo=0, hi=tc+gap/u+0.5, i;
         for(i=0;i<44;i++){ var mid=(lo+hi)/2; if(u*mid-xAt(u,0,tc,mid)<gap) lo=mid; else hi=mid; }
-        d.ts=r3(hi); d.T=r3(Math.max(0,tc-d.ts)+(o.airbag?T_BAG:T_HARD));
+        d.ts=r3(hi); d.T=r3(Math.max(0,tc-d.ts)+(o.airbag?T_BAG:T_HARD)); if(o.crumple && !o.airbag) d.T=Math.max(d.T,T_HARD_CZ);
       }
       d.relEnd=u*d.ts+u*d.T/2-u*tc/2;
       P.tc=tc; P.d=d;
