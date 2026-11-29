@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Young Modulus of a Wire Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive physics animation for Edexcel IAL core practical 3. A long copper, steel or brass wire is clamped at one end and loaded with masses over a pulley; read the marker against the rule, watch the force–extension or stress–strain graph, find the Young modulus, and take the wire past its elastic limit until it breaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5;
+    --bg-grid:rgba(29,41,61,0.055);
+    --panel:#ffffff;
+    --panel-border:#d7dce4;
+    --ink:#182233;
+    --ink-soft:#4c5668;
+    --ink-faint:#8993a5;
+    --accent:#d9720c;
+    --accent-soft:#fdead2;
+    --good:#15803d;
+    --good-soft:#dcf5e3;
+    --bad:#c0311a;
+    --bad-soft:#fbe1db;
+    --shadow:0 10px 26px -14px rgba(24,34,51,0.28);
+
+    --motion:#2158d1;      --motion-soft:#dfe8fc;
+    --elastic:#0c8a76;     --elastic-soft:#d6f3ee;
+    --momentum:#b8267a;    --momentum-soft:#fbdeee;
+    --newton:#3d3aa8;      --newton-soft:#e3e2f8;
+    --moments:#6d3bce;     --moments-soft:#e9e0fb;
+    --units:#96660b;       --units-soft:#f6e8ca;
+
+    --font-display:'Big Shoulders',system-ui,sans-serif;
+    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+      --panel:#1b212e; --panel-border:#2c3444;
+      --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+      --accent:#ff9a3d; --accent-soft:#3a2712;
+      --good:#4ade80; --good-soft:#123321;
+      --bad:#f27159; --bad-soft:#3a1712;
+      --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+      --motion:#7da3ff; --motion-soft:#1a2440;
+      --elastic:#4fd6bd; --elastic-soft:#0f2e29;
+      --momentum:#ef83bd; --momentum-soft:#3a1c2c;
+      --newton:#9d9af0; --newton-soft:#242259;
+      --moments:#b393f5; --moments-soft:#2a2148;
+      --units:#e0b64a; --units-soft:#332a10;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+    --panel:#1b212e; --panel-border:#2c3444;
+    --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+    --accent:#ff9a3d; --accent-soft:#3a2712;
+    --good:#4ade80; --good-soft:#123321;
+    --bad:#f27159; --bad-soft:#3a1712;
+    --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+    --motion:#7da3ff; --motion-soft:#1a2440;
+    --elastic:#4fd6bd; --elastic-soft:#0f2e29;
+    --momentum:#ef83bd; --momentum-soft:#3a1c2c;
+    --newton:#9d9af0; --newton-soft:#242259;
+    --moments:#b393f5; --moments-soft:#2a2148;
+    --units:#e0b64a; --units-soft:#332a10;
+    color-scheme:dark;
+  }
+
+  :root{--c:var(--elastic);--cs:var(--elastic-soft);}
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/34px 100%,
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important;}
+  button{font:inherit;color:inherit;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  .page{max-width:1400px;margin-inline:auto;padding-inline:20px;padding-block:12px 40px;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:0.2px;text-wrap:balance;margin:0;}
+  p{margin:0;line-height:1.55;}
+
+  .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px var(--font-mono);color:var(--ink-soft);text-decoration:none;}
+  .home-link:hover{color:var(--accent);}
+  .page-head{margin-bottom:12px;}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:6px;}
+  .page-head h1{font-size:clamp(28px,5vw,38px);color:var(--ink);}
+
+  .card{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;box-shadow:var(--shadow);}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:9px;
+    padding:9px 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn:hover{border-color:var(--ink-faint);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .btn-primary:hover{opacity:.88;border-color:var(--ink);}
+  .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);}
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;}
+
+  /* picture on the left; controls, readings and working on the right */
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:18px 24px;align-items:start;padding:18px;}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr);} }
+  /* the picture shrinks on short screens so the whole box fits in the window */
+  .view{display:block;width:100%;height:auto;max-height:max(260px,calc(100vh - 290px));}
+  .embed .view{max-height:460px;}
+  .under{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-top:12px;}
+  .under .btn-group{flex:0 1 auto;}
+  .mass{flex:1 1 220px;min-width:0;}
+  .sliders{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px;}
+  .eq .why{font-family:var(--font-body);font-size:11.5px;color:var(--ink-faint);margin-left:.8em;}
+  .view text{font-family:var(--font-mono);}
+  .side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .lab{display:flex;justify-content:space-between;font:12.5px var(--font-mono);color:var(--ink-soft);margin-bottom:6px;}
+  .lab output{color:var(--ink);font-weight:600;}
+  input[type=range]{width:100%;accent-color:var(--c);min-height:28px;}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;}
+  .seg button{font:12.5px var(--font-mono);padding:8px 12px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--panel);}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;}
+  .stat strong{white-space:nowrap;}
+  .stat{border:1px solid var(--panel-border);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;justify-content:space-between;}
+  .stat small{display:block;font:10.5px var(--font-mono);color:var(--ink-faint);}
+  .stat strong{font:600 15px var(--font-mono);color:var(--ink);}
+  .stat.up strong{color:var(--accent);}
+  .note{font-size:15px;line-height:1.5;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--bg);min-height:4.6em;}
+
+  details.working summary{cursor:pointer;font:600 13px var(--font-mono);color:var(--c);min-height:44px;display:flex;align-items:center;}
+  .eq{font-family:var(--font-mono);font-size:14px;line-height:1.75;padding:8px 12px;border-left:3px solid var(--c);background:var(--cs);border-radius:6px;color:var(--ink);}
+  .eq b{color:var(--c);}
+  .eqg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.45em;row-gap:.2em;align-items:center}
+  .eqg-l{justify-self:end;text-align:right}
+  .eqg-m{justify-self:center}
+  .eqg-r{justify-self:start;min-width:0}
+  .eqg-full{grid-column:1/-1}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25;}
+  .frac>span{padding:0 .25em;white-space:nowrap;}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor;}
+  @media (max-width:560px){ .stage{padding:12px;} .eq{font-size:12.5px;padding:6px 8px;} }
+
+  /* inside a workout tab (skydiver.html?embed): no page heading, no outer margins */
+  .embed body{background:transparent;}
+  .embed .page{padding:0;max-width:none;}
+  .embed .home-link,.embed .page-head{display:none;}
+  .hint{font-size:13px;color:var(--ink-soft);}
+  .embed .view{max-height:none;}
+  @media (min-width:861px){ .stage{grid-template-columns:minmax(0,1fr) minmax(300px,400px);} }
+  .view{max-height:max(240px,calc(100vh - 290px));}
+  .tro{display:grid;grid-template-columns:auto minmax(0,.7fr) minmax(0,1.3fr);gap:4px 14px;align-items:center;}
+  .tro .lab{margin-bottom:0;}
+  .tro-name{font:600 12.5px var(--font-mono);color:#fff;padding:5px 8px;border-radius:6px;white-space:nowrap;}
+  .tro-name.t1{background:var(--tr1);} .tro-name.t2{background:var(--tr2);}
+  .view.tall,.embed .view.tall{max-height:none;}
+  :root{--tr1:#b8267a;--tr2:#2a62d8;--bar-tot:#66748c;--steel:#66748c;--steel-hi:#c3ccda;--steel-sh:#3f4a5e;--wood-f:#c99e6a;--wood-t:#e3c08f;--wood-s:#9c7444;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--tr1:#c43487;--tr2:#3f73e6;--bar-tot:#8f9db3;--steel:#8f9db3;--steel-hi:#dfe5ee;--steel-sh:#566179;--wood-f:#8a6a43;--wood-t:#a8855a;--wood-s:#644b2d;} }
+  :root[data-theme="dark"]{--tr1:#c43487;--tr2:#3f73e6;--bar-tot:#8f9db3;--steel:#8f9db3;--steel-hi:#dfe5ee;--steel-sh:#566179;--wood-f:#8a6a43;--wood-t:#a8855a;--wood-s:#644b2d;}
+  /* level switch (IGCSE | IAL | IB), the foam buffers and the kinetic energy boxes that IAL and IB add */
+  :root{--foam:#e0a23a;}
+  .seg.tabs{gap:0;flex-wrap:nowrap;}
+  .seg.tabs button{font-size:12.5px;padding:8px 10px;white-space:nowrap;border-radius:0;margin-left:-1px;}
+  .seg.tabs button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  .seg.tabs button:last-child{border-radius:0 8px 8px 0;}
+  .seg.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .head-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;}
+  .seg.g2{display:grid;grid-template-columns:1fr 1fr;}
+  .tro .rest{font:12.5px var(--font-mono);color:var(--ink-soft);}
+  .eq .why{display:inline-block;line-height:1.4;}
+  /* Explore | Predict, and the answer box in Predict */
+  .ans{display:flex;align-items:center;gap:8px;font:600 15px var(--font-mono);color:var(--ink);}
+  .ans input{font:600 16px var(--font-mono);color:var(--ink);background:var(--panel);border:2px solid var(--c);border-radius:8px;padding:8px 10px;min-height:44px;width:7.5em;}
+  .ans input:disabled{opacity:.7;border-color:var(--panel-border);}
+  .ans.ok input{border-color:var(--good);background:var(--good-soft);opacity:1;}
+  .ans.no input{border-color:var(--bad);background:var(--bad-soft);opacity:1;}
+  /* ---- the Young modulus of a wire (IAL CP3) ---- */
+  :root{--frc:#d9720c;--bench-f:#aab2c0;--bench-t:#cdd3dd;--bench-s:#7c8698;--case:#2b3140;--cu:#c0642a;--w-st:#55607a;--brass:#b08a12;--rule:#efdc8c;--sand:#e3cf9a;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--frc:#ff9a3d;--bench-f:#566179;--bench-t:#6e7a93;--bench-s:#3c4558;--case:#39425a;--cu:#e08a4c;--w-st:#b3bdd0;--brass:#dcb84a;--rule:#e6d386;--sand:#b9a676;} }
+  :root[data-theme="dark"]{--frc:#ff9a3d;--bench-f:#566179;--bench-t:#6e7a93;--bench-s:#3c4558;--case:#39425a;--cu:#e08a4c;--w-st:#b3bdd0;--brass:#dcb84a;--rule:#e6d386;--sand:#b9a676;}
+  .meas-off{display:none !important;}
+  #ym-setup{display:flex;flex-direction:column;gap:12px;}
+  .teach #ym-setup{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-end;}
+  #ym-svg{touch-action:pan-y;}
+  .rtable{width:100%;border-collapse:collapse;font:12.5px var(--font-mono);}
+  .rtable th{position:sticky;top:0;background:var(--panel);font-weight:600;font-size:11px;color:var(--ink-faint);text-align:right;padding:4px 6px;border-bottom:1px solid var(--panel-border);}
+  .rtable td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--panel-border);color:var(--ink);}
+  .rtable tr.new td{background:var(--cs, var(--accent-soft));}
+  .rtable-wrap{max-height:150px;overflow:auto;border:1px solid var(--panel-border);border-radius:8px;}
+  @media (prefers-reduced-motion: no-preference){ .rtable tr.new td{animation:rowin .35s ease-out;} }
+  @keyframes rowin{from{opacity:0}to{opacity:1}}
+  #ym-stats{grid-template-columns:repeat(6,minmax(0,1fr));} #ym-stats .stat{grid-column:span 3;} #ym-stats .stat.up{grid-column:span 6;}
+  .sliders .seg button{min-height:40px;}
+  /* measure mode: the picture takes the full width, with the choice and the note side by side under it */
+  .meas .stage{grid-template-columns:minmax(0,1fr);} .meas .side{flex-direction:row;flex-wrap:wrap;align-items:flex-start;} .meas .side>*{flex:1 1 300px;} .meas .note{min-height:0;}
+  .meas .view{max-height:400px;}
+</style>
+<style id="choice-kit">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
+.seg.pick{background:var(--bg);box-shadow:inset 0 0 0 1px var(--panel-border);border-radius:8px;}
+.seg.pick.fit{width:fit-content;max-width:100%;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on){background:transparent;border-color:transparent;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode{display:flex;flex-wrap:nowrap;align-self:stretch;flex-grow:1;background:var(--bg);box-shadow:0 0 0 1px var(--panel-border);border-radius:11px;padding:3px;gap:3px;}
+.seg.mode>button:nth-child(n){flex:1 1 0;min-height:38px;margin-left:0;padding:6px 12px;border-radius:8px;white-space:nowrap;font:600 14.5px var(--font-body,inherit);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]){background:transparent;border-color:transparent;color:var(--ink);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode>button:nth-child(n)[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel);}
+/* Choice rows (13 Nov 2026, Alex): in a .cgrid the label sits above its group, each group is only as wide as its
+   buttons, and short groups share a row, as on dc-motor.html. The script wraps each label and its control in a .cgroup. */
+.cgrid.kit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;}
+.cgrid.kit>.cgroup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;}
+/* a row of one group (e.g. Graph under the picture) keeps its label beside it, to save height */
+.cgrid.kit.one>.cgroup{flex-direction:row;align-items:center;gap:10px;}
+.cgrid.kit>.cgroup[hidden]{display:none;}
+.cgrid.kit>.cgroup>.rowlab{font:12.5px var(--font-mono,ui-monospace,monospace);color:var(--ink-soft);}
+.cgrid.kit>.cgroup>.seg{display:flex;flex-wrap:wrap;max-width:100%;}
+.cgrid.kit>.cgroup>.seg>button{flex:0 1 auto;}
+.to-q[hidden]{display:none!important;}
+.to-q:nth-child(n){border-style:dashed;border-color:var(--ink);font-weight:600;}
+</style>
+<script>
+  // Visit counter (GoatCounter: no cookies, no personal data). Skipped when a page is embedded in a workout, so a visit counts once.
+  // pwCountTab(tab, label): counts each workout tab once per visit as a GoatCounter event (path "page#tab"), skipped in frames the same way.
+  (function(){
+    var off = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var seen = {}, queue = [];
+    function send(e){ try { window.goatcounter.count(e); } catch (x) {} }
+    window.pwCountTab = function(tab, label){
+      if (off || !tab || seen[tab]) return;
+      seen[tab] = 1;
+      var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+      var e = { path: page + '#' + tab, title: (label || tab) + ' \u00b7 ' + document.title, event: true };
+      if (window.goatcounter && window.goatcounter.count) send(e); else queue.push(e);
+    };
+    if (off) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://physics-workout.goatcounter.com/count');
+    s.onload = function(){ var q = queue; queue = []; q.forEach(send); };
+    document.head.appendChild(s);
+  })();
+</script>
+<!-- pw-review -->
+<script>
+  // Draft tags and Alex's reviewer button (tools/review/drafts.py writes this block; edit tools/review/snippet.html, then run drafts.py sync).
+  // A page is Draft while its row in tools/REVIEW.md is not ✅: <meta name="pw-draft"> on the page, data-draft on its list cards.
+  // ?reviewer (once, on any page) turns on reviewer mode in this browser; ?reviewer=off turns it off.
+  (function(){
+    var on = false, embed = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var m = /[?&]reviewer(?:=([^&]*))?/.exec(location.search);
+    on = !!m && m[1] !== 'off';
+    try {
+      if (m) { if (m[1] === 'off') localStorage.removeItem('pw-reviewer'); else localStorage.setItem('pw-reviewer', '1'); }
+      else on = localStorage.getItem('pw-reviewer') === '1';
+    } catch (e) {}
+    var CSS = '.pw-draft{display:inline-block;vertical-align:middle;margin-left:10px;font:600 11.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--bad,#b42318);border:1px dashed currentColor;border-radius:5px;padding:1px 7px;white-space:nowrap}'
+      + '.act-top .pw-draft{margin-left:auto;flex:none}.act-top .pw-draft~.cp-tag,.act-top .pw-draft~.ta-tag{margin-left:0}'
+      + 'a[data-draft]{position:relative}.pw-draft.pw-corner{position:absolute;top:10px;right:10px;margin:0;background:var(--panel,#fff)}'
+      + '.pw-check{display:inline-block;vertical-align:middle;margin-left:8px;font:600 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#1a7f37;border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}'
+      + '.pw-check:hover{background:#116329}.pw-check:focus-visible{outline:2px solid #1a7f37;outline-offset:2px}'
+      + '.pw-reviewer{position:fixed;left:10px;bottom:10px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:#1d2433;color:#fff;border-radius:6px;padding:4px 9px;opacity:.85}'
+      + '.pw-reviewer a{color:#ffc83d}';
+    function tag(){ var t = document.createElement('span'); t.className = 'pw-draft'; t.title = 'Not yet checked'; t.textContent = 'Draft'; return t; }
+    function go(){
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var meta = document.querySelector('meta[name="pw-draft"]'), h1 = document.querySelector('h1');
+      if (meta && h1 && !embed) {
+        h1.appendChild(tag());
+        if (on) {
+          var page = meta.getAttribute('content'), b = document.createElement('a');
+          b.className = 'pw-check'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = '✓ Checked';
+          b.title = 'Opens a GitHub issue. Submit it and the Draft tag goes in a minute or two.';
+          b.href = 'https://github.com/Skati1401/Physics-Workout/issues/new?title=' + encodeURIComponent('Checked: ' + page)
+            + '&body=' + encodeURIComponent('Submit this issue to mark `' + page + '` as checked. The Draft tag goes in a minute or two, and the issue closes itself.');
+          h1.appendChild(b);
+        }
+      }
+      document.querySelectorAll('a[data-draft]').forEach(function(a){
+        if (a.querySelector('.pw-draft')) return;
+        var t = tag(), top = a.querySelector('.act-top');
+        if (top) top.insertBefore(t, top.querySelector('.cp-tag,.ta-tag'));
+        else { t.className += ' pw-corner'; a.appendChild(t); }
+      });
+      // No tag on a unit or theme heading (Alex, 12 Nov 2026): only the pages and their cards.
+      if (on && !embed) {
+        // Carry ?reviewer in every link to another page of the site, so reviewer mode survives
+        // browsers that clear site storage (school Chromebooks) and pages cached from before.
+        var carry = function(a){
+          try {
+            var u = new URL(a.href, location.href);
+            if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || u.searchParams.has('reviewer')) return;
+            u.searchParams.set('reviewer', ''); a.href = u.href.replace('reviewer=', 'reviewer');
+          } catch (e) {}
+        };
+        document.querySelectorAll('a[href]').forEach(carry);
+        ['click', 'auxclick', 'contextmenu'].forEach(function(ev){
+          document.addEventListener(ev, function(e){ var a = e.target.closest && e.target.closest('a[href]'); if (a) carry(a); }, true);
+        });
+        var r = document.createElement('div'); r.className = 'pw-reviewer';
+        r.innerHTML = 'Reviewer mode · <a href="' + location.pathname + '?reviewer=off">turn off</a>';
+        document.body.appendChild(r);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  })();
+</script>
+<!-- /pw-review -->
+<meta name="pw-draft" content="animations/young-modulus.html">
+</head>
+<body>
+<div class="page" id="page">
+  <a class="home-link" href="ial.html">&larr; IAL animations</a>
+  <header class="page-head">
+    <div class="eyebrow" id="ym-eyebrow">Animations &middot; materials</div>
+    <div class="head-line">
+      <h1>The Young Modulus of a Wire</h1>
+    </div>
+  </header>
+
+  <section class="card stage">
+    <div>
+      <svg class="view" id="ym-svg" viewBox="0 0 860 344" role="img" aria-label="A long wire clamped between wooden blocks at one end of a bench, running over a pulley at the other end to a hanger of slotted masses. A marker on the wire stands against a millimetre rule, shown close up under the bench. Beside it, a graph."></svg>
+      <div class="under">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="ym-go" data-action="ym-go" type="button">+ Add 100 g</button>
+          <button class="btn" id="ym-off" data-action="ym-off" type="button">&minus; Take off 100 g</button>
+          <button class="btn" id="ym-reset" data-action="ym-reset" type="button">&#8634; Reset</button>
+          <button class="btn" id="slow" type="button" aria-pressed="false">Slow motion</button>
+          <button class="btn" id="ym-exp" type="button" aria-pressed="false">Experiment</button>
+        </div>
+        <div class="sliders" id="ym-sliders">
+          <div><label class="lab" for="ym-x"><span>Length x of the wire (blocks to marker)</span> <output id="ym-xo"></output></label><input type="range" id="ym-x" min="1.00" max="3.00" step="0.25" value="3.00" aria-label="Length of the wire from the wooden blocks to the marker, in metres"></div>
+          <div id="ym-graphw"><div class="lab">Graph</div><div class="seg" id="ym-graph" role="group" aria-label="Graph"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div id="ym-setup">
+        <div id="ym-matw"><div class="lab">Material of the wire</div><div class="seg" id="ym-mat" role="group" aria-label="Material of the wire"></div></div>
+        <div id="ym-diaw"><div class="lab">Diameter of the wire</div><div class="seg" id="ym-dia" role="group" aria-label="Diameter of the wire"></div></div>
+        <div id="ym-micw"><div class="lab">Micrometer: where on the wire</div><div class="seg" id="ym-mic" role="group" aria-label="Where on the wire the micrometer is"></div></div>
+      </div>
+      <p class="note" id="ym-note" aria-live="polite"></p>
+      <div class="stats" id="ym-stats">
+        <div class="stat"><small>Force F</small><strong id="ym-f"></strong></div>
+        <div class="stat"><small>Extension &Delta;x</small><strong id="ym-e"></strong></div>
+        <div class="stat"><small>Stress &sigma;</small><strong id="ym-s"></strong></div>
+        <div class="stat"><small>Strain &epsilon;</small><strong id="ym-n"></strong></div>
+        <div class="stat up"><small>Young modulus E</small><strong id="ym-E"></strong></div>
+      </div>
+      <div class="rtable-wrap" id="ym-tablewrap" hidden><table class="rtable" id="ym-table"></table></div>
+      <p class="hint" id="ym-hint">The hanger is the first 100 g. On the graph, P is the limit of proportionality, EL the elastic limit and Y the yield point.</p>
+      <details class="working" id="working">
+        <summary>Show working</summary>
+        <div class="eq" id="ym-eq"></div>
+      </details>
+    </div>
+  </section>
+</div>
+<script>
+var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+(function(){
+  var hl=document.querySelector('.home-link'); if(!hl) return;
+  var L={igcse:['igcse.html','IGCSE animations'],ial:['ial.html','IAL animations'],ib:['ib.html','IB animations']}[PW_LEVEL];
+  if(L){ hl.href=L[0]; hl.innerHTML='&larr; '+L[1]; }
+})();
+(function(){
+  // This page is the one copy of this animation. On its own it is the lesson version;
+  // with ?embed it drops its heading so a workout tab can show it in a frame, and it tells that page its height.
+  var EMBED = /[?&]embed\b/.test(location.search);
+  if(EMBED){
+    document.documentElement.classList.add('embed');
+    var page = document.getElementById('page');
+    var sendHeight = function(){ try{ parent.postMessage({animHeight: Math.ceil(page.getBoundingClientRect().height)}, '*'); }catch(e){} };
+    if(window.ResizeObserver) new ResizeObserver(sendHeight).observe(page);
+    window.addEventListener('load', sendHeight);
+  }
+  function $(sel){ return document.querySelector(sel); }
+  function bindRange(id, fn){ var el=$('#'+id); el.addEventListener('input', fn); return el; }
+  function onAction(name, fn){ var b=$('[data-action="'+name+'"]'); if(b) b.addEventListener('click', fn); }
+  var REDUCED_MOTION=false;   // runs start only when pressed and always end, so they play even with reduced motion on
+  // Slow motion: every run multiplies its time step by SPEED()
+  function SPEED(){ var b=document.getElementById('slow'); return b && b.getAttribute('aria-pressed')==='true' ? 0.3 : 1; }
+  (function(){ var b=document.getElementById('slow'); if(b) b.addEventListener('click',function(){ b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed')!=='true')); }); })();
+  function num(n, dp){   // round, drop trailing zeros, group thousands with a space from 10 000
+    var f = Math.pow(10, dp||0), r = Math.round(n*f)/f, t = String(r);
+    if(Math.abs(r)>=10000) t = t.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    return t;
+  }
+  function FR(t){
+    return String(t).replace(/(\d) (?=\d{3}\b)/g,'$1 ')
+      .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+  }
+  function arrowHead(id, col){ return '<marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+col+'"/></marker>'; }
+  function alignEquals(el){
+    if(el.querySelector('.eqg')) return;
+    var rows = el.innerHTML.split(/<br\s*\/?>/i).map(function(line){
+      var i = line.indexOf(' = ');
+      if(i<0) return '<span class="eqg-full">'+line+'</span>';
+      return '<span class="eqg-l">'+line.slice(0,i)+'</span><span class="eqg-m">=</span><span class="eqg-r">'+line.slice(i+3)+'</span>';
+    });
+    el.innerHTML = '<div class="eqg">'+rows.join('')+'</div>';
+  }
+  function watchEquals(sel){ Array.prototype.forEach.call(document.querySelectorAll(sel), function(el){ alignEquals(el); new MutationObserver(function(){ alignEquals(el); }).observe(el, {childList:true}); }); }
+
+  // ---- solid kit (master: tools/solid-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  function f1(n){ return (+n).toFixed(1); }
+  function pts(list){ return list.map(function(p){ return f1(p[0])+','+f1(p[1]); }).join(' '); }
+  function pl(list,col,w,extra){ return '<polyline points="'+pts(list)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'/>'; }
+  function pg(list,fill,extra){ return '<polygon points="'+pts(list)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  function ln(x1,y1,x2,y2,col,w,extra){ return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+col+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'; }
+  function rect(x,y,w,h,fill,extra){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // text in clear space: halo:1 gives it a panel-coloured edge so a line passing behind never cuts a letter
+  function txt(x,y,s,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||12)+'" fill="'+(o.c||'var(--ink-soft)')+'"'+(o.w?' font-weight="'+o.w+'"':'')+(o.halo?' paint-order="stroke" stroke="var(--panel)" stroke-width="4" stroke-linejoin="round"':'')+(o.x||'')+'>'+s+'</text>'; }
+  // a solid block: front face at (x, y), w wide and h tall, going back by (dx, dy). Lit top, plain front, darker side.
+  function box(x,y,w,h,dx,dy,col,o){ o=o||{};
+    return pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],o.top||col)+(o.top?'':pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],'#fff',' opacity=".38"'))+
+      pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],o.side||col)+(o.side?'':pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],'#000',' opacity=".28"'))+
+      rect(x,y,w,h,col); }
+  // a round bar or post: a dark core with a lighter streak along it
+  function tube(x1,y1,x2,y2,w,col,hi){ var L=Math.hypot(x2-x1,y2-y1)||1, nx=-(y2-y1)/L*w*0.22, ny=(x2-x1)/L*w*0.22; if(ny>0){ nx=-nx; ny=-ny; }
+    return ln(x1,y1,x2,y2,col,w,' stroke-linecap="round"')+ln(x1+nx,y1+ny,x2+nx,y2+ny,hi,Math.max(0.8,w*0.3),' stroke-linecap="round"'); }
+  function wrapLines(s,n){ var out=[], cur=''; String(s).split(' ').forEach(function(w){ if(cur && (cur+' '+w).length>n){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); return out; }
+  function onPick(svg, fn){
+    svg.addEventListener('click', function(e){ var t=e.target.closest('.pick'); if(t){ fn(t.getAttribute('data-pick')); } });
+    svg.addEventListener('keydown', function(e){ if(e.key!=='Enter' && e.key!==' ') return; var t=e.target.closest('.pick'); if(t){ e.preventDefault(); fn(t.getAttribute('data-pick')); } });
+  }
+  function setKeepFocus(el, html){ var f=document.activeElement, k=f && el.contains(f) ? f.getAttribute('data-pick') : null; el.innerHTML=html;
+    if(k!==null){ var n=el.querySelector('.pick[data-pick="'+k+'"]'); if(n && n.focus) n.focus(); } }
+  function ell(cx,cy,rx,ry,fill,extra){ return '<ellipse cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // a solid arrow from (x1, y1) to its tip at (x2, y2)
+  function arrow(x1,y1,x2,y2,col,w,extra){ var a=Math.atan2(y2-y1,x2-x1), s=w*2.2, bx=x2-Math.cos(a)*s*1.5, by=y2-Math.sin(a)*s*1.5;
+    return '<g'+(extra||'')+'>'+ln(x1,y1,bx,by,col,w)+'<path d="M'+f1(x2)+','+f1(y2)+' L'+f1(bx-Math.sin(a)*s)+','+f1(by+Math.cos(a)*s)+' L'+f1(bx+Math.sin(a)*s)+','+f1(by-Math.cos(a)*s)+' z" fill="'+col+'"/></g>'; }
+  // an upright cylinder (a can, a beaker of liquid): top ellipse at yt, bottom at yb. o.top fills the top; o.hi adds a streak of light.
+  function cyl(cx,yt,yb,rx,ry,fill,o){ o=o||{};
+    return '<path d="M'+f1(cx-rx)+','+f1(yt)+' L'+f1(cx-rx)+','+f1(yb)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="'+fill+'"'+(o.extra||'')+'/>'+
+      '<path d="M'+f1(cx+rx*0.45)+','+f1(yt)+' L'+f1(cx+rx*0.45)+','+f1(yb+ry*0.85)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="#000" opacity="'+(o.shade==null?0.16:o.shade)+'"/>'+
+      (o.hi?ln(cx-rx*0.62,yt+ry+4,cx-rx*0.62,yb-2,o.hi,Math.max(1.6,rx*0.11),' stroke-linecap="round" opacity="'+(o.hiop||0.7)+'"'):'')+
+      ell(cx,yt,rx,ry,o.top||fill,o.topx||'')+(o.top?'':ell(cx,yt,rx,ry,'#fff',' opacity=".3"')); }
+  // a glass thermometer standing upright: bulb at (x, yb); the scale runs from t0 at y0 up to t1 at y1, and the thread stands at T.
+  // o.step: a tick every so many degrees; o.num: a number every so many; o.side: numbers on the right (1) or the left (-1); o.from: first tick;
+  // o.nobulb: the bulb is out of sight, inside a can or a cube
+  function thermo(x,yb,y0,t0,y1,t1,T,o){ o=o||{};
+    var w=o.w||7, yT=y1-9, sc=(y1-y0)/(t1-t0), yy=function(t){ return y0+(t-t0)*sc; }, side=o.side||1, fs=o.fs||11, g='', t;
+    g+=rect(x-w/2,yT,w,yb-yT,'var(--thermo)',' rx="'+f1(w/2)+'" stroke="var(--ink-faint)" stroke-width="1"');
+    g+=ln(x,yb,x,yy(Math.max(t0-4,Math.min(t1+2,T))),'var(--thread)',w*0.36,' stroke-linecap="round"');
+    if(!o.nobulb) g+='<circle cx="'+f1(x)+'" cy="'+f1(yb)+'" r="'+f1(w*0.9)+'" fill="var(--thread)" stroke="var(--ink-faint)" stroke-width="0.8"/>'+ell(x-w*0.3,yb-w*0.3,w*0.22,w*0.22,'#fff',' opacity=".7"');
+    for(t=(o.from==null?t0:o.from); t<=t1+1e-9; t+=(o.step||10)){ var big=!(Math.round(t)%(o.num||20));
+      g+=ln(x+side*w/2,yy(t),x+side*(w/2+(big?7:4)),yy(t),'var(--ink-soft)',big?1.3:0.9);
+      if(big && !o.nonum) g+=txt(x+side*(w/2+10),yy(t)+fs*0.36,String(Math.round(t)),{a:side>0?'start':'end',fs:fs,c:'var(--ink)'}); }
+    return g; }
+  // a stopwatch showing s (for example 1:37)
+  function stopwatch(x,y,s,k){ k=k||1; var w=78*k, h=40*k;
+    return rect(x+w/2-7*k,y-7*k,14*k,9*k,'var(--steel-sh,#3f4a5e)',' rx="2"')+rect(x,y,w,h,'var(--case,#3f4a5e)',' rx="'+f1(9*k)+'"')+rect(x+2,y+2,w-4,h*0.4,'#fff',' rx="'+f1(8*k)+'" opacity=".12"')+
+      rect(x+7*k,y+8*k,w-14*k,h-16*k,'var(--panel)',' rx="3"')+txt(x+w/2,y+h/2+5.5*k,s,{a:'middle',fs:15*k,c:'var(--ink)',w:600}); }
+  // ---- end of solid kit ----
+
+  /* ---- the Young modulus of a wire (IAL core practical 3, spec 28 to 31). A long, thin wire is clamped between wooden blocks at one end,
+     runs along the bench and over a pulley, and is pulled by a hanger and 100 g slotted masses. Its extension is far too small to see, so a marker
+     on the wire is read against a millimetre rule: the close-up under the bench shows it. Beside it the force–extension or the stress–strain graph.
+     Each metal has a limit of proportionality, an elastic limit, a yield point and a breaking stress, so a thin wire can be taken past them and
+     unloaded (a line parallel to the straight part, and a permanent extension) or broken. IAL only: IGCSE and IB 2025 have no Young modulus.
+     Experiment: marker readings to 0.5 mm, loading (×) then unloading (○), then the best-fit line and E = gradient × x/A.
+     ?show=measure: the CP3 practical page's Do Experiment tab (copper, 0.19 mm, 3.000 m; fixed readings; a micrometer and a tape close up).
+     ?show=exp: Experiment on at the start. ---- */
+  function initYoungModulus(){
+    var svg=$('#ym-svg'), xIn=$('#ym-x'), matEl=$('#ym-mat'), diaEl=$('#ym-dia'), grEl=$('#ym-graph'), micEl=$('#ym-mic'), expBtn=$('#ym-exp'), noteEl=$('#ym-note');
+    var MEAS=/[?&]show=measure\b/.test(location.search);
+    var G=9.81, NMAX=10, R0=20, MOVE=0.7;
+    // E, then the stresses (Pa) at the limit of proportionality (sp), the elastic limit (se), the yield point (sy) and where the wire breaks (su);
+    // a is the extra strain reached at the yield point and b the plastic strain added between the yield point and breaking.
+    var MATS=[{id:'cu', name:'Copper', lc:'copper', E:1.2e11, sp:215e6, se:225e6, sy:245e6, su:300e6, a:4e-4, b:6e-3, col:'var(--cu)'},
+              {id:'st', name:'Steel',  lc:'steel',  E:2.0e11, sp:300e6, se:315e6, sy:340e6, su:480e6, a:4e-4, b:8e-3, col:'var(--w-st)'},
+              {id:'br', name:'Brass',  lc:'brass',  E:1.0e11, sp:240e6, se:250e6, sy:275e6, su:380e6, a:5e-4, b:7e-3, col:'var(--brass)'}];
+    var DIAS=[0.19,0.27,0.37];
+    // Experiment and measure mode: the marker is read to the nearest 0.5 mm. Each reading carries a small fixed error (this pattern, times a
+    // quarter of a millimetre or less), so a reading never goes the wrong way and a reading taken again is the same.
+    var ERR=[0,0.2,-0.4,0.3,0.6,0.4,-0.5,0.3,-0.2,0.1,-0.3];
+    // Fixed readings for the practical page (copper, 0.19 mm, x = 3.000 m, hanger and masses from 0 to 600 g): the marker's reading in mm, and the
+    // micrometer's reading at three places along the wire. The practical page checks the student's table against the same numbers:
+    // YM_R, YM_D and YM_X in tools/practical-gen/practicals/young-modulus/content.js must match MEAS_R, MEAS_D and MEAS_X.
+    var MEAS_X=3.00, MEAS_N=6, MEAS_R=[20.0,21.0,21.5,22.5,23.5,24.5,25.0], MEAS_D=[0.19,0.18,0.20];
+    var mi=0, di=0, gi=0, n=0, from=0, f=0, sMax=0, broken=false, fall=0, unloading=false, complete=false, EXP=false, readings=[], newN=-1, lastRun=null, L=null,
+        running=false, raf=0, last=0, mic=0;
+
+    function mat(){ return MATS[mi]; }
+    function dmm(){ return DIAS[di]; }
+    function area(d){ return Math.PI*d*d*1e-6/4; }
+    function A(){ return area(dmm()); }
+    function X(){ return +xIn.value; }
+    function sig(load){ return load*0.1*G/A(); }
+    // the strain beyond the straight line, on first loading to stress s
+    function ex(m,s){ var u, k, w;
+      if(s<=m.sp) return 0;
+      if(s<=m.sy){ u=(s-m.sp)/(m.sy-m.sp); return m.a*u*u; }
+      k=2*m.a/(m.sy-m.sp); w=(s-m.sy)/(m.su-m.sy); return m.a+k*(s-m.sy)+m.b*w*w*w; }
+    // the strain at stress s for a wire that has been as far as stress top: beyond the elastic limit the extra strain stays when the load comes off
+    function strain(m,s,top){ if(s>=top) return s/m.E+ex(m,s);
+      return s/m.E+Math.min(ex(m,s),ex(m,m.se))+Math.max(0,ex(m,top)-ex(m,m.se)); }
+    function perm(){ return Math.max(0,ex(mat(),sMax)-ex(mat(),mat().se))*X()*1000; }      // mm
+    function extAt(load){ return strain(mat(),sig(load),Math.max(sMax,sig(load)))*X()*1000; }   // mm
+    function r05(v){ return Math.round(v*2)/2; }
+    function isDefault(){ return mi===0 && di===0 && Math.abs(X()-MEAS_X)<1e-9; }
+    // the marker's reading (mm) with k hundred grams on, as the student would record it
+    function reading(k){
+      if((MEAS || isDefault()) && k<=MEAS_N && sMax<=mat().sp) return MEAS_R[k];
+      var step=0.1*G/A()/mat().E*X()*1000;
+      return R0+r05(extAt(k)+ERR[k]*Math.min(0.25,0.4*step)); }
+    function cap(){ return MEAS ? MEAS_N : NMAX; }
+    function atRest(){ return !running && f===n; }
+    // where the marker stands on the rule now (mm). Explore: the true place. Experiment and measure mode: on the mark that is recorded.
+    function shown(){ if(!(EXP || MEAS)) return R0+extAt(f);
+      if(f===n) return reading(n);
+      var a=reading(from), b=reading(n), p=Math.abs(n-from)<1e-9 ? 1 : (f-from)/(n-from); return a+(b-a)*p; }
+    var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+    function sci(v,sf){ if(!v) return '0'; var e=Math.floor(Math.log10(Math.abs(v))), ms=(v/Math.pow(10,e)).toPrecision(sf);
+      if(+ms>=10){ e++; ms=(v/Math.pow(10,e)).toPrecision(sf); }
+      return ms+' × 10'+String(e).split('').map(function(c){ return SUP[c]; }).join(''); }
+    function g3(v){ return (+v).toPrecision(3); }
+    function g4(v){ return String(+(+v).toPrecision(4)); }
+    function fx(v,dp){ return (+v).toFixed(dp); }
+
+    function narrow(){ return window.innerWidth<=520; }
+    function lay(){ return narrow()
+      ? (MEAS ? {tall:true, W:430, H:642, ox:6, D:{x:14,y:352,w:402,h:282}} : {tall:true, W:430, H:648, ox:6, Gr:{x:62,y:392,w:348,h:200}})
+      : (MEAS ? {tall:false, W:712, H:344, ox:8, D:{x:448,y:8,w:256,h:300}}
+      : {tall:false, W:860, H:344, ox:8, Gr:{x:492,y:36,w:350,h:240}}); }
+
+    // ---- the apparatus: its own units, moved across by ox ----
+    var BY=96, WY=80, MX=228, HX=323, PC=314, HY0=130, TRAY=320, MK='#17212e';
+    function wireW(){ return [1.5,2,2.6][di]; }
+    function hangerSVG(hx,hy,count,part,op){
+      // count whole items (the first is the hanger itself, 100 g), then one more sliding on when part > 0
+      var g='', i, y;
+      g+=ln(hx,hy,hx,hy+58,'var(--steel-sh)',2.4)+'<circle cx="'+f1(hx)+'" cy="'+f1(hy)+'" r="2.6" fill="none" stroke="var(--steel-sh)" stroke-width="1.6"/>';
+      g+=rect(hx-13,hy+56,26,4.6,'var(--steel-sh)',' rx="1"');
+      for(i=2;i<=count;i++){ y=hy+56-5.2*(i-1); g+=rect(hx-12,y,24,4.4,'var(--steel)',' rx="1"')+rect(hx-12,y,24,1.2,'#fff',' opacity=".35"'); }
+      if(part>0 && count>=1){ y=hy+56-5.2*count; g+='<g opacity="'+f1(Math.min(1,part*1.6))+'" transform="translate('+f1((1-part)*26)+' 0)">'+rect(hx-12,y,24,4.4,'var(--steel)',' rx="1"')+rect(hx-12,y,24,1.2,'#fff',' opacity=".35"')+'</g>'; }
+      return op<1 ? '<g opacity="'+f1(op)+'">'+g+'</g>' : g;
+    }
+    function scene(){
+      var g='', ox=L.ox, m=mat(), col=m.col, ww=wireW(), hx=ox+HX, mx=ox+MX, whole=Math.floor(f+1e-9), part=f-whole, drop, hy;
+      if(broken){ whole=Math.ceil(f-1e-9); part=0; }
+      // the floor, the bench with a break in it (the wire is far longer than the picture), and the sand tray under the masses
+      g+=ln(ox-2,337,ox+404,337,'var(--panel-border)',2);
+      g+=rect(ox+16,BY+10,13,337-BY-10,'var(--bench-s)')+rect(ox+204,BY+10,13,337-BY-10,'var(--bench-s)');
+      g+=box(ox,BY,296,10,8,-6,'var(--bench-f)',{top:'var(--bench-t)',side:'var(--bench-s)'});
+      g+=pg([[ox+112,BY-7],[ox+120,BY-7],[ox+114,BY+11],[ox+106,BY+11]],'var(--panel)')+ln(ox+112,BY-7,ox+106,BY+11,'var(--ink-faint)',1)+ln(ox+120,BY-7,ox+114,BY+11,'var(--ink-faint)',1);
+      g+=box(hx-27,TRAY+3,52,9,6,-4,'var(--wood-f)',{top:'var(--sand)',side:'var(--wood-s)'});
+      g+=txt(hx-34,334,'sand tray',{a:'end',fs:12,halo:1});
+      // the rule on the bench under the marker
+      g+=box(ox+178,BY-7,112,3.5,4,-3,'var(--rule)');
+      for(var k=0;k<=27;k++) g+=ln(ox+182+k*4,BY-9.6,ox+182.6+k*4,BY-(k%5===0?7.2:8.2),MK,0.6);
+      // the pulley, clamped to the end of the bench
+      g+=rect(ox+292,BY-2,14,13,'var(--steel-sh)',' rx="1.5"')+ln(ox+300,BY+2,ox+PC,WY+9,'var(--steel-sh)',3.4);
+      g+='<circle cx="'+f1(ox+PC)+'" cy="'+f1(WY+9)+'" r="9" fill="var(--steel)" stroke="var(--steel-sh)" stroke-width="1.5"/><circle cx="'+f1(ox+PC)+'" cy="'+f1(WY+9)+'" r="3" fill="var(--steel-hi)"/>';
+      g+=txt(ox+PC+2,WY-15,'pulley',{a:'middle',fs:12,halo:1});
+      // the wooden blocks and the G-clamp that grip the fixed end
+      g+=pl([[ox+38,BY-44],[ox+9,BY-44],[ox+9,BY+24],[ox+38,BY+24],[ox+38,BY+12]],'var(--steel-sh)',5)+pl([[ox+36,BY-45.4],[ox+10.4,BY-45.4]],'var(--steel-hi)',1.2);
+      g+=box(ox+20,BY-15,30,12,5,-4,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'})+box(ox+20,BY-29,30,12,5,-4,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+      g+=ln(ox+38,BY-52,ox+38,BY-33,'var(--steel-sh)',3.4)+ln(ox+31,BY-52,ox+45,BY-52,'var(--steel-sh)',3)+rect(ox+33,BY-35,10,3,'var(--steel-sh)',' rx="1"');
+      g+=ln(ox+30,18,ox+30,BY-56,'var(--ink-faint)',1)+txt(ox+2,14,'wooden blocks and G-clamp',{fs:12,halo:1});
+      // the wire, its length x from the blocks to the marker, and what it is made of
+      if(!broken){
+        g+=ln(ox+55,WY,ox+105,WY,col,ww)+ln(ox+121,WY,ox+PC,WY,col,ww);
+        g+='<path d="M'+f1(ox+PC)+','+WY+' A9,9 0 0 1 '+f1(hx)+','+f1(WY+9)+'" fill="none" stroke="'+col+'" stroke-width="'+ww+'"/>';
+        g+=ln(ox+107,WY+6,ox+111,WY-6,'var(--ink-soft)',1.2)+ln(ox+115,WY+6,ox+119,WY-6,'var(--ink-soft)',1.2);
+      } else {
+        g+='<path d="M'+f1(ox+55)+','+WY+' C'+f1(ox+90)+','+WY+' '+f1(ox+96)+','+f1(BY-4)+' '+f1(ox+104)+','+f1(BY-4)+'" fill="none" stroke="'+col+'" stroke-width="'+ww+'"/>';
+        g+='<path d="M'+f1(ox+122)+','+f1(BY-4)+' C'+f1(ox+150)+','+f1(BY-4)+' '+f1(ox+158)+','+f1(BY-9)+' '+f1(ox+170)+','+f1(BY-5)+'" fill="none" stroke="'+col+'" stroke-width="'+ww+'"/>';
+      }
+      g+=ln(ox+55,WY-22,mx,WY-22,'var(--ink-soft)',1.1)+ln(ox+55,WY-27,ox+55,WY-12,'var(--ink-soft)',1.1)+ln(mx,WY-27,mx,WY-12,'var(--ink-soft)',1.1);
+      g+=pg([[ox+55,WY-22],[ox+62,WY-25],[ox+62,WY-19]],'var(--ink-soft)')+pg([[mx,WY-22],[mx-7,WY-25],[mx-7,WY-19]],'var(--ink-soft)');
+      g+=txt(ox+141,WY-28,MEAS ? 'length x' : 'x = '+fx(X(),2)+' m',{a:'middle',fs:12.5,c:'var(--ink)',w:600,halo:1});
+      g+=ln(ox+62,29,ox+80,29,col,3)+txt(ox+86,33,MEAS ? m.lc+' wire' : m.lc+' wire, diameter '+fx(dmm(),2)+' mm',{fs:12,halo:1});
+      // the marker: a sticky label folded over the wire, its edge against the rule
+      if(!broken) g+=rect(mx-3.5,WY-2,7,11,'var(--frc)',' rx="1"')+ln(mx,WY-2,mx,WY+9.5,MK,1);
+      else g+=rect(ox+196,BY-12,11,5,'var(--frc)',' rx="1" transform="rotate(-12 '+f1(ox+200)+' '+f1(BY-9)+')"');
+      if(!broken) g+=txt(mx+11,WY-8,'marker',{fs:12,halo:1});
+      // the hanger and its 100 g masses: the extension is drawn to the scale of the wire (3 m is about 250 units), so it cannot be seen here
+      drop=(broken ? fall*fall*(TRAY-HY0-58) : 0); hy=HY0+(broken?0:extAt(f)*0.085)+drop;
+      if(!broken){
+        g+=ln(hx,WY+9,hx,f>0?hy:HY0-8,col,ww);
+        if(f<=0) g+='<circle cx="'+f1(hx)+'" cy="'+f1(HY0-5)+'" r="3" fill="none" stroke="'+col+'" stroke-width="'+ww+'"/>';
+      }
+      if(f>0) g+=hangerSVG(hx,hy,Math.max(1,whole),whole>=1?part:0,whole<1?Math.min(1,part*1.6):1);
+      if(f>0 && !broken){
+        g+=txt(hx+20,146,'masses',{fs:12,halo:1})+txt(hx+20,160,'100 g each',{fs:11.5,halo:1});
+        g+=arrow(hx+26,172,hx+26,202,'var(--frc)',3.4)+txt(hx+34,193,'F',{fs:13.5,c:'var(--frc)',w:700});
+      }
+      return g;
+    }
+    // a strip with a scale, seen close up: a mark every millimetre, longer at every fifth and tenth, a number at every tenth
+    function scaleStrip(x,y,w,h,ws,px,lab,id){
+      var g='<clipPath id="'+id+'"><rect x="'+f1(x)+'" y="'+f1(y-1)+'" width="'+f1(w)+'" height="'+f1(h+2)+'"/></clipPath><g clip-path="url(#'+id+')">', k, xx;
+      g+=rect(x-4,y,w+8,h,'var(--rule)')+rect(x-4,y+h-5,w+8,5,'#000',' opacity=".12"');
+      for(k=Math.floor(ws)-1;k<=ws+w/px+1;k++){ xx=x+(k-ws)*px; g+=ln(xx,y,xx,y+(k%10===0?17:(k%5===0?12.5:8)),MK,k%5===0?1.5:1.1);
+        if(k%10===0) g+=txt(xx,y+33,lab(k),{a:'middle',fs:14.5,w:600,c:MK}); }
+      return g+'</g>';
+    }
+    // the close-up under the bench: the marker's edge against the millimetre rule. The window follows the marker when the wire stretches a long way.
+    function markerClose(){
+      var ox=L.ox, P={x:ox+2,y:150,w:300,h:150}, g='', px=27, x0=P.x+8, w=P.w-16, r=shown(), ws=Math.max(R0-2.5,r-7.5), mx=x0+(r-ws)*px, yw=P.y+50, yr=P.y+90, col=mat().col;
+      if(!broken){ g+=ln(ox+MX-12,BY-4,P.x+4,P.y,'var(--ink-faint)',1,' stroke-dasharray="3 4"')+ln(ox+MX+12,BY-4,P.x+P.w-4,P.y,'var(--ink-faint)',1,' stroke-dasharray="3 4"');
+        g+='<rect x="'+f1(ox+MX-12)+'" y="'+f1(WY-5)+'" width="24" height="'+f1(BY-WY+1)+'" rx="3" fill="none" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="3 3"/>'; }
+      g+=rect(P.x,P.y,P.w,P.h,'var(--panel)',' rx="8" stroke="var(--panel-border)" stroke-width="1.5"');
+      g+=txt(P.x+10,P.y+18,'Close-up: the marker on the rule (mm)',{fs:12.5,w:600,c:'var(--ink)'});
+      g+=scaleStrip(x0,yr,w,48,ws,px,function(k){ return String(k); },'ym-rclip');
+      if(broken){ g+=txt(P.x+P.w/2,yw+6,'The wire has broken.',{a:'middle',fs:13,c:'var(--bad)',w:600}); return g; }
+      g+='<clipPath id="ym-wclip"><rect x="'+f1(x0)+'" y="'+f1(P.y+26)+'" width="'+f1(w)+'" height="66"/></clipPath><g clip-path="url(#ym-wclip)">';
+      g+=rect(x0-4,yw-3,w+8,6,col)+rect(x0-4,yw-2.4,w+8,1.4,'#fff',' opacity=".45"');
+      g+=rect(mx-11,yw-10,22,34,'var(--frc)',' rx="2.5"')+rect(mx-11,yw-10,22,7,'#fff',' opacity=".2"')+ln(mx,yw-10,mx,yr,MK,1.8);
+      return g+'</g>';
+    }
+    // measure mode: the micrometer on the wire at one of three places, and the tape (zero at the blocks) at the marker
+    function micClose(x,y,w){
+      var d=MEAS_D[mic], nn=Math.round(d*100), s=90, cy=y+72, z0=x+w*0.32, exx=z0+d*s, P=9, g='', k, yy, v;   // s px per mm on the sleeve; P px per 0.01 mm on the thimble
+      g+=txt(x+w/2,y+14,'Close-up: the micrometer (mm)',{a:'middle',fs:12.5,w:600,c:'var(--ink)'});
+      g+='<clipPath id="ym-mclip"><rect x="'+f1(x)+'" y="'+f1(y+21)+'" width="'+f1(w)+'" height="102"/></clipPath><g clip-path="url(#ym-mclip)">';
+      g+=rect(x-4,cy-26,z0-62-x,52,'var(--steel)')+rect(x-4,cy-26,z0-62-x,7,'#fff',' opacity=".22"');
+      g+=rect(z0-66,cy-7,12,14,'var(--steel-hi)',' stroke="var(--steel-sh)" stroke-width="0.8"');
+      g+='<circle cx="'+f1(z0-50.6)+'" cy="'+f1(cy)+'" r="3.4" fill="'+mat().col+'" stroke="var(--steel-sh)" stroke-width="0.7"/>';
+      g+=rect(z0-47.2,cy-7,24,14,'var(--steel-hi)',' stroke="var(--steel-sh)" stroke-width="0.8"');
+      // the sleeve: its datum line, a mark every millimetre above the line and every half millimetre below it
+      g+=rect(z0-24,cy-19,exx-z0+40,38,'var(--steel-hi)',' stroke="var(--steel-sh)" stroke-width="1"')+rect(z0-24,cy-17,exx-z0+40,5,'#fff',' opacity=".5"');
+      g+=ln(z0-14,cy,exx+2,cy,MK,1.3);
+      for(k=0;k<=2;k++){ g+=ln(z0+k*s,cy,z0+k*s,cy-12,MK,1.3)+ln(z0+(k+0.5)*s,cy,z0+(k+0.5)*s,cy+9,MK,1.1); }
+      g+=txt(z0-5,cy-6,'0',{a:'end',fs:13.5,w:600,c:MK});
+      // the thimble: 50 divisions of 0.01 mm round its bevelled edge; the division on the datum line is the reading
+      g+=pg([[exx,cy-40],[exx+16,cy-50],[x+w-34,cy-50],[x+w-34,cy+50],[exx+16,cy+50],[exx,cy+40]],'var(--steel)',' stroke="var(--steel-sh)" stroke-width="1"');
+      g+=pg([[exx,cy-40],[exx+16,cy-50],[exx+46,cy-50],[exx+46,cy+50],[exx+16,cy+50],[exx,cy+40]],'var(--steel-hi)')+ln(exx+16,cy-50,exx+16,cy+50,'var(--steel-sh)',0.8,' opacity=".5"')+rect(exx+16,cy-46,x+w-50-exx,9,'#fff',' opacity=".2"')+rect(exx+16,cy+34,x+w-50-exx,16,'#000',' opacity=".14"');
+      for(k=-6;k<=6;k++){ v=((nn+k)%50+50)%50; yy=cy-k*P; if(Math.abs(k*P)>44) continue;
+        g+=ln(exx+0.6,yy,exx+(v%5===0?15:9),yy,MK,v%5===0?1.4:1);
+        if(v%5===0) g+=txt(exx+21,yy+4.6,String(v),{fs:13.5,w:600,c:MK}); }
+      for(k=0;k<6;k++) g+=ln(exx+58+k*9,cy-49,exx+52+k*9,cy+49,'var(--steel-sh)',1,' opacity=".55"');
+      g+=rect(x+w-34,cy-13,40,26,'var(--steel-sh)',' rx="2"');
+      return g+'</g>';
+    }
+    function tapeClose(x,y,w){
+      var g='', px=12, ws=MEAS_X*1000-(w/px)/2, mx=x+w/2, yw=y+38, yr=y+66;
+      g+=txt(x+w/2,y+14,'Close-up: the tape at the marker (cm)',{a:'middle',fs:12.5,w:600,c:'var(--ink)'});
+      g+=scaleStrip(x,yr,w,46,ws,px,function(k){ return String(k/10); },'ym-tclip');
+      g+='<clipPath id="ym-t2clip"><rect x="'+f1(x)+'" y="'+f1(y+20)+'" width="'+f1(w)+'" height="50"/></clipPath><g clip-path="url(#ym-t2clip)">';
+      g+=rect(x-4,yw-2,w+8,4,mat().col)+rect(mx-7,yw-7,14,22,'var(--frc)',' rx="2"')+ln(mx,yw-7,mx,yr,MK,1.6);
+      g+='</g>'+txt(x+w/2,yr+64,'The zero of the tape is at the blocks.',{a:'middle',fs:11.5});
+      return g;
+    }
+    function displays(){ var D=L.D; return micClose(D.x,D.y,D.w)+tapeClose(D.x,D.y+142,D.w); }
+
+    // ---- the graph. Explore: force against extension or stress against strain, drawn as far as the wire has been. Experiment: the readings. ----
+    function niceAxis(v){ var mag=Math.pow(10,Math.floor(Math.log10(v))), c=[0.2,0.25,0.5,1,2,2.5,5,10], i, s, k;
+      for(i=0;i<c.length;i++){ s=c[i]*mag; k=Math.ceil(v/s-1e-9); if(k<=6) return {max:k*s, step:s}; }
+      return {max:v, step:v/5}; }
+    function tick(v){ return String(+(+v).toPrecision(6)); }
+    function cur(){ return {m:mat(), d:dmm(), x:X(), top:sMax, broken:broken}; }
+    function pt(R,s,top){ var e=strain(R.m,s,top===undefined?s:top); return gi===0 || EXP ? {x:e*R.x*1000, y:s*area(R.d)} : {x:e*1e3, y:s/1e6}; }
+    function reach(R){ return Math.min(NMAX*0.1*G/area(R.d), R.m.su); }
+    function cross(cx,cy){ var q=4.5; return '<path d="M'+f1(cx-q)+','+f1(cy-q)+' L'+f1(cx+q)+','+f1(cy+q)+' M'+f1(cx+q)+','+f1(cy-q)+' L'+f1(cx-q)+','+f1(cy+q)+'" stroke="var(--ink)" stroke-width="1.8" fill="none"/>'; }
+    function linear(){ return readings.filter(function(r){ return r.k>=1 && r.up!==null && sig(r.k)<=mat().sp; }); }
+    // the best-fit line through the origin for the readings on the straight part: extension (mm) for each newton
+    function fit(){ var q=linear(), a=0, b=0; q.forEach(function(r){ a+=r.F*(r.up-R0); b+=r.F*r.F; }); return q.length>=2 && a>0 ? {mmPerN:a/b, n:q.length} : null; }
+    function graph(){
+      var P=L.Gr, g='', R=cur(), i, xn, yn, xa, ya, xl, yl, title, pts=[], p, s, sNow=broken ? R.top : sig(f), m=R.m;
+      xn=pt(R,Math.max(R.top,Math.min(reach(R),m.sy))).x; yn=pt(R,reach(R)).y;
+      if(lastRun && !EXP){ xn=Math.max(xn,pt(lastRun,lastRun.top).x); yn=Math.max(yn,pt(lastRun,lastRun.top).y); }
+      if(EXP){ yn=NMAX*0.1*G; readings.forEach(function(r){ if(r.up!==null) xn=Math.max(xn,r.up-R0); if(r.dn!==null) xn=Math.max(xn,r.dn-R0); }); }
+      xa=niceAxis(xn*1.08); ya=niceAxis(gi===0 || EXP ? Math.max(yn,NMAX*0.1*G) : yn*1.04);
+      if(gi===0 || EXP){ xl='extension Δx / mm'; yl='force F / N'; title='Force against extension'; }
+      else { xl='strain ε / 10⁻³'; yl='stress σ / MPa'; title='Stress against strain'; }
+      function GX(v){ return P.x+v/xa.max*P.w; } function GY(v){ return P.y+P.h-v/ya.max*P.h; }
+      g+=txt(P.x,P.y-9,title,{fs:12.5,c:'var(--ink)',w:600});
+      for(i=0;i<=Math.round(xa.max/xa.step);i++){ g+=ln(GX(i*xa.step),P.y,GX(i*xa.step),P.y+P.h,'var(--panel-border)',1)+txt(GX(i*xa.step),P.y+P.h+15,tick(i*xa.step),{a:'middle',fs:11.5}); }
+      for(i=0;i<=Math.round(ya.max/ya.step);i++){ g+=ln(P.x,GY(i*ya.step),P.x+P.w,GY(i*ya.step),'var(--panel-border)',1)+txt(P.x-7,GY(i*ya.step)+4,tick(i*ya.step),{a:'end',fs:11.5}); }
+      g+=ln(P.x,P.y,P.x,P.y+P.h,'var(--ink-soft)',1.6)+ln(P.x,P.y+P.h,P.x+P.w,P.y+P.h,'var(--ink-soft)',1.6);
+      g+=txt(P.x+P.w/2,P.y+P.h+33,xl,{a:'middle',fs:12})+txt(P.x-40,P.y+P.h/2,yl,{a:'middle',fs:12,x:' transform="rotate(-90 '+f1(P.x-40)+' '+f1(P.y+P.h/2)+')"'});
+      if(EXP){
+        g+=txt(P.x+8,P.y+16,'× loading',{fs:11.5,halo:1})+txt(P.x+8,P.y+31,'○ unloading',{fs:11.5,halo:1});
+        if(complete){ var q=fit(), top; if(q){ top=Math.min(xa.max,ya.max*q.mmPerN,mat().sp*A()*q.mmPerN*1.12);
+          g+=ln(GX(0),GY(0),GX(top),GY(top/q.mmPerN),'var(--c)',2,' stroke-dasharray="6 4"'); } }
+        readings.forEach(function(r){ if(r.dn!==null) g+='<circle cx="'+f1(GX(r.dn-R0))+'" cy="'+f1(GY(r.F))+'" r="5.4" fill="none" stroke="var(--c)" stroke-width="1.7"/>'; });
+        readings.forEach(function(r){ if(r.up!==null) g+=cross(GX(r.up-R0),GY(r.F)); });
+        return g;
+      }
+      if(lastRun){ pts=[]; for(i=0;i<=48;i++){ p=pt(lastRun,lastRun.top*i/48); pts.push([GX(p.x),GY(p.y)]); }
+        g+=pl(pts,'var(--ink-faint)',1.5,' stroke-dasharray="5 4"')+txt(pts[48][0]-6,pts[48][1]+14,'last run',{a:'end',fs:11,c:'var(--ink-faint)',halo:1}); }
+      if(R.top>0){
+        pts=[]; for(i=0;i<=80;i++){ p=pt(R,R.top*i/80); pts.push([GX(p.x),GY(p.y)]); } g+=pl(pts,m.col,2.6);
+        if(sNow<R.top-1){ pts=[]; for(i=0;i<=14;i++){ s=R.top-(R.top-sNow)*i/14; p=pt(R,s,R.top); pts.push([GX(p.x),GY(p.y)]); } g+=pl(pts,m.col,2,' stroke-dasharray="2 4"'); }
+        // the points an exam question names, each shown once the wire has passed it
+        [['P',m.sp,-9,4,'end'],['EL',m.se,-13,-9,'end'],['Y',m.sy,8,15,'start']].forEach(function(q){ if(R.top<q[1]) return; p=pt(R,q[1]);
+          g+='<circle cx="'+f1(GX(p.x))+'" cy="'+f1(GY(p.y))+'" r="3.2" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>'+txt(GX(p.x)+q[2],GY(p.y)+q[3],q[0],{a:q[4],fs:12.5,c:'var(--ink)',w:700,halo:1}); });
+        p=pt(R,sNow,R.top);
+        if(broken) g+=cross(GX(p.x),GY(p.y))+txt(GX(p.x)-9,GY(p.y)-9,'breaks',{a:'end',fs:12,c:'var(--bad)',w:600,halo:1});
+        else g+='<circle cx="'+f1(GX(p.x))+'" cy="'+f1(GY(p.y))+'" r="4.6" fill="'+m.col+'" stroke="var(--panel)" stroke-width="1.5"/>';
+      }
+      return g;
+    }
+    function draw(){
+      svg.setAttribute('viewBox','0 0 '+L.W+' '+L.H); svg.classList.toggle('tall', !!L.tall);
+      svg.innerHTML=scene()+markerClose()+(MEAS ? displays() : graph());
+    }
+
+    // ---- the words: readings, table, working and note ----
+    function stats(){
+      var F=f*0.1*G, e=broken ? null : extAt(f), s=sig(f), prop=f>0 && sMax<=mat().sp && !broken;
+      $('#ym-f').textContent=broken || F<1e-9 ? '0 N' : g3(F)+' N';
+      $('#ym-e').textContent=broken ? '–' : (e<0.0005 ? '0' : g3(e))+' mm';
+      $('#ym-s').textContent=broken ? '0 MPa' : (s ? g3(s/1e6) : '0')+' MPa';
+      $('#ym-n').textContent=broken ? '–' : (e<0.0005 ? '0' : sci(e/1000/X(),3));
+      $('#ym-E').textContent=prop ? sci(s/(e/1000/X()),3)+' Pa' : (f>0 || broken ? '–' : '?');
+      $('#ym-xo').textContent=fx(X(),2)+' m';
+    }
+    function table(){
+      var wrap=$('#ym-tablewrap'); wrap.hidden=!EXP || MEAS; if(wrap.hidden) return;
+      var h='<thead><tr><th>mass / g</th><th>F / N</th><th>loading / mm</th><th>unloading / mm</th></tr></thead><tbody>';
+      readings.forEach(function(r){ h+='<tr'+(r.k===newN?' class="new"':'')+'><td>'+r.k*100+'</td><td>'+fx(r.F,2)+'</td><td>'+(r.up===null?'':fx(r.up,1))+'</td><td>'+(r.dn===null?'':fx(r.dn,1))+'</td></tr>'; });
+      $('#ym-table').innerHTML=h+'</tbody>';
+    }
+    function eq(){
+      var el=$('#ym-eq'), m=mat(), a=A(), F=f*0.1*G, e, s, st, h, a4, s4, st4, q;
+      h='A = [[πd²|4]]<br>A = [[π × ('+fx(dmm(),2)+' × 10⁻³)²|4]]<br>A = '+sci(a,4)+' m²<br>';
+      if(EXP){
+        q=complete ? fit() : null;
+        if(!q){ el.innerHTML=FR(h+(complete ? 'There are too few readings on the straight part to find a gradient.' : 'Take the readings. The working for E appears when the run is complete.')); return; }
+        a4=+a.toPrecision(4);
+        h+='E = [[σ|ε]]<br>E = [[F|A]] × [[x|Δx]]<br>E = [[gradient × x|A]]<br>gradient = '+g4(1/q.mmPerN)+' N mm⁻¹<br>gradient = '+g4(1000/q.mmPerN)+' N m⁻¹<br>';
+        h+='E = [['+g4(1000/q.mmPerN)+' × '+fx(X(),2)+'|'+sci(a,4)+']]<br>E = '+sci(+(1000/q.mmPerN).toPrecision(4)*X()/a4,3)+' Pa';
+        el.innerHTML=FR(h); return;
+      }
+      if(broken){ el.innerHTML=FR(h+'breaking stress = [[F|A]]<br>breaking stress = [['+g4(m.su*a)+'|'+sci(a,4)+']]<br>breaking stress = '+sci(m.su,3)+' Pa'); return; }
+      if(f<=0){ el.innerHTML=FR(h+'Add a mass. The working for the stress, the strain and E appears here.'); return; }
+      e=extAt(f); a4=+a.toPrecision(4); s4=+(F/a4).toPrecision(4); st4=+(e/1000/X()).toPrecision(4);
+      h+='σ = [[F|A]]<br>σ = [['+g4(F)+'|'+sci(a,4)+']]<br>σ = '+sci(s4,4)+' Pa<br>';
+      h+='ε = [[Δx|x]]<br>ε = [['+sci(+(e/1000).toPrecision(4),4)+'|'+fx(X(),2)+']]<br>ε = '+sci(st4,4)+'<br>';
+      if(sMax<=m.sp) h+='E = [[σ|ε]]<br>E = [['+sci(s4,4)+'|'+sci(st4,4)+']]<br>E = '+sci(s4/st4,3)+' Pa';
+      else h+='The wire has been past its limit of proportionality, so stress is no longer proportional to strain and [[σ|ε]] is not the Young modulus.';
+      el.innerHTML=FR(h);
+    }
+    function conclusion(){
+      var m=mat(), q=fit(), top=0, back=null, h, off;
+      readings.forEach(function(r){ if(r.up!==null) top=Math.max(top,r.up-R0); if(r.k===0 && r.dn!==null) back=r.dn-R0; });
+      if(top<1.5 && !broken) return 'Run complete. The largest extension was only '+fx(top,1)+' mm, read to the nearest 0.5 mm, so the percentage uncertainty is far too large to find E. Use a longer wire or a thinner wire to get a larger extension.';
+      off=readings.filter(function(r){ return r.k>=1 && r.up!==null && sig(r.k)>m.sp; }).length;
+      h=q ? 'The best-fit line through the straight part has a gradient of '+g3(1/q.mmPerN)+' N mm⁻¹, so E = gradient × x/A = '+sci(1000/q.mmPerN*X()/A(),3)+' Pa. ' : 'Too few readings lie on the straight part to find a gradient. ';
+      if(off) h+='The last '+(off===1 ? 'reading lies' : off+' readings lie')+' off the line: the wire was past its limit of proportionality. ';
+      if(broken) h+='The wire broke as the next mass went on.';
+      else if(back>0) h+='With the masses off, the marker stayed '+fx(back,1)+' mm from where it started: a permanent extension, so the wire went past its elastic limit (plastic deformation).';
+      else h+='With the masses off, the marker went back to '+fx(R0,1)+' mm: the deformation was elastic.';
+      return h;
+    }
+    function note(){
+      var m=mat(), h, p=perm(), load=n*100;
+      if(MEAS){
+        h=running ? 'Wait for the marker to settle.'
+          : n===0 ? 'Read the marker against the rule with no load, to the nearest 0.5 mm. Read the micrometer at each of the three places and the tape at the marker. Then add the hanger (100 g) and read the marker again.'
+          : n>=MEAS_N ? 'Read the marker for '+load+' g. That is the largest load here. Take the masses off one at a time: does the marker go back to where it started?'
+          : 'Read the marker for '+load+' g, to the nearest 0.5 mm. Then add the next 100 g, or take one off to check a reading.';
+      } else if(EXP){
+        if(running) h='Wait for the marker to settle before it is read.';
+        else if(complete) h=conclusion();
+        else if(unloading) h='Unloading: each reading goes in the unloading column and is plotted as a circle. Take the masses off until the wire carries no load.';
+        else if(n===0) h='Experiment: the marker reads '+fx(R0,1)+' mm with no load. Add 100 g at a time: each reading of the marker (to 0.5 mm) goes into the table and is plotted. Stop when you choose, then take the masses off one at a time.';
+        else h=load+' g on: the marker reads '+fx(reading(n),1)+' mm. Add another 100 g, or start taking the masses off.'+(n>=cap() ? ' This is the largest load here.' : '');
+      } else if(broken) h='The wire has broken. The stress when it broke, about '+g3(m.su/1e6)+' MPa, is the breaking stress of this '+m.lc+'.';
+      else if(f<n-1e-9 || (running && n>from)) h='The wire stretches as the load goes on.';
+      else if(sMax<=0) h='A long, thin wire is clamped at one end and pulled by the weight of the masses. Its extension is far too small to see, so a marker on the wire is read against a rule. Add masses, then try a thicker wire or a shorter one: what happens to the extension, and to the stress–strain graph?';
+      else if(sig(n)<sMax-1){
+        h=p>0.0005 ? (n===0 ? 'All the masses are off, but the wire is '+g3(p)+' mm longer than it was: a permanent extension. It went past its elastic limit, so the deformation was plastic.'
+            : n>from ? 'Loading again: the wire goes back up the line it came down, parallel to the straight part.'
+            : 'Unloading: the line comes back parallel to the straight part, not along the curve. The wire will not return to its original length.')
+          : (n===0 ? 'All the masses are off and the wire is back to its original length: the deformation was elastic.'
+            : n>from ? 'Loading again: the wire goes back up the same line.' : 'Unloading: the wire goes back along the same line. This is elastic deformation.');
+      }
+      else if(sMax<=m.sp) h='Force is proportional to extension, so stress is proportional to strain: a straight line through the origin. The gradient of the stress–strain graph is the Young modulus: '+sci(m.E,3)+' Pa for '+m.lc+', whatever the length or diameter of the wire.'+(n>=NMAX ? ' 1000 g is the largest load here.' : '');
+      else if(sMax<=m.se) h='Past the limit of proportionality (P): the graph starts to curve, so stress is no longer proportional to strain. The wire would still return to its original length: it has not reached its elastic limit.';
+      else if(sMax<m.sy) h='Past the elastic limit (EL): the wire will not return to its original length when the masses come off. This is plastic deformation. Take the masses off to see the permanent extension.';
+      else h='Past the yield point (Y): a small increase in stress now gives a large increase in strain. Take the masses off to see the permanent extension'+(n>=NMAX ? '. 1000 g is the largest load here.' : ', or add more until the wire breaks.');
+      noteEl.textContent=h;
+    }
+    function setBtns(){
+      var add=$('#ym-go'), off=$('#ym-off');
+      add.disabled=broken || n>=cap() || (EXP && (unloading || complete));
+      off.disabled=broken || n<=0 || (EXP && complete);
+    }
+    function upd(){ stats(); table(); eq(); note(); setBtns(); draw(); }
+    function stop(){ running=false; cancelAnimationFrame(raf); }
+    function rowOf(k){ var r=null; readings.forEach(function(q){ if(q.k===k) r=q; }); if(!r){ r={k:k, F:k*0.1*G, up:null, dn:null}; readings.push(r); readings.sort(function(a,b){ return a.k-b.k; }); } return r; }
+    function record(){ if(!EXP) return; var r=rowOf(n); if(unloading) r.dn=reading(n); else r.up=reading(n); newN=n; if(unloading && n===0) complete=true; }
+    function keepLast(){ if(!EXP && !MEAS && sMax>0) lastRun=cur(); }
+    function reset(){ stop(); n=0; from=0; f=0; sMax=0; broken=false; fall=0; unloading=false; complete=false; readings=[]; newN=-1; L=lay(); if(EXP) record(); newN=-1; upd(); }
+    function frame(now){ if(!running) return; var dt=Math.min(0.05,(now-last)/1000)*SPEED(), dir, nf, s; last=now;
+      if(broken){ fall=Math.min(1,fall+dt/0.5); if(fall>=1) stop(); }
+      else { dir=n>f?1:-1; nf=f+dir*dt/MOVE; if((dir>0 && nf>=n) || (dir<0 && nf<=n)) nf=n;
+        if(dir>0){ s=sig(nf);
+          if(s>=mat().su){ sMax=mat().su; f=sMax*A()/(0.1*G); broken=true; if(EXP) complete=true; }
+          else { f=nf; sMax=Math.max(sMax,s); } }
+        else f=nf;
+        if(!broken && f===n){ record(); stop(); } }
+      upd(); if(running) raf=requestAnimationFrame(frame); }
+    function move(to){ if(running || broken) return; from=n; n=to; newN=-1; running=true; last=performance.now(); raf=requestAnimationFrame(frame); upd(); }
+    function addMass(){ if(running || broken || n>=cap() || (EXP && (unloading || complete))) return; move(n+1); }
+    function offMass(){ if(running || broken || n<=0 || (EXP && complete)) return; if(EXP) unloading=true; move(n-1); }
+    function press(el,i){ Array.prototype.forEach.call(el.children,function(b){ b.setAttribute('aria-pressed',String(+b.dataset.i===i)); }); }
+    function build(el,labels,i0){ el.innerHTML=labels.map(function(t,i){ return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===i0)+'">'+t+'</button>'; }).join(''); }
+    function setExp(on){ EXP=on; expBtn.setAttribute('aria-pressed',String(on)); lastRun=null; $('#ym-stats').hidden=on; $('#ym-graphw').hidden=on; $('#ym-hint').hidden=on; reset(); }
+
+    build(matEl,MATS.map(function(m){ return m.name; }),mi); build(diaEl,DIAS.map(function(d){ return fx(d,2)+' mm'; }),di);
+    build(grEl,['Force–extension','Stress–strain'],gi); build(micEl,['Place 1','Place 2','Place 3'],mic);
+    matEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b || +b.dataset.i===mi) return; keepLast(); mi=+b.dataset.i; press(matEl,mi); reset(); });
+    diaEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b || +b.dataset.i===di) return; keepLast(); di=+b.dataset.i; press(diaEl,di); reset(); });
+    grEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; gi=+b.dataset.i; press(grEl,gi); upd(); });
+    micEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; mic=+b.dataset.i; press(micEl,mic); upd(); });
+    xIn.addEventListener('input',function(){ keepLast(); reset(); });
+    expBtn.addEventListener('click',function(){ setExp(!EXP); });
+    onAction('ym-go',addMass); onAction('ym-off',offMass); onAction('ym-reset',function(){ lastRun=null; reset(); });
+    var wasNarrow=narrow(); window.addEventListener('resize',function(){ if(narrow()!==wasNarrow){ wasNarrow=narrow(); L=lay(); upd(); } });
+
+    if(MEAS){ document.documentElement.classList.add('meas');
+      ['#ym-stats','details.working','#ym-exp','#slow','#ym-sliders','#ym-hint','#ym-tablewrap','#ym-matw','#ym-diaw'].forEach(function(q){ var e=$(q); if(e) e.classList.add('meas-off'); });
+      xIn.value=MEAS_X.toFixed(2); }
+    else $('#ym-micw').classList.add('meas-off');
+    if(!MEAS && /[?&]show=exp\b/.test(location.search)) setExp(true); else reset();
+    // set the page in one step and read it back (for a Questions mode, and for the checks): YM.set({mat:'cu', d:0.19, x:3, n:5, back:2, graph:'stress'})
+    function setState(o){ var k, to; o=o||{}; stop();
+      if(o.mat!==undefined && !MEAS){ MATS.forEach(function(m,i){ if(m.id===o.mat) mi=i; }); press(matEl,mi); }
+      if(o.d!==undefined && !MEAS){ DIAS.forEach(function(d,i){ if(Math.abs(d-o.d)<1e-9) di=i; }); press(diaEl,di); }
+      if(o.x!==undefined && !MEAS) xIn.value=(+o.x).toFixed(2);
+      if(o.graph!==undefined){ gi=o.graph==='stress' ? 1 : 0; press(grEl,gi); }
+      lastRun=null; reset(); to=Math.min(cap(),o.n||0);
+      for(k=1;k<=to && !broken;k++){
+        if(sig(k)>=mat().su){ from=n; n=k; sMax=mat().su; f=sMax*A()/(0.1*G); broken=true; fall=1; if(EXP) complete=true; }
+        else { from=n; n=k; f=k; sMax=Math.max(sMax,sig(k)); record(); } }
+      if(o.back!==undefined && !broken) for(k=n-1;k>=Math.max(0,o.back);k--){ if(EXP) unloading=true; from=n; n=k; f=k; record(); }
+      newN=-1; upd(); }
+    function getState(){ return {mat:mat().id, d:dmm(), x:X(), n:n, F:n*0.1*G, area:A(), stress:broken?0:sig(f), top:sMax, ext:broken?null:extAt(f), perm:perm(), broken:broken,
+      reading:broken?null:reading(n), exp:EXP, complete:complete, fit:EXP&&complete?fit():null, readings:readings.map(function(r){ return {k:r.k, F:r.F, up:r.up, dn:r.dn}; })}; }
+    return {MEAS:MEAS, set:setState, get:getState, mats:MATS, dias:DIAS};
+  }
+
+  watchEquals('.eq');
+  var YM=initYoungModulus(); window.YM=YM;
+
+  // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
+     showing it on a projector: they know the physics, so the picture is the main display and the controls are small.
+     teachPage() hides the Explore | Questions switch (the questions are for students, in the workout frame, which is not
+     changed), adds a "Student version with questions" link, puts the note, readings, hint and working behind a Notes
+     button (in a card under the stage), moves the choices into one strip under the picture (or onto it), and makes the
+     picture as big as the window allows with its controls still on screen.
+     o = {
+       svg:    the picture (svg.view),
+       mode:   id of the Explore | Questions switch (leave out on a page that has none),
+       strip:  ids of choice blocks for the strip under the picture, in order (a .cgrid, or a label and its buttons in a div),
+       pic:    ids of choice blocks the picture itself does in layout B,
+       pin:    'tr' | 'tl' | 'br' | 'bl': layout B lays the pic blocks over that corner of the picture;
+               'hide': layout B hides them, as the picture already does that job (e.g. click a bar or a planet),
+       q:      {href, label} for the student version, or null,
+       layout: 'a' | 'b' | 'c' (default 'b'); ?layout= overrides it,
+       trial:  true shows a "Layout A | B | C" picker on the title line (while Alex compares),
+       onLayout: function(L), called after each change of layout
+     }
+     A: all the choices in the strip. B: the pic blocks on the picture (or hidden), the rest in the strip. C: the choices in
+     a narrow column beside the picture. Returns {fit, layout} or null in a frame. */
+  function teachPage(o){
+    if(/[?&]embed\b/.test(location.search) || window.self!==window.top) return null;
+    var $=function(id){ return document.getElementById(id); };
+    var root=document.documentElement, svg=o.svg, stage=svg.closest('.stage'), left=svg.closest('.stage > *');
+    var under=left.querySelector('.under'), side=stage.querySelector('.side'), head=document.querySelector('.page-head');
+    var strip=(o.strip||[]).map($).filter(Boolean), pics=(o.pic||[]).map($).filter(Boolean), L='b';
+    root.classList.add('teach');
+    if(!$('teach-kit-css')){
+      var st=document.createElement('style'); st.id='teach-kit-css';
+      st.textContent=''
+        +'.teach .page{max-width:1900px;padding-block:6px 24px;}'
+        +'.teach .home-link{min-height:32px;margin:0;}'
+        +'.teach .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 16px;margin-bottom:8px;}'
+        +'.teach .page-head .eyebrow{display:none;}'
+        +'.teach .page-head h1{font-size:26px;}'
+        +'.tk-q{font:600 13px var(--font-mono,monospace);color:var(--topic,var(--accent));text-decoration:none;min-height:32px;display:inline-flex;align-items:center;}'
+        +'.tk-q:hover{text-decoration:underline;}'
+        +'.tk-lay{margin-left:auto;display:flex;align-items:center;gap:8px;font:12.5px var(--font-mono,monospace);color:var(--ink-soft);}'
+        +'.tk-lay .seg button{min-height:32px;padding:4px 12px;}'
+        +'.teach .stage{padding:12px;gap:12px 18px;grid-template-columns:minmax(0,1fr);}'
+        +'.teach .view{max-height:none;}'
+        +'.teach .side{display:none;}'
+        +'.teach .under{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:8px;gap:8px 18px;align-items:flex-end;}'
+        +'.teach .under .sliders{flex:1 1 340px;}'
+        // small controls: the picture is the display (Alex, 24 Nov 2026: zoomed in on a projector the full-size buttons were huge)
+        +'.teach .under .btn{min-height:36px;padding:5px 12px;font-size:14.5px;border-radius:8px;}'
+        +'.teach .under .btn-group{gap:6px;}'
+        // bigger text that may take two lines ("No / epicycles"), so a group stays narrow (Alex, 24 Nov 2026)
+        +'.teach .tk-strip .seg button,.teach .tk-strip .jumprow button{min-height:36px;padding:3px 9px;font-size:14.5px;line-height:1.15;white-space:normal;max-width:calc(10ch + 24px);text-align:center;flex:0 0 auto;}'
+        +'.teach .tk-strip .rowlab,.teach .under .lab{font-size:12.5px;margin-bottom:2px;}'
+        +'.teach .under input[type=range]{min-height:20px;}'
+        +'.tk-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;}'
+        +'.tk-strip:empty{display:none;}'
+        +'.tk-strip>*{margin:0;}'
+        +'.tk-pic{position:relative;margin-inline:auto;}'
+        +'.tk-on{position:absolute;display:flex;flex-direction:column;gap:4px;padding:3px;border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,transparent);max-width:calc(100% - 12px);}'
+        +'.tk-on:empty{display:none;}'
+        +'.tk-on.tr{top:6px;right:6px;align-items:flex-end;}.tk-on.tl{top:6px;left:6px;}.tk-on.br{bottom:6px;right:6px;align-items:flex-end;}.tk-on.bl{bottom:6px;left:6px;}'
+        +'.tk-on .rowlab{display:none;}'
+        +'.tk-on .cgrid.kit,.tk-on .cgrid.kit>.cgroup{gap:0;}'
+        +'.tk-on .seg button{min-height:26px;padding:2px 8px;font-size:11.5px;}'
+        +'.tk-on .seg{flex-wrap:wrap;justify-content:flex-end;}'
+        +'.tk-notes{margin-top:12px;padding:14px;}'
+        +'.tk-notes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 18px;align-items:start;}'
+        +'.tk-notes .note{min-height:0;}'
+        +'.lay-c .stage{grid-template-columns:minmax(0,1fr) 250px;}'
+        +'.lay-c .side{display:flex;}'
+        +'@media (max-width:860px){ .lay-c .stage{grid-template-columns:minmax(0,1fr);} }';
+      document.head.appendChild(st);
+    }
+    // the title line: back link, title, student version, layout picker
+    var home=document.querySelector('.home-link'); if(home && head) head.insertBefore(home, head.firstChild);
+    if(o.q && head){ var a=document.createElement('a'); a.className='tk-q'; a.href=o.q.href; a.innerHTML=o.q.label||'Student version with questions &rarr;'; head.appendChild(a); }
+    if(o.mode && $(o.mode)) $(o.mode).hidden=true;   // the Choice kit then hides "Try the questions" too
+    // Notes: everything left in the side column that is not a choice
+    var notes=document.createElement('div'); notes.className='card tk-notes'; notes.hidden=true;
+    var inner=document.createElement('div'); notes.appendChild(inner);
+    Array.prototype.slice.call(side.children).forEach(function(c){ if(c.id!==o.mode && strip.indexOf(c)<0 && pics.indexOf(c)<0) inner.appendChild(c); });
+    stage.parentNode.insertBefore(notes, stage.nextSibling);
+    // Notes goes in the main button row: the one with "Try the questions" if there is one (a page may have a hidden Questions row first)
+    var tq=under.querySelector('.btn-group .to-q'), bg=tq?tq.parentNode:under.querySelector('.btn-group'), nb=document.createElement('button');
+    nb.className='btn'; nb.type='button'; nb.textContent='Notes'; nb.setAttribute('aria-expanded','false');
+    var toq=bg.querySelector('.to-q'); bg.insertBefore(nb, toq||null);
+    nb.addEventListener('click',function(){ notes.hidden=!notes.hidden; nb.setAttribute('aria-expanded',notes.hidden?'false':'true'); if(!notes.hidden) notes.scrollIntoView({block:'nearest'}); });
+    // where the choices go
+    var row=document.createElement('div'); row.className='tk-strip'; under.insertBefore(row, under.firstChild);
+    var wrap=document.createElement('div'); wrap.className='tk-pic'; svg.parentNode.insertBefore(wrap, svg); wrap.appendChild(svg);
+    var on=document.createElement('div'); on.className='tk-on '+(o.pin||'tr'); wrap.appendChild(on);
+    function fit(){
+      svg.style.maxHeight=''; wrap.style.maxWidth='';
+      if(window.innerWidth<=560) return;
+      var r=stage.getBoundingClientRect(), sv=svg.getBoundingClientRect(), rest=r.height-sv.height;
+      if(L==='c') rest=Math.max(0, left.getBoundingClientRect().height-sv.height)+24;
+      var mh=Math.max(260, Math.floor(window.innerHeight-(r.top+window.scrollY)-rest-12));
+      svg.style.maxHeight=mh+'px';
+      // the box round the picture is only as wide as the picture drawn, so anything laid on a corner stays on it
+      var vb=svg.viewBox && svg.viewBox.baseVal;
+      if(vb && vb.height) wrap.style.maxWidth=Math.floor(mh*vb.width/vb.height)+'px';
+    }
+    function layout(x){
+      L=x; root.classList.remove('lay-a','lay-b','lay-c'); root.classList.add('lay-'+x);
+      var hide=x==='b' && o.pin==='hide';
+      if(x==='c'){ strip.concat(pics).forEach(function(e){ side.appendChild(e); }); }
+      else{
+        strip.forEach(function(e){ row.appendChild(e); });
+        pics.forEach(function(e){ (x==='b' && !hide ? on : row).appendChild(e); });
+      }
+      pics.forEach(function(e){ e.style.display=hide?'none':''; });
+      if(lp) Array.prototype.forEach.call(lp.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-l')===x?'true':'false'); });
+      if(o.trial){ try{ var u=new URL(location.href); u.searchParams.set('layout',x); history.replaceState(null,'',u.href); }catch(e){} }
+      if(o.onLayout) o.onLayout(x);
+      fit();
+    }
+    var lp=null;
+    if(o.trial && head){
+      lp=document.createElement('div'); lp.className='tk-lay';
+      lp.innerHTML='<span id="tk-lay-lab">Layout</span><div class="seg pick fit" role="group" aria-labelledby="tk-lay-lab"><button type="button" data-l="a">A</button><button type="button" data-l="b">B</button><button type="button" data-l="c">C</button></div>';
+      head.appendChild(lp);
+      lp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) layout(b.getAttribute('data-l')); });
+    }
+    layout((location.search.match(/[?&]layout=([abc])\b/)||[])[1]||o.layout||'b');
+    window.addEventListener('resize',fit); window.addEventListener('load',fit); setTimeout(fit,0);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if(window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(fit); }).observe(under);
+    return {fit:fit, layout:function(){ return L; }};
+  }
+  // ---- end of teach kit ----
+
+  // teacher page: no workout frames this page, so there is no student version to link to. The measure mode is only ever framed.
+  if(!YM.MEAS) teachPage({svg:document.getElementById('ym-svg'), strip:['ym-setup'], q:null});
+})();
+</script><script id="choice-kit-js">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
+   A group of choices with one chosen gets a track round it (class pick); a .to-q button opens the questions from Explore. */
+(function(){
+  function on(b){ return b.getAttribute('aria-pressed')==='true' || b.classList.contains('is-on'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function mark(s){
+    if(!s.classList.contains('pick')){
+      var n=0; Array.prototype.forEach.call(s.children, function(b){ if(b.tagName==='BUTTON' && on(b)) n++; });
+      if(n===1) s.classList.add('pick');
+    }
+    if(s.classList.contains('pick') && !s.hasAttribute('data-fit')){
+      var d=getComputedStyle(s).display;
+      if(d!=='none'){ s.setAttribute('data-fit','1'); if(d.indexOf('flex')>=0) s.classList.add('fit'); }
+    }
+  }
+  each('.seg:not(.tabs):not(.mode):not(.apps)', function(s){
+    mark(s);
+    if(window.MutationObserver) new MutationObserver(function(){ mark(s); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-pressed','class']});
+  });
+  // Choice rows: wrap each .rowlab and the control after it in a .cgroup (label above, groups side by side).
+  // A group is hidden when everything in it is hidden, so pages that hide a row's label and control still work.
+  function shown(e){ return !e.hidden && e.style.display!=='none'; }
+  each('.cgrid:not(.kit)', function(g){
+    var kids=Array.prototype.slice.call(g.children), groups=[];
+    for(var i=0;i<kids.length;i++){
+      var w=document.createElement('div'); w.className='cgroup';
+      g.insertBefore(w, kids[i]); w.appendChild(kids[i]);
+      if(kids[i].classList.contains('rowlab') && kids[i+1]){ w.appendChild(kids[i+1]); i++; }
+      groups.push(w);
+    }
+    g.classList.add('kit'); if(groups.length===1) g.classList.add('one');
+    groups.forEach(function(w){
+      function sync(){ var any=false; Array.prototype.forEach.call(w.children, function(c){ if(shown(c)) any=true; }); w.hidden=!any; }
+      sync();
+      if(window.MutationObserver) Array.prototype.forEach.call(w.children, function(c){ new MutationObserver(sync).observe(c, {attributes:true, attributeFilter:['hidden','style']}); });
+    });
+  });
+  each('.to-q[data-mode]', function(b){
+    var seg=document.getElementById(b.getAttribute('data-mode')); if(!seg) return;
+    var bs=seg.querySelectorAll('button');
+    function sync(){ b.hidden=!on(bs[0]) || !seg.getClientRects().length; }   // hidden too when the page hides its mode switch (e.g. at a level with no questions)
+    b.addEventListener('click', function(){ bs[1].click(); bs[1].focus(); });
+    if(window.MutationObserver) new MutationObserver(sync).observe(seg, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    document.addEventListener('click', function(){ setTimeout(sync, 0); });
+    sync(); setTimeout(sync, 0);
+  });
+})();
+</script>
+<footer class="pw-licence" style="max-width:1400px;margin:32px auto 0;padding:8px 20px 24px;font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-faint,#6b6b6b)">&copy; 2026 Physics Workout by Alexander Robson &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="color:inherit;display:inline-block;padding:12px 0">CC BY-NC-SA 4.0</a>: share and adapt with credit, not for sale.<script>if(/[?&]embed\b/.test(location.search)||window.self!==window.top)document.currentScript.parentNode.hidden=true;</script></footer>
+</body>
+</html>
