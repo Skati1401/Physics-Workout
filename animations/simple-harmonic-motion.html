@@ -350,7 +350,7 @@
         </div>
         <div class="cgrid" id="sh-ggrid">
           <span class="rowlab" id="sh-glab">Graph</span>
-          <div class="seg" id="sh-graph"><button type="button" data-v="xva" aria-pressed="true">x, v and a against t</button><button type="button" data-v="et" aria-pressed="false">Energy against t</button><button type="button" data-v="ex" aria-pressed="false">Energy against x</button><button type="button" data-v="ax" aria-pressed="false">a and v against x</button></div>
+          <div class="seg" id="sh-graph"><button type="button" data-v="xva" aria-pressed="true">x, v and a against t</button><button type="button" data-v="et" aria-pressed="false">Energy against t</button><button type="button" data-v="ex" aria-pressed="false">Energy against x</button><button type="button" data-v="ax" aria-pressed="false">a and v against x</button><button type="button" data-v="xvae" aria-pressed="false" aria-label="x, v, a, kinetic energy and potential energy against t">Motion and energy against t</button></div>
         </div>
         <div class="sliders" id="sh-sliders">
           <div><label class="lab" for="sh-m"><span id="sh-ml">Mass, m</span><output id="sh-mo"></output></label><input type="range" id="sh-m" min="100" max="300" step="50" value="200"></div>
@@ -1030,6 +1030,22 @@ function expKey(x, y, upLabel, downLabel){
     });
     return g;
   }
+  // TODO 9v: x, v, a, E_k and E_p against t, stacked on one time axis and drawn as it moves (the idea of the mass-on-a-spring GIF
+  //   on the 5.3 Oscillations deck, slide 55). E_k and E_p share one scale, so their peaks can be compared; with damping both shrink.
+  function graphXVAE(o,tt){
+    var gap=18, p0=pageOf(o,tt)*o.W, p1=p0+o.W, tn=Math.min(tt,p1), s=stt(o,tt), hS=(GA.h-4*gap)/5, g='', ME=nice4(1.08*o.E0*1000);
+    [{k:'x',f:o.xf,M:nice(1.12*o.A*o.xf),col:'var(--xc)',title:'displacement x / '+o.xn},
+     {k:'v',f:1,M:nice(1.12*o.vS),col:'var(--vc)',title:'velocity v / m s⁻¹'},
+     {k:'a',f:1,M:nice(1.12*o.aS),col:'var(--ac)',title:'acceleration a / m s⁻²'},
+     {k:'Ek',f:1000,M:ME,e:1,col:'var(--vc)',title:'kinetic energy '+sb('E','k',' / mJ')},
+     {k:'Ep',f:1000,M:ME,e:1,col:'var(--xc)',title:'potential energy '+sb('E','p',' / mJ')}].forEach(function(q,i){
+      var F={x:GA.x,y:GA.y+i*(hS+gap),w:GA.w,h:hS}, a=q.e?{x0:p0,x1:p1,xs:o.ts,y0:0,y1:q.M,ys:q.M/2}:{x0:p0,x1:p1,xs:o.ts,y0:-q.M,y1:q.M,ys:q.M/2}, fn=function(u){ return stt(o,u)[q.k]*q.f; };
+      g+=frameG(F,a,{title:q.title,tcol:q.col,xnum:i===4,xl:i===4?'time t / s':'',yskip:q.e?1:2});
+      if(!exp()) g+=trace(F,a,fn,p0,p1,q.col,1.4,FAINT);
+      g+=trace(F,a,fn,p0,tn,q.col,2.6)+nowLine(F,a,tn)+dot(F,a,tn,s[q.k]*q.f,q.col);
+    });
+    return g;
+  }
   function keyRow(x,y,items){ var g=''; items.forEach(function(it){ g+=ln(x,y-4,x+18,y-4,it[1],it[2]||2.6,it[3]||'')+txt(x+23,y,it[0],{fs:12,c:'var(--ink)'}); x+=it[4]; }); return g; }
   function eKey(F){ return keyRow(F.x,F.y-8,[[sb('E','k',' kinetic'),'var(--vc)',2.6,'',TALL?92:104],[sb('E','p',' potential'),'var(--xc)',2.6,'',TALL?106:118],['total','var(--ink)',2.6,'',70]]); }
   // kinetic, potential and total energy against time
@@ -1085,7 +1101,7 @@ function expKey(x, y, upLabel, downLabel){
   function clock(tt){ return tt.toFixed(2)+' s'; }
   function drawExplore(){
     var o=cur(), s=stt(o,t), gv=graphSeg.value();
-    live.innerHTML=tr(SOX,0,scene(o,s,{arrows:!circ(),circle:circ(),t:t,lab:massLab(o),grab:!running}))+(gv==='et'?graphET(o,t):gv==='ex'?graphEX(o,t):gv==='ax'?graphAX(o,t):graphXVA(o,t));
+    live.innerHTML=tr(SOX,0,scene(o,s,{arrows:!circ(),circle:circ(),t:t,lab:massLab(o),grab:!running}))+(gv==='et'?graphET(o,t):gv==='ex'?graphEX(o,t):gv==='ax'?graphAX(o,t):gv==='xvae'?graphXVAE(o,t):graphXVA(o,t));
   }
   function drawExp(){
     var o=cur(), tt=E.run?E.run.t:0, s=stt(o,tt), n=E.run?Math.min(NOSC,Math.floor(tt/o.T+1e-6)):0, R=E.rd[sysSeg.value()][+loadSeg.value()||0];
@@ -1171,6 +1187,7 @@ function expKey(x, y, upLabel, downLabel){
     // Explore
     An=Math.sqrt(2*s.E/(o.m*o.w0*o.w0)); vn=An*o.w0; rest=s.E<1e-4*o.E0;
     if(gv==='et' || gv==='ex') st=stat('Period T', o.zeta<1?sig(o.T,3)+' s':'none')+stat('Time t', clock(t))+stat('Total energy', fx(s.E*1000,o.E0*1000)+' mJ', true)+stat('Kinetic E<sub>k</sub>', fx(s.Ek*1000,o.E0*1000)+' mJ')+stat('Potential E<sub>p</sub>', fx(s.Ep*1000,o.E0*1000)+' mJ')+stat('Displacement x', fx(s.x*o.xf,o.A*o.xf)+' '+o.xn);
+    else if(gv==='xvae') st=stat('Period T', o.zeta<1?sig(o.T,3)+' s':'none', true)+stat('Displacement x', fx(s.x*o.xf,o.A*o.xf)+' '+o.xn)+stat('Velocity v', fx(s.v,o.vm)+' m s⁻¹')+stat('Acceleration a', fx(s.a,o.am)+' m s⁻²')+stat('Kinetic E<sub>k</sub>', fx(s.Ek*1000,o.E0*1000)+' mJ')+stat('Potential E<sub>p</sub>', fx(s.Ep*1000,o.E0*1000)+' mJ');
     else st=stat('Period T', o.zeta<1?sig(o.T,3)+' s':'none', true)+stat('Time t', clock(t))+stat('ω', sig(o.w0,3)+' rad s⁻¹')+stat('Displacement x', fx(s.x*o.xf,o.A*o.xf)+' '+o.xn)+stat('Velocity v', fx(s.v,o.vm)+' m s⁻¹')+stat('Acceleration a', fx(s.a,o.am)+' m s⁻²');
     var body=o.sys==='spring'?'mass':'bob', damp=o.zeta>0, dz=' Work is done against resistive forces, so energy is dissipated to the surroundings.';
     if(dragX!==null) note='Let go to release the '+body+' from rest.';
@@ -1515,7 +1532,7 @@ function expKey(x, y, upLabel, downLabel){
 
   watchEquals($('#sh-eq1')); watchEquals($('#sh-eq2')); watchEquals($('#sh-eq3'));
   (function(){ var sm=(location.search.match(/[?&]sys=(pend|moon)\b/)||[])[1]; if(sm) sysSeg.pick(sm); })();
-  (function(){ var gm=(location.search.match(/[?&]graph=(xva|et|ex|ax)\b/)||[])[1]; if(gm) graphSeg.pick(gm); })();
+  (function(){ var gm=(location.search.match(/[?&]graph=(xvae|xva|et|ex|ax)\b/)||[])[1]; if(gm) graphSeg.pick(gm); })();
   if(/[?&]circle\b/.test(location.search)) circBtn.setAttribute('aria-pressed','true');
   setSliders(); setLoadLabels();
   // ---------- teacher page (not in a workout frame): the teach kit ----------
