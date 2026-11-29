@@ -52,7 +52,7 @@ LEVELS = {
             ('graphs', 'Graphs', 'Displacement, Velocity and Acceleration', '<b>146</b><b>147</b>', False),
             ('equations', 'SHM Equations', 'The SHM Equations', '<b>144</b>', False),
             ('springs', 'Springs and Pendulums', 'Springs and Pendulums', '<b>145</b>', False),
-            ('cp', 'resonance-practical.html', 'CP16 Practical &rarr;', 'Core practical 16: an unknown mass from resonant frequencies'),
+            ('cp', 'resonance-practical.html', 'CP16 Practical &rarr;', 'Core practical 16: an unknown mass from the oscillations of known masses'),
             ('energy', 'Energy', 'Energy in SHM', '<b>150</b>', False),
             ('exam', 'Exam', 'Exam Questions', '<b>143</b><b>144</b><b>145</b><b>147</b><b>150</b>', False),
             ('sumup', 'Sum Up', 'Sum Up', '<b>143&ndash;147</b><b>150</b>', False),

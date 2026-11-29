@@ -171,6 +171,7 @@
   .gfb.ok{color:var(--good);font-weight:600;} .gfb.no{color:var(--bad);font-weight:600;}
   .seg button sub,.stat sub{font-size:.75em;}
   .cgrid>[hidden]{display:none!important;}
+  .meas-off{display:none !important;}   /* ?show=measure (CP16 Do Experiment) */
 
   /* inside a workout tab (?embed): no page heading, no outer margins */
   .embed body{background:transparent;}
@@ -338,6 +339,7 @@
       <div class="under">
         <div class="btn-group">
           <button class="btn btn-primary" id="sh-play" type="button">&#9654; Play</button>
+          <button class="btn" id="sh-mgo" type="button" hidden>&#9201; Time 10 oscillations</button>
           <button class="btn" id="sh-reset" type="button">&#8634; Reset</button>
           <button class="btn" id="sh-slow" type="button" aria-pressed="false">Slow motion</button>
           <button class="btn" id="sh-circ" type="button" aria-pressed="false" title="A point going round a circle at ω, whose shadow is the motion (in place of the arrows)">Reference circle</button>
@@ -758,6 +760,20 @@ function expKey(x, y, upLabel, downLabel){
   var GMOON=1.62, PAGES=8, NOSC=10;
   var S={spring:{m:200,k:20,A:30}, pend:{m:100,l:1,A:8}};        // what the sliders hold: g, N m⁻¹, mm; g, m, cm
   var EXPV={spring:[100,150,200,250,300], pend:[0.40,0.55,0.70,0.85,1.00]};
+  // ---- measure mode (?show=measure): the "Do Experiment" tab of the CP16 practical page frames this page with ?embed&show=measure
+  // (TODO 5ag, 29 Nov 2026: CP16 by the timing method of Pearson's CP16 sheet and the mark schemes). The student chooses a mass, pulls it
+  // down a little and lets go, lets the oscillations settle, then times 10 oscillations: the stopwatch starts as the pointer passes the
+  // marker at the equilibrium position going down, and stops after 10 complete oscillations. They read the stopwatch close-up and time it
+  // twice. Nothing is recorded or worked out for them (no graph, table, readings or working). The readings are fixed: the first timing of
+  // each mass gives MEAS_T[i][0], the second MEAS_T[i][1], then they alternate. The practical page's content.js (tools/practical-gen/
+  // practicals/resonance-practical/, the page resonance-practical.html) checks against the same numbers: MEAS_M, MEAS_T and MEAS_TX must
+  // match CP_M, CP_T and CP_TX there; they are also listed in tools/CORE-PRACTICALS.md, "Measure modes".
+  // k = 20 N m⁻¹ (as Experiment), the mass includes the 50 g hanger; true 10T: 4.443, 5.441, 6.283, 7.025, 7.695 s and, for X (230 g), 6.738 s.
+  var MEAS=/[?&]show=measure\b/.test(location.search), MEAS_K=20, MEAS_ZETA=0.004;
+  var MEAS_M=[100,150,200,250,300];                                           // the known masses, g
+  var MEAS_T=[[4.41,4.47],[5.47,5.41],[6.25,6.31],[7.06,7.00],[7.67,7.73]];   // the two timings of 10 oscillations for each, s
+  var MEAS_TX=[6.71,6.77], MASS_X=230;                                        // mass X: its two timings, s, and its mass, g (never shown)
+  var M={osc:false, run:null, n:[0,0,0,0,0,0], show:null};   // osc: oscillating; run: the timing ({t0, t1, rd}); n: timings done per mass; show: the stopwatch's last reading
 
   var svg=$('#sh-svg'), playBtn=$('#sh-play'), slowBtn=$('#sh-slow'), expBtn=$('#sh-exp'), newBtn=$('#sh-new'), ansIn=$('#sh-ans');
   var mIn=$('#sh-m'), kIn=$('#sh-k'), lIn=$('#sh-l'), aIn=$('#sh-a');
@@ -825,6 +841,7 @@ function expKey(x, y, upLabel, downLabel){
   function cur(){
     if(predict()) return Q.sys;
     var i=+loadSeg.value()||0;
+    if(MEAS) return mkSys({sys:'spring', m:(i<5?MEAS_M[i]:MASS_X)/1000, k:MEAS_K, A:S.spring.A/1000, zeta:MEAS_ZETA, start:startSeg.value()});
     if(exp()) return pend() ? mkSys({sys:'pend', m:0.1, l:EXPV.pend[i], A:0.06, g:moon()?GMOON:gE()}) : mkSys({sys:'spring', m:EXPV.spring[i]/1000, k:20, A:0.03});
     return pend() ? mkSys({sys:'pend', m:S.pend.m/1000, l:S.pend.l, A:S.pend.A/100, g:moon()?GMOON:gE(), zeta:ZETA[dampSeg.value()], start:startSeg.value()})
       : mkSys({sys:'spring', m:S.spring.m/1000, k:S.spring.k, A:S.spring.A/1000, zeta:ZETA[dampSeg.value()], start:startSeg.value()});
@@ -839,7 +856,7 @@ function expKey(x, y, upLabel, downLabel){
   var LY, TALL, SOX, GA, QT, QG, GAP=24;
   var CCX=276, SPX=150, SPY=40, L0=40, HANG=46, BY=326, RX=206, RY0=100, SC=0.8, PV=30, PS=240;
   function layout(){
-    var pr=predict(), v=sizeView(svg,{VW:860,VH:350},{VW:430,VH:pr?948:724}); LY=v; TALL=v.VW===430;
+    var pr=predict(), v=MEAS ? sizeView(svg,{VW:620,VH:350},{VW:430,VH:600}) : sizeView(svg,{VW:860,VH:350},{VW:430,VH:pr?948:724}); LY=v; TALL=v.VW===430;
     SOX=TALL?55:0;
     GA = TALL ? {x:56,y:372,w:354,h:300} : {x:372,y:24,w:474,h:280};
     QT = TALL ? {x:14,y:368,n:54} : {x:326,y:30,n:27};
@@ -866,6 +883,13 @@ function expKey(x, y, upLabel, downLabel){
     for(i=0;i<n1;i++){ g+=disc(yy,8,34); yy-=8.6; }
     for(i=0;i<n5;i++){ g+=disc(yy,5,34); yy-=5.6; }
     return g;
+  }
+  // mass X (measure mode): the hanger with a brass block marked X, the same height as a load
+  function loadX(yb){
+    var g='', ys=yb-HANG;
+    g+='<path d="M'+f1(SPX)+','+f1(ys+1)+' a3.2,3.2 0 1 1 -3.2,4.4" stroke="var(--steel-sh)" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    g+=tube(SPX,ys+7,SPX,ys+12,3,'var(--steel-sh)','var(--steel-hi)')+rect(SPX-17,ys+12,34,HANG-12,'var(--brass)',' rx="3" stroke="var(--case-s,#3f4a5e)" stroke-width="0.8"')+rect(SPX-14,ys+14,28,3,'var(--brass-hi)',' rx="1.5" opacity=".7"');
+    return g+txt(SPX,yb-9,'X',{a:'middle',fs:15,w:700,c:'#2a2a2a'});
   }
   function ruleStand(){
     var g='', r, y, big;
@@ -922,10 +946,11 @@ function expKey(x, y, upLabel, downLabel){
     var g='', rc, ye=eqY(o), yb=ye-SC*s.x*1000, ys=yb-HANG, cols=[[244,'x','var(--xc)',SC*s.x*1000],[268,'v','var(--vc)',34*s.v/o.vS],[300,'a, F','var(--ac)',34*s.a/o.aS]];
     g+=stand(18,31,SPX-16);
     g+=box(SPX-15,25,30,12,4,-3,'var(--steel-sh)')+rect(SPX-2,37,4,5,'var(--steel-sh)');
-    g+=ln(128,ye,318,ye,'var(--ink-faint)',1.2,' stroke-dasharray="5 4"');
-    g+=spring(SPX,SPY,ys+2)+'<g'+(q.grab?' class="grab"':'')+'>'+load(yb,Math.round(o.m*1000))+'</g>';
+    g+=ln(128,ye,q.marker?RX:318,ye,'var(--ink-faint)',1.2,' stroke-dasharray="5 4"');
+    g+=spring(SPX,SPY,ys+2)+'<g'+(q.grab?' class="grab"':'')+'>'+(q.X?loadX(yb):load(yb,Math.round(o.m*1000)))+'</g>';
     g+=ruleStand();
     g+=ln(SPX+19,yb-2,RX+2,yb-2,'var(--accent)',2)+pg([[RX+6,yb-2],[RX-2,yb-6],[RX-2,yb+2]],'var(--accent)');
+    if(q.marker) g+=pg([[RX+18,ye-2],[RX+28,ye-8],[RX+28,ye+4]],'var(--hot)')+rect(RX+28,ye-4,12,4,'var(--hot)',' rx="1"')+txt(RX+46,ye+2,'marker',{fs:12,c:'var(--ink)',w:600})+txt(RX+46,ye+16,'(fiducial)',{fs:11});
     if(q.arrows){ cols.forEach(function(c){ g+=txt(c[0],ye-46,c[1],{a:'middle',fs:13,w:700,c:c[2]})+vec(c[0],ye,0,-1,Math.max(-40,Math.min(40,c[3])),c[2]); }); }
     if(q.circle){ rc=refCircle(o,q.t,CCX,ye,SC*o.A*1000,true);
       if(rc) g+=ln(rc.pt[0],rc.pt[1],RX+18,rc.pt[1],'var(--xc)',1.3,' stroke-dasharray="3 3"')+rc.back+rc.front+circleWords(o,CCX+6,ye-rc.R-(ib()&&!o.zeta?38:o.zeta?28:12),'middle');
@@ -1067,6 +1092,22 @@ function expKey(x, y, upLabel, downLabel){
     live.innerHTML=tr(SOX,0,scene(o,s,{lab:massLab(o),watch:E.run?clock(tt):R?clock(R.t10):clock(0),count:E.run?(n<NOSC?'oscillation '+(n+1)+' of '+NOSC:NOSC+' oscillations'):R?NOSC+' oscillations':'stopwatch'}))+graphT2();
   }
 
+  // ---- measure mode: the picture, and the stopwatch drawn large where the graph was
+  function measDisp(){ var o, tt; if(!M.run) return M.show!=null ? M.show.toFixed(2) : '0.00';
+    if(t<M.run.t0) return '0.00'; if(t>=M.run.t1) return M.run.rd.toFixed(2);
+    o=cur(); return ((t-M.run.t0)*M.run.rd/(NOSC*o.T)).toFixed(2); }
+  function measCount(){ var o=cur(); if(!M.run) return M.show!=null ? NOSC+' oscillations timed' : 'not started';
+    if(t<M.run.t0) return 'starts at the marker…'; return t>=M.run.t1 ? NOSC+' oscillations timed' : 'oscillation '+Math.min(NOSC,Math.floor((t-M.run.t0)/o.T)+1)+' of '+NOSC; }
+  function drawMeas(){
+    var o=cur(), s=M.osc ? stt(o,t) : {x:0}, i=+loadSeg.value()||0, cx=TALL?215:480, cy=TALL?400:78, g='';
+    g+=tr(SOX,0,scene(o,s,{lab:i<5?MEAS_M[i]+' g':'mass X', X:i===5, marker:true, grab:!M.run}));
+    g+=txt(cx,cy-30,'Stopwatch (close-up)',{a:'middle',fs:13,c:'var(--ink)',w:600});
+    g+=stopwatch(cx-101,cy,measDisp(),2.6);
+    g+=txt(cx,cy+142,measCount(),{a:'middle',fs:13,c:'var(--ink)'});
+    g+=txt(cx,cy+162,'reads to 0.01 s',{a:'middle',fs:11.5});
+    live.innerHTML=g;
+  }
+
   // ---- readings, working, note
   function unitsX(o,x,n){ return sig(x*o.xf,n||3)+' '+o.xn; }
   function fx(v,M){ var dp=Math.max(0,2-Math.floor(Math.log10(M)+1e-9)); return sn(v,dp); }   // to the decimal place that gives the largest value 3 significant figures
@@ -1085,6 +1126,19 @@ function expKey(x, y, upLabel, downLabel){
     var o=cur(), pr=predict(), ex=exp(), s=stt(o,t), st='', note='', gv=graphSeg.value(), An, vn, rest, ph, e2='', e3='', e4='', k=o.sys;
     $('#sh-mo').textContent=S[pend()?'pend':'spring'].m+' g'; $('#sh-ko').textContent=S.spring.k+' N m⁻¹'; $('#sh-lo').textContent=S.pend.l.toFixed(2)+' m';
     $('#sh-ao').textContent=pend() ? S.pend.A+' cm' : S.spring.A+' mm';
+    if(MEAS){
+      var mo=cur(), settled=M.osc && t>=3*mo.T;
+      if(M.run && t<M.run.t1) note = t<M.run.t0 ? 'The stopwatch starts as the pointer passes the marker, going down.' : 'Timing: count the oscillations each time the pointer passes the marker going down. The mass moves fastest there, so it is easiest to judge.';
+      else if(M.run) note='Read the stopwatch and write the time for '+NOSC+' oscillations in the table. Then time '+NOSC+' oscillations again (a repeat), or choose the next mass.';
+      else if(!M.osc) note='Choose a mass, then press <b>Pull down and let go</b> (or drag the mass down a little and let go). Use a small displacement.';
+      else if(!settled) note='Let the oscillations settle before you start timing.';
+      else note='Press <b>Time '+NOSC+' oscillations</b>. The stopwatch starts as the pointer passes the marker at the equilibrium position.';
+      if(M.warn && !M.run && !settled && M.osc) note='Not yet: let the oscillations settle first, and start timing after a few oscillations.';
+      playBtn.innerHTML = M.osc ? '&#9632; Stop the mass' : '&#8595; Pull down and let go'; playBtn.disabled=!!M.run && t<M.run.t1;
+      $('#sh-mgo').disabled=!M.osc || (!!M.run && t<M.run.t1);
+      if(note!==lastNote){ $('#sh-note').innerHTML=FR(note); lastNote=note; }
+      return;
+    }
     if(pr){
       st=stat('Question', String(Q.n))+stat('Right first time', Q.right+' of '+Q.tried, true);
       if(Q.phase==='ask') note='<b>Question '+Q.n+'.</b> '+qText()+' Then press <b>Go</b>.';
@@ -1325,7 +1379,7 @@ function expKey(x, y, upLabel, downLabel){
 
   function draw(){
     layout();
-    if(predict()) drawPredict(); else if(exp()) drawExp(); else drawExplore();
+    if(MEAS) drawMeas(); else if(predict()) drawPredict(); else if(exp()) drawExp(); else drawExplore();
     if(!predict() && picksHtml!==''){ picksG.innerHTML=''; picksHtml=''; }
     readings();
   }
@@ -1333,7 +1387,10 @@ function expKey(x, y, upLabel, downLabel){
   // ---- motion
   function frame(now){
     var real=Math.min(0.05,(now-last)/1000), dt, o; last=now; dt=real*(slowOn() && !exp() ? 0.3 : 1);
-    if(predict()){ if(Q.phase==='run') qStep(dt); }
+    if(MEAS){ if(running){ o=cur(); t+=real;
+        if(M.run && !M.run.done && t>=M.run.t1){ M.run.done=true; M.show=M.run.rd; M.n[+loadSeg.value()||0]++; lastNote=''; }
+        if(Math.exp(-o.b*t)*o.A<0.0004 && !(M.run && t<M.run.t1)){ running=false; M.osc=false; M.run=null; lastNote=''; } } }
+    else if(predict()){ if(Q.phase==='run') qStep(dt); }
     else if(exp()){ if(E.run) expStep(real); }
     else if(running){ o=cur(); t+=dt;
       if(t>=o.W*PAGES){ t=o.W*PAGES; running=false; ended=true; lastNote=''; }
@@ -1356,7 +1413,7 @@ function expKey(x, y, upLabel, downLabel){
     t10=+(Math.round((NOSC*o.T+expErr(i*3+(pend()?2:1))*0.02)/0.01)*0.01).toFixed(2);     // a stopwatch read to 0.01 s, with a small fixed pattern of timing error
     E.rd[sysSeg.value()][i]={t10:t10, T:t10/NOSC, T2:(t10/NOSC)*(t10/NOSC)}; E.run=null; E.last=i; lastNote='';
   }
-  function loadChanged(){ E.run=null; stop(); E.last=null; lastNote=''; draw(); }
+  function loadChanged(){ E.run=null; stop(); E.last=null; if(MEAS){ M.osc=false; M.run=null; M.show=null; M.warn=false; t=0; } lastNote=''; draw(); }
 
   // ---- drag the mass or the bob away from its equilibrium position and let go
   (function(){
@@ -1366,11 +1423,11 @@ function expKey(x, y, upLabel, downLabel){
       v=Math.round(v/st)*st; if(Math.abs(v)<lo) v=(v<0 || (v===0 && startSeg.value()==='neg') ? -lo : lo); v=Math.max(-hi,Math.min(hi,v));
       S[key].A=Math.abs(v); aIn.value=String(Math.abs(v)); startSeg.pick(v<0?'neg':'pos'); dragX=v; t=0; lastNote=''; draw(); }
     svgDrag(svg, {
-      ok:function(){ return !predict() && !exp(); },
+      ok:function(){ return MEAS ? !(M.run && t<M.run.t1) : !predict() && !exp(); },
       hit:function(q){ var o=cur(), s=stt(o,t), x=q.x-SOX, bx, by;
         if(o.sys==='spring'){ by=eqY(o)-SC*s.x*1000; if(Math.abs(x-SPX)<=26 && q.y>=by-HANG-4 && q.y<=by+10){ off=q.y-by; return true; } return false; }
         bx=SPX+o.l*PS*Math.sin(s.x/o.l); by=PV+o.l*PS*Math.cos(s.x/o.l); if(Math.hypot(x-bx,q.y-by)<=bobR(o)+12){ off=q.x-SOX-bx; return true; } return false; },
-      start:function(q){ stop(); ended=false; jumpSeg.pick(null); mv(q); },
+      start:function(q){ stop(); ended=false; jumpSeg.pick(null); if(MEAS){ M.osc=true; M.run=null; M.warn=false; } mv(q); },
       move:mv,
       end:function(){ dragX=null; running=true; lastNote=''; loop(); }
     });
@@ -1424,6 +1481,9 @@ function expKey(x, y, upLabel, downLabel){
 
   playBtn.addEventListener('click', function(){
     var R, n;
+    if(MEAS){ stop(); M.run=null; M.warn=false; t=0; lastNote='';
+      if(M.osc){ M.osc=false; draw(); return; }
+      S.spring.A=20; startSeg.pick('neg'); M.osc=true; running=true; loop(); return; }
     if(predict()){ go(); return; }
     if(exp()){ if(E.run) return; R=E.rd[sysSeg.value()][+loadSeg.value()||0]; if(R){ n=nextLoad(); if(n<0) return; loadSeg.pick(String(n)); } startTiming(); return; }
     if(running){ stop(); lastNote=''; draw(); return; }
@@ -1431,6 +1491,15 @@ function expKey(x, y, upLabel, downLabel){
     jumpSeg.pick(null); running=true; lastNote=''; loop();
   });
   newBtn.addEventListener('click', deal);
+  // measure mode: time 10 oscillations, from the next time the pointer passes the marker going down
+  $('#sh-mgo').addEventListener('click', function(){
+    var o=cur(), i=+loadSeg.value()||0, tt, h, x0, x1;
+    if(!MEAS || !M.osc || (M.run && t<M.run.t1)) return;
+    if(t<3*o.T){ M.warn=true; lastNote=''; draw(); return; }
+    h=o.T/400; tt=t; x0=stt(o,tt).x;
+    while(true){ x1=stt(o,tt+h).x; if(x0>0 && x1<=0) break; x0=x1; tt+=h; }
+    M.run={t0:tt+h, t1:tt+h+NOSC*o.T, rd:(i<5?MEAS_T[i]:MEAS_TX)[M.n[i]%2], done:false}; M.warn=false; M.show=null; lastNote=''; draw();
+  });
   slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!slowOn())); });
   expBtn.addEventListener('click', function(){ expBtn.setAttribute('aria-pressed', String(!exp())); setExp(); });
   $('#sh-reset').addEventListener('click', function(){
@@ -1578,11 +1647,21 @@ function expKey(x, y, upLabel, downLabel){
     return {fit:fit, layout:function(){ return L; }};
   }
   // ---- end of teach kit ----
-  if(!/[?&]embed\b/.test(location.search) && window.self===window.top){
+  if(!MEAS && !/[?&]embed\b/.test(location.search) && window.self===window.top){
     document.querySelector('.page-head').appendChild($('#sh-level')); $('#sh-tab').parentNode.hidden=true;   // the level switch goes on the title line
     teachPage({svg:svg, mode:'sh-tab', strip:['sh-grid'], q:null});   // no workout frames this page yet
   }
-  if(/[?&]show=predict\b/.test(location.search)){ tabSeg.pick('predict'); setTab(); }
+  if(MEAS){
+    levelSeg.pick('ial'); sysSeg.pick('spring'); S.spring.A=20; startSeg.pick('neg');
+    ['.toprow','#sh-ylab','#sh-sys','#sh-slab','#sh-start','#sh-dlab','#sh-damp','#sh-jlab','#sh-jump','#sh-glab','#sh-graph','#sh-slow','#sh-circ','#sh-exp','#sh-clear','#sh-new','#sh-reset','.to-q','#sh-sliders','#sh-stats','#sh-tablewrap','#sh-working','#sh-guess'].forEach(function(q){ var e=$(q); if(e) e.classList.add('meas-off'); });
+    var lb=$('#sh-load'), bx=document.createElement('button'); bx.type='button'; bx.dataset.v='5'; bx.setAttribute('aria-pressed','false'); lb.appendChild(bx);
+    Array.prototype.forEach.call(lb.querySelectorAll('button'), function(b,i){ b.textContent=i<5?MEAS_M[i]+' g':'Mass X'; });
+    $('#sh-llab').hidden=lb.hidden=false; $('#sh-llab').textContent='Mass on the spring'; $('#sh-mgo').hidden=false;
+    svg.setAttribute('aria-label','A mass hangs on a spring from a clamp on a stand, beside a rule with a marker at the equilibrium position. Beside the apparatus is a close-up of the stopwatch, for you to read.');
+    document.documentElement.classList.add('measure');
+    draw();
+  }
+  else if(/[?&]show=predict\b/.test(location.search)){ tabSeg.pick('predict'); setTab(); }
   else if(/[?&]show=exp\b/.test(location.search)){ expBtn.setAttribute('aria-pressed','true'); setExp(); }
   else { setRows(); draw(); }
   // redraw when the picture changes between its wide and its tall shape
