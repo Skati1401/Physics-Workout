@@ -146,6 +146,44 @@
   .embed .view{max-height:460px;}
   .view.tall{max-height:none;}
   @media (max-height:700px) and (min-width:861px){ .side{gap:7px;} .side .seg button{min-height:34px;padding-block:4px;} .note{font-size:13.5px;line-height:1.4;padding:7px 10px;min-height:132px;} .side .lab{margin-bottom:3px;} }
+
+  /* Questions (TODO 9h, Opus half): predict (an option or a click on the picture), Check runs it, then why */
+  .qcard{display:flex;flex-direction:column;gap:10px;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .qprompt{font-size:14.5px;line-height:1.5;color:var(--ink);}
+  .qprompt b{color:var(--topic);}
+  .qsub{font-size:13px;color:var(--ink-soft);}
+  .qdata{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 14px;font:13px var(--font-mono);padding:6px 10px;border:1px solid var(--panel-border);border-radius:8px;background:var(--bg);}
+  .qverdict{padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;color:var(--ink);}
+  .qverdict.ok{background:var(--good-soft);border-left:3px solid var(--good);}
+  .qverdict.no{background:var(--bad-soft);border-left:3px solid var(--bad);}
+  .qverdict .model{display:block;margin-top:6px;color:var(--ink-soft);}
+  .qverdict ul{margin:6px 0 0;padding-left:18px;color:var(--ink-soft);}
+  .qverdict .eq{margin-top:8px;}
+  .qchips,.qopts{display:flex;flex-direction:column;gap:5px;}
+  .qchips button,.qopts button{text-align:left;font:13.5px var(--font-body);line-height:1.38;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qchips button[aria-pressed="true"],.qopts button[aria-pressed="true"]{border-color:var(--topic);background:var(--topic-soft);font-weight:600;}
+  .qchips button.is-right,.qopts button.is-right{border-color:var(--good);background:var(--good-soft);}
+  .qchips button.is-wrong,.qopts button.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .qchips button.is-missed{border-style:dashed;border-color:var(--good);}
+  .qchips button:disabled,.qopts button:disabled{cursor:default;color:var(--ink);}
+  .qchips button .tag{display:block;font:600 11.5px var(--font-mono);margin-top:2px;}
+  .qchips button.is-right .tag{color:var(--good);} .qchips button.is-wrong .tag{color:var(--bad);} .qchips button.is-missed .tag{color:var(--good);}
+  .qnum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .qnum input{font:600 15px var(--font-mono);width:11em;min-height:42px;padding:6px 10px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);}
+  .qnum span{font:600 14px var(--font-mono);}
+  .qsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px;}
+  .qsum b{font-family:var(--font-mono);}
+  .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+  .qp-t{cursor:pointer;} .qp-t:focus{outline:none;} .qp-t:focus-visible .qp-ring{stroke:#ffd34d;stroke-width:3;stroke-dasharray:none;}
+  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button{min-height:34px;padding-block:4px;font-size:13px;} .qcard{gap:8px;} }
+  @media (prefers-reduced-motion: no-preference){
+    .qhead .score.pop{animation:fspop .25s ease-out;}
+    @keyframes fspop{50%{transform:scale(1.08);}}
+    .qverdict{animation:fsin .25s ease-out;}
+    @keyframes fsin{from{opacity:0;}}
+  }
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -273,7 +311,7 @@
   </header>
   <section class="card stage">
     <div>
-      <svg class="view" id="fs-view" viewBox="0 0 860 350" role="img" aria-label=""><g id="fs-static"></g><g id="fs-dyn"></g></svg>
+      <svg class="view" id="fs-view" viewBox="0 0 860 350" role="img" aria-label=""><g id="fs-static"></g><g id="fs-dyn"></g><g id="fs-qp"></g></svg>
       <div class="under">
         <div class="btn-group">
           <button class="btn btn-primary" id="fs-go" type="button">&#9654; Play</button>
@@ -281,6 +319,7 @@
           <button class="btn" id="fs-slow" type="button" aria-pressed="false">Slow motion</button>
           <button class="btn" id="fs-squeeze" type="button" hidden>Squeeze the star</button>
           <button class="btn" id="fs-stretch" type="button" hidden>Stretch the star</button>
+          <button class="btn to-q" type="button" data-mode="fs-mode" hidden>Try the questions &rarr;</button>
         </div>
         <div class="sliders" id="fs-sliders">
           <div><label class="lab" for="fs-t"><span>Temperature</span><output id="fs-t-out"></output></label><input type="range" id="fs-t" min="0" max="100" step="1" value="27"></div>
@@ -289,6 +328,12 @@
       </div>
     </div>
     <div class="side">
+      <div class="seg tabs mode" id="fs-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qcard" id="fs-q" hidden>
+        <div class="qhead"><span id="fs-q-round"></span><span class="score" id="fs-q-score"></span></div>
+        <div id="fs-q-body"></div>
+        <div class="qbtns"><button class="btn btn-primary" id="fs-q-check" type="button">Check</button><button class="btn" id="fs-q-next" type="button">Next &rarr;</button></div>
+      </div>
       <div id="fs-view-wrap">
         <div class="lab">Picture</div>
         <div class="seg" id="fs-viewseg" role="group" aria-label="Picture"><button type="button" data-v="box" aria-pressed="true">Nuclei in a hot gas</button><button type="button" data-v="star" aria-pressed="false">A star</button></div>
@@ -337,7 +382,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // (2) A star: one equation for the core temperature (net energy loss makes the core contract and heat up; fusion
   //     faster than the loss makes it expand and cool), with the same gas shown as a sample of the core.
   // The numbers that are made up (the fraction of collisions that fuse, the pace of the star's life) are listed in
-  // tools/PAGE-NOTES.md. No past-paper question is used on this page yet: the Questions are the Opus half.
+  // tools/PAGE-NOTES.md. The Questions (Opus half, 29 Nov 2026) are at the end; the papers they model are listed there.
   //
   // This page is the one copy of this animation. With ?embed it drops its heading so a workout tab
   // can show it in a frame, and it tells that page its height.
@@ -508,7 +553,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function ib(){ return lvl()==='ib'; }
   var goBtn=$('#fs-go'), slowBtn=$('#fs-slow'), tIn=$('#fs-t'), nIn=$('#fs-n'), noteEl=$('#fs-note');
   function slow(){ return pressed(slowBtn); }
-  var running=false, raf=0, last=0, tall=false, L={};
+  var running=false, raf=0, last=0, tall=false, L={}, Q={on:false};   // Q: the Questions (below)
   // picture 1
   var RUN=30, gasA=new Gas(), boxT=15, boxN=7, nuc='p', boxClock=0, boxDone=false, cu=null;
   // picture 2
@@ -645,7 +690,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     for(i=0;i<3;i++){ y=G.y+10+32*i; g+=txt(G.x,y+10.5,ROWS[i],{fs:11.5,c:'var(--ink)'})+rect(x0,y,bw,12,'var(--bg)',' rx="4" stroke="var(--panel-border)"'); }
     g+=txt(x0+tFrac(10)*bw,G.y+4,'hydrogen fuses',{fs:11,a:'middle'})+txt(x0+tFrac(100)*bw,G.y+4,'helium fuses',{fs:11,a:'middle'});
     return g; }
-  function drawStar(){ var W=L.win, G=L.gg, CX=L.cx, CY=L.cy, st=star(), g='', i, a, sz=size(), R=62*Math.pow(sz,0.36), rc=22*Math.sqrt(1/S.T), f=fusion(), qs=qSurf(), qc=qCore();
+  function drawStar(){ var W=L.win, G=L.gg, CX=L.cx, CY=L.cy, st=star(), g='', i, a, sz=size(), R=62*Math.pow(sz,0.36), rc=22*Math.sqrt(1/S.T), f=fusion(), qs=Q.blind?1:qSurf(), qc=Q.blind?1:qCore();   // Q.blind: a question is waiting for a prediction, so the arrows do not give it away
     var col=tempCol(st.Tsurf*Math.pow(sz,-st.pw)), lite=col.map(function(v){ return Math.round(v+(255-v)*0.5); }), dark=col.map(function(v){ return Math.round(v*0.72); });
     g+='<defs><radialGradient id="fs-sg"><stop offset="0" stop-color="'+css(col)+'" stop-opacity=".55"/><stop offset=".62" stop-color="'+css(col)+'" stop-opacity=".2"/><stop offset="1" stop-color="'+css(col)+'" stop-opacity="0"/></radialGradient>'+
       '<radialGradient id="fs-sb" cx=".4" cy=".36" r=".76"><stop offset="0" stop-color="'+css(lite)+'"/><stop offset=".6" stop-color="'+css(col)+'"/><stop offset="1" stop-color="'+css(dark)+'"/></radialGradient>'+
@@ -724,15 +769,16 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function showControls(){ var b=view==='box';
     $('#fs-sliders').hidden=!b; $('#fs-nuc-wrap').hidden=!b||ks4(); $('#fs-try-wrap').hidden=!b; $('#fs-try-giant').hidden=ks4();
     $('#fs-star-wrap').hidden=b; $('#fs-jump-wrap').hidden=b; $('#fs-squeeze').hidden=b; $('#fs-stretch').hidden=b;
-    $('#fs-view-wrap').hidden=!!SHOW; $('#fs-n-lab').textContent=ks4()?'Pressure':'Density'; $('#fs-jump-giant').textContent=star().giant; }
-  function setView(v){ stop(); view=v; viewSeg.pick(v); showControls(); layout(); if(v==='box'){ keepIn(gasA); if(!gasA.parts.length) resetBox(); } else { syncCore(!gasB.parts.length); keepIn(gasB); } redrawStatic(); draw(); }
+    $('#fs-view-wrap').hidden=!!SHOW; $('#fs-n-lab').textContent=ks4()?'Pressure':'Density'; $('#fs-jump-giant').textContent=star().giant; if(Q.on) qHide(); }
+  function setView(v){ stop(); view=v; viewSeg.pick(v); showControls(); layout(); if(v==='box'){ keepIn(gasA); if(!gasA.parts.length) resetBox(); } else { syncCore(!gasB.parts.length); keepIn(gasB); } redrawStatic(); draw(); qpDraw(); }
   function setBox(o){ // o: {T (million K), n (1 to 8), nuc ('p' or 'he')}; any of them
+    if(o.run) RUN=o.run;   // the length of a run in seconds (the Questions use a shorter run)
     if(o.T!==undefined){ boxT=Math.max(0.0058,+o.T); tIn.value=sliderOfT(boxT); }
     if(o.n!==undefined){ boxN=clamp(Math.round(o.n),1,8); nIn.value=boxN; }
     if(o.nuc && o.nuc!==nuc){ nuc=o.nuc; nucSeg.pick(nuc); if(view==='box') redrawStatic(); }
     resetBox(); if(view==='box') draw(); }
   var TRY={surface:{T:0.0058,n:1,nuc:'p'}, core:{T:15,n:7,nuc:'p'}, reactor:{T:150,n:1,nuc:'p'}, giant:{T:100,n:8,nuc:'he'}};
-  levelSeg=segGroup($('#fs-level'), function(){ if(ks4() && nuc==='he') setBox({nuc:'p'}); showControls(); redrawStatic(); draw(); });
+  levelSeg=segGroup($('#fs-level'), function(){ if(ks4() && nuc==='he') setBox({nuc:'p'}); showControls(); redrawStatic(); draw(); if(Q.on) qStart(); });
   viewSeg=segGroup($('#fs-viewseg'), setView);
   nucSeg=segGroup($('#fs-nuc'), function(v){ nuc=''; setBox({nuc:v}); });
   starSeg=segGroup($('#fs-star'), function(v){ starId=v; showControls(); jump('ms'); });
@@ -747,13 +793,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   $('#fs-stretch').addEventListener('click', function(){ squeeze(1.3); draw(); play(); });
   // drag the star's surface in or out (the Squeeze and Stretch buttons do the same for the keyboard)
   function svgPt(e){ var pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
-  svg.addEventListener('pointerdown', function(e){ if(view!=='star') return; var p=svgPt(e), d=Math.hypot(p.x-L.cx,p.y-L.cy), R=62*Math.pow(size(),0.36);
+  svg.addEventListener('pointerdown', function(e){ if(view!=='star' || Q.on) return; var p=svgPt(e), d=Math.hypot(p.x-L.cx,p.y-L.cy), R=62*Math.pow(size(),0.36);
     if(d>R+14) return; stop(); dragging={d0:Math.max(d,R*0.5), T0:S.T, dev0:S.dev}; try{ svg.setPointerCapture(e.pointerId); }catch(x){} svg.classList.add('dragging'); e.preventDefault(); });
   svg.addEventListener('pointermove', function(e){ if(!dragging) return; var p=svgPt(e), d=Math.hypot(p.x-L.cx,p.y-L.cy), f=clamp(Math.pow(d/dragging.d0,1/0.36),0.75,1.3);
     S.T=dragging.T0; S.dev=dragging.dev0; squeeze(f); syncCore(false); draw(); });
   function endDrag(){ if(!dragging) return; dragging=null; svg.classList.remove('dragging'); play(); }
   svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
-  var rz=0; window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(function(){ var was=tall; layout(); if(was!==tall){ keepIn(view==='box'?gasA:gasB); } redrawStatic(); draw(); }, 80); });
+  var rz=0; window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(function(){ var was=tall; layout(); if(was!==tall){ keepIn(view==='box'?gasA:gasB); } redrawStatic(); draw(); qpDraw(); }, 80); });
 
   // ================= for the Questions (the Opus half): drive the picture and read it =================
   var FS=window.FS={ onEnd:null,
@@ -762,6 +808,257 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     state:function(){ return view==='box'
       ? {view:'box', T:boxT, n:boxN, nuclei:nOf(boxN), nuc:nuc, time:boxClock, collisions:gasA.col, fusions:gasA.fus, running:running, done:boxDone}
       : {view:'star', star:starId, phase:phase(), T:S.T*star().Tms, hydrogen:S.h, fusion:fusion().all, radius:size(), qCore:qCore(), qSurface:qSurf(), running:running, done:S.done}; } };
+
+  // ================= Questions (TODO 9h, Opus half, 29 Nov 2026) =================
+  // Question kinds and the mark schemes' words come from Alex's three question indexes (listed with the papers in
+  // tools/handoffs/9h-fusion-and-stars.md): 4PH1 (e.g. Nov 2023 2P Q1(b), May 2019 1P TZ1 Q9(b)(iv), Jan 2022 2P Q3),
+  // IAL (WPH15 Oct 2024 Q20(b), Jan 2024 Q21(a); WPH05 Jan 2019 Q16; 6PH05 June 2011 Q17(b)(i), Jan 2012 Q19(a);
+  // 9PH0/02 Nov 2021 Q13) and IB (P2 May 2025 TZ2 Q7(a), Nov 2025 TZ1 Q7(a); P3 May 2018 TZ2 Q16(a), May 2019 TZ2
+  // Q20(b), Nov 2023 TZ2 Q19(a)(i); P2 May 2025 TZ2 Q7(c) for the kind of calculation). No question is copied: the
+  // settings, the star and the numbers are this page's own.
+  // A round: predict (an option, or a click on the picture), Check runs the picture and marks it, then why (one option,
+  // or all the chips that would score), and at IAL and IB one calculation.
+  var QRUN=20, gQ=$('#fs-qp'), qBody=$('#fs-q-body'), qChk=$('#fs-q-check'), qNx=$('#fs-q-next'), statsEl=$('#fs-stats');
+  function each(list,f){ Array.prototype.forEach.call(list,f); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+  function FR(t){ return String(t).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>'); }
+  function alignEquals(el){
+    var rows=el.innerHTML.split(/<br\s*\/?>/i).map(function(line){ var i=line.indexOf(' = ');
+      if(i<0) return '<span class="eqg-full">'+line+'</span>';
+      return '<span class="eqg-l">'+line.slice(0,i)+'</span><span class="eqg-m">=</span><span class="eqg-r">'+line.slice(i+3)+'</span>'; });
+    el.innerHTML='<div class="eqg">'+rows.join('')+'</div>'; }
+  function PW(){ return ib()?'radiation pressure':'pressure'; }          // the outward push on a star
+  function GV(){ return ib()?'the gravitational force':'gravity'; }      // IB mark schemes do not accept "gravity" alone
+  function DN(){ return ks4()?'pressure':'density'; }                    // the 7b chain says pressure; IAL and IB say density
+  function nf(n){ return fmtInt(n)+' fusion'+(n===1?'':'s'); }
+  function per100(st){ return st.collisions ? Math.round(100*st.fusions/st.collisions) : 0; }
+  function runLine(st){ return 'This run: '+fmtInt(st.collisions)+' collision'+(st.collisions===1?'':'s')+' and '+nf(st.fusions)+' in '+QRUN+' s.'; }
+
+  // pred.kind: 'run' (an option, then Check runs the gas), 'pick' (click gravity, pressure or Balanced on the star, then it
+  // plays), 'opts' (an option only). why.kind: 'opts' (one right) or 'chips' (choose all that score).
+  var ROUNDS=[
+    {id:'cold', t:'A cool gas', view:'box', lv:'ks4 ial ib', set:{T:5,n:7,nuc:'p'},
+      pred:{kind:'run', ask:function(){ return 'Hydrogen nuclei at <b>5 million K</b>, at a high '+DN()+'. Check runs the gas for '+QRUN+' s. <b>How many of the collisions will end in fusion?</b>'; },
+        opts:function(){ return ['None of them','A few of them','About half of them','Nearly all of them']; }, right:0,
+        model:function(st){ return runLine(st)+' The nuclei collide many times, but no pair ever gets close enough to fuse.'; }},
+      why:{kind:'opts', ask:function(){ return '<b>Why did none of them fuse?</b>'; },
+        opts:function(){ return ['They are too slow: repulsion stops each pair before they touch','They are too far apart, so they never collide with each other','Hydrogen nuclei have no charge, so they just bounce off','Only large nuclei, such as uranium, can join together']; }, right:0,
+        model:function(){ return 'Nuclei are positively charged, so they repel each other (electrostatic repulsion). At 5 million K their kinetic energy is too small: each pair is stopped and pushed apart before it is close enough to fuse, as the close-up shows.'; }}},
+    {id:'core', t:'The Sun’s core', view:'box', lv:'ks4 ial ib', set:{T:15,n:7,nuc:'p'},
+      pred:{kind:'run', ask:function(){ return 'Now the gas is at <b>15 million K</b>, like the core of the Sun, at the same '+DN()+'. <b>How many of the collisions will end in fusion?</b>'; },
+        opts:function(){ return ['None of them','A few of them','About half of them','Nearly all of them']; }, right:1,
+        model:function(st){ return runLine(st)+' About '+Math.max(1,per100(st))+' in every 100 collisions ended in fusion.'; },
+        after:function(st){ Q.prev15=st; }},
+      why:{kind:'opts', ask:function(){ return '<b>Why do only a few pairs fuse?</b>'; },
+        opts:function(){ return ['Only the fastest pairs get close enough to fuse','Most of the nuclei have already been used up making helium','Most of the collisions are between a proton and a neutron','At such a high '+DN()+' the nuclei can hardly move at all']; }, right:0,
+        model:function(){ return 'Only the fastest pairs have enough kinetic energy to overcome the electrostatic repulsion and get close enough to fuse. When two nuclei fuse they make a larger nucleus, mass is lost and energy is released.'; }}},
+    {id:'hot', t:'A hotter gas', view:'box', lv:'ks4 ial ib', set:{T:30,n:7,nuc:'p'},
+      pred:{kind:'run', ask:function(){ return (Q.prev15?'At 15 million K there were <b>'+nf(Q.prev15.fusions)+'</b> in '+QRUN+' s. ':'')+'Now the temperature is raised to <b>30 million K</b>, at the same '+DN()+'. <b>In '+QRUN+' s there will be…</b>'; },
+        opts:function(){ return ['Fewer fusions','About the same number of fusions','More fusions']; }, right:2,
+        model:function(st){ return runLine(st)+(Q.prev15?' At 15 million K there were '+nf(Q.prev15.fusions)+'.':''); },
+        after:function(st){ Q.prev30=st; }},
+      why:{kind:'opts', ask:function(){ return '<b>Why does a higher temperature give more fusions?</b>'; },
+        opts:function(){ return ['They move faster, so more pairs get close enough to fuse','Hot nuclei get larger, so they touch each other more easily','The repulsion between nuclei gets weaker as they heat up','At a high temperature the nuclei start to attract each other']; }, right:0,
+        model:function(){ return 'At a higher temperature the nuclei have more kinetic energy (a higher speed), so more pairs overcome the electrostatic repulsion and get close enough to fuse. The repulsion itself does not change.'; }}},
+    {id:'thin', t:'Fewer nuclei', view:'box', lv:'ks4 ial ib', set:{T:30,n:1,nuc:'p'},
+      pred:{kind:'run', ask:function(){ return (Q.prev30?'At 30 million K there were <b>'+nf(Q.prev30.fusions)+'</b> in '+QRUN+' s. ':'')+'Now the '+DN()+' is made much lower (6 nuclei instead of 42), at the same temperature. <b>In '+QRUN+' s there will be…</b>'; },
+        opts:function(){ return ['Fewer fusions','About the same number of fusions','More fusions']; }, right:0,
+        model:function(st){ return runLine(st)+(Q.prev30?' At the high '+DN()+' there were '+nf(Q.prev30.fusions)+'.':''); }},
+      why:{kind:'opts', ask:function(){ return '<b>Why are there fewer fusions at a low '+DN()+'?</b>'; },
+        opts:function(){ return ['The nuclei are far apart, so they collide less often','Each nucleus moves much more slowly at a low '+DN(),'The repulsion is stronger when the nuclei are spread out','There is less mass, so there is less energy to release']; }, right:0,
+        model:function(){ return ks4() ? 'At a high pressure the nuclei are close together, so they collide more often and more pairs fuse each second. The temperature sets their speed; the pressure sets how often they meet.'
+          : 'A high density gives a high collision rate, which is needed to maintain fusion. The temperature sets the kinetic energy of the nuclei; the density sets how often they collide.'; }}},
+    {id:'reactor', t:'A reactor on Earth', view:'box', lv:'ial', set:{T:150,n:1,nuc:'p'},
+      pred:{kind:'run', ask:function(){ return 'In the Sun’s core only about '+(Q.prev15?Math.max(1,per100(Q.prev15)):2)+' collision'+(Q.prev15&&per100(Q.prev15)>1?'s':'')+' in every 100 led to fusion. A fusion reactor on Earth heats hydrogen to <b>150 million K</b>, at a low density. <b>What will the run show?</b>'; },
+        opts:function(){ return ['Most collisions fuse, but there are few collisions','Few collisions fuse: the nuclei are too fast to stick','No collisions fuse, because the density is too low','About the same fraction of collisions fuse as in the Sun']; }, right:0,
+        model:function(st){ return runLine(st)+' About '+per100(st)+' in every 100 collisions fused: nearly every pair is fast enough, but at such a low density the nuclei rarely meet.'; }},
+      why:{kind:'chips', ask:function(){ return '<b>Why is it so hard to maintain fusion in a reactor on Earth?</b> Choose all that would score.'; },
+        r:function(){ return ['At such a high temperature, no material container can hold the plasma','If the plasma touches the container, it cools and fusion stops','Very strong magnetic fields are needed to hold the plasma','The density must also be high enough to give a high collision rate']; },
+        w:function(){ return ['There is very little hydrogen fuel on Earth','Fusion makes large amounts of long-lived radioactive waste','At 150 million K the nuclei move too fast to fuse']; },
+        model:function(){ return 'Very high temperatures lead to containment problems: if the plasma touches the container it cools and fusion stops (or the container melts), so very strong magnetic fields are needed to hold it. The density must be high enough for a high collision rate. In a star, gravity gives the core its high temperature and density.'; }}},
+    {id:'chain', t:'Explain the conditions', view:'', lv:'ial',
+      why:{kind:'chips', ask:function(){ return '<b>Explain the conditions needed to bring about and maintain nuclear fusion in the core of a star.</b> Choose all the points that would score.'; },
+        r:function(){ return ['There must be a very high temperature','This gives the nuclei enough kinetic energy','So that the nuclei get close enough to fuse','Because there is electrostatic repulsion between the nuclei','There must be a very high density','This gives a high collision rate, so fusion is maintained']; },
+        w:function(){ return ['The nuclei must be cooled so that they can stick together','At a high temperature the nuclei expand until they overlap','Gravity between two nuclei pulls them together to fuse']; },
+        model:function(){ return 'A very high temperature gives the nuclei enough kinetic energy to overcome the electrostatic repulsion, so they get close enough to fuse. A very high density gives a high collision rate, so fusion is maintained. In a 6-mark answer, the six points earn 4 marks and a linked line of reasoning the other 2.'; }}},
+    {id:'data', t:'Which data matter?', view:'', lv:'ib',
+      why:{kind:'chips', ask:function(){ return 'A main-sequence star has the data below. <b>State and explain which of the data make fusion in its core possible.</b> Choose all that would score.'; },
+        data:[['Core temperature','2.0 × 10<sup>7</sup> K'],['Core density','9.0 × 10<sup>4</sup> kg m<sup>−3</sup>'],['Radius','1.7 × 10<sup>9</sup> m'],['Surface temperature','7400 K']],
+        r:function(){ return ['The core temperature: the nuclei have enough kinetic energy to overcome the repulsion','The core density: collisions between nuclei are frequent','The nuclei get close enough for the strong nuclear force to act']; },
+        w:function(){ return ['The radius: a large star has more room for nuclei to collide','The surface temperature: the surface must be hot for fusion to start','The core density: denser nuclei are heavier, so gravity pulls them together','The core temperature: hot nuclei expand until they touch']; },
+        model:function(){ return 'Only the core temperature and the core density matter. The high temperature gives the nuclei a high kinetic energy, needed to overcome the electrostatic repulsion; the high density increases the frequency of collisions. The nuclei must get close enough for the strong nuclear force to pull them together. The radius and the surface temperature score nothing.'; }}},
+    {id:'balance', t:'A main-sequence star', view:'star', lv:'ks4 ial ib', setup:function(){ starId='sun'; starSeg.pick('sun'); showControls(); jump('ms'); },
+      pred:{kind:'pick', play:3, ask:function(){ return 'The Sun is a main-sequence star. <b>Which is greater: '+GV()+' inwards, or the '+PW()+' outwards?</b>'; }, right:'b',
+        model:function(){ return 'The outward '+PW()+' balances '+GV()+' inwards, so the star neither expands nor contracts: it is stable (in equilibrium).'; }},
+      why:{kind:'opts', ask:function(){ return '<b>What keeps the core hot enough to keep the '+PW()+' up?</b>'; },
+        opts:function(){ return ['Fusion in the core releases energy','Hydrogen burns with oxygen, like a fire','The star spins, which throws gas outwards','Gravity pushes the gas back out at the surface']; }, right:0,
+        model:function(){ return 'Fusion of hydrogen nuclei in the core releases energy: fusion is the energy source of stars. It keeps the core hot, so the outward '+PW()+' balances '+GV()+'.'; }}},
+    {id:'squeeze', t:'Squeeze the star', view:'star', lv:'ks4 ial ib', setup:function(){ jump('ms'); squeeze(0.75); draw(); },
+      pred:{kind:'pick', play:5, slow:true, ask:function(){ return 'Something squeezes the Sun smaller. <b>Which is greater now: '+GV()+' inwards, or the '+PW()+' outwards?</b>'; }, right:'p',
+        model:function(){ return 'The outward '+PW()+' is now greater than '+GV()+', so the star expands back to its main-sequence size.'; }},
+      why:{kind:'chips', ask:function(){ return '<b>Why does the star expand again?</b> Choose all that are right.'; },
+        r:function(){ return ['The squeezed core is hotter and denser','So fusion is faster and releases more energy','So the outward '+PW()+' is greater than '+GV(),'The star expands until the forces balance again']; },
+        w:function(){ return ['A smaller star has weaker gravity','Squeezing adds more hydrogen to the core','Fusion stops while the star is squeezed']; },
+        model:function(){ return 'Squeezed, the core is hotter and denser, so fusion is faster. The outward '+PW()+' becomes greater than '+GV()+', so the star expands until they balance again. Stretched, it does the opposite: this is why a main-sequence star is stable.'; }}},
+    {id:'runout', t:'The hydrogen runs out', view:'star', lv:'ial ib', setup:function(){ jump('out'); },
+      pred:{kind:'pick', ask:function(){ return 'The hydrogen in the core has almost run out, so fusion slows down. <b>Which is greater now: '+GV()+' inwards, or the '+PW()+' outwards?</b>'; }, right:'g',
+        model:function(){ return GV().charAt(0).toUpperCase()+GV().slice(1)+' is now greater, so the core contracts and heats up. Watch it until helium fusion starts and the star becomes a red giant.'; }},
+      why:{kind:'opts', ask:function(){ return 'The core contracts and heats up. <b>Why must it reach about 100 million K before helium nuclei fuse?</b>'; },
+        opts:function(){ return ['Helium nuclei (2+) repel each other more strongly','Helium nuclei are heavier, so gravity holds them apart','Helium nuclei have no charge, so they rarely meet','Helium must first be turned back into hydrogen']; }, right:0,
+        model:function(){ return 'Each helium nucleus has a charge of 2+, so the electrostatic repulsion between two of them is greater. They need a much greater kinetic energy, so a much higher temperature, to get close enough to fuse.'+(ib()?' In more massive stars the core gets hotter still, so heavier nuclei fuse too, up to iron.':''); }}},
+    {id:'mass', t:'A more massive star', view:'star', lv:'ial ib', setup:function(){ starId='big'; starSeg.pick('big'); showControls(); jump('ms'); },
+      pred:{kind:'opts', ask:function(){ return 'This star has <b>16 × the Sun’s mass</b>, so its gravity squeezes its core harder. <b>Compared with the Sun, how long does it stay on the main sequence?</b>'; },
+        opts:function(){ return ['Much shorter: its hotter core fuses hydrogen far faster','Much longer: it has far more hydrogen in its core to fuse','The same: all stars fuse their hydrogen at the same rate','Much longer: its cooler core fuses hydrogen more slowly']; }, right:0,
+        model:function(){ return 'Its greater mass gives a greater pressure in the core, so a higher temperature and density (35 million K, against the Sun’s 15 million K). Fusion is far faster, so it uses up its hydrogen in about 10 million years, against about 10 billion years for the Sun.'; }}},
+    {id:'calc', t:'Fusions each second', view:'', lv:'ial ib',
+      calc:{ask:function(){ return 'The star Sirius A has a luminosity of 9.7 × 10<sup>27</sup> W. Each time four hydrogen nuclei fuse to make one helium nucleus, 4.3 × 10<sup>−12</sup> J is released. <b>Calculate the number of these fusions each second.</b>'; },
+        ans:2.256e39, tol:0.03, unit:'s<sup>−1</sup>', unitName:'fusions each second',
+        work:'energy released each second = number of fusions each second × energy from one fusion<br>9.7 × 10<sup>27</sup> = n × 4.3 × 10<sup>−12</sup><br>n = [[9.7 × 10<sup>27</sup>|4.3 × 10<sup>−12</sup>]]<br>n = 2.256 × 10<sup>39</sup><br>n = 2.26 × 10<sup>39</sup> s<sup>−1</sup>',
+        model:'The luminosity is the energy released each second (1 W = 1 J s<sup>−1</sup>), so divide it by the energy from one fusion.'}}
+  ];
+  ROUNDS.forEach(function(r){ r.lv=r.lv.split(' '); });
+
+  // ---- the picture as the answer: click a gravity arrow, a pressure arrow or Balanced on the star ----
+  function qpDraw(){
+    if(!Q.pickOn || view!=='star'){ gQ.innerHTML=''; return; }
+    var W=L.win, CX=L.cx, CY=L.cy, R=62*Math.pow(size(),0.36), g='', i, a, mk=Q.mark||{};
+    function ringCol(k){ return mk[k]==='ok'?'#4ade80':(mk[k]==='no'?'#ff6b5e':(Q.pick===k?HOT:WSOFT)); }
+    function ring(x,y,k,first,lab){ var sel=Q.pick===k||mk[k];
+      return '<g class="qp-t" data-qp="'+k+'"'+(first?' tabindex="0" role="button" aria-label="'+lab+'" aria-pressed="'+(Q.pick===k)+'"':'')+'>'+
+        circ(x,y,17,'rgba(255,255,255,0.001)')+circ(x,y,15,'none',' class="qp-ring" stroke="'+ringCol(k)+'" stroke-width="'+(sel?3:1.5)+'"'+(sel?'':' stroke-dasharray="4 3"'))+'</g>'; }
+    for(i=0;i<4;i++){ a=Math.PI/4+((i+2)%4)*Math.PI/2; g+=ring(CX+(R-15)*Math.cos(a),CY+(R-15)*Math.sin(a),'g',i===0,(ib()?'The gravitational force':'Gravity')+' is greater'); }
+    for(i=0;i<4;i++){ a=((i+3)%4)*Math.PI/2; g+=ring(CX+(R+15)*Math.cos(a),CY+(R+15)*Math.sin(a),'p',i===0,'The '+PW()+' is greater'); }
+    var bx=W.x+10, by=CY-15, bw=86, bc=ringCol('b'), bs=Q.pick==='b'||mk.b;
+    g+='<g class="qp-t" data-qp="b" tabindex="0" role="button" aria-label="They are balanced" aria-pressed="'+(Q.pick==='b')+'">'+
+      rect(bx,by,bw,30,bs?'rgba(255,211,77,0.16)':'rgba(255,255,255,0.06)',' rx="15" class="qp-ring" stroke="'+bc+'" stroke-width="'+(bs?3:1.5)+'"'+(bs?'':' stroke-dasharray="4 3"'))+
+      wtxt(bx+bw/2,by+20,'Balanced',{fs:13,w:700,a:'middle'})+'</g>';
+    if(!mk.b && !mk.g && !mk.p) g+=wtxt(W.x+W.w/2,W.y+W.h-34,'Click an arrow, or Balanced',{fs:12,a:'middle',c:HOT});
+    gQ.innerHTML=g; }
+  function qpChoose(k){ if(!Q.pickOn || Q.mark || Q.stage!=='pred') return; Q.pick=k; qpDraw(); qChk.disabled=false;
+    var t=gQ.querySelector('[data-qp="'+k+'"][tabindex]'); if(t) try{ t.focus({preventScroll:true}); }catch(e){} }
+  svg.addEventListener('click', function(e){ var t=e.target.closest&&e.target.closest('[data-qp]'); if(t) qpChoose(t.getAttribute('data-qp')); });
+  svg.addEventListener('keydown', function(e){ var t=e.target.closest&&e.target.closest('[data-qp]'); if(t && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); qpChoose(t.getAttribute('data-qp')); } });
+
+  // ---- the round engine ----
+  var HIDE=['fs-view-wrap','fs-nuc-wrap','fs-star-wrap','fs-try-wrap','fs-jump-wrap','fs-sliders','fs-squeeze','fs-stretch','fs-slow','fs-note'];
+  function qHide(){ HIDE.forEach(function(id){ $('#'+id).hidden=true; }); }
+  function qClear(){ clearTimeout(Q.timer); slowBtn.setAttribute('aria-pressed','false'); FS.onEnd=null; Q.running=false; Q.pickOn=false; Q.blind=false; Q.mark=null; Q.pick=null; qpDraw(); }
+  function lockGo(){ var lk=Q.on && (Q.stage==='pred' || Q.running); goBtn.disabled=lk; $('#fs-reset').disabled=lk; }
+  function qScore(pop){ var e=$('#fs-q-score'); e.textContent='Score '+Q.score+' / '+Q.out; if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
+  function optsHtml(o){ return '<div class="qopts" id="fs-q-opts" role="group" aria-label="Your answer">'+o.map(function(t,k){ return '<button type="button" data-k="'+k+'" aria-pressed="false">'+t+'</button>'; }).join('')+'</div>'; }
+  function verdict(ok,html){ var d=document.createElement('div'); d.className='qverdict '+(ok?'ok':'no'); d.setAttribute('role','status'); d.innerHTML=html; qBody.appendChild(d); return d; }
+  function lockBody(){ each(qBody.querySelectorAll('button,input'), function(b){ b.disabled=true; }); }
+  function qMark(got,of){ Q.got+=got; Q.of+=of; Q.score+=got; Q.out+=of; qScore(true); }
+  function markOpts(right){ each(qBody.querySelectorAll('#fs-q-opts button'), function(b){ var k=+b.dataset.k; if(k===right) b.classList.add('is-right'); else if(k===Q.pick) b.classList.add('is-wrong'); }); }
+  function qStart(){
+    qClear(); Q.list=ROUNDS.filter(function(r){ return r.lv.indexOf(lvl())>=0 && (!SHOW || !r.view || r.view===SHOW); });
+    Q.i=0; Q.score=0; Q.out=0; Q.log=[]; Q.prev15=Q.prev30=null; qDeal(); }
+  function qDeal(){
+    var r=Q.list[Q.i]; Q.r=r; Q.got=0; Q.of=0; Q.si=0; qClear();
+    Q.stages=[]; if(r.pred) Q.stages.push('pred'); if(r.why) Q.stages.push('why'); if(r.calc) Q.stages.push('calc');
+    if(r.view && r.view!==view) setView(r.view);
+    if(r.set) setBox({T:r.set.T, n:r.set.n, nuc:r.set.nuc, run:QRUN});
+    if(r.setup) r.setup();
+    qStage(Q.stages[0]); }
+  function qStage(st){
+    var r=Q.r, h='', p;
+    Q.stage=st; Q.pick=null;
+    $('#fs-q-round').textContent=st==='summary'?'All questions done':'Question '+(Q.i+1)+' of '+Q.list.length+': '+r.t;
+    qScore(false); qChk.hidden=true; qChk.disabled=false; qChk.textContent='Check'; qNx.hidden=true; qNx.innerHTML='Next &rarr;';
+    statsEl.hidden = st==='summary' || (st==='pred' ? true : !r.view);
+    if(st==='pred'){ p=r.pred;
+      h='<p class="qprompt">'+p.ask()+'</p>';
+      if(p.kind==='pick'){ h+='<p class="qsub">Answer on the picture: click a '+(ib()?'gravitational force':'gravity')+' arrow or a '+PW()+' arrow for the greater one, or Balanced. Then Check plays it.</p>';
+        Q.pickOn=true; Q.blind=true; draw(); qpDraw(); }
+      else h+=optsHtml(p.opts());
+      if(p.kind==='run') qChk.textContent='Check: run it';
+      qChk.hidden=false; qChk.disabled=true; }
+    else if(st==='why'){ p=r.why;
+      h='<p class="qprompt">'+p.ask()+'</p>';
+      if(p.data) h+='<div class="qdata">'+p.data.map(function(d){ return '<span>'+d[0]+'</span><b>'+d[1]+'</b>'; }).join('')+'</div>';
+      if(p.kind==='chips'){ Q.chips=shuffle(p.r().map(function(t){ return {t:t,ok:1,on:false}; }).concat(p.w().map(function(t){ return {t:t,ok:0,on:false}; })));
+        h+='<div class="qchips" id="fs-q-chips" role="group" aria-label="Points">'+Q.chips.map(function(x,j){ return '<button type="button" data-k="'+j+'" aria-pressed="false">'+x.t+'</button>'; }).join('')+'</div>'; }
+      else h+=optsHtml(p.opts());
+      qChk.hidden=false; qChk.disabled=true; }
+    else if(st==='calc'){ p=r.calc;
+      h='<p class="qprompt"><b>Calculate.</b> '+p.ask()+'</p><div class="qnum"><input id="fs-q-in" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer in '+p.unitName+'"><span>'+p.unit+'</span></div>'+
+        '<p class="qsub">Standard form: type 3.5e20 or 3.5 × 10^20.</p>';
+      qChk.hidden=false; }
+    else if(st==='summary'){
+      h='<p class="qprompt"><b>Score '+Q.score+' out of '+Q.out+'.</b> '+(Q.score>=0.8*Q.out?'Excellent: you can predict when nuclei fuse and explain it in the words the mark schemes credit.':'Try again to beat it: the points that score are the ones in green.')+'</p>'+
+        '<div class="qsum">'+Q.log.map(function(l){ return '<span>'+l.t+'</span><b>'+l.got+' / '+l.of+'</b>'; }).join('')+'</div>';
+      qNx.innerHTML='Try again'; qNx.hidden=false; }
+    qBody.innerHTML=h; lockGo(); }
+  function qNextBtn(){
+    var last=Q.si>=Q.stages.length-1, nxt=Q.stages[Q.si+1];
+    qNx.innerHTML=!last?(nxt==='why'?'Next: why?':'Next: calculate')+' &rarr;':(Q.i>=Q.list.length-1?'See your score &rarr;':'Next question &rarr;');
+    qNx.hidden=false; qChk.hidden=true; try{ qNx.focus({preventScroll:true}); }catch(e){} }
+  function parseNum(s){
+    s=String(s).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(x){ return '^'+x.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){ return '−0123456789'.charAt('⁻⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)); }); })
+      .replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'');
+    var m=s.match(/^(-?\d*\.?\d+)(?:[x×*]10\^(-?\d+))?$/i); if(m) return parseFloat(m[1])*(m[2]!==undefined?Math.pow(10,+m[2]):1);
+    if(/^-?\d*\.?\d+e[+-]?\d+$/i.test(s)) return parseFloat(s);
+    return NaN; }
+  function qCheck(){
+    var r=Q.r, p, ok, d;
+    if(Q.stage==='pred' && r.pred.kind==='run'){ p=r.pred; var ans=Q.pick; lockBody(); qChk.hidden=true;
+      var w=document.createElement('p'); w.className='qsub'; w.textContent='Watch the run: '+QRUN+' s. The readings count the collisions and the fusions.'; qBody.appendChild(w);
+      statsEl.hidden=false; Q.running=true; Q.stage='running'; lockGo();
+      FS.onEnd=function(st){ FS.onEnd=null; Q.running=false; w.remove(); ok=ans===p.right; Q.pick=ans; markOpts(p.right);
+        qMark(ok?1:0,1); verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite: '+p.opts()[p.right].toLowerCase()+'.</b> ')+p.model(st));
+        if(p.after) p.after(st); Q.stage='marked'; lockGo(); qNextBtn(); };
+      setBox({run:QRUN}); play(); return; }
+    if(Q.stage==='pred' && r.pred.kind==='pick'){ p=r.pred; ok=Q.pick===p.right;
+      Q.mark={}; Q.mark[p.right]='ok'; if(!ok) Q.mark[Q.pick]='no'; qpDraw(); lockBody(); qMark(ok?1:0,1);
+      var name={g:(ib()?'The gravitational force':'Gravity')+' is greater',p:'The '+PW()+' is greater',b:'They are balanced'};
+      verdict(ok,(ok?'<b>✓ Right: '+name[p.right].toLowerCase()+'.</b> ':'<b>✗ Not quite: '+name[p.right].toLowerCase()+'.</b> ')+p.model()+' <span class="model">Watch the star: the arrows now show which force is greater.</span>');
+      Q.stage='marked'; lockGo();
+      Q.timer=setTimeout(function(){ Q.pickOn=false; Q.blind=false; Q.mark=null; qpDraw(); statsEl.hidden=false; if(p.slow) slowBtn.setAttribute('aria-pressed','true'); play();   // slow: the squeezed star springs back in about a second
+        if(p.play) Q.timer=setTimeout(function(){ stop(); readings(); }, p.play*1000); }, 1400);
+      qNextBtn(); return; }
+    if(Q.stage==='pred'){ p=r.pred; ok=Q.pick===p.right; markOpts(p.right); lockBody(); qMark(ok?1:0,1);
+      verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+p.model()); Q.stage='marked'; statsEl.hidden=false; lockGo(); qNextBtn(); return; }
+    if(Q.stage==='why' && r.why.kind==='opts'){ p=r.why; ok=Q.pick===p.right; markOpts(p.right); lockBody(); qMark(ok?1:0,1);
+      verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+p.model()); Q.stage='marked'; qNextBtn(); return; }
+    if(Q.stage==='why'){ p=r.why; var got=0, bad=0, n=p.r().length;
+      each(qBody.querySelectorAll('#fs-q-chips button'), function(b){ var x=Q.chips[+b.dataset.k], tag=document.createElement('span'); tag.className='tag';
+        if(x.ok && x.on){ got++; b.classList.add('is-right'); tag.textContent='✓ scores'; }
+        else if(!x.ok && x.on){ bad++; b.classList.add('is-wrong'); tag.textContent='✗ does not score'; }
+        else if(x.ok){ b.classList.add('is-missed'); tag.textContent='Missed: this scores'; }
+        else return;
+        b.appendChild(tag); });
+      var m=Math.max(0,got-bad); qMark(m,n); lockBody();
+      verdict(m===n,(m===n?'<b>✓ All '+n+', and nothing wrong.</b>':'<b>'+m+' of '+n+'.</b> '+(bad?'A wrong point cancels a right one. ':''))+'<span class="model">'+p.model()+'</span>');
+      Q.stage='marked'; qNextBtn(); return; }
+    if(Q.stage==='calc'){ p=r.calc; var inp=$('#fs-q-in'), v=parseNum(inp.value);
+      if(!isFinite(v)){ inp.focus(); return; }
+      ok=Math.abs(v-p.ans)/p.ans<=p.tol; qMark(ok?2:0,2); lockBody();
+      d=verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite:</b> the answer is 2.26 × 10<sup>39</sup> '+p.unit+'. ')+p.model+'<div class="eq">'+FR(p.work)+'</div>');
+      alignEquals(d.querySelector('.eq')); Q.stage='marked'; qNextBtn(); }
+  }
+  function qNext(){
+    if(Q.stage==='summary'){ qStart(); return; }
+    if(Q.si<Q.stages.length-1){ Q.si++; Q.pickOn=false; qpDraw(); qStage(Q.stages[Q.si]); return; }   // the same round: let the picture finish its run
+    qClear(); lockGo();
+    Q.log.push({t:Q.r.t, got:Q.got, of:Q.of}); Q.i++;
+    if(Q.i>=Q.list.length){ Q.r={t:''}; qStage('summary'); } else qDeal(); }
+  qBody.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b || b.disabled || !Q.on) return; var grp=b.parentNode;
+    if(grp.id==='fs-q-opts'){ Q.pick=+b.dataset.k; each(grp.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qChk.disabled=false; }
+    else if(grp.id==='fs-q-chips'){ var x=Q.chips[+b.dataset.k]; x.on=!x.on; b.setAttribute('aria-pressed', String(x.on)); qChk.disabled=!Q.chips.some(function(y){ return y.on; }); } });
+  qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='fs-q-in'){ e.preventDefault(); if(!qChk.hidden) qCheck(); } });
+  qChk.addEventListener('click', qCheck);
+  qNx.addEventListener('click', qNext);
+
+  // Explore | Questions. The note and the Try these presets give the answers away, so they are hidden in the Questions,
+  // with the sliders and the other choices (each question sets the picture itself).
+  function setMode(m){
+    Q.on=m==='predict'; qClear(); stop();
+    $('#fs-q').hidden=!Q.on;
+    if(Q.on){ slowBtn.setAttribute('aria-pressed','false'); qHide(); qStart(); }
+    else { Q.stage=''; statsEl.hidden=false; lockGo(); setBox({run:30}); showControls(); $('#fs-slow').hidden=false; $('#fs-note').hidden=false; setView(SHOW||view); }
+  }
+  var modeSeg=segGroup($('#fs-mode'), setMode);
 
   // ---------- teacher page (not in a workout frame): the teach kit ----------
   // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
@@ -894,7 +1191,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- end of teach kit ----
   if(typeof teachPage==='function'){
     document.querySelector('.page-head').appendChild($('#fs-level'));
-    teachPage({svg:svg, strip:['fs-view-wrap','fs-nuc-wrap','fs-star-wrap','fs-try-wrap','fs-jump-wrap'], q:null});
+    // the student version: the 7b workout's Fusion tab at IGCSE (no IAL or IB workout frames this page yet; 6i will)
+    teachPage({svg:svg, mode:'fs-mode', strip:['fs-view-wrap','fs-nuc-wrap','fs-star-wrap','fs-try-wrap','fs-jump-wrap'], q:(PW_LEVEL==='ial'||PW_LEVEL==='ib')?null:{href:'../fission-and-fusion.html#fusion'}});
   }
 
   if(PW_LEVEL==='ial'||PW_LEVEL==='ib') levelSeg.pick(PW_LEVEL);
@@ -905,6 +1203,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   showControls(); layout(); resetBox(); syncCore(true);
   if((m=QS.match(/[?&]jump=(proto|ms|out|contract|giant)\b/))){ var j=JUMP[m[1]](); S={T:j.T,h:j.h,he:1,dev:1,ignited:j.ignited,done:false}; syncCore(true); }
   setView(view);
+  if(/[?&]show=predict\b/.test(QS)){ modeSeg.pick('predict'); setMode('predict'); }
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
