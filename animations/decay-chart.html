@@ -162,9 +162,10 @@
   .btn[aria-disabled="true"]{opacity:.45;cursor:default;}
   .meas-off{display:none!important;}   /* measure mode (?show=measure): parts of the page it does not use */
   /* decay on the N–Z chart: colours for the two radiations the shared tokens lack, and the nucleus */
-  :root{ --pos:#0e8a8a; --neu:#6b7280; --nuc:#b45309; --nuc-hi:#f6c48f; --nuc-ink:#fff; --band:#d9efc0; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --pos:#4fd1c5; --neu:#a3abb8; --nuc:#f59e0b; --nuc-hi:#fde4b4; --nuc-ink:#1d2433; --band:#24391a; } }
-  :root[data-theme="dark"]{ --pos:#4fd1c5; --neu:#a3abb8; --nuc:#f59e0b; --nuc-hi:#fde4b4; --nuc-ink:#1d2433; --band:#24391a; }
+  :root{ --pos:#0e8a8a; --neu:#6b7280; --nuc:#b45309; --nuc-hi:#f6c48f; --nuc-ink:#fff; --band:#d9efc0;
+    --prot:#d6453d; --prot-hi:#f9b3ac; --prot-edge:#9e2c26; --neut:#8d97a9; --neut-hi:#e6eaf1; --neut-edge:#5d6677; --el-hi:#b3c8ff; --el-edge:#1d3f96; --po-hi:#9fe0de; --po-edge:#0a5c5c; --nuc-back:#3b2526; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --pos:#4fd1c5; --neu:#a3abb8; --nuc:#f59e0b; --nuc-hi:#fde4b4; --nuc-ink:#1d2433; --band:#24391a; --prot:#f0655c; --prot-hi:#ffc9c3; --prot-edge:#a8322b; --neut:#a9b3c4; --neut-hi:#f0f3f8; --neut-edge:#6a7486; --el-hi:#dbe6ff; --el-edge:#3f63c2; --po-hi:#d2f7f2; --po-edge:#2a9088; --nuc-back:#141012; } }
+  :root[data-theme="dark"]{ --pos:#4fd1c5; --neu:#a3abb8; --nuc:#f59e0b; --nuc-hi:#fde4b4; --nuc-ink:#1d2433; --band:#24391a; --prot:#f0655c; --prot-hi:#ffc9c3; --prot-edge:#a8322b; --neut:#a9b3c4; --neut-hi:#f0f3f8; --neut-edge:#6a7486; --el-hi:#dbe6ff; --el-edge:#3f63c2; --po-hi:#d2f7f2; --po-edge:#2a9088; --nuc-back:#141012; }
   .tp{color:var(--pos);font-weight:600;} .tn{color:var(--neu);font-weight:600;}
   .dbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
   .dbtns .rowlab{margin-right:2px;}
@@ -464,8 +465,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- layout: one wide picture, or a tall one under 520 px ----
   var K = 11, C = 29;
   function lay(){
-    return wide ? {W:860,H:366,gx:60,gy:6,ex:432,ey:50,bx:432,by:100,kx:432,ky:172,ix:650,iy:178,iw:190,ih:150}
-                : {W:430,H:744,gx:56,gy:6,ex:24,ey:404,bx:24,by:452,kx:24,ky:526,ix:228,iy:538,iw:186,ih:150};
+    return wide ? {W:860,H:366,gx:60,gy:6,py:27,ex:432,ey:76,bx:432,by:109,kx:432,ky:172,ix:650,iy:178,iw:190,ih:150}
+                : {W:430,H:782,gx:56,gy:6,py:387,ex:24,ey:440,bx:24,by:487,kx:24,ky:564,ix:228,iy:576,iw:186,ih:150};
   }
   function centreOn(st){ return {z:clamp(st.Z-(K-1)/2,0,ZMAX-K+1), n:clamp(st.N-(K-1)/2,0,NMAX-K+1)}; }
   function nearEdge(st,v){ return st.Z<v.z+2 || st.Z>v.z+K-3 || st.N<v.n+2 || st.N>v.n+K-3; }
@@ -493,21 +494,34 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     return parts;
   }
   var REV = [0,150,950,1150,1150,1300,1300];   // when each part of the equation appears (ms after the press)
+  // Above each term of the equation is its picture (PB, PR: the spacing and size of the balls): the parent nucleus, the
+  // daughter and what was given out. The balls that leave or change are ringed once the decay has been shown.
+  var PB = 5.2, PR = 3.6, picA = 0;
+  function termX(x,A,s,fs){ return x+(numW(A)+6+s.length*fs*0.62)/2; }
+  function drawLegend(L){
+    var x=L.W-10, y=L.py-13, o='';
+    o+=ballAt(x-62,y-4,4,'p')+txt(x,y,'proton',{a:'end',fs:12,c:'var(--ink-soft)'});
+    o+=ballAt(x-62,y+11,4,'n')+txt(x,y+15,'neutron',{a:'end',fs:12,c:'var(--ink-soft)'});
+    if(picA>19) o+=txt(x,y+29,'not all are drawn',{a:'end',fs:11,c:'var(--ink-faint)'});
+    return o;
+  }
   function drawEq(L){
     var o='', x=L.ex, y=L.ey;
     if(Q && Q.kind==='count'){
-      var p0=Q.p, t0=Q.t, xx=x;
+      var p0=Q.p, t0=Q.t, xx=x; picA=p0.Z+p0.N;
+      o+=nucleus(termX(xx,p0.Z+p0.N,sym(p0.Z),24),L.py,p0,PB,PR);
       o+=nucSvg(xx+numW(p0.Z+p0.N),y,p0.Z+p0.N,p0.Z,sym(p0.Z),'var(--ink)',1); xx+=numW(p0.Z+p0.N)+6+sym(p0.Z).length*14.9+10;
       o+=arrow(xx+6,y-4,xx+38,y-4,'var(--ink)',2); xx+=48;
+      o+=nucleus(termX(xx,t0.Z+t0.N,sym(t0.Z),24),L.py,t0,PB,PR);
       o+=nucSvg(xx+numW(t0.Z+t0.N),y,t0.Z+t0.N,t0.Z,sym(t0.Z),'var(--ink)',1); xx+=numW(t0.Z+t0.N)+6+sym(t0.Z).length*14.9+10;
       var showA = Q.done && !anim ? Q.na : '?', showB = Q.done && !anim ? Q.nb : '?';
       o+=txt(xx+6,y+2,'+',{fs:22,c:'var(--ink)'}); xx+=26; o+=txt(xx,y+2,String(showA),{fs:20,c:'var(--accent)',w:700}); xx+=String(showA).length*12.4+4;
-      o+=nucSvg(xx+8,y,4,2,'α','var(--alpha)',1); xx+=8+6+15+10;
+      o+=pic('a',xx+13,L.py,PB,PR)+nucSvg(xx+8,y,4,2,'α','var(--alpha)',1); xx+=8+6+15+10;
       o+=txt(xx+6,y+2,'+',{fs:22,c:'var(--ink)'}); xx+=26; o+=txt(xx,y+2,String(showB),{fs:20,c:'var(--accent)',w:700}); xx+=String(showB).length*12.4+4;
-      o+=nucSvg(xx+16,y,0,'−1','β⁻','var(--beta)',1);
+      o+=pic('bm',xx+24,L.py,PB,PR)+nucSvg(xx+16,y,0,'−1','β⁻','var(--beta)',1);
       if(!Q.done || anim){
         [['a','α particles',Q.pick.a],['b','β⁻ particles',Q.pick.b]].forEach(function(r,i){
-          var yy=L.by-18+i*34, bx=L.bx;
+          var yy=L.by-18+i*32, bx=L.bx;
           o+=txt(bx,yy+18,r[1]+':',{fs:13.5,c:'var(--ink)'});
           ['-','+'].forEach(function(sg,j){ var px=bx+130+j*84, pk=r[0]+sg;
             var g='<rect class="pk-ring" x="'+px+'" y="'+yy+'" width="34" height="27" rx="7" fill="var(--panel)" stroke="var(--panel-border)"/>'+txt(px+17,yy+19,sg==='-'?'−':'+',{a:'middle',fs:17,c:'var(--ink)',w:700});
@@ -522,26 +536,30 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       return o;
     }
     if(Q && Q.kind==='path' && (!Q.done || !last)){
-      var pp=Q.p;
+      var pp=Q.p; picA=pp.Z+pp.N;
+      o+=nucleus(termX(x,pp.Z+pp.N,sym(pp.Z),24),L.py,pp,PB,PR);
       o+=nucSvg(x+numW(pp.Z+pp.N),y,pp.Z+pp.N,pp.Z,sym(pp.Z),'var(--ink)',1);
       o+=txt(L.bx,L.by,'Gives out: '+Q.seq.map(function(k){ return D[k].s; }).join(', then '),{fs:14,c:'var(--ink)',w:600});
       o+=txt(L.bx,L.by+24,'Squares placed: '+Q.picks.length+' of '+Q.seq.length,{fs:13,c:Q.picks.length===Q.seq.length?'var(--accent)':'var(--ink-soft)'});
       return o;
     }
     if(Q && Q.kind==='multi' && (!Q.done || !last)){
-      var pm=Q.p;
+      var pm=Q.p; picA=pm.Z+pm.N;
+      o+=nucleus(termX(x,pm.Z+pm.N,sym(pm.Z),24),L.py,pm,PB,PR);
       o+=nucSvg(x+numW(pm.Z+pm.N),y,pm.Z+pm.N,pm.Z,sym(pm.Z),'var(--ink)',1);
       o+=arrow(x+numW(pm.Z+pm.N)+50,y-4,x+numW(pm.Z+pm.N)+82,y-4,'var(--ink)',2)+txt(x+numW(pm.Z+pm.N)+92,y+2,'?',{fs:24,c:'var(--accent)',w:700});
       o+=txt(L.bx,L.by,'Gives out: '+Q.seq.map(function(k){ return D[k].s; }).join(', then '),{fs:14,c:'var(--ink)',w:600});
       return o;
     }
     if(!last){
-      var p=cur;
+      var p=cur; picA=p.Z+p.N;
+      o+=nucleus(termX(x,p.Z+p.N,sym(p.Z),24),L.py,p,PB,PR,{glow:p.ex});
       o+=nucSvg(x+numW(p.Z+p.N),y,p.Z+p.N,p.Z,sym(p.Z),'var(--ink)',1);
       o+=txt(L.ex,L.by,mode==='q'?'':'Press a button under the chart.',{fs:13,c:'var(--ink-faint)'});
       return o;
     }
-    var parts=eqParts(last.from,last.k);
+    var parts=eqParts(last.from,last.k), dp=decayPics(last.from,last.k), asked = Q && !Q.done;
+    picA=last.from.Z+last.from.N;
     parts.forEach(function(pt,i){
       var op = eqT>=REV[i]?1:0;
       if(Q && !Q.done){
@@ -552,6 +570,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(pt.plus){ o+=txt(x+6,y+2,'+',{fs:22,c:'var(--ink)',op:op}); x+=28; return; }
       var nw=Math.max(numW(pt.A),numW(zs(pt.Z)));
       var bar = pt.bar ? ln(x+nw+4,y-18,x+nw+15,y-18,'var(--ink-soft)',1.6) : '';
+      var xc = x+(nw+6+pt.s.length*24*0.62)/2;
+      if(i===0) o+=cluster(xc,L.py,dp.t,dp.S,PB,PR,{glow:last.from.ex||last.k==='g', ring:(!asked && eqT>=REV[2]) ? dp.mark : []});
+      else if(!asked && i===2) o+=cluster(xc,L.py,dp.dt,dp.dS,PB,PR,{op:op, ring:dp.ch>=0?[dp.ch]:[]});
+      else if(!asked && i===4) o+=pic(last.k,xc,L.py,PB,PR,op);
+      else if(!asked && i===6) o+=circ(xc,L.py,3,'var(--panel)',' stroke="var(--ink-soft)" stroke-width="1.3" stroke-dasharray="2 1.6" opacity="'+op+'"');
       o+=nucSvg(x+nw,y,pt.A,zs(pt.Z),pt.s,pt.col,op,bar);
       x+=nw+6+pt.s.length*24*0.62+10;
     });
@@ -569,7 +592,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // the key: band of stability and the radiations (in a "which" question, the radiations are clicked)
   function drawKey(L){
     var o='', x=L.kx, y=L.ky, pickable = Q && Q.kind==='which' && !Q.done && !anim;
-    o+=rect(x,y-11,16,14,'var(--band)',' stroke="var(--topic)" stroke-width="1"')+txt(x+24,y,'Band of stability',{fs:12.5,c:'var(--ink-soft)'});
+    o+=rect(x,y-11,16,14,'var(--band)',' stroke="var(--topic)" stroke-width="1.4"')+txt(x+24,y,'Band of stability',{fs:12.5,c:'var(--ink-soft)'});
     var ks=kinds(); y+=26;
     if(Q && Q.kind==='which') o+=txt(x,y,Q.done?'Which did it give out?':'Click what it gave out:',{fs:12.5,c:'var(--accent)',w:600});
     else o+=txt(x,y,'Gives out:',{fs:12.5,c:'var(--ink-soft)'});
@@ -581,7 +604,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       else if(chosen){ ring='var(--accent)'; fill='var(--accent-soft)'; }
       var full = {a:'alpha  α',bm:'beta-minus  β⁻',bp:'beta-plus  β⁺',g:'gamma  γ',n:'neutron  n'}[k];
       var g='<rect class="pk-ring" x="'+x+'" y="'+yy+'" width="168" height="27" rx="7" fill="'+fill+'" stroke="'+ring+'" stroke-width="'+(chosen||((Q&&Q.done)&&k===Q.k)?2:1)+'"/>'+
-        circ(x+15,yy+13.5,6,d.col)+txt(x+28,yy+18,full,{fs:12.5,c:'var(--ink)',x:' xml:space="preserve"'});
+        pic(k,x+(k==='g'?14:15),yy+13.5,4.4,3.1)+txt(x+28,yy+18,full,{fs:12.5,c:'var(--ink)',x:' xml:space="preserve"'});
       if(Q && Q.kind==='which' && Q.done && (k===Q.k||chosen)) g+=txt(x+156,yy+18,k===Q.k?'✓':'✗',{a:'middle',fs:14,c:k===Q.k?'var(--good)':'var(--bad)',w:700});
       o+= pickable ? '<g class="pick" data-pick="'+k+'" tabindex="0" role="button" aria-label="'+d.short+'">'+g+'</g>' : g;
     });
@@ -600,7 +623,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     o+=txt(X(52),Y(40),'N = Z',{fs:11,c:'var(--ink-faint)'});
     o+=rect(X(view.z),Y(view.n+K),K/ZMAX*w,K/NMAX*h,'none',' stroke="var(--accent)" stroke-width="1.5"');
     if(Q && Q.kind==='count') o+=circ(X(Q.t.Z),Y(Q.t.N),4.5,'none',' stroke="var(--ink)" stroke-width="1.5"');
-    var p=nucPos(); o+=circ(X(p.Z),Y(p.N),3.5,'var(--nuc)');
+    var p=nucPos(); o+=circ(X(p.Z),Y(p.N),4,'var(--nuc)',' stroke="var(--panel)" stroke-width="1.5"');
     o+=txt(x0+w/2,y0+h+15,'Z',{a:'middle',fs:11,c:'var(--ink-faint)'})+txt(x0-8,y0+h/2+4,'N',{a:'middle',fs:11,c:'var(--ink-faint)'});
     o+=txt(x0,y0+h+15,'0',{fs:11,c:'var(--ink-faint)'})+txt(x0+w,y0+h+15,String(ZMAX),{a:'end',fs:11,c:'var(--ink-faint)'})+txt(x0-3,y0+9,String(NMAX),{a:'end',fs:11,c:'var(--ink-faint)'});
     return o;
@@ -612,10 +635,84 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     return {Z:anim.from.Z+(anim.to.Z-anim.from.Z)*s, N:anim.from.N+(anim.to.N-anim.from.N)*s};
   }
 
-  function ball(x,y,label){
-    return circ(x,y,12.5,'var(--nuc)')+'<ellipse cx="'+f1(x-4)+'" cy="'+f1(y-5)+'" rx="5" ry="3.2" fill="var(--nuc-hi)" opacity=".75"/>'+
-      txt(x,y+4,label,{a:'middle',fs:11.5,c:'var(--nuc-ink)',w:700});
+  // ---- the nucleus pictures (redrawn 30 Nov 2026) ----
+  // A nucleus is drawn as a cluster of shaded balls: protons red, neutrons grey. Up to A = 19 every proton and neutron is
+  // drawn; a bigger nucleus is drawn with 19 to 31 balls in the right proportion (the legend then says "not all are drawn").
+  // The same balls are used on the chart, above the equation, in the key and for what flies out.
+  var HEX = (function(){ var p=[]; for(var i=-4;i<=4;i++) for(var j=-4;j<=4;j++){ var x=i+j/2, y=j*0.866; p.push([x,y,x*x+y*y,Math.atan2(y,x)]); }
+    p.sort(function(a,b){ return a[2]-b[2]>1e-6 ? 1 : b[2]-a[2]>1e-6 ? -1 : a[3]-b[3]; }); return p; })();
+  var FEW = {1:[[0,0]], 2:[[-0.5,0],[0.5,0]], 3:[[-0.5,0.29],[0.5,0.29],[0,-0.58]], 4:[[-0.5,-0.5],[0.5,-0.5],[-0.5,0.5],[0.5,0.5]]};
+  var ALPHA_T = [true,false,false,true];
+  function slots(n){
+    var pts = FEW[n] ? FEW[n].slice() : HEX.slice(0,n), mx=0, my=0;
+    pts.forEach(function(p){ mx+=p[0]; my+=p[1]; }); mx/=n; my/=n;
+    // nudged a little off the grid (the same way every time), so a big nucleus is a cluster, not a honeycomb
+    return pts.map(function(p,i){ var j = FEW[n] ? 0 : 0.13; return [p[0]-mx+j*Math.sin(i*2.4+1),p[1]-my+j*Math.cos(i*1.7+2)]; });
   }
+  function nDrawn(A){ return A<=19 ? A : Math.min(31, Math.round(19+(A-19)*12/219)); }
+  function nucleons(Z,N){   // one entry per ball drawn: true = proton. Mixed in a fixed order for each nuclide.
+    var A=Z+N, n=nDrawn(A), np = A<=19 ? Z : clamp(Math.round(n*Z/A),2,n-2), t=[], s=(Z*977+N*131)%2147483647||1;
+    for(var i=0;i<n;i++) t.push(i<np);
+    for(var j=n-1;j>0;j--){ s=s*48271%2147483647; var k=s%(j+1), tmp=t[j]; t[j]=t[k]; t[k]=tmp; }
+    return t;
+  }
+  // one decay in pictures: the parent's balls, the ones that leave or change (on the side the radiation leaves from), the daughter's balls
+  function decayPics(p,k){
+    var t=nucleons(p.Z,p.N), n=t.length, S=slots(n), idx=[], i;
+    for(i=0;i<n;i++) idx.push(i);
+    idx.sort(function(a,b){ return (S[b][0]*0.5-S[b][1]*0.87)-(S[a][0]*0.5-S[a][1]*0.87); });
+    var want=({a:ALPHA_T,bm:[false],bp:[true],n:[false],g:[]}[k]).slice(0,Math.max(0,n-1)), seed=idx[0];
+    // the ball nearest that side, then its nearest neighbours: one tight group
+    var mark=idx.slice().sort(function(a,b){ return Math.hypot(S[a][0]-S[seed][0],S[a][1]-S[seed][1])-Math.hypot(S[b][0]-S[seed][0],S[b][1]-S[seed][1]); }).slice(0,want.length);
+    mark.forEach(function(m,j){
+      if(t[m]===want[j]) return;
+      for(var q=n-1;q>=0;q--){ var o=idx[q]; if(mark.indexOf(o)<0 && t[o]===want[j]){ t[o]=t[m]; t[m]=want[j]; return; } }
+    });
+    var dt, ch=-1;
+    if(k==='a'||k==='n') dt=t.filter(function(v,j){ return mark.indexOf(j)<0; });
+    else { dt=t.slice(); if(k==='bm'||k==='bp'){ ch=mark[0]; dt[ch]=!dt[ch]; } }
+    return {t:t,S:S,mark:mark,dt:dt,dS:slots(dt.length),ch:ch};
+  }
+  function ballAt(x,y,r,kind,extra){   // kind: p proton, n neutron, e electron, q positron
+    return circ(x,y,r,'url(#nd-g'+kind+')',' stroke="var(--'+{p:'prot',n:'neut',e:'el',q:'po'}[kind]+'-edge)" stroke-width="'+f1(Math.max(0.5,r*0.2))+'"'+(extra||''));
+  }
+  function clusterR(S,b,r){ var R=0; S.forEach(function(p){ R=Math.max(R,Math.hypot(p[0],p[1])); }); return R*b+r; }
+  function cluster(x,y,t,S,b,r,o){
+    o=o||{}; var order=[], g='', i;
+    if(S.length<=19) b=Math.max(b,r*1.86);   // up to 19 balls sit side by side, so they can be counted; more than that are piled closer
+    for(i=0;i<S.length;i++) order.push(i);
+    order.sort(function(a,c){ return Math.hypot(S[c][0],S[c][1])-Math.hypot(S[a][0],S[a][1]); });   // outer balls first: the middle ones lie on top
+    if(o.glow) g+=circ(x,y,clusterR(S,b,r)+3.5,'none',' stroke="var(--gamma)" stroke-width="1.6" stroke-dasharray="2.5 3" opacity=".9"')+circ(x,y,clusterR(S,b,r)+1.2,'var(--gamma)',' opacity=".22"');
+    if(S.length>4) order.forEach(function(i){ g+=circ(x+S[i][0]*b,y+S[i][1]*b,r+0.9,'var(--nuc-back)'); });   // a dark backing that follows the outline
+    order.forEach(function(i){ g+=ballAt(x+S[i][0]*b,y+S[i][1]*b,r,t[i]?'p':'n'); });
+    if(o.ring && o.ring.length){   // one ring round the balls that leave or change
+      var rx=0, ry=0, rr=0; o.ring.forEach(function(i){ rx+=S[i][0]; ry+=S[i][1]; }); rx/=o.ring.length; ry/=o.ring.length;
+      o.ring.forEach(function(i){ rr=Math.max(rr,Math.hypot(S[i][0]-rx,S[i][1]-ry)); });
+      g+=circ(x+rx*b,y+ry*b,rr*b+r+1.6,'none',' stroke="var(--panel)" stroke-width="3.4"')+circ(x+rx*b,y+ry*b,rr*b+r+1.6,'none',' stroke="var(--ink)" stroke-width="1.5"');
+    }
+    return o.op!=null ? '<g opacity="'+o.op+'">'+g+'</g>' : g;
+  }
+  function nucleus(x,y,st,b,r,o){ var t=nucleons(st.Z,st.N); return cluster(x,y,t,slots(t.length),b,r,o); }
+  // a gamma ray: a short burst of wave from (x1,y1) to (x2,y2), with an arrowhead
+  function wave(x1,y1,x2,y2,amp,cyc,w,op){
+    var d='', Ln=Math.hypot(x2-x1,y2-y1)||1, ux=(x2-x1)/Ln, uy=(y2-y1)/Ln, n=Math.max(18,Math.round(Ln*1.4)), hx=x2+ux*w*2.2, hy=y2+uy*w*2.2;
+    for(var j=0;j<=n;j++){ var f=j/n, a=amp*Math.sin(Math.PI*Math.min(1,f*1.15))*Math.sin(f*Math.PI*2*cyc); d+=(j?' L':'M')+f1(x1+ux*Ln*f-uy*a)+','+f1(y1+uy*Ln*f+ux*a); }
+    return '<g opacity="'+op+'"><path d="'+d+'" fill="none" stroke="var(--gamma)" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="M'+f1(hx)+','+f1(hy)+' L'+f1(x2-uy*w*1.7)+','+f1(y2+ux*w*1.7)+' L'+f1(x2+uy*w*1.7)+','+f1(y2-ux*w*1.7)+' z" fill="var(--gamma)"/></g>';
+  }
+  // what is given out, drawn at (x,y): an alpha particle as 2 protons and 2 neutrons, an electron, a positron, a neutron, a gamma ray
+  function pic(k,x,y,b,r,op){
+    op = op==null ? 1 : op; var g='';
+    if(k==='g') return wave(x-b*1.9,y,x+b*1.3,y,r*1.15,2,Math.max(1.6,r*0.55),op);
+    if(k==='a') g=cluster(x,y,ALPHA_T,slots(4),b,r);
+    else if(k==='n') g=ballAt(x,y,r,'n');
+    else { var re=r, sg=re*0.5;
+      g=ballAt(x,y,re,k==='bm'?'e':'q')+ln(x-sg,y,x+sg,y,'#fff',Math.max(0.9,re*0.3),' stroke-linecap="round"')+(k==='bp'?ln(x,y-sg,x,y+sg,'#fff',Math.max(0.9,re*0.3),' stroke-linecap="round"'):''); }
+    return '<g opacity="'+op+'">'+g+'</g>';
+  }
+  function grad(id,hi,mid,edge){ return '<radialGradient id="nd-g'+id+'" cx=".36" cy=".32" r=".72"><stop offset="0" style="stop-color:var(--'+hi+')"/><stop offset=".5" style="stop-color:var(--'+mid+')"/><stop offset="1" style="stop-color:var(--'+edge+')"/></radialGradient>'; }
+  // a nuclide's label on the chart: the mass number raised, then the symbol
+  function labT(st){ return '<tspan font-size="11" dy="-5">'+(st.Z+st.N)+'</tspan><tspan font-size="14" font-weight="700" dy="5" dx="1">'+sym(st.Z)+(st.ex?'*':'')+'</tspan>'; }
 
   function draw(){
     var L=lay(), o='';
@@ -624,7 +721,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var gw=K*C;
     o+='<defs><clipPath id="nd-clip"><rect x="'+L.gx+'" y="'+L.gy+'" width="'+gw+'" height="'+gw+'"/></clipPath>'+
       '<clipPath id="nd-clipx"><rect x="'+(L.gx-2)+'" y="'+(L.gy+gw)+'" width="'+(gw+4)+'" height="40"/></clipPath>'+
-      '<clipPath id="nd-clipy"><rect x="0" y="'+(L.gy-2)+'" width="'+L.gx+'" height="'+(gw+4)+'"/></clipPath></defs>';
+      '<clipPath id="nd-clipy"><rect x="0" y="'+(L.gy-2)+'" width="'+L.gx+'" height="'+(gw+4)+'"/></clipPath>'+
+      grad('p','prot-hi','prot','prot-edge')+grad('n','neut-hi','neut','neut-edge')+grad('e','el-hi','beta','el-edge')+grad('q','po-hi','pos','po-edge')+'</defs>';
     o+=rect(L.gx,L.gy,gw,gw,'var(--panel)',' stroke="var(--panel-border)"');
     // cells, band, grid lines (clipped to the window)
     var g='';
@@ -634,8 +732,19 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       var x=cx(L,z)-C/2, y=cy(L,n)-C/2;
       if(inBand(z,n)) g+=rect(x,y,C,C,'var(--band)');
     }
+    var pn=nucPos(), hx=cx(L,pn.Z)-C/2, hy=cy(L,pn.N)-C/2;   // its row and column, to read Z and N off the axes
+    g+=rect(L.gx,hy,gw,C,'var(--ink)',' opacity=".05"')+rect(hx,L.gy,C,gw,'var(--ink)',' opacity=".05"');
     for(var zz=z0; zz<=z0+K+2; zz++){ var xx=cx(L,zz)-C/2; g+=ln(xx,L.gy,xx,L.gy+gw,'var(--panel-border)',1); }
     for(var nn=n0; nn<=n0+K+2; nn++){ var yy=cy(L,nn)+C/2; g+=ln(L.gx,yy,L.gx+gw,yy,'var(--panel-border)',1); }
+    // the edge of the band of stability, stepped round its squares
+    for(var bz=z0; bz<=z0+K+2; bz++) for(var bn=n0; bn<=n0+K+2; bn++){
+      if(bz<1||bn<0||!inBand(bz,bn)) continue;
+      var bx0=cx(L,bz)-C/2, by0=cy(L,bn)-C/2, eg=' stroke-linecap="square" opacity=".75"';
+      if(!inBand(bz,bn+1)) g+=ln(bx0,by0,bx0+C,by0,'var(--topic)',1.4,eg);
+      if(!inBand(bz,bn-1)) g+=ln(bx0,by0+C,bx0+C,by0+C,'var(--topic)',1.4,eg);
+      if(!inBand(bz-1,bn)) g+=ln(bx0,by0,bx0,by0+C,'var(--topic)',1.4,eg);
+      if(!inBand(bz+1,bn)) g+=ln(bx0+C,by0,bx0+C,by0+C,'var(--topic)',1.4,eg);
+    }
     if(view.z<=0.01) g+=rect(L.gx,L.gy,C*0.5,gw,'none');
     // the trail of earlier positions
     hist.forEach(function(h,i){
@@ -645,7 +754,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(!(anim && i===hist.length-1)) g+=arrow(a.x+ux*8,a.y+uy*8,b.x-ux*13,b.y-uy*13,D[h.k].col,2.4);
       g+=circ(a.x,a.y,6,'var(--panel)',' stroke="var(--ink-faint)" stroke-width="1.5"');
     });
-    if(hist.length && (hist[0].from.Z!==cur.Z || hist[0].from.N!==cur.N || anim)) g+=txt(cx(L,hist[0].from.Z)+9,cy(L,hist[0].from.N)-8,lab(hist[0].from.Z,hist[0].from.N,hist[0].from.ex),{fs:11.5,c:'var(--ink-soft)',halo:1});
+    if(hist.length && Math.abs(hist[0].from.Z-pn.Z)+Math.abs(hist[0].from.N-pn.N)>0.6 && !(anim && anim.t<600 && hist.length===1)) g+= cx(L,hist[0].from.Z)>L.gx+58 ? txt(cx(L,hist[0].from.Z)-10,cy(L,hist[0].from.N)+5,labT(hist[0].from),{a:'end',c:'var(--ink-soft)',halo:1})   // on the left: nothing moves that way
+      : txt(cx(L,hist[0].from.Z)+10,cy(L,hist[0].from.N)-8,labT(hist[0].from),{c:'var(--ink-soft)',halo:1});
     // a question: the square chosen, the cursor, the ghost of the daughter
     if(Q){
       if(Q.kind==='which'){
@@ -654,12 +764,12 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
           var dl2=Math.hypot(b2.x-a2.x,b2.y-a2.y), ux2=(b2.x-a2.x)/dl2, uy2=(b2.y-a2.y)/dl2;
           g+=arrow(a2.x+ux2*14,a2.y+uy2*14,b2.x-ux2*14,b2.y-uy2*14,'var(--ink-faint)',2,' stroke-dasharray="5 4"');
           g+=circ(b2.x,b2.y,12.5,'none',' stroke="var(--ink-soft)" stroke-width="1.6" stroke-dasharray="4 3"');
-          g+=txt(b2.x+15,b2.y-10,lab(Q.q.Z,Q.q.N,false),{fs:12.5,c:'var(--ink-soft)',halo:1});
+          g+=txt(b2.x+16,b2.y+5,labT(Q.q),{c:'var(--ink-soft)',halo:1});
         }
       }
-      if(Q.kind==='count' && !(cur.Z===Q.t.Z && cur.N===Q.t.N)){
-        var tx2=cx(L,Q.t.Z), ty2=cy(L,Q.t.N);
-        g+=circ(tx2,ty2,12.5,'none',' stroke="var(--ink-soft)" stroke-width="1.6" stroke-dasharray="4 3"')+txt(tx2+15,ty2-10,lab(Q.t.Z,Q.t.N,false),{fs:12.5,c:'var(--ink-soft)',halo:1});
+      var tx2=cx(L,Q.t?Q.t.Z:0), ty2=cy(L,Q.t?Q.t.N:0);
+      if(Q.kind==='count' && !(cur.Z===Q.t.Z && cur.N===Q.t.N) && tx2>L.gx && tx2<L.gx+gw && ty2>L.gy && ty2<L.gy+gw){   // only when its square is in the window
+        g+=circ(tx2,ty2,12.5,'none',' stroke="var(--ink-soft)" stroke-width="1.6" stroke-dasharray="4 3"')+txt(tx2+16,ty2+5,labT(Q.t),{c:'var(--ink-soft)',halo:1});
       }
       if(Q.kind==='path'){
         var prev=Q.p;
@@ -688,34 +798,42 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     }
     // the nucleus and what it gives out
     var p=nucPos(), nx=cx(L,p.Z), ny=cy(L,p.N);
+    var lbl = anim ? (anim.t<600?anim.from:anim.to) : cur;
+    var hot = !!lbl.ex || !!(anim && anim.k==='g' && anim.t<600);   // an excited nucleus glows until it gives out its gamma ray
+    if(anim && anim.t<420) g+=circ(cx(L,anim.from.Z),cy(L,anim.from.N),14+anim.t/22,'none',' stroke="'+D[anim.k].col+'" stroke-width="2" opacity="'+f1(1-anim.t/420)+'"');
+    g+=nucleus(nx,ny,lbl,3.7,2.8,{glow:hot});
+    var lx = nx>L.gx+gw-70 ? nx-17 : nx+17, la = nx>L.gx+gw-70 ? 'end' : 'start';
+    g+=txt(lx,ny+5,labT(lbl),{a:la,c:'var(--ink)',halo:1});
     if(anim){
+      // what it gives out flies up and to the right, clear of the label and of the square the nucleus moves to
       var t=anim.t, k=anim.k, d=D[k], s=clamp(t/900,0,1), op=t<600?1:clamp(1-(t-600)/300,0,1);
-      var sx=cx(L,anim.from.Z), sy=cy(L,anim.from.N), ex=sx+s*92, ey=sy-s*58;
+      var sx=cx(L,anim.from.Z), sy=cy(L,anim.from.N), fx=0.492, fy=-0.871, dist=14+s*96, ex=sx+fx*dist, ey=sy+fy*dist;
       if(k==='g'){
-        var wv=''; for(var j=0;j<=30;j++){ var f=j/30, xx2=sx+(ex-sx)*f*1.0+0, yy2=sy+(ey-sy)*f; var nx2=-(ey-sy), ny2=(ex-sx), nl=Math.hypot(nx2,ny2)||1; var amp=4*Math.sin(f*Math.PI*6); wv+=(j?' L':'M')+f1(xx2+nx2/nl*amp)+','+f1(yy2+ny2/nl*amp); }
-        g+='<path d="'+wv+'" fill="none" stroke="'+d.col+'" stroke-width="2.4" opacity="'+op+'"/>';
-        if(t<500) g+=circ(sx,sy,15+t/40,'none',' stroke="var(--gamma)" stroke-width="2" opacity="'+f1(1-t/500)+'"');
-      } else if(k==='a'){
-        [[-3.5,-3.5,'var(--alpha)'],[3.5,3.5,'var(--alpha)'],[3.5,-3.5,'var(--neu)'],[-3.5,3.5,'var(--neu)']].forEach(function(c){ g+=circ(ex+c[0],ey+c[1],4.2,c[2],' opacity="'+op+'"'); });
+        var tail=Math.max(12,dist-48);
+        g+=wave(sx+fx*tail,sy+fy*tail,ex,ey,5,3,2.2,op)+(dist>36?txt(ex+12,ey+10,'γ',{fs:13,c:d.col,w:700,op:op,halo:1}):'');
       } else {
-        g+=circ(ex,ey,k==='n'?5.5:4,d.col,' opacity="'+op+'"');
-        if(k!=='n') g+=txt(ex+8,ey-6,k==='bm'?'e⁻':'e⁺',{fs:12,c:d.col,w:600,op:op});
+        g+=ln(ex-fx*24,ey-fy*24,ex-fx*9,ey-fy*9,d.col,2.4,' stroke-linecap="round" opacity="'+f1(op*0.35)+'"');
+        g+=pic(k,ex,ey,4.4,3.3,op);
+        if(dist>36) g+=txt(ex+(k==='a'?11:8),ey+10,{a:'α',bm:'e⁻',bp:'e⁺',n:'n'}[k],{fs:13,c:d.col,w:700,op:op,halo:1});
+        if(level!=='igcse' && (k==='bm'||k==='bp')){   // the antineutrino (β⁻) or neutrino (β⁺) leaves too
+          var vx=sx-0.42*dist, vy=sy-0.91*dist;
+          g+=circ(vx,vy,2.6,'var(--panel)',' stroke="var(--ink-soft)" stroke-width="1.3" stroke-dasharray="2 1.6" opacity="'+op+'"')+
+            (dist>36?txt(vx-9,vy+9,'ν',{a:'end',fs:13,c:'var(--ink-soft)',w:600,op:op,halo:1})+(k==='bm'?ln(vx-17.5,vy-1.5,vx-9.5,vy-1.5,'var(--ink-soft)',1.4,' opacity="'+op+'"'):''):'');
+        }
       }
     }
-    var lbl = anim ? (anim.t<600?anim.from:anim.to) : cur;
-    g+=ball(nx,ny,sym(lbl.Z));
-    var lx = nx>L.gx+gw-70 ? nx-16 : nx+16, la = nx>L.gx+gw-70 ? 'end' : 'start';
-    g+=txt(lx,ny-13,lab(lbl.Z,lbl.N,lbl.ex),{a:la,fs:13,c:'var(--ink)',w:600,halo:1});
     o+='<g clip-path="url(#nd-clip)">'+g+'</g>';
     // axes
     var ax='';
-    for(var tz=Math.floor(view.z); tz<=view.z+K; tz++){ var tx=cx(L,tz); if(tx<L.gx||tx>L.gx+gw) continue; ax+=txt(tx,L.gy+gw+15,String(tz),{a:'middle',fs:11,c:'var(--ink-soft)'}); }
+    o+=rect(L.gx,L.gy,gw,gw,'none',' stroke="var(--ink-faint)" stroke-width="1.2"');
+    var pz=Math.round(p.Z), pN=Math.round(p.N);
+    for(var tz=Math.floor(view.z); tz<=view.z+K; tz++){ var tx=cx(L,tz); if(tx<L.gx||tx>L.gx+gw) continue; ax+=txt(tx,L.gy+gw+15,String(tz),tz===pz?{a:'middle',fs:12,c:'var(--ink)',w:700}:{a:'middle',fs:11,c:'var(--ink-soft)'}); }
     var ay='';
-    for(var tn=Math.floor(view.n); tn<=view.n+K; tn++){ var ty=cy(L,tn); if(ty<L.gy||ty>L.gy+gw) continue; ay+=txt(L.gx-5,ty+4,String(tn),{a:'end',fs:11,c:'var(--ink-soft)'}); }
+    for(var tn=Math.floor(view.n); tn<=view.n+K; tn++){ var ty=cy(L,tn); if(ty<L.gy||ty>L.gy+gw) continue; ay+=txt(L.gx-5,ty+4,String(tn),tn===pN?{a:'end',fs:12,c:'var(--ink)',w:700}:{a:'end',fs:11,c:'var(--ink-soft)'}); }
     o+='<g clip-path="url(#nd-clipx)">'+ax+'</g><g clip-path="url(#nd-clipy)">'+ay+'</g>';
     o+=txt(L.gx+gw/2,L.gy+gw+33,'proton number Z →',{a:'middle',fs:12.5,c:'var(--ink)'});
     o+=txt(0,0,'neutron number N →',{a:'middle',fs:12.5,c:'var(--ink)',x:' transform="translate('+(L.gx-36)+','+(L.gy+gw/2)+') rotate(-90)"'});
-    o+=drawEq(L)+drawKey(L)+drawInset(L);
+    o+=drawEq(L)+drawLegend(L)+drawKey(L)+drawInset(L);
     var f=document.activeElement, keep = f && svg.contains(f) ? f.getAttribute('data-pick') : null;
     svg.innerHTML=o;
     if(keep){ var el=svg.querySelector('.pick[data-pick="'+keep+'"]'); if(el) el.focus(); }
