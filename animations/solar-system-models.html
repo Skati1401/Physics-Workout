@@ -375,6 +375,140 @@
     </div>
   </section>
 </div>
+<script id="planet-kit-js">
+/* Planet kit: the planets as lit, shaded balls with their own markings (see tools/ANIMATION-STYLE.md, "The planet kit").
+   Master copy: tools/planet-kit/kit.js. Copied into pages by tools/planet-kit.py; never edit the copy in a page.
+   Every function returns SVG markup as a string, in the caller's own units. Directions are [right, down, towards the viewer], as in the space kit. */
+var PK=(function(){
+  var uid=0;
+  function f(n){ return String(Math.round(n*100)/100); }
+  function nid(){ return 'pk'+(uid++); }
+  function hash(n){ var x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+  // c: light, middle, dark. bands: [top, bottom, colour, opacity] with y in radii (-1 the north pole, 1 the south pole). flat: polar radius / equatorial radius.
+  var LOOK={
+    Mercury:{c:['#e2dcd2','#aaa399','#56514b']},
+    Venus:{c:['#fdf4d6','#ecd7a0','#a8813f']},
+    Mars:{c:['#f4b488','#d7744a','#7c3319']},
+    Jupiter:{c:['#f7ead3','#e6d0ae','#8e6a4b'],flat:.935,bands:[[-1,-.74,'#9a8672',.75],[-.63,-.55,'#b58a66',.7],[-.47,-.42,'#c9a37e',.45],[-.35,-.13,'#a65f38',.92],[-.13,.11,'#f6ebd2',.75],[.11,.35,'#b06d47',.85],[.5,.58,'#b89270',.65],[.66,.7,'#c2a183',.45],[.76,1,'#94806f',.75]]},
+    Saturn:{c:['#fbf0c9','#ead7a2','#9c8452'],flat:.9,bands:[[-1,-.8,'#a89466',.7],[-.66,-.56,'#cdb57e',.6],[-.36,-.24,'#d6bd86',.6],[-.08,.08,'#fbf2cf',.65],[.24,.38,'#cfb47c',.6],[.58,.7,'#c2a976',.6],[.82,1,'#9f8e68',.7]]},
+    Uranus:{c:['#e6fafa','#b5e4e8','#5fa3b0'],bands:[[-1,-.72,'#dff7f7',.5],[.1,.3,'#a5d9df',.35]]},
+    Neptune:{c:['#a9c2ff','#4d73da','#1b2f7c'],bands:[[-1,-.78,'#3b5bc2',.6],[-.3,-.16,'#6c8ee8',.4],[.14,.34,'#3a5ac0',.5],[.74,1,'#2f4cae',.6]]},
+    Io:{c:['#fbf3a8','#e4cf5c','#8a7424']}, Europa:{c:['#ffffff','#e3ddd0','#8d8474']}, Ganymede:{c:['#e3dccf','#a79a88','#544b40']}, Callisto:{c:['#b3a898','#7a6f61','#3a342d']}
+  };
+  function sunDir(S){
+    S=S||[-.62,-.38,.69]; var l=Math.sqrt(S[0]*S[0]+S[1]*S[1]+S[2]*S[2])||1, p=Math.sqrt(S[0]*S[0]+S[1]*S[1])||1e-6;
+    return {u:S[0]/p, v:S[1]/p, p:p/l, z:Math.max(.06,Math.min(1,S[2]/l))};
+  }
+  // the lit ball: colours c, lit from o.S; `inside` is drawn over the colour and under the shading, clipped to the ball
+  function ball(x,y,r,c,o,inside){
+    o=o||{}; var d=sunDir(o.S), id=nid(), s='', nt=o.night===undefined?.74:o.night;
+    var D=r*(1-d.z*d.z)/(2*d.z), rho=D+r*d.z, soft=r*(o.soft===undefined?.22:o.soft), G=rho+soft;
+    s+='<defs><radialGradient id="'+id+'a" cx="'+f(.5+d.u*d.p*.32)+'" cy="'+f(.5+d.v*d.p*.32)+'" r=".8"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".5" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></radialGradient>';
+    if(r>=3) s+='<radialGradient id="'+id+'n" gradientUnits="userSpaceOnUse" cx="'+f(x+d.u*D)+'" cy="'+f(y+d.v*D)+'" r="'+f(G)+'"><stop offset="'+f(Math.max(0,(rho-soft)/G))+'" stop-color="#03050c" stop-opacity="0"/><stop offset="1" stop-color="#03050c" stop-opacity="'+nt+'"/></radialGradient>'
+      +'<radialGradient id="'+id+'l"><stop offset=".72" stop-color="#03050c" stop-opacity="0"/><stop offset="1" stop-color="#03050c" stop-opacity=".42"/></radialGradient>';
+    if(inside) s+='<clipPath id="'+id+'c"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'"/></clipPath>';
+    s+='</defs><circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'" fill="url(#'+id+'a)"/>';
+    if(inside) s+='<g clip-path="url(#'+id+'c)">'+inside+'</g>';
+    if(r>=3) s+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'" fill="url(#'+id+'l)"/><circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r+.2)+'" fill="url(#'+id+'n)"/>';
+    return s;
+  }
+  // a belt with wavy edges, so the cloud tops look turbulent
+  function belt(x,y,r,b,seed,wave){
+    var n=wave?18:1, top=[], bot=[], i, X;
+    for(i=0;i<=n;i++){ X=x-r+2*r*i/n;
+      top.push(f(X)+' '+f(y+b[0]*r+(wave?(hash(seed+i*1.7)-.5)*wave:0)));
+      bot.unshift(f(X)+' '+f(y+b[1]*r+(wave?(hash(seed+9+i*2.3)-.5)*wave:0))); }
+    return '<path d="M'+top.concat(bot).join(' L')+' Z" fill="'+b[2]+'" opacity="'+b[3]+'"/>';
+  }
+  // a marking at a longitude and latitude on a ball turned by `spin` degrees; returns null on the far side
+  function at(x,y,r,lon,yy,spin){
+    var a=(lon+(spin||0))*Math.PI/180, w=Math.sqrt(Math.max(0,1-yy*yy)), c=Math.cos(a);
+    return c<=.08?null:{x:x+r*w*Math.sin(a), y:y+r*yy, k:c};
+  }
+  function marks(name,x,y,r,o){
+    var s='', L=LOOK[name], sp=o.spin||0, q, i, id;
+    if(o.pole){      // seen from above a pole: the belts are rings round it
+      (L.bands||[]).forEach(function(b){ if(b[1]>0 || b[0]<=-1) return; var r1=r*Math.sqrt(1-b[0]*b[0]), r2=r*Math.sqrt(1-b[1]*b[1]);
+        s+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f((r1+r2)/2)+'" fill="none" stroke="'+b[2]+'" stroke-width="'+f(Math.max(.6,r2-r1))+'" opacity="'+b[3]+'"/>'; });
+      if(L.bands) s+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r*.3)+'" fill="'+L.bands[0][2]+'" opacity="'+L.bands[0][3]+'"/>';
+      return s;
+    }
+    if(L.bands && r>=5){
+      var blur=r>=26 && !o.fast; if(blur){ id=nid(); s+='<defs><filter id="'+id+'" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="'+f(r*.011)+'"/></filter></defs><g filter="url(#'+id+')">'; }
+      L.bands.forEach(function(b,j){ if(r<12 && b[1]-b[0]<.12) return; s+=belt(x,y,r,b,j*31+7,(name==='Jupiter' && r>=26)?r*.035:0); });
+      if(blur) s+='</g>';
+    }
+    if(name==='Jupiter' && r>=9){
+      q=at(x,y,r,25,.4,sp);
+      if(q){ s+='<ellipse cx="'+f(q.x)+'" cy="'+f(q.y)+'" rx="'+f(r*.2*q.k)+'" ry="'+f(r*.115)+'" fill="#f1e2c6" opacity=".9"/>'
+        +'<ellipse cx="'+f(q.x)+'" cy="'+f(q.y)+'" rx="'+f(r*.155*q.k)+'" ry="'+f(r*.085)+'" fill="#bf5536"/>';
+        if(r>=26) s+='<ellipse cx="'+f(q.x-r*.02)+'" cy="'+f(q.y-r*.012)+'" rx="'+f(r*.09*q.k)+'" ry="'+f(r*.045)+'" fill="#d9795a" opacity=".85"/>'; }
+      if(r>=26){
+        [[-70,.62],[-38,.63],[-8,.62],[62,.63]].forEach(function(m){ q=at(x,y,r,m[0],m[1],sp); if(q) s+='<ellipse cx="'+f(q.x)+'" cy="'+f(q.y)+'" rx="'+f(r*.035*q.k)+'" ry="'+f(r*.024)+'" fill="#fbf4e2" opacity=".9"/>'; });
+        [-60,-30,5,40,70].forEach(function(lon,j){ q=at(x,y,r,lon,-.12,sp); if(q) s+='<path d="M'+f(q.x)+' '+f(q.y)+' q'+f(r*.06*q.k)+' '+f(r*.07)+' '+f(r*.2*q.k)+' '+f(r*.085)+'" fill="none" stroke="#7d8798" stroke-width="'+f(r*.014)+'" stroke-linecap="round" opacity=".45"/>'; });
+        [[-50,-.25],[10,-.22],[55,.22],[-20,.25]].forEach(function(m){ q=at(x,y,r,m[0],m[1],sp); if(q) s+='<ellipse cx="'+f(q.x)+'" cy="'+f(q.y)+'" rx="'+f(r*.1*q.k)+'" ry="'+f(r*.018)+'" fill="#6e3a22" opacity=".5"/>'; });
+      }
+    }
+    if(name==='Saturn' && r>=26){ q=at(x,y,r,-20,-.3,sp); if(q) s+='<ellipse cx="'+f(q.x)+'" cy="'+f(q.y)+'" rx="'+f(r*.07*q.k)+'" ry="'+f(r*.022)+'" fill="#fff8e0" opacity=".7"/>'; }
+    if(name==='Neptune' && r>=9){
+      q=at(x,y,r,-22,.24,sp); if(q) s+='<ellipse cx="'+f(q.x)+'" cy="'+f(q.y)+'" rx="'+f(r*.2*q.k)+'" ry="'+f(r*.11)+'" fill="#22367f" opacity=".85"/>';
+      if(r>=14) [[-30,.07,.2],[30,-.42,.26],[45,.5,.16]].forEach(function(m){ q=at(x,y,r,m[0],m[1],sp); if(q) s+='<path d="M'+f(q.x-r*m[2]*q.k/2)+' '+f(q.y)+' q'+f(r*m[2]*q.k/2)+' '+f(-r*.035)+' '+f(r*m[2]*q.k)+' 0" fill="none" stroke="#f4f8ff" stroke-width="'+f(r*.035)+'" stroke-linecap="round" opacity=".8"/>'; });
+    }
+    if(name==='Uranus' && r>=14) s+='<ellipse cx="'+f(x-r*.5)+'" cy="'+f(y-r*.1)+'" rx="'+f(r*.5)+'" ry="'+f(r*.75)+'" fill="#f1fdfd" opacity=".13"/>';
+    if(name==='Venus' && r>=8){
+      [[-.55,.3],[-.1,.5],[.35,.36]].forEach(function(m,j){ s+='<path d="M'+f(x-r)+' '+f(y+m[0]*r-r*.2)+' Q'+f(x+r*m[1])+' '+f(y+m[0]*r+r*.05)+' '+f(x+r)+' '+f(y+m[0]*r-r*.28)+'" fill="none" stroke="'+(j%2?'#fffbe8':'#c9a660')+'" stroke-width="'+f(r*(j%2?.1:.14))+'" opacity=".45"/>'; });
+    }
+    if(name==='Mars'){
+      if(r>=4) s+='<ellipse cx="'+f(x)+'" cy="'+f(y-r*.97)+'" rx="'+f(r*.42)+'" ry="'+f(r*.16)+'" fill="#fdfaf5"/>';
+      if(r>=7){
+        s+='<ellipse cx="'+f(x)+'" cy="'+f(y+r*.99)+'" rx="'+f(r*.3)+'" ry="'+f(r*.09)+'" fill="#fdfaf5" opacity=".9"/>';
+        [[-15,-.05,.16,.3,-18],[20,.3,.34,.12,8],[-55,.35,.2,.1,-10],[60,-.35,.22,.11,14],[130,.1,.3,.14,0],[-140,-.2,.24,.16,20],[-100,.45,.26,.1,-6]].forEach(function(m){
+          q=at(x,y,r,m[0],m[1],sp); if(q) s+='<ellipse cx="'+f(q.x)+'" cy="'+f(q.y)+'" rx="'+f(r*m[2]*q.k)+'" ry="'+f(r*m[3])+'" transform="rotate('+m[4]+' '+f(q.x)+' '+f(q.y)+')" fill="#6f3a26" opacity=".5"/>'; });
+        q=at(x,y,r,75,.1,sp); if(q && r>=12) s+='<ellipse cx="'+f(q.x)+'" cy="'+f(q.y)+'" rx="'+f(r*.3*q.k)+'" ry="'+f(r*.04)+'" fill="#5a2a1c" opacity=".55"/>';
+      }
+    }
+    if(name==='Mercury' && r>=7){
+      for(i=0;i<(r>=14?16:8);i++){ var a=hash(i*3.1)*6.283, d=Math.sqrt(hash(i*5.3))*.86, cr=r*(.04+.09*hash(i*7.7)), k=Math.sqrt(1-d*d*.8), cx=x+r*d*Math.cos(a), cy=y+r*d*Math.sin(a);
+        s+='<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+f(cr*k)+'" ry="'+f(cr)+'" transform="rotate('+f(a*57.3)+' '+f(cx)+' '+f(cy)+')" fill="#6a645d" opacity=".5"/>'
+          +'<ellipse cx="'+f(cx+cr*.18)+'" cy="'+f(cy+cr*.18)+'" rx="'+f(cr*k*.72)+'" ry="'+f(cr*.72)+'" transform="rotate('+f(a*57.3)+' '+f(cx)+' '+f(cy)+')" fill="#cfc9bf" opacity=".4"/>'; }
+      if(r>=14) for(i=0;i<5;i++) s+='<line x1="'+f(x+r*.3)+'" y1="'+f(y+r*.45)+'" x2="'+f(x+r*.3+r*.5*Math.cos(i*1.26+.4))+'" y2="'+f(y+r*.45+r*.5*Math.sin(i*1.26+.4))+'" stroke="#e9e4da" stroke-width="'+f(r*.02)+'" opacity=".35"/>';
+    }
+    return s;
+  }
+  // Saturn's rings, in units of the planet's radius: the faint C ring, the bright B ring, the Cassini division, the A ring
+  var RINGS=[[1.24,1.53,'#8f8164',.42],[1.53,1.95,'#e9d8a8',.96],[2.03,2.27,'#cfbd8e',.9]];
+  function halfRing(x,y,R1,R2,k,front){
+    var a=front?0:1;
+    return 'M'+f(x-R2)+' '+f(y)+' A'+f(R2)+' '+f(R2*k)+' 0 0 '+a+' '+f(x+R2)+' '+f(y)+' L'+f(x+R1)+' '+f(y)+' A'+f(R1)+' '+f(R1*k)+' 0 0 '+(1-a)+' '+f(x-R1)+' '+f(y)+' Z';
+  }
+  function rings(x,y,r,o,front){
+    o=o||{}; var k=o.open===undefined?.2:o.open, s='', d=sunDir(o.S), id=nid(), all='';
+    RINGS.forEach(function(g){ if(r<8 && g[3]<.7) return; var p=halfRing(x,y,g[0]*r,g[1]*r,k,front); all+=p+' '; s+='<path d="'+p+'" fill="'+g[2]+'" opacity="'+g[3]+'"/>'; });
+    if(r>=18){
+      [[1.62,'#c9b683',.7],[1.72,'#f6e9c0',.7],[1.83,'#d2bf8c',.7],[1.9,'#f3e4b6',.6],[2.12,'#b9a87c',.6]].forEach(function(g){
+        s+='<path d="M'+f(x-g[0]*r)+' '+f(y)+' A'+f(g[0]*r)+' '+f(g[0]*r*k)+' 0 0 '+(front?0:1)+' '+f(x+g[0]*r)+' '+f(y)+'" fill="none" stroke="'+g[1]+'" stroke-width="'+f(r*.022)+'" opacity="'+g[2]+'"/>'; });
+      s+='<path d="M'+f(x-2.21*r)+' '+f(y)+' A'+f(2.21*r)+' '+f(2.21*r*k)+' 0 0 '+(front?0:1)+' '+f(x+2.21*r)+' '+f(y)+'" fill="none" stroke="#4d4633" stroke-width="'+f(r*.008)+'" opacity=".7"/>';
+      // the planet's shadow across the rings, on the side away from the Sun
+      var sd=d.u<=0?1:-1, x0=sd>0?x:x-2.4*r;
+      s+='<defs><clipPath id="'+id+'"><path d="'+all+'"/></clipPath></defs><rect x="'+f(x0)+'" y="'+f(y-r*k*.98)+'" width="'+f(2.4*r)+'" height="'+f(2*r*k*.98)+'" fill="#05070d" opacity="'+f(.62*d.p)+'" clip-path="url(#'+id+')"/>';
+    }
+    return s;
+  }
+  // PK.planet(name, x, y, r, {S, spin, night, tilt, open, fast, rings, pole})
+  function planet(name,x,y,r,o){
+    o=o||{}; var L=LOOK[name]; if(!L) return '';
+    var k=(L.flat && r>=14 && !o.pole)?L.flat:1, s='', body, ring=name==='Saturn' && o.rings!==false && r>=3;
+    body=ball(x,y,r,L.c,o,r>=4?marks(name,x,y,r,o):'');
+    if(ring && r>=18){ var id=nid();      // the rings' shadow on the cloud tops
+      body+='<defs><clipPath id="'+id+'"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'"/></clipPath></defs><path d="M'+f(x-1.75*r)+' '+f(y+r*.07)+' A'+f(1.75*r)+' '+f(1.75*r*(o.open===undefined?.2:o.open)/k)+' 0 0 0 '+f(x+1.75*r)+' '+f(y+r*.07)+'" fill="none" stroke="#2a2213" stroke-width="'+f(r*.1)+'" opacity=".3" clip-path="url(#'+id+')"/>'; }
+    if(k<1) body='<g transform="translate('+f(x)+' '+f(y)+') scale(1 '+k+') translate('+f(-x)+' '+f(-y)+')">'+body+'</g>';
+    s=(ring?rings(x,y,r,o,false):'')+body+(ring?rings(x,y,r,o,true):'');
+    if(o.tilt) s='<g transform="rotate('+f(o.tilt)+' '+f(x)+' '+f(y)+')">'+s+'</g>';
+    return s;
+  }
+  return {planet:planet, ball:ball, rings:rings, look:LOOK, hash:hash};
+})();
+</script>
 <script id="space-kit-js">
 /* Space kit (16 Nov 2026): the Sun, the Earth and the Moon for the Year 9 space animations (8L).
    Master copy: tools/space-kit/kit.js. Never edit the copy inside a page: edit this file, then run
@@ -812,17 +946,10 @@ var SK=(function(){
     return pts;
   }
   function dir(a,b){ var dx=b[0]-a[0], dy=b[1]-a[1], l=Math.sqrt(dx*dx+dy*dy)||1; return [dx/l, dy/l, 0]; }
-  var PCOL={mercury:['#b9b3aa','#8a857d'], venus:['#f1e3b8','#cdb98a'], mars:['#e0704f','#a5391f'], jupiter:['#e6c79f','#b98a5c'], saturn:['#ecd9a0','#bfa46a']};
-  var gid=0;
-  function planet(p,x,y,r,S){
-    var c=PCOL[p], id='ms-p'+(gid++), s='';
-    s+='<defs><radialGradient id="'+id+'" cx=".4" cy=".38" r=".75"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></radialGradient></defs>';
-    if(p==='saturn') s+='<ellipse cx="'+f(x)+'" cy="'+f(y)+'" rx="'+f(r*2.1)+'" ry="'+f(r*.75)+'" fill="none" stroke="#d8c48e" stroke-width="'+f(Math.max(1.2,r*.28))+'" opacity=".9"/>';
-    s+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'" fill="url(#'+id+')"/>';
-    if(p==='jupiter' && r>=5){ [-.35,.2,.5].forEach(function(k){ var hw=r*Math.sqrt(1-k*k); s+=line([x-hw,y+k*r],[x+hw,y+k*r],{col:'#a8754a',w:Math.max(.8,r*.13),op:.8}); }); }
-    if(p==='saturn') s+='<path d="M'+f(x-r*2.1)+' '+f(y)+' A'+f(r*2.1)+' '+f(r*.75)+' 0 0 0 '+f(x+r*2.1)+' '+f(y)+'" fill="none" stroke="#d8c48e" stroke-width="'+f(Math.max(1.2,r*.28))+'"/>';
-    if(S) s+=SK.shade(x,y,r,S,{op:.55});
-    return s;
+  // the planets are drawn by the planet kit (PK), lit from the Sun's direction S; with no S, lit from the front
+  function planet(p,x,y,r,S,o){
+    o=o||{}; o.S=S||[-.35,-.35,.87]; if(o.night===undefined) o.night=.62; if(o.open===undefined) o.open=.36;
+    return PK.planet(p.charAt(0).toUpperCase()+p.slice(1),x,y,r,o);
   }
   function earthAt(x,y,r,S){ return SK.earth(x,y,r,{N:[0,0,1],ref:[1,0,0],spin:120,S:S,night:.55}); }
   function marsDisc(x,y,r){ return '<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r*2.4)+'" fill="#ff7a59" opacity=".18"/>'+planet('mars',x,y,r,null); }
@@ -980,13 +1107,24 @@ var SK=(function(){
   function retro(tt,m){ if(typeof m!=='string') m=m?'kepler':'copernicus'; var a=mgeo(m,T0+tt-0.5).lam, b=mgeo(m,T0+tt+0.5).lam; return wrap180(b-a); }
   var HZ=350;     // top of the rooftops
   function skyline(){
-    // rooftops, a chimney and two trees along the bottom of the picture, in front of the sky
-    var d='M0 '+H+' L0 360 C0 350 8 342 16 344 C24 336 36 340 38 352 L38 366 L60 366 L60 356 L84 340 L108 356 L108 366 L126 366 L126 360 L150 360 L150 370 L172 370 L172 356 L180 356 L180 348 L188 348 L188 356 L198 344 L236 344 L254 360 L254 370 L284 370 L284 364 L360 364 L360 372 L376 372'
-      +' C376 362 384 352 394 352 C400 344 412 344 420 352 L420 '+H+' Z';
-    return '<defs><linearGradient id="ms-glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16294d" stop-opacity="0"/><stop offset="1" stop-color="#1d3a66" stop-opacity=".8"/></linearGradient></defs>'
-      +'<rect x="0" y="250" width="'+W+'" height="'+(H-250)+'" fill="url(#ms-glow)"/>'
-      +'<path d="'+d+'" fill="#020309"/>'
-      +'<rect x="212" y="355" width="8" height="7" fill="#f2c96b" opacity=".75"/><rect x="96" y="358" width="7" height="6" fill="#f2c96b" opacity=".55"/>';
+    // a village at night along the bottom of the picture, in front of the sky: far hills and trees, then rooftops, chimneys, a church and two big trees
+    var s='<defs><linearGradient id="ms-glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16294d" stop-opacity="0"/><stop offset=".7" stop-color="#1d3a66" stop-opacity=".75"/><stop offset="1" stop-color="#3a4f7a" stop-opacity=".9"/></linearGradient></defs>'
+      +'<rect x="0" y="236" width="'+W+'" height="'+(H-236)+'" fill="url(#ms-glow)"/>';
+    // far hills with a line of trees
+    var far='M0 '+H+' L0 352', x, i;
+    for(i=0,x=0;x<=W;i++,x+=14) far+=' Q'+f(x+7)+' '+f(343+6*Math.sin(i*.55)+5*SK.hash(i+40)-4)+' '+f(x+14)+' '+f(350+5*Math.sin((i+1)*.55));
+    s+='<path d="'+far+' L'+W+' '+H+' Z" fill="#0b1630"/>';
+    function house(x,y,w,h,roof,ch){ var d='M'+x+' '+H+' L'+x+' '+y+' L'+(x-4)+' '+y+' L'+(x+w/2)+' '+(y-roof)+' L'+(x+w+4)+' '+y+' L'+(x+w)+' '+y+' L'+(x+w)+' '+H+' Z';
+      if(ch) d+=' M'+(x+w*ch)+' '+(y-roof*.2)+' L'+(x+w*ch)+' '+(y-roof-5)+' L'+(x+w*ch+7)+' '+(y-roof-5)+' L'+(x+w*ch+7)+' '+(y-roof*.2)+' Z'; return d; }
+    function tree(x,y,r){ function c(cx,cy,q){ return ' M'+f(cx-q)+' '+f(cy)+' a'+f(q)+' '+f(q)+' 0 1 0 '+f(2*q)+' 0 a'+f(q)+' '+f(q)+' 0 1 0 '+f(-2*q)+' 0 Z'; }
+      return 'M'+(x-2.5)+' '+H+' L'+(x-2)+' '+(y-r)+' L'+(x+2)+' '+(y-r)+' L'+(x+2.5)+' '+H+' Z'+c(x-r*.45,y-r*.75,r*.62)+c(x+r*.5,y-r*.8,r*.58)+c(x,y-r*1.35,r*.7)+c(x-r*.1,y-r*.5,r*.55); }
+    var near=tree(18,352,17)+' '+house(44,358,46,22,17,.68)+' '+house(96,364,34,16,12,0)+' '+house(138,360,40,20,14,.2)
+      +' M186 '+H+' L186 356 L196 356 L196 336 L201 318 L206 336 L206 356 L240 356 L240 348 L258 348 L258 '+H+' Z'      // the church: tower, spire and nave
+      +' '+house(266,366,50,14,12,.74)+' '+house(322,362,38,18,15,.15)+' '+tree(384,354,19)+' '+tree(408,360,12);
+    s+='<path d="'+near+'" fill="#020309"/>';
+    [[58,364,.8],[76,364,.5],[150,366,.7],[281,371,.6],[300,371,.85],[337,368,.55]].forEach(function(w){ s+='<rect x="'+w[0]+'" y="'+w[1]+'" width="6" height="6" rx=".8" fill="#f2c96b" opacity="'+w[2]+'"/>'; });
+    s+='<path d="M199.5 344 a1.5 1.5 0 0 1 3 0 L202.5 350 L199.5 350 Z" fill="#f2c96b" opacity=".7"/>';
+    return s;
   }
   function skyView(m,tt,o){
     o=o||{};
@@ -1000,7 +1138,8 @@ var SK=(function(){
     var L=new Labels();
     Object.keys(STARS).forEach(function(k){
       var st=STARS[k], q=eqPt(st[0],st[1]), r=Math.max(0.7,2.9-0.55*st[2]);
-      if(st[2]<1.5) s+='<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+f(r*2.6)+'" fill="#cfe0ff" opacity=".14"/>';
+      if(st[2]<1.5) s+='<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+f(r*2.6)+'" fill="#cfe0ff" opacity=".14"/>'
+        +'<path d="M'+f(q[0]-r*3.4)+' '+f(q[1])+' H'+f(q[0]+r*3.4)+' M'+f(q[0])+' '+f(q[1]-r*3.4)+' V'+f(q[1]+r*3.4)+'" stroke="#dfe8ff" stroke-width=".5" opacity=".5"/>';
       s+='<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+f(r)+'" fill="'+(k==='pollux'?'#ffe2b8':'#f4f7ff')+'"/>';
       if(st[2]<2.5) L.block(q[0],q[1],r+1);
     });
@@ -1055,11 +1194,11 @@ var SK=(function(){
     s+=SK.txt(14,41,'Seen from above · not to scale',{fs:11.5,col:'#9aa6bd'});
     s+='<rect x="'+(JX-JR)+'" y="50" width="'+(2*JR)+'" height="'+(JY-50)+'" fill="#000" opacity=".35"/>';
     JM.forEach(function(m){ s+=circ(JX,JY,m.r,{op:.5,dash:'3 4'}); });
-    s+=planet('jupiter',JX,JY,JR,[0,1,0]);
+    s+=planet('jupiter',JX,JY,JR,[0,1,.12],{pole:true,night:.42});
     L.block(JX,JY,JR);
     JM.forEach(function(m,k){
       var a=jAng(k,d), x=JX+m.r*Math.cos(a), y=JY-m.r*Math.sin(a);
-      s+=circ(x,y,3.6,{fill:'#e8e2d4',col:'#fff',w:.6});
+      s+=PK.ball(x,y,3.9,PK.look[m.n].c,{S:[0,1,.12],night:.42});
       L.block(x,y,4);
     });
     for(var hx=JX-JR-12;hx>JX-JR-100;hx-=14) L.block(hx,60,8);   // keep moon names off the "hidden from Earth" label
@@ -1079,11 +1218,11 @@ var SK=(function(){
       var y=72+n*37, dd=n===now?d:n, cur=n===now;
       if(cur) s+='<rect x="8" y="'+(y-15)+'" width="'+(W-16)+'" height="30" rx="6" fill="#5fd3ff" opacity=".1"/>';
       s+=SK.txt(16,y+4,'Night '+(n+1),{fs:11.5,col:cur?'#5fd3ff':'#c9d2e3',w:cur?600:null});
-      s+='<circle cx="'+X0+'" cy="'+y+'" r="6.5" fill="#f1e6cf"/>';
+      s+='<circle cx="'+X0+'" cy="'+y+'" r="10" fill="#f1e6cf" opacity=".12"/>'+PK.planet('Jupiter',X0,y,6.5,{S:[-.3,-.3,.9],night:.4});
       JM.forEach(function(m,k){
         var a=jAng(k,dd), x=m.r*Math.cos(a), far=Math.sin(a)>0;
         if(Math.abs(x)<JR+1) return;             // behind or in front of Jupiter: cannot be seen
-        s+='<circle cx="'+f(X0+x*TS)+'" cy="'+y+'" r="2.4" fill="#ffffff"/>';
+        s+='<circle cx="'+f(X0+x*TS)+'" cy="'+y+'" r="4.6" fill="#dfe8ff" opacity=".22"/><circle cx="'+f(X0+x*TS)+'" cy="'+y+'" r="2.2" fill="#ffffff"/>';
       });
     }
     return s;

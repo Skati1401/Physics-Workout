@@ -923,6 +923,38 @@ var SK=(function(){
   }
   function skyX(az){ var rel=((az-faceOf().face)%360+540)%360-180; return HX+rel*140/180; }
   function skyY(alt){ return HY-alt*1.45; }
+  // the ground under the sky: fields running away to the horizon, or the sea ice at the North Pole. Nothing stands higher than a low line of trees, so the Sun's path is never hidden.
+  function land(up){
+    var np=place==='np', H=KH-HY, s='', i, x, y, w;
+    s+='<rect x="0" y="'+HY+'" width="'+KW+'" height="'+H+'" style="fill:var(--grass-f)"/>';
+    if(np){
+      s+='<defs><linearGradient id="ss-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(up?'#ffffff':'#8ea3c2')+'"/><stop offset="1" stop-color="'+(up?'#c7ddf2':'#566d92')+'"/></linearGradient></defs>'
+        +'<rect x="0" y="'+HY+'" width="'+KW+'" height="'+H+'" fill="url(#ss-ice)"/>';
+      for(i=0;i<10;i++){ x=KW*SK.hash(i*4+3)*.92; y=HY+5+(H-9)*SK.hash(i*4+4); w=10+34*(y-HY)/H;      // ridges of broken ice with their shadows
+        s+='<path d="M'+f(x-w*.2)+' '+f(y)+' l'+f(w*1.5)+' '+f(w*.05)+' l'+f(-w*.5)+' '+f(w*.1)+' Z" fill="'+(up?'#7fa3c9':'#34486a')+'" opacity=".55"/>'
+          +'<path d="M'+f(x)+' '+f(y)+' l'+f(w*.28)+' '+f(-w*.2)+' l'+f(w*.22)+' '+f(w*.1)+' l'+f(w*.2)+' '+f(-w*.06)+' l'+f(w*.3)+' '+f(w*.16)+' Z" fill="'+(up?'#ffffff':'#b4c4dc')+'" stroke="'+(up?'#9dbfe0':'#4a6385')+'" stroke-width=".7" stroke-linejoin="round"/>'; }
+      [[40,HY+30,70],[210,HY+17,90],[150,HY+35,60]].forEach(function(c){ s+='<path d="M'+c[0]+' '+c[1]+' q'+f(c[2]*.4)+' 3 '+c[2]+' -1" fill="none" stroke="'+(up?'#6f9cc8':'#2c4064')+'" stroke-width="1.1" opacity=".7"/>'; });   // cracks
+    }else{
+      for(i=-7;i<7;i++) if(i%2) s+='<path d="M'+HX+' '+HY+' L'+(HX+i*64)+' '+KH+' L'+(HX+(i+1)*64)+' '+KH+' Z" fill="#000" opacity=".07"/>';       // strips of field
+      [3.5,9,18,31].forEach(function(dy,j){ s+='<line x1="0" y1="'+(HY+dy)+'" x2="'+KW+'" y2="'+(HY+dy)+'" stroke="#1f3d17" stroke-width="'+(.7+j*.35)+'" opacity=".4"/>'; });   // hedges
+      var d='M0 '+(HY+1.5);                                                                                                                       // a far line of trees
+      for(x=0;x<KW;x+=7) d+=' q3.5 '+f(-2.2-2.6*SK.hash(x+(place==='bn'?5:1)))+' 7 0';
+      s+='<path d="'+d+' L'+KW+' '+(HY+3)+' L0 '+(HY+3)+' Z" style="fill:var(--grass-f)"/><path d="'+d+' L'+KW+' '+(HY+3)+' L0 '+(HY+3)+' Z" fill="#0d2410" opacity=".45"/>';
+      s+='<rect x="0" y="'+(HY+2.5)+'" width="'+KW+'" height="3" style="fill:var(--grass-t)" opacity=".8"/>';
+    }
+    if(!up) s+='<rect x="0" y="'+HY+'" width="'+KW+'" height="'+H+'" fill="#0b1328" opacity="'+(np?.15:.6)+'"/>';
+    return s;
+  }
+  function aurora(){      // the northern lights, on the days the Sun never rises at the Pole
+    var s='<defs><linearGradient id="ss-aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dffb0" stop-opacity="0"/><stop offset=".7" stop-color="#5df2a0" stop-opacity=".3"/><stop offset="1" stop-color="#7dffb0" stop-opacity=".55"/></linearGradient></defs>';
+    [[-10,100,190,44,0],[110,78,215,50,2],[215,118,140,36,4]].forEach(function(a){      // three curtains: a wavy lower edge, fading upwards
+      var lo=[], hi=[], x, y, n=24;
+      for(var i=0;i<=n;i++){ x=a[0]+a[2]*i/n; y=a[1]+8*Math.sin(i*.34+a[4]); lo.push(f(x)+' '+f(y)); hi.unshift(f(x+6)+' '+f(y-a[3]*Math.sqrt(Math.sin(Math.PI*i/n)))); }
+      s+='<path d="M'+lo.concat(hi).join(' L')+' Z" fill="url(#ss-aur)"/>';
+      for(i=1;i<n;i+=2){ x=a[0]+a[2]*i/n; y=a[1]+8*Math.sin(i*.34+a[4]); s+='<line x1="'+f(x)+'" y1="'+f(y-3)+'" x2="'+f(x+5)+'" y2="'+f(y-a[3]*.8*Math.sqrt(Math.sin(Math.PI*i/n)))+'" stroke="#b9ffd6" stroke-width="1.2" opacity=".16"/>'; }
+    });
+    return s;
+  }
   function skyView(){
     if(hidden('sky')){ $('ss-sky-art').innerHTML=placeholder(KW,KH,false); return; }
     var P=PLACES[place], dec=decl(d), na=noonAlt(P.lat,dec), up=na>0.2;
@@ -930,7 +962,8 @@ var SK=(function(){
       +'<clipPath id="ss-skyc"><rect x="0" y="0" width="'+KW+'" height="'+KH+'" rx="10"/></clipPath></defs><g clip-path="url(#ss-skyc)">';
     s+='<rect x="0" y="0" width="'+KW+'" height="'+HY+'" fill="url(#'+g+')"/>';
     if(!up) for(var i=0;i<26;i++) s+='<circle cx="'+f(8+SK.hash(i+40)*(KW-16))+'" cy="'+f(8+SK.hash(i+90)*(HY-20))+'" r="'+f(0.6+SK.hash(i+7))+'" fill="#fff" opacity=".7"/>';
-    s+='<rect x="0" y="'+HY+'" width="'+KW+'" height="5" style="fill:var(--grass-t)"/><rect x="0" y="'+(HY+5)+'" width="'+KW+'" height="'+(KH-HY-5)+'" style="fill:var(--grass-f)"/>';
+    if(!up && place==='np') s+=aurora();
+    s+=land(up);
     s+='</g><rect x="0.5" y="0.5" width="'+(KW-1)+'" height="'+(KH-1)+'" rx="10" fill="none" stroke="var(--panel-border)"/>';
     var tc=up?{}:{col:'#e8edf7',halo:'#0b1328'};
     s+=ltxt(12,20,"The Sun's path across the sky",tc);
@@ -941,8 +974,9 @@ var SK=(function(){
     [0,30,60,90].forEach(function(v){ s+='<line x1="'+(rx-4)+'" y1="'+f(skyY(v))+'" x2="'+rx+'" y2="'+f(skyY(v))+'" stroke="'+(up?'var(--ink-soft)':'#c9d2e3')+'"/>'+ltxt(rx-7,skyY(v)+4,v+'°',Object.assign({a:'end',fs:11},tc)); });
     // compass points on the ground
     var L=place==='np'?[['',90],['S',180],['',270]]:(function(F){ return [[F.dirs[0],F.face-90],[F.dirs[1],F.face],[F.dirs[2],F.face+90]]; })(faceOf());
-    L.forEach(function(q){ if(q[0]) s+=ltxt(skyX(q[1]),HY+24,q[0],{a:'middle',fs:13,w:600,col:'#f4f7fb',halo:'#2d4a22'}); });
-    if(place==='np') s+=ltxt(HX,HY+38,'every way is south',{a:'middle',fs:11,col:'#f4f7fb',halo:'#2d4a22'});
+    var gh=place==='np'?'#2f4a72':'#2d4a22';
+    L.forEach(function(q){ if(q[0]) s+=ltxt(skyX(q[1]),HY+24,q[0],{a:'middle',fs:13,w:600,col:'#f4f7fb',halo:gh}); });
+    if(place==='np') s+=ltxt(HX,HY+38,'every way is south',{a:'middle',fs:11,col:'#f4f7fb',halo:gh});
     var showPath=!(Q&&Q.k==='sky'&&!Q.done) || (Q&&Q.anim!=null);
     if(showPath && up){
       var pts=[], segs=[], lastX=null, hEnd=(Q&&Q.anim!=null)?Q.anim:180;
@@ -973,17 +1007,22 @@ var SK=(function(){
 
   // ---------- a torch shining on paper at the angle of the midday Sun ----------
   function torch(x,y,ang,k){      // lens at (x,y), pointing down to the right at ang degrees; k: size
-    k=k||1;
-    return '<g transform="translate('+f(x)+','+f(y)+') rotate('+f(ang)+') scale('+k+')">'
-      +'<rect x="-46" y="-11" width="40" height="22" rx="4" fill="#4a5568"/><rect x="-46" y="-11" width="40" height="7" rx="3" fill="#718096"/>'
-      +'<rect x="-30" y="-15" width="9" height="5" rx="1.5" fill="#e53e3e"/>'
-      +'<path d="M-8 -11 L0 -17 L0 17 L-8 11 Z" fill="#2d3748"/><ellipse cx="0" cy="0" rx="2.5" ry="16" fill="#fff7c2"/></g>';
+    k=k||1;         // a metal torch: a round body with a grip and a switch, a wider head, and the glowing lens seen edge on
+    return '<defs><linearGradient id="ss-tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4354"/><stop offset=".28" stop-color="#a3aec0"/><stop offset=".55" stop-color="#566174"/><stop offset="1" stop-color="#232a37"/></linearGradient>'
+      +'<linearGradient id="ss-th" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262d3a"/><stop offset=".3" stop-color="#7e899c"/><stop offset=".6" stop-color="#3b4456"/><stop offset="1" stop-color="#161b25"/></linearGradient></defs>'
+      +'<g transform="translate('+f(x)+','+f(y)+') rotate('+f(ang)+') scale('+k+')">'
+      +'<rect x="-49" y="-9.5" width="5" height="19" rx="2" fill="url(#ss-th)"/><rect x="-46" y="-10.5" width="33" height="21" rx="3" fill="url(#ss-tb)"/>'
+      +'<path d="M-39 -10.5 v21 M-35.5 -10.5 v21 M-32 -10.5 v21 M-28.5 -10.5 v21" stroke="#1c222d" stroke-width="1.1" opacity=".55"/>'
+      +'<rect x="-24" y="-14.5" width="9" height="5" rx="1.8" fill="#e53e3e" stroke="#8f1d1d" stroke-width=".8"/>'
+      +'<path d="M-14 -10.5 L-3 -17 L0 -17 L0 17 L-3 17 L-14 10.5 Z" fill="url(#ss-th)"/><rect x="-3.4" y="-17.5" width="3.4" height="35" rx="1" fill="#1c222d"/>'
+      +'<ellipse cx="1" cy="0" rx="6" ry="18" fill="#ffe36b" opacity=".4"/><ellipse cx="0" cy="0" rx="2.6" ry="15.5" fill="#fffbe0"/></g>';
   }
   function beam(px,py,ang,dst,W,clipL,clipR){
     var a=ang*D2R, dx=Math.cos(a), dy=Math.sin(a), lx=px-dx*dst, ly=py-dy*dst, nx=-dy, ny=dx, s='', g=[];
     [W/2,-W/2].forEach(function(o){ var ex=lx+nx*o, ey=ly+ny*o, t=(py-ey)/dy; g.push([ex,ey,ex+dx*t]); });
     var x1=Math.max(clipL,Math.min(g[0][2],g[1][2])), x2=Math.min(clipR,Math.max(g[0][2],g[1][2]));
-    s+='<path d="M'+f(g[0][0])+' '+f(g[0][1])+' L'+f(g[0][2])+' '+f(py)+' L'+f(g[1][2])+' '+f(py)+' L'+f(g[1][0])+' '+f(g[1][1])+' Z" fill="#ffd84a" opacity=".28"/>';
+    s+='<defs><linearGradient id="ss-bm" gradientUnits="userSpaceOnUse" x1="'+f(lx)+'" y1="'+f(ly)+'" x2="'+f(px)+'" y2="'+f(py)+'"><stop offset="0" stop-color="#ffe36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd84a" stop-opacity=".2"/></linearGradient></defs>'
+      +'<path d="M'+f(g[0][0])+' '+f(g[0][1])+' L'+f(g[0][2])+' '+f(py)+' L'+f(g[1][2])+' '+f(py)+' L'+f(g[1][0])+' '+f(g[1][1])+' Z" fill="url(#ss-bm)"/>';
     [-0.3,0,0.3].forEach(function(o){
       var ex=lx+nx*o*W, ey=ly+ny*o*W, t=(py-ey)/dy-9, x2r=ex+dx*t, y2r=ey+dy*t;
       s+='<line x1="'+f(ex+dx*4)+'" y1="'+f(ey+dy*4)+'" x2="'+f(x2r)+'" y2="'+f(y2r)+'" stroke="#e8a20c" stroke-width="1.6"/>'
@@ -994,8 +1033,12 @@ var SK=(function(){
     s+='<rect x="'+f(x1)+'" y="'+f(py-3)+'" width="'+f(x2-x1)+'" height="4" fill="none" stroke="#e8890c" stroke-width="1"/>';
     return {s:s+torch(lx,ly,ang), x1:x1, x2:x2, full:Math.abs(g[0][2]-g[1][2])};
   }
-  function bench(x0,x1,py){
-    return '<rect x="'+x0+'" y="'+(py+1)+'" width="'+(x1-x0)+'" height="9" style="fill:var(--bench-t)"/><rect x="'+x0+'" y="'+(py+10)+'" width="'+(x1-x0)+'" height="'+(TH-py-16)+'" rx="2" style="fill:var(--bench-f)"/>';
+  function bench(x0,x1,py){       // a wooden bench: the top's edge, then its front with the grain of the wood
+    var s='<rect x="'+x0+'" y="'+(py+1)+'" width="'+(x1-x0)+'" height="9" rx="1.5" style="fill:var(--bench-t)"/><rect x="'+x0+'" y="'+(py+1)+'" width="'+(x1-x0)+'" height="2" fill="#fff" opacity=".28"/>'
+      +'<rect x="'+(x0+4)+'" y="'+(py+10)+'" width="'+(x1-x0-8)+'" height="'+(TH-py-16)+'" rx="2" style="fill:var(--bench-f)"/><rect x="'+(x0+4)+'" y="'+(py+10)+'" width="'+(x1-x0-8)+'" height="4" fill="#000" opacity=".22"/>';
+    for(var i=0;i<5;i++){ var y=py+16+i*5.2, a=x0+10+60*SK.hash(i+70), b=x1-10-50*SK.hash(i+80);
+      s+='<path d="M'+f(a)+' '+f(y)+' Q'+f((a+b)/2)+' '+f(y+2.4*(SK.hash(i+60)-.5)*2)+' '+f(b)+' '+f(y)+'" fill="none" stroke="#3d2a14" stroke-width=".9" opacity=".3"/>'; }
+    return s+'<ellipse cx="'+f(x0+(x1-x0)*.72)+'" cy="'+(py+26)+'" rx="5" ry="2.6" fill="none" stroke="#3d2a14" stroke-width=".9" opacity=".3"/>';
   }
   function torchView(){
     if(hidden('torch')){ $('ss-torch-art').innerHTML=placeholder(TW,TH,false); return; }
@@ -1005,7 +1048,7 @@ var SK=(function(){
       s+=bench(10,TW-10,PY);
       Q.angs.forEach(function(an,i){
         var cx=i?258:88;
-        s+='<rect x="'+(cx-74)+'" y="'+(PY-2)+'" width="148" height="3" fill="var(--paper)" stroke="var(--panel-border)" stroke-width=".6"/>';
+        s+='<rect x="'+(cx-72)+'" y="'+(PY+1)+'" width="148" height="2.2" fill="#000" opacity=".25"/><rect x="'+(cx-74)+'" y="'+(PY-2)+'" width="148" height="3" fill="var(--paper)" stroke="var(--panel-border)" stroke-width=".6"/>';
         s+=beam(cx,PY-2,an,74,28,cx-74,cx+74).s;
         s+=ltxt(cx-70,48,'ABCD'[i],{fs:15,w:700});
       });
@@ -1014,7 +1057,7 @@ var SK=(function(){
     var P=PLACES[place], alt=noonAlt(P.lat,decl(d));
     s+=ltxt(12,20,'Midday sunlight: like a torch on paper',{});
     s+=bench(10,TW-10,PY);
-    s+='<rect x="30" y="'+(PY-2)+'" width="'+(TW-60)+'" height="3" fill="var(--paper)" stroke="var(--panel-border)" stroke-width=".6"/>';
+    s+='<rect x="32" y="'+(PY+1)+'" width="'+(TW-60)+'" height="2.2" fill="#000" opacity=".25"/><rect x="30" y="'+(PY-2)+'" width="'+(TW-60)+'" height="3" fill="var(--paper)" stroke="var(--panel-border)" stroke-width=".6"/>';
     var W=34, cx=172;
     if(alt<=0.5){
       s+=ltxt(TW/2,92,'No sunlight: the Sun does not rise',{a:'middle',fs:13,w:600});
