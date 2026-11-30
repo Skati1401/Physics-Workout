@@ -528,9 +528,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function layout(){
     var tall=svg.getBoundingClientRect().width<520 && svg.getBoundingClientRect().width>0;
     if(tall) return {tall:true, W:430, H:604, k:0.86, bx:372, gy:268, sw:430, lx:215, lk:0.95,
-      box:{x:8,y:8,w:134,h:46,gap:6,fs:13}, cfs:11, G:{x:66,y:336,w:332,h:190}};
+      box:{x:8,y:8,w:134,h:46,gap:6,fs:13}, cfs:12.5, chfs:13.5, G:{x:66,y:336,w:332,h:190}};
     return {tall:false, W:860, H:380, k:1.25, bx:478, gy:322, sw:540, lx:262, lk:1.25,
-      box:{x:12,y:10,w:164,h:50,gap:10,fs:14.5}, cfs:12, G:{x:618,y:50,w:214,h:226}};
+      box:{x:12,y:10,w:164,h:50,gap:10,fs:14.5}, cfs:12, chfs:12, G:{x:618,y:50,w:214,h:226}};
   }
 
   // ================= drawing: the car and the dummy =================
@@ -545,6 +545,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var sl=end.sl*frac, a=lerp(-0.21,end.a,frac), nk=end.nk*frac;
     var H=[130+sl,38], Sh=[H[0]+36*Math.sin(a),H[1]+36*Math.cos(a)], Hd=[Sh[0]+14*Math.sin(a+nk),Sh[1]+14*Math.cos(a+nk)];
     var K=[168+sl,44], F=[192+sl*0.4,26], hand=[183,82];
+    // 9aa: with no seat belt the hands are pushed off the wheel as the body slides forward, so the near arm drops below the head instead of crossing it
+    if(!S.belt) hand=[lerp(183,Sh[0]+20,frac),lerp(82,Sh[1]-18,frac)];
     function arm(sx,sy,col,hi){ var dx=hand[0]-sx, dy=hand[1]-sy, dd=Math.hypot(dx,dy)||1, h=Math.sqrt(Math.max(0,31*31-dd*dd/4)), ex=sx+dx/2+dy/dd*h, ey=sy+dy/2-dx/dd*h;
       return uT(sx,sy,ex,ey,5.5,col,hi)+uT(ex,ey,hand[0],hand[1],5,col,hi)+uC(ex,ey,2.6,'var(--joint)'); }
     // shadow, and the inside of the cabin
@@ -559,7 +561,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var bagK = (S.airbag && t!=null) ? ease(t/(S.belt?0.015:Math.max(0.006,0.7*d.ts))) : 0, bag=null;
     if(bagK>0){ var r=25*bagK, left=186-1.8*r, hr=Hd[0]+7; if(hr>left+3) left=Math.min(hr-3,164);
       var rx=Math.max(8,(191-left)/2), ry=Math.min(27,24*bagK*Math.sqrt(25*bagK/rx)||1); bag=[(left+191)/2,76,rx,ry];
-      g+=ell(bag[0],-bag[1],rx,ry,'var(--bag)',' stroke="var(--bag-edge)" stroke-width="1.2"')+ell(bag[0]-rx*0.2,-bag[1]-ry*0.35,rx*0.5,ry*0.3,'#fff',' opacity=".7"'); }
+      // 9aa: the bag stays inside the cabin (it used to bulge out through the roof and the windscreen)
+      g+='<clipPath id="ct-cab"><polygon points="'+pts(uP([[76,30],[70,62],[92,97],[172,97],[214,66],[216,30]]))+'"/></clipPath><g clip-path="url(#ct-cab)">'+
+        ell(bag[0],-bag[1],rx,ry,'var(--bag)',' stroke="var(--bag-edge)" stroke-width="1.2"')+ell(bag[0]-rx*0.2,-bag[1]-ry*0.35,rx*0.5,ry*0.3,'#fff',' opacity=".7"')+'</g>'; }
     g+=uT(H[0],H[1],K[0],K[1],9,'var(--dummy)','var(--dummy-hi)')+uT(K[0],K[1],F[0],F[1],7,'var(--dummy)','var(--dummy-hi)')+uC(K[0],K[1],3.4,'var(--joint)');
     g+=uT(H[0],H[1],Sh[0],Sh[1],15,'var(--dummy)','var(--dummy-hi)')+uC(H[0],H[1],4,'var(--joint)');
     g+=uT(Sh[0],Sh[1],Hd[0],Hd[1],5,'var(--joint)','var(--joint)');
@@ -639,9 +643,15 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var FAX=[[2,0.5],[4,1],[5,1],[8,2],[10,2],[16,4],[20,5],[30,10],[40,10],[50,10],[80,20],[100,20],[160,40],[200,50],[300,100],[400,100],[500,100],[800,200],[1000,200],[1600,400],[2000,500],[3000,1000],[4000,1000],[5000,1000],[8000,2000]];
   var TAX=[[0.01,0.002],[0.02,0.005],[0.04,0.01],[0.05,0.01],[0.08,0.02],[0.1,0.02],[0.16,0.04],[0.2,0.05],[0.3,0.1],[0.4,0.1]];
   function pickAx(list,v){ for(var i=0;i<list.length;i++) if(list[i][0]>=v-1e-12) return list[i]; return list[list.length-1]; }
+  // 9aa (30 Nov 2026): when the last run peaked far higher than this one (a nothing-fitted run, then a run with features), the force
+  // axis fits this run and the last run's curve is cut off at the top of the plot, with its peak written beside it ("off" below), so
+  // this run is not squashed flat along the axis. When this run is the bigger one, the axis fits it and the last run's small hump gets
+  // its peak written on it ("small"). The plan, the times and the forces are unchanged.
+  var GHOST_RATIO=2.5;
   function axes(P){ var g=(ghost && ghost.key!==P.key && ghost.scene===P.scene && ghost.body===P.body) ? ghost : null;
-    var fm=Math.max(P.Fpk, g?g.Fpk:0, S.limit||0)/1000*1.12, tm=Math.max(P.tShow, g?g.tShow:0);
-    return {f:pickAx(FAX,fm), t:pickAx(TAX,tm), ghost:g}; }
+    var own=Math.max(P.Fpk, S.limit||0), off=!!(g && g.Fpk>GHOST_RATIO*own), small=!!(g && !off && own>GHOST_RATIO*g.Fpk);
+    var fm=(off ? own : Math.max(own, g?g.Fpk:0))/1000*1.12, tm=Math.max(P.tShow, g?g.tShow:0);
+    return {f:pickAx(FAX,fm), t:pickAx(TAX,tm), ghost:g, off:off, small:small}; }
   function curve(P,gx,gy,upTo){ var p=[], i, n=56; for(i=0;i<=n;i++){ var t=P.ts+P.T*i/n; if(t>upTo+1e-9){ p.push([gx(upTo),gy(fAt(P,upTo)/1000)]); break; } p.push([gx(t),gy(fAt(P,t)/1000)]); } return p; }
   function graphSVG(P,c,L){
     var G=L.G, A=axes(P), ft=A.f, tt=A.t, yT=[], xT=[], v, g='', t=c.t==null?-1:c.t, fs=L.tall?11.5:12;
@@ -658,17 +668,22 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     // key
     g+=ln(G.x+2,G.y-22,G.x+22,G.y-22,'var(--graph)',2.6)+txt(G.x+27,G.y-18,'this run',{fs:11,c:'var(--ink-soft)'});
     if(A.ghost){ g+=ln(G.x+92,G.y-22,G.x+112,G.y-22,'var(--ghost)',2,' stroke-dasharray="5 4"')+txt(G.x+117,G.y-18,'last run',{fs:11,c:'var(--ink-soft)'});
-      g+=pl(curve(A.ghost,gx,gy,1e9),'var(--ghost)',2,' stroke-dasharray="5 4"'); }
+      if(A.off) g+='<clipPath id="ct-gclip"><rect x="'+f1(G.x)+'" y="'+f1(G.y-1)+'" width="'+f1(G.w)+'" height="'+f1(G.h+2)+'"/></clipPath>';
+      g+=pl(curve(A.ghost,gx,gy,1e9),'var(--ghost)',2,' stroke-dasharray="5 4"'+(A.off?' clip-path="url(#ct-gclip)"':'')); }
     // labels go in the first place where they fit: inside the plot and clear of the labels already there
     var placed=[];
     function up(c){ var o=[], i, j; for(j=1;j<=6;j++) for(i=0;i<c.length;i++) o.push([c[i][0],c[i][1]-15*j,c[i][2]]); return c.concat(o); }
-    function put(str,cands,o){ o=o||{}; cands=up(cands); var f=o.fs||11.5, w=str.replace(/&#8239;/g,' ').length*f*0.62, i, c, bx, pick=null;
+    function put(str,cands,o){ o=o||{}; cands=up(cands); var f=o.fs||11.5, w=str.replace(/&#?\w+;/g,' ').length*f*0.62, i, c, bx, pick=null;
       for(i=0;i<cands.length && !pick;i++){ c=cands[i]; bx=[c[2]==='end'?c[0]-w:(c[2]==='middle'?c[0]-w/2:c[0]), c[1]-f, w, f+3];
         if(bx[0]<G.x+3 || bx[0]+w>G.x+G.w+(o.out?24:-1) || bx[1]<G.y-12 || bx[1]+bx[3]>G.y+G.h-1) continue;
         if(placed.some(function(q){ return bx[0]<q[0]+q[2]+3 && q[0]<bx[0]+bx[2]+3 && bx[1]<q[1]+q[3]+1 && q[1]<bx[1]+bx[3]+1; })) continue;
         pick=[c,bx]; }
       if(!pick){ if(o.skip) return ''; c=cands[0]; pick=[c,[c[2]==='end'?c[0]-w:(c[2]==='middle'?c[0]-w/2:c[0]), c[1]-f, w, f+3]]; }
       placed.push(pick[1]); return txt(pick[0][0],pick[0][1],str,{a:pick[0][2],fs:f,c:o.c||'var(--ink)',w:o.w,halo:1}); }
+    if(A.ghost && (A.off || A.small)){ var gk=A.ghost, xg=gx(gk.ts+gk.T/2), gs='last run: peak '+kN(gk.Fpk);
+      if(A.off){ g+=arrow(xg,G.y+12,xg,G.y-6,'var(--ghost)',2);
+        g+=put(gs+' &#8593;',[[xg+8,G.y+14,'start'],[xg-8,G.y+14,'end'],[G.x+G.w-3,G.y+14,'end'],[G.x+4,G.y+14,'start']],{fs:11,c:'var(--ink-soft)',w:600}); }
+      else { var yg=gy(gk.Fpk/1000); g+=put(gs,[[xg,yg-6,'middle'],[xg+8,yg-6,'start'],[xg-8,yg-6,'end']],{fs:11,c:'var(--ink-soft)',w:600,skip:1}); } }
     if(S.limit){ var yl=gy(S.limit/1000); g+=ln(G.x,yl,G.x+G.w,yl,'var(--bad)',1.6,' stroke-dasharray="7 4"')+put('limit '+kN(S.limit),[[G.x+G.w-3,yl-5,'end'],[G.x+G.w-3,yl+14,'end']],{c:'var(--bad)',w:600,fs:11}); }
     if(t>P.ts){
       var pts=curve(P,gx,gy,t), endX=pts[pts.length-1][0], over=t>=P.ts+P.T-1e-9, show=!pressed(expBtn) || phase==='done';
@@ -706,14 +721,21 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(S.scene==='car'){
       var st=(1-c.a)*120*k, X0=L.bx-NOSE*k-st, C=carSVG(P,c,L), cx0=X0+C.crush*k, roof=L.gy-104*k, cy=roof-(L.tall?46:50), ay=roof-13;
       g+=roadSVG(L)+barrierSVG(L)+grp(cx0,L.gy,k,C.g);
+      // drawn before the arrows and their words, so a leader never crosses them
+      // 9aa: each chip sits above the part it names (following the car until the moment of impact, then staying put), so its leader drops almost straight
+      // down through the roof or onto the bonnet instead of running across the roof and the dummy. Wide: one row, pushed apart where
+      // two would touch and kept clear of the Barrier label (on a phone the row sits higher, above the Barrier label, and may use the full width).
+      var cx0i=Math.min(cx0,L.bx-NOSE*k), chfs=L.chfs, CH=[['belt','Seat belt',110,88],['airbag','Airbag',182,85],['crumple','Crumple zone',284,52]].map(function(q){
+        return {id:q[0], name:q[1], x:cx0i+q[2]*k, tx:q[0]==='crumple'?cx0+C.cx(284)*k:cx0+q[2]*k, ty:L.gy-q[3]*k, w:('no '+q[1]).length*chfs*0.62+16, row:0}; });
+      [0].forEach(function(row){ var it=CH.filter(function(q){ return q.row===row; }), lo=6, hi=L.tall?L.sw-6:L.bx-8, n, i;
+        for(n=0;n<40;n++){ for(i=0;i<it.length-1;i++){ var ov=it[i].x+it[i].w/2+10-(it[i+1].x-it[i+1].w/2); if(ov>0){ it[i].x-=ov/2; it[i+1].x+=ov/2; } }
+          it.forEach(function(q){ q.x=clamp(q.x,lo+q.w/2,hi-q.w/2); }); } });
+      CH.forEach(function(q){ g+=chip(q.id,q.x,L.tall?cy-30:cy,S[q.id],q.name,chfs,q.tx,q.ty); });
       var xd=cx0+C.head[0]*k;
-      if(P.body==='dummy'){ if(fa>0.004) g+=arrow(xd,ay,xd-18-fa*(L.tall?90:120),ay,'var(--force)',4.5)+txt(xd+6,ay+4,'force on the dummy',{fs:L.cfs,c:'var(--force-ink)',w:600,halo:1}); }
-      else if(fa>0.004){ var xn=L.bx-2, yn=L.gy-40*k; g+=arrow(xn,yn,xn-18-fa*(L.tall?90:120),yn,'var(--force)',4.5,' stroke="var(--panel)" stroke-width="0.6"'); g+=txt(cx0+250*k,ay+4,'force on the car',{a:'middle',fs:L.cfs,c:'var(--force-ink)',w:600,halo:1})+ln(cx0+250*k,ay+8,xn-30,yn-6,'var(--force)',1.2); }
+      if(P.body==='dummy'){ if(fa>0.004) g+=arrow(xd,ay,xd-18-fa*(L.tall?90:120),ay,'var(--force)',4.5)+(L.tall ? txt(xd+6,ay-3,'force on',{fs:L.cfs,c:'var(--force-ink)',w:600,halo:1})+txt(xd+6,ay+11,'the dummy',{fs:L.cfs,c:'var(--force-ink)',w:600,halo:1}) : txt(xd+6,ay+4,'force on the dummy',{fs:L.cfs,c:'var(--force-ink)',w:600,halo:1})); }   // 9aa: two lines on a phone, so the words stay clear of the barrier
+      else if(fa>0.004){ var xn=L.bx-2, yn=L.gy-40*k; g+=arrow(xn,yn,xn-18-fa*(L.tall?90:120),yn,'var(--force)',4.5,' stroke="var(--panel)" stroke-width="0.6"'); g+=(L.tall ? txt(cx0+250*k,ay-10,'force on',{a:'middle',fs:L.cfs,c:'var(--force-ink)',w:600,halo:1})+txt(cx0+250*k,ay+4,'the car',{a:'middle',fs:L.cfs,c:'var(--force-ink)',w:600,halo:1}) : txt(cx0+250*k,ay+4,'force on the car',{a:'middle',fs:L.cfs,c:'var(--force-ink)',w:600,halo:1}))+ln(cx0+250*k,ay+8,xn-30,yn-6,'var(--force)',1.2); }
       if(t==null || t<=0) g+=arrow(Math.max(12,cx0+40*k),ay,Math.max(12,cx0+40*k)+26+S.u*2.2,ay,'var(--vel)',3.6)+txt(Math.max(12,cx0+40*k),ay-9,S.u+' '+(lvl()==='ks4'?'m/s':'m s⁻¹'),{fs:L.cfs,c:'var(--vel-ink)',w:600,halo:1});
       var hubX=cx0+187*k, hubY=L.gy-73*k;
-      g+=chip('belt',L.tall?70:96,cy,S.belt,'Seat belt',L.cfs,cx0+112*k,L.gy-(S.belt?88:80)*k);
-      g+=chip('airbag',L.tall?180:236,cy,S.airbag,'Airbag',L.cfs,hubX,hubY);
-      g+=chip('crumple',L.tall?300:372,cy,S.crumple,'Crumple zone',L.cfs,cx0+C.cx(284)*k,L.gy-52*k);
       g+=txt(L.bx+28,L.gy-150*k/1.12-16,'Barrier',{a:'middle',fs:L.cfs,halo:1});
       geo.car=[cx0,L.gy]; geo.head=[xd,L.gy-C.head[1]*k]; geo.bonnet=[cx0+C.cx(284)*k,L.gy-52*k]; geo.wheel=[hubX,hubY]; geo.belt=[cx0+112*k,L.gy-80*k]; geo.barrier=[L.bx,L.gy-80*k]; geo.chips=cy;
     } else {
