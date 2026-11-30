@@ -45,6 +45,8 @@ Items from the claude.ai PPT-review projects go here, one line each: deck, slide
 
 **Animation ideas from the reviews.** "Link" lines: the page exists, so put its link (Copperplate hyperlink, `?level=` for the course) on the slide. "Build" lines: build the page with the `teaching-animations` skill, add its card to the course list, then link it on the slide and tick the line. Each PPT review checks these lines before suggesting new ideas.
 
+- [ ] **2e** C3 Wave Phenomena deck (IB C.3), slides 95–110 (superposition of pulses and waves): build two pulses on a string passing through each other (crest and crest, crest and trough, square pulses) with a time slider; the student predicts the string's shape at a chosen time, then Go shows it. Exam value: the IB P1 "which shape at a later time" pulse questions; interest: predict, then see the pulses pass through each other unchanged. Then link it on slides 95–110 (review row W19, added 30 Nov 2026)
+
 
 ## 3. Alex to review
 
