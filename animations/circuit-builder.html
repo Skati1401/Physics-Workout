@@ -1631,6 +1631,23 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       opts:['It increases','It decreases','It stays the same'], ans:1,
       act:function(done){ var v=find('var'); sweep(function(f){ v.v=Math.round(10+40*f); }, done); },
       why:'More resistance in series means a <b>smaller current</b>, and a smaller p.d. across R₁. This is why the variable resistor is there: to change the current and the p.d.'},
+    {id:'b-divider', kind:'build', lv:'ks5', tray:['cell','res','A','V'], start:[],
+      text:'Build a <b>potential divider</b>: a battery and two resistors, R₁ and R₂, in series. Add an ammeter to measure the current in the resistors and a voltmeter to measure the p.d. across R₂. Then switch on.',
+      check:function(){ var m=needParts({cell:1,res:2,A:1,V:1}); if(m) return [false,m];
+        var S=solve(), F=faults(S); if(F) return [false,F.html];
+        var rs=B.parts.filter(function(p){ return p.t==='res'; }).sort(function(x,y){ return x.nm<y.nm?-1:1; }), R1=rs[0], R2=rs[1];
+        var I1=Math.abs(curOf(S,R1.id)), I2=Math.abs(curOf(S,R2.id)), a=find('A'), v=find('V');
+        if(I1<1e-4 || I2<1e-4) return [false,'There is no current in '+(I1<1e-4?R1.nm:R2.nm)+'. Make one loop from + through R₁ and R₂ back to −.'];
+        if(!near(I1,I2,1e-4)) return [false,'R₁ and R₂ carry different currents, so they are not in series. In a potential divider the <b>same current</b> flows through both, one after the other.'];
+        var T=solve({remove:a.id});
+        if(!near(reading(S,a),I1,0.002) || !(T && Math.abs(curOf(T,R1.id))<1e-4)) return [false,'The ammeter does not measure the current in the resistors. Put it <b>in series</b> with them, in the one loop.'];
+        var vr=reading(S,v), par={}; function f(n){ if(par[n]==null) par[n]=n; while(par[n]!==n) n=par[n]; return n; }
+        B.wires.forEach(function(w){ par[f(w.a)]=f(w.b); });
+        function across(X){ var v0=f(v.id+'.0'), v1=f(v.id+'.1'), x0=f(X.id+'.0'), x1=f(X.id+'.1'); return (v0===x0&&v1===x1)||(v0===x1&&v1===x0); }
+        if(across(R1) && !across(R2)) return [false,'The voltmeter is across R₁ ('+fmtV(vr)+'). Connect it in parallel with <b>R₂</b>.'];
+        if(near(vr,Math.abs(vAcross(S,R2)),0.02) && !near(vr,S.V,0.02)) return [true,'<b>Correct.</b> The ammeter is in series ('+fmtA(I1)+') and the voltmeter in parallel with R₂ ('+fmtV(vr)+'). Check: V<sub>out</sub> = [[R₂|R₁ + R₂]] × V = [['+R2.v+'|'+R1.v+' + '+R2.v+']] × '+S.V.toFixed(1)+' = '+fmtV(R2.v/(R1.v+R2.v)*S.V)+'.'];
+        if(near(vr,Math.abs(vAcross(S,R1)),0.02) && !near(vr,S.V,0.02)) return [false,'The voltmeter is across R₁ ('+fmtV(vr)+'). Connect it in parallel with <b>R₂</b>.'];
+        return [false,'The voltmeter reads '+fmtV(vr)+', the p.d. across both resistors (the battery). Connect it in parallel with R₂ only.']; }},
     {id:'p-divider', kind:'predict', lv:'ks5', start:'divider', setup:function(){ find('cell').v=rnd([6,9,12]); find('res','R₁').v=rnd([50,100,200]); find('res','R₂').v=rnd([50,100,200]); },
       ask:['V₁'], give:function(S){ return 'The battery is '+fmtV(S.V)+', R₁ = '+find('res','R₁').v+' Ω and R₂ = '+find('res','R₂').v+' Ω. Predict the reading on V₁, across R₂. Then switch on.'; },
       why:'The p.d. is shared in the ratio of the resistances: V<sub>out</sub> = [[R₂|R₁ + R₂]] × V.'},
@@ -1678,7 +1695,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     function step(t){ if(t0==null) t0=t; var f=Math.min(1,(t-t0)/D); fn(f); update(); if(f<1) requestAnimationFrame(step); else done(); }
     requestAnimationFrame(step);
   }
-  function qPool(){ return QS.filter(function(q){ return q.lv==='ks5' ? ks5() : true; }); }
+  // ?set=sensors (the IB B.5 workout's Sensor Circuits tab): only the potential divider and sensor questions
+  var SET=(location.search.match(/[?&]set=(\w+)/)||[])[1], SETS={sensors:['b-divider','p-divider','c-fire','c-night','b-night','c-why']};
+  function qPool(){ return QS.filter(function(q){ return (q.lv==='ks5' ? ks5() : true) && (!SETS[SET] || SETS[SET].indexOf(q.id)>=0); }); }
   function qDeal(next){
     var pool=qPool();
     if(next || !QORDER.length){ if(!QORDER.length || QI>=QORDER.length-1){ QORDER=pool.map(function(q){ return q.id; }); QI=-1; } QI++; }
