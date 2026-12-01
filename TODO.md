@@ -75,7 +75,7 @@ How to build one: `tools/CORE-PRACTICALS.md`.
 
 The IAL workouts, in build order (plan: `tools/handoffs/ial-workouts.md`, 24 Nov 2026). Unit 5 first, still-to-teach topics and IB twins still to teach at the front; then Unit 1. One Opus chat each, school account. Alex, 24 Nov 2026: build 6c, 6d and 6g with their IB twins in the same chat, and keep 6d second.
 
-- [ ] **6d** Radioactive Decay Workout (IAL 137–142), built with its IB E.3 twin (decay half) from one source. Tabs, frames, practical links and IB twin in `tools/handoffs/ial-workouts.md` (added 24 Nov 2026, from 6b).
+- [ ] **6d** Radioactive Decay Workout (IAL 137–142), built with its IB E.3 twin (decay half) from one source. Tabs, frames, practical links and IB twin in `tools/handoffs/ial-workouts.md` (added 24 Nov 2026, from 6b). **Started 1 Dec 2026 (Opus, school account):** both pages built from `tools/radioactive-decay/` and pushed as Drafts with no list cards yet; left: cards on `ial.html` (Unit 5, before SHM) and `ib.html` (Theme E, after quantum-physics), the PAGE-NOTES line, a check of the Sum Up word boxes (see the REVIEW row).
 - [ ] **6e** Damping and Resonance Workout (IAL 148, 150–153); IB C.4 twin optional, decide in the chat. Tabs, frames, practical links and IB twin in `tools/handoffs/ial-workouts.md` (added 24 Nov 2026, from 6b).
 - [ ] **6f** Gravitational Fields Workout (IAL 154–160). Tabs, frames, practical links and IB twin in `tools/handoffs/ial-workouts.md` (added 24 Nov 2026, from 6b).
 - [ ] **6g** Stars Workout (IAL 161–163, 167, 168), built with its IB E.5 twin from one source. Tabs, frames, practical links and IB twin in `tools/handoffs/ial-workouts.md` (added 24 Nov 2026, from 6b).
