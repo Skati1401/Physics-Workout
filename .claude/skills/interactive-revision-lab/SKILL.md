@@ -17,6 +17,16 @@ Every workout, animation and practical page is there to help students learn for 
 
 When suggesting ideas, say how each one meets both. When reviewing, give every activity a one-line verdict on each, and cut or rework anything weak on either.
 
+## Question kinds come from the papers (Alex, 1 Dec 2026)
+
+Before writing any Questions mode, Predict, Calculate or other graded task (a new page, or new question kinds on an old one), find out how the papers ask it. Do this every time, on either account, however familiar the topic seems:
+1. On the school account, load `alex-school-drive`: the papers, mark schemes and question indexes are in the synced Claude folder on Google Drive. Never treat this step as home-only.
+2. Search the course's index (IB Physics Question Index, IAL Past Paper Index, IGCSE Question Index) for the spec point and keywords in Question Pattern, Sub-topic and Underlying Idea. Look at the questions themselves (the `Image File` column, or the paper's page) and read the mark schemes for the wording.
+3. Build only the kinds the papers ask, with their shapes, layouts and distractors. List the questions used (paper, session, number) in a comment at the top of the page's script and in its `tools/PAGE-NOTES.md` line. Feedback uses the mark schemes' words. Reserved papers: their wording yes, their scenario with its numbers no.
+4. If the files can't be reached, tell Alex before building. Never fall back to question kinds written from memory.
+
+This came from `animations/superposition.html` (TODO 2e): its first question kinds were written from memory, and one of them (draw the string) is a task no paper asks.
+
 ## Start from the working code, not from this description
 
 The labs below are the reference implementation. Before writing a new lab, read the one closest to the new topic with the Artifact tool (`action: "read"`) and copy its `<style>` block, helpers and factories into the new page, then change only the data and the panels. Rewriting the engine from this prose wastes time and reintroduces bugs these labs already fixed.
