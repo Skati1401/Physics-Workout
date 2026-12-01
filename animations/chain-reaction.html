@@ -170,6 +170,7 @@
   .stage.has-runs .view{max-height:max(240px,calc(100vh - 340px));}
   .view.tall{max-height:none;}
   @media (max-height:700px) and (min-width:861px){ .side{gap:9px;} .side .seg button{min-height:38px;padding:5px 8px;} .note{font-size:14px;line-height:1.45;padding:8px 11px;min-height:0;} }
+.cr-locked .under .btn-group,.cr-locked #cr-choices,.cr-locked #cr-rodbox{pointer-events:none;opacity:.5}
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -494,6 +495,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- state
   var gen=0, tg=0, sites=[], neutrons=[], samples=[], carry={}, running=false, started=false, done=false, endWhy='', raf=0, last=0;
   var scram=0, scramFrom=0, runNo=0, runs=[], movedAt=-1, setFAtStart=0;
+  // window.CR (4v, 1 Dec 2026): a workout can script a run. script = [{gen, rods, mod, stuck, label}], applied as that generation starts;
+  // stuck: the left control rod stays out of the core, so the rods absorb two thirds as many neutrons. base = the setup the run starts from.
+  var script=[], base=null, stuck=false, marks=[], onEndFn=null, locked=false, glow=false;
+  function avgF(f){ return stuck ? f*2/3 : f; }
+  function liveRods(){ return stuck ? C.ctrl.slice(1) : C.ctrl; }
 
   function rnd(a,b){ return a+Math.random()*(b-a); }
   function inCore(p){ return [clamp(p[0], C.x+5, C.x+C.w-5), clamp(p[1], C.y+5, C.y+C.h-5)]; }
@@ -519,7 +525,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     });
     while(k<M){ neutrons.push(makeNeutron(sites[k%F], fates[k])); k++; }
   }
-  function effF(){ return scram ? 1 : rodsIn(); }
+  function effF(){ return avgF(scram ? 1 : rodsIn()); }
 
   function makeNeutron(s, fate){
     var mod=modSeg.value(), pts=[[s[0]+rnd(-2,2), s[1]+rnd(-2,2)]], ts=[0], slowFrom, f=effF();
@@ -528,7 +534,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       // no moderator: the neutron stays fast and flies straight
       var end;
       if(fate==='fiss') end=fuelSpot();
-      else if(fate==='rod') end=[C.ctrl[Math.floor(Math.random()*3)]+rnd(-3,3), rnd(C.y+4, C.y+Math.max(6, f*C.h)-2)];
+      else if(fate==='rod') end=[(function(r){ return r[Math.floor(Math.random()*r.length)]; })(liveRods())+rnd(-3,3), rnd(C.y+4, C.y+Math.max(6, f*C.h)-2)];
       else if(fate==='leak') end=leakSpot(pts[0]);
       else end=inCore([pts[0][0]+rnd(-60,60), pts[0][1]+rnd(-60,60)]);
       pts.push(end); ts.push(rnd(0.22, 0.38)); slowFrom=99;
@@ -543,7 +549,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       slowFrom = Math.ceil(hops/2);   // fast for the first collisions, then thermal
       var e;
       if(fate==='fiss') e=[nearest(C.fuel, cur[0])+rnd(-3,3), clamp(cur[1]+rnd(-20,20), C.y+8, C.y+C.h-8)];
-      else if(fate==='rod') e=[nearest(C.ctrl, cur[0])+rnd(-2.5,2.5), clamp(cur[1], C.y+4, C.y+Math.max(6, f*C.h)-3)];
+      else if(fate==='rod') e=[nearest(liveRods(), cur[0])+rnd(-2.5,2.5), clamp(cur[1], C.y+4, C.y+Math.max(6, f*C.h)-3)];
       else if(fate==='leak') e=leakSpot(cur);
       else e=inCore([cur[0]+rnd(-14,14), cur[1]+rnd(-14,14)]);
       pts.push(e); ts.push(arr);
@@ -562,6 +568,18 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     gen=0; tg=0; carry={three:0.5, fiss:0.5, rod:0.5, leak:0.5}; done=false; endWhy=''; scram=0; movedAt=-1;
     sites=[]; for(var i=0;i<F0;i++) sites.push(fuelSpot());
     samples=[[0, F0]]; neutrons=[];
+    marks=[]; stuck=false;
+    if(base){ modSeg.pick(base.mod); rodPc=base.rods; fIn.value=rodPc; }
+    applyScript(0);
+  }
+  function applyScript(n){
+    script.forEach(function(ev){
+      if(ev.gen!==n) return;
+      if(ev.rods!=null){ rodPc=ev.rods; fIn.value=rodPc; movedAt=n; }
+      if(ev.mod) modSeg.pick(ev.mod);
+      if(ev.stuck) stuck=true;
+      if(ev.label) marks.push([n, ev.label]);
+    });
   }
 
   // ---- drawing the core: a solid reactor, cut away at the front
@@ -570,6 +588,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     // the concrete shield, cut away at the front, and the steel pressure vessel inside it
     g+=ell(x0+w/2+6, y0+h+m+5, w/2+m, 6, '#000', ' opacity=".12"');
     g+=box(x0-m, y0-C.head-m, w+2*m, h+C.head+2*m, 10, -8, 'var(--concrete)');
+    if(glow) g+=rect(x0-m-3, y0-C.head-m-3, w+2*m+6, h+C.head+2*m+6, 'none', ' rx="4" stroke="var(--accent)" stroke-width="3"');
     g+=rect(x0-4, y0-C.head-4, w+8, h+C.head+8, 'var(--steel-sh)', ' rx="3"');
     // head space above the core, where the control rods are when they are raised
     g+=rect(x0, y0-C.head, w, C.head, 'var(--head)');
@@ -603,8 +622,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   // the control rods come down through the lid; f is the fraction of the core height they reach down
   function drawRods(){
-    var f=shownF(), g='', bot=C.y+f*C.h, top=C.y-C.head-3;
-    C.ctrl.forEach(function(x){
+    var f=shownF(), g='', top=C.y-C.head-3;
+    C.ctrl.forEach(function(x, ix){
+      var bot=(stuck && ix===0) ? C.y : C.y+f*C.h;
+      if(stuck && ix===0) g+=txt(x, C.y-C.head-C.m+2, 'stuck', {a:'middle', fs:11.5, w:600, c:'var(--bad)', halo:1});
       g+='<rect class="rod-hit" x="'+(x-5.5)+'" y="'+top+'" width="11" height="'+(bot-top).toFixed(1)+'" rx="3" fill="var(--rod)" stroke="var(--rod-edge)" stroke-width="1"/>';
       g+=rect(x-3.2, top+3, 2.4, Math.max(0, bot-top-7), '#fff', ' rx="1.2" opacity=".3"');
       g+='<rect x="'+(x-16)+'" y="'+top+'" width="32" height="'+(bot-top+8).toFixed(1)+'" fill="transparent"/>';   // a wider grab area
@@ -676,11 +697,12 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     g+=ln(G.x, gy(CAP), G.x+G.w, gy(CAP), 'var(--bad)', 1.2, ' stroke-dasharray="6 4"')+txt(G.x+G.w-4, gy(CAP)-5, 'safety limit', {a:'end', fs:12, c:'var(--bad)', halo:1});
     // where the chain is heading with the rods where they are now (hidden in Experiment mode)
     if(!exp() && !done){
-      var s0=samples[samples.length-1], kk=kOf(f), pts=[], j;
+      var s0=samples[samples.length-1], kk=kOf(avgF(f)), pts=[], j;
       for(j=s0[0]; j<=GMAX; j+=0.25){ var v=s0[1]*Math.pow(kk, j-s0[0]); pts.push(gx(j).toFixed(1)+','+gy(v).toFixed(1)); if(v>YMAX) break; }
       if(pts.length>1) g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="5 4"/>';
     }
-    if(movedAt>=0) g+=ln(gx(movedAt), G.y, gx(movedAt), G.y+G.h, 'var(--accent)', 1, ' stroke-dasharray="2 3"')+txt(gx(movedAt)+4, G.y+12, 'rods moved', {fs:11.5, c:'var(--accent)', halo:1});
+    marks.forEach(function(mk, i){ g+=ln(gx(mk[0]), G.y, gx(mk[0]), G.y+G.h, 'var(--accent)', 1, ' stroke-dasharray="2 3"')+txt(gx(mk[0])+4, G.y+12+i*14, mk[1], {fs:11.5, c:'var(--accent)', halo:1}); });
+    if(movedAt>=0 && !script.length) g+=ln(gx(movedAt), G.y, gx(movedAt), G.y+G.h, 'var(--accent)', 1, ' stroke-dasharray="2 3"')+txt(gx(movedAt)+4, G.y+12, 'rods moved', {fs:11.5, c:'var(--accent)', halo:1});
     // the readings, plotted one generation at a time
     if(samples.length>1) g+='<polyline points="'+samples.map(function(q){ return gx(q[0]).toFixed(1)+','+gy(q[1]).toFixed(1); }).join(' ')+'" fill="none" stroke="var(--topic)" stroke-width="1.6"/>';
     samples.forEach(function(q){ g+=circ(gx(q[0]), gy(q[1]), 3.6, 'var(--topic)'); });
@@ -710,7 +732,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   var lastNote='';
   function readings(){
-    var f=rodsIn(), p=probs(f), k=NU*p.fiss, F=sites.length, hide=exp() && !done, m=measured(), mod=modSeg.value();
+    var f=rodsIn(), p=probs(avgF(f)), k=NU*p.fiss, F=sites.length, hide=exp() && !done, m=measured(), mod=modSeg.value();
     $('#cr-g').textContent = started ? gen : 0;
     $('#cr-fis').textContent = started ? F : F0;
     $('#cr-nn').textContent = started ? neutrons.length : 0;
@@ -756,6 +778,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       else if(!hide) note+=' k = '+k.toFixed(2)+': the chain '+(regime(k)==='steady'?'stays steady (critical).':(k<1?'is dying out (subcritical).':'is growing (supercritical).'));
       if(!running) note='Paused. '+note;
     }
+    if(stuck && !done) note+=' One control rod is stuck out of the core.';
     note=FR(note);
     if(note!==lastNote){ $('#cr-note').innerHTML=note; lastNote=note; }
     playBtn.innerHTML = running ? '&#10074;&#10074; Pause' : (done ? '&#8634; Run again' : '&#9654; Play');
@@ -773,11 +796,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(next.length===0){ finish('dies'); return; }
     if(next.length>=CAP){ scram=0.0001; scramFrom=rodsIn(); return; }   // the rods drop in, then the run ends
     if(gen>=GMAX){ finish('end'); return; }
+    applyScript(gen);
     startGen();
   }
   function finish(why){
     done=true; endWhy=why; stop();
     if(exp()) logRun();
+    if(onEndFn){ var fn=onEndFn; onEndFn=null; setTimeout(function(){ try{ fn(crState()); }catch(e){} }, 0); }
   }
   function showRuns(){ var on=exp() && runs.length>0; $('#cr-runs-wrap').hidden=!on; $('.stage').classList.toggle('has-runs', on); }
   function logRun(){
@@ -826,7 +851,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var drag=null;
   function svgY(e){ var pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()).y; }
   rodsG.addEventListener('pointerdown', function(e){
-    if(scram && !done) return;
+    if((scram && !done) || locked) return;
     drag={off:svgY(e)-(C.y+rodsIn()*C.h), id:e.pointerId};
     rodsG.classList.add('dragging');
     try{ rodsG.setPointerCapture(e.pointerId); }catch(x){}
@@ -843,7 +868,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   rodsG.addEventListener('keydown', function(e){
     var d = (e.key==='ArrowDown'||e.key==='ArrowRight') ? 5 : ((e.key==='ArrowUp'||e.key==='ArrowLeft') ? -5 : 0);
     if(e.key==='Home') d=-100; if(e.key==='End') d=100;
-    if(!d) return; e.preventDefault(); setRods(rodPc+d);
+    if(!d || locked) return; e.preventDefault(); setRods(rodPc+d);
   });
 
   playBtn.addEventListener('click', function(){ if(running){ stop(); draw(); } else run(); });
@@ -853,7 +878,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     showRuns();
     reset();
   });
-  $('#cr-reset').addEventListener('click', reset);
+  $('#cr-reset').addEventListener('click', function(){ script=[]; base=null; glow=false; onEndFn=null; reset(); });
   if(narrowQ.addEventListener) narrowQ.addEventListener('change', function(){ layout(); reset(); });
 
   watchEquals($('#cr-eq1')); watchEquals($('#cr-eq2'));
@@ -990,6 +1015,21 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     teachPage({svg:document.getElementById('cr-svg'), strip:['cr-choices'], pic:['cr-rodbox'], pin:'hide',   // the rods are dragged on the picture
       q:PW_LEVEL==='igcse'?{href:'../fission-and-fusion.html#reactor'}:null});
   }
+  // ---- window.CR (4v, 1 Dec 2026): 7b's Run the Reactor game sets up and plays a scripted run in this frame.
+  //   CR.set({fuel:'new'|'used', mod:'graphite'|'water'|'none', rods:0-100}) sets up a fresh core (clears any script);
+  //   CR.play({script:[{gen, rods, mod, stuck, label}], glow, onEnd(state)}) plays from that setup to the end of the run;
+  //   CR.lock(on) stops the student changing anything while the game runs; CR.state() gives gen, fissions, samples, done, endWhy.
+  function crState(){ return {gen:gen, fissions:sites.length, samples:samples.slice(), done:done, endWhy:endWhy, running:running, stuck:stuck, rods:rodPc, mod:modSeg.value()}; }
+  window.CR = {
+    set:function(o){ o=o||{}; stop(); script=[]; base=null; glow=false; onEndFn=null;
+      if(o.fuel) fuelSeg.pick(o.fuel); if(o.mod) modSeg.pick(o.mod); if(o.rods!=null){ rodPc=o.rods; fIn.value=rodPc; }
+      if(exp()){ expBtn.setAttribute('aria-pressed','false'); showRuns(); }
+      reset(); },
+    play:function(o){ o=o||{}; stop(); base={mod:modSeg.value(), rods:rodPc}; script=o.script||[]; glow=!!o.glow; onEndFn=o.onEnd||null;
+      started=false; resetRun(); run(); },
+    lock:function(on){ locked=!!on; document.body.classList.toggle('cr-locked', locked); },
+    state:crState
+  };
   layout(); reset();
 })();
 </script><script id="choice-kit-js">

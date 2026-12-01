@@ -42,6 +42,31 @@
 .slot.is-shown,.sort-item.is-shown,.match-card.is-shown,.reorder-row.is-shown,.calc-num-input.is-shown,.xw-cell.is-shown{border-style:dashed!important;border-color:var(--accent)!important;background:var(--accent-soft)!important;color:var(--ink)!important}
 .calc-show-row{grid-column:1/-1}
 .calc-show-row:has(> [hidden]){display:none}
+.rr{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1100px){.rr{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);align-items:start}}
+.rr-game{display:flex;flex-direction:column;gap:10px;border:1px solid var(--panel-border);border-radius:8px;padding:14px;background:var(--panel-2)}
+.rr-game p{margin:0}
+.rr-dots{display:flex;gap:5px}.rr-dots span{width:10px;height:10px;border-radius:50%;border:1px solid var(--panel-border);background:var(--panel)}
+.rr-dots span.done{background:var(--good);border-color:var(--good)}.rr-dots span.now{background:var(--accent);border-color:var(--accent)}
+.rr-n{font:500 12px var(--f-mono);color:var(--ink-soft)}
+.rr-title{margin:0;font:700 20px var(--f-head);letter-spacing:0}
+.rr-sit{border-left:3px solid var(--accent);padding-left:10px}
+.rr-step{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--panel-border);padding-top:10px}
+.rr-opts{display:flex;flex-direction:column;gap:6px}
+.rr-opts .pred-opt{padding:8px 11px;min-height:44px}
+.rr-opts .pred-opt[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
+.rr-opts .pred-opt.is-tried{opacity:.6;text-decoration:line-through}
+.rr-hint{font-weight:400;color:var(--ink-soft)}
+.rr-chips{display:flex;flex-direction:column;gap:6px}
+.rr-chips button{text-align:left;font:inherit;line-height:1.35;padding:8px 11px;min-height:44px;border:1px solid var(--panel-border);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+.rr-chips button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft);font-weight:600}
+.rr-chips button:disabled{cursor:default}
+.rr-chips button.is-right{border-color:var(--good);background:var(--good-soft)}
+.rr-chips button.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.rr-chips button.is-missed{border:2px dashed var(--good)}
+.rr-fb{padding:8px 10px;border-radius:6px;background:var(--panel)}
+.rr-fb.good{border-left:3px solid var(--good)}.rr-fb.bad{border-left:3px solid var(--bad)}
+.rr-game .btn:disabled{opacity:.5;cursor:default}
 </style><style>
 .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px 'IBM Plex Mono',ui-monospace,monospace;color:var(--ink-soft);text-decoration:none}
 .home-link:hover{color:var(--accent)}
@@ -1754,8 +1779,212 @@ calcAct('fission','Balance a fission equation',N(235,92,'U')+' + '+N(1,0,'n')+' 
 ]);
 
 /* ================= 3. CHAIN REACTIONS AND REACTORS ================= */
-exploreFrameQ('reactor','Run a reactor','Raise and lower the control rods and watch the number of fissions in each generation: does the chain reaction die out, stay steady or grow?',
-  'animations/chain-reaction.html','level=igcse','Chain reaction animation: uranium fuel, a moderator and control rods','chain reaction');
+/* Run the Reactor (TODO 4v, 1 Dec 2026). A situation is dealt; the student predicts what happens to the chain reaction,
+   chooses what the operator does, and Go plays it in the framed chain-reaction animation through window.CR (its comment says how).
+   Then the reason, from mark-scheme chips (choose all that score; a wrong chip cancels a right one). 3 marks a situation, scored first time.
+   Question kinds from the IGCSE Question Index (7.20 to 7.22), wording from the mark schemes:
+   control rods: Jun 2022 1H 4(b)(i) (pushed further in: rods absorb neutrons, fewer neutrons for further fissions), May 2013 P1 12(c)(ii)
+   and May 2016 P2 4(a)(v) (a rod removed: fewer neutrons absorbed, rate of fission rises), Jun 2023 1H 10(c) (rate controlled as demand varies),
+   Jun 2005 17(d)(i)(ii) (moved in and out in normal running; dropped fully in to stop it in an emergency), May 2023 P2 5(b), May 2024 P2R 2(b);
+   moderator: Nov 2007 16(b)(i), Nov 2010 11(c), Jun 2005 17(c) (slows neutrons so they are more likely to cause fission);
+   shielding: May 2025 P1 4(d)(iii) (radiation is harmful; shielding absorbs it; less reaches workers), May 2022 P2 5(b), May 2021 P1 3(b).
+   The reserved papers lend wording only: no situation here is one of their questions. Outcomes come from the animation's model
+   (water moderator, new fuel, steady at 40%); the numbers quoted in res were read from those runs. */
+{
+  const STEADY={fuel:'new',mod:'water',rods:40};
+  const DIE=['dies','Die out: fewer fissions in each generation until there are none'],
+        STD=['steady','Stay steady: the same number of fissions in each generation'],
+        GRW=['grows','Grow: more fissions in each generation'];
+  const RR=[
+    {id:'evening',title:'6 pm: demand rises',sit:'People get home and switch on cookers, lights and air conditioning. The reactor is running steadily, and the power station must now give more power.',
+     q1:'To give more power, what must the chain reaction do for a short time?',
+     o1:[[GRW[0],'Grow: more fissions in each generation, then steady again at the higher level'],[STD[0],STD[1]],[DIE[0],DIE[1]]],ans:'grows',
+     w1:{steady:'Steady means the same number of fissions each second: the same power.',dies:'With no fissions there is no power at all.'},
+     e1:'More power needs more fissions each second, so the chain must grow for a while, then be held steady at the new level.',
+     acts:[
+      {t:'Raise the control rods a little, then put them back when the power is high enough',ok:1,s:[{gen:2,rods:25,label:'rods raised'},{gen:6,rods:40,label:'rods back'}],
+       r:'The chain grew while the rods were raised, then stayed steady at about 31 fissions in each generation: more power, under control.'},
+      {t:'Lower the control rods a little, then put them back',s:[{gen:2,rods:55,label:'rods lowered'},{gen:6,rods:40,label:'rods back'}],
+       r:'The rods absorbed more neutrons, so the chain fell to about 12 fissions in each generation: less power, not more.'},
+      {t:'Leave the control rods where they are',s:[],r:'The chain stayed steady at 20 fissions in each generation: the power did not rise to meet the demand.'},
+      {t:'Pull the control rods all the way out',s:[{gen:2,rods:0,label:'rods out'}],
+       r:'With hardly any neutrons absorbed, the chain grew faster and faster until the safety system dropped all the rods in: an emergency shutdown, and no power at all.'}],
+     cq:'Why does raising the control rods give more fissions?',
+     chips:[['Fewer neutrons are absorbed by the control rods',1],['So more neutrons go on to cause further fissions',1],['The control rods slow the neutrons down',0],['The control rods release extra neutrons',0]],
+     model:'Control rods absorb neutrons. Raised, they absorb fewer, so more neutrons are absorbed by uranium-235 nuclei and cause further fissions.'},
+    {id:'night',title:'2 am: demand falls',sit:'Most people are asleep, so the demand for electricity is low. The reactor is running steadily, and the power station must now give less power.',
+     q1:'What must the chain reaction do for a short time?',
+     o1:[['slows','Slow down: fewer fissions in each generation, then steady again at the lower level'],[DIE[0],'Die out completely'],[GRW[0],GRW[1]]],ans:'slows',
+     w1:{dies:'Then the power station gives no power at all: it only needs to give less.',grows:'More fissions each second means more power, not less.'},
+     e1:'Less power needs fewer fissions each second, so the chain must slow down for a while, then be held steady at the lower level.',
+     acts:[
+      {t:'Lower the control rods a little, then put them back when the power is low enough',ok:1,s:[{gen:2,rods:55,label:'rods lowered'},{gen:6,rods:40,label:'rods back'}],
+       r:'The rods absorbed more neutrons, so the chain slowed to about 12 fissions in each generation, then stayed steady: less power, under control.'},
+      {t:'Raise the control rods a little, then put them back',s:[{gen:2,rods:25,label:'rods raised'},{gen:6,rods:40,label:'rods back'}],
+       r:'Fewer neutrons were absorbed, so the chain grew to about 31 fissions in each generation: more power, not less.'},
+      {t:'Drop the control rods fully in',s:[{gen:2,rods:100,label:'rods dropped in'}],
+       r:'The chain died out: the power station now gives no power at all, not just less.'},
+      {t:'Leave the control rods where they are',s:[],r:'The chain stayed steady at 20 fissions in each generation: the power did not fall.'}],
+     cq:'Why does lowering the control rods slow the chain reaction?',
+     chips:[['The control rods absorb more neutrons',1],['So fewer neutrons are left to cause further fissions',1],['The moderator absorbs the extra neutrons',0],['The uranium nuclei become more stable',0]],
+     model:'Pushed further in, the rods absorb (more) neutrons, so fewer neutrons are available to cause further fissions.'},
+    {id:'stuck',title:'A control rod sticks',sit:'A fault: one control rod jams, pulled up out of the core, and cannot be moved. The other two still move. The reactor must keep running steadily until engineers can fix it.',
+     q1:'What happens to the chain reaction when the rod is stuck out of the core?',
+     o1:[[GRW[0],GRW[1]],[STD[0],STD[1]],[DIE[0],DIE[1]]],ans:'grows',
+     w1:{steady:'The stuck rod is out of the core, so it no longer absorbs neutrons: something has changed.',dies:'With a rod out, fewer neutrons are absorbed, not more.'},
+     e1:'Fewer neutrons are absorbed, so more go on to cause fission: the rate of fission (and the temperature) increases.',
+     acts:[
+      {t:'Lower the other two control rods further in',ok:1,s:[{gen:2,stuck:true,label:'rod sticks'},{gen:4,rods:60,label:'other rods lowered'}],
+       r:'The two rods, further in, absorb as many neutrons as all three did, so the chain was steady again at about 24 fissions in each generation.'},
+      {t:'Leave the other two control rods where they are',s:[{gen:2,stuck:true,label:'rod sticks'}],
+       r:'The chain kept growing: about 69 fissions in the last generation and still rising. Left alone, the rate of fission rises out of control.'},
+      {t:'Raise the other two control rods',s:[{gen:2,stuck:true,label:'rod sticks'},{gen:4,rods:25,label:'other rods raised'}],
+       r:'Even fewer neutrons were absorbed, so the chain grew faster until the safety system dropped the rods in: an emergency shutdown.'},
+      {t:'Drop the other two control rods fully in',s:[{gen:2,stuck:true,label:'rod sticks'},{gen:4,rods:100,label:'other rods dropped in'}],
+       r:'The chain slowly died out. That is safe, but the reactor stopped giving power: lowering the rods a little would have kept it running.'}],
+     cq:'Why does the stuck rod make the chain reaction grow?',
+     chips:[['Fewer neutrons are absorbed by the control rods',1],['So more neutrons cause further fissions',1],['The stuck rod releases more neutrons',0],['Fewer neutrons are slowed down',0]],
+     model:'With the rod out of the core, fewer neutrons are absorbed, so more go on to cause fission and the rate of fission rises.'},
+    {id:'shutdown',title:'Shut it down',sit:'An earthquake warning: the reactor must be shut down at once.',
+     q1:'What must happen to the chain reaction?',
+     o1:[[DIE[0],DIE[1]],[STD[0],STD[1]],[GRW[0],GRW[1]]],ans:'dies',
+     w1:{steady:'A steady chain is still running: the reactor is not shut down.',grows:'A growing chain is the opposite of a shutdown.'},
+     e1:'To shut the reactor down, too few neutrons may be left to cause further fissions, so the chain dies out.',
+     acts:[
+      {t:'Drop all the control rods fully in',ok:1,s:[{gen:2,rods:100,label:'rods dropped in'}],
+       r:'The rods absorbed so many neutrons that each generation had fewer fissions than the one before, and the chain died out.'},
+      {t:'Lower the control rods a little',s:[{gen:2,rods:55,label:'rods lowered'}],
+       r:'The chain slowed down, but it was still going at the end (4 fissions in the last generation): not shut down.'},
+      {t:'Leave the control rods and wait',s:[],r:'The chain stayed steady at 20 fissions in each generation: nothing was shut down.'},
+      {t:'Pull the control rods all the way out',s:[{gen:2,rods:0,label:'rods out'}],
+       r:'The chain grew until the safety system dropped the rods in for you: that is the wrong way.'}],
+     cq:'Why does dropping the control rods in stop the chain reaction?',
+     chips:[['The control rods absorb neutrons',1],['So too few neutrons are left to cause further fissions',1],['The control rods slow the neutrons down',0],['The control rods cool the fuel rods',0]],
+     model:'In an emergency the rods are dropped fully in to absorb the neutrons and stop the chain reaction.'},
+    {id:'moderator',title:'The moderator is lost',sit:'In this reactor the moderator is water. A leak: the water drains out of the core.',
+     q1:'What happens to the chain reaction?',
+     o1:[[DIE[0],DIE[1]],[GRW[0],GRW[1]],[STD[0],STD[1]]],ans:'dies',
+     w1:{grows:'The moderator does not absorb neutrons, so losing it does not leave more neutrons to cause fission.',steady:'The moderator has a job: without it, far fewer neutrons cause fission.'},
+     e1:'Without the moderator the neutrons are not slowed down. Fast neutrons are much less likely to be absorbed by uranium-235 nuclei, so there are fewer fissions and the chain dies out.',
+     acts:[
+      {t:'Drop the control rods fully in as well',ok:1,s:[{gen:2,mod:'none',label:'water lost'},{gen:4,rods:100,label:'rods dropped in'}],
+       r:'The chain died out, and with the rods in it cannot start again if water flows back into the core.'},
+      {t:'Pull the control rods all the way out to keep it going',s:[{gen:2,mod:'none',label:'water lost'},{gen:4,rods:0,label:'rods out'}],
+       r:'Even with the rods out the chain died out: the fast neutrons rarely cause fission. And if water flowed back in, the chain would grow with no rods to control it.'},
+      {t:'Leave the control rods where they are',s:[{gen:2,mod:'none',label:'water lost'}],
+       r:'The chain died out anyway, but the rods should still go fully in, so it cannot start again if water flows back.'}],
+     cq:'Why does the reactor need a moderator?',
+     chips:[['The moderator slows the neutrons down',1],['Slow neutrons are more likely to cause fission',1],['The moderator absorbs neutrons',0],['The moderator splits the uranium nuclei',0]],
+     model:'The moderator slows the neutrons down, so they are more likely to cause fission.'},
+    {id:'walls',title:"A visitor's question",sit:'On a tour, a visitor asks: “Why are the concrete walls round the reactor so thick?”',glow:1,
+     q1:'If the concrete walls were thinner, what would happen to the chain reaction?',
+     o1:[[STD[0],'Nothing: it would stay the same'],[GRW[0],'It would grow'],[DIE[0],'It would die out']],ans:'steady',
+     w1:{grows:'The concrete does not control the rate of fission: that is the control rods’ job.',dies:'The concrete does not control the rate of fission: that is the control rods’ job.'},
+     e1:'The shielding is outside the core, so it does not change the chain reaction. Its job is safety.',
+     q2:'What should the guide tell the visitor?',
+     acts:[
+      {t:'The concrete absorbs the radiation, so it cannot escape and harm people',ok:1,s:[],
+       r:'Watch the neutrons that escape from the core: they stop in the shielding. The gamma radiation from the core is absorbed there too.'},
+      {t:'The concrete absorbs neutrons to control the rate of fission',s:[],
+       r:'The chain stayed steady whatever the walls do: the control rods control the rate. The concrete absorbs the radiation that escapes, so it cannot harm people.'},
+      {t:'The concrete slows the neutrons down',s:[],
+       r:'Slowing the neutrons is the moderator’s job, inside the core. The concrete absorbs the radiation that escapes, so it cannot harm people.'},
+      {t:'The concrete keeps the heat in',s:[],
+       r:'The heat is carried away to make electricity. The concrete absorbs the radiation that escapes, so it cannot harm people.'}],
+     cq:'Why must the reactor be shielded?',
+     chips:[['Radiation from the reactor is harmful: it can damage cells',1],['The shielding absorbs the radiation',1],['So little or no radiation reaches the workers',1],['The shielding absorbs neutrons to keep the chain steady',0]],
+     model:'Radiation from the reactor is harmful; the shielding absorbs it, so less (or no) radiation reaches the workers.'}
+  ];
+  const body=act('reactor','Game','Run the reactor','Explore first: drag the control rods and press Play. Then <b>Deal a situation</b>: predict what happens to the chain reaction, choose what the operator does, and press <b>Go</b> to see whether it works.');
+  body.innerHTML='<div class="rr"><div class="rr-frame"><iframe class="anim-frame" src="animations/chain-reaction.html?embed&level=igcse" title="Chain reaction animation: uranium fuel, a moderator and control rods"></iframe><p class="anim-open"><a href="animations/chain-reaction.html?level=igcse">Open the chain reaction animation full screen &rarr;</a></p></div><div class="rr-game" aria-live="polite"></div></div>';
+  const frame=$('iframe',body),G=$('.rr-game',body);
+  const CR=()=>{try{return frame.contentWindow.CR||null;}catch(e){return null;}};
+  let order=shuffle(RR.map((r,i)=>i)),res=[],cur=null;
+  const total=()=>res.reduce((s,r)=>s+r.a+r.b+r.c,0);
+  const dots=()=>'<div class="rr-dots" aria-hidden="true">'+RR.map((r,i)=>'<span class="'+(i<res.length?'done':(cur&&i===res.length?'now':''))+'"></span>').join('')+'</div>';
+  const btn=(label,cls,fn)=>{const b=mk('button','btn'+(cls?' '+cls:''),label);b.type='button';b.addEventListener('click',fn);return b;};
+  function lock(on){const c=CR();if(c)c.lock(on);}
+  function home(){
+    cur=null;G.innerHTML='';
+    if(res.length>=RR.length){
+      G.innerHTML=dots()+'<h4 class="rr-title">Shift over</h4><p>You dealt with all '+RR.length+' situations: <b>'+total()+' of '+RR.length*3+'</b> first time.</p>';
+      G.appendChild(btn('Play again','primary',()=>{order=shuffle(RR.map((r,i)=>i));res=[];saveSoon();home();}));
+      lock(false);return;
+    }
+    G.innerHTML=dots()+'<p class="rr-lead">'+(res.length?'Situation '+res.length+' of '+RR.length+' done: <b>'+total()+'</b> marks so far.':'Six situations, three marks each: what happens, what to do, and why.')+'</p>';
+    G.appendChild(btn(res.length?'Deal the next situation':'Deal a situation','primary rr-deal',deal));
+  }
+  function opts(list,on){const w=mk('div','rr-opts');list.forEach((o,i)=>{const b=mk('button','pred-opt',o.text);b.type='button';b.dataset.i=i;b.addEventListener('click',()=>on(i,b));w.appendChild(b);});return w;}
+  function deal(){
+    const R=RR[order[res.length]];cur={R,a:0,b:0,c:0,tries:0};
+    const c=CR();if(c){c.set(STEADY);c.lock(true);}
+    G.innerHTML=dots()+'<p class="rr-n">Situation '+(res.length+1)+' of '+RR.length+'</p><h4 class="rr-title">'+R.title+'</h4><p class="rr-sit">'+R.sit+'</p>';
+    const s1=mk('div','rr-step');s1.appendChild(mk('p','pred-q','1. '+R.q1));G.appendChild(s1);
+    const o1=R.o1.map(([v,t])=>({v,text:t}));
+    const w1=opts(o1,(i,b)=>{
+      const o=o1[i],right=o.v===R.ans;cur.a=right?1:0;
+      $$('.pred-opt',w1).forEach(x=>{x.disabled=true;if(o1[x.dataset.i].v===R.ans)x.classList.add('is-right');});
+      b.classList.add('is-chosen');if(!right)b.classList.add('is-wrong');else b.classList.add('pop');
+      s1.appendChild(mk('p','rr-fb '+(right?'good':'bad'),'<b>'+(right?'That is right.':'Not quite.')+'</b> '+(right?'':(R.w1[o.v]||'')+' ')+R.e1));
+      step2();
+    });
+    s1.appendChild(w1);
+    $('.pred-opt',w1).focus({preventScroll:true});
+  }
+  function step2(){
+    const R=cur.R,s2=mk('div','rr-step');s2.appendChild(mk('p','pred-q','2. '+(R.q2||'What should the operator do?')));G.appendChild(s2);
+    let pick=-1;
+    const acts=shuffle(R.acts.map((a,i)=>i)).map(i=>Object.assign({i},R.acts[i],{text:R.acts[i].t}));
+    const w=opts(acts,(i,b)=>{if(b.disabled)return;pick=i;$$('.pred-opt',w).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));go.disabled=false;});
+    $$('.pred-opt',w).forEach(x=>x.setAttribute('aria-pressed','false'));
+    s2.appendChild(w);
+    const bar=mk('div','bar');const go=btn('&#9654; Go','primary',run);go.disabled=true;const msg=mk('span','fb');bar.append(go,msg);s2.appendChild(bar);
+    function run(){
+      if(pick<0)return;const A=acts[pick];go.disabled=true;$$('.pred-opt',w).forEach(x=>x.disabled=true);
+      msg.textContent='Watch the reactor and the graph…';
+      const c=CR(),end=()=>verdict(A);
+      if(c){c.set(STEADY);c.lock(true);c.play({script:A.s,glow:!!R.glow,onEnd:end});frame.scrollIntoView({block:'nearest',behavior:REDUCED?'auto':'smooth'});}
+      else end();
+    }
+    function verdict(A){
+      msg.textContent='';cur.tries++;
+      if(cur.tries===1)cur.b=A.ok?1:0;
+      const b=$$('.pred-opt',w).find(x=>+x.dataset.i===pick);b.setAttribute('aria-pressed','false');b.classList.add('is-chosen',A.ok?'is-right':'is-wrong');
+      const p=mk('p','rr-fb '+(A.ok?'good':'bad'),'<b>'+(A.ok?'It worked.':'That did not work.')+'</b> '+A.r);s2.insertBefore(p,bar);
+      if(A.ok){bar.remove();step3();}
+      else{
+        const again=btn('Try another','',()=>{p.remove();again.remove();b.classList.remove('is-chosen','is-wrong');b.setAttribute('aria-pressed','false');
+          $$('.pred-opt',w).forEach(x=>{if(!x.classList.contains('is-wrong'))x.disabled=false;});b.disabled=true;b.classList.add('is-tried');pick=-1;go.disabled=true;});
+        bar.insertBefore(again,msg);again.focus({preventScroll:true});
+      }
+    }
+  }
+  function step3(){
+    const R=cur.R,s3=mk('div','rr-step');s3.appendChild(mk('p','pred-q','3. '+R.cq+' <span class="rr-hint">Choose all the points that score.</span>'));G.appendChild(s3);
+    const list=shuffle(R.chips.map((c,i)=>i)),w=mk('div','rr-chips');
+    list.forEach(i=>{const b=mk('button','',R.chips[i][0]);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>{if(b.disabled)return;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));});w.appendChild(b);});
+    s3.appendChild(w);
+    const bar=mk('div','bar');const chk=btn('Check','primary',check);bar.appendChild(chk);s3.appendChild(bar);
+    function check(){
+      let n=0,m=0,bad=0;
+      $$('button',w).forEach(b=>{const ok=R.chips[b.dataset.i][1],on=b.getAttribute('aria-pressed')==='true';b.disabled=true;
+        if(ok)n++;if(on&&ok){m++;b.classList.add('is-right');}else if(on){bad++;b.classList.add('is-wrong');}else if(ok)b.classList.add('is-missed');});
+      const sc=Math.max(0,m-bad);cur.c=(sc===n)?1:0;
+      s3.insertBefore(mk('p','rr-fb '+(cur.c?'good':'bad'),'<b>'+(cur.c?'All '+n+', and nothing wrong.':sc+' of '+n+'.')+'</b> '+(bad?'A wrong point cancels a right one. ':'')+R.model),bar);
+      chk.remove();
+      res.push({a:cur.a,b:cur.b,c:cur.c});saveSoon();
+      const nx=btn(res.length>=RR.length?'See your score':'Deal the next situation','primary',()=>{if(res.length>=RR.length)home();else deal();});
+      bar.appendChild(nx);nx.focus({preventScroll:true});
+      $('.rr-dots',G).outerHTML=dots();
+    }
+  }
+  home();
+  track(body,{reset:()=>{order=shuffle(RR.map((r,i)=>i));res=[];home();},
+    getState:()=>({o:order,r:res}),
+    setState:s=>{if(s&&Array.isArray(s.o)&&s.o.length===RR.length&&RR.every((x,i)=>s.o.indexOf(i)>=0)){order=s.o.slice();res=(Array.isArray(s.r)?s.r:[]).slice(0,RR.length).map(r=>({a:+!!r.a,b:+!!r.b,c:+!!r.c}));}home();},
+    isDone:()=>res.length>=RR.length});
+}
 createReorder({host:act('reactor','Order','A chain reaction','Put the steps in order. Drag a row or use the arrows.'),
   steps:[
     {id:'a',text:'One uranium-235 nucleus splits and releases two or three neutrons'},
