@@ -418,3 +418,13 @@ function anA(f){const w0=2*Math.PI*AN_F0,w=2*Math.PI*f;return AN_Y*w0*w0/Math.sq
   ],explain:'More damping means more energy is dissipated each cycle, so the maximum amplitude is smaller and the peak is broader. The resonant frequency falls slightly. With less damping, both the peak amplitude and the resonant frequency increase.'});
   pairActs(b1,b2);
 }
+
+/* ================= BRIDGE GAME (TODO 9t) =================
+   The Stop the Bridge Wobbling game, framed from animations/bridge-resonance.html at IAL, opening on its Questions: predict whether
+   a footbridge or a building driven at its natural frequency wobbles dangerously, choose a fix (dampers, a stiffer deck, fewer
+   people), watch it run, then the reasons from chips in the WPH15 mark schemes' words (148, 151, 152, 153). The question kinds and
+   the papers they come from are listed at the top of the game's code in the animation. */
+{
+  const body=act('bridge','Explore','Stop the bridge wobbling','Will the crowd make the bridge wobble dangerously? Predict, then press Check to run it. Choose a fix and watch whether it works, then choose the reasons that would score marks. Five rounds: soldiers marching, a crowd of walkers, the resonance curve and a building in an earthquake.');
+  body.innerHTML='<iframe class="anim-frame" src="animations/bridge-resonance.html?embed&level=ial&show=predict" title="Stop the Bridge Wobbling game: predict whether a bridge driven at its natural frequency wobbles dangerously, choose a fix and give the reasons" loading="lazy"></iframe><p class="anim-open"><a href="animations/bridge-resonance.html?level=ial">Open the Stop the Bridge Wobbling animation full screen &rarr;</a></p>';
+}
