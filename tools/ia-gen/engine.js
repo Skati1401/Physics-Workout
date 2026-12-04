@@ -127,7 +127,8 @@ const needAn=()=>(iaIsOk('an.max')&&iaIsOk('an.min')&&iaIsOk('an.res'))?null:'Fi
 
 /* ---------- checklist status ---------- */
 function iaItemQs(sec,code){return IA.Q.filter(q=>q.sec===sec&&q.ck.indexOf(code)>=0);}
-function iaItemDone(sec,code){const qs=iaItemQs(sec,code);return qs.length>0&&qs.every(q=>iaIsOk(q.id));}
+const iaGiven=c=>(X.givenCk||[]).indexOf(c)>=0;
+function iaItemDone(sec,code){if(iaGiven(code))return true;const qs=iaItemQs(sec,code);return qs.length>0&&qs.every(q=>iaIsOk(q.id));}
 function iaCounts(){let d=0,t=0;X.secs.forEach(([s])=>X.ck[s].forEach(([c])=>{t++;if(iaItemDone(s,c))d++;}));return {done:d,total:t};}
 function iaCoverage(){
   const errs=[];
@@ -136,7 +137,7 @@ function iaCoverage(){
     (q.ck||[]).forEach(c=>{if(!X.ck[q.sec]||!X.ck[q.sec].some(x=>x[0]===c))errs.push('question '+q.id+' names '+c+', which is not an item of '+q.sec);});
     if(TAB_IDS.indexOf(q.step)<0)errs.push('question '+q.id+' has no step');
   });
-  X.secs.forEach(([s])=>X.ck[s].forEach(([c])=>{if(!iaItemQs(s,c).length)errs.push('checklist item '+c+' ('+s+') has no question');}));
+  X.secs.forEach(([s])=>X.ck[s].forEach(([c])=>{if(!iaGiven(c)&&!iaItemQs(s,c).length)errs.push('checklist item '+c+' ('+s+') has no question');}));
   return errs;
 }
 
@@ -357,32 +358,34 @@ function iaCheckLine(g,kind){
     {k:'m',t:'num',w:'110px',label:'Gradient m',unit:X.graph.mUnit},{k:'c',t:'num',w:'110px',label:'Intercept c',unit:X.graph.yUnit}],
   check:g=>iaCheckLine(g,kind)}));
 iaQ({id:'an.res',step:'s6',sec:'an',ck:['A4'],own:true,need:()=>(iaIsOk('an.max')&&iaIsOk('an.min'))?null:'Check your max and min lines first.',
-  prompt:'Find '+X.result.sym+' from each line ('+X.result.formula+'), then the mean and the uncertainty. The steepest line gives the smallest '+X.result.sym+'.',
-  fields:[{k:'hi',t:'num',w:'100px',label:X.result.sym+'<sub>max</sub> (from the min line)',unit:X.result.unit},{k:'lo',t:'num',w:'100px',label:X.result.sym+'<sub>min</sub> (from the max line)',unit:X.result.unit},
-    {k:'v',t:'num',w:'100px',label:X.result.sym+' = mean of the two',unit:X.result.unit},{k:'u',t:'num',w:'100px',label:'Δ'+X.result.sym+' = half the difference',unit:X.result.unit}],
+  fields:[{k:'lo',t:'num',w:'100px',label:X.result.sym+' from the max line',unit:X.result.unit},{k:'hi',t:'num',w:'100px',label:X.result.sym+' from the min line',unit:X.result.unit},
+    {k:'v',t:'num',w:'100px',label:X.result.sym,unit:X.result.unit},{k:'u',t:'num',w:'100px',label:'Δ'+X.result.sym,unit:X.result.unit}],
   check:g=>{const R=iaRes(),hi=iaN(g('hi')),lo=iaN(g('lo')),v=iaN(g('v')),u=iaN(g('u'));
     if([hi,lo,v,u].some(x=>!isFinite(x)))return iaBad('Fill in all four numbers.');
     const wHi=X.result.fromM(X.result.maxFrom==='min'?R.mn:R.mx),wLo=X.result.fromM(X.result.maxFrom==='min'?R.mx:R.mn);
-    if(!iaClose(hi,wHi,0.004,0.006))return iaBad(iaClose(hi,wLo,0.004,0.006)?'That comes from your max line. The largest '+X.result.sym+' comes from the shallowest (min) line.':'Work out '+X.result.formula.replace(/gradient/,'gradient of your min line')+' again.');
-    if(!iaClose(lo,wLo,0.004,0.006))return iaBad('Work out '+X.result.sym+'<sub>min</sub> again, from the gradient of your max line.');
+    if(!iaClose(hi,wHi,0.004,0.006))return iaBad(iaClose(hi,wLo,0.004,0.006)?'You have swapped the two lines.':'Work out '+X.result.sym+' from the gradient of your min line again ('+X.result.formula+').');
+    if(!iaClose(lo,wLo,0.004,0.006))return iaBad('Work out '+X.result.sym+' from the gradient of your max line again ('+X.result.formula+').');
     if(!iaClose(v,(hi+lo)/2,0.002,0.006))return iaBad('The mean is [['+X.result.sym+'<sub>max</sub> + '+X.result.sym+'<sub>min</sub>|2]], using your two values.');
     if(iaClose(u,hi-lo,0.03,0.006)&&!iaClose(u,(hi-lo)/2,0.03,0.006))return iaBad('That is the whole difference. Δ'+X.result.sym+' is half of it.');
     if(!iaClose(u,(hi-lo)/2,0.05,0.006))return iaBad('Δ'+X.result.sym+' = [['+X.result.sym+'<sub>max</sub> − '+X.result.sym+'<sub>min</sub>|2]], using your two values.');
     return iaOk(X.result.sym+' = '+g('v')+' ± '+g('u')+' '+X.result.unit+' from your own lines. Round it in step 7.');}});
 // step 8: the evaluation table (three rows)
-const SRCOPTS=()=>[['','Choose a source of error…']].concat(X.sources.map(s=>[s.id,s.label]));
+// the student's own words for a source, matched to one of X.sources (in X.srcOrder)
+const iaSrcOf=t=>{if(!t||!t.trim())return null;const ord=X.srcOrder||X.sources.map(s=>s.id);for(const id of ord){const s=X.sources.find(x=>x.id===id);if(s&&s.name&&s.name.test(t))return s;}return null;};
 const IA_HOW=/reduc|decreas|improv|lower|minimi|eliminat|so that|because|more (precise|accurate)|avoid|prevent|remov|smaller|less|closer/i;
 const IA_EFF={R:/scatter|spread|vary|varies|differ|random|uncertaint|error bar|precision|range|repeat/i,S:/intercept|shift|offset|systematic|too (long|short|large|small|big|high|low)|bigger|smaller|higher|lower|larger|increase|decrease|\bg\b|gradient|every/i};
 ['e.r1','e.r2','e.r3'].forEach((id,ix)=>iaQ({id,step:'s8',sec:'ev',ck:['E3','E4','E5'],own:true,fuzzy:true,need:needAn,label:'Row '+(ix+1),
-  fields:[{k:'src',t:'drop',label:'Row '+(ix+1)+': source of error',opts:SRCOPTS},{k:'type',t:'drop',label:'Row '+(ix+1)+': random or systematic',opts:[['','Random or systematic?'],['R','Random'],['S','Systematic']]},
+  fields:[{k:'src',t:'area',rows:2,label:'Row '+(ix+1)+': source of error',ph:'Source of error'},{k:'type',t:'text',w:'100%',label:'Row '+(ix+1)+': random or systematic',ph:'Random or systematic?'},
     {k:'impact',t:'area',rows:4,label:'Row '+(ix+1)+': impact on results',starters:['In my data,','This made my error bars','This shifted my intercept','so my value of g']},
     {k:'imp',t:'area',rows:4,label:'Row '+(ix+1)+': improvement',starters:['This could be reduced by','This would reduce the error because']}],
   check:g=>{
-    const o={src:'',type:'',impact:'',imp:''},src=X.sources.find(s=>s.id===g('src'));
-    if(!src)o.src='Choose a source of error.';
-    else if(['e.r1','e.r2','e.r3'].filter(x=>x!==id).some(x=>iaGet(x,'src')===src.id))o.src='You have this source in another row. Choose a different one.';
-    else{const types=['e.r1','e.r2','e.r3'].map(x=>(X.sources.find(s=>s.id===iaGet(x,'src'))||{}).t);if(types.every(Boolean)&&types.every(t=>t===types[0]))o.src='Your three rows need at least one random and one systematic source.';}
-    if(!g('type'))o.type='Is it random or systematic?';else if(src&&g('type')!==src.t)o.type='Think again: '+X.why[src.t];
+    const o={src:'',type:'',impact:'',imp:''},src=iaSrcOf(g('src')),rows=['e.r1','e.r2','e.r3'];
+    if(!g('src').trim())o.src='Name a source of error.';
+    else if(!src||iaWords(g('src'))<3)o.src='Name a specific source of error in your method, and say what goes wrong.';
+    else if(rows.filter(x=>x!==id).some(x=>(iaSrcOf(iaGet(x,'src'))||{}).id===src.id))o.src='You have this source in another row. Choose a different one.';
+    else{const types=rows.map(x=>(iaSrcOf(iaGet(x,'src'))||{}).t);if(types.every(Boolean)&&types.every(t=>t===types[0]))o.src='Your three rows need at least one random and one systematic source.';}
+    const ty=g('type'),tR=/random/i.test(ty),tS=/systematic/i.test(ty),tv=tR&&!tS?'R':(tS&&!tR?'S':'');
+    if(!tv)o.type='Is it random or systematic?';else if(src&&tv!==src.t)o.type='Think again: '+X.why[src.t];
     const imp=g('impact'),nums=iaNums(imp);
     if(src){
       const P=iaProc().rows,R=iaRes(),ev=X.evidence(src.ev,P,R),has=ev.some(v=>isFinite(v)&&nums.some(x=>Math.abs(x-v)<=Math.abs(v)*0.06+0.0061));
@@ -544,13 +547,13 @@ function iaTableQs(host,cols,rows,label){   // rows: [{d, head, cells:[fieldKey,
 }
 
 R.s1=host=>{
-  P_(host,'This is the model method. Read it all, then answer the questions under it: each one finds something the checklist asks for. Your own report uses this method and diagram with your own data.');
+  P_(host,'This is the model method and diagram. Read it all: your own report uses them with your own data. Then write the caption for the diagram.');
   const card=mk('div','ia-given');
   const left=mk('div','ia-given-t');
   left.innerHTML='<h4>Research question '+iaDraftChip()+'</h4><p>'+FR(X.model.rq)+'</p><h4>Apparatus</h4><ul>'+X.model.apparatus.map(a=>'<li>'+a+'</li>').join('')+'</ul><h4>Method</h4><ol class="ia-method">'+X.model.steps.map(s=>'<li>'+FR(s.text)+'</li>').join('')+'</ol>';
-  const right=mk('div','ia-given-f');right.innerHTML='<div class="ia-fig">'+X.diagram()+'</div><p class="ia-figcap">'+iaDraftChip()+' The caption is yours: see the last-but-one question.</p>';
+  const right=mk('div','ia-given-f');right.innerHTML='<div class="ia-fig">'+X.diagram()+'</div><p class="ia-figcap">'+iaDraftChip()+' The caption is yours: see the question below.</p>';
   card.appendChild(right);card.appendChild(left);host.appendChild(card);
-  H_(host,'Find the checklist points in the model');
+  H_(host,'Figure caption');
   QS(host,IA.Q.filter(q=>q.step==='s1').map(q=>q.id));
 };
 R.s2=host=>{
@@ -621,7 +624,7 @@ R.s5=host=>{
 };
 R.s6=host=>{
   GATE(host,needRaw());
-  P_(host,'Use your graph in Word with its max and min lines. For each line, read two points off the <b>line</b> (not data points), well apart, near its two ends. Then work out its gradient m = [[y₂ − y₁|x₂ − x₁]] and its intercept c = y₁ − m x₁. The page checks that each line could pass through all your error bars and that your gradient and intercept match your points.');
+  OL(host,['Use your graph in Word with its max and min lines.','On the max line, choose two points far apart, near its two ends. Read them off the <b>line</b>, not your data points.','Type both points, then the gradient and the intercept of the line.','Do the same for the min line.','Find '+X.result.sym+' from each gradient, then '+X.result.sym+' and Δ'+X.result.sym+'.']);
   H_(host,'Max line (the steepest)');QS(host,['an.max']);
   H_(host,'Min line (the shallowest)');QS(host,['an.min']);
   H_(host,'Your value of '+X.result.sym);QS(host,['an.res']);
@@ -824,10 +827,10 @@ async function iaDownloadDocx(fb){
 
     // 8 evaluation
     add(head('8. Evaluation'));
-    if(iaIsOk('e.rand')){const o=IA.QI['e.rand'].fields[2].opts().find(x=>x[0]===iaGet('e.rand','c'));add(para('The largest spread of repeats was at '+X.graph.xName+' = '+iaGet('e.rand','l')+' '+X.graph.xUnit+', a range of '+iaGet('e.rand','r')+' s. '+(o?iaPlain(o[1])+'.':'')));}
-    if(iaIsOk('e.origin'))add(para(iaGet('e.origin','b').trim()));
+    if(iaIsOk('e.rand'))add(para('The largest spread of repeats was at '+X.graph.xName+' = '+iaGet('e.rand','l')+' '+X.graph.xUnit+', a range of '+iaGet('e.rand','r')+' s. '+iaGet('e.rand','c').trim()));
+    if(iaIsOk('e.origin'))add(para(iaGet('e.origin','a').trim()+' '+iaGet('e.origin','b').trim()));
     add(tcap('Sources of error and improvements'));
-    const er=['e.r1','e.r2','e.r3'].map(id=>{const s=X.sources.find(x=>x.id===iaGet(id,'src'));return s?[s.label+' ('+(iaGet(id,'type')==='R'?'random':iaGet(id,'type')==='S'?'systematic':'?')+')',iaGet(id,'impact').trim(),iaGet(id,'imp').trim()]:null;}).filter(Boolean);
+    const er=['e.r1','e.r2','e.r3'].map(id=>{const t=iaGet(id,'src').trim();return t?[t+(iaGet(id,'type').trim()?' ('+iaGet(id,'type').trim()+')':''),iaGet(id,'impact').trim(),iaGet(id,'imp').trim()]:null;}).filter(Boolean);
     add(table(['Source of error','Impact on results','Improvement'],er.length?er:[['','','']],[2600,3600,3400]));
     add(ck('ev'));
 

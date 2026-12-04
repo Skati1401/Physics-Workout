@@ -4,7 +4,7 @@
      1. X.model     research question, apparatus and method steps (the steps keep their tags: the step 1 questions find them by tag)
      2. X.diagram() Figure 1
      3. X.ck        the eight checklists (one per report section); every item must be asked about (iaCoverage() checks on load)
-     4. X.sources   the sources of error offered in step 8
+     4. X.sources   the sources of error step 8 recognises in what students type
    Young's double slit will be a second folder beside this one with its own data.js. */
 const X={
   draft:true,
@@ -13,13 +13,13 @@ const X={
   model:{
     title:'Investigating how the period of a simple pendulum depends on its length, to find the gravitational field strength g',
     rq:'How does the period T of a simple pendulum depend on its length l, for l between 0.300 m and 1.000 m, and what value of the gravitational field strength g does this give?',
-    apparatus:['Retort stand with a boss and clamp, and a G-clamp to fix the stand to the bench','Cotton thread, about 1.5 m, clamped between two small blocks of wood','Brass bob, mass about 50 g, with a hook','Metre rule (resolution 1 mm)','Digital stopwatch (resolution 0.01 s)','Vertical marker (a pin in a block of wood) and a card marked with the release point'],
+    apparatus:['Retort stand with a boss and clamp','Cotton thread, about 1.5 m, clamped between two small blocks of wood','Brass bob, mass about 50 g, with a hook','Metre rule (resolution 1 mm)','Digital stopwatch (resolution 0.01 s)','Fiducial marker, and a card marked with the release point'],
     steps:[
-      {tags:['pivot'],text:'Clamp the thread firmly between two small blocks of wood at the top of the stand, so that the pivot cannot slip, and fix the stand to the bench with a G-clamp.'},
-      {tags:['hazard'],text:'Hazards: a falling bob or a toppling stand. The G-clamp holds the stand, the bob is light (about 50 g) and everyone stays clear of the swing. There are no ethical or environmental issues.'},
+      {tags:['pivot'],text:'Clamp the thread firmly between two small blocks of wood at the top of the stand, so that the pivot cannot slip.'},
+      {tags:['hazard'],text:'Hazards: a falling bob. The bob is light (about 50 g) and everyone stays clear of the swing. There are no ethical or environmental issues.'},
       {tags:['measureL'],text:'Hang the bob on the thread. Measure l with the metre rule, held vertically and read at eye level, from the underside of the blocks (the pivot) to the centre of the bob. Record l to the nearest millimetre, in metres (e.g. 0.700 m).'},
       {tags:['range'],text:'Use eight lengths, from l = 1.000 m down to l = 0.300 m in steps of 0.100 m, shortening the thread each time.'},
-      {tags:['fiducial'],text:'Stand the vertical marker behind the bob at its equilibrium position and look at it at eye level, so that the stopwatch is always started and stopped as the bob crosses the same point.'},
+      {tags:['fiducial'],text:'Place the fiducial marker at the equilibrium position of the bob and look at it at eye level, so that the stopwatch is always started and stopped as the bob crosses the same point.'},
       {tags:['amplitude'],text:'Pull the bob aside to the marked card, which gives an angle of about 5° (less than 10°), and release it without pushing.'},
       {tags:['nosc'],text:'Time 10 complete oscillations, starting and stopping the stopwatch as the bob passes the marker moving in the same direction. Timing 10 oscillations instead of one makes reaction time a much smaller fraction of the reading. Record the time t to 0.01 s.'},
       {tags:['repeats'],text:'Repeat the timing three times at each length and record all three values. If one value is far from the other two, time it again.'}
@@ -27,6 +27,7 @@ const X={
   },
   accepted:{v:9.81,text:'9.81 m s⁻²'},
   secs:[['meth','Method and diagram'],['var','Variables'],['raw','Raw data'],['proc','Processed data'],['graph','Graph'],['an','Max and min lines'],['cc','Conclusion'],['ev','Evaluation']],
+  givenCk:['M1','M2','M3','M5'],   // met by the model method itself: ticked without a question
   stepSecs:{s1:'meth',s2:'var',s3:'raw',s4:'proc',s5:'graph',s6:'an',s7:'cc',s8:'ev'},
   // DRAFT checklists, from Alex's Physics IA Checklist, cut down to what this practice asks.
   ck:{
@@ -40,8 +41,7 @@ const X={
     var:[
       ['V1','Independent variable: name and unit, how it is measured, its range and number of values, and its uncertainty.'],
       ['V2','Dependent variable: name and unit, how it is measured (and how T is found from it), and the number of repeats.'],
-      ['V3','The instrument uncertainty and your reaction time are compared, and the larger is used.'],
-      ['V4','At least three controlled variables, each with why it must be kept constant and how it is kept constant.']
+      ['V3','At least three controlled variables, each with why it must be kept constant and how it is kept constant.']
     ],
     raw:[
       ['R1','Every column heading has the variable, the unit and the uncertainty.'],
@@ -96,7 +96,7 @@ const X={
         const u=iaLenU(c.unc);
         o.unc=u==null?'Give the uncertainty with its unit (e.g. ± … m).':(u>=0.0005-1e-9&&u<=0.001+1e-9?'':(u>0.001?'That is bigger than a metre rule gives: it reads to the nearest millimetre.':'That is smaller than a metre rule can read.'));
         return o;}},
-      {id:'v.dv',head:'Dependent',ck:['V2','V3'],check:c=>{
+      {id:'v.dv',head:'Dependent',ck:['V2'],check:c=>{
         const o={};
         o.name=!/period|\bT\b/.test(c.name)&&!/period/i.test(c.name)?(/time/i.test(c.name)?'The research question is about the period T. You find T from the time for 10 oscillations, but T is the dependent variable.':'Name the quantity that changes when l changes.'):(!/\bs\b|second/i.test(c.name)?'Give its unit.':'');
         const m=[];
@@ -106,12 +106,12 @@ const X={
         o.how=m.join(' ');
         o.range=(/repeat|times|each|trial|reading|attempt/i.test(c.range)&&iaNums(c.range).some(v=>v>=3&&v<=10&&v===Math.round(v)))||/\b(three|four|five)\b/i.test(c.range)?'':'Say how many times you time it at each length (at least three).';
         const nums=iaNums(c.unc);
-        o.unc=nums.some(v=>v>=0.1&&v<=0.4)?'':(nums.some(v=>Math.abs(v-0.01)<1e-9||Math.abs(v-0.005)<1e-9)?'That is the stopwatch\'s resolution. Your reaction time when you start and stop it is much larger: compare the two and give the larger.':'Give the uncertainty in each timing, in seconds. Think about your reaction time as well as the stopwatch.');
+        o.unc=nums.some(v=>v>=0.1&&v<=0.4)?'':(nums.some(v=>Math.abs(v-0.01)<1e-9||Math.abs(v-0.005)<1e-9)?'That is the stopwatch\'s resolution. Your reaction time when you start and stop it is much larger: use that.':'Give the uncertainty in each timing, in seconds. Think about your reaction time as well as the stopwatch.');
         return o;}}
     ],
     ctrl:{
       cols:[['name','Controlled variable'],['why','Why you control it'],['how','How you control it']],
-      ck:['V4'],min:3,max:6,
+      ck:['V3'],min:3,max:6,
       cats:[
         {id:'size',name:/size|shape|radius|diameter|surface/i,why:/air|drag|damp|resistance|energy|slow|centre of mass|center of mass|length/i,how:/same|spherical|dense|compact|keep|constant|one bob/i},
         {id:'mass',name:/mass|weight/i,why:/air|drag|damp|centre of mass|center of mass|fair|one variable|only (one|the)|not depend|independent|stretch/i,how:/same bob|same mass|one bob|use the same|balance|weigh|not change|keep|constant|fixed|every/i},
@@ -212,19 +212,21 @@ const X={
       pos:'T² is larger than expected for every length, as if each true length were longer than the one measured: l may have been measured to a point above the centre of the bob (e.g. its top), or the thread slips at the pivot',
       neg:'T² is smaller than expected for every length, as if each true length were shorter than the one measured: l may have been measured to a point below the centre of the bob (e.g. its bottom)'}},
 
-  /* ---------- step 8: the sources of error offered in the evaluation table (DRAFT) ---------- */
+  /* ---------- step 8: the sources of error the evaluation table recognises (DRAFT) ---------- */
+  // step 8: students type the source; it is matched to the first source whose name fits, in srcOrder
+  srcOrder:['pivot','amp','react','count','draught','lmeas'],
   sources:[
-    {id:'react',t:'R',ev:'scatter',label:'Reaction time when starting and stopping the stopwatch',
+    {id:'react',t:'R',ev:'scatter',name:/reaction|start(ing)? and stop|stopwatch|human timing|timing by hand/i,label:'Reaction time when starting and stopping the stopwatch',
       imp:/video|slow.?motion|phone|camera|light.?gate|photogate|data.?logger|sensor|automatic|more oscillations|20 oscillations|longer|stopwatch in (the )?frame/i},
-    {id:'count',t:'R',ev:'scatter',label:'Starting or stopping away from the marker, or losing count of the oscillations',
+    {id:'count',t:'R',ev:'scatter',name:/count|fiducial|marker|wrong (point|place)|same point|lost track/i,label:'Starting or stopping away from the marker, or losing count of the oscillations',
       imp:/marker|fiducial|pointer|light.?gate|photogate|counter|tally|video|pin|clicker/i},
-    {id:'draught',t:'R',ev:'scatter',label:'Draughts disturbing the swing',
+    {id:'draught',t:'R',ev:'scatter',name:/draught|draft|air (current|movement|flow)|wind|breeze|fan/i,label:'Draughts disturbing the swing',
       imp:/shield|screen|window|door|cardboard|enclos|draught.?free|box|still air/i},
-    {id:'lmeas',t:'S',ev:'intercept',label:'Measuring l: the centre of the bob judged by eye, or to its top or bottom',
+    {id:'lmeas',t:'S',ev:'intercept',name:/length|centre|center|top of the bob|bottom of the bob|metre rule|meter rule|ruler|parallax|\bl\b/i,label:'Measuring l: the centre of the bob judged by eye, or to its top or bottom',
       imp:/vernier|calliper|caliper|micrometer|set.?square|diameter|radius|half|centre of mass|center of mass|measure the bob/i},
-    {id:'pivot',t:'S',ev:'intercept',label:'The thread slipping at the pivot, so l is longer than measured',
+    {id:'pivot',t:'S',ev:'intercept',name:/slip|pivot|clamp|stretch/i,label:'The thread slipping at the pivot, so l is longer than measured',
       imp:/clamp|vice|two (blocks|pieces|corks)|split cork|tighten|g-clamp|lock|screw|jaw|fixed/i},
-    {id:'amp',t:'S',ev:'result',label:'Release angle too large, so T is longer than the small-angle equation gives',
+    {id:'amp',t:'S',ev:'result',name:/angle|amplitude|release|pulled (back )?too far|too far/i,label:'Release angle too large, so T is longer than the small-angle equation gives',
       imp:/protractor|angle|10|small|template|card|mark|release/i}
   ],
   // numbers that count as evidence from the student's own data, for each kind of source
@@ -240,22 +242,13 @@ const X={
 
   /* ---------- the questions for steps 1, 5, 7 and 8 (steps 2, 3, 4 and 6 are built by the engine from the settings above) ---------- */
   questions(){
-    /* step 1: find the checklist points in the model */
-    iaPick('m.range',['M1'],'Which step of the method states the range of the independent variable, with its units?','range','That is the step that gives the range of l and the size of the steps between lengths.','Look for the step that says how long and how short the pendulum gets.');
-    iaQ({id:'m.counts',step:'s1',sec:'meth',ck:['M2'],prompt:'How many lengths does the method use, and how many times is each one timed?',
-      fields:[{k:'a',t:'num',w:'80px',label:'Lengths'},{k:'b',t:'num',w:'80px',label:'Repeats'}],
-      check:g=>{const a=iaN(g('a')),b=iaN(g('b'));if(!isFinite(a)||!isFinite(b))return iaBad('Type two whole numbers.');
-        if(a!==X.raw.rows)return iaBad('Count the lengths in the step that gives the range.');
-        if(b!==X.raw.reps)return iaBad('Look for the step about repeating the timing.');
-        return iaOk('Eight lengths (at least six) with three repeats each (at least three).');}});
-    iaPick('m.fid',['M3'],'Which step makes sure the stopwatch is started and stopped at the same point every time?','fiducial','A fiducial marker like this makes the timings reliable.','Look for the step that gives you a fixed point to start and stop at.');
+    /* step 1: the caption for the diagram */
     iaQ({id:'m.fig',step:'s1',sec:'meth',ck:['M4'],fuzzy:true,prompt:'Write the caption to go under the diagram: the figure number, then a descriptive title.',fields:[{k:'a',t:'text',ph:'Figure 1: …',w:'100%'}],
       check:g=>{const t=g('a').trim(),m=t.match(/^(figure|fig\.?)\s*(\d+)\s*[:.\-–]\s*(.*)$/i);
         if(!m)return iaBad('Start with "Figure" and its number, then a colon and the title.');
         if(+m[2]!==1)return iaBad('This is the first figure in your report, so it is Figure 1.');
         if(iaWords(m[3])<3)return iaBad('Make the title descriptive: say what the diagram shows.');
         return iaOk('A numbered caption with a descriptive title.');}});
-    iaPick('m.hazard',['M5'],'Which step deals with hazards, and with ethical and environmental issues?','hazard','Hazards, how they are reduced and "no ethical or environmental issues" are all there.','Look for the step that names what could go wrong and what stops it.');
 
     /* step 5: the choices you make in Excel (the graph itself is not checked) */
     iaQ({id:'g.axes',step:'s5',sec:'graph',ck:['G1'],prompt:'Which graph do you plot, and why?',
@@ -324,22 +317,27 @@ const X={
         return m.length?iaBad(m.join(' ')):iaOk('The strength of the support, with your uncertainty.');}});
 
     /* step 8: guided questions before the evaluation table */
-    iaQ({id:'e.rand',step:'s8',sec:'ev',ck:['E1'],own:true,need:needAn,prompt:'Biggest random error. Find the length where your three timings are most spread out. Give that length and its range (largest timing − smallest), and compare the range with your reaction-time uncertainty.',
-      fields:[{k:'l',t:'num',w:'100px',label:'Length',unit:'m'},{k:'r',t:'num',w:'100px',label:'Range of the timings',unit:'s'},{k:'c',t:'sel',label:'Compared with my reaction time',opts:()=>[['big','The range is bigger than twice my reaction-time uncertainty (± '+iaFmt(iaU(),2)+' s)'],['small','The range is no bigger than twice my reaction-time uncertainty (± '+iaFmt(iaU(),2)+' s)']]}],
-      check:g=>{const P=iaProc().rows,mx=Math.max.apply(null,P.map(r=>r.range)),l=iaN(g('l')),r=iaN(g('r'));
+    iaQ({id:'e.rand',step:'s8',sec:'ev',ck:['E1'],own:true,fuzzy:true,need:needAn,prompt:'Biggest random error. Find the length where your three timings are most spread out. Give that length and its range (largest timing − smallest), and compare the range with your reaction-time uncertainty.',
+      fields:[{k:'l',t:'num',w:'100px',label:'Length',unit:'m'},{k:'r',t:'num',w:'100px',label:'Range of the timings',unit:'s'},{k:'c',t:'area',rows:2,label:'Compared with my reaction-time uncertainty',starters:['The range is','than twice my reaction-time uncertainty of']}],
+      check:g=>{const P=iaProc().rows,mx=Math.max.apply(null,P.map(r=>r.range)),l=iaN(g('l')),r=iaN(g('r')),t=g('c');
         if(!isFinite(l)||!isFinite(r))return iaBad('Type the length and the range.');
         const row=P.find(p=>Math.abs(p.x-l)<1e-6);
         if(!row)return iaBad('That is not one of your lengths.');
         if(Math.abs(row.range-mx)>1e-6)return iaBad('That is not the length with the biggest spread. Look at the largest minus the smallest timing in every row.');
         if(!iaClose(r,mx,0,0.006))return iaBad('Work out the range again: largest timing minus smallest, at that length.');
-        if(!g('c'))return iaBad('Compare it with your reaction time.');
-        const want=mx>2*iaU()+1e-9?'big':'small';
-        return g('c')===want?iaOk(want==='big'?'Your repeats spread more than reaction time alone explains: look for another random error too (counting, the marker).':'Reaction time when starting and stopping the stopwatch explains your spread: it is your biggest random error.'):iaBad('Compare '+iaFmt(mx,2)+' s with twice '+iaFmt(iaU(),2)+' s.');}});
+        if(!t.trim())return iaBad('Compare the range with your reaction-time uncertainty.');
+        if(!iaHas(iaNums(t),iaU(),0,0.006)&&!iaHas(iaNums(t),2*iaU(),0,0.006))return iaBad('Quote your reaction-time uncertainty in the comparison.');
+        const want=mx>2*iaU()+1e-9?'big':'small',big=/\b(bigger|larger|greater|more)\b/i.test(t)&&!/\b(not|no) (bigger|larger|greater|more)\b/i.test(t),small=/\b(smaller|less|within|similar|about the same|no (bigger|larger|greater|more)|not (bigger|larger|greater|more))\b/i.test(t);
+        if(want==='big'&&!(big&&!small))return iaBad('Compare '+iaFmt(mx,2)+' s with twice '+iaFmt(iaU(),2)+' s again.');
+        if(want==='small'&&!small)return iaBad('Compare '+iaFmt(mx,2)+' s with twice '+iaFmt(iaU(),2)+' s again.');
+        return iaOk(want==='big'?'Your repeats spread more than reaction time alone explains: look for another random error too (counting, the marker).':'Reaction time when starting and stopping the stopwatch explains your spread: it is your biggest random error.');}});
     iaQ({id:'e.origin',step:'s8',sec:'ev',ck:['E2'],own:true,fuzzy:true,need:needAn,prompt:'Systematic error. Does your graph go through the origin? Use the intercepts of your max and min lines. Then give a possible cause of a systematic error in your method.',
-      fields:[{k:'a',t:'sel',opts:[['yes','Yes: one intercept is above zero and the other below, so a line through the origin fits'],['pos','No: both intercepts are above zero'],['neg','No: both intercepts are below zero']]},{k:'b',t:'area',rows:3,label:'A possible cause of systematic error, and which way it would shift the graph',starters:['If l was measured to','the thread could slip at the pivot,','This would make every length']}],
+      fields:[{k:'a',t:'area',rows:2,label:'Does it go through the origin? Quote your intercepts.',starters:['The intercepts of my max and min lines are','so my graph']},{k:'b',t:'area',rows:3,label:'A possible cause of systematic error, and which way it would shift the graph',starters:['If l was measured to','the thread could slip at the pivot,','This would make every length']}],
       check:g=>{const R=iaRes(),lo=Math.min(R.cx,R.cn),hi=Math.max(R.cx,R.cn),want=lo<=0&&hi>=0?'yes':(lo>0?'pos':'neg'),t=g('b');
-        if(!g('a'))return iaBad('Pick one.');
-        if(g('a')!==want)return iaBad('Look at your two intercepts: '+iaFmt(R.cx,3)+' s² and '+iaFmt(R.cn,3)+' s².');
+        const a=g('a'),an=iaNums(a);
+        if(!(iaHas(an,R.cx,0.03,0.0006)&&iaHas(an,R.cn,0.03,0.0006)))return iaBad('Quote both intercepts, as you entered them in step 6.');
+        const no=/\b(not|doesn.?t|does not|isn.?t|both (above|below)|miss)/i.test(a),yes=/origin|zero|\b0\b/i.test(a);
+        if(want==='yes'?(no||!yes):!no)return iaBad('Look at your two intercepts again: '+iaFmt(R.cx,3)+' s² and '+iaFmt(R.cn,3)+' s². Does the range between them include zero?');
         if(iaWords(t)<8||!/top|bottom|centre|center|middle|radius|diameter|bob|pivot|slip|clamp|ruler|rule|parallax|eye/i.test(t))return iaBad('Name a cause in your method: think about where l is measured from and to.');
         if(!/long|short|more|less|larger|smaller|bigger|above|below|up|down|shift|intercept/i.test(t))return iaBad('Say which way it would shift the lengths or the graph.');
         return iaOk(want==='yes'?'No sign of a systematic error in l here, and you know what to look for.':'A systematic error that shifts every point the same way.');}});
@@ -349,13 +347,12 @@ const X={
 /* the diagram (Figure 1). DRAFT. Fixed colours on white, so it looks the same on the page and in the Word report. */
 X.diagram=function(){
   const f='font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222"';
-  let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img" aria-label="A simple pendulum: a bob on a thread clamped to a retort stand, with a metre rule, a vertical marker at the equilibrium position, a stopwatch, and an eye looking across at the bob. The length l is measured from the pivot to the centre of the bob, and the release angle is less than 10 degrees.">';
+  let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img" aria-label="A simple pendulum: a bob on a thread clamped to a retort stand, with a metre rule, a fiducial marker at the equilibrium position, a stopwatch, and an eye looking across at the bob. The length l is measured from the pivot to the centre of the bob, and the release angle is less than 10 degrees.">';
   o+='<rect width="560" height="400" fill="#fff"/>';
   o+='<line x1="20" y1="372" x2="540" y2="372" stroke="#555" stroke-width="3"/>';
   o+='<rect x="60" y="360" width="120" height="12" fill="#ccc" stroke="#222" stroke-width="1.5"/>';
   o+='<rect x="112" y="52" width="8" height="308" fill="#bbb" stroke="#222" stroke-width="1.5"/>';
   o+='<rect x="112" y="52" width="200" height="8" fill="#bbb" stroke="#222" stroke-width="1.5"/>';
-  o+='<polyline points="170,356 190,356 190,376 170,376" fill="none" stroke="#222" stroke-width="4"/>';
   o+='<rect x="298" y="60" width="24" height="14" fill="#d9b382" stroke="#222" stroke-width="1.5"/>';
   o+='<line x1="310" y1="74" x2="343.4" y2="311.7" stroke="#222" stroke-width="1.5" stroke-dasharray="6 4"/>';
   o+='<circle cx="343.4" cy="311.7" r="15" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3"/>';
@@ -373,7 +370,7 @@ X.diagram=function(){
   for(let y=84;y<344;y+=10)o+='<line x1="220" y1="'+y+'" x2="'+(y%50===4?228:225)+'" y2="'+y+'" stroke="#222" stroke-width="1"/>';
   o+='<text x="226" y="392" text-anchor="middle" '+f+'>metre rule</text>';
   o+='<line x1="310" y1="333" x2="310" y2="372" stroke="#c0392b" stroke-width="4"/>';
-  o+='<text x="250" y="360" '+f+'>marker at equilibrium</text>';
+  o+='<text x="302" y="360" text-anchor="end" '+f+'>fiducial marker</text>';
   o+='<ellipse cx="480" cy="314" rx="18" ry="10" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="480" cy="314" r="5" fill="#222"/>';
   o+='<line x1="362" y1="314" x2="458" y2="314" stroke="#555" stroke-width="1" stroke-dasharray="5 4"/>';
   o+='<text x="480" y="340" text-anchor="middle" '+f+'>eye level</text>';
@@ -382,7 +379,6 @@ X.diagram=function(){
   o+='<text x="330" y="66" '+f+'>clamp and pivot</text>';
   o+='<text x="322" y="190" '+f+'>thread</text>';
   o+='<text x="128" y="200" '+f+'>retort stand</text>';
-  o+='<text x="196" y="368" '+f+'>G-clamp</text>';
   o+='</svg>';
   return o;
 };
