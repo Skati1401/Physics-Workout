@@ -1,6 +1,7 @@
 /* IB C.1 Simple pendulum practical (first version, 4 Dec 2026). IB 2025 has no prescribed practicals; this is the experiment the guide's C.1
    (simple harmonic motion, T = 2π√(l/g)) points to. Built on the CP15 model with only the tabs that need no new animation or paper-based
-   question kinds: Overview, Method, Watch Experiment and the IA tab (ia-*.js). Not built yet: Do Experiment (needs a pendulum measure mode in
+   question kinds: Overview, Method and Watch Experiment. The IA tab moved to its own page on 5 Dec 2026
+   (ia-pendulum.html, built by tools/ia-gen/). Not built yet: Do Experiment (needs a pendulum measure mode in
    animations/simple-harmonic-motion.html), Analysis, Calculate, Accuracy and Exam (their question kinds come from the IB papers). */
 
 /* ================= 1. OVERVIEW ================= */
@@ -56,7 +57,7 @@
 
 /* ================= 3. WATCH EXPERIMENT ================= */
 {
-  const body=act('experiment','Your turn','Watch the pendulum experiment','1. Check the animation is on Pendulum. 2. For each of the five lengths, press the timing button to time 10 oscillations. 3. Watch T² against l build up as a graph, and see how g comes from the gradient. The IA tab is where you do it for real, with your own readings.');
+  const body=act('experiment','Your turn','Watch the pendulum experiment','1. Check the animation is on Pendulum. 2. For each of the five lengths, press the timing button to time 10 oscillations. 3. Watch T² against l build up as a graph, and see how g comes from the gradient. The IA practice page (Simple Pendulum IA Practice) is where you do it for real, with your own readings.');
   void body;
 }
 (function(){
