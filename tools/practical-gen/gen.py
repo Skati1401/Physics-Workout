@@ -43,7 +43,8 @@ def is_ta(spec):
 def build(slug):
     d = os.path.join(HERE, 'practicals', slug)
     cfg = json.loads(read(d, 'page.json'))
-    content = read(d, 'content.js')
+    # page.json "contentFiles" (optional): several script files joined in order, for a page with a big custom tab (the pendulum's IA tab)
+    content = '\n'.join(read(d, f) for f in cfg.get('contentFiles', ['content.js']))
     course = cfg.get('course', 'igcse')
     assert course in COURSES, 'unknown course %r: use one of %s' % (course, ', '.join(COURSES))
     tabs = cfg['tabs']
@@ -69,6 +70,8 @@ def build(slug):
     style = (read(T, 'style.css').replace('{{ACCENT}}', acc['light'][0]).replace('{{ACCENT_SOFT}}', acc['light'][1])
              .replace('{{ACCENT_DARK}}', acc['dark'][0]).replace('{{ACCENT_SOFT_DARK}}', acc['dark'][1]))
     style += cfg.get('extraCss', '')
+    if cfg.get('extraCssFile'):
+        style += '\n' + read(d, cfg['extraCssFile'])
 
     sep = '<span class="sep" aria-hidden="true">›</span>'
     crumbs = ('<nav class="eyebrow crumbs" aria-label="Breadcrumb">'
