@@ -371,7 +371,7 @@
 
   <section class="card stage">
     <div>
-      <svg class="view" id="cb-svg" viewBox="0 0 860 350" role="application" aria-label="The circuit board. Parts from the tray are drawn as circuit symbols. Press a terminal (the small circles at the ends of a part), then another terminal, to join them with a wire. Select a part to move it with the arrow keys, turn it with R or delete it with Delete."></svg>
+      <svg class="view" id="cb-svg" viewBox="0 0 860 350" role="application" aria-label="The circuit board. Parts from the tray are drawn as circuit symbols. Press a terminal (the small circles at the ends of a part), then another terminal, to join them with a wire. Select a part to move it with the arrow keys, turn it with R, reverse a cell or diode with F, or delete it with Delete."></svg>
       <div class="under">
         <div class="tray" id="cb-tray" role="group" aria-label="Parts tray: press a part to put it on the board, or drag it onto the board"></div>
         <div class="btn-group" id="cb-btns">
@@ -1003,6 +1003,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(p.nm==null) p.nm=newName(t);
     B.parts.push(p); return p;
   }
+  // reverse a cell or diode where it stands (Alex, 6 Dec 2026): half a turn, and its wires swap ends so they stay where they were
+  function revPart(p){ p.r=(p.r+2)%4; var t0=p.id+'.0', t1=p.id+'.1', sw=function(t){ return t===t0?t1:t===t1?t0:t; };
+    B.wires.forEach(function(w){ w.a=sw(w.a); w.b=sw(w.b); }); }
   function delPart(id){ B.parts=B.parts.filter(function(p){ return p.id!==id; }); B.wires=B.wires.filter(function(w){ return w.a.split('.')[0]!==id && w.b.split('.')[0]!==id; }); }
   function wireCount(t){ var n=0; B.wires.forEach(function(w){ if(w.a===t||w.b===t) n++; }); return n; }
   function hasWire(a,b){ return B.wires.some(function(w){ return (w.a===a&&w.b===b)||(w.a===b&&w.b===a); }); }
@@ -1313,6 +1316,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(p.t==='res') h+='<label class="numin" for="cb-num">Resistance <input type="number" id="cb-num" inputmode="decimal" min="1" max="10000" step="any" value="'+p.v+'"> Ω</label>';
       if(p.t==='var') h+='<label class="lab" for="cb-varr" style="margin:0">Resistance<output>'+p.v+' Ω</output></label><input type="range" id="cb-varr" min="0" max="50" step="1" value="'+p.v+'">';
       if(p.t==='sw') h+='<div class="seg" data-ed="v"><button type="button" data-v="1" aria-pressed="'+(!!p.v)+'">Open</button><button type="button" data-v="0" aria-pressed="'+(!p.v)+'">Closed</button></div>';
+      if(p.t==='cell'||p.t==='diode') h+='<button class="btn" type="button" data-act="rev" title="Turn it round, keeping its wires (key F)">Reverse &#8644;</button>';
       h+='<button class="btn" type="button" data-act="rot">Turn &#8635;</button><button class="btn" type="button" data-act="del">Delete</button>';
     } else if(w){
       h+='<span class="ename">Wire</span><span class="whint">Drag it, or use the arrow keys, to move it</span><button class="btn" type="button" data-act="bend">'+(w.mid?'Straighten':'Bend the other way')+'</button><button class="btn" type="button" data-act="delw">Delete</button>';
@@ -1326,6 +1330,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(seg && p){ p.v=+b.dataset.v; changed(); return; }
     var a=b.dataset.act;
     if(a==='rot' && p){ p.r=(p.r+1)%4; changed(); }
+    if(a==='rev' && p){ revPart(p); changed(); }
     if(a==='del' && p){ delPart(p.id); sel=null; changed(); }
     if(a==='bend' && sel.w){ if(sel.w.mid) sel.w.mid=null; else sel.w.flip=!sel.w.flip; changed(); }
     if(a==='delw' && sel.w){ B.wires=B.wires.filter(function(x){ return x!==sel.w; }); sel=null; changed(); }
@@ -1473,6 +1478,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(LOCK) return;
     if(mv){ e.preventDefault(); var vb=svg.viewBox.baseVal; p.x=Math.max(60,Math.min(vb.width-60,p.x+mv[0]*G)); p.y=Math.max(40,Math.min(vb.height-40,p.y+mv[1]*G)); sel={p:p.id}; changed(); return; }
     if(k==='r'||k==='R'){ e.preventDefault(); p.r=(p.r+1)%4; sel={p:p.id}; changed(); return; }
+    if((k==='f'||k==='F') && (p.t==='cell'||p.t==='diode')){ e.preventDefault(); revPart(p); sel={p:p.id}; changed(); return; }
     if(k==='Delete'||k==='Backspace'){ e.preventDefault(); delPart(p.id); sel=null; changed(); }
   });
   svg.addEventListener('focusin', function(e){ var pg=e.target.closest('[data-p]'); if(pg && !(sel&&sel.p===pg.dataset.p) && !drag){ sel={p:pg.dataset.p}; editShow(); } });
@@ -1561,14 +1567,14 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       ['b.0 a1.0','a1.1 a2.0','a2.0 a3.0','a2.1 A.0','a3.1 r.0','b.1 A.1','A.1 r.1'])},
     {id:'voltmeters', label:'Voltmeters, series circuit', c:pre([['cell',240,300,0,6,null,'b'],['lamp',140,150,0,0,'A','A'],['res',340,150,0,20,'R₁','r'],['V',140,60,0,0,'V₁','v1'],['V',340,60,0,0,'V₂','v2']],
       ['b.0 A.0','A.1 r.0','b.1 r.1','v1.0 A.0','v1.1 A.1','v2.0 r.0','v2.1 r.1'])},
-    {id:'exam', label:'R₁ and R₂ in parallel', c:pre([['cell',240,60,0,6,null,'b'],['A',100,140,1,0,'A₁','a1'],['res',240,200,0,10,'R₁','r'],['A',360,200,0,0,'A₂','a2'],['res',240,300,0,20,'R₂','s'],['V',240,130,0,0,'V₁','m']],
-      ['b.0 a1.0','a1.1 r.0','r.0 s.0','r.1 a2.0','a2.1 s.1','b.1 a2.1','m.0 r.0','m.1 r.1'])},
+    {id:'exam', label:'R₁ and R₂ in parallel', c:pre([['cell',200,60,0,6,null,'b'],['A',360,60,0,0,'A₁','a1'],['V',200,130,0,0,'V₁','m'],['res',200,200,0,10,'R₁','r'],['A',360,200,0,0,'A₂','a2'],['res',200,290,0,20,'R₂','s']],
+      ['b.0 m.0','m.0 r.0','r.0 s.0','m.1 r.1','r.1 a2.0','b.1 a1.0','a1.1 a2.1','a2.1 s.1'])},
     {id:'iv', label:'I–V circuit', c:pre([['cell',240,300,0,6,null,'b'],['var',100,190,1,10,null,'v'],['A',200,80,0,0,'A₁','a'],['res',340,190,1,20,'R₁','r'],['V',460,190,1,0,'V₁','m']],
       ['b.0 v.1','v.0 a.0','a.1 r.0','r.1 b.1','m.0 r.0','m.1 r.1'])},
     {id:'divider', label:'Potential divider', ig:'Voltage shared', c:pre([['cell',80,190,1,6,null,'b'],['res',260,110,1,100,'R₁','r1'],['res',260,270,1,50,'R₂','r2'],['V',400,270,1,0,'V₁','m']],
       ['b.0 r1.0','r1.1 r2.0','b.1 r2.1','m.0 r2.0','m.1 r2.1'])},
-    {id:'diode', label:'Diode both ways', c:pre([['cell',80,190,1,6,null,'b'],['diode',240,110,0,0,null,'d1'],['lamp',380,110,0,0,'A','A'],['diode',240,270,2,0,null,'d2'],['lamp',380,270,0,0,'B','B']],
-      ['b.0 d1.0','b.0 d2.1','d1.1 A.0','d2.0 B.0','B.1 A.1','A.1 b.1'])},
+    {id:'diode', label:'Diode both ways', c:pre([['cell',100,190,1,6,null,'b'],['diode',260,130,1,0,null,'d1'],['lamp',260,250,1,0,'A','A'],['diode',420,130,3,0,null,'d2'],['lamp',420,250,1,0,'B','B']],
+      ['b.0 d1.0','d1.0 d2.1','d1.1 A.0','d2.0 B.0','b.1 A.1','A.1 B.1'])},
     {id:'night', label:'Night light (LDR)', c:pre([['cell',80,190,1,6,null,'b'],['res',260,110,1,500,'R₁','r'],['ldr',260,270,1,0,null,'l'],['V',420,270,1,0,'V₁','m']],
       ['b.0 r.0','r.1 l.0','b.1 l.1','m.0 l.0','m.1 l.1'],[20,70])},
     {id:'fire', label:'Fire alarm (thermistor)', c:pre([['cell',80,190,1,6,null,'b'],['therm',260,110,1,0,null,'t'],['res',260,270,1,200,'R₁','r'],['V',420,270,1,0,'V₁','m']],
@@ -1808,7 +1814,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(X.t==='diode' && Math.abs(curOf(solve(),X.id))<1e-4){   // turned round, would it conduct?
       var swapEnds=function(){ B.wires.forEach(function(w){ ['a','b'].forEach(function(k){ var t=w[k].split('.'); if(t[0]===X.id) w[k]=t[0]+'.'+(t[1]==='0'?'1':'0'); }); }); };
       swapEnds(); var Sr=solve(); swapEnds();
-      if(Sr && Math.abs(curOf(Sr,X.id))>1e-3) return [false,'There is no current: the diode is <b>reverse biased</b>. A diode only lets current through one way. Turn it round (select it and press Turn twice), so the triangle points the way the current flows, from + to −.']; }
+      if(Sr && Math.abs(curOf(Sr,X.id))>1e-3) return [false,'There is no current: the diode is <b>reverse biased</b>. A diode only lets current through one way. Turn it round (select it and press Reverse), so the triangle points the way the current flows, from + to −.']; }
     var r=meterCheck(X); if(!r[0]) return r;
     var vr=find('var'), old=vr.v; vr.v=0; var I0=Math.abs(curOf(solve(),X.id)); vr.v=50; var I1=Math.abs(curOf(solve(),X.id)); vr.v=old;
     if(Math.abs(I0-I1)<1e-3) return [false,'The meters are right, but changing the variable resistor does not change the current in '+pname(X)+'. Put the variable resistor <b>in series</b> with it.'];
