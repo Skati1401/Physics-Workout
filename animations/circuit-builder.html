@@ -199,6 +199,10 @@
   .edit .seg button{min-height:38px;padding:4px 9px;}
   .edit .btn{min-height:38px;padding:4px 11px;font-size:13px;}
   .edit input[type=range]{width:150px;}
+  .edit .whint{font:12px var(--font-mono);color:var(--ink-faint);}
+  .edit .numin{display:inline-flex;align-items:center;gap:6px;font:12.5px var(--font-mono);color:var(--ink-soft);}
+  .edit .numin input{width:84px;min-height:38px;padding:4px 8px;font:600 14px var(--font-mono);color:var(--ink);background:var(--panel);border:1px solid var(--panel-border);border-radius:8px;}
+  .edit .numin input[aria-invalid=true]{border-color:var(--bad);}
   /* questions */
   .qcard{border:1px solid var(--topic);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--topic-soft);}
   .qhead{display:flex;justify-content:space-between;font:12px var(--font-mono);color:var(--ink-soft);}
@@ -226,7 +230,7 @@
   #cb-svg .part{cursor:grab;outline:none;}
   #cb-svg .part:focus-visible .selbox,#cb-svg .term:focus-visible .thit{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:none;}
   #cb-svg .term{cursor:crosshair;outline:none;}
-  #cb-svg .wire{cursor:pointer;outline:none;}
+  #cb-svg .wire{cursor:move;outline:none;}
   #cb-svg .wire:focus-visible .wvis{stroke:var(--accent);}
   #cb-svg.dragging,#cb-svg.dragging *{cursor:grabbing;}
   .clean #cb-svg{background:var(--panel);}
@@ -954,7 +958,6 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     A:{tray:'Ammeter', what:'ammeter'}, V:{tray:'Voltmeter', what:'voltmeter'}, therm:{tray:'Thermistor', what:'thermistor'}, ldr:{tray:'LDR', what:'LDR'}
   };
   var TRAY=['cell','lamp','res','var','sw','diode','A','V','therm','ldr'];
-  var VOLTS=[1.5,3,4.5,6,9,12], OHMS=[5,10,20,50,100,200,500];
   var LAMP_R=12, LAMP_P=3;          // a 6 V, 3 W lamp
   var ENV={T:20, L:70};
   function thermR(T){ return 470*Math.exp(-0.03*(T-20)); }      // 856 Ω at 0 °C, 470 Ω at 20 °C, 78 Ω at 80 °C
@@ -1009,6 +1012,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // "Bend the other way" (flip) takes the next best.
   function wirePts(w){
     var a=tpos(w.a), b=tpos(w.b), da=tout(w.a), db=tout(w.b), C=[];
+    // a wire dragged sideways (Alex, 6 Dec 2026): its middle run sits at mid.v (an x for an up-and-down run, a y for a side-to-side run)
+    if(w.mid){ var M=w.mid.ax==='x' ? [a,[w.mid.v,a[1]],[w.mid.v,b[1]],b] : [a,[a[0],w.mid.v],[b[0],w.mid.v],b];
+      return M.filter(function(pt,i,arr){ return i===0 || pt[0]!==arr[i-1][0] || pt[1]!==arr[i-1][1]; }); }
     if(Math.abs(a[0]-b[0])<0.5 || Math.abs(a[1]-b[1])<0.5) C.push([a,b]);
     C.push([a,[b[0],a[1]],b]); C.push([a,[a[0],b[1]],b]);
     var a1=[a[0]+da[0]*G,a[1]+da[1]*G], b1=[b[0]+db[0]*G,b[1]+db[1]*G];
@@ -1186,7 +1192,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     // wires: a wide clear line to press, then the wire
     B.wires.forEach(function(w,i){
       var pts=wirePts(w), on=sel&&sel.w===w;
-      h+='<g class="wire" data-w="'+i+'" tabindex="'+(CLEAN||LOCK?-1:0)+'" role="button" aria-label="Wire from '+tname(w.a)+' to '+tname(w.b)+'. Delete removes it.">'+
+      h+='<g class="wire" data-w="'+i+'" tabindex="'+(CLEAN||LOCK?-1:0)+'" role="button" aria-label="Wire from '+tname(w.a)+' to '+tname(w.b)+'. Arrow keys move it sideways, Delete removes it.">'+
         (CLEAN?'':wire(pts,'transparent',14).replace('<polyline','<polyline class="edit-only"'))+wire(pts,on?'var(--accent)':INK,on?2.8:1.8).replace('<polyline','<polyline class="wvis"')+'</g>';
     });
     h+='<g id="cb-flow"></g>';
@@ -1302,13 +1308,14 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var h='';
     if(p){
       h+='<span class="ename">'+(p.t==='cell'?(cells(p)>1?'Battery':'Cell'):TYPES[p.t].tray+(p.nm?' '+p.nm:''))+'</span>';
-      if(p.t==='cell') h+='<div class="seg" data-ed="v">'+VOLTS.map(function(v){ return '<button type="button" data-v="'+v+'" aria-pressed="'+(p.v===v)+'">'+v+' V</button>'; }).join('')+'</div>';
-      if(p.t==='res') h+='<div class="seg" data-ed="v">'+OHMS.map(function(v){ return '<button type="button" data-v="'+v+'" aria-pressed="'+(p.v===v)+'">'+v+' Ω</button>'; }).join('')+'</div>';
+      // battery and resistor values are typed (Alex, 6 Dec 2026): battery 0.5 to 24 V, resistor 1 to 10 000 Ω
+      if(p.t==='cell') h+='<label class="numin" for="cb-num">Voltage <input type="number" id="cb-num" inputmode="decimal" min="0.5" max="24" step="0.5" value="'+p.v+'"> V</label>';
+      if(p.t==='res') h+='<label class="numin" for="cb-num">Resistance <input type="number" id="cb-num" inputmode="decimal" min="1" max="10000" step="any" value="'+p.v+'"> Ω</label>';
       if(p.t==='var') h+='<label class="lab" for="cb-varr" style="margin:0">Resistance<output>'+p.v+' Ω</output></label><input type="range" id="cb-varr" min="0" max="50" step="1" value="'+p.v+'">';
       if(p.t==='sw') h+='<div class="seg" data-ed="v"><button type="button" data-v="1" aria-pressed="'+(!!p.v)+'">Open</button><button type="button" data-v="0" aria-pressed="'+(!p.v)+'">Closed</button></div>';
       h+='<button class="btn" type="button" data-act="rot">Turn &#8635;</button><button class="btn" type="button" data-act="del">Delete</button>';
     } else if(w){
-      h+='<span class="ename">Wire</span><button class="btn" type="button" data-act="bend">Bend the other way</button><button class="btn" type="button" data-act="delw">Delete</button>';
+      h+='<span class="ename">Wire</span><span class="whint">Drag it, or use the arrow keys, to move it</span><button class="btn" type="button" data-act="bend">'+(w.mid?'Straighten':'Bend the other way')+'</button><button class="btn" type="button" data-act="delw">Delete</button>';
     }
     el.innerHTML=h;
   }
@@ -1320,9 +1327,17 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var a=b.dataset.act;
     if(a==='rot' && p){ p.r=(p.r+1)%4; changed(); }
     if(a==='del' && p){ delPart(p.id); sel=null; changed(); }
-    if(a==='bend' && sel.w){ sel.w.flip=!sel.w.flip; changed(); }
+    if(a==='bend' && sel.w){ if(sel.w.mid) sel.w.mid=null; else sel.w.flip=!sel.w.flip; changed(); }
     if(a==='delw' && sel.w){ B.wires=B.wires.filter(function(x){ return x!==sel.w; }); sel=null; changed(); }
   });
+  // a typed value: the circuit updates as you type, without rebuilding the panel (which would lose the cursor)
+  $('cb-editbody').addEventListener('input', function(e){ if(e.target.id!=='cb-num') return;
+    var p=part(sel.p), i=e.target, v=parseFloat(String(i.value).replace(',','.')), lo=+i.min, hi=+i.max;
+    if(isNaN(v) || v<lo || v>hi){ i.setAttribute('aria-invalid','true'); return; }
+    i.removeAttribute('aria-invalid'); p.v=v;
+    if(MODE!=='explore' && Q && Q.kind!=='choice' && ON && !Q.liveOK){ ON=false; powerShow(); }
+    SOL=ON?solve():null; FAULT=ON&&SOL?faults(SOL):null; draw(); readings(); if(MODE==='explore') explainNote(); run(); });
+  $('cb-editbody').addEventListener('change', function(e){ if(e.target.id==='cb-num') e.target.value=part(sel.p).v; });
   $('cb-editbody').addEventListener('input', function(e){ if(e.target.id==='cb-varr'){ var p=part(sel.p); p.v=+e.target.value; e.target.previousElementSibling.querySelector('output').textContent=p.v+' Ω'; SOL=ON?solve():null; FAULT=ON&&SOL?faults(SOL):null; draw(); readings(); if(MODE==='explore') explainNote(); run(); } });
   function changed(){ if(MODE!=='explore' && Q && Q.kind!=='choice' && ON && !Q.liveOK){ ON=false; powerShow(); } update(); }
 
@@ -1381,12 +1396,25 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(!hasWire(a,b)) B.wires.push({a:a,b:b,flip:false});
     armed=null; sel=null; changed();
   }
+  // dragging a wire sideways: the run nearest the pointer moves, an up-and-down run left or right, a side-to-side run up or down
+  function nearSeg(w, q){
+    var P=wirePts(w), best=null, bd=1e9;
+    for(var i=1;i<P.length;i++){ var u=P[i-1], v=P[i], vert=Math.abs(u[0]-v[0])<0.5,
+      d = vert ? Math.abs(q.x-u[0]) + Math.max(0, Math.min(u[1],v[1])-q.y, q.y-Math.max(u[1],v[1])) : Math.abs(q.y-u[1]) + Math.max(0, Math.min(u[0],v[0])-q.x, q.x-Math.max(u[0],v[0]));
+      if(d<bd){ bd=d; best=vert?'x':'y'; } }
+    return best||'x';
+  }
+  function wireMid(w, ax, v){
+    var vb=svg.viewBox.baseVal, lim=ax==='x'?vb.width:vb.height;
+    v=Math.max(G, Math.min(lim-G, Math.round(v/G)*G));
+    if(!w.mid || w.mid.ax!==ax || w.mid.v!==v){ w.mid={ax:ax, v:v}; draw(); }
+  }
   svg.addEventListener('pointerdown', function(e){
     if(CLEAN){ var cg=e.target.closest('[data-p]'), cp=cg&&part(cg.dataset.p); if(cp && cp.t==='sw') toggleSwitch(cp); return; }
     var q=svgPoint(svg,e), tg=e.target.closest('[data-t]'), pg=e.target.closest('[data-p]'), wg=e.target.closest('[data-w]');
     if(tg && !LOCK){ drag={kind:'wire', t:tg.dataset.t, x0:e.clientX, y0:e.clientY, moved:false}; }
     else if(pg){ var p=part(pg.dataset.p); drag={kind:'part', p:p, dx:q.x-p.x, dy:q.y-p.y, x0:e.clientX, y0:e.clientY, moved:false, ox:p.x, oy:p.y}; }
-    else if(wg && !LOCK){ sel={w:B.wires[+wg.dataset.w]}; armed=null; changed(); return; }
+    else if(wg && !LOCK){ var ww=B.wires[+wg.dataset.w]; sel={w:ww}; armed=null; changed(); drag={kind:'wmove', w:ww, q0:q, x0:e.clientX, y0:e.clientY, moved:false}; }
     else { if(sel||armed){ sel=null; armed=null; changed(); } return; }
     svg.setPointerCapture(e.pointerId); e.preventDefault(); drag.ctm=svg.getScreenCTM().inverse();
   });
@@ -1400,6 +1428,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       var vb=svg.viewBox.baseVal, x=Math.round((q.x-drag.dx)/G)*G, y=Math.round((q.y-drag.dy)/G)*G;
       x=Math.max(60,Math.min(vb.width-60,x)); y=Math.max(40,Math.min(vb.height-40,y));
       if(x!==drag.p.x||y!==drag.p.y){ drag.p.x=x; drag.p.y=y; draw(); }
+    } else if(drag.kind==='wmove'){
+      if(!drag.ax) drag.ax=nearSeg(drag.w, drag.q0);
+      wireMid(drag.w, drag.ax, drag.ax==='x'?q.x:q.y);
     } else {
       var a=tpos(drag.t); rubber=[a[0],a[1],q.x,q.y]; draw();
     }
@@ -1407,6 +1438,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function endDrag(e, cancel){
     if(!drag) return; var d=drag; drag=null; svg.classList.remove('dragging'); rubber=null;
     if(cancel){ draw(); return; }
+    if(d.kind==='wmove'){ if(d.moved) changed(); return; }
     if(d.kind==='part'){
       if(!d.moved){
         if(d.p.t==='sw' && (sel&&sel.p===d.p.id || ON)){ toggleSwitch(d.p); return; }
@@ -1430,6 +1462,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(tg && (k==='Enter'||k===' ')){ e.preventDefault(); var t=tg.dataset.t; if(armed && armed!==t) connect(armed,t); else { armed = armed===t?null:t; changed(); } return; }
     if(wg && (k==='Delete'||k==='Backspace')){ e.preventDefault(); B.wires.splice(+wg.dataset.w,1); sel=null; changed(); return; }
     if(wg && (k==='Enter'||k===' ')){ e.preventDefault(); sel={w:B.wires[+wg.dataset.w]}; changed(); return; }
+    var wm={ArrowLeft:['x',-1],ArrowRight:['x',1],ArrowUp:['y',-1],ArrowDown:['y',1]}[k];
+    if(wg && wm && !LOCK){ e.preventDefault(); var kw=B.wires[+wg.dataset.w], P=wirePts(kw), ax=wm[0], cur=null;
+      if(kw.mid && kw.mid.ax===ax) cur=kw.mid.v;
+      else { for(var i=1;i<P.length;i++){ var vert=Math.abs(P[i-1][0]-P[i][0])<0.5; if(ax==='x'&&vert) cur=P[i][0]; if(ax==='y'&&!vert) cur=P[i][1]; } if(cur==null) cur=ax==='x'?(P[0][0]+P[P.length-1][0])/2:(P[0][1]+P[P.length-1][1])/2; }
+      sel={w:kw}; wireMid(kw, ax, cur+wm[1]*G); changed(); return; }
     if(!pg) return;
     var p=part(pg.dataset.p), mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
     if(k==='Enter'||k===' '){ e.preventDefault(); if(p.t==='sw') toggleSwitch(p); else { sel={p:p.id}; changed(); } return; }
@@ -1459,7 +1496,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- saving: a link with the circuit in it (#c=…), and the picture as PNG or SVG (light colours, cropped, for slides)
   function encode(){
     var ids={}; B.parts.forEach(function(p,i){ ids[p.id]=i; });
-    var o={p:B.parts.map(function(p){ return [p.t,p.x,p.y,p.r,p.v,p.nm]; }), w:B.wires.map(function(w){ var a=w.a.split('.'), b=w.b.split('.'); return [ids[a[0]],+a[1],ids[b[0]],+b[1],w.flip?1:0]; })};
+    var o={p:B.parts.map(function(p){ return [p.t,p.x,p.y,p.r,p.v,p.nm]; }), w:B.wires.map(function(w){ var a=w.a.split('.'), b=w.b.split('.'); var r=[ids[a[0]],+a[1],ids[b[0]],+b[1],w.flip?1:0]; if(w.mid) r.push(w.mid.ax==='x'?1:2, w.mid.v); return r; })};
     if(ENVON()) o.e=[ENV.T,ENV.L];
     return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
@@ -1470,7 +1507,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function load(o){
     B={parts:[],wires:[],n:1}; var ps=[];
     (o.p||[]).forEach(function(a){ if(TYPES[a[0]]) ps.push(addPart(a[0],+a[1],+a[2],(+a[3]||0)%4,+a[4],a[5]==null?undefined:String(a[5]))); else ps.push(null); });
-    (o.w||[]).forEach(function(a){ var p=ps[a[0]], q=ps[a[2]]; if(p&&q) B.wires.push({a:p.id+'.'+(a[1]?1:0), b:q.id+'.'+(a[3]?1:0), flip:!!a[4]}); });
+    (o.w||[]).forEach(function(a){ var p=ps[a[0]], q=ps[a[2]]; if(p&&q) B.wires.push({a:p.id+'.'+(a[1]?1:0), b:q.id+'.'+(a[3]?1:0), flip:!!a[4], mid:a[5]?{ax:a[5]===1?'x':'y', v:+a[6]}:null}); });
     if(o.e) setEnv(+o.e[0],+o.e[1]);
     sel=null; armed=null; dist={};
   }
