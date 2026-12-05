@@ -13,11 +13,11 @@ const X={
   model:{
     title:'Investigating how the period of a simple pendulum depends on its length, to find the gravitational field strength g',
     rq:'How does the period T of a simple pendulum depend on its length l, for l between 0.300 m and 1.000 m, and what value of the gravitational field strength g does this give?',
-    apparatus:['Retort stand with a boss and clamp','Cotton thread, about 1.5 m, clamped between two small blocks of wood','Brass bob, mass about 50 g, with a hook','Metre rule (resolution 1 mm)','Digital stopwatch (resolution 0.01 s)','Fiducial marker, and a card marked with the release point'],
+    apparatus:['Retort stand with a boss and clamp','Cotton thread, about 1.5 m, tied to a pin in a cork held in the clamp','Brass bob, mass about 50 g, with a hook','Metre rule (resolution 1 mm)','Digital stopwatch (resolution 0.01 s)','Fiducial marker, and a card marked with the release point'],
     steps:[
-      {tags:['pivot'],text:'Clamp the thread firmly between two small blocks of wood at the top of the stand, so that the pivot cannot slip.'},
+      {tags:['pivot'],text:'Push a pin through a cork, hold the cork in the clamp at the top of the stand and tie the thread to the pin. The pin is the pivot.'},
       {tags:['hazard'],text:'Hazards: a falling bob. The bob is light (about 50 g) and everyone stays clear of the swing. There are no ethical or environmental issues.'},
-      {tags:['measureL'],text:'Hang the bob on the thread. Measure l with the metre rule, held vertically and read at eye level, from the underside of the blocks (the pivot) to the centre of the bob. Record l to the nearest millimetre, in metres (e.g. 0.700 m).'},
+      {tags:['measureL'],text:'Hang the bob on the thread. Measure l with the metre rule, held vertically and read at eye level, from the pin (the pivot) to the centre of the bob. Record l to the nearest millimetre, in metres (e.g. 0.700 m).'},
       {tags:['range'],text:'Use eight lengths, from l = 1.000 m down to l = 0.300 m in steps of 0.100 m, shortening the thread each time.'},
       {tags:['fiducial'],text:'Place the fiducial marker at the equilibrium position of the bob and look at it at eye level, so that the stopwatch is always started and stopped as the bob crosses the same point.'},
       {tags:['amplitude'],text:'Pull the bob aside to the marked card, which gives an angle of about 5° (less than 10°), and release it without pushing.'},
@@ -129,7 +129,7 @@ const X={
     rows:8, reps:3, n:10, xdp:3, ydp:2, agree:2,   // agree: a timing more than agree × Δt(reaction) from the mean of the others is flagged
     x:{k:'l',title:'L'}, y:{k:'t',title:'t'},     // columns L | t1 | t2 | t3 | average t | uncertainty
     after:['average t','uncertainty'],
-    // the three heading rows (Variable, Unit, Uncertainty) for each raw column: '' = fine, otherwise the feedback
+    // each raw column's one-line heading, split by iaHead into name (v), unit (u) and uncertainty (e): '' = fine, otherwise the feedback
     head:{
       x:{v:s=>/\bl\b|length/i.test(s)?'':'Write the variable: the length l.',
          u:s=>/^\s*\(?\s*m\s*\)?\s*$|^\s*metres?\s*$/i.test(s)?'':(/cm|mm/i.test(s)?'Record lengths in metres: the unit is m.':'Write the unit of l.'),
@@ -151,9 +151,10 @@ const X={
     sheet:'Results',
     title:'Simple pendulum: results and processing',
     note:'t is the time for 10 oscillations. Fill in the shaded cells only: follow the numbered steps on the IA page (step 4).',
+    uLabel:'Uncertainty in each timing / s',
     // the shaded columns, in order from F. calc(r, s): r = {x, ys, tbar, half, u} for the row, s = the values of the columns before
     // this one (the expected values, or, when a file is checked, the student's own: so one slip is not counted again in later columns).
-    // v and unit check the heading rows; dp: the decimal places the column must show; sameDpAs: show as many decimal places as that column.
+    // v and unit check the heading (row 4); dp: the decimal places the column must show; sameDpAs: show as many decimal places as that column.
     cols:[
       {k:'tbar',name:'average t',v:/av|mean|t̄|t\s*bar/i,unit:'s',calc:r=>r.tbar,dp:2},
       {k:'dt',name:'Δt',v:/Δ|delta|uncert|±|\bdt\b/i,unit:'s',calc:r=>Math.max(r.half,r.u)},
@@ -164,40 +165,40 @@ const X={
     ],
     // typical slips, tried in order when a cell is wrong: [column, test(value, r, expected, s), message]
     slips:[
-      ['dt',(v,r)=>r.u>r.half&&iaClose(v,r.half,0.01,1e-4),'this is half the range, but your reaction-time uncertainty (in C6) is larger here: use MAX(…, $C$6).'],
+      ['dt',(v,r)=>r.u>r.half&&iaClose(v,r.half,0.01,1e-4),'this is half the range, but your reaction-time uncertainty (in C3) is larger here: use the larger.'],
       ['dt',(v,r)=>r.half>r.u&&iaClose(v,r.u,0.01,1e-4),'this is your reaction-time uncertainty, but half the range of your repeats is larger here: use the larger.'],
       ['dt',(v,r)=>iaClose(v,2*r.half,0.01,1e-4)&&r.half>0,'this is the whole range. Δt is half the range.'],
       ['T',(v,r,e,s)=>iaClose(v,s.tbar,0.002),'this is the time for 10 oscillations. T is the time for one: divide by 10.'],
       ['dT',(v,r,e,s)=>iaClose(v,s.dt,0.01,1e-5),'this is Δt. ΔT is Δt divided by 10, like T.'],
-      ['T2',(v,r,e,s)=>iaClose(v,2*s.T,0.005),'this is 2 × T. T² is T × T (=H7^2).'],
+      ['T2',(v,r,e,s)=>iaClose(v,2*s.T,0.005),'this is 2 × T. T² is T × T (=H5^2).'],
       ['dT2',(v,r,e,s)=>iaClose(v,2*s.dT,0.01,1e-6),'this is 2 × ΔT. Δ(T²) = 2 × T × ΔT.'],
       ['dT2',(v,r,e,s)=>iaClose(v,s.dT*s.dT,0.01,1e-7),'this is (ΔT)². Δ(T²) = 2 × T × ΔT.']
     ],
     // the numbered instructions (desktop Excel for Windows). {F7} and so on are cells; text only, no screenshots.
     steps:[
-      'Press <b>Download the Excel file</b> below. Open it in Excel. If a yellow bar says Protected View, click <b>Enable Editing</b>. Then <b>File › Save As</b> and save it in your own folder as an Excel Workbook (*.xlsx).',
-      'Look at the sheet. Your results from step 3 are in columns B to E, rows 7 to 14, with your heading rows in rows 4 to 6. Do not change them. You fill in the <b>shaded</b> cells, columns F to K.',
-      'Heading rows. In <b>F4</b> to <b>K4</b> type the variables: average t, Δt, T, ΔT, T², Δ(T²). In <b>F5</b> to <b>K5</b> type each unit: s, s, s, s, s², s². (For Δ use <b>Insert › Symbol</b>, or type "delta"; for ² type s^2 or use Insert › Symbol.) In <b>F6</b>, <b>H6</b> and <b>J6</b> type "see column G", "see column I" and "see column K"; in <b>G6</b>, <b>I6</b> and <b>K6</b> type "—".',
-      'Average time. Click <b>F7</b> and type <b>=AVERAGE(C7:E7)</b> then press Enter.',
-      'Uncertainty in t. Click <b>G7</b> and type <b>=MAX((MAX(C7:E7)-MIN(C7:E7))/2,$C$6)</b> then press Enter. This takes half the range of your three timings, or your reaction-time uncertainty in C6 if that is larger. The $ signs keep C6 fixed when you copy the formula down.',
-      'Period and its uncertainty. In <b>H7</b> type <b>=F7/10</b> (one oscillation). In <b>I7</b> type <b>=G7/10</b>.',
-      'T² and its uncertainty. In <b>J7</b> type <b>=H7^2</b>. In <b>K7</b> type <b>=2*H7*I7</b> (when you square T, the fractional uncertainty doubles, so Δ(T²) = 2TΔT).',
-      'Copy the formulas down. Select <b>F7:K7</b>, then drag the small square at the bottom-right corner of the selection down to row 14. (Or select <b>F7:K14</b> and press <b>Ctrl+D</b>.) Every row now has its own values.',
-      'Decimal places. Select <b>F7:F14</b> and use <b>Home › Number › Increase Decimal</b> or <b>Decrease Decimal</b> until it shows 2 decimal places, the same as your timings. Do the same for <b>H7:H14</b> (3 decimal places). Show the uncertainties G, I and K to 1 significant figure, then give <b>J</b> (T²) the same number of decimal places as <b>K</b> (its uncertainty).',
+      'Press <b>Download the Excel file</b> above. Open it in Excel. If a yellow bar says Protected View, click <b>Enable Editing</b>. Then <b>File › Save As</b> and save it in your own folder as an Excel Workbook (*.xlsx).',
+      'Look at the sheet. Your headings from step 3 are in row 4 and your results in columns B to E, rows 5 to 12. Your timing uncertainty is in <b>C3</b>. Do not change them. You fill in the <b>shaded</b> cells, columns F to K.',
+      {q:'x.qhead',t:'Headings. In <b>F4</b> to <b>K4</b> type a heading for each column: the name, then the unit in brackets: average t (s), Δt (s), T (s), ΔT (s), T² (s²), Δ(T²) (s²). Each of these columns has its own uncertainty column, so no ± in these headings. (For Δ use <b>Insert › Symbol</b>; for ² type s^2 or use Insert › Symbol.)'},
+      {q:'x.qavg',t:'Average time. Click <b>F5</b> and type <b>=AVERAGE(C5:E5)</b> then press Enter.'},
+      {q:'x.qdt',t:'Uncertainty in t. Click <b>G5</b> and type <b>=MAX((MAX(C5:E5)-MIN(C5:E5))/2,$C$3)</b> then press Enter. The $ signs keep C3 fixed when you copy the formula down.'},
+      {q:'x.qT',t:'Period and its uncertainty. In <b>H5</b> type <b>=F5/10</b>. In <b>I5</b> type <b>=G5/10</b>.'},
+      {q:'x.qT2',t:'T² and its uncertainty. In <b>J5</b> type <b>=H5^2</b>. In <b>K5</b> type <b>=2*H5*I5</b>.'},
+      'Copy the formulas down. Select <b>F5:K5</b>, then drag the small square at the bottom-right corner of the selection down to row 12. (Or select <b>F5:K12</b> and press <b>Ctrl+D</b>.) Every row now has its own values.',
+      {q:'x.qdp',t:'Decimal places. Select <b>F5:F12</b> and use <b>Home › Number › Increase Decimal</b> or <b>Decrease Decimal</b> until it shows the same decimal places as your timings. Do the same for <b>H5:H12</b> (one more decimal place, because T is t divided by 10). Show the uncertainties G, I and K to 1 significant figure, then give <b>J</b> (T²) the same number of decimal places as <b>K</b> (its uncertainty).'},
       'Press <b>Ctrl+S</b> to save. Then upload the file below: the page reads only the shaded columns and checks every row against your results from step 3.'
     ]
   },
 
   /* ---------- step 5: the graph in Excel and Word (the page does not check the graph) ---------- */
   graphSteps:[
-    'In Excel, select <b>B7:B14</b> (l). Hold <b>Ctrl</b> and select <b>J7:J14</b> (T²). Do not include the heading rows.',
+    {q:'g.axes',t:'In Excel, select <b>B5:B12</b> (l). Hold <b>Ctrl</b> and select <b>J5:J12</b> (T²). Do not include the headings.'},
     '<b>Insert › Charts › Insert Scatter (X, Y)</b> and choose the first one, <b>Scatter</b> (markers only, no lines).',
     'Change the markers to crosses: right-click any point › <b>Format Data Series</b> › <b>Fill &amp; Line</b> (the paint pot) › <b>Marker</b> › <b>Marker Options</b> › <b>Built-in</b> › <b>Type</b>: × , size 7.',
-    'Axis titles: click the chart, then the <b>+</b> (Chart Elements) beside it, and tick <b>Axis Titles</b>. Click each title and type it: the horizontal one "l / m", the vertical one "T² / s²".',
-    'Chart title: click the title and type your figure title from the question below, starting with "Figure 2:".',
-    'Error bars: <b>+</b> › <b>Error Bars</b> › <b>More Options…</b>. At the top of the Format Error Bars pane, open the list next to <b>Error Bar Options</b> and choose <b>Series 1 Y Error Bars</b>. Set Direction <b>Both</b>, End Style <b>Cap</b>, Error Amount <b>Custom</b> › <b>Specify Value</b>. Clear the Positive Error Value box and select <b>K7:K14</b>; clear the Negative Error Value box and select <b>K7:K14</b> again. Click OK.',
+    {q:'g.labels',t:'Axis titles: click the chart, then the <b>+</b> (Chart Elements) beside it, and tick <b>Axis Titles</b>. Click each title and type the axis titles you wrote.'},
+    {q:'g.title',t:'Chart title: click the title and type your figure title.'},
+    {q:'g.bars',t:'Error bars: <b>+</b> › <b>Error Bars</b> › <b>More Options…</b>. At the top of the Format Error Bars pane, open the list next to <b>Error Bar Options</b> and choose <b>Series 1 Y Error Bars</b>. Set Direction <b>Both</b>, End Style <b>Cap</b>, Error Amount <b>Custom</b> › <b>Specify Value</b>. Clear the Positive Error Value box and select <b>K5:K12</b>; clear the Negative Error Value box and select <b>K5:K12</b> again. Click OK.'},
     'Delete the horizontal error bars: in the same list choose <b>Series 1 X Error Bars</b> and press <b>Delete</b>. (The uncertainty in l is too small to show.)',
-    'Do <b>not</b> add a trendline. Start both axes at zero so the intercept shows: right-click each axis › <b>Format Axis</b> › <b>Bounds</b> › <b>Minimum</b> 0. Add minor gridlines (<b>+</b> › <b>Gridlines</b> › tick Primary Minor Horizontal and Primary Minor Vertical) so you can read points accurately.',
+    {q:'g.lines',t:'Do <b>not</b> add a trendline. Start both axes at zero so the intercept shows: right-click each axis › <b>Format Axis</b> › <b>Bounds</b> › <b>Minimum</b> 0. Add minor gridlines (<b>+</b> › <b>Gridlines</b> › tick Primary Minor Horizontal and Primary Minor Vertical) so you can read points accurately.'},
     'Copy the chart into Word: click the edge of the chart, press <b>Ctrl+C</b>. In your Word report choose <b>Home › Paste</b> (the arrow) › <b>Picture</b>. Click the picture › <b>Layout Options</b> › <b>In Front of Text</b>. Drag a corner until it is the width of the page (at least half a page tall). Size and place it now: do this before you draw any lines.',
     'Draw the max line: <b>Insert › Shapes › Line</b>, then drag from the left of the graph to the right. Make it the <b>steepest</b> straight line that goes through the error bar of <b>every</b> point. Draw the min line the same way: the <b>shallowest</b> line through every error bar. Make them different (Shape Format › Shape Outline › Dashes) and label them "max" and "min" with a text box.',
     'Group the lines with the chart so they move together: click the picture, hold <b>Shift</b> and click each line (and label), then right-click › <b>Group</b> › <b>Group</b>.'
@@ -251,9 +252,14 @@ const X={
         return iaOk('A numbered caption with a descriptive title.');}});
 
     /* step 5: the choices you make in Excel (the graph itself is not checked) */
-    iaQ({id:'g.axes',step:'s5',sec:'graph',ck:['G1'],prompt:'Which graph do you plot, and why?',
-      fields:[{k:'a',t:'sel',opts:[['Tl','T against l: it is what I measured'],['T2l','T² against l: T² = [[4π²|g]] l, so it should be a straight line with gradient [[4π²|g]]'],['lT2','l against T²: so g is the gradient'],['T2sl','T² against √l: so the line goes through the origin']]}],
-      check:g=>!g('a')?iaBad('Pick one.'):g('a')==='T2l'?iaOk('Squaring T = 2π√([[l|g]]) gives a straight line through the origin.'):g('a')==='Tl'?iaBad('T against l is a curve. A straight line is easier to judge and its gradient gives g.'):iaBad('Square T = 2π√([[l|g]]) and see which quantity goes up the y-axis.')});
+    iaQ({id:'g.axes',step:'s5',sec:'graph',ck:['G1'],fuzzy:true,prompt:'What should you plot? Start from T = 2π√([[l|g]]). Which quantity goes on each axis to give a straight line, and what is its gradient?',
+      fields:[{k:'y',t:'text',w:'160px',label:'Vertical axis (y)'},{k:'x',t:'text',w:'160px',label:'Horizontal axis (x)'},{k:'why',t:'area',rows:2,label:'Why, and what is the gradient?',starters:['Squaring both sides gives','so the graph is','with gradient']}],
+      check:g=>{const y=g('y'),x=g('x'),w=g('why'),m=[];
+        if(!/T\s*(²|\^?\s*2)|T squared|period squared/i.test(y))m.push(/\bT\b|period/i.test(y)?'T against l is a curve: square both sides of the equation and look again.':'Vertical axis: which quantity?');
+        if(!/\bl\b|length/i.test(x)||/√|sqrt|root/i.test(x))m.push('Horizontal axis: which quantity?');
+        if(!/straight|linear/i.test(w))m.push('Say what shape the graph should be.');
+        if(!/gradient|slope/i.test(w)||!/4\s*π|4\s*pi/i.test(w)||!/\bg\b/.test(w))m.push('Give the gradient in terms of g.');
+        return m.length?iaBad(m.join(' ')):iaOk('T² = (4π²/g) l: a straight line through the origin with gradient 4π²/g.');}});
     iaQ({id:'g.labels',step:'s5',sec:'graph',ck:['G2'],fuzzy:true,prompt:'Write the two axis titles you will type on your chart.',fields:[{k:'x',t:'text',w:'200px',label:'Horizontal axis'},{k:'y',t:'text',w:'200px',label:'Vertical axis'}],
       check:g=>{const x=g('x'),y=g('y'),m=[];
         if(!/\bl\b|length/i.test(x))m.push('Horizontal: name the quantity.');else if(!/\bm\b|metre|meter/i.test(x))m.push('Horizontal: add the unit.');
@@ -265,12 +271,39 @@ const X={
         if(+m[2]!==X.graph.fig)return iaBad('Number figures in order. Figure 1 is the diagram, so this is Figure '+X.graph.fig+'.');
         if(!/(T|period)/i.test(m[3])||!/(\bl\b|length)/i.test(m[3]))return iaBad('Say which two quantities the graph shows.');
         return iaOk('A numbered title that says what the graph shows.');}});
-    iaQ({id:'g.bars',step:'s5',sec:'graph',ck:['G3'],prompt:'How do you set the size of the vertical error bars?',
-      fields:[{k:'a',t:'sel',opts:[['fixed','Fixed value: the same size for every point'],['pct','Percentage: the same percentage of each value'],['sd','Standard deviation'],['custom','Custom: column K (Δ(T²)) for both + and −']]}],
-      check:g=>!g('a')?iaBad('Pick one.'):g('a')==='custom'?iaOk('Each point has its own Δ(T²), so each gets its own error bar.'):iaBad('Each of your points has its own uncertainty in T², worked out in column K. The error bars need those values.')});
-    iaQ({id:'g.lines',step:'s5',sec:'graph',ck:['G4'],prompt:'Why do you draw max and min lines by hand instead of adding an Excel trendline?',
-      fields:[{k:'a',t:'sel',opts:[['look','A hand-drawn line looks more like a real experiment'],['range','The steepest and shallowest lines through every error bar show how much the gradient and intercept could vary, which gives the uncertainty in g'],['first','The max and min lines only need to go through the first and last error bars'],['origin','Excel cannot draw a line through the origin']]}],
-      check:g=>!g('a')?iaBad('Pick one.'):g('a')==='range'?iaOk('The two lines give the largest and smallest gradients your data allow.'):g('a')==='first'?iaBad('The lines must go through the error bars of every point, not just the first and last.'):iaBad('Think about what the two lines are for: the uncertainty in the gradient.')});
+    iaQ({id:'g.bars',step:'s5',sec:'graph',ck:['G3'],fuzzy:true,prompt:'How big is the vertical error bar on each point, and which column of your spreadsheet gives it?',
+      fields:[{k:'a',t:'area',rows:2}],
+      check:g=>{const t=g('a');
+        if(!/Δ\s*\(?\s*T\s*(²|\^?\s*2)|delta|uncertaint/i.test(t))return iaBad('Which quantity sets the size of each bar?');
+        if(!/\bK\b|column k|k\d/i.test(t))return iaBad('Name the column it comes from.');
+        return iaOk('Each point gets its own Δ(T²) from column K, above and below the point.');}});
+    iaQ({id:'g.lines',step:'s5',sec:'graph',ck:['G4'],fuzzy:true,prompt:'Why do you draw max and min lines by hand instead of adding an Excel trendline?',
+      fields:[{k:'a',t:'area',rows:3}],
+      check:g=>{const t=g('a');
+        if(!/steep|shallow|max|min|largest|smallest|highest|lowest/i.test(t)||!/error bar/i.test(t))return iaBad('Say what the two lines are, and what they must pass through.');
+        if(!/gradient|slope/i.test(t)||!/uncertaint|range|Δ\s*g|error in g/i.test(t))return iaBad('Say what the two lines tell you about the gradient, and so about g.');
+        return iaOk('The two lines give the largest and smallest gradients your data allow, so the uncertainty in g.');}});
+
+    /* step 4: the questions that open each Excel step */
+    iaQ({id:'x.qhead',step:'s4',sec:'proc',ck:['P4'],fuzzy:true,prompt:'Write the heading for column H, the period, with its unit.',fields:[{k:'a',t:'text',w:'240px'}],
+      check:g=>{const p=iaHead(g('a'));if(!/\bT\b|period/i.test(p.v))return iaBad('Name the quantity.');if(!/^\(?\s*s\s*\)?$|^seconds?$/i.test(p.u))return iaBad('Add its unit in brackets.');return iaOk('Name and unit.');}});
+    iaQ({id:'x.qavg',step:'s4',sec:'proc',ck:['P3'],fuzzy:true,prompt:'How do you find the average time from your three timings?',fields:[{k:'a',t:'area',rows:2}],
+      check:g=>{const t=g('a');return (/add|sum|total|\+/i.test(t)&&/divid|÷|\/|over/i.test(t)&&/\b3\b|three/i.test(t))||/mean/i.test(t)&&/\b3\b|three/i.test(t)?iaOk('Add the three timings and divide by 3.'):iaBad('Say what you do with the three timings, step by step.');}});
+    iaQ({id:'x.qdt',step:'s4',sec:'proc',ck:['P2'],fuzzy:true,prompt:'What is the uncertainty Δt in the average time? Say how you get it from your three timings, and when you use your reaction time instead.',fields:[{k:'a',t:'area',rows:3}],
+      check:g=>{const t=g('a'),m=[];
+        if(!/half/i.test(t)||!/range|largest.*smallest|biggest.*smallest|highest.*lowest|max.*min/i.test(t))m.push('How do you get it from the spread of the three timings?');
+        if(!/reaction/i.test(t)||!/larger|bigger|greater|more than|exceed|smaller/i.test(t))m.push('When does your reaction time take over?');
+        return m.length?iaBad(m.join(' ')):iaOk('Half the range of the repeats, or your reaction-time uncertainty if that is larger: never zero.');}});
+    iaQ({id:'x.qT',step:'s4',sec:'proc',ck:['P3'],fuzzy:true,prompt:'You timed 10 oscillations. How do you get the period T, and its uncertainty ΔT, from the average time and Δt?',fields:[{k:'a',t:'area',rows:2}],
+      check:g=>{const t=g('a');if(!/\b10\b|ten/i.test(t)||!/divid|÷|\/|over/i.test(t))return iaBad('What do you do to the time for 10 oscillations to get one?');if(!/Δ|delta|uncertaint/i.test(t)||!/both|also|same|as well|ΔT\s*=|uncertaint\w*.*(10|ten)/i.test(t))return iaBad('And the uncertainty?');return iaOk('Divide both by 10.');}});
+    iaQ({id:'x.qT2',step:'s4',sec:'proc',ck:['P3'],fuzzy:true,prompt:'When you square T, what happens to its fractional (percentage) uncertainty? Use this to write Δ(T²) in terms of T and ΔT.',fields:[{k:'a',t:'area',rows:3}],
+      check:g=>{const t=g('a'),n=t.replace(/delta/gi,'Δ').replace(/[\s×*·()]/g,'');
+        if(!/doubl|twice|2\s*×|×\s*2|multipl\w* by (2|two)/i.test(t)||!/fraction|percent|%/i.test(t))return iaBad('What happens to the fractional uncertainty when you square?');
+        if(!/2TΔT|2ΔTT|TΔT2|Δ\(?T\^?²?2?\)?=?2TΔT/i.test(n))return iaBad('Now write Δ(T²) using T and ΔT.');
+        return iaOk('The fractional uncertainty doubles, so Δ(T²) = 2TΔT.');}});
+    iaQ({id:'x.qdp',step:'s4',sec:'proc',ck:['P1'],prompt:'How many decimal places should the average time show, and how many significant figures should an uncertainty have?',
+      fields:[{k:'a',t:'num',w:'80px',label:'Decimal places of average t'},{k:'b',t:'num',w:'80px',label:'Significant figures of an uncertainty'}],
+      check:g=>{const a=iaN(g('a')),b=iaN(g('b'));if(!isFinite(a)||!isFinite(b))return iaBad('Type two whole numbers.');if(a!==X.raw.ydp)return iaBad('Look at how many decimal places your timings have.');if(b!==1)return iaBad('Think again about the uncertainty.');return iaOk('The same decimal places as the raw timings, and 1 significant figure for an uncertainty.');}});
 
     /* step 7: the conclusion, one sentence at a time, each with your own numbers */
     iaQ({id:'c.g',step:'s7',sec:'cc',ck:['C1'],own:true,fuzzy:true,need:needAn,prompt:'Answer the research question: your value of g with its uncertainty and unit. Give Δg to 1 significant figure, and g to the same number of decimal places.',
@@ -376,7 +409,7 @@ X.diagram=function(){
   o+='<text x="480" y="340" text-anchor="middle" '+f+'>eye level</text>';
   o+='<circle cx="480" cy="215" r="20" fill="#fff" stroke="#222" stroke-width="2"/><rect x="475" y="187" width="10" height="6" fill="#222"/><line x1="480" y1="215" x2="480" y2="203" stroke="#222" stroke-width="2"/><line x1="480" y1="215" x2="490" y2="219" stroke="#222" stroke-width="2"/>';
   o+='<text x="480" y="252" text-anchor="middle" '+f+'>stopwatch</text>';
-  o+='<text x="330" y="66" '+f+'>clamp and pivot</text>';
+  o+='<text x="330" y="66" '+f+'>cork and pin (pivot)</text>';
   o+='<text x="322" y="190" '+f+'>thread</text>';
   o+='<text x="128" y="200" '+f+'>retort stand</text>';
   o+='</svg>';

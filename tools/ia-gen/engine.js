@@ -45,6 +45,15 @@ const iaWords=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
 function iaParseUnc(s){const m=String(s||'').replace(/\u2212/g,'-').match(/([-+]?\d*\.?\d+)\s*(?:±|\+\/-|\+-)\s*(\d*\.?\d+)/);return m?{v:m[1],u:m[2]}:null;}
 // an uncertainty typed in a heading cell: "± 0.2", "0.2", "+/- 0.2 s" -> 0.2
 function iaUnc(s){const m=String(s||'').replace(/\u2212/g,'-').replace(/\+\/-|\+-/,'±').match(/^\s*±?\s*(\d*\.?\d+)\s*[a-z]*\s*$/i);return m?parseFloat(m[1]):null;}
+// a one-line column heading: "Time (± 0.2 s)", "l / m (± 0.001 m)", "T (s)", "T² / s²" -> {v: name, u: unit, e: uncertainty text or null}
+function iaHead(s){
+  s=String(s||'').replace(/\u2212/g,'-').replace(/\+\/-|\+-/g,'±');
+  let e=null,eu='';const m=s.match(/\(?\s*±\s*(\d*\.?\d+)\s*([^\s()]*)\s*\)?/);
+  if(m){e=m[1];eu=m[2];s=s.replace(m[0],' ');}
+  let u='';const sl=s.match(/\/\s*([^\s()\/]+)\s*$/)||s.match(/\(\s*([^()±]+?)\s*\)\s*$/);
+  if(sl){u=sl[1];s=s.replace(sl[0],' ');}
+  return {v:s.replace(/\s+/g,' ').trim(),u:(u||eu).trim(),e};
+}
 const iaUncStr=s=>{const m=String(s||'').match(/\d*\.?\d+/);return m?m[0]:'';};
 // lengths written in a sentence, in metres ("0.300 m to 1.000 m" -> [0.3, 1]); cm and mm are converted
 function iaLens(t){const o=[];String(t||'').replace(/(\d*\.?\d+)\s*(mm|cm|m)\b/gi,(a,v,u)=>{o.push(parseFloat(v)/(u.toLowerCase()==='mm'?1000:u.toLowerCase()==='cm'?100:1));return a;});
@@ -72,7 +81,7 @@ const iaSecName=id=>(X.secs.find(s=>s[0]===id)||[0,id])[1];
 /* ---------- the student's own data ---------- */
 const NR=X.raw.rows,NREP=X.raw.reps;
 // the uncertainty in each timing from the heading row (the reaction time); 0.2 s until it is entered
-function iaU(){const v=iaUnc(iaGet('d.head','y0.e'));return v!=null&&v>0?v:0.2;}
+function iaU(){const e=iaHead(iaGet('d.head','y0.h')).e,v=e==null?NaN:parseFloat(e);return isFinite(v)&&v>0?v:0.2;}
 function iaRaw(){
   const rows=[];
   for(let i=0;i<NR;i++){
@@ -285,18 +294,23 @@ iaQ({id:'v.ctrl',step:'s2',sec:'var',ck:CT.ck,fuzzy:true,label:'Controlled varia
     }
     const n=Object.keys(o).filter(k=>o[k]).length;
     return {cells:o,ok:!n&&good>=CT.min,msg:n?n+' cell'+(n>1?'s':'')+' to improve.':(good<CT.min?'You need at least '+CT.min+' complete rows.':good+' controlled variables, each with why and how.')};}});
-// step 3: the heading rows (variable, unit, uncertainty) of the raw columns
+// step 3: one heading per raw column, Name (± uncertainty unit)
 const RAWCOLS=[{k:'x',title:X.raw.x.title,h:X.raw.head.x}].concat(Array.from({length:NREP},(_,j)=>({k:'y'+j,title:X.raw.y.title+(j+1),h:X.raw.head.y,j})));
 iaQ({id:'d.head',step:'s3',sec:'raw',ck:['R1'],bump:true,fields:[],
   check:g=>{
     const o={};
-    RAWCOLS.forEach(c=>{o[c.k+'.v']=g(c.k+'.v').trim()?c.h.v(g(c.k+'.v'),c.j):'Fill in this cell.';o[c.k+'.u']=g(c.k+'.u').trim()?c.h.u(g(c.k+'.u')):'Fill in this cell.';o[c.k+'.e']=g(c.k+'.e').trim()?c.h.e(g(c.k+'.e')):'Fill in this cell.';});
-    const us=RAWCOLS.filter(c=>c.k!=='x').map(c=>iaUnc(g(c.k+'.e')));
-    if(us.every(v=>v!=null)&&us.some(v=>Math.abs(v-us[0])>1e-9))RAWCOLS.filter(c=>c.k!=='x').forEach(c=>{if(!o[c.k+'.e'])o[c.k+'.e']='Use the same uncertainty in every timing column.';});
+    RAWCOLS.forEach(c=>{
+      const t=g(c.k+'.h');if(!t.trim()){o[c.k+'.h']='Fill in this cell.';return;}
+      const p=iaHead(t),m=[],vm=c.h.v(p.v,c.j);if(vm)m.push(vm);
+      if(p.e==null)m.push('Add the uncertainty in brackets after the name, with its unit: Name (± … unit).');else{const em=c.h.e(p.e);if(em)m.push(em);}
+      if(p.e!=null){const um=p.u?c.h.u(p.u):'Add the unit after the uncertainty.';if(um)m.push(um);}
+      o[c.k+'.h']=m.join(' ');});
+    const us=RAWCOLS.filter(c=>c.k!=='x').map(c=>{const e=iaHead(g(c.k+'.h')).e;return e==null?null:parseFloat(e);});
+    if(us.every(v=>v!=null)&&us.some(v=>Math.abs(v-us[0])>1e-9))RAWCOLS.filter(c=>c.k!=='x').forEach(c=>{if(!o[c.k+'.h'])o[c.k+'.h']='Use the same uncertainty in every timing column.';});
     const n=Object.keys(o).filter(k=>o[k]).length;
-    return {cells:o,msg:n?n+' heading cell'+(n>1?'s':'')+' to fix.':'Every column has its variable, unit and uncertainty.'};}});
+    return {cells:o,msg:n?n+' heading'+(n>1?'s':'')+' to fix.':'Every column has its variable, uncertainty and unit.'};}});
 // step 3: the results
-iaQ({id:'d.raw',step:'s3',sec:'raw',ck:['R2','R3','R4'],bump:true,fields:[],need:()=>iaIsOk('d.head')?null:'Check your heading rows first: the uncertainty of the timings is used to check your repeats.',
+iaQ({id:'d.raw',step:'s3',sec:'raw',ck:['R2','R3','R4'],bump:true,fields:[],need:()=>iaIsOk('d.head')?null:'Check your headings first: the uncertainty of the timings is used to check your repeats.',
   check:()=>{
     const rows=iaRaw(),m=[],bad=[],u=iaU(),xdp=X.raw.xdp,ydp=X.raw.ydp,yl=k=>X.raw.y.title+(k+1);
     const inc=rows.filter(r=>!(isFinite(r.x)&&r.ys.length===NREP&&r.xs));
@@ -408,24 +422,20 @@ function iaLoad(src,global){
 }
 function iaSave(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},1500);}
 function iaMsg(t,el){if(el){el.textContent=t;el.className='fb';}}
-const XL={first:7,head:4};   // fixed layout: heading rows 4 to 6, data rows 7 to 6 + rows; raw columns B (x) and C, D, E (repeats); shaded F onwards
+const XL={first:5,head:4,u:'C3'};   // fixed layout: the timing uncertainty in C3, one heading row (4), data rows 5 to 4 + rows; raw columns B (x) and C, D, E (repeats); shaded F onwards
 const xlCol=i=>String.fromCharCode(66+i);   // 0 -> B
 async function iaDownloadXlsx(fb){
   try{
     iaMsg('Preparing the Excel file…',fb);
     const E=await iaLoad('vendor/exceljs-4.4.0.bare.min.js','ExcelJS');
-    const wb=new E.Workbook(),ws=wb.addWorksheet(X.xl.sheet,{views:[{state:'frozen',ySplit:6}]});
+    const wb=new E.Workbook(),ws=wb.addWorksheet(X.xl.sheet,{views:[{state:'frozen',ySplit:XL.head}]});
     const thin={style:'thin',color:{argb:'FF888888'}},box={top:thin,bottom:thin,left:thin,right:thin},shade={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF2CC'}};
     ws.getCell('A1').value=X.xl.title;ws.getCell('A1').font={bold:true,size:14};
     ws.getCell('A2').value=X.xl.note;ws.getCell('A2').font={italic:true};
-    ['Variable','Unit','Uncertainty (±)'].forEach((t,i)=>{const c=ws.getCell('A'+(XL.head+i));c.value=t;c.font={bold:true};c.border=box;});
-    RAWCOLS.forEach((c,ci)=>{
-      const L=xlCol(ci);
-      ws.getCell(L+XL.head).value=iaGet('d.head',c.k+'.v').trim();ws.getCell(L+(XL.head+1)).value=iaGet('d.head',c.k+'.u').trim();
-      const es=iaGet('d.head',c.k+'.e'),ev=iaUnc(es),ce=ws.getCell(L+(XL.head+2));
-      if(ev!=null){ce.value=ev;ce.numFmt='"±"'+(iaDp(iaUncStr(es))?'0.'+'0'.repeat(iaDp(iaUncStr(es))):'0');}else ce.value=es;
-      for(let r=0;r<3;r++){const h=ws.getCell(L+(XL.head+r));h.font={bold:r===0};h.alignment={horizontal:'center',vertical:'middle',wrapText:true};h.border=box;}
-    });
+    ws.mergeCells('A3:B3');const ul=ws.getCell('A3');ul.value=X.xl.uLabel;ul.font={bold:true};ul.alignment={horizontal:'right'};
+    const uc=ws.getCell(XL.u),ue=iaHead(iaGet('d.head','y0.h')).e;uc.value=iaU();uc.numFmt=ue&&iaDp(ue)?'0.'+'0'.repeat(iaDp(ue)):'0.0';uc.border=box;uc.font={bold:true};
+    const a4=ws.getCell('A'+XL.head);a4.value='Row';a4.font={bold:true};a4.border=box;
+    RAWCOLS.forEach((c,ci)=>{const h=ws.getCell(xlCol(ci)+XL.head);h.value=iaGet('d.head',c.k+'.h').trim();h.font={bold:true};h.alignment={horizontal:'center',vertical:'middle',wrapText:true};h.border=box;});
     const raw=iaRaw();
     raw.forEach((r,i)=>{
       const row=XL.first+i;ws.getCell('A'+row).value=i+1;ws.getCell('A'+row).border=box;
@@ -434,7 +444,7 @@ async function iaDownloadXlsx(fb){
     });
     X.xl.cols.forEach((c,ci)=>{const L=XL_COLS[ci];for(let r=XL.head;r<XL.first+NR;r++){const cell=ws.getCell(L+r);cell.fill=shade;cell.border=box;cell.alignment={horizontal:'center',vertical:'middle',wrapText:r<XL.first};if(r===XL.head)cell.font={bold:true};}});
     ws.getColumn(1).width=15;for(let i=2;i<=1+NREP+1+X.xl.cols.length;i++)ws.getColumn(i).width=12;
-    ws.getRow(XL.head).height=30;
+    ws.getRow(XL.head).height=45;
     const buf=await wb.xlsx.writeBuffer();
     iaSave(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),X.file+' results.xlsx');
     iaMsg('Downloaded "'+X.file+' results.xlsx". Open it in Excel and follow the steps.',fb);
@@ -452,7 +462,7 @@ async function iaReadXlsx(file,fb){
     const ws=wb.getWorksheet(X.xl.sheet)||wb.worksheets[0];
     if(!ws)throw new Error('the file has no sheet');
     const xl={name:file.name,head:{},rows:[]};
-    X.xl.cols.forEach((c,ci)=>{const L=XL_COLS[ci];xl.head[c.k]={v:xlText(ws.getCell(L+XL.head).value).trim(),u:xlText(ws.getCell(L+(XL.head+1)).value).trim(),e:xlText(ws.getCell(L+(XL.head+2)).value).trim()};});
+    X.xl.cols.forEach((c,ci)=>{const t=xlText(ws.getCell(XL_COLS[ci]+XL.head).value).trim();xl.head[c.k]=Object.assign({t},iaHead(t));});
     for(let i=0;i<NR;i++){
       const row={};
       X.xl.cols.forEach((c,ci)=>{
@@ -471,9 +481,9 @@ async function iaReadXlsx(file,fb){
 }
 function iaCheckXl(){
   const xl=IA.S.xl,m=[],raw=iaRaw(),C=X.xl.cols,unitOk=(s,u)=>{const a=String(s).replace(/\s+/g,'').replace(/\^2|2$/,'²').replace(/[()]/g,'').toLowerCase(),b=u.toLowerCase();return a===b||a==='/'+b;};
-  // heading rows
-  const hb=[];C.forEach((c,ci)=>{const h=xl.head[c.k]||{};if(!h.v||!c.v.test(h.v))hb.push(XL_COLS[ci]+XL.head+' (variable: '+c.name+')');if(!h.u||!unitOk(h.u,c.unit))hb.push(XL_COLS[ci]+(XL.head+1)+' (unit: '+c.unit+')');if(!h.e)hb.push(XL_COLS[ci]+(XL.head+2)+' (uncertainty)');});
-  if(hb.length)m.push('Heading rows: fill in '+hb.slice(0,4).join(', ')+(hb.length>4?' and '+(hb.length-4)+' more':'')+' (step 3 of the instructions).');
+  // headings (row 4)
+  const hb=[];C.forEach((c,ci)=>{const h=xl.head[c.k]||{},at=XL_COLS[ci]+XL.head;if(!h.t)hb.push(at+' is empty');else if(!h.v||!c.v.test(h.v))hb.push(at+' needs the name '+c.name);else if(!h.u||!unitOk(h.u,c.unit))hb.push(at+' needs its unit');});
+  if(hb.length)m.push('Headings: '+hb.slice(0,4).join('; ')+(hb.length>4?' and '+(hb.length-4)+' more':'')+' (the headings step of the instructions).');
   // every data cell, checked against its formula applied to the student's own values in the cells before it (error carried forward)
   const typed=[],nores=[],errs=[],bycol={};
   raw.forEach((r,i)=>{
@@ -517,6 +527,12 @@ const H_=(host,html)=>{const h=mk('h3','ia-h',html);host.appendChild(h);return h
 const NOTE=(host,html,cls)=>{const b=mk('div','ia-note'+(cls?' '+cls:''),FR(html));host.appendChild(b);return b;};
 const GATE=(host,msg)=>{if(msg)NOTE(host,msg,'ia-gate');};
 const QS=(host,ids)=>ids.forEach(id=>host.appendChild(iaQEl(IA.QI[id])));
+// numbered steps; a step {q, t} shows its question first and its text only once the question is checked
+function iaUnlocks(){$$('[data-unlock]').forEach(e=>{e.hidden=!iaIsOk(e.dataset.unlock);});$$('[data-lockfor]').forEach(e=>{e.hidden=iaIsOk(e.dataset.lockfor);});}
+const OLQ=(host,items)=>{const ol=mk('ol','ia-steps-list');items.forEach(s=>{const li=mk('li');
+    if(typeof s==='string')li.innerHTML=s;
+    else{li.appendChild(iaQEl(IA.QI[s.q]));const lk=mk('p','ia-locked','Answer the question to see this step.');lk.dataset.lockfor=s.q;const b=mk('div','ia-unlock',s.t);b.dataset.unlock=s.q;li.appendChild(lk);li.appendChild(b);}
+    ol.appendChild(li);});host.appendChild(ol);iaUnlocks();return ol;};
 const OL=(host,items)=>{const ol=mk('ol','ia-steps-list');items.forEach(s=>ol.appendChild(mk('li','',s)));host.appendChild(ol);return ol;};
 function iaTableQs(host,cols,rows,label){   // rows: [{d, head, cells:[fieldKey,...]}]
   const sc=mk('div','table-scroll ia-tw'),t=mk('table','units ia-tbl');
@@ -572,18 +588,16 @@ R.s2=host=>{
   b.appendChild(add);b.appendChild(rem);host.appendChild(b);
 };
 R.s3=host=>{
-  P_(host,'Type your results straight into the table in the lab. First fill in the three heading rows for each column and check them; then type each reading as you take it, with every digit the instrument shows. t is the time for '+X.raw.n+' oscillations. The last two columns stay empty here: you work them out in Excel in step 4.');
+  P_(host,'Type your results straight into the table in the lab. First write a heading for each column, in the form <b>Name (± uncertainty unit)</b>, and check them; then type each reading as you take it, with every digit the instrument shows. t is the time for '+X.raw.n+' oscillations. The last two columns stay empty here: you work them out in Excel in step 4.');
   const dh=IA.QI['d.head'],dr=IA.QI['d.raw'];dh._cells={};dr._cells={};
   const sc=mk('div','table-scroll ia-tw'),t=mk('table','units ia-tbl ia-rawt');
   const cols=RAWCOLS.map(c=>c.title).concat(X.raw.after);
   t.innerHTML='<thead><tr><th scope="col"></th>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead>';
   const tb=mk('tbody');
-  [['v','Variable'],['u','Unit'],['e','Uncertainty (±)']].forEach(([k,l])=>{
-    const tr=mk('tr','ia-hrow'),th=mk('th','ia-rh',l);th.scope='row';tr.appendChild(th);
-    RAWCOLS.forEach(c=>{const td=mk('td');td.appendChild(iaCell(dh,{k:c.k+'.'+k,t:'text',label:l+' of the '+c.title+' column'}));tr.appendChild(td);});
+  {const tr=mk('tr','ia-hrow'),th=mk('th','ia-rh','Heading');th.scope='row';tr.appendChild(th);
+    RAWCOLS.forEach(c=>{const td=mk('td');td.appendChild(iaCell(dh,{k:c.k+'.h',t:'text',ph:'Name (± … unit)',label:'Heading of the '+c.title+' column'}));tr.appendChild(td);});
     X.raw.after.forEach(()=>tr.appendChild(mk('td','ia-later','')));
-    tb.appendChild(tr);
-  });
+    tb.appendChild(tr);}
   for(let i=0;i<NR;i++){
     const tr=mk('tr'),th=mk('th','ia-rh',String(i+1));th.scope='row';tr.appendChild(th);
     const td=mk('td');td.appendChild(iaCell(dr,{k:'x'+i,t:'num',label:'Row '+(i+1)+': '+X.raw.x.title}));tr.appendChild(td);
@@ -599,11 +613,11 @@ R.s3=host=>{
 };
 R.s4=host=>{
   const gate=needRaw();GATE(host,gate);
-  P_(host,'You process your results in Excel, on a school PC (desktop Excel for Windows). Download the file: your results are always in the same cells, with your heading rows as titles. You fill in the shaded columns with your own formulas, then upload the file here to check it.');
+  P_(host,'You process your results in Excel, on a school PC (desktop Excel for Windows). Download the file: your results are always in the same cells, with your headings as titles. Answer each question to open the step under it, fill in the shaded columns with formulas, then upload the file here to check it.');
   const b=mk('div','bar'),x=mk('button','btn primary','Download the Excel file');x.type='button';x.disabled=!!gate;const xf=mk('span','fb');xf.setAttribute('aria-live','polite');
   x.addEventListener('click',()=>iaDownloadXlsx(xf));b.appendChild(x);b.appendChild(xf);host.appendChild(b);
   H_(host,'Steps in Excel');
-  OL(host,X.xl.steps);
+  OLQ(host,X.xl.steps);
   H_(host,'Upload your file');
   const d=IA.QI['x.upload'],box=mk('div','iq');box.dataset.q=d.id;
   const lab=mk('label','ia-upload');lab.innerHTML='<span>Choose your saved Excel file (.xlsx)</span>';
@@ -617,10 +631,8 @@ R.s4=host=>{
   QS(host,['x.sample']);
 };
 R.s5=host=>{
-  P_(host,'You draw the graph yourself in Excel, then draw the max and min lines by hand in Word. The page does not check your graph: follow the steps carefully and check it against the checklist.');
-  OL(host,X.graphSteps);
-  H_(host,'The choices you make');
-  QS(host,IA.Q.filter(q=>q.step==='s5').map(q=>q.id));
+  P_(host,'You draw the graph yourself in Excel, then draw the max and min lines by hand in Word. Answer each question to open the step under it. The page does not check your graph itself: check it against the checklist.');
+  OLQ(host,X.graphSteps);
 };
 R.s6=host=>{
   GATE(host,needRaw());
@@ -681,6 +693,7 @@ function iaChecklistEl(sec){
 const stepQs=s=>IA.Q.filter(q=>q.step===s);
 const stepDone=s=>{const qs=stepQs(s);return qs.length>0&&qs.every(q=>iaIsOk(q.id));};
 function iaRefresh(){
+  iaUnlocks();
   const panel=byId('panel-'+activeTab);if(!panel)return;
   const aside=$('.ia-aside',panel);aside.innerHTML='';
   const sec=X.stepSecs[activeTab];
@@ -729,7 +742,7 @@ function iaSvgPng(svg,w,h){
     img.src=u;
   });
 }
-const iaHeadText=k=>{const v=iaGet('d.head',k+'.v').trim(),u=iaGet('d.head',k+'.u').trim(),e=iaGet('d.head',k+'.e').trim();return (v||'?')+' / '+(u||'?')+(e?' (± '+iaUncStr(e)+')':'');};
+const iaHeadText=k=>iaGet('d.head',k+'.h').trim()||'?';
 async function iaDownloadDocx(fb){
   try{
     iaMsg('Preparing the Word report…',fb);
@@ -792,7 +805,7 @@ async function iaDownloadDocx(fb){
     const xl=IA.S.xl;
     if(xl&&iaIsOk('x.upload')){
       add(tcap('Processed data (from my spreadsheet)'));
-      const hd=[iaHeadText('x')].concat(X.xl.cols.map(c=>{const h=xl.head[c.k]||{};return (h.v||c.name)+' / '+(h.u||c.unit);}));
+      const hd=[iaHeadText('x')].concat(X.xl.cols.map(c=>{const h=xl.head[c.k]||{};return h.t||(c.name+' ('+c.unit+')');}));
       add(table(hd,raw.map((r,i)=>r.empty?null:[r.xs].concat(X.xl.cols.map(c=>{const v=xl.rows[i][c.k];return v&&v.v!=null?(v.dp!=null?iaFix(v.v,v.dp):iaFmt(v.v,4)):'';}))).filter(Boolean)));
     }else add(todo('(Upload your Excel file in step 4 to fill in this table, or paste the table from your spreadsheet here.)'));
     if(iaIsOk('x.sample')){const P=iaProc().rows;add(sub('Sample calculation ('+X.graph.xName+' = '+(P[0]?P[0].xs:'?')+' '+X.graph.xUnit+')'));
