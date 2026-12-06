@@ -1,4 +1,5 @@
-"""Build the two simple harmonic motion workouts from one source (TODO 6c, 24 Nov 2026).
+"""Build the two simple harmonic motion workouts from one source (TODO 6c, 24 Nov 2026; rebuilt to the IAL/IB format of
+6 Dec 2026: animation tabs with questions, Calculations, Pick the Graph, Ratios and Explain).
 
     python3 tools/shm/build.py
 
@@ -20,43 +21,43 @@ LEVELS = {
     'ib': {
         'file': 'simple-harmonic-motion.html',
         'title': 'C.1 Simple Harmonic Motion Workout',
-        'store': 'ib-c1-shm-v1',
-        'desc': 'IB Diploma Physics C.1 revision: the conditions for simple harmonic motion and a = &minus;&omega;&sup2;x, '
+        'store': 'ib-c1-shm-v2',
+        'desc': 'IB Diploma Physics C.1 revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: the conditions for simple harmonic motion and a = &minus;&omega;&sup2;x, '
                 'displacement, velocity and acceleration graphs, T = 1/f = 2&pi;/&omega;, the mass&ndash;spring system and the simple pendulum, '
                 'and the energy changes in a cycle, with x = x&#8320; sin(&omega;t + &phi;), v = &plusmn;&omega;&radic;(x&#8320;&sup2; &minus; x&sup2;) and E&#8340; = &frac12;m&omega;&sup2;x&#8320;&sup2; at HL.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ib.html">IB</a>' + SEP + '<a href="ib.html#theme-c">Theme C</a>' + SEP,
         'note': '<span class="head-note">HL = higher level only</span>',
         'tabs': [
-            ('overview', 'Warm Up', 'Warm Up', '<b>C.1</b>', False),
             ('condition', 'The SHM Condition', 'The Condition for SHM', '<b>C.1</b>', False),
             ('graphs', 'Graphs', 'Displacement, Velocity and Acceleration', '<b>C.1</b>', False),
-            ('equations', 'SHM Equations', 'The SHM Equations', '<b>C.1</b>', False),
             ('phase', 'Phase Angle', 'Phase Angle and Radians', '<b>C.1</b>', True),
             ('springs', 'Springs and Pendulums', 'Springs and Pendulums', '<b>C.1</b>', False),
             ('energy', 'Energy', 'Energy in SHM', '<b>C.1</b>', False),
-            ('exam', 'Exam', 'Exam Questions', '<b>C.1</b>', False),
-            ('sumup', 'Sum Up', 'Sum Up', '<b>C.1</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>C.1</b>', False),
+            ('pickgraph', 'Pick the Graph', 'Pick the Graph', '<b>C.1</b>', False),
+            ('ratios', 'Ratios', 'Ratios and Scaling', '<b>C.1</b>', False),
+            ('explain', 'Explain', 'Definitions and Statements', '<b>C.1</b>', False),
         ],
     },
     'ial': {
         'file': 'simple-harmonic-motion-ial.html',
         'title': 'Simple Harmonic Motion Workout',
-        'store': 'ial-143-shm-v1',
-        'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 143 to 147 and 150): the condition F = &minus;kx for simple harmonic motion, '
+        'store': 'ial-143-shm-v2',
+        'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 143 to 147 and 150) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: the condition F = &minus;kx for simple harmonic motion, '
                 'displacement, velocity and acceleration graphs and their gradients, a = &minus;&omega;&sup2;x, x = A cos &omega;t, v = &minus;A&omega; sin &omega;t and &omega; = 2&pi;f, '
                 'T = 2&pi;&radic;(m/k) and T = 2&pi;&radic;(l/g), and energy in an undamped oscillator.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-5">Unit 5</a>' + SEP,
         'note': '',
         'tabs': [
-            ('overview', 'Warm Up', 'Warm Up', '<b>143&ndash;147</b><b>150</b>', False),
-            ('condition', 'The SHM Condition', 'The Condition for SHM', '<b>143</b>', False),
-            ('graphs', 'Graphs', 'Displacement, Velocity and Acceleration', '<b>146</b><b>147</b>', False),
-            ('equations', 'SHM Equations', 'The SHM Equations', '<b>144</b>', False),
+            ('condition', 'The SHM Condition', 'The Condition for SHM', '<b>143</b><b>144</b>', False),
+            ('graphs', 'Graphs', 'Displacement, Velocity and Acceleration', '<b>144</b><b>146</b><b>147</b>', False),
             ('springs', 'Springs and Pendulums', 'Springs and Pendulums', '<b>145</b>', False),
             ('cp', 'resonance-practical.html', 'CP16 Practical &rarr;', 'Core practical 16: an unknown mass from the oscillations of known masses'),
             ('energy', 'Energy', 'Energy in SHM', '<b>150</b>', False),
-            ('exam', 'Exam', 'Exam Questions', '<b>143</b><b>144</b><b>145</b><b>147</b><b>150</b>', False),
-            ('sumup', 'Sum Up', 'Sum Up', '<b>143&ndash;147</b><b>150</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>144</b><b>145</b><b>150</b>', False),
+            ('pickgraph', 'Pick the Graph', 'Pick the Graph', '<b>143</b><b>146</b><b>147</b><b>150</b>', False),
+            ('ratios', 'Ratios', 'Ratios and Scaling', '<b>144</b><b>145</b><b>150</b>', False),
+            ('explain', 'Explain', 'Definitions and Statements', '<b>143</b><b>144</b>', False),
         ],
     },
 }

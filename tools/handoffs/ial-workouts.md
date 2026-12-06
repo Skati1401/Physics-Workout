@@ -4,7 +4,7 @@ The plan for the IAL workouts, Unit 5 first, then Unit 1 (Alex's order, `TODO.md
 
 ## Rules for every IAL and IB workout (Alex, 6 Dec 2026; replaces the 24 Nov rules)
 
-The students are much older and would rather do exam questions, so an IAL or IB workout has **no Warm Up, no Sum Up, no Exam tab and no small activities** (sorts, matches, cloze, order). The same format applies to every IB workout, twin or not. 6c (Simple Harmonic Motion) was built, and 6d (Radioactive Decay) started, to the old rules before this change.
+The students are much older and would rather do exam questions, so an IAL or IB workout has **no Warm Up, no Sum Up, no Exam tab and no small activities** (sorts, matches, cloze, order). The same format applies to every IB workout, twin or not. 6d (Radioactive Decay) was started to the old rules before this change. **6c (Simple Harmonic Motion) was rebuilt to this format on 6 Dec 2026 and is the model:** copy its tabs and builders from `tools/shm/content.js` (`animCalc` for fixed questions on what the animation shows, the per-equation Calculations cards, `ska`/`skx`/`sk` sketches for Pick the Graph).
 
 - **Tabs, in this order:**
   1. **One tab per animation** the workout frames (`?embed&level=ial` or `level=ib`, naming its part or show), with **3–5 questions under it that need the animation**: predict what it will do, read a value off it, explain what it shows in the mark schemes' words.
