@@ -31,6 +31,7 @@ LEVELS = {
             ('condition', 'The SHM Condition', 'The Condition for SHM', '<b>C.1</b>', False),
             ('graphs', 'Graphs', 'Displacement, Velocity and Acceleration', '<b>C.1</b>', False),
             ('equations', 'SHM Equations', 'The SHM Equations', '<b>C.1</b>', False),
+            ('phase', 'Phase Angle', 'Phase Angle and Radians', '<b>C.1</b>', True),
             ('springs', 'Springs and Pendulums', 'Springs and Pendulums', '<b>C.1</b>', False),
             ('energy', 'Energy', 'Energy in SHM', '<b>C.1</b>', False),
             ('exam', 'Exam', 'Exam Questions', '<b>C.1</b>', False),
