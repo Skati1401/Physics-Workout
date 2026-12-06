@@ -1,22 +1,37 @@
-# IAL workouts: the plan (6b, 24 Nov 2026)
+# IAL workouts: the plan (6b, 24 Nov 2026; format changed 6 Dec 2026)
 
 The plan for the IAL workouts, Unit 5 first, then Unit 1 (Alex's order, `TODO.md` top). Each workout is one `TODO.md` item in section 6 (6c to 6r) and one Opus chat on the school account. Units 2 and 4 are planned later (6s).
 
-## Rules for every IAL workout
+## Rules for every IAL and IB workout (Alex, 6 Dec 2026; replaces the 24 Nov rules)
 
-- **Size:** the IGCSE rule in `tools/WORKOUT-RULES.md` ("How big a workout is"): one spec topic or a group of points, 5–8 short tabs, Warm Up first and Sum Up last, 15–30 minutes. IAL pages also end with an **Exam** tab before Sum Up (as `alpha-scattering-ial.html` and `relativity.html`): one original exam-style question, marked part by part.
-- **Shell and engine:** copy from `alpha-scattering-ial.html` (the first IAL workout). Breadcrumb "Workouts › IAL › Unit n ›" to `ial.html#unit-n`. `STORE_KEY` `ial-<points>-<topic>-v1`.
-- **IB twins:** where the same topic is in the IB guide and in Alex's IB order, build the IAL page and the IB page from one source in the same chat, the way `tools/alpha-scattering/` does (`page.html` branching on the level, `build.py` writing both pages). The IAL page is `<topic>-ial.html`, the IB page `<topic>.html` (check the root for a clash first: `radioactivity.html`, `gases.html` and `space.html` are IGCSE). Twins are marked below. **Alex, 24 Nov 2026: yes to the twins for 6c (C.1), 6d (E.3) and 6g (E.5), and 6d stays second** (IAL taught, but IB E.3 is third in the IB order).
-- **Frames:** each tab frames the animation that already has an IAL level (`?embed&level=ial`, naming its part or show). The query strings are in `tools/PAGE-NOTES.md`. Practicals are links on the tab row (`.tab-btn.tab-cp`), never frames.
-- **Question kinds and wording:** from the IAL Past Paper Index and the WPH1x mark schemes on the school Drive (load `alex-school-drive`). Reserved papers (IAL from 2020) may lend wording and a similar example, never the same question. Model answers use the mark schemes' words.
+The students are much older and would rather do exam questions, so an IAL or IB workout has **no Warm Up, no Sum Up, no Exam tab and no small activities** (sorts, matches, cloze, order). The same format applies to every IB workout, twin or not. 6c (Simple Harmonic Motion) was built, and 6d (Radioactive Decay) started, to the old rules before this change.
+
+- **Tabs, in this order:**
+  1. **One tab per animation** the workout frames (`?embed&level=ial` or `level=ib`, naming its part or show), with **3–5 questions under it that need the animation**: predict what it will do, read a value off it, explain what it shows in the mark schemes' words.
+  2. **Calculations:** every equation in the topic, type in the answer. Two generated questions per equation (a rearrangement, then units or two steps), with New problems, hints and Show working (`createCalc`, as on the SHM pages).
+  3. **Three multiple-choice tabs,** the three types the papers use most for that topic (count them in the index), 4–6 questions each:
+     - **Graph or picture options** (tab "Pick the Graph"): the options are sketches, as the SHM Energy quick checks (`quickCheck` with `sk`/`skx` in `simple-harmonic-motion.html`).
+     - **Ratio and scaling** (tab "Ratios"): one quantity changes by a factor; what happens to another?
+     - **Definition and explain** (tab "Explain"): which statement defines, explains or is correct?
+     - **Read a graph or diagram** (tab "Read the Graph"): the graph is in the question, the options are numbers (gradient, area, intercept).
+     - **Which row is correct** (tab "Which Row?"): a table of 2–3 properties; each wrong row changes exactly one of them to a common mistake, so each has one reason in its feedback.
+     Every wrong option says why it is wrong before the student tries again (as `quickCheck`).
+- **How close to the papers:** copy the question kind, the layout, which properties a row table combines and the misconception behind each distractor; use short standard exam phrases ("Which row is correct?", "I and II only") and the mark schemes' words in feedback. Change the scenario, the numbers, the sentences and the combination. Never a past-paper question verbatim or lightly reworded, from any paper, reserved or not: the site is public and Pearson and IB own their questions.
+- **Size:** about 15–30 minutes; the tab count follows from the animations (usually 2–4) plus Calculations plus three MCQ tabs.
+- **Shell and engine:** copy from `simple-harmonic-motion-ial.html` / `simple-harmonic-motion.html` (`quickCheck`, `createCalc`, frames). Breadcrumb "Workouts › IAL › Unit n ›" to `ial.html#unit-n` (IB: "Workouts › IB › Theme x ›"). `STORE_KEY` `ial-<points>-<topic>-v1`.
+- **IB twins:** where the same topic is in the IB guide and in Alex's IB order, build the IAL page and the IB page from one source in the same chat, the way `tools/alpha-scattering/` does (`page.html` branching on the level, `build.py` writing both pages). The IAL page is `<topic>-ial.html`, the IB page `<topic>.html` (check the root for a clash first: `radioactivity.html`, `gases.html` and `space.html` are IGCSE). Twins are marked below; HL-only questions carry an HL badge. **Alex, 24 Nov 2026: yes to the twins for 6c (C.1), 6d (E.3) and 6g (E.5), and 6d stays second** (IAL taught, but IB E.3 is third in the IB order).
+- **Practicals** are links on the tab row (`.tab-btn.tab-cp`), never frames. The frame query strings are in `tools/PAGE-NOTES.md`.
+- **Question kinds and wording:** from the IAL Past Paper Index and the WPH1x mark schemes, and the IB Physics Question Index, on the school Drive (load `alex-school-drive`). The index also decides which three MCQ types the topic gets. Model answers and feedback use the mark schemes' words.
 - **List:** `ial.html` gets a section per unit in unit-number order (`#unit-1`, `#unit-5`; Unit 4 and Core Practicals are there already), as collapsible units like `igcse.html`. Card title "<Topic> Workout", one line saying what students do, spec points in brackets. The first chat in each unit adds the section.
 - **Review:** each page 🔍 in `tools/REVIEW.md`; notes in `tools/PAGE-NOTES.md`.
+
+The "Content" column below is what each workout must cover (the spec points' ideas and equations), spread across its animation, Calculations and MCQ tabs; it is no longer a list of tabs.
 
 ## Unit 5 (build order: still to teach first, then the IB twins that are still to teach)
 
 Alex has taught Thermodynamics and Nuclear decay; Oscillations and Astrophysics are next. IB C.1 is next in the IB order, then E.3.
 
-| ID | Workout | Points | Tabs (Warm Up, …, Exam, Sum Up) | Frames | Practical links | IB twin |
+| ID | Workout | Points | Content | Frames | Practical links | IB twin |
 |---|---|---|---|---|---|---|
 | 6c | Simple Harmonic Motion | 143–147, 150 (undamped energy) | The SHM Condition (F = −kx, a = −ω²x; is it SHM?), Graphs (x, v, a against t; gradients), SHM Equations (x = A cos ωt and friends, ω = 2πf), Springs and Pendulums (T = 2π√(m/k), T = 2π√(l/g)), Energy | `simple-harmonic-motion.html` (Spring, Pendulum, graphs, energy, reference circle 9a) | CP16 resonance | **C.1** (next in IB order): HL adds x = x₀ sin(ωt + ϕ), v = ±ω√(x₀² − x²), E<sub>T</sub> = ½mω²x₀² |
 | 6d | Radioactive Decay | 137–142 | Alpha, Beta, Gamma (nature, penetration, ionising, range; background), Nuclear Equations, Random Decay, Half-Life (from a graph), Decay Equations (A = λN, λ = ln 2 / t½, N = N₀e<sup>−λt</sup>, ln form) | `film-badge.html`, `gamma-radiation.html`, `decay-chart.html`, `random-decay.html`, `isotope-choice.html` | CP15 gamma absorption, IAL half-life practical | **E.3** decay half (IB order 3rd): SL integer half-lives, HL λ and the exponential |
@@ -30,7 +45,7 @@ Alex has taught Thermodynamics and Nuclear decay; Oscillations and Astrophysics 
 
 ## Unit 1 (after Unit 5; Paper 3 practicals come between in Alex's order)
 
-| ID | Workout | Points | Tabs (Warm Up, …, Exam, Sum Up) | Frames | Practical links |
+| ID | Workout | Points | Content | Frames | Practical links |
 |---|---|---|---|---|---|
 | 6l | Motion | 1–3 | Displacement–Time (gradient, tangent, average against instantaneous), Velocity–Time (gradient, area, non-uniform), Acceleration–Time, suvat | `motion-graphs.html`, `ramp-motion.html` | CP1 once built (5h) |
 | 6m | Vectors and Projectiles | 4–7 | Scalars and Vectors, Resolving, Adding Vectors (drawing; right angles by calculation), Projectiles | `projectile-lab.html`, `shoot-the-monkey.html`, `inclined-plane.html` | — |
