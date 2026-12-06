@@ -6,7 +6,8 @@
    Format (tools/handoffs/ial-workouts.md, Alex 6 Dec 2026): a tab per animation with questions that need it, Calculations
    (two generated questions per equation), then three multiple-choice tabs. No Warm Up, Sum Up, Exam or small activities.
    Frames, each with its level: animations/film-badge.html, decay-chart.html, random-decay.html and isotope-choice.html
-   (?show=predict, the Which Isotope? game); IB HL adds nuclear-energy-levels.html (TODO 9ae). gamma-radiation.html is CP15's animation, so it is linked (the CP15 tab), not framed.
+   (?show=predict, the Which Isotope? game); IB HL adds nuclear-energy-levels.html (TODO 9ae), whose Questions now include the
+   two spectra questions (β spectrum, γ energies) that were first written for this workout. gamma-radiation.html is CP15's animation, so it is linked (the CP15 tab), not framed.
    random-decay.html's defaults are used in its questions: radon-220 (56 s), protactinium-234m (70 s), 100, 400 or 1600 nuclei.
    Which three MC kinds: counted in the indexes. IAL Past Paper Index, 137 to 142 MCQs (78): statements on random,
    spontaneous and background about 30, identify the radiation from absorbers or a badge about 12 (in the Alpha, Beta, Gamma
@@ -166,12 +167,12 @@ function eqFillAct(panel,title,intro){
 
 /* ================= 2b. NUCLEAR ENERGY LEVELS (IB HL only: frame nuclear-energy-levels.html, TODO 9ae) ================= */
 if(IB){
-  exploreFrameQ('levels','Discrete levels, discrete spectra','Run 100 decays and watch the α and γ spectra build up as separate lines beside the level diagram: click a line to light up its transition. Then switch <b>Decay</b> to β⁻ and compare its continuous spectrum with the single line two bodies would give. Then press <b>Questions</b> in the animation for seven kinds of exam question.',
+  exploreFrameQ('levels','Discrete levels, discrete spectra','Run 100 decays and watch the α and γ spectra build up as separate lines beside the level diagram: click a line to light up its transition. Then switch <b>Decay</b> to β⁻ and compare its continuous spectrum with the single line two bodies would give. Then press <b>Questions</b> in the animation for nine kinds of exam question.',
     'animations/nuclear-energy-levels.html',LQ,'Nuclear energy levels animation: alpha and gamma decays on a level diagram build discrete spectra; beta-minus decay gives a continuous spectrum','nuclear energy levels');
 }
 
 /* ================= 3. RANDOM DECAY (frame random-decay.html) ================= */
-exploreFrameQ('random','Random decay','Press <b>Play</b> and watch the nuclei decay one by one. Nobody can say which one is next, yet the number left halves every half-life. Reset and play again: the pattern of decays is different, but the curve is almost the same. Try 100 nuclei, then 1600, and use <b>Jump to</b> to stop at each half-life.'+(IB?' At HL, use the ln N graph as well.':' Use the ln N graph as well.')+'',
+exploreFrameQ('random','Random decay','Press <b>Play</b> and watch the nuclei decay one by one. Nobody can say which one is next, yet the number left halves every half-life. Reset and play again: the pattern of decays is different, but the curve is almost the same. Try 100 nuclei, then 1600, and use <b>Jump to</b> to stop at each half-life.'+(IB?' At HL, use the ln N graph as well.':' Use the ln N graph as well.')+' Then press <b>Questions</b> in the animation for questions on it.',
   'animations/random-decay.html',LQ,'Random decay animation: nuclei decaying one by one at random, with the number left plotted against time','random decay');
 
 /* ================= 4. WHICH ISOTOPE? (the game: frame isotope-choice.html?show=predict) ================= */
@@ -396,20 +397,6 @@ quickCheck('explain',IB?'Decay equations':'Nuclear equations',IB?[
       {text:'β⁺ emission would need an electron from outside the nucleus',why:'β⁺ decay turns a proton into a neutron. For tritium that would leave 0 protons and 3 neutrons, even less stable.'},
       {text:'Light nuclei can only emit beta-minus particles',why:'Light nuclei with too many protons, such as carbon-11, emit β⁺.'}],
     explain:'Tritium has more neutrons than protons: on a chart of neutron number against proton number it lies above the band of stability. β⁻ decay changes a neutron into a proton (n → p + β⁻ + '+NUB+'), making helium-3. β⁺ decay would change its only proton into a neutron.'}
-]);
-if(IB)quickCheck('explain',HLB+' Energy levels and spectra',[
-  {title:'The beta spectrum',q:'Beta particles from one kind of nucleus have a continuous range of kinetic energies, up to a maximum. What did this lead physicists to propose?',
-    options:[{text:'A neutrino (or antineutrino) is emitted too, sharing the energy with the beta particle',correct:true},
-      {text:'The nucleus has discrete energy levels',why:'Discrete energy levels give discrete energies, like the alpha and gamma spectra. A continuous spectrum shows the energy is shared with another particle.'},
-      {text:'Energy is not conserved in beta decay',why:'Energy is conserved. The energy that the beta particle does not carry is carried away by the (anti)neutrino.'},
-      {text:'The beta particles lose different amounts of energy leaving the source',why:'The spread is there at the moment of decay: the decay energy is shared between the beta particle and the (anti)neutrino.'}],
-    explain:'Each decay releases the same energy, but it is shared between the beta particle and an (anti)neutrino in different proportions, so the beta energies form a continuous spectrum with a maximum value.'},
-  {title:'Gamma energies',q:'The gamma rays from one kind of nucleus have only a few particular energies. What does this show?',
-    options:[{text:'The nucleus has discrete energy levels',correct:true},
-      {text:'A neutrino is emitted with each gamma ray',why:'That would spread the gamma energies out. Fixed energies show fixed differences between energy levels.'},
-      {text:'Gamma rays are not '+IZ,why:'They are (weakly) '+IZ+'. The fixed energies tell us about the nucleus they came from.'},
-      {text:'Gamma rays travel at the speed of light',why:'True, but that is not what the fixed energies show.'}],
-    explain:'A gamma photon is emitted when the nucleus drops from one energy level to a lower one; its proton and nucleon numbers do not change. Photons of only a few particular energies mean the nucleus has discrete energy levels.'}
 ]);
 quickCheck('explain','Random decay',[
   {title:'A known half-life',q:'The half-life of a radioactive isotope is known. Which of these can be predicted?',

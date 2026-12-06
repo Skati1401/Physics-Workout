@@ -161,7 +161,22 @@
     @keyframes rgpop{0%{transform:scale(2.4);stroke:var(--accent);stroke-width:2.5px;opacity:1}100%{transform:scale(1);opacity:1}} }
   .view.tall{max-height:none;}
   .btn[aria-disabled="true"]{opacity:.45;cursor:default;}
-  .meas-off{display:none!important;}   /* measure mode (?show=measure): parts of the page it does not use */
+  .meas-off{display:none!important;}
+  /* Questions (?show=predict, 6 Dec 2026, TODO 6d) */
+  .qpanel{display:flex;flex-direction:column;gap:10px;padding:10px 12px;border-radius:8px;background:var(--bg);}
+  .qtext{margin:0;font-size:15px;line-height:1.5;color:var(--ink);}
+  .qtext b{color:var(--topic);}
+  .qopts{display:flex;flex-direction:column;gap:6px;}
+  .qopts button{text-align:left;font:14px var(--font-body);line-height:1.35;padding:9px 12px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qopts button[aria-pressed="true"]{border:2px solid var(--topic);padding:8px 11px;}
+  .qopts button.ok{background:var(--good-soft);border-color:var(--good);}
+  .qopts button.no{background:var(--bad-soft);border-color:var(--bad);}
+  .qopts button:disabled{cursor:default;color:var(--ink);}
+  .qin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:13px var(--font-mono);color:var(--ink-soft);}
+  .qin input{width:110px;min-height:40px;padding:4px 8px;border:1px solid var(--panel-border);border-radius:6px;background:var(--panel);color:var(--ink);font:600 15px var(--font-mono);}
+  .qv{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);}
+  .qv:empty{display:none;}
+  .qv .ok{color:var(--good);font-weight:600;} .qv .no{color:var(--bad);font-weight:600;}   /* measure mode (?show=measure): parts of the page it does not use */
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -308,11 +323,14 @@
           <button class="btn" id="rd-reset" type="button">&#8634; Reset</button>
           <button class="btn" id="rd-slow" type="button" aria-pressed="false">Slow motion</button>
           <button class="btn" id="rd-exp" type="button" aria-pressed="false" title="Hide the theory curve and the half-life: find them from your own readings">Experiment</button>
+          <button class="btn" id="rd-new" type="button" hidden>New question</button>
+          <button class="btn to-q" type="button" data-mode="rd-mode" hidden>Try the questions &rarr;</button>
         </div>
       </div>
     </div>
     <div class="side">
       <div class="toprow">
+        <div class="seg tabs mode" id="rd-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
         <div class="seg tabs" id="rd-level" role="group" aria-label="Level"><button type="button" data-v="ks4" aria-pressed="true">IGCSE</button><button type="button" data-v="ial" aria-pressed="false">IAL</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
       </div>
       <div class="cgrid" id="rd-choices">
@@ -324,6 +342,12 @@
         <div class="seg" id="rd-jump"><button type="button" data-v="0" aria-pressed="false">Start</button><button type="button" data-v="1" aria-pressed="false">1 half-life</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div>
       </div>
       <p class="note" id="rd-note" aria-live="polite"></p>
+      <div class="qpanel" id="rd-q" hidden>
+        <p class="qtext" id="rd-qtext"></p>
+        <div class="qopts" id="rd-qopts" role="group" aria-label="Answers"></div>
+        <div class="qin" id="rd-qin" hidden><label for="rd-qval" id="rd-qlab">Your answer</label><input id="rd-qval" type="text" inputmode="decimal" autocomplete="off"><span id="rd-qunit"></span><button class="btn" id="rd-qcheck" type="button">Check</button></div>
+        <p class="qv" id="rd-qv" aria-live="polite"></p>
+      </div>
       <div class="stats">
         <div class="stat"><small>Time</small><strong id="rd-t">0 s</strong></div>
         <div class="stat"><small>N left</small><strong id="rd-nn">400</strong></div>
@@ -489,6 +513,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function slowOn(){ return pressed(slowBtn); }
   function exp(){ return pressed(expBtn); }
 
+  var QM=false, Q=null;   // Questions mode and the question dealt (see "Questions" below)
   var alive=[], dots=[], rings=[], N=0, t=0, samples=[], running=false, started=false, done=false, raf=0, last=0, jumpedTo=-1;
 
   // ---- layout: grid on the left and graph(s) on the right; on a phone the graphs go underneath
@@ -560,7 +585,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- drawing
   function axes(G, yMax, yStep, ylab, xlab, dp){
     var g='', T=RUN_HL*th(), k;
-    for(k=0;k<=RUN_HL;k++){
+    // Questions that ask for the half-life or λ: round time ticks, so the grid does not give the half-life away
+    if(QM && Q && !Q.marked && (Q.kind==='read' || Q.kind==='lambda')){
+      var st=[20,25,50,100,200].filter(function(v){ return T/v<=8; })[0]||200;
+      for(var v=0; v<=T+1e-9; v+=st){ var xv=G.x+v/T*G.w; g+=ln(xv, G.y, xv, G.y+G.h, 'var(--panel-border)', 1); if(xlab!==false) g+=txt(xv, G.y+G.h+16, v, {a:'middle', fs:11.5, c:'var(--ink-soft)'}); }
+    } else for(k=0;k<=RUN_HL;k++){
       var x=G.x+k/RUN_HL*G.w;
       g+=ln(x, G.y, x, G.y+G.h, 'var(--panel-border)', 1);
       if(xlab!==false) g+=txt(x, G.y+G.h+16, Math.round(k*th()), {a:'middle', fs:11.5, c:'var(--ink-soft)'});
@@ -584,7 +613,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var y1=niceMax(n), y1s=n/4;
     // number left against time
     g+=axes(G1, y1, y1s, 'N', G2?false:'time (s)');
-    if(!exp()){
+    var qHide = QM && !(Q && Q.marked);   // Questions: no theory curve or guides until the answer is marked
+    if(!exp() && !qHide){
       var c='';
       for(k=0;k<=100;k++){ var tt=k/100*T; c+=(k?' ':'')+px(G1,tt).toFixed(1)+','+py(G1, n*Math.exp(-L*tt), y1).toFixed(1); }
       g+='<polyline points="'+c+'" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="5 4"/>';
@@ -597,7 +627,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       g+=txt(px(G1,th())+4, G1.y+G1.h-6, 't½', {fs:12.5, c:'var(--accent)', halo:1});
     }
     var m = done ? measured() : null;
-    if(exp() && done && m.th){
+    if(exp() && done && m.th && !qHide){
       var yh=py(G1, n/2, y1), xh=px(G1, m.th);
       g+=ln(G1.x, yh, xh, yh, 'var(--accent)', 1.2, ' stroke-dasharray="3 3"')+ln(xh, yh, xh, G1.y+G1.h, 'var(--accent)', 1.2, ' stroke-dasharray="3 3"');
       g+=txt(xh+4, G1.y+G1.h-6, 't½', {fs:12.5, c:'var(--accent)', halo:1});
@@ -609,12 +639,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       var y2=lnMax();
       g+=axes(G2, y2, 1, 'ln N', 'time (s)');
       var l0=Math.log(n);
-      if(!exp()) g+=ln(px(G2,0), py(G2,l0,y2), px(G2,T), py(G2,l0-L*T,y2), 'var(--ink-faint)', 2, ' stroke-dasharray="5 4"');
-      if(exp() && done && m.fit) g+=ln(px(G2,0), py(G2,m.fit.c,y2), px(G2,T), py(G2,m.fit.c+m.fit.m*T,y2), 'var(--accent)', 1.6, ' stroke-dasharray="5 4"');
+      if(!exp() && !qHide) g+=ln(px(G2,0), py(G2,l0,y2), px(G2,T), py(G2,l0-L*T,y2), 'var(--ink-faint)', 2, ' stroke-dasharray="5 4"');
+      if(exp() && done && m.fit && !qHide) g+=ln(px(G2,0), py(G2,m.fit.c,y2), px(G2,T), py(G2,m.fit.c+m.fit.m*T,y2), 'var(--accent)', 1.6, ' stroke-dasharray="5 4"');
       samples.forEach(function(q){ if(q[1]>0) g+='<circle cx="'+px(G2,q[0]).toFixed(1)+'" cy="'+py(G2,Math.log(q[1]),y2).toFixed(1)+'" r="2.8" fill="var(--topic)"/>'; });
-      if(exp() && done && m.fit) g+=txt(G2.x+G2.w-4, G2.y+14, 'best fit', {a:'end', fs:12, c:'var(--accent)'});
+      if(exp() && done && m.fit && !qHide) g+=txt(G2.x+G2.w-4, G2.y+14, 'best fit', {a:'end', fs:12, c:'var(--accent)'});
     }
     if(!started && exp()) g+=txt(G1.x+G1.w/2, G1.y+G1.h/2, 'readings appear here', {a:'middle', fs:12.5, c:'var(--ink-soft)'});
+    if(QM && Q && Q.ring>=0 && dots[Q.ring]){ var dc=dots[Q.ring]; g+='<circle cx="'+dc.getAttribute('cx')+'" cy="'+dc.getAttribute('cy')+'" r="'+(+dc.getAttribute('r')*2.6).toFixed(1)+'" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'; }
     if(running && slowOn()) g+=txt(G1.x+G1.w, G1.y-7, 'slow motion', {a:'end', fs:12, c:'var(--accent)'});
     graphG.innerHTML=g;
     readings(hide, m);
@@ -676,7 +707,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(started && !running && !done && jumpedTo<0) note='Paused. '+note;
     note=FR(note);
     if(note!==lastNote){ $('#rd-note').innerHTML=note; lastNote=note; }
-    playBtn.innerHTML = running ? '&#10074;&#10074; Pause' : (done ? '&#8634; Run again' : '&#9654; Play');
+    playBtn.innerHTML = running ? '&#10074;&#10074; Pause' : (QM ? '&#9654; Go' : (done ? '&#8634; Run again' : '&#9654; Play'));
   }
 
   // ---- the animation: it always ends after 5 half-lives
@@ -684,8 +715,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function frame(now){
     if(!running) return;
     var real=Math.min(0.05,(now-last)/1000); last=now;
-    step(real*(slowOn()?0.3:1)*RUN_HL*th()/REAL_SECS);
-    if(done) stop();
+    var dt=real*(slowOn()?0.3:1)*RUN_HL*th()/REAL_SECS;
+    if(QM && Q && Q.stopAt) dt=Math.min(dt, Q.stopAt-t);
+    step(dt);
+    if(done || (QM && Q && Q.stopAt && t>=Q.stopAt-1e-9)){ stop(); if(QM) qArrived(); }
     draw(); if(running) raf=requestAnimationFrame(frame);
   }
   function run(){
@@ -839,10 +872,130 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     window.addEventListener('resize', function(){ if(!measBusy()) measDraw(); });
   }
 
-  playBtn.addEventListener('click', function(){ if(MEAS){ measMain(); return; } if(running){ stop(); draw(); } else run(); });
+  playBtn.addEventListener('click', function(){ if(MEAS){ measMain(); return; } if(QM){ qGo(); return; } if(running){ stop(); draw(); } else run(); });
   slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!slowOn())); draw(); });
   expBtn.addEventListener('click', function(){ expBtn.setAttribute('aria-pressed', String(!exp())); reset(); });
   $('#rd-reset').addEventListener('click', function(){ if(MEAS){ M.bgDone=false; measReset(); measDraw(); return; } reset(); });
+
+  // ---------- Questions (?show=predict, 6 Dec 2026, TODO 6d: questions sit behind the Questions button, not under a frame) ----------
+  // Kinds from the question indexes (reserved papers for the kind only): how many nuclei are left after whole half-lives (IB P1 SL
+  // 19 Nov Q26, 17 May TZ2 Q25, HL 06 May TZ2 Q35); read the half-life off a decay curve (IAL 142, WPH16 Jan 2022 Q3, IB P1A 26 May TZ2
+  // Q36); λ from the gradient of ln N against t (IAL 142, IB P1 HL 18 Nov Q39); the chance that a survivor decays in the next half-life
+  // (IB P1 HL 06 Nov Q36); what a known half-life lets us predict (IAL WPH05 Jan 2016 Q3, WPH15 Jan 2026 A Q5).
+  // Feedback in the mark schemes' words: WPH05 June 2014 R Q14(b) and June 2015 Q13 (random, half-life); IB P2 HL 19 Nov Q7(a).
+  // IGCSE: predict, read, known. IAL and IB: all five. Each question sets the isotope and the number of nuclei, then Go runs it.
+  var modeSeg=segGroup($('#rd-mode'), function(v){ setMode(v); });
+  var newBtn=$('#rd-new'), qBox=$('#rd-q'), qText=$('#rd-qtext'), qOpts=$('#rd-qopts'), qIn=$('#rd-qin'), qVal=$('#rd-qval'), qV=$('#rd-qv');
+  var ROUNDS=[], qi=0;
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+  function kinds(){ return ks5() ? ['predict','read','lambda','survivor','known'] : ['predict','read','known']; }
+  function TS(){ return levelSeg.value()==='ib' ? 'T<sub>½</sub>' : 't<sub>½</sub>'; }
+  function setMode(v){
+    QM = v==='predict'; stop();
+    if(exp()) expBtn.setAttribute('aria-pressed','false');
+    Array.prototype.forEach.call(document.querySelectorAll('#rd-choices,.side .stats,.side details.working,#rd-note,#rd-exp,#rd-reset'), function(e){ e.classList.toggle('meas-off', QM); });
+    newBtn.hidden=!QM; qBox.hidden=!QM;
+    if(QM){ ROUNDS=['predict'].concat(shuffle(kinds().slice(1))); qi=0; deal(); }
+    else { Q=null; reset(); }
+  }
+  function deal(){
+    stop();
+    var kind=ROUNDS[qi%ROUNDS.length], isoK=['rn','pa','ba'][Math.floor(Math.random()*3)];
+    var n = kind==='survivor' ? 400 : (kind==='predict' && Math.random()<0.5 ? 400 : 1600);
+    isoSeg.pick(isoK); nSeg.pick(String(n)); buildGrid();
+    expBtn.setAttribute('aria-pressed', String(kind==='read' || kind==='lambda'));
+    started=false; resetRun();
+    Q={kind:kind, marked:false, choice:null, ring:-1, stopAt:0, opts:null, tries:0};
+    var T=th(), name=iso().name, k;
+    if(kind==='predict'){
+      k=Math.random()<0.5?2:3; Q.k=k; Q.stopAt=k*T;
+      Q.text='Predict. The sample has <b>'+n+'</b> '+name+' nuclei, half-life '+T+' s. How many will be left after <b>'+(k*T)+' s</b>? Choose, then press <b>Go</b>.';
+      Q.opts=[{t:(n/Math.pow(2,k))+' nuclei', ok:true},
+        {t:(n/Math.pow(2,k-1))+' nuclei', why:'That is after '+(k-1)+' half-li'+(k>2?'ves':'fe')+'. '+(k*T)+' s is '+k+' half-lives.'},
+        {t:(n/Math.pow(2,k+1))+' nuclei', why:'That is after '+(k+1)+' half-lives. '+(k*T)+' s is '+k+' half-lives.'},
+        {t:'0 nuclei', why:'Half of the nuclei decay in the first half-life, but in the next only half of those left decay: the number halves each half-life, it does not fall by the same amount.'}];
+      Q.explain='In each half-life half of the nuclei still there decay, on average: '+n+' × (½)<sup>'+k+'</sup> = '+(n/Math.pow(2,k))+'.';
+    } else if(kind==='read'){
+      Q.text='Press <b>Go</b> to take readings from '+n+' '+name+' nuclei. Then read the half-life off your N–t graph.';
+      Q.lab='Half-life'; Q.unit='s';
+    } else if(kind==='lambda'){
+      Q.text='Press <b>Go</b> to take readings from '+n+' '+name+' nuclei. Then find the decay constant λ from the gradient of your ln N–t graph.';
+      Q.lab='λ'; Q.unit='s⁻¹';
+    } else if(kind==='survivor'){
+      started=true; while(t<T-1e-9) step(Math.min(T/100, T-t));
+      var left=[]; for(var i=0;i<alive.length;i++) if(alive[i]) left.push(i);
+      Q.ring=left[Math.floor(Math.random()*left.length)]; Q.n1=N; Q.stopAt=2*T;
+      Q.text='After one half-life ('+T+' s), '+N+' of the '+n+' nuclei are left. The ringed nucleus has not decayed. What is the probability that it decays during the next half-life? Choose, then press <b>Go</b>.';
+      Q.opts=[{t:'½', ok:true},
+        {t:'1: it is overdue', why:'A nucleus does not age. Its chance of decaying in a given time is the same however long it has survived.'},
+        {t:'¼', why:'¼ is the chance, judged from the start, that a nucleus decays during the second half-life. This one has already survived the first.'},
+        {t:'0: it must be one of the stable ones', why:'All the nuclei of the isotope are the same. Surviving tells us nothing about what happens next.'}];
+      Q.explain='Each nucleus has a constant probability of decaying per unit time, so in any half-life it has a ½ chance of decaying, however long it has already existed.';
+    } else {
+      Q.text='The half-life of '+name+' is '+T+' s. Which of these can be predicted? Choose, then press <b>Go</b> to watch.';
+      Q.opts=[{t:'The fraction of a large sample that will decay in the next second', ok:true},
+        {t:'Which nucleus will decay next', why:'Decay is random: we cannot predict which nucleus will decay next. Watch the tray: no pattern tells you which dot goes next.'},
+        {t:'When a particular nucleus will decay', why:'Decay is random: we cannot know when an individual nucleus will decay, only its probability of decaying.'},
+        {t:'The exact number of nuclei that will decay in the next second', why:'The number varies at random about an average. We can predict the fraction on average, not the exact number.'}];
+      Q.explain='Decay is random: we cannot predict which nucleus will decay next, or when. Each nucleus has a constant probability of decaying per unit time, so for a large number of nuclei the fraction that decays each second is predictable.';
+    }
+    qText.innerHTML=Q.text; qV.innerHTML=''; qIn.hidden=true; qVal.value=''; qVal.disabled=false;
+    $('#rd-qlab').textContent=Q.lab||'Your answer'; $('#rd-qunit').textContent=Q.unit||'';
+    qOpts.innerHTML='';
+    if(Q.opts){
+      shuffle(Q.opts.map(function(o,i){ return i; })).forEach(function(i){
+        var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.dataset.i=i; b.textContent=Q.opts[i].t;
+        b.addEventListener('click', function(){ if(Q.marked || running) return; Q.choice=i; Array.prototype.forEach.call(qOpts.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qV.innerHTML=''; });
+        qOpts.appendChild(b);
+      });
+    }
+    qOpts.hidden=!Q.opts; playBtn.disabled=false;
+    draw();
+  }
+  function qGo(){
+    if(running){ stop(); draw(); return; }
+    if(!Q || Q.marked || ((Q.kind==='read' || Q.kind==='lambda') && done)) return;
+    if(Q.opts && Q.choice===null){ qV.textContent='Choose an answer first.'; return; }
+    run();
+  }
+  function qArrived(){
+    if(Q.kind==='read' || Q.kind==='lambda'){ qIn.hidden=false; playBtn.disabled=true; qV.innerHTML='Now read your graph and type your answer.'; draw(); qVal.focus(); return; }
+    mark(Q.opts[Q.choice].ok, Q.opts[Q.choice].why);
+  }
+  function mark(ok, why, extra){
+    Q.marked=true; playBtn.disabled=true;
+    Array.prototype.forEach.call(qOpts.children, function(b){ var o=Q.opts[+b.dataset.i]; b.disabled=true; if(o.ok) b.classList.add('ok'); else if(+b.dataset.i===Q.choice) b.classList.add('no'); });
+    var more='';
+    if(Q.kind==='predict') more=' The count was '+N+': close, not exact, because decay is random.';
+    if(Q.kind==='survivor') more=' This time the ringed nucleus '+(alive[Q.ring]?'survived':'decayed')+': either can happen. Of the '+Q.n1+' nuclei left after one half-life, '+N+' are left now, about half.';
+    qV.innerHTML=FR((ok?'<span class="ok">✓ Correct.</span> ':'<span class="no">✗ Not quite.</span> '+(why||'')+' ')+(Q.explain||'')+more+(extra||'')+' Press <b>New question</b> for another.');
+    draw();
+  }
+  function qCheck(){
+    if(!Q || Q.marked) return;
+    var v=parseFloat(String(qVal.value).replace(',','.').replace('−','-'));
+    if(!isFinite(v)){ qV.textContent='Type a number.'; return; }
+    var m=measured(), T=th(), L=lam(), n=N0(), ok, hint, work;
+    if(Q.kind==='read'){
+      ok=Math.abs(v-T)/T<=0.12 || (m.th && Math.abs(v-m.th)/m.th<=0.06);
+      hint='N<sub>0</sub> = '+n+', so read the time when N has fallen to '+(n/2)+'.';
+      work=' Your readings pass '+(n/2)+' at about '+(m.th?sig(m.th,3):'–')+' s. The half-life of '+iso().name+' is '+T+' s: readings from one run scatter a little, because decay is random.';
+    } else {
+      if(v<0){ qV.innerHTML='<span class="no">✗ Not quite.</span> λ is positive: the gradient of the ln N–t graph is −λ.'; return; }
+      var lf=m.fit?-m.fit.m:L;
+      ok=Math.abs(v-L)/L<=0.15 || Math.abs(v-lf)/lf<=0.06;
+      hint='ln N = ln N<sub>0</sub> − λt, so the gradient is −λ. Use two points far apart on the line: the change in ln N over the change in t.';
+      work=' Your best-fit line has a gradient of about '+sig(-lf,3)+' s⁻¹, so λ ≈ '+sig(lf,3)+' s⁻¹. For '+iso().name+', λ = [[ln 2|'+TS()+']] = [[0.693|'+T+']] = '+sig(L,3)+' s⁻¹.';
+    }
+    Q.tries++;
+    if(ok){ qVal.disabled=true; mark(true, '', work); }
+    else if(Q.tries<2){ qV.innerHTML='<span class="no">✗ Not quite.</span> '+hint+' Try again.'; }
+    else { qVal.disabled=true; mark(false, hint, work); }
+  }
+  $('#rd-qcheck').addEventListener('click', qCheck);
+  qVal.addEventListener('keydown', function(e){ if(e.key==='Enter') qCheck(); });
+  newBtn.addEventListener('click', function(){ qi++; if(qi%ROUNDS.length===0) ROUNDS=['predict'].concat(shuffle(kinds().slice(1))); deal(); });
+  $('#rd-level').addEventListener('click', function(){ if(QM) setTimeout(function(){ setMode('predict'); }, 0); });
 
   watchEquals($('#rd-eq1')); watchEquals($('#rd-eq2'));
   // ---------- teacher page (not in a workout frame): the teach kit ----------
@@ -976,12 +1129,12 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- end of teach kit ----
   if(!MEAS && !/[?&]embed\b/.test(location.search) && window.self===window.top){
     document.querySelector('.page-head').appendChild(document.getElementById('rd-level'));   // the level switch goes on the title line
-    teachPage({svg:document.getElementById('rd-svg'), strip:['rd-choices'],
-      q:PW_LEVEL==='ial'?{href:'../half-life-ial-practical.html#experiment', label:'Student version: half-life practical &rarr;'}
-       :PW_LEVEL==='ib'?{href:'../half-life-ib-practical.html#experiment', label:'Student version: half-life practical &rarr;'}
+    teachPage({svg:document.getElementById('rd-svg'), mode:'rd-mode', strip:['rd-choices'],
+      q:PW_LEVEL==='ial'?{href:'../radioactive-decay-ial.html#random'}
+       :PW_LEVEL==='ib'?{href:'../radioactive-decay.html#random'}
        :{href:'../radioactivity.html#halflife'}});
   }
-  if(MEAS) measInit(); else { layout(); reset(); }
+  if(MEAS) measInit(); else { layout(); reset(); if(/[?&]show=predict\b/.test(location.search)){ modeSeg.pick('predict'); setMode('predict'); } }
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
