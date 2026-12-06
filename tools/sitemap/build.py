@@ -25,7 +25,9 @@ for lst in LISTS:
     if lst not in pages and publishable(lst):
         pages.append(lst)
     folder = os.path.dirname(lst)
-    for href in re.findall(r'href="([^"#?:]+\.html)', read(lst)):
+    # Teacher-only cards (data-teacher-only, shown only in reviewer mode) stay out of the sitemap.
+    src = re.sub(r'<(li|section)\b[^>]*data-teacher-only[^>]*>.*?</\1>', '', read(lst), flags=re.S)
+    for href in re.findall(r'href="([^"#?:]+\.html)', src):
         p = os.path.normpath(os.path.join(folder, href)).replace(os.sep, '/')
         if p not in pages and publishable(p):
             pages.append(p)
