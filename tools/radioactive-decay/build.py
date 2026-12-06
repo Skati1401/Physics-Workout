@@ -22,7 +22,7 @@ LEVELS = {
     'ib': {
         'file': 'radioactive-decay.html',
         'title': 'E.3 Radioactive Decay Workout',
-        'store': 'ib-e3-decay-v2',
+        'store': 'ib-e3-decay-v3',
         'desc': 'IB Diploma Physics E.3 radioactive decay revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'the penetration and ionizing ability of alpha, beta and gamma radiation, decay equations with &beta;&minus;, &beta;+, neutrinos and antineutrinos, '
                 'random and spontaneous decay, half-life and background count rate with integer half-lives, and at HL the decay constant, '
@@ -37,15 +37,15 @@ LEVELS = {
             ('cp', 'half-life-ib-practical.html', 'Half-Life Practical &rarr;', 'E.3 practical: determining the half-life of a nuclide'),
             ('isotope', 'Which Isotope?', 'Which Isotope?', '<b>E.3</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>E.3</b>', False),
-            ('explain', 'Explain', 'Definitions and Statements', '<b>E.3</b>', False),
-            ('whichrow', 'Which Row?', 'Which Row?', '<b>E.3</b>', False),
-            ('readgraph', 'Read the Graph', 'Read the Graph', '<b>E.3</b>', False),
+            ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>E.3</b>', False),
+            ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>E.3</b>', False),
+            ('readgraph', 'Read the Graph MCQs', 'Read the Graph', '<b>E.3</b>', False),
         ],
     },
     'ial': {
         'file': 'radioactive-decay-ial.html',
         'title': 'Radioactive Decay Workout',
-        'store': 'ial-137-decay-v2',
+        'store': 'ial-137-decay-v3',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 137 to 142) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'background radiation, the nature, penetration, ionising ability and range of alpha, beta and gamma radiation, nuclear equations, '
                 'the spontaneous and random nature of decay, half-life from a graph, and A = &lambda;N, &lambda; = ln 2/t&frac12;, '
@@ -60,9 +60,9 @@ LEVELS = {
             ('cp', 'half-life-ial-practical.html', 'Half-Life Practical &rarr;', 'Practical: the half-life of a radioactive isotope from a graph of ln C against t'),
             ('isotope', 'Which Isotope?', 'Which Isotope?', '<b>138</b><b>142</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>137</b><b>142</b>', False),
-            ('explain', 'Explain', 'Definitions and Statements', '<b>137</b><b>141</b>', False),
-            ('whichrow', 'Which Row?', 'Which Row?', '<b>138</b><b>139</b>', False),
-            ('pickgraph', 'Pick the Graph', 'Pick the Graph', '<b>142</b>', False),
+            ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>137</b><b>141</b>', False),
+            ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>138</b><b>139</b>', False),
+            ('pickgraph', 'Pick the Graph MCQs', 'Pick the Graph', '<b>142</b>', False),
         ],
     },
 }

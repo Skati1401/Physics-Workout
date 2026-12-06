@@ -2,7 +2,7 @@
    One source, two pages: tools/shm/page.html + content.js are built by tools/shm/build.py into
    simple-harmonic-motion.html (IB C.1, LV 'ib') and simple-harmonic-motion-ial.html (IAL 143 to 147 and 150, LV 'ial').
    Edit the source, never the built pages.
-   Format (tools/handoffs/ial-workouts.md, Alex 6 Dec 2026): a tab per animation with questions that need it, Calculations
+   Format (tools/handoffs/ial-workouts.md, Alex 6 Dec 2026): a tab per animation (its questions are in the animation's own Questions mode, never under the frame), Calculations
    (two generated questions per equation), then three multiple-choice tabs. No Warm Up, Sum Up, Exam or small activities.
    Every frame is animations/simple-harmonic-motion.html with its level and view (?graph=ax|xva|et, ?show=exp); IB HL adds
    animations/phase-and-radians.html. The animation's defaults are used in the questions: 200 g on 20 N m⁻¹, amplitude
@@ -56,75 +56,14 @@ const sketchQs=panel=>$$('#panel-'+panel+' .qc-item').forEach(b=>{if(b.querySele
 const SHMDEF=IB?'the acceleration (or restoring force) is proportional to the displacement from the equilibrium position, and in the opposite direction to it (directed towards the equilibrium position)'
   :'the resultant force is proportional to the displacement from the equilibrium position, and always acting towards the equilibrium position';
 const FORCE=IB?'restoring force':'resultant force';
-// fixed questions on what the animation shows (no New problems): {q, unit, answer, hints, working}
-const animCalc=(panel,title,intro,qs)=>calcAct(panel,title,intro,qs);
 
 /* ================= 1. THE SHM CONDITION (frame ?graph=ax) ================= */
-exploreFrameQ('condition','Acceleration against displacement','Drag the mass down and let it go. The graph plots the acceleration against the displacement as it moves. Watch which way the arrows point on each side of the equilibrium position, then try the <b>Pendulum</b>. Use the animation to answer the questions below.',
+exploreFrameQ('condition','Acceleration against displacement','Drag the mass down and let it go. The graph plots the acceleration against the displacement as it moves. Watch which way the arrows point on each side of the equilibrium position, then try the <b>Pendulum</b>. Then press <b>Questions</b> in the animation for questions on what it shows.',
   ANIM,'graph=ax'+LQ,'Simple harmonic motion animation: a mass on a spring with a graph of acceleration against displacement','simple harmonic motion');
-quickCheck('condition','What the graph shows',[
-  {title:'Two features',q:'Two features of the acceleration–displacement graph show that the motion is simple harmonic. Which two?',
-    options:[{text:'It is a straight line through the origin, and its gradient is negative',correct:true},
-      {text:'It is a straight line, and its gradient is positive',why:'A positive gradient would mean the acceleration is in the same direction as the displacement, away from the equilibrium position. The line on the graph slopes down.'},
-      {text:'It passes through the origin, and the acceleration is constant',why:'The acceleration is not constant: it grows in proportion to the displacement. Only at the origin is it zero.'},
-      {text:'Its gradient is negative, and it cuts the acceleration axis above zero',why:'For SHM the line goes through the origin: the acceleration is zero at the equilibrium position, so a is proportional to x.'}],
-    explain:'A straight line through the origin shows that the acceleration is proportional to the displacement. The negative gradient shows that the acceleration is in the opposite direction to the displacement, towards the equilibrium position.'},
-  {title:'The minus sign',q:IB?'What does the minus sign in a = −ω²x tell you?':'What does the minus sign in F = −kx tell you?',
-    options:[{text:IB?'The acceleration is always in the opposite direction to the displacement':'The force is always in the opposite direction to the displacement',correct:true},
-      {text:IB?'The acceleration gets smaller as the displacement increases':'The force gets smaller as the displacement increases',why:'The size is proportional to x, so it gets larger as x increases. The sign tells you the direction.'},
-      {text:'The oscillation loses energy as it goes',why:'Losing energy is damping. The minus sign is about direction: towards the equilibrium position, whichever side the object is on.'},
-      {text:'The displacement is always negative',why:'The displacement is positive on one side of the equilibrium position and negative on the other. The minus sign makes '+(IB?'a':'F')+' the opposite sign to x.'}],
-    explain:(IB?'The acceleration (and the restoring force)':'The force')+' is in the opposite direction to the displacement, so it always acts towards the equilibrium position. That is what pulls the object back and keeps it oscillating.'},
-  {title:'Fastest',q:'Where on the acceleration–displacement graph is the kinetic energy of the mass a maximum?',
-    options:[{text:'At the origin',correct:true},
-      {text:'At either end of the line',why:'The ends are the maximum displacement, where the mass is momentarily at rest: the kinetic energy there is zero.'},
-      {text:'Halfway between the origin and either end',why:'The mass is still speeding up there. Pause the animation as the dot crosses the origin and read the velocity.'},
-      {text:'Only at the top end of the line',why:'Both ends are maximum displacement, where the speed is zero.'}],
-    explain:'At the origin the displacement is zero, so the acceleration is zero: the mass has stopped speeding up and its speed, and its kinetic energy, are a maximum.'},
-  {title:'The pendulum',q:'Switch to the <b>Pendulum</b> (length 1.00 m). The gradient of its acceleration–displacement graph is −ω². What is the gradient?',
-    options:[{text:'−'+GS+' s⁻²',correct:true},
-      {text:'−100 s⁻²',why:'That is the spring’s gradient (ω = 10.0 rad s⁻¹). Read ω for the pendulum, or use ω² = [[g|l]].'},
-      {text:'+'+GS+' s⁻²',why:'The line still slopes down: the acceleration is opposite to the displacement for the pendulum too.'},
-      {text:'−3.13 s⁻²',why:'3.13 rad s⁻¹ is ω. The gradient is −ω².'}],
-    explain:'For a simple pendulum ω² = [[g|l]] = [['+GS+'|1.00]] = '+GS+' s⁻², so the gradient is −'+GS+' s⁻². It is still a straight line through the origin, so the swing (through a small angle) is simple harmonic.'}
-]);
-animCalc('condition','Frequency from the gradient','Use the animation with the spring: 200 g on '+KN+' 20 N m⁻¹, amplitude 30 mm.',[
-  {q:'Read the acceleration when the displacement is +30 mm. Use the gradient of the line to calculate the frequency of the oscillation.',unit:'Hz',answer:1.59,
-    hints:['The gradient is [[a|x]] = −ω². Put x in metres.','f = [[ω|2π]].'],
-    working:wk(['x = 30 mm = 0.030 m','a = −3.0 m s⁻²','f = ?'],['gradient = [[a|x]]','gradient = [[−3.0|0.030]]','gradient = −100 s⁻²','−ω² = −100','ω = 10.0 rad s⁻¹','f = [[ω|2π]]','f = [[10.0|2π]]','f = 1.59 Hz'])}
-]);
 
 /* ================= 2. GRAPHS (frame ?graph=xva) ================= */
-exploreFrameQ('graphs','Displacement, velocity and acceleration','Press <b>Play</b> and watch the three graphs on one time axis. The tangent on each graph shows its gradient, which is the value on the graph below. Pause it to read values, and change <b>Starts at</b> to see each graph shift. Use the animation to answer the questions below.',
+exploreFrameQ('graphs','Displacement, velocity and acceleration','Press <b>Play</b> and watch the three graphs on one time axis. The tangent on each graph shows its gradient, which is the value on the graph below. Pause it to read values, and change <b>Starts at</b> to see each graph shift. Then press <b>Questions</b> in the animation for questions on what it shows.',
   ANIM,'graph=xva'+LQ,'Simple harmonic motion animation: displacement, velocity and acceleration against time','simple harmonic motion');
-animCalc('graphs','Read the graphs','Leave the spring at 200 g, '+KN+' 20 N m⁻¹ and amplitude 30 mm.',[
-  {q:'Read the period and the amplitude from the displacement–time graph. Calculate the maximum speed of the mass, then check it against the peak of the velocity–time graph.',unit:'m s⁻¹',answer:0.300,
-    hints:['ω = [[2π|T]], with T read from the graph.','The maximum speed is ω'+AM+', with '+AM+' in metres.'],
-    working:wk(['T = 0.628 s',AM+' = 30 mm = 0.030 m','v<sub>max</sub> = ?'],['ω = [[2π|T]]','ω = [[2π|0.628]]','ω = 10.0 rad s⁻¹','v<sub>max</sub> = ω'+AM,'v<sub>max</sub> = 10.0 × 0.030','v<sub>max</sub> = 0.300 m s⁻¹'])},
-  {q:'Calculate the maximum acceleration of the mass. Check it against the peak of the acceleration–time graph.',unit:'m s⁻²',answer:3.00,
-    hints:['a = −ω²x: the acceleration is greatest at the amplitude.'],
-    working:wk(['ω = 10.0 rad s⁻¹',AM+' = 0.030 m','a<sub>max</sub> = ?'],['a = −ω²x','a<sub>max</sub> = ω²'+AM,'a<sub>max</sub> = 10.0² × 0.030','a<sub>max</sub> = 3.00 m s⁻²'])}
-]);
-quickCheck('graphs','What the graphs show',[
-  {title:'At the top',q:'Play the animation and pause it when the mass is at its maximum displacement. Which is correct?',
-    options:[{text:'The velocity is zero and the acceleration is a maximum',correct:true},
-      {text:'The velocity is a maximum and the acceleration is zero',why:'That is the equilibrium position. At maximum displacement the mass is momentarily at rest.'},
-      {text:'The velocity and the acceleration are both zero',why:'The mass stops for an instant, but the '+FORCE+' on it is greatest there, so its acceleration is a maximum.'},
-      {text:'The velocity and the acceleration are both a maximum',why:'Read the velocity graph at that instant: it crosses zero.'}],
-    explain:'At maximum displacement the gradient of the displacement–time graph is zero, so the velocity is zero. The displacement is greatest, so the acceleration, −ω²x, has its greatest magnitude, towards the equilibrium position.'},
-  {title:'Same direction',q:'Watch the velocity and acceleration arrows. For what fraction of each period do they point the same way?',
-    options:[{text:'Half of the period',correct:true},
-      {text:'None of it',why:'Watch the mass as it moves back towards the equilibrium position: the arrows point the same way and it speeds up.'},
-      {text:'A quarter of the period',why:'It happens on the way in from both ends, so twice in each period, each for a quarter of a period.'},
-      {text:'All of it',why:'On the way out from the equilibrium position the mass slows down, so the acceleration is opposite to the velocity.'}],
-    explain:'The acceleration always points towards the equilibrium position. On the way in (two quarters of each period) the velocity points that way too and the mass speeds up; on the way out it slows down.'},
-  {title:'A different start',q:'Change <b>Starts at</b> so the mass passes through the equilibrium position, moving in the positive direction, at t = 0. Which graph now starts at its maximum value?',
-    options:[{text:'The velocity–time graph',correct:true},
-      {text:'The displacement–time graph',why:'The displacement is zero at t = 0: the mass is at the equilibrium position.'},
-      {text:'The acceleration–time graph',why:'At the equilibrium position x = 0, so a = −ω²x = 0.'},
-      {text:'None of them',why:'Look at the velocity at t = 0: the mass is moving fastest as it passes the equilibrium position.'}],
-    explain:'At the equilibrium position the speed is a maximum, so the velocity graph starts at its positive peak while x and a start at zero. All three graphs keep the same period.'}
-]);
 
 /* ================= 3. PHASE ANGLE (IB HL only, 6 Dec 2026) =================
    animations/phase-and-radians.html: what a phase difference is (two oscillators on one reference circle, with their graphs) and
@@ -133,68 +72,12 @@ if(IB)exploreFrameQ('phase','Phase difference, degrees and radians','Press <b>Pl
   'animations/phase-and-radians.html','level=ib','Phase angle and radians animation: two oscillators a phase angle apart on one reference circle with their displacement–time graphs, and an angle shown in degrees and radians','phase angle and radians');
 
 /* ================= 4. SPRINGS AND PENDULUMS (frame ?show=exp) ================= */
-exploreFrameQ('springs','Time the oscillations','Time 10 oscillations for each of the five masses, and watch T² against m plotted. Then switch to the <b>Pendulum</b> and the <b>Moon pendulum</b> and do the same for the lengths. Use the animation to answer the questions below.',
+exploreFrameQ('springs','Time the oscillations','Time 10 oscillations for each of the five masses, and watch T² against m plotted. Then switch to the <b>Pendulum</b> and the <b>Moon pendulum</b> and do the same for the lengths. Then press <b>Questions</b> in the animation for questions on what it shows.',
   ANIM,'show=exp'+LQ,'Simple harmonic motion experiment: time 10 oscillations for five masses or lengths and plot T squared against mass or length','simple harmonic motion');
-animCalc('springs','Use your graphs','Use the gradients from the animation’s Experiment.',[
-  {q:'Use the gradient of your T² against m line to find the mass that would oscillate on this spring with a period of 1.00 s.',unit:'kg',answer:0.507,
-    hints:['T² = [[4π²|k]] × m, so the gradient of T² against m is [[4π²|k]].','m = [[T²|gradient]].'],
-    working:wk(['gradient = 1.97 s² kg⁻¹','T = 1.00 s','m = ?'],['T² = gradient × m','1.00² = 1.97 × m','m = [[1.00|1.97]]','m = 0.507 kg'])},
-  {q:'Predict the period of the 1.00 m pendulum on the Moon, where g = 1.62 N kg⁻¹. Then time it with the <b>Moon pendulum</b> to check.',unit:'s',answer:4.94,
-    hints:['Use '+TP+' with the Moon’s g.'],
-    working:wk(['l = 1.00 m','g = 1.62 N kg⁻¹','T = ?'],[TP,'T = 2π'+RT(fr('1.00','1.62')),'T = 4.94 s'])}
-]);
-quickCheck('springs','The method',[
-  {title:'Ten oscillations',q:'Why does the method time 10 oscillations, rather than one?',
-    options:[{text:'To reduce the percentage uncertainty in the period',correct:true},
-      {text:'To remove the reaction time from the measurement',why:'The reaction time is still there at the start and the stop. Timing 10 oscillations spreads it over a longer time, so its effect on T is smaller.'},
-      {text:'Because the period changes from one oscillation to the next',why:'For an undamped oscillator the period stays the same. The longer time just makes the measurement more precise.'},
-      {text:'To let the amplitude become smaller',why:'In SHM the period does not depend on the amplitude, and the timing should start once the oscillations are steady.'}],
-    explain:'The uncertainty in starting and stopping the stopwatch is about the same for any time measured, so timing 10 oscillations makes the percentage uncertainty in T ten times smaller. Divide the time by 10.'},
-  {title:'Why T²?',q:'Why plot T² against m, rather than T against m?',
-    options:[{text:'T² = [[4π²|k]] × m, so the graph is a straight line through the origin, with gradient [[4π²|k]]',correct:true},
-      {text:'T against m is a straight line too, but T² gives bigger numbers',why:'T against m is a curve, because T is proportional to √m. Squaring T gives a straight line.'},
-      {text:'To make the uncertainties smaller',why:'Squaring T doubles its percentage uncertainty. The reason is to get a straight line whose gradient gives k.'},
-      {text:'Because k is proportional to T²',why:'For one spring k is constant. Squaring '+TS+' gives T² = [[4π²|k]] × m, which has the form y = mx.'}],
-    explain:'Squaring T = 2π√([[m|k]]) gives T² = [[4π²|k]] × m. Compared with y = mx, a graph of T² against m is a straight line through the origin, and k = [[4π²|gradient]].'},
-  {title:'On the Moon',q:'Compare the gradient of T² against l for the <b>Moon pendulum</b> with the one on Earth. The Moon’s g is about one sixth of Earth’s. The Moon’s gradient is:',
-    options:[{text:'about six times as big',correct:true},
-      {text:'about six times as small',why:'The gradient is [[4π²|g]]: a smaller g gives a bigger gradient (each swing takes longer).'},
-      {text:'about √6 times as big',why:'That is how much longer the period is. The graph plots T², so the gradient is six times as big.'},
-      {text:'the same, as the lengths are the same',why:'The gradient [[4π²|g]] depends on g, so it changes on the Moon.'}],
-    explain:'T² = [[4π²|g]] × l, so the gradient is [[4π²|g]]. With g about six times smaller, the gradient is about six times bigger: about 24 s² m⁻¹ instead of about 4.0 s² m⁻¹.'}
-]);
 
 /* ================= 5. ENERGY (frame ?graph=et) ================= */
-exploreFrameQ('energy','Energy against time','Press <b>Play</b>. Watch the kinetic and potential energy swap over while the total stays the same. Switch the graph to <b>Energy against x</b> too. Use the animation to answer the questions below.',
+exploreFrameQ('energy','Energy against time','Press <b>Play</b>. Watch the kinetic and potential energy swap over while the total stays the same. Switch the graph to <b>Energy against x</b> too. Then press <b>Questions</b> in the animation for questions on what it shows.',
   ANIM,'graph=et'+LQ,'Simple harmonic motion animation: kinetic, potential and total energy against time','simple harmonic motion');
-quickCheck('energy','What the energy graphs show',[
-  {title:'A quarter of a period',q:'The mass is released from rest at maximum displacement at t = 0. What is the energy a quarter of a period later?',
-    options:[{text:'All kinetic energy',correct:true},
-      {text:'All potential energy',why:'That is at t = 0 and again half a period later. A quarter of a period after release the mass is passing the equilibrium position.'},
-      {text:'Half kinetic and half potential',why:'Eₖ and E<sub>p</sub> are equal partway between, not at T/4. Pause the animation at a quarter of a period and read them.'},
-      {text:'Zero: the mass has stopped',why:'The mass stops at the extremes. At T/4 it is moving fastest.'}],
-    explain:'From t = 0 to [[T|4]], the potential energy is transferred to kinetic energy. At [[T|4]] the mass passes the equilibrium position: the displacement is zero, so all the energy is kinetic.'},
-  {title:'Equal shares',q:'How many times in each period are the kinetic energy and the potential energy equal?',
-    options:[{text:'Four',correct:true},
-      {text:'Two',why:'The lines cross twice in every half period. Count the crossings over a whole period.'},
-      {text:'One',why:'Count the crossings of the two lines over one whole period.'},
-      {text:'Never: one is always bigger',why:'The lines cross each time the displacement is [[1|√2]] of the amplitude, on either side, going out and coming back.'}],
-    explain:'The energy changes from potential to kinetic and back twice in each period, and the lines cross on every change: four times per period, at x = ±[['+AM+'|√2]].'},
-  {title:'A flat line',q:'Why does the total energy line stay flat?',
-    options:[{text:'There are no resistive forces, so no energy is dissipated',correct:true},
-      {text:'The spring obeys Hooke’s law',why:'Hooke’s law is why the motion is simple harmonic. The total stays constant because no work is done against resistive forces.'},
-      {text:'The speed of the mass is constant',why:'The speed changes all the time: it is greatest at the equilibrium position.'},
-      {text:'The potential energy is constant',why:'The potential energy changes all the time; it is the sum, Eₖ + E<sub>p</sub>, that is constant.'}],
-    explain:'With no damping, no work is done against resistive forces, so energy is only transferred between kinetic and potential: the total energy stays constant. Choose <b>Light</b> damping to see it fall.'}
-]);
-animCalc('energy',HLT+'Read the energy','Set the spring to 200 g, '+KN+' 20 N m⁻¹. Give answers in mJ.'+(IB?' HL only.':''),[
-  {q:'Read the total energy with amplitude 30 mm. Predict the total energy with amplitude 15 mm, then set it and check.',unit:'mJ',answer:2.25,
-    hints:[(IB?'E<sub>T</sub> = ½mω²x₀²':'The total energy equals the maximum kinetic energy, ½m(Aω)²')+': it is proportional to the amplitude squared.','Half the amplitude gives ([[1|2]])² = [[1|4]] of the energy.'],
-    working:wk(['E at 30 mm = 9.00 mJ','E at 15 mm = ?'],['E ∝ '+AM+'²','E = 9.00 × ([[15|30]])²','E = 9.00 × [[1|4]]','E = 2.25 mJ'])},
-  {q:'Set the amplitude back to 30 mm. Calculate the kinetic energy when the displacement is 15 mm, then pause the animation there to check.',unit:'mJ',answer:6.75,
-    hints:[IB?'E<sub>p</sub> = ½mω²x², so at half the amplitude E<sub>p</sub> = [[1|4]]E<sub>T</sub>.':'The potential energy at x is ½kx², so at half the amplitude it is a quarter of the total.','Eₖ = total energy − E<sub>p</sub>.'],
-    working:wk(['total energy = 9.00 mJ','x = 15 mm = [['+AM+'|2]]','Eₖ = ?'],['E<sub>p</sub> = [[1|4]] × 9.00','E<sub>p</sub> = 2.25 mJ','Eₖ = 9.00 − 2.25','Eₖ = 6.75 mJ'])}
-]);
 
 /* ================= 6. CALCULATIONS: every equation, two generated questions each ================= */
 // T = 1/f = 2π/ω. Q1: T (or f) from ω. Q2: ω from a period in ms.
@@ -419,6 +302,17 @@ const en_q2=rnd=>{
   for(let i=0;i+1<cards.length;i+=2)pairActs('calc',0,1); // a pair leaves the list, so the next two are 0 and 1 again
 }
 
+// Gradients of graphs (moved from under the frames, 6 Dec 2026: Alex, no questions under the animations)
+calcAct('calc','Gradients of graphs','Give answers to 3 significant figures.',[
+  {q:'A graph of acceleration against displacement for a mass on a spring is a straight line through the origin. At a displacement of +30 mm the acceleration is −3.0 m s⁻². Use the gradient of the line to calculate the frequency of the oscillation.',unit:'Hz',answer:1.59,
+    hints:['The gradient is [[a|x]] = −ω². Put x in metres.','f = [[ω|2π]].'],
+    working:wk(['x = 30 mm = 0.030 m','a = −3.0 m s⁻²','f = ?'],['gradient = [[a|x]]','gradient = [[−3.0|0.030]]','gradient = −100 s⁻²','−ω² = −100','ω = 10.0 rad s⁻¹','f = [[ω|2π]]','f = [[10.0|2π]]','f = 1.59 Hz'])},
+  {q:'A student times the oscillations of one spring with five different masses and plots T² against m. The gradient of the line is 1.97 s² kg⁻¹. Find the mass that would oscillate on this spring with a period of 1.00 s.',unit:'kg',answer:0.508,
+    hints:['T² = [[4π²|k]] × m, so the gradient of T² against m is [[4π²|k]].','m = [[T²|gradient]].'],
+    working:wk(['gradient = 1.97 s² kg⁻¹','T = 1.00 s','m = ?'],['T² = gradient × m','1.00² = 1.97 × m','m = [[1.00|1.97]]','m = 0.508 kg'])}
+]);
+pairActs('calc',0,1);   // pairs it with the odd generated card left over
+
 /* ================= 7. PICK THE GRAPH (MC: graph options) ================= */
 quickCheck('pickgraph','Pick the graph',[
   {title:IB?'Which shows SHM?':'Force and displacement',q:IB?'Which graph shows how the acceleration a of an object varies with its displacement x when it moves with simple harmonic motion?':'Which graph shows how the resultant force F on an object varies with its displacement x when it moves with simple harmonic motion?',
@@ -516,6 +410,13 @@ quickCheck('ratios','What happens if…',[
       {text:'[[1|4]]',why:'That would make the energy ([[1|4]])² = [[1|16]] as big.'},
       {text:'It stays the same',why:'The energy of an oscillation depends on its amplitude: E is proportional to A².'}],
     explain:'The energy is proportional to A², so A is proportional to √E. Half the energy gives an amplitude √([[1|2]]) = [[1|√2]] ≈ 0.71 times as big.'}
+,
+  {title:'On the Moon',q:'A graph of T² against l is plotted for a simple pendulum on Earth, then again on the Moon, where g is about one sixth of Earth’s. Compared with the graph on Earth, the gradient of the Moon’s graph is:',
+    options:[{text:'about six times as big',correct:true},
+      {text:'about six times as small',why:'The gradient is [[4π²|g]]: a smaller g gives a bigger gradient (each swing takes longer).'},
+      {text:'about √6 times as big',why:'That is how much longer the period is. The graph plots T², so the gradient is six times as big.'},
+      {text:'the same, as the lengths are the same',why:'The gradient [[4π²|g]] depends on g, so it changes on the Moon.'}],
+    explain:'T² = [[4π²|g]] × l, so the gradient is [[4π²|g]]. With g about six times smaller, the gradient is about six times bigger: about 24 s² m⁻¹ instead of about 4.0 s² m⁻¹.'}
 ]);
 
 /* ================= 9. EXPLAIN (MC: definitions and statements) ================= */
@@ -568,4 +469,30 @@ quickCheck('explain','Which statement?',[
       {text:'Its velocity and acceleration are always in the same direction',why:'On the way out from O the object slows down: the acceleration is opposite to the velocity.'},
       {text:'The resultant force on it is greatest when its speed is greatest',why:'The speed is greatest at O, where the resultant force is zero.'}],
     explain:'F = −kx and a = −ω²x: the force and the acceleration always act towards O, and are greatest at maximum displacement, where the object is momentarily at rest.'}
+]);
+quickCheck('explain','Graphs, energy and the method',[
+  {title:'Two features',q:'A graph of acceleration against displacement is plotted for an oscillating object. Two features of the graph show that the motion is simple harmonic. Which two?',
+    options:[{text:'It is a straight line through the origin, and its gradient is negative',correct:true},
+      {text:'It is a straight line, and its gradient is positive',why:'A positive gradient would mean the acceleration is in the same direction as the displacement, away from the equilibrium position. For SHM the line slopes down.'},
+      {text:'It passes through the origin, and the acceleration is constant',why:'The acceleration is not constant: it grows in proportion to the displacement. Only at the origin is it zero.'},
+      {text:'Its gradient is negative, and it cuts the acceleration axis above zero',why:'For SHM the line goes through the origin: the acceleration is zero at the equilibrium position, so a is proportional to x.'}],
+    explain:'A straight line through the origin shows that the acceleration is proportional to the displacement. The negative gradient shows that the acceleration is in the opposite direction to the displacement, towards the equilibrium position.'},
+  {title:'Same direction',q:'An object moves with simple harmonic motion. For what fraction of each period do its velocity and acceleration point the same way?',
+    options:[{text:'Half of the period',correct:true},
+      {text:'None of it',why:'Think about the object moving back towards the equilibrium position: its velocity and acceleration point the same way, and it speeds up.'},
+      {text:'A quarter of the period',why:'It happens on the way in from both ends, so twice in each period, each for a quarter of a period.'},
+      {text:'All of it',why:'On the way out from the equilibrium position the mass slows down, so the acceleration is opposite to the velocity.'}],
+    explain:'The acceleration always points towards the equilibrium position. On the way in (two quarters of each period) the velocity points that way too and the mass speeds up; on the way out it slows down.'},
+  {title:'Equal shares',q:'How many times in each period are the kinetic energy and the potential energy equal?',
+    options:[{text:'Four',correct:true},
+      {text:'Two',why:'The lines cross twice in every half period. Count the crossings over a whole period.'},
+      {text:'One',why:'Count the crossings of the two lines over one whole period.'},
+      {text:'Never: one is always bigger',why:'The lines cross each time the displacement is [[1|√2]] of the amplitude, on either side, going out and coming back.'}],
+    explain:'The energy changes from potential to kinetic and back twice in each period, and the lines cross on every change: four times per period, at x = ±[['+AM+'|√2]].'},
+  {title:'Why T²?',q:'Why plot T² against m, rather than T against m?',
+    options:[{text:'T² = [[4π²|k]] × m, so the graph is a straight line through the origin, with gradient [[4π²|k]]',correct:true},
+      {text:'T against m is a straight line too, but T² gives bigger numbers',why:'T against m is a curve, because T is proportional to √m. Squaring T gives a straight line.'},
+      {text:'To make the uncertainties smaller',why:'Squaring T doubles its percentage uncertainty. The reason is to get a straight line whose gradient gives k.'},
+      {text:'Because k is proportional to T²',why:'For one spring k is constant. Squaring '+TS+' gives T² = [[4π²|k]] × m, which has the form y = mx.'}],
+    explain:'Squaring T = 2π√([[m|k]]) gives T² = [[4π²|k]] × m. Compared with y = mx, a graph of T² against m is a straight line through the origin, and k = [[4π²|gradient]].'}
 ]);
