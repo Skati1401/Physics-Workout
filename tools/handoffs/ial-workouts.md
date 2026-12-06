@@ -25,6 +25,8 @@ The students are much older and would rather do exam questions, so an IAL or IB 
 - **List:** `ial.html` gets a section per unit in unit-number order (`#unit-1`, `#unit-5`; Unit 4 and Core Practicals are there already), as collapsible units like `igcse.html`. Card title "<Topic> Workout", one line saying what students do, spec points in brackets. The first chat in each unit adds the section.
 - **Review:** each page 🔍 in `tools/REVIEW.md`; notes in `tools/PAGE-NOTES.md`.
 
+**Scope and order (Alex, 6 Dec 2026):** IB B.5, C.1 to C.5, E.1 to E.5 and A.5, and IAL Unit 5 only; the IB-only workouts and the redos of old-format pages are items in `TODO.md` section 6. Unit 1 below waits.
+
 The "Content" column below is what each workout must cover (the spec points' ideas and equations), spread across its animation, Calculations and MCQ tabs; it is no longer a list of tabs.
 
 ## Unit 5 (build order: still to teach first, then the IB twins that are still to teach)
