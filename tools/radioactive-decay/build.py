@@ -1,4 +1,5 @@
-"""Build the two radioactive decay workouts from one source (TODO 6d, 1 Dec 2026).
+"""Build the two radioactive decay workouts from one source (TODO 6d, 1 Dec 2026; rebuilt to the IAL/IB format of
+6 Dec 2026: animation tabs with questions, Calculations, Explain, Which Row? and Pick the Graph or Read the Graph).
 
     python3 tools/radioactive-decay/build.py
 
@@ -21,44 +22,46 @@ LEVELS = {
     'ib': {
         'file': 'radioactive-decay.html',
         'title': 'E.3 Radioactive Decay Workout',
-        'store': 'ib-e3-decay-v1',
-        'desc': 'IB Diploma Physics E.3 radioactive decay revision: the penetration and ionizing ability of alpha, beta and gamma radiation, '
-                'decay equations with &beta;&minus;, &beta;+, neutrinos and antineutrinos, random and spontaneous decay, half-life and background count rate '
-                'with integer half-lives, and at HL the decay constant, N = N&#8320;e<sup>&minus;&lambda;t</sup>, A = &lambda;N and T&frac12; = ln 2/&lambda;.',
+        'store': 'ib-e3-decay-v2',
+        'desc': 'IB Diploma Physics E.3 radioactive decay revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
+                'the penetration and ionizing ability of alpha, beta and gamma radiation, decay equations with &beta;&minus;, &beta;+, neutrinos and antineutrinos, '
+                'random and spontaneous decay, half-life and background count rate with integer half-lives, and at HL the decay constant, '
+                'N = N&#8320;e<sup>&minus;&lambda;t</sup>, A = &lambda;N and T&frac12; = ln 2/&lambda;.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ib.html">IB</a>' + SEP + '<a href="ib.html#theme-e">Theme E</a>' + SEP,
         'note': '<span class="head-note">HL = higher level only</span>',
         'tabs': [
-            ('overview', 'Warm Up', 'Warm Up', '<b>E.3</b>', False),
             ('radiation', 'Alpha, Beta, Gamma', 'Alpha, Beta and Gamma', '<b>E.3</b>', False),
             ('equations', 'Decay Equations', 'Decay Equations', '<b>E.3</b>', False),
-            ('random', 'Random Decay', 'Random and Spontaneous', '<b>E.3</b>', False),
-            ('halflife', 'Half-Life', 'Half-Life and Background', '<b>E.3</b>', False),
+            ('random', 'Random Decay', 'Random Decay and Half-Life', '<b>E.3</b>', False),
             ('cp', 'half-life-ib-practical.html', 'Half-Life Practical &rarr;', 'E.3 practical: determining the half-life of a nuclide'),
-            ('law', 'Decay Law', 'The Radioactive Decay Law', HL + '<b>E.3</b>', True),
-            ('exam', 'Exam', 'Exam Questions', '<b>E.3</b>', False),
-            ('sumup', 'Sum Up', 'Sum Up', '<b>E.3</b>', False),
+            ('isotope', 'Which Isotope?', 'Which Isotope?', '<b>E.3</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>E.3</b>', False),
+            ('explain', 'Explain', 'Definitions and Statements', '<b>E.3</b>', False),
+            ('whichrow', 'Which Row?', 'Which Row?', '<b>E.3</b>', False),
+            ('readgraph', 'Read the Graph', 'Read the Graph', '<b>E.3</b>', False),
         ],
     },
     'ial': {
         'file': 'radioactive-decay-ial.html',
         'title': 'Radioactive Decay Workout',
-        'store': 'ial-137-decay-v1',
-        'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 137 to 142): background radiation, the nature, penetration, '
-                'ionising ability and range of alpha, beta and gamma radiation, nuclear equations, the spontaneous and random nature of decay, '
-                'half-life from a graph, and A = &lambda;N, &lambda; = ln 2/t&frac12;, N = N&#8320;e<sup>&minus;&lambda;t</sup> and A = A&#8320;e<sup>&minus;&lambda;t</sup>.',
+        'store': 'ial-137-decay-v2',
+        'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 137 to 142) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
+                'background radiation, the nature, penetration, ionising ability and range of alpha, beta and gamma radiation, nuclear equations, '
+                'the spontaneous and random nature of decay, half-life from a graph, and A = &lambda;N, &lambda; = ln 2/t&frac12;, '
+                'N = N&#8320;e<sup>&minus;&lambda;t</sup>, A = A&#8320;e<sup>&minus;&lambda;t</sup> and the log equations.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-5">Unit 5</a>' + SEP,
         'note': '',
         'tabs': [
-            ('overview', 'Warm Up', 'Warm Up', '<b>137&ndash;139</b><b>141</b><b>142</b>', False),
             ('radiation', 'Alpha, Beta, Gamma', 'Alpha, Beta and Gamma', '<b>138</b>', False),
             ('cp', 'gamma-absorption-practical.html', 'CP15 Practical &rarr;', 'Core practical 15: the absorption of gamma radiation by lead'),
             ('equations', 'Nuclear Equations', 'Nuclear Equations', '<b>139</b>', False),
-            ('random', 'Random Decay', 'Spontaneous and Random', '<b>141</b>', False),
-            ('halflife', 'Half-Life', 'Half-Life and Background', '<b>137</b><b>142</b>', False),
+            ('random', 'Random Decay', 'Random Decay and Half-Life', '<b>141</b><b>142</b>', False),
             ('cp', 'half-life-ial-practical.html', 'Half-Life Practical &rarr;', 'Practical: the half-life of a radioactive isotope from a graph of ln C against t'),
-            ('law', 'Decay Equations', 'The Decay Equations', '<b>142</b>', False),
-            ('exam', 'Exam', 'Exam Questions', '<b>138</b><b>139</b><b>141</b><b>142</b>', False),
-            ('sumup', 'Sum Up', 'Sum Up', '<b>137&ndash;139</b><b>141</b><b>142</b>', False),
+            ('isotope', 'Which Isotope?', 'Which Isotope?', '<b>138</b><b>142</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>137</b><b>142</b>', False),
+            ('explain', 'Explain', 'Definitions and Statements', '<b>137</b><b>141</b>', False),
+            ('whichrow', 'Which Row?', 'Which Row?', '<b>138</b><b>139</b>', False),
+            ('pickgraph', 'Pick the Graph', 'Pick the Graph', '<b>142</b>', False),
         ],
     },
 }
