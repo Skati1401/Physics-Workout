@@ -27,6 +27,10 @@ Before writing any Questions mode, Predict, Calculate or other graded task (a ne
 
 This came from `animations/superposition.html` (TODO 2e): its first question kinds were written from memory, and one of them (draw the string) is a task no paper asks.
 
+## IAL and IB MCQ tabs: the best 3 to 5, one at a time (Alex, 6 Dec 2026)
+
+Each of an IAL or IB workout's three multiple-choice tabs ("Explain MCQs", "Which Row? MCQs", "Pick the Graph MCQs" and so on) is **one** `quickCheck` card holding only the **best 3 to 5 questions**, never several cards. Best means: the question kinds the index counts most often for that topic first, then the ones that test a different idea (no two questions on the same point), with distractors from real misconceptions. Where the levels differ, give each level its own 3 to 5 (`IB?[…]:[…]`); HL questions carry the HL badge. When a moved or new question would make a sixth, drop the weakest instead. The `quickCheck` in `tools/shm/page.html` (the model) shows one question at a time with "Question n of N", numbered buttons that tick when answered, and Previous / Next; it warns in the console above 5. Questions not showing get `.qc-off`, never `hidden`, so they still count towards the tab's tick. Removing or reordering questions changes the saved-answer keys, so bump the page's `STORE_KEY`.
+
 ## Start from the working code, not from this description
 
 The labs below are the reference implementation. Before writing a new lab, read the one closest to the new topic with the Artifact tool (`action: "read"`) and copy its `<style>` block, helpers and factories into the new page, then change only the data and the panels. Rewriting the engine from this prose wastes time and reintroduces bugs these labs already fixed.

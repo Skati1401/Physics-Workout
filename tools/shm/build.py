@@ -21,7 +21,7 @@ LEVELS = {
     'ib': {
         'file': 'simple-harmonic-motion.html',
         'title': 'C.1 Simple Harmonic Motion Workout',
-        'store': 'ib-c1-shm-v3',
+        'store': 'ib-c1-shm-v4',
         'desc': 'IB Diploma Physics C.1 revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: the conditions for simple harmonic motion and a = &minus;&omega;&sup2;x, '
                 'displacement, velocity and acceleration graphs, T = 1/f = 2&pi;/&omega;, the mass&ndash;spring system and the simple pendulum, '
                 'and the energy changes in a cycle, with x = x&#8320; sin(&omega;t + &phi;), v = &plusmn;&omega;&radic;(x&#8320;&sup2; &minus; x&sup2;) and E&#8340; = &frac12;m&omega;&sup2;x&#8320;&sup2; at HL.',
@@ -42,7 +42,7 @@ LEVELS = {
     'ial': {
         'file': 'simple-harmonic-motion-ial.html',
         'title': 'Simple Harmonic Motion Workout',
-        'store': 'ial-143-shm-v3',
+        'store': 'ial-143-shm-v4',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 143 to 147 and 150) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: the condition F = &minus;kx for simple harmonic motion, '
                 'displacement, velocity and acceleration graphs and their gradients, a = &minus;&omega;&sup2;x, x = A cos &omega;t, v = &minus;A&omega; sin &omega;t and &omega; = 2&pi;f, '
                 'T = 2&pi;&radic;(m/k) and T = 2&pi;&radic;(l/g), and energy in an undamped oscillator.',

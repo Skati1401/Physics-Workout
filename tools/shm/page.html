@@ -37,7 +37,7 @@
 @keyframes donepulse{40%{transform:scale(1.12)}}
 .act-title b.ta{font:500 11px var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap;vertical-align:2px}
 /* quick check: a tab's short multiple-choice questions in one card (review, 4 Nov 2026) */
-.qc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.qc-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}.qc-count{margin:0;font:500 13px var(--f-mono);color:var(--ink-soft)}.qc-dots{display:flex;flex-wrap:wrap;gap:6px}.qc-dot{min-width:30px;height:30px;padding:0 6px;border:1px solid var(--panel-border);border-radius:15px;background:var(--panel-2);color:var(--ink);font:500 13px var(--f-mono);cursor:pointer}.qc-dot[aria-current="step"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.qc-dot.is-done{background:var(--good-soft);border-color:var(--good);color:var(--good)}.qc-dot.is-done::after{content:" \2713"}.qc-off{display:none!important}.qc-steps{margin-top:10px}@media (prefers-reduced-motion:no-preference){.qc-in{animation:qcIn .25s ease-out}}@keyframes qcIn{from{opacity:0}to{opacity:1}}
 .qc-item{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel-2)}
 .qc-n{margin:0;font:500 12px var(--f-mono);color:var(--ink-soft)}
 .qc-ctx{margin:0;color:var(--ink-soft)}
@@ -589,18 +589,52 @@ function act(panel,kind,title,intro){
   $('#panel-'+panel+' .acts').appendChild(a);
   return body;
 }
-/* ================= quick check: a tab's short multiple-choice questions in one card =================
-   Review (4 Nov 2026): one card per tab instead of a row of single Predicts. Each question is a createPredict
-   (the same feedback, Try again and saved answers); ctx is the one-line set-up that used to be the Predict's intro. */
+/* ================= quick check: a tab's multiple-choice questions, one at a time =================
+   Review (4 Nov 2026): one card per tab. Alex, 6 Dec 2026: only the best 3 to 5 questions per MCQ tab, and only one
+   shows at a time, with "Question n of N", numbered buttons (ticked once answered) and Previous / Next, so the student
+   works through them in turn. Each question is a createPredict (the same feedback, Try again and saved answers); ctx is
+   its one-line set-up. Questions not showing get .qc-off (display:none), never the hidden attribute, so they still
+   count towards the tab's tick (shown() skips anything hidden). */
 function quickCheck(panel,title,qs){
-  const body=act(panel,'Quick check',title,'Answer each question. A wrong first answer tells you why, then you try again.');
-  const grid=mk('div','qc-grid');body.appendChild(grid);
+  if(qs.length>5)console.warn('quickCheck '+panel+': '+qs.length+' questions; pick the best 3 to 5');
+  const n=qs.length;
+  const body=act(panel,'Quick check',title,n+' questions, one at a time. A wrong first answer tells you why, then you try again.');
+  const nav=mk('div','qc-nav');body.appendChild(nav);
+  const count=mk('p','qc-count');count.setAttribute('aria-live','polite');nav.appendChild(count);
+  const dots=mk('div','qc-dots');dots.setAttribute('role','group');dots.setAttribute('aria-label','Questions');nav.appendChild(dots);
+  const boxes=[],gs=[];let cur=0;
   qs.forEach((q,i)=>{
-    const box=mk('div','qc-item');grid.appendChild(box);
-    box.appendChild(mk('p','qc-n',(i+1)+' of '+qs.length+(q.title?' · '+FR(q.title):'')));
+    const box=mk('div','qc-item');body.appendChild(box);boxes.push(box);
+    if(q.title)box.appendChild(mk('p','qc-n',FR(q.title)));
     if(q.ctx)box.appendChild(mk('p','qc-ctx',FR(q.ctx)));
-    createPredict(Object.assign({},q,{host:box}));
+    gs.push(createPredict(Object.assign({},q,{host:box})));
+    const d=mk('button','qc-dot',String(i+1));d.type='button';d.addEventListener('click',()=>go(i,true));dots.appendChild(d);
   });
+  const steps=mk('div','bar qc-steps');body.appendChild(steps);
+  const prev=mk('button','btn','&larr; Previous');prev.type='button';prev.addEventListener('click',()=>go(cur-1,true));
+  const next=mk('button','btn','Next &rarr;');next.type='button';next.addEventListener('click',()=>go(cur+1,true));
+  steps.appendChild(prev);steps.appendChild(next);
+  const done=i=>{try{return gs[i].isDone();}catch(e){return false;}};
+  function update(){
+    count.textContent='Question '+(cur+1)+' of '+n;
+    $$('.qc-dot',dots).forEach((d,i)=>{
+      const k=done(i);d.classList.toggle('is-done',k);
+      d.setAttribute('aria-current',i===cur?'step':'false');
+      d.setAttribute('aria-label','Question '+(i+1)+(k?', answered':''));
+    });
+    prev.disabled=cur===0;next.disabled=cur===n-1;
+    next.classList.toggle('primary',done(cur)&&cur<n-1);
+  }
+  function go(i,focus){
+    cur=Math.max(0,Math.min(n-1,i));
+    boxes.forEach((b,j)=>b.classList.toggle('qc-off',j!==cur));
+    update();
+    if(focus){const b=boxes[cur];b.classList.remove('qc-in');void b.offsetWidth;b.classList.add('qc-in');}
+  }
+  body.addEventListener('click',e=>{if(e.target.closest('.qc-item'))setTimeout(update,0);});
+  go(0,false);
+  // after saved answers are restored: open on the first question not yet answered
+  setTimeout(()=>{let f=gs.findIndex((g,i)=>!done(i));go(f<0?0:f,false);},0);
 }
 function bar(parent,buttons){
   const b=mk('div','bar');

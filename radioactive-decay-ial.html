@@ -38,7 +38,7 @@
 @keyframes donepulse{40%{transform:scale(1.12)}}
 .act-title b.ta{font:500 11px var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap;vertical-align:2px}
 /* quick check: a tab's short multiple-choice questions in one card (review, 4 Nov 2026) */
-.qc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.qc-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}.qc-count{margin:0;font:500 13px var(--f-mono);color:var(--ink-soft)}.qc-dots{display:flex;flex-wrap:wrap;gap:6px}.qc-dot{min-width:30px;height:30px;padding:0 6px;border:1px solid var(--panel-border);border-radius:15px;background:var(--panel-2);color:var(--ink);font:500 13px var(--f-mono);cursor:pointer}.qc-dot[aria-current="step"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.qc-dot.is-done{background:var(--good-soft);border-color:var(--good);color:var(--good)}.qc-dot.is-done::after{content:" \2713"}.qc-off{display:none!important}.qc-steps{margin-top:10px}@media (prefers-reduced-motion:no-preference){.qc-in{animation:qcIn .25s ease-out}}@keyframes qcIn{from{opacity:0}to{opacity:1}}
 .qc-item{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel-2)}
 .qc-n{margin:0;font:500 12px var(--f-mono);color:var(--ink-soft)}
 .qc-ctx{margin:0;color:var(--ink-soft)}
@@ -659,7 +659,7 @@ const numClose=(v,a)=>Math.abs(v-a)<=(a===0?0.05:Math.abs(a)*0.02);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const raf=f=>requestAnimationFrame(f);
 
-const STORE_KEY='ial-137-decay-v3';
+const STORE_KEY='ial-137-decay-v4';
 const TAB_IDS=['radiation','equations','random','isotope','calc','explain','whichrow','pickgraph'];
 let activeTab=TAB_IDS[0];
 const reflowers=[];
@@ -674,18 +674,52 @@ function act(panel,kind,title,intro){
   $('#panel-'+panel+' .acts').appendChild(a);
   return body;
 }
-/* ================= quick check: a tab's short multiple-choice questions in one card =================
-   Review (4 Nov 2026): one card per tab instead of a row of single Predicts. Each question is a createPredict
-   (the same feedback, Try again and saved answers); ctx is the one-line set-up that used to be the Predict's intro. */
+/* ================= quick check: a tab's multiple-choice questions, one at a time =================
+   Review (4 Nov 2026): one card per tab. Alex, 6 Dec 2026: only the best 3 to 5 questions per MCQ tab, and only one
+   shows at a time, with "Question n of N", numbered buttons (ticked once answered) and Previous / Next, so the student
+   works through them in turn. Each question is a createPredict (the same feedback, Try again and saved answers); ctx is
+   its one-line set-up. Questions not showing get .qc-off (display:none), never the hidden attribute, so they still
+   count towards the tab's tick (shown() skips anything hidden). */
 function quickCheck(panel,title,qs){
-  const body=act(panel,'Quick check',title,'Answer each question. A wrong first answer tells you why, then you try again.');
-  const grid=mk('div','qc-grid');body.appendChild(grid);
+  if(qs.length>5)console.warn('quickCheck '+panel+': '+qs.length+' questions; pick the best 3 to 5');
+  const n=qs.length;
+  const body=act(panel,'Quick check',title,n+' questions, one at a time. A wrong first answer tells you why, then you try again.');
+  const nav=mk('div','qc-nav');body.appendChild(nav);
+  const count=mk('p','qc-count');count.setAttribute('aria-live','polite');nav.appendChild(count);
+  const dots=mk('div','qc-dots');dots.setAttribute('role','group');dots.setAttribute('aria-label','Questions');nav.appendChild(dots);
+  const boxes=[],gs=[];let cur=0;
   qs.forEach((q,i)=>{
-    const box=mk('div','qc-item');grid.appendChild(box);
-    box.appendChild(mk('p','qc-n',(i+1)+' of '+qs.length+(q.title?' · '+FR(q.title):'')));
+    const box=mk('div','qc-item');body.appendChild(box);boxes.push(box);
+    if(q.title)box.appendChild(mk('p','qc-n',FR(q.title)));
     if(q.ctx)box.appendChild(mk('p','qc-ctx',FR(q.ctx)));
-    createPredict(Object.assign({},q,{host:box}));
+    gs.push(createPredict(Object.assign({},q,{host:box})));
+    const d=mk('button','qc-dot',String(i+1));d.type='button';d.addEventListener('click',()=>go(i,true));dots.appendChild(d);
   });
+  const steps=mk('div','bar qc-steps');body.appendChild(steps);
+  const prev=mk('button','btn','&larr; Previous');prev.type='button';prev.addEventListener('click',()=>go(cur-1,true));
+  const next=mk('button','btn','Next &rarr;');next.type='button';next.addEventListener('click',()=>go(cur+1,true));
+  steps.appendChild(prev);steps.appendChild(next);
+  const done=i=>{try{return gs[i].isDone();}catch(e){return false;}};
+  function update(){
+    count.textContent='Question '+(cur+1)+' of '+n;
+    $$('.qc-dot',dots).forEach((d,i)=>{
+      const k=done(i);d.classList.toggle('is-done',k);
+      d.setAttribute('aria-current',i===cur?'step':'false');
+      d.setAttribute('aria-label','Question '+(i+1)+(k?', answered':''));
+    });
+    prev.disabled=cur===0;next.disabled=cur===n-1;
+    next.classList.toggle('primary',done(cur)&&cur<n-1);
+  }
+  function go(i,focus){
+    cur=Math.max(0,Math.min(n-1,i));
+    boxes.forEach((b,j)=>b.classList.toggle('qc-off',j!==cur));
+    update();
+    if(focus){const b=boxes[cur];b.classList.remove('qc-in');void b.offsetWidth;b.classList.add('qc-in');}
+  }
+  body.addEventListener('click',e=>{if(e.target.closest('.qc-item'))setTimeout(update,0);});
+  go(0,false);
+  // after saved answers are restored: open on the first question not yet answered
+  setTimeout(()=>{let f=gs.findIndex((g,i)=>!done(i));go(f<0?0:f,false);},0);
 }
 function bar(parent,buttons){
   const b=mk('div','bar');
@@ -2082,7 +2116,41 @@ const hlFig=lineGraph({xMin:0,xMax:300,yMin:0,yMax:200,W:520,H:330,points:hlPts,
 }
 
 /* ================= 6. EXPLAIN (MC: definitions and statements) ================= */
-quickCheck('explain','Which statement?',[
+// The best five, one at a time (Alex, 6 Dec 2026): the most-asked kinds in the indexes (random, spontaneous and
+// background statements; what changes the activity; identify the radiation from absorbers; an isotope after a decay chain; λ).
+quickCheck('explain','Which statement?',IB?[
+  {title:'Random',q:'Which statement describes the random nature of radioactive decay?',
+    options:[{text:'It is not possible to predict which nucleus in a sample will decay next',correct:true},
+      {text:'The decay of a nucleus cannot be affected by external factors such as temperature',why:'True, but that is what spontaneous means.'},
+      {text:'A nucleus that has existed for a long time is more likely to decay next',why:'Not true: the probability of decay of a nucleus in a given time is fixed. It does not depend on how long the nucleus has existed.'},
+      {text:'All the nuclei in a sample decay at the end of two half-lives',why:'Not true: half of those left decay in each half-life, on average, and we cannot say when any one nucleus will decay.'}],
+    explain:'Random: we cannot predict which nucleus will decay next, or when a particular nucleus will decay. Each nucleus has a constant probability of decaying per unit time.'},
+  {title:'Less active',q:'Which change would decrease the activity of a sample of a radioactive nuclide?',
+    options:[{text:'Using a sample of smaller mass',correct:true},
+      {text:'Keeping the sample in a closed lead box',why:'The lead absorbs the radiation, but the nuclei still decay at the same rate. Activity is the number of nuclei that decay per second.'},
+      {text:'Cooling the sample to a very low temperature',why:'Decay is spontaneous: temperature does not affect it.'},
+      {text:'Combining the nuclide with oxygen in a chemical compound',why:'Chemical reactions involve the electrons, not the nucleus. Decay is spontaneous.'}],
+    explain:'The activity is the number of decays per second. Fewer nuclei means fewer decays per second'+(IB?'.':': A = λN.')+' Temperature, pressure, chemical changes and shielding make no difference.'},
+  {title:'Absorbers',ctx:'A GM tube is placed 3 cm from a source. The count rates below have had the background count rate subtracted.'+dataTable([['Absorber','none','paper','3 mm aluminium','2 cm lead'],['Count rate / s⁻¹','152','151','64','9']]),
+    q:'Which radiations does the source emit?',
+    options:[{text:'Beta and gamma',correct:true},
+      {text:'Alpha and gamma',why:'Paper makes almost no difference, so there is no alpha. Alpha would be stopped by the paper and the count would drop.'},
+      {text:'Beta only',why:'Beta is stopped by 3 mm of aluminium, so with beta alone the count would fall to (about) zero there. Something still gets through: gamma.'},
+      {text:'Alpha, beta and gamma',why:'If there were alpha, the paper would reduce the count rate. 152 to 151 is no real change.'}],
+    explain:'No change with paper, so there can’t be any alpha. The count falls with aluminium, which stops beta, so there is beta. Some still passes through the aluminium and is only reduced by the lead, so there is gamma too.'},
+  {title:'Back to the same element',q:'A nucleus gives out three particles, one after another. Which sequence leaves an isotope of the original element?',
+    options:[{text:'α, then β⁻, then β⁻',correct:true},
+      {text:'α, then α, then β⁻',why:'Two alpha particles take away 4 protons; one β⁻ adds back only 1.'},
+      {text:'β⁻, then β⁻, then γ',why:'Each β⁻ adds a proton and γ changes neither number, so the proton number ends 2 higher: a different element.'},
+      {text:'α, then γ, then β⁻',why:'The alpha takes away 2 protons and the β⁻ adds back 1, so the proton number ends 1 lower.'}],
+    explain:'An alpha particle takes away 2 protons (and 2 neutrons); each β⁻ turns a neutron into a proton. 2 − 1 − 1 = 0: the same proton number, so the same element, with a mass number 4 lower. An isotope.'},
+  {title:HLB+' Meaning of λ',q:'What does the decay constant λ of a nuclide represent?',
+    options:[{text:'The probability of decay of a nucleus per unit time',correct:true},
+      {text:'The time for half the nuclei to decay',why:'That is the half-life, '+TH+' = [[ln 2|λ]].'},
+      {text:'The number of nuclei that decay per second',why:'That is the activity, A = λN.'},
+      {text:'The fraction of the nuclei left after one second',why:'λ is (approximately, for small λt) the fraction that decays in one second, not the fraction left.'}],
+    explain:'λ is the probability of decay of a nucleus per unit time (the fraction of the nuclei that decay per second, when λt is small). Its unit is s⁻¹.'}
+]:[
   {title:'Random',q:'Which statement describes the random nature of radioactive decay?',
     options:[{text:'It is not possible to predict which nucleus in a sample will decay next',correct:true},
       {text:'The decay of a nucleus cannot be affected by external factors such as temperature',why:'True, but that is what spontaneous means.'},
@@ -2095,46 +2163,12 @@ quickCheck('explain','Which statement?',[
       {text:'Nuclei decay one at a time, at regular intervals',why:'Not true: the decays happen at random times, so the count in a fixed time varies.'},
       {text:'A nucleus decays when it is struck by a particle from outside',why:'Spontaneous means the decay happens with no outside cause: nothing outside the nucleus starts it.'}],
     explain:'Spontaneous: the decay is not affected by external factors such as temperature, pressure or chemical reactions.'},
-  {title:'Less active',q:'Which change would decrease the activity of a sample of a radioactive nuclide?',
-    options:[{text:'Using a sample of smaller mass',correct:true},
-      {text:'Keeping the sample in a closed lead box',why:'The lead absorbs the radiation, but the nuclei still decay at the same rate. Activity is the number of nuclei that decay per second.'},
-      {text:'Cooling the sample to a very low temperature',why:'Decay is spontaneous: temperature does not affect it.'},
-      {text:'Combining the nuclide with oxygen in a chemical compound',why:'Chemical reactions involve the electrons, not the nucleus. Decay is spontaneous.'}],
-    explain:'The activity is the number of decays per second. Fewer nuclei means fewer decays per second'+(IB?'.':': A = λN.')+' Temperature, pressure, chemical changes and shielding make no difference.'},
   {title:'A better background',q:'Ines wants a more accurate value for the background count rate in her laboratory. What should she do?',
     options:[{text:'Remove the source and count for a longer time',correct:true},
       {text:'Count for 10 s with the source in place and subtract it',why:'With the source in place, the count is not background. Background is measured with the source removed (or in its lead box).'},
       {text:'Move the GM tube closer to where the source will be',why:'The distance from the source does not matter: the source is not there. A longer count gives a more accurate mean.'},
       {text:'Put a sheet of paper over the GM tube',why:'Paper would stop any alpha in the background and make the count too low. Count for longer instead.'}],
     explain:'Radioactive decay is random, so a short count varies a lot. Counting for longer (or repeating and taking a mean) with the source removed gives a more accurate background count rate.'},
-  {title:'Not correct',q:'Which statement about radioactive decay is <b>not</b> correct?',
-    options:[{text:'If the half-life is known, we can predict which nucleus will decay next',correct:true},
-      {text:'Each nucleus has a constant probability of decaying per unit time',why:'This is correct: it is what random means for a single nucleus.'},
-      {text:'Heating the sample does not change its rate of decay',why:'This is correct: decay is spontaneous.'},
-      {text:'On average, half of the nuclei present decay in each half-life',why:'This is correct: that is what half-life means.'}],
-    explain:'A known half-life tells us the fraction of a large sample that decays in a given time. It cannot tell us which nucleus will decay next: decay is random.'},
-  IB?{title:HLB+' Meaning of λ',q:'What does the decay constant λ of a nuclide represent?',
-    options:[{text:'The probability of decay of a nucleus per unit time',correct:true},
-      {text:'The time for half the nuclei to decay',why:'That is the half-life, '+TH+' = [[ln 2|λ]].'},
-      {text:'The number of nuclei that decay per second',why:'That is the activity, A = λN.'},
-      {text:'The fraction of the nuclei left after one second',why:'λ is (approximately, for small λt) the fraction that decays in one second, not the fraction left.'}],
-    explain:'λ is the probability of decay of a nucleus per unit time (the fraction of the nuclei that decay per second, when λt is small). Its unit is s⁻¹.'}
-  :{title:'Not background',q:'Which of these does not contribute to the background radiation counted by a GM tube?',
-    options:[{text:'Microwaves from mobile phones',correct:true},
-      {text:'Radon gas from the ground',why:'Radon gas, from rocks and soil, is the largest natural source of background radiation.'},
-      {text:'Cosmic rays',why:'Cosmic rays from space, and the particles they produce in the atmosphere, are part of the background.'},
-      {text:'Food and drink',why:'Food contains radioactive isotopes such as potassium-40, so it is part of the background.'}],
-    explain:'Background radiation is the ionising radiation that is always present: radon, rocks, cosmic rays, food and medical sources. Microwaves are not nuclear radiation and are not ionising.'}
-]);
-
-// Moved from under the frames (Alex, 6 Dec 2026: no questions under the animations)
-quickCheck('explain','Alpha, beta and gamma',[
-  {title:'Behind the lead',q:'A film badge has windows of thin plastic, aluminium and lead. It is exposed to a source that emits alpha and gamma radiation. Why does the darkened patch behind the lead show that gamma is there?',
-    options:[{text:'Only gamma passes through the lead: its intensity is reduced by the lead, not stopped',correct:true},
-      {text:'Gamma is stopped by the lead, so that patch stays clear',why:'The patch behind the lead does darken, though less than the others: lead only partly absorbs gamma.'},
-      {text:'The alpha particles are slowed down by the lead and darken it',why:'Alpha is stopped by the thin plastic. Nothing but gamma gets as far as the film behind the lead.'},
-      {text:'Gamma is the most strongly '+IZ+' radiation',why:'Gamma is the most weakly '+IZ+'. It reaches the film behind the lead because it is the most penetrating.'}],
-    explain:'Alpha is stopped by the thin plastic and beta by the aluminium. Gamma is the most penetrating: lead reduces its intensity but does not stop it, so a darkened lead patch means gamma.'},
   {title:'Absorbers',ctx:'A GM tube is placed 3 cm from a source. The count rates below have had the background count rate subtracted.'+dataTable([['Absorber','none','paper','3 mm aluminium','2 cm lead'],['Count rate / s⁻¹','152','151','64','9']]),
     q:'Which radiations does the source emit?',
     options:[{text:'Beta and gamma',correct:true},
@@ -2142,69 +2176,16 @@ quickCheck('explain','Alpha, beta and gamma',[
       {text:'Beta only',why:'Beta is stopped by 3 mm of aluminium, so with beta alone the count would fall to (about) zero there. Something still gets through: gamma.'},
       {text:'Alpha, beta and gamma',why:'If there were alpha, the paper would reduce the count rate. 152 to 151 is no real change.'}],
     explain:'No change with paper, so there can’t be any alpha. The count falls with aluminium, which stops beta, so there is beta. Some still passes through the aluminium and is only reduced by the lead, so there is gamma too.'},
-  {title:'Inside the body',q:'Why is an alpha source virtually harmless outside the body but very dangerous if it is swallowed?',
-    options:[{text:'Alpha is strongly '+IZ+' but has a short range: outside, it is absorbed by the air and the dead outer layer of skin',correct:true},
-      {text:'Alpha particles only decay once they are inside the body',why:'The source emits alpha wherever it is. What changes is whether the alpha reaches living cells.'},
-      {text:'Alpha is very penetrating, so it passes straight through the body from outside',why:'Alpha is the least penetrating: it does not even get through thin plastic.'},
-      {text:'Alpha is weakly '+IZ+', so it does damage only when it is close',why:'Alpha is the most strongly '+IZ+'. That is why it is so dangerous when it is next to living cells.'}],
-    explain:'Alpha is very strongly '+IZ+', so it does a lot of damage to the cells it reaches. Outside the body it travels only a few centimetres in air and is stopped by the skin; inside, it is right next to living cells.'}
-]);
-quickCheck('explain',IB?'Decay equations':'Nuclear equations',IB?[
-  {title:'Back to the same element',q:'A nucleus gives out three particles, one after another. Which sequence leaves an isotope of the original element?',
-    options:[{text:'α, then β⁻, then β⁻',correct:true},
-      {text:'α, then α, then β⁻',why:'Two alpha particles take away 4 protons; one β⁻ adds back only 1.'},
-      {text:'β⁻, then β⁻, then γ',why:'Each β⁻ adds a proton and γ changes neither number, so the proton number ends 2 higher: a different element.'},
-      {text:'α, then γ, then β⁻',why:'The alpha takes away 2 protons and the β⁻ adds back 1, so the proton number ends 1 lower.'}],
-    explain:'An alpha particle takes away 2 protons (and 2 neutrons); each β⁻ turns a neutron into a proton. 2 − 1 − 1 = 0: the same proton number, so the same element, with a mass number 4 lower. An isotope.'},
-  {title:'Inside the nucleus',q:'What happens inside the nucleus in β⁺ decay?',
-    options:[{text:'A proton changes into a neutron, and a positron and a neutrino are emitted',correct:true},
-      {text:'A neutron changes into a proton, and a positron and a neutrino are emitted',why:'That would increase the proton number by 1, so charge would not be conserved with a positive particle emitted. The proton number goes down by 1.'},
-      {text:'A proton changes into a neutron, and a positron and an antineutrino are emitted',why:'β⁺ decay comes with a neutrino ν. The antineutrino '+NUB+' comes with β⁻ decay.'},
-      {text:'An electron in the atom changes into a positron',why:'The positron comes from the nucleus: p → n + e⁺ + ν.'}],
-    explain:'p → n + e⁺ + ν. The proton number falls by 1 and the nucleon number stays the same, so the neutron number goes up by 1.'}
-]:[
-  {title:'Back to the same element',q:'A nucleus gives out three particles, one after another. Which sequence leaves an isotope of the original element?',
-    options:[{text:'α, then β⁻, then β⁻',correct:true},
-      {text:'α, then α, then β⁻',why:'Two alpha particles take away 4 protons; one β⁻ adds back only 1.'},
-      {text:'β⁻, then β⁻, then γ',why:'Each β⁻ adds a proton and γ changes neither number, so the proton number ends 2 higher.'},
-      {text:'α, then γ, then β⁻',why:'The alpha takes away 2 protons and the β⁻ adds back 1, so the proton number ends 1 lower.'}],
-    explain:'An alpha particle takes away 2 protons; each β⁻ turns a neutron into a proton. 2 − 1 − 1 = 0: the same proton number, so the same element, with a nucleon number 4 lower.'},
-  {title:'Inside the nucleus',q:'What happens inside the nucleus in β⁺ decay?',
-    options:[{text:'A proton changes into a neutron, and a positron and a neutrino are emitted',correct:true},
-      {text:'A neutron changes into a proton, and a positron and a neutrino are emitted',why:'Charge would not be conserved: the proton number would go up while a positive particle was emitted. The proton number goes down by 1.'},
-      {text:'A proton changes into a neutron, and a positron and an antineutrino are emitted',why:'β⁺ decay comes with a neutrino ν. The antineutrino '+NUB+' comes with β⁻ decay.'},
-      {text:'An electron in the atom changes into a positron',why:'The positron comes from the nucleus: p → n + β⁺ + ν.'}],
-    explain:'p → n + β⁺ + ν. The proton number falls by 1 and the nucleon number stays the same, so the neutron number goes up by 1.'},
-  {title:'Too many neutrons',q:'Tritium, hydrogen-3, has 1 proton and 2 neutrons. Why does it decay by β⁻ emission and not by β⁺ emission?',
-    options:[{text:'It has too many neutrons: β⁻ turns a neutron into a proton',correct:true},
-      {text:'It has too many protons: β⁻ turns a proton into a neutron',why:'β⁻ decay turns a neutron into a proton. Tritium has more neutrons than protons.'},
-      {text:'β⁺ emission would need an electron from outside the nucleus',why:'β⁺ decay turns a proton into a neutron. For tritium that would leave 0 protons and 3 neutrons, even less stable.'},
-      {text:'Light nuclei can only emit beta-minus particles',why:'Light nuclei with too many protons, such as carbon-11, emit β⁺.'}],
-    explain:'Tritium has more neutrons than protons: on a chart of neutron number against proton number it lies above the band of stability. β⁻ decay changes a neutron into a proton (n → p + β⁻ + '+NUB+'), making helium-3. β⁺ decay would change its only proton into a neutron.'}
-]);
-quickCheck('explain','Random decay',[
-  {title:'A known half-life',q:'The half-life of a radioactive isotope is known. Which of these can be predicted?',
-    options:[{text:'The fraction of a large sample that will decay in the next second',correct:true},
-      {text:'Which nucleus will decay next',why:'That is exactly what random means we cannot know: nothing tells you which nucleus goes next.'},
-      {text:'When a particular nucleus will decay',why:'Decay is random: we cannot know when an individual nucleus will decay, only its probability of decaying.'},
-      {text:'The exact number of nuclei that will decay in the next second',why:'Count the decays twice and the numbers differ: the count varies at random about an average. We can predict the fraction on average, not the exact number.'}],
-    explain:'Decay is random, so we cannot say which nucleus will decay or when. But every nucleus has the same fixed probability of decaying in a given time, so for a large number of nuclei the fraction that decays each second is predictable.'},
-  {title:'Repeat the count',q:'Anna counts the decays from a source for 1 minute, three times, and takes the mean. Why does she repeat the count?',
-    options:[{text:'Radioactive decay is random, so the count in a fixed time varies',correct:true},
-      {text:'To take away the background count',why:'Background is dealt with by measuring it separately and subtracting it. Repeating is because the counts vary at random.'},
-      {text:'Because the activity falls during the minute',why:'For a long-lived source the activity is almost constant over a few minutes. The counts still vary, because decay is random.'},
-      {text:'Because the GM tube needs to warm up',why:'Decay is random, so the count for a fixed time varies; repeating lets her calculate a mean.'}],
-    explain:'Radioactive decay is a random process, so the count for a fixed period varies. Repeating it lets her calculate a mean value. (Counting for longer helps in the same way.)'},
-  {title:'Survivors',q:'A nucleus of a radioactive isotope has not decayed during one half-life. What is the probability that it decays during the next half-life?',
-    options:[{text:'[[1|2]]',correct:true},
-      {text:'1: it is overdue',why:'A nucleus does not age. Its chance of decaying in a given time is the same however long it has survived.'},
-      {text:'[[1|4]]',why:'[[1|4]] is the chance that a nucleus decays during the second half-life, judged from the start. This one has already survived the first.'},
-      {text:'0: it is one of the stable ones',why:'All the nuclei of the isotope are the same. Surviving tells us nothing about the future.'}],
-    explain:'The probability of decay in a given time is fixed and does not depend on how long the nucleus has already existed. In any half-life, a nucleus has a [[1|2]] chance of decaying, so about half the survivors go in the next half-life.'}
+  {title:'Less active',q:'Which change would decrease the activity of a sample of a radioactive nuclide?',
+    options:[{text:'Using a sample of smaller mass',correct:true},
+      {text:'Keeping the sample in a closed lead box',why:'The lead absorbs the radiation, but the nuclei still decay at the same rate. Activity is the number of nuclei that decay per second.'},
+      {text:'Cooling the sample to a very low temperature',why:'Decay is spontaneous: temperature does not affect it.'},
+      {text:'Combining the nuclide with oxygen in a chemical compound',why:'Chemical reactions involve the electrons, not the nucleus. Decay is spontaneous.'}],
+    explain:'The activity is the number of decays per second. Fewer nuclei means fewer decays per second'+(IB?'.':': A = λN.')+' Temperature, pressure, chemical changes and shielding make no difference.'}
 ]);
 
 /* ================= 7. WHICH ROW? (MC: two properties in a table) ================= */
-quickCheck('whichrow','Which row is correct?',[
+quickCheck('whichrow','Which row is correct?',IB?[
   rowQ({title:'Gamma',q:'Which row describes gamma radiation, compared with alpha and beta?',cols:[IB?'Ionizing ability':'Ionising ability','Penetrating ability'],
     rows:[{c:['lowest','greatest'],ok:true},
       {c:['greatest','greatest'],why:'Gamma is the most penetrating, but it is the most weakly '+IZ+': a photon has no charge, so it '+IZV+' few atoms along its path.'},
@@ -2228,13 +2209,32 @@ quickCheck('whichrow','Which row is correct?',[
       {c:['double','double'],why:'The half-life is a property of the nuclide. It does not depend on how much of it there is.'},
       {c:['the same','the same'],why:'Q has twice as many nuclei, so twice as many decay each second.'},
       {c:['half','double'],why:'The half-life does not depend on the mass: both samples halve in the same time.'}],
-    explain:'Every nucleus has the same probability of decaying per second, so twice as many nuclei give twice the activity'+(IB?'':' (A = λN)')+'. The half-life is the same for any amount of the nuclide.'}),
+    explain:'Every nucleus has the same probability of decaying per second, so twice as many nuclei give twice the activity'+(IB?'':' (A = λN)')+'. The half-life is the same for any amount of the nuclide.'})
+]:[
+  rowQ({title:'Gamma',q:'Which row describes gamma radiation, compared with alpha and beta?',cols:[IB?'Ionizing ability':'Ionising ability','Penetrating ability'],
+    rows:[{c:['lowest','greatest'],ok:true},
+      {c:['greatest','greatest'],why:'Gamma is the most penetrating, but it is the most weakly '+IZ+': a photon has no charge, so it '+IZV+' few atoms along its path.'},
+      {c:['lowest','lowest'],why:'Gamma is the most weakly '+IZ+', but it is the most penetrating: it is only reduced by several centimetres of lead.'},
+      {c:['greatest','lowest'],why:'That row describes alpha.'}],
+    explain:'Gamma is the most weakly '+IZ+' and the most penetrating. The two go together: radiation that '+IZV+' few atoms loses its energy slowly, so it travels further through a material.'}),
   rowQ({title:'Range in air',q:'An alpha particle and a beta particle have the same kinetic energy. Which row compares the beta particle with the alpha particle in air?',cols:['Ion pairs per cm','Range'],
     rows:[{c:['fewer','longer'],ok:true},
       {c:['more','longer'],why:'The alpha particle '+IZV+' far more strongly: it has twice the charge and moves more slowly.'},
       {c:['fewer','shorter'],why:'Fewer ion pairs per cm means less energy lost per cm, so the beta particle goes further.'},
       {c:['more','shorter'],why:'That row describes the alpha particle compared with the beta particle.'}],
-    explain:'Each ionisation takes some energy. The alpha particle '+IZV+' many more molecules per centimetre and gives up its energy in a few centimetres. The beta particle produces fewer ion pairs per centimetre, so it travels further.'})
+    explain:'Each ionisation takes some energy. The alpha particle '+IZV+' many more molecules per centimetre and gives up its energy in a few centimetres. The beta particle produces fewer ion pairs per centimetre, so it travels further.'}),
+  rowQ({title:'Alpha decay',q:'Polonium-210 (proton number 84) decays by emitting an alpha particle. Which row gives the numbers of protons and neutrons in the new nucleus?',cols:['Protons','Neutrons'],
+    rows:[{c:['82','124'],ok:true},
+      {c:['82','126'],why:'126 is the number of neutrons in polonium-210 (210 − 84). The alpha particle takes 2 neutrons away.'},
+      {c:['80','124'],why:'The alpha particle has 2 protons, not 4: 4 is its nucleon number.'},
+      {c:['82','206'],why:'206 is the nucleon number of the new nucleus. Neutrons = 206 − 82 = 124.'}],
+    explain:'An alpha particle is 2 protons and 2 neutrons. 84 − 2 = 82 protons; polonium-210 has 210 − 84 = 126 neutrons, and 126 − 2 = 124. The new nucleus is lead-206.'}),
+  rowQ({title:'Beta-minus decay',q:'Strontium-90 decays by β⁻ emission. Which row gives the change in its nucleon number and the other particle emitted with the electron?',cols:['Nucleon number','Also emitted'],
+    rows:[{c:['stays the same','antineutrino'],ok:true},
+      {c:['decreases by 1','antineutrino'],why:'The electron has a nucleon number of 0: a neutron turns into a proton, so the number of nucleons does not change.'},
+      {c:['stays the same','neutrino'],why:'The neutrino comes with β⁺ decay. β⁻ decay emits an antineutrino.'},
+      {c:['increases by 1','antineutrino'],why:'The proton number increases by 1. The nucleon number stays the same.'}],
+    explain:'n → p + β⁻ + '+NUB+'. A neutron becomes a proton, so the proton number rises by 1 and the nucleon number stays the same; an antineutrino is emitted with the electron.'})
 ]);
 
 /* ================= 8. PICK THE GRAPH (IAL) / READ THE GRAPH (IB) ================= */
@@ -2263,13 +2263,7 @@ if(!IB){
         {text:skg(EX,'C'),why:'The detector counts the background too, so the measured count rate does not fall to zero.'},
         {text:skg(u=>Math.max(0.18,0.96-0.9*u),'C'),why:'The count rate from the source falls exponentially, halving each half-life, not in a straight line.'},
         {text:skg(u=>0.18+0.78*EX(u)+0.5*u,'C'),why:'Once the source has nearly all decayed, only the background is left: the count rate levels off and does not rise again.'}],
-      explain:'The count rate from the source falls exponentially; the background stays constant. So the measured count rate falls and levels off at the background count rate.'},
-    {title:'Activity and nuclei',q:'Several samples of the same nuclide are made, each with a different number N of undecayed nuclei. Which graph shows their activity A against N?',
-      options:[{text:skg(u=>0.9*u,'A','N'),correct:true},
-        {text:skg(u=>1-EX(u),'A','N'),why:'A = λN, and λ is the same for every sample of the nuclide, so A is proportional to N: a straight line.'},
-        {text:skg(u=>0.25+0.65*u,'A','N'),why:'With no nuclei there are no decays, so the line must pass through the origin.'},
-        {text:skg(()=>0.55,'A','N'),why:'More nuclei give more decays per second: A = λN.'}],
-      explain:'A = λN with λ fixed for the nuclide, so a graph of A against N is a straight line through the origin with gradient λ.'}
+      explain:'The count rate from the source falls exponentially; the background stays constant. So the measured count rate falls and levels off at the background count rate.'}
   ]);
   sketchQs('pickgraph');
 }else{
@@ -2280,8 +2274,6 @@ if(!IB){
     xLabel:'t / s',yLabel:'count rate / s⁻¹',label:'Graph of measured count rate against time: 135 per second at the start, 75 at 20 s, 45 at 40 s and 30 at 60 s'},sm)).svg;
   const g3=lineGraph(Object.assign({xMin:0,xMax:12,yMin:0,yMax:700,points:Array.from({length:61},(_,i)=>[i/5,640*Math.pow(2,-i/5/3)]),xTicks:[0,2,4,6,8,10,12],yTicks:[0,100,200,300,400,500,600,700],
     xLabel:'t / h',yLabel:'A / Bq',label:'Graph of activity against time: 640 becquerels at the start, halving every 3 hours'},sm)).svg;
-  const g4=lineGraph(Object.assign({xMin:0,xMax:20,yMin:0,yMax:100,points:Array.from({length:41},(_,i)=>[i/2,100*Math.pow(2,-i/2/10)]),xTicks:[0,5,10,15,20],yTicks:[0,20,40,60,80,100],
-    xLabel:'t / days',yLabel:'nuclide left / %',label:'Graph of the percentage of a nuclide left against time for 20 days: 100% at the start, 50% at 10 days, 25% at 20 days'},sm)).svg;
   const g5=lineGraph(Object.assign({xMin:0,xMax:25,yMin:4,yMax:9,points:[[0,8],[25,5]],xTicks:[0,5,10,15,20,25],yTicks:[4,5,6,7,8,9],
     xLabel:'t / h',yLabel:'ln (A / Bq)',label:'Graph of ln A against time: a straight line from 8.0 at t = 0 to 5.0 at 25 hours'},sm)).svg;
   const G=s=>'<span class="qc-graph">'+s+'</span>';
@@ -2304,12 +2296,6 @@ if(!IB){
         {text:'[[1|8]]',why:'From the start to 9 h is three half-lives, but from 3 h to 9 h is only two.'},
         {text:'[[1|2]]',why:'That is one half-life, 3 h. From 3 h to 9 h is 6 h: two half-lives.'}],
       explain:'Read the half-life: 640 Bq falls to 320 Bq in 3 h. From 3 h to 9 h is two half-lives, so the activity falls to ([[1|2]])² = [[1|4]].'},
-    {title:'Extrapolate',ctx:'The graph shows the percentage of a nuclide that remains in a sample, for the first 20 days.',pre:G(g4),q:'What percentage will remain after 50 days?',
-      options:[{text:'3.1%',correct:true},
-        {text:'6.3%',why:'That is after 40 days: four half-lives.'},
-        {text:'0%',why:'The curve does not reach zero: what is left halves every 10 days.'},
-        {text:'20%',why:'100 divided by 5 treats each half-life as taking away the same amount. Each half-life halves what is left: ([[1|2]])⁵.'}],
-      explain:'The half-life is 10 days (100% to 50%). 50 days is 5 half-lives: ([[1|2]])⁵ = [[1|32]], about 3.1%.'},
     {title:HLB+' Decay constant',ctx:'The graph shows ln A against t for a radioactive sample, where A is its activity in Bq.',pre:G(g5),q:'What is the decay constant λ?',
       options:[{text:'0.12 h⁻¹',correct:true},
         {text:'−0.12 h⁻¹',why:'The gradient is −λ, so λ is positive: −(−0.12) = 0.12 h⁻¹.'},

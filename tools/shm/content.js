@@ -314,6 +314,7 @@ calcAct('calc','Gradients of graphs','Give answers to 3 significant figures.',[
 pairActs('calc',0,1);   // pairs it with the odd generated card left over
 
 /* ================= 7. PICK THE GRAPH (MC: graph options) ================= */
+// The best four, one at a time (Alex, 6 Dec 2026): a or F against x, v from x, Eₖ against t and against x (the most-asked graphs).
 quickCheck('pickgraph','Pick the graph',[
   {title:IB?'Which shows SHM?':'Force and displacement',q:IB?'Which graph shows how the acceleration a of an object varies with its displacement x when it moves with simple harmonic motion?':'Which graph shows how the resultant force F on an object varies with its displacement x when it moves with simple harmonic motion?',
     options:[{text:ska(u=>-u,IB?'a':'F'),correct:true},
@@ -327,12 +328,6 @@ quickCheck('pickgraph','Pick the graph',[
       {text:sk(C,'v'),why:'That has the shape of the displacement graph. The velocity is the gradient of the displacement–time graph, which is zero where the displacement is a maximum.'},
       {text:sk(t=>-C(t),'v'),why:'That is the shape of the acceleration graph, a = −ω²x, not the velocity.'}],
     explain:'Velocity is the gradient of the displacement–time graph. At t = 0 the displacement is a maximum, so the gradient is zero; then the displacement falls, so the velocity is negative. Same period, a quarter of a cycle out of step.'},
-  {title:'From velocity',ctx:'The velocity–time graph:'+sk(S,'v',0,'sk sk-in'),q:'Which graph shows the acceleration against time?',
-    options:[{text:sk(C,'a'),correct:true},
-      {text:sk(t=>-C(t),'a'),why:'Acceleration is the gradient of the velocity–time graph. At t = 0 the velocity is rising, so the acceleration is positive, not negative.'},
-      {text:sk(S,'a'),why:'That is the velocity graph again. The acceleration is a quarter of a cycle out of step with the velocity.'},
-      {text:sk(t=>-S(t),'a'),why:'At t = 0 the velocity graph is steepest, so the acceleration has its greatest magnitude there, not zero.'}],
-    explain:'The acceleration is the gradient of the velocity–time graph. At t = 0 the velocity is zero and rising most steeply, so the acceleration is a positive maximum. (The object is then at its most negative displacement: a = −ω²x.)'},
   {title:'Kinetic energy against time',q:'An oscillator is released from rest at maximum displacement at t = 0. Which graph shows its kinetic energy against time?',
     options:[{text:sk(t=>S(t)**2,'Eₖ',1),correct:true},
       {text:sk(t=>C(t)**2,'Eₖ',1),why:'At t = 0 it is at rest, so the kinetic energy starts at zero, not at its maximum.'},
@@ -344,17 +339,12 @@ quickCheck('pickgraph','Pick the graph',[
       {text:skx(u=>u*u),why:'That is the potential energy: zero at the equilibrium position and greatest at the extremes.'},
       {text:skx(()=>0.8),why:'That is the total energy, which stays constant. The kinetic energy changes as the object moves.'},
       {text:skx(u=>1-Math.abs(u)),why:'The kinetic energy is not a straight line: it falls with x², so it is a curve, flat at the top.'}],
-    explain:'The kinetic energy is greatest at the equilibrium position and zero at ±'+AM+', where the object is momentarily at rest. It is the total energy minus a potential energy that grows with x², so the curve is an upside-down parabola.'},
-  {title:HLT+'Velocity against displacement',q:'Which graph shows how the velocity v of an object moving with simple harmonic motion varies with its displacement x over one oscillation?',
-    options:[{text:ska(null,'v',ellPath),correct:true},
-      {text:ska(u=>-u,'v'),why:'That is how the acceleration varies with x. The speed is greatest at x = 0, not zero.'},
-      {text:ska(u=>1-u*u,'v'),why:'The velocity is positive one way and negative on the way back, so the graph is a closed loop, above and below the x-axis.'},
-      {text:ska(u=>Math.sin(Math.PI*u),'v'),why:'That has the shape of a velocity–time graph. Against x, the speed is greatest at x = 0 and zero at ±'+AM+'.'}],
-    explain:(IB?'v = ±ω√(x₀² − x²)':'The speed is greatest at x = 0 and zero at x = ±A, and the velocity changes sign on the way back')+': the graph is an ellipse, with v = ±ω'+AM+' at x = 0 and v = 0 at x = ±'+AM+'.'}
+    explain:'The kinetic energy is greatest at the equilibrium position and zero at ±'+AM+', where the object is momentarily at rest. It is the total energy minus a potential energy that grows with x², so the curve is an upside-down parabola.'}
 ]);
 sketchQs('pickgraph');
 
 /* ================= 8. RATIOS (MC: ratio and scaling) ================= */
+// The best four (Alex, 6 Dec 2026): springs (IB in parallel), a pendulum elsewhere, frequency and acceleration or speed, energy and amplitude.
 quickCheck('ratios','What happens if…',[
   IB?{title:'Two springs',q:'A mass M on one spring oscillates with period T. A mass 8M is hung from two of these springs side by side (in parallel). What is the new period?',
     options:[{text:'2T',correct:true},
@@ -374,12 +364,6 @@ quickCheck('ratios','What happens if…',[
       {text:'[[T|2]]',why:'Weaker gravity pulls the bob back more gently, so each swing takes longer, not shorter.'},
       {text:'4T',why:'T depends on [[1|√g]]: a quarter of g gives √4 = 2 times the period.'}],
     explain:'T = 2π√([[l|g]]) has no mass in it. With g a quarter as big, T becomes √4 = 2 times as long.'},
-  {title:'Longer string',q:'The length of a simple pendulum is made four times as long, and its bob is replaced by one of half the mass. What happens to its frequency?',
-    options:[{text:'It halves',correct:true},
-      {text:'It doubles',why:'A longer pendulum swings more slowly, so its period goes up and its frequency goes down.'},
-      {text:'It becomes a quarter',why:'f is proportional to [[1|√l]]: four times the length gives [[1|√4]] = [[1|2]] the frequency.'},
-      {text:'It becomes [[1|2√2]]',why:'The mass of the bob does not affect a pendulum’s frequency.'}],
-    explain:'f = [[1|2π]]√([[g|l]]), so f is proportional to [[1|√l]] and does not depend on the mass. Four times the length gives half the frequency.'},
   IB?{title:'Twice the frequency',q:'An oscillator’s frequency is doubled and its amplitude kept the same. What happens to its maximum acceleration?',
     options:[{text:'It becomes four times as big',correct:true},
       {text:'It doubles',why:'The maximum acceleration is ω²x₀. Doubling f doubles ω, and ω is squared: 2² = 4.'},
@@ -392,12 +376,6 @@ quickCheck('ratios','What happens if…',[
       {text:'Its period',why:'T = [[1|f]], so doubling the frequency halves the period.'},
       {text:'Its amplitude',why:'The question keeps the amplitude the same.'}],
     explain:'The maximum speed is Aω and ω = 2πf, so doubling f doubles the maximum speed. The maximum acceleration, Aω², becomes four times as big.'},
-  {title:HLT+'Half the amplitude',q:'The amplitude of an undamped mass–spring oscillator is halved. Which row is correct?',
-    options:[{text:'Period: unchanged · total energy: [[1|4]] as big',correct:true},
-      {text:'Period: unchanged · total energy: [[1|2]] as big',why:'The total energy depends on the amplitude squared: ([[1|2]])² = [[1|4]].'},
-      {text:'Period: halved · total energy: [[1|4]] as big',why:'In SHM the period does not depend on the amplitude: T = 2π√([[m|k]]).'},
-      {text:'Period: halved · total energy: [[1|2]] as big',why:'The period does not depend on the amplitude, and the energy depends on the amplitude squared.'}],
-    explain:'T = 2π√([[m|k]]) has no amplitude in it, so the period is unchanged. The total energy, '+(IB?'½mω²x₀²':'½m(Aω)²')+', is proportional to the amplitude squared: ([[1|2]])² = [[1|4]].'},
   IB?{title:HLB+' Mass and amplitude',q:'The mass on a spring is halved and the amplitude is made three times as big. The spring is the same. By what factor does the maximum elastic potential energy change?',
     options:[{text:'9',correct:true},
       {text:'4.5',why:'For a mass on a spring, mω² = k, so E<sub>T</sub> = ½kx₀²: the mass makes no difference.'},
@@ -410,16 +388,11 @@ quickCheck('ratios','What happens if…',[
       {text:'[[1|4]]',why:'That would make the energy ([[1|4]])² = [[1|16]] as big.'},
       {text:'It stays the same',why:'The energy of an oscillation depends on its amplitude: E is proportional to A².'}],
     explain:'The energy is proportional to A², so A is proportional to √E. Half the energy gives an amplitude √([[1|2]]) = [[1|√2]] ≈ 0.71 times as big.'}
-,
-  {title:'On the Moon',q:'A graph of T² against l is plotted for a simple pendulum on Earth, then again on the Moon, where g is about one sixth of Earth’s. Compared with the graph on Earth, the gradient of the Moon’s graph is:',
-    options:[{text:'about six times as big',correct:true},
-      {text:'about six times as small',why:'The gradient is [[4π²|g]]: a smaller g gives a bigger gradient (each swing takes longer).'},
-      {text:'about √6 times as big',why:'That is how much longer the period is. The graph plots T², so the gradient is six times as big.'},
-      {text:'the same, as the lengths are the same',why:'The gradient [[4π²|g]] depends on g, so it changes on the Moon.'}],
-    explain:'T² = [[4π²|g]] × l, so the gradient is [[4π²|g]]. With g about six times smaller, the gradient is about six times bigger: about 24 s² m⁻¹ instead of about 4.0 s² m⁻¹.'}
 ]);
 
 /* ================= 9. EXPLAIN (MC: definitions and statements) ================= */
+// The best five, one at a time (Alex, 6 Dec 2026): the definition, directions, what amplitude does not change (IB) or
+// which motion is not SHM (IAL), a statement combination, and the two features of an a–x graph.
 quickCheck('explain','Which statement?',[
   {title:'The definition',q:'Which statement defines simple harmonic motion?',
     options:[{text:IB?'The acceleration is proportional to the displacement from the equilibrium position and directed towards the equilibrium position':'The resultant force is proportional to the displacement from the equilibrium position and always acts towards the equilibrium position',correct:true},
@@ -433,24 +406,12 @@ quickCheck('explain','Which statement?',[
       {text:'Displacement and velocity',why:'On the way out from the equilibrium position they are in the same direction.'},
       {text:'Resultant force and acceleration',why:'These are always in the same direction: F = ma.'}],
     explain:'a = −ω²x: the acceleration is always in the opposite direction to the displacement, towards the equilibrium position.'},
-  {title:'Zero together',q:'At the instant the speed of an object in SHM is a maximum, which quantities are zero?',
-    options:[{text:'The displacement and the acceleration',correct:true},
-      {text:'The displacement only',why:'At x = 0 the acceleration, −ω²x, is zero as well.'},
-      {text:'The acceleration and the kinetic energy',why:'The kinetic energy is a maximum when the speed is a maximum.'},
-      {text:'The velocity and the acceleration',why:'The speed is a maximum, so the velocity is not zero.'}],
-    explain:'The speed is a maximum at the equilibrium position. There x = 0, so a = −ω²x = 0 and the '+FORCE+' is zero too.'},
-  {title:'Independent of amplitude',q:'The amplitude of an undamped oscillator is reduced. Which quantity does not change?',
+  IB?{title:'Independent of amplitude',q:'The amplitude of an undamped oscillator is reduced. Which quantity does not change?',
     options:[{text:'The period',correct:true},
       {text:'The maximum speed',why:'The maximum speed is ω'+AM+', so it falls with the amplitude.'},
       {text:'The maximum acceleration',why:'The maximum acceleration is ω²'+AM+', so it falls with the amplitude.'},
       {text:'The total energy',why:'The total energy is proportional to the amplitude squared.'}],
-    explain:'In simple harmonic motion the period (and ω) does not depend on the amplitude. The maximum speed, maximum acceleration and energy all get smaller.'},
-  IB?{title:'Phase',q:'What is the phase difference between the displacement and the acceleration of an object moving with simple harmonic motion?',
-    options:[{text:'π rad',correct:true},
-      {text:'[[π|2]] rad',why:'That is the phase difference between the displacement and the velocity.'},
-      {text:'0',why:'a = −ω²x: the acceleration is always the opposite sign to the displacement.'},
-      {text:'2π rad',why:'A phase difference of 2π is the same as zero: the two would be in phase.'}],
-    explain:'a = −ω²x, so the acceleration graph is the displacement graph upside down: they are in antiphase, π rad apart.'}
+    explain:'In simple harmonic motion the period (and ω) does not depend on the amplitude. The maximum speed, maximum acceleration and energy all get smaller.'}
   :{title:'Not SHM',q:'Which of these is not simple harmonic motion?',
     options:[{text:'A ball bouncing on the ground, losing no energy',correct:true},
       {text:'A mass on a spring that obeys Hooke’s law, pulled down and released',why:'F = −kx: the force is proportional to the extension and acts back towards the equilibrium position, so this is SHM.'},
@@ -468,31 +429,11 @@ quickCheck('explain','Which statement?',[
       {text:'Its acceleration is greatest at O',why:'At O the displacement is zero, so a = −ω²x = 0.'},
       {text:'Its velocity and acceleration are always in the same direction',why:'On the way out from O the object slows down: the acceleration is opposite to the velocity.'},
       {text:'The resultant force on it is greatest when its speed is greatest',why:'The speed is greatest at O, where the resultant force is zero.'}],
-    explain:'F = −kx and a = −ω²x: the force and the acceleration always act towards O, and are greatest at maximum displacement, where the object is momentarily at rest.'}
-]);
-quickCheck('explain','Graphs, energy and the method',[
+    explain:'F = −kx and a = −ω²x: the force and the acceleration always act towards O, and are greatest at maximum displacement, where the object is momentarily at rest.'},
   {title:'Two features',q:'A graph of acceleration against displacement is plotted for an oscillating object. Two features of the graph show that the motion is simple harmonic. Which two?',
     options:[{text:'It is a straight line through the origin, and its gradient is negative',correct:true},
       {text:'It is a straight line, and its gradient is positive',why:'A positive gradient would mean the acceleration is in the same direction as the displacement, away from the equilibrium position. For SHM the line slopes down.'},
       {text:'It passes through the origin, and the acceleration is constant',why:'The acceleration is not constant: it grows in proportion to the displacement. Only at the origin is it zero.'},
       {text:'Its gradient is negative, and it cuts the acceleration axis above zero',why:'For SHM the line goes through the origin: the acceleration is zero at the equilibrium position, so a is proportional to x.'}],
-    explain:'A straight line through the origin shows that the acceleration is proportional to the displacement. The negative gradient shows that the acceleration is in the opposite direction to the displacement, towards the equilibrium position.'},
-  {title:'Same direction',q:'An object moves with simple harmonic motion. For what fraction of each period do its velocity and acceleration point the same way?',
-    options:[{text:'Half of the period',correct:true},
-      {text:'None of it',why:'Think about the object moving back towards the equilibrium position: its velocity and acceleration point the same way, and it speeds up.'},
-      {text:'A quarter of the period',why:'It happens on the way in from both ends, so twice in each period, each for a quarter of a period.'},
-      {text:'All of it',why:'On the way out from the equilibrium position the mass slows down, so the acceleration is opposite to the velocity.'}],
-    explain:'The acceleration always points towards the equilibrium position. On the way in (two quarters of each period) the velocity points that way too and the mass speeds up; on the way out it slows down.'},
-  {title:'Equal shares',q:'How many times in each period are the kinetic energy and the potential energy equal?',
-    options:[{text:'Four',correct:true},
-      {text:'Two',why:'The lines cross twice in every half period. Count the crossings over a whole period.'},
-      {text:'One',why:'Count the crossings of the two lines over one whole period.'},
-      {text:'Never: one is always bigger',why:'The lines cross each time the displacement is [[1|√2]] of the amplitude, on either side, going out and coming back.'}],
-    explain:'The energy changes from potential to kinetic and back twice in each period, and the lines cross on every change: four times per period, at x = ±[['+AM+'|√2]].'},
-  {title:'Why T²?',q:'Why plot T² against m, rather than T against m?',
-    options:[{text:'T² = [[4π²|k]] × m, so the graph is a straight line through the origin, with gradient [[4π²|k]]',correct:true},
-      {text:'T against m is a straight line too, but T² gives bigger numbers',why:'T against m is a curve, because T is proportional to √m. Squaring T gives a straight line.'},
-      {text:'To make the uncertainties smaller',why:'Squaring T doubles its percentage uncertainty. The reason is to get a straight line whose gradient gives k.'},
-      {text:'Because k is proportional to T²',why:'For one spring k is constant. Squaring '+TS+' gives T² = [[4π²|k]] × m, which has the form y = mx.'}],
-    explain:'Squaring T = 2π√([[m|k]]) gives T² = [[4π²|k]] × m. Compared with y = mx, a graph of T² against m is a straight line through the origin, and k = [[4π²|gradient]].'}
+    explain:'A straight line through the origin shows that the acceleration is proportional to the displacement. The negative gradient shows that the acceleration is in the opposite direction to the displacement, towards the equilibrium position.'}
 ]);

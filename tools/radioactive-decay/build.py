@@ -22,7 +22,7 @@ LEVELS = {
     'ib': {
         'file': 'radioactive-decay.html',
         'title': 'E.3 Radioactive Decay Workout',
-        'store': 'ib-e3-decay-v3',
+        'store': 'ib-e3-decay-v4',
         'desc': 'IB Diploma Physics E.3 radioactive decay revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'the penetration and ionizing ability of alpha, beta and gamma radiation, decay equations with &beta;&minus;, &beta;+, neutrinos and antineutrinos, '
                 'random and spontaneous decay, half-life and background count rate with integer half-lives, and at HL the decay constant, '
@@ -45,7 +45,7 @@ LEVELS = {
     'ial': {
         'file': 'radioactive-decay-ial.html',
         'title': 'Radioactive Decay Workout',
-        'store': 'ial-137-decay-v3',
+        'store': 'ial-137-decay-v4',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 137 to 142) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'background radiation, the nature, penetration, ionising ability and range of alpha, beta and gamma radiation, nuclear equations, '
                 'the spontaneous and random nature of decay, half-life from a graph, and A = &lambda;N, &lambda; = ln 2/t&frac12;, '
