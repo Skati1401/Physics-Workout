@@ -32,6 +32,7 @@ LEVELS = {
         'tabs': [
             ('radiation', 'Alpha, Beta, Gamma', 'Alpha, Beta and Gamma', '<b>E.3</b>', False),
             ('equations', 'Decay Equations', 'Decay Equations', '<b>E.3</b>', False),
+            ('levels', 'Energy Levels', 'Nuclear Energy Levels', HL + '<b>E.3</b>', True),
             ('random', 'Random Decay', 'Random Decay and Half-Life', '<b>E.3</b>', False),
             ('cp', 'half-life-ib-practical.html', 'Half-Life Practical &rarr;', 'E.3 practical: determining the half-life of a nuclide'),
             ('isotope', 'Which Isotope?', 'Which Isotope?', '<b>E.3</b>', False),
