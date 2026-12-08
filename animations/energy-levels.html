@@ -554,6 +554,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var arr={};                // 'i-j' → {em, ab, re}: the arrows to keep on the level diagram
   var ex=null;               // the electron's x on the diagram (null: at the left end of its level)
   var tr=null, sq=null, dots=[], timers=[], bph=[], spark=null, last=null, gone=false, ang=0.6, started=false, playing=false;
+  var scan=null, scanEnd='';   // Play scans the spectrum: scan.l is the wavelength now being tried; scanEnd is the note when it has finished
   var running=false, raf=0, lastT=0, idle=0, AUTO_PAUSE=60;
   function busy(){ return !!(tr || sq || dots.length || timers.length); }
   function bohrOn(){ return S.pic==='bohr' && S.ib && S.atom.id==='H'; }
@@ -707,6 +708,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       g+=rect(sx(l)-w/2,y1+1,w,sh-2,lightColour(l),' opacity="'+Math.min(1,(vis(l)?0.45:0.7)+0.2*seen.em[key]).toFixed(2)+'"'); });
     Object.keys(seen.ab).forEach(function(key){ var q=key.split('-'), l=lamOf(gap(a,+q[0],+q[1])); if(!inScale(l)) return;
       g+=rect(sx(l)-w/2,y2,w,sh,DARK,' opacity="'+Math.min(1,0.8+0.2*seen.ab[key]).toFixed(2)+'"'); });
+    // Play's scan: a marker at the wavelength being tried now
+    if(scan && scan.l && playing && inScale(scan.l)){ var xs=sx(scan.l);
+      g+=ln(xs,y1-3,xs,y1+sh,'var(--ink-soft)',1.4,' stroke-dasharray="3 2"')+ln(xs,y2,xs,y2+sh+3,'var(--ink-soft)',1.4,' stroke-dasharray="3 2"')+pg([[xs-5,y1-9],[xs+5,y1-9],[xs,y1-3]],'var(--ink-soft)'); }
     // the photon of the last transition: its wavelength written between the two spectra
     if(last && last.l){ var l2=last.l, ym=(y1+sh+y2)/2+(PC.above?-8:4), s2=nm(l2)+' nm';
       if(inScale(l2)){ var x=sx(l2), anc = x<tx+40?'start':(x>tx+sw-40?'end':'middle');
@@ -844,10 +848,45 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     l = S.scale==='vis' ? 380+370*Math.random() : WLO*Math.pow(1500/WLO,Math.random());
     return Math.max(0.3,Math.round(HP*CL/(l*1e-9*QE)*100)/100);
   }
+  // Play scans through the spectrum, long wavelengths to short, so the set of lines builds up in order (Alex, 8 Dec 2026).
+  // Emission: each drop that gives a line on this scale in turn (a collision lifts the electron first).
+  // Absorption: photons from the lamp at steps across the scale, plus one at each gap from the electron's level; the scan stops at
+  // the series limit, as every photon beyond it would ionise the atom.
+  function scanLines(){ var L=allLines(S.atom).filter(function(q){ return inScale(q.l); }); return L.length?L:allLines(S.atom); }
+  function newScan(){
+    var a=S.atom;
+    if(S.mode==='em') return {list:scanLines().sort(function(x,y){ return y.l-x.l; }), l:null, n:0};
+    var i0=S.start, lim=lamOf(-a.E[i0]), wide=S.scale==='wide', hi=wide?3000:750, lo=Math.max(wide?WLO:380, lim*1.01), q=[], k, l;
+    var gaps=gapsFrom(i0).map(function(e){ return {e:e, l:lamOf(e), hit:true}; }).filter(function(g){ return g.l>=lo && g.l<=hi; });
+    var nstep=wide?16:13;
+    for(k=0;k<=nstep;k++){ l = wide ? hi*Math.pow(lo/hi,k/nstep) : hi-(hi-lo)*k/nstep;
+      if(gaps.some(function(g){ return Math.abs(Math.log(g.l/l))<(wide?0.06:0.025); })) continue;
+      var e=Math.round(HP*CL/(l*1e-9*QE)*100)/100; q.push({e:e, l:lamOf(e)}); }
+    q=q.concat(gaps).sort(function(x,y){ return y.l-x.l; });
+    return {list:q, l:null, n:gaps.length, k:0};
+  }
+  function endScan(){
+    var a=S.atom, em=S.mode==='em', n, wide=S.scale==='wide';
+    playing=false;
+    if(em){ n=Object.keys(seen.em).filter(function(key){ var q=key.split('-'); return inScale(lamOf(gap(a,+q[0],+q[1]))); }).length;
+      scanEnd='Scan complete: '+n+' bright line'+(n===1?'':'s')+' on this scale. Each line is one drop between two levels, so each is one photon energy: the spectrum is a fingerprint of '+a.name+'.'+
+        (!wide && n<allLines(a).length?' Other drops give ultraviolet or infrared: choose “UV to infrared” to see them.':''); }
+    else { n=scan.n;
+      scanEnd = n ? 'Scan complete: white light has photons of every energy, but only photons of '+n+' energies were absorbed: those exactly equal to a gap from n = '+(S.start+1)+'. Their wavelengths are the dark lines.'
+        : 'Scan complete: no photon on this scale was absorbed, as no gap from n = '+(S.start+1)+' gives visible light.'+(!wide?' Choose “UV to infrared” and Play again.':''); }
+    scan=null; say();
+  }
   function autoNext(){
-    var n=S.atom.E.length;
-    if(S.mode==='em'){ if(S.lev===0) excite(1+Math.floor(Math.random()*(n-1))); else emit(Math.floor(Math.random()*S.lev)); }
-    else if(S.lev===S.start){ var e=autoEnergy(); eIn.value=e; showE(); fire(e); }
+    if(!scan) scan=newScan();
+    if(S.mode==='em'){
+      var t=null; scan.list.some(function(q){ if(!seen.em[q.key]){ t=q; return true; } return false; });
+      if(!t){ endScan(); return; }
+      var p=t.key.split('-'), i=+p[0], j=+p[1]; scan.l=t.l;
+      if(S.lev===i) emit(j); else if(S.lev<i) excite(i); else emit(i);
+    } else if(S.lev===S.start){
+      var q=scan.list[scan.k++]; if(!q){ endScan(); return; }
+      scan.l=q.l; eIn.value=q.e; showE(); fire(q.e);
+    }
   }
   function slowOn(){ return slowBtn.getAttribute('aria-pressed')==='true'; }
   function step(dt){
@@ -871,7 +910,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(playing || busy() || spark || bph.length) raf=requestAnimationFrame(frame); else { running=false; say(); }
   }
   function clearRun(keep){
-    tr=null; sq=null; dots=[]; timers=[]; bph=[]; spark=null; gone=false; ex=null; last=null; cap=''; paused=false;
+    tr=null; sq=null; dots=[]; timers=[]; bph=[]; spark=null; gone=false; ex=null; last=null; cap=''; paused=false; scan=null; scanEnd='';
     S.lev = S.mode==='ab' ? S.start : 0;
     if(!keep){ seen={em:{},ab:{}}; arr={}; }
   }
@@ -886,10 +925,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function noteText(){
     var a=S.atom, em=S.mode==='em', L=last, t;
     if(paused) return 'Paused. Press Play to carry on.';
+    if(scanEnd) return scanEnd;
     if(!L){
       if(sq && !em) return 'A photon from the lamp meets an atom of the gas. Is its energy exactly the gap between the electron’s level and a higher one?';
-      if(em) return 'An electron in an atom can only have certain energies: its energy levels. Press Play to switch the tube on, or click a level to move the electron there yourself.';
-      t='White light has photons of every energy. An atom only absorbs a photon whose energy is exactly the gap between two of its levels. Press Play, or set a photon energy and fire it.';
+      if(em) return 'An electron in an atom can only have certain energies: its energy levels. Press Play to switch the tube on and scan through the spectrum, building its lines one by one, or click a level to move the electron there yourself.';
+      t='White light has photons of every energy. An atom only absorbs a photon whose energy is exactly the gap between two of its levels. Press Play to scan photons from the lamp across the spectrum, or set a photon energy and fire it.';
       if(a.id==='H' && S.start===0) t+=' From n = 1, hydrogen only absorbs ultraviolet.';
       if(a.id==='H' && S.start===1) t+=' In a hot gas, such as the outer layers of a star, many hydrogen atoms are already in n = 2.';
       return t;
@@ -989,12 +1029,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(String(k).charAt(0)==='T'){ tell('pick',{transition:String(k).slice(1)}); return; }   // a lettered transition: only a question uses these
     k=+k; if(tell('pick',k)===false) return;
     if(busy() || gone) return;
+    scanEnd='';
     if(S.mode==='em'){ if(k>S.lev) excite(k); else if(k<S.lev) emit(k); }
     else if(k>S.lev && S.lev===S.start){ var e=gap(S.atom,k,S.lev); eIn.value=e; showE(); fire(e); }
   }
   onPick(svg, pickLevel);
-  playBtn.addEventListener('click', function(){ playing=!playing; if(playing){ started=true; wake(); } say(); draw(); });
-  fireBtn.addEventListener('click', function(){ fire(+eIn.value); });
+  playBtn.addEventListener('click', function(){ if(scanEnd && !playing){ clearRun(true); if(S.mode==='em') seen.em={}; else seen.ab={}; arr={}; } playing=!playing; if(playing){ started=true; wake(); } say(); draw(); });
+  fireBtn.addEventListener('click', function(){ scanEnd=''; fire(+eIn.value); });
   $('#el-reset').addEventListener('click', function(){ playing=false; started=false; clearRun(false); say(); draw(); });
   slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!slowOn())); idle=0; });
   eIn.addEventListener('input', function(){ idle=0; showE(); });
