@@ -1,0 +1,120 @@
+// Validate every question: example marking vs auto-marker, model answer, cards, gaps, and false-positive probes.
+const {JSDOM} = require('jsdom');
+const fs = require('fs');
+const file = process.argv[2];
+const html = fs.readFileSync(file, 'utf8');
+const errs = [];
+const dom = new JSDOM(html, {runScripts:'dangerously', url:'https://example.org/', pretendToBeVisual:true});
+dom.window.addEventListener('error', e => errs.push('JS error: ' + e.message));
+const T = dom.window.__T;
+if (!T) { console.log('NO __T', errs); process.exit(1); }
+const {Q, INDEX, breakdown, ipLocate, hasAny, assess, modelOrder, FUZZY} = T;
+let fails = 0;
+const bad = (id, m) => { fails++; console.log('FAIL', id, '::', m); };
+const expR = n => n>=5?2:n>=3?1:0, IPTAB = n => n>=6?4:n>=4?3:n>=2?2:n>=1?1:0;
+const eq = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+
+for (const ix of INDEX){
+  const id = ix.id, q = Q[id];
+  if (!q){ bad(id, 'no question'); continue; }
+  // structure
+  const need = q.decode.filter(d => d.need).length;
+  if (q.decode.length !== 8 || need < 4 || need > 6) bad(id, `decode ${q.decode.length} / need ${need}`);
+  const oks = Object.entries(q.cards).filter(([,c]) => c.kind==='ok'), wr = Object.entries(q.cards).filter(([,c]) => c.kind==='wrong'), ir = Object.entries(q.cards).filter(([,c]) => c.kind==='irrelevant');
+  const ipsOnCards = [...new Set(oks.map(([,c]) => c.ip).filter(Boolean))].sort();
+  if (!eq(ipsOnCards, q.ms.map(m => m.n).sort())) bad(id, 'cards do not cover every IP: ' + ipsOnCards);
+  if (wr.length < 2 || wr.length > 4) bad(id, 'wrong cards ' + wr.length);
+  if (ir.length < 1 || ir.length > 2) bad(id, 'irrelevant cards ' + ir.length);
+  if (q.gaps.length < 1 || q.gaps.length > 2) bad(id, 'gaps ' + q.gaps.length);
+  const chainIds = q.chains.flatMap(c => c.steps.flat());
+  chainIds.forEach(c => { if (!q.cards[c] || q.cards[c].kind !== 'ok') bad(id, 'chain id ' + c); });
+  oks.forEach(([cid]) => { if (!chainIds.includes(cid) && cid !== q.conclusion) bad(id, 'ok card not in a chain: ' + cid); });
+  // model answer through assess: full marks
+  const mo = modelOrder(q), a = assess(q, mo);
+  if (a.ipMark + a.reason !== 6) bad(id, `model build scores ${a.ipMark + a.reason}`);
+  // model answer through auto-marker
+  const modelText = mo.map(c => q.cards[c].t).join(' ');
+  const bm = breakdown(q, modelText);
+  const foundM = Object.keys(bm.ipSents).sort();
+  if (foundM.length !== q.ms.length) bad(id, 'model answer auto-found only ' + foundM.join(','));
+  if (bm.wrongs.length) bad(id, 'model answer flagged wrong: ' + bm.wrongs.map(w => bm.sents[w.i]).join(' | '));
+  if (bm.order.length) bad(id, 'model answer order flags: ' + JSON.stringify(bm.order.map(o => o.ch)));
+  // each ok card on its own finds its own IP and is not flagged
+  oks.forEach(([cid,c]) => {
+    const b = breakdown(q, c.t);
+    if (c.ip && !b.ipSents[c.ip]) bad(id, `card ${cid} does not find its own ${c.ip}: ${c.t}`);
+    if (b.wrongs.length) bad(id, `ok card ${cid} flagged wrong`);
+  });
+  // each wrong card flagged by its own rule
+  wr.forEach(([cid,c]) => {
+    const b = breakdown(q, c.t);
+    if (!b.wrongs.some(w => w.id === cid)) bad(id, `wrong card ${cid} not detected: ${c.t}`);
+  });
+  // irrelevant cards: no IP, no wrong flag
+  ir.forEach(([cid,c]) => {
+    const b = breakdown(q, c.t);
+    if (Object.keys(b.ipSents).length) bad(id, `irrelevant ${cid} earns ${Object.keys(b.ipSents)}`);
+    if (b.wrongs.length) bad(id, `irrelevant ${cid} flagged wrong`);
+  });
+  // gaps: model link passes all ideas
+  q.gaps.forEach(g => g.ideas.forEach(it => { if (!hasAny(q.cards[g.id].t, it.k)) bad(id, `gap ${g.id} idea “${it.l}” fails on the model link`); }));
+  // example: marking matches auto-marker
+  const ex = q.example, exText = ex.sents.join(' ');
+  const be = breakdown(q, exText);
+  if (be.sents.length !== ex.sents.length) bad(id, 'example sentence split ' + be.sents.length);
+  const credited = Object.keys(ex.credit).sort(), auto = Object.keys(be.ipSents).sort();
+  if (!eq(credited, auto)) bad(id, `example credit ${credited} vs auto ${auto}`);
+  for (const ip of credited) if (be.ipSents[ip] && !ex.credit[ip].every(i => be.ipSents[ip].includes(i)) && !be.ipSents[ip].every(i => ex.credit[ip].includes(i))) bad(id, `example ${ip} sentence ${ex.credit[ip]} vs auto ${be.ipSents[ip]}`);
+  const wrongIdx = Object.keys(ex.wrong).map(Number).sort(), autoW = be.wrongs.map(w => w.i).sort();
+  if (!eq(wrongIdx, autoW)) bad(id, `example wrong ${wrongIdx} vs auto ${autoW}`);
+  const n = credited.length;
+  if (n < 3 || n > 4) bad(id, 'example credits ' + n + ' points');
+  const miss = q.ms.map(m => m.n).filter(m => !credited.includes(m));
+  if (!eq(miss.sort(), Object.keys(ex.missing).sort())) bad(id, 'missing explanations do not match: ' + miss);
+  if (ex.reasonBase !== expR(n) || ex.reason !== expR(n)) bad(id, `reasoning ${ex.reasonBase}/${ex.reason} for ${n} points`);
+  if (wrongIdx.length !== 1) bad(id, 'example needs exactly one wrong sentence');
+  console.log(`ok  ${q.ref.padEnd(26)} example ${IPTAB(n)}+${ex.reason}=${IPTAB(n)+ex.reason}/6 · model ${foundM.length}/6 · cards ${oks.length}/${wr.length}/${ir.length}`);
+}
+
+// False-positive and paraphrase probes: [question, text, must-find IPs, must-not-find IPs, wrong expected?]
+const P = [
+ ['ial-WPH15-oct-2020_q17~b','The molecules lose kinetic energy so they move slower and collide less frequently with the walls.',['IP1','IP2','IP4'],['IP3','IP5','IP6'],false],
+ ['ial-WPH15-oct-2020_q17~b','There is less force exerted on the walls, and since pressure = force/area the pressure drops.',['IP5','IP6'],['IP1','IP3'],false],
+ ['ial-WPH15-oct-2020_q17~b','The rate of change of momentum during collisions decreases.',['IP5'],['IP4'],false],
+ ['ial-WPH15-oct-2020_q17~b','Collisions between the molecules and the walls happen less often.',['IP4'],[],false],
+ ['ial-WPH15-oct-2020_q17~b','Pressure is force per unit area, so the pressure decreases.',['IP6'],['IP5'],false],
+ ['ial-WPH15-oct-2020_q17~b','The molecules do not stop moving.',[],[],false],
+ ['a2-9PH0-02-jun-2025_q14','The speed of the molecules does not change because the temperature is constant.',['IP3'],[],false],
+ ['a2-9PH0-02-jun-2025_q14','The rate of change of momentum increases so the force on the piston increases.',['IP4','IP5'],['IP2'],false],
+ ['a2-9PH0-02-jun-2025_q14','The kinetic energy of the molecules stays the same.',['IP3'],[],false],
+ ['a2-9PH0-02-jun-2025_q14','The molecules do not move faster, since the temperature is constant.',['IP3'],[],false],
+ ['ial-WPH15-jun-2021_q18~e','Unlike alpha particles, UV has a long range in air.',[],[],false],
+ ['ial-WPH15-jun-2021_q18~e','Alpha particles have a short range but UV has a long range.',[],[],false],
+ ['ial-WPH15-jun-2021_q18~e','UV is less strongly ionising than alpha, so it travels further.',['IP5'],[],false],
+ ['ial-WPH15-jun-2021_q18~e','The electron is excited to a higher level and then emits a photon when it falls back.',['IP2','IP3'],[],false],
+ ['ial-WPH15-oct-2021_q15','The high temperature gives nuclei enough kinetic energy to overcome the electrostatic repulsion, and gravity makes the core dense.',['IP1','IP2','IP3','IP5'],[],false],
+ ['ial-WPH15-oct-2021_q15','The nuclei collide with high kinetic energy.',['IP2'],['IP6'],false],
+ ['ial-WPH15-oct-2021_q15','Gravity compresses the core so it has a very high density; the high temperature overcomes the repulsion.',['IP5'],[],false],
+ ['a2-9PH0-02-jun-2018_q16~a','When the lengths are different, the driving frequency is not equal to the natural frequency of B.',['IP6'],['IP3','IP1'],false],
+ ['a2-9PH0-02-jun-2018_q16~a','Pendulum A acts as the driver and the driving frequency matches the natural frequency of B, so there is resonance and energy passes to B.',['IP2','IP3','IP4'],[],false],
+ ['a2-9PH0-02-jun-2018_q16~a','A shorter pendulum has a higher natural frequency.',[],[],false],
+ ['a2-9PH0-02-jun-2018_q16~a','Then A starts to oscillate again.',[],['IP5'],false],
+ ['a2-9PH0-02-jun-2019_q13','720 Hz is the resonant frequency of the bowl.',[],['IP1'],false],
+ ['a2-9PH0-02-jun-2019_q13','At other frequencies the driving frequency does not equal the natural frequency, so little energy is transferred.',['IP3'],['IP5'],false],
+ ['a2-9PH0-02-jun-2019_q13','The bowl is only loud at 720 Hz.',[],[],false],
+ ['a2-9PH0-02-jun-2019_q13','At resonance the amplitude is a maximum because the most energy is transferred.',['IP6'],[],false],
+ ['ial-WPH15-jan-2021_q20~a(ii)','Low-mass stars stay on the main sequence longest, while massive stars leave first.',['IP2'],[],false],
+ ['ial-WPH15-jan-2021_q20~a(ii)','Red giants are very bright and cool.',[],['IP3'],false],
+ ['ial-WPH15-jan-2021_q20~a(ii)','In contrast, white dwarfs are hot but small.',['IP6'],[],false],
+ ['ial-WPH15-jan-2021_q20~a(ii)','Red giants are cooler than main-sequence stars and appear to the right.',['IP3'],[],false]
+];
+for (const [id, text, must, mustNot, wrong] of P){
+  const b = breakdown(Q[id], text), f = Object.keys(b.ipSents);
+  must.forEach(ip => { if (!f.includes(ip)) bad(Q[id].ref, `probe misses ${ip}: ${text}`); });
+  mustNot.forEach(ip => { if (f.includes(ip)) bad(Q[id].ref, `probe false ${ip}: ${text}`); });
+  if (!!b.wrongs.length !== wrong) bad(Q[id].ref, `probe wrong=${!!b.wrongs.length}: ${text}`);
+}
+FUZZY.clear();
+if (errs.length) { fails++; console.log(errs); }
+console.log(fails ? `${fails} problem(s)` : 'ALL CHECKS PASSED');
+process.exit(fails ? 1 : 0);

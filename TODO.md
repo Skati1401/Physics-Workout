@@ -89,6 +89,7 @@ How to build one: `tools/CORE-PRACTICALS.md`.
 - [ ] **6h** Distances and the Expanding Universe Workout (IAL 164–166, 169–171). Tabs, frames, practical links and IB twin in `tools/handoffs/ial-workouts.md` (added 24 Nov 2026, from 6b).
 - [ ] **6f** Gravitational Fields Workout (IAL 154–160). Tabs, frames, practical links and IB twin in `tools/handoffs/ial-workouts.md` (added 24 Nov 2026, from 6b).
 - [ ] **6i** Mass Defect, Binding Energy, Fission and Fusion Workout (IAL 133–136); build after the 9g and 9h animations, which it frames. Tabs, frames, practical links and IB twin in `tools/handoffs/ial-workouts.md` (added 24 Nov 2026, from 6b).
+- [ ] **6ae** Six-Mark Reasoning Trainer `six-mark-reasoning-trainer.html`: the Unit 5 prototype (7 questions) was built 8 Dec 2026; after Alex has checked it, add the rest of the six-mark (indicative content + linkage) questions: the home papers' Unit 5 ones (9PH0/02 Nov 2021 Q13; 9PH0/03 Jun 2018 Q12(a), Jun 2025 Q6, Oct 2020 Q4, Nov 2021 Q4(b), Jun 2017 Q11(d), Oct 2020 Q9(a)), then Units 1, 2 and 4 (WPH papers up to 2021 and all home papers). How to build: `tools/PAGE-NOTES.md` (added 8 Dec 2026)
 - [ ] **6ab** Redo the Relativity Workout, IB A.5 `relativity.html` (built 21 Nov 2026 in the old format). New format (`tools/handoffs/ial-workouts.md`). (added 6 Dec 2026)
 
 **Already taught**
