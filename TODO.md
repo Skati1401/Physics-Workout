@@ -50,6 +50,8 @@ Items from the claude.ai PPT-review projects go here, one line each: deck, slide
 
 ## 3. Alex to review
 
+- [ ] **3o** Display settings panel (Alex, 8 Dec 2026, from a colleague's site): an "Aa · Display" button in the shared page shell opening a small panel with (1) Light | Dark | Match my device (the pages already have dark tokens under `prefers-color-scheme` and `:root[data-theme]`, so this sets `data-theme`); (2) Font: Standard | Atkinson Hyperlegible | Lexend; (3) Text size: Standard | Large | Extra large (cap at Large if Extra large breaks too much); (4) a Reset display button. Saved per device in `localStorage` (wrap in try/catch); no colour schemes (they multiply testing and clash with colours that carry physics meaning). Hidden in frames (`?embed`): a framed animation follows its parent's choice. Risks: canvas and SVG pictures with fixed colours vanish in dark mode, and stacked fractions, drag targets and canvas labels overflow at larger sizes. Roll out with dark mode switched on only for pages that pass the checks, the rest stay light. **Checks (Alex can't test every page):** serve the site locally, step every page through light/dark × 3 fonts × 3 sizes with Playwright, screenshot and look, plus scripted checks for overflow, overlap, contrast below WCAG AA and dark strokes on a dark background; list what a script can't reach (mid-drag, late animation frames, Questions rounds, real iPads and phones) in `tools/REVIEW.md` for Alex or students to report. Opus, high, school account.
+
 
 ## 4. Build: workouts (IGCSE, spec order)
 
