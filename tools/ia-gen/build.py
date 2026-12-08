@@ -45,7 +45,7 @@ def build(slug):
     style += '\n' + read(HERE, 'ia.css')
     sep = '<span class="sep" aria-hidden="true">›</span>'
     crumbs = ('<nav class="eyebrow crumbs" aria-label="Breadcrumb"><a href="index.html">Workouts</a>%s'
-              '<a href="ia.html">IA Practice</a>%s</nav>' % (sep, sep))
+              '<a href="ib.html">IB</a>%s<a href="ib.html#unit-ia">Internal Assessment</a>%s</nav>' % (sep, sep, sep))
     tabs = '\n'.join('<button class="tab-btn%s" role="tab" id="tab-%s" data-tab="%s" aria-selected="%s" aria-controls="panel-%s">%s</button>'
                      % (' is-active' if i == 0 else '', s, s, 'true' if i == 0 else 'false', s, lab) for i, (s, lab, _) in enumerate(STEPS))
     panels = '\n'.join('<section id="panel-%s" class="panel" role="tabpanel" aria-labelledby="tab-%s"%s>\n'
