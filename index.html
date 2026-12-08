@@ -123,7 +123,22 @@
   .door-sub{color:var(--ink-soft);font-size:15px;}
   .door .go{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--c);margin-top:auto;padding-top:6px;}
 
+  /* Display settings (TODO 3o trial on the front page, 8 Dec 2026) */
+  .disp-btn{position:fixed;z-index:21;top:12px;right:max(12px,2vw);min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--panel-border);background:var(--panel);color:var(--ink);font:600 14px var(--font-body);cursor:pointer;box-shadow:var(--shadow);}
+  .disp-btn:focus-visible,.disp .opt:focus-visible,.disp .x:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .disp{position:fixed;z-index:20;top:64px;right:max(12px,2vw);width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--panel-border);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:16px 18px;}
+  .disp h2{font-size:26px;display:flex;justify-content:space-between;align-items:center;}
+  .disp h3{font:600 14px var(--font-body);margin:14px 0 6px;color:var(--ink-soft);}
+  .disp .opts{display:flex;flex-wrap:wrap;gap:6px;}
+  .disp .opt{min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;}
+  .disp .opt[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700;}
+  .disp .x{border:0;background:none;color:var(--ink);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer;}
+  .disp .note{margin:12px 0 0;font-size:13px;color:var(--ink-soft);}
+  .disp .reset{margin-top:12px;min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border);background:none;color:var(--ink-soft);cursor:pointer;font:500 14px var(--font-body);}
 </style>
+<script>
+try{var d=JSON.parse(localStorage.getItem('pw-display-v1')||'{}');if(d.theme==='light'||d.theme==='dark')document.documentElement.dataset.theme=d.theme;}catch(e){}
+</script>
 <script>
   // Visit counter (GoatCounter: no cookies, no personal data). Skipped when a page is embedded in a workout, so a visit counts once.
   // pwCountTab(tab, label): counts each workout tab once per visit as a GoatCounter event (path "page#tab"), skipped in frames the same way.
@@ -295,6 +310,55 @@
     </nav>
   </section>
 </div>
+<button class="disp-btn" id="dispBtn" aria-expanded="false" aria-controls="disp">Aa · Display</button>
+<div id="disp" class="disp" hidden></div>
+<script>
+(function(){
+var DKEY='pw-display-v1', P="'IBM Plex Sans',system-ui,sans-serif";
+var FONTS={
+ standard:{name:'Standard',body:P,head:"'Big Shoulders',system-ui,sans-serif"},
+ atkinson:{name:'Atkinson Hyperlegible',body:"'Atkinson Hyperlegible Next',"+P,url:'family=Atkinson+Hyperlegible+Next:wght@400;700;800',note:'designed so letters like I, l and 1 are easy to tell apart'},
+ lexend:{name:'Lexend',body:"Lexend,"+P,url:'family=Lexend:wght@400;500;600;700;800',note:'wide letter spacing, often preferred by dyslexic readers'},
+ andika:{name:'Andika',body:"Andika,"+P,url:'family=Andika:wght@400;700',note:'made for early readers'}
+};
+var SIZES={standard:{name:'Standard',z:1},large:{name:'Large',z:1.125},xl:{name:'Extra large',z:1.25}};
+var THEMES={system:'Match my device',light:'Light',dark:'Dark'};
+var DEF={theme:'system',font:'standard',size:'standard'}, disp=Object.assign({},DEF);
+try{Object.assign(disp,JSON.parse(localStorage.getItem(DKEY)||'{}'));}catch(e){}
+var loaded={};
+function loadFont(f){if(!f.url||loaded[f.url])return;loaded[f.url]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+f.url+'&display=swap';document.head.appendChild(l);}
+var r=document.documentElement, panel=document.getElementById('disp'), btn=document.getElementById('dispBtn');
+function apply(){
+  if(disp.theme==='system')delete r.dataset.theme;else r.dataset.theme=disp.theme;
+  var f=FONTS[disp.font]||FONTS.standard; loadFont(f);
+  r.style.setProperty('--font-body',f.body); r.style.setProperty('--font-display',f.head||f.body);
+  document.querySelector('.page').style.zoom=(SIZES[disp.size]||SIZES.standard).z;
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function grp(k,opts,label){var h='<h3>'+label+'</h3><div class="opts" role="group" aria-label="'+label+'">';
+  for(var v in opts){var o=opts[v],name=typeof o==='string'?o:o.name,st=k==='font'?' style="font-family:'+o.body.replace(/"/g,"'")+'"':'';
+    h+='<button class="opt" data-disp="'+k+'" data-val="'+v+'" aria-pressed="'+(disp[k]===v)+'"'+st+'>'+esc(name)+'</button>';}
+  return h+'</div>';}
+function render(){var f=FONTS[disp.font];
+  panel.innerHTML='<h2>Display <button class="x" data-close aria-label="Close">×</button></h2>'+grp('theme',THEMES,'Light or dark')+grp('font',FONTS,'Font')+grp('size',SIZES,'Text size')+
+  '<button class="reset" data-reset>Reset display</button><p class="note" aria-live="polite">'+(f&&f.note?esc(f.name)+': '+esc(f.note)+'. ':'')+'Saved on this device only.</p>';}
+function toggle(open){if(open===undefined)open=panel.hidden;
+  if(open){for(var k in FONTS)loadFont(FONTS[k]);render();}
+  panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+  if(open){var a=panel.querySelector('.opt[aria-pressed=true]');if(a)a.focus();}}
+function save(){try{localStorage.setItem(DKEY,JSON.stringify(disp));}catch(e){}}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');
+  if(b===btn)return toggle();
+  if(b&&b.hasAttribute('data-close'))return toggle(false);
+  if(b&&b.hasAttribute('data-reset')){disp=Object.assign({},DEF);save();apply();render();return;}
+  if(b&&b.dataset.disp){disp[b.dataset.disp]=b.dataset.val;save();apply();render();var n=panel.querySelector('[data-disp="'+b.dataset.disp+'"][data-val="'+b.dataset.val+'"]');if(n)n.focus();return;}
+  if(!panel.hidden&&!e.target.closest('#disp'))toggle(false);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){toggle(false);btn.focus();}});
+apply();
+})();
+</script>
 <footer class="pw-licence" style="max-width:1400px;margin:32px auto 0;padding:8px 20px 24px;font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-faint,#6b6b6b)">&copy; 2026 Physics Workout by Alexander Robson &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="color:inherit;display:inline-block;padding:12px 0">CC BY-NC-SA 4.0</a>: share and adapt with credit, not for sale.<script>if(/[?&]embed\b/.test(location.search)||window.self!==window.top)document.currentScript.parentNode.hidden=true;</script></footer>
 </body>
 </html>
