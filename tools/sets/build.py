@@ -6,6 +6,9 @@ A student ticks whole units and chooses Easy (substitute and rearrange) or Hard 
 conversions and multipliers), then answers one new question after another. The Generator stays
 the detailed selector (ticks per equation, and every option on its own).
 
+8 Dec 2026 (Alex): a third level, Exam style, sets the questions out like the 4PH1 papers (the code is the
+Generator's Exam style option: EXAM in calculation-generator.html).
+
 So there is one question bank: this script copies calculation-generator.html and swaps in
 - the title, description, Draft meta and heading,
 - the chooser (#chooser with data-quick, which switches the page's script to quick mode),
@@ -26,18 +29,20 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC, OUT = 'calculation-generator.html', 'calculations.html'
 TITLE = 'Calculations Workout'
-DESCRIPTION = ('Edexcel IGCSE Physics calculations: tick the units you want, choose Easy or Hard, '
+DESCRIPTION = ('Edexcel IGCSE Physics calculations: tick the units you want, choose Easy, Hard or Exam style, '
                'then answer one new question after another, with hints and the full working.')
 
 LEVEL = ('<div class="q-level" role="radiogroup" aria-label="Difficulty">'
          '<label><input type="radio" name="%(name)s" value="easy" data-level><b>Easy</b>%(easy)s</label>'
-         '<label><input type="radio" name="%(name)s" value="hard" data-level><b>Hard</b>%(hard)s</label></div>')
+         '<label><input type="radio" name="%(name)s" value="hard" data-level><b>Hard</b>%(hard)s</label>'
+         '<label><input type="radio" name="%(name)s" value="exam" data-level><b>Exam style</b>%(exam)s</label></div>')
 
 CHOOSER = ('<section id="chooser" aria-labelledby="ch-title" data-quick>\n<div class="ch-top">\n'
   '<h2 id="ch-title" tabindex="-1">Choose Your Units</h2>\n'
   '<p>Pick how hard and tick the units you want, then press Start. Every question is new.</p>\n'
   + LEVEL % {'name': 'lv-choose', 'easy': '<small>Substitute and rearrange</small>',
-             'hard': '<small>Also unit conversions and multipliers</small>'} + '\n'
+             'hard': '<small>Also unit conversions and multipliers</small>',
+             'exam': '<small>Set out like the papers: data tables, formulas, units</small>'} + '\n'
   '<div class="ch-go"><button type="button" class="btn primary" id="ch-start" disabled>Start</button>'
   '<span class="ch-count" id="ch-count" aria-live="polite"></span>'
   '<button type="button" class="btn" id="ch-all">Tick all</button>'
@@ -46,7 +51,7 @@ CHOOSER = ('<section id="chooser" aria-labelledby="ch-title" data-quick>\n<div c
 
 PRACTICE = ('<section id="practice" aria-labelledby="pr-title" hidden>\n'
   '<div class="pr-bar"><h2 id="pr-title" tabindex="-1">Practise</h2>'
-  + LEVEL % {'name': 'lv-practise', 'easy': '', 'hard': ''} +
+  + LEVEL % {'name': 'lv-practise', 'easy': '', 'hard': '', 'exam': ''} +
   '<button type="button" class="btn" id="pr-back">&larr; Change units</button></div>\n'
   '<div id="pr-card"></div>\n</section>\n')
 
