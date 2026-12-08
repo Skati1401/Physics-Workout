@@ -1,5 +1,4 @@
-document.title = CFG.title; document.querySelector('header.top h1').textContent = CFG.title;
-document.querySelector('header.top p').textContent = CFG.intro;
+document.title = CFG.title; document.querySelector('header.page-head h1').textContent = CFG.title;
 const POINTS = CFG.mode === 'points';
 // Point-marked schemes (IGCSE): 1 mark per point, optional 'must include', caps and penalties.
 function scorePts(q, got, pens){
@@ -69,7 +68,7 @@ function spellNote(){
   FUZZY.clear();
   return `<p class="spell"><b>Check your spelling:</b> ${items}. I’ve counted it, and examiners usually do if the meaning is clear, but not if it could be read as a different word. Learn the spelling.</p>`;
 }
-function splitSents(t){ return String(t).split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.length > 1); }
+function splitSents(t){ return String(t).split(/(?<=[.!?])\s+|\n+/).map(x => x.replace(/^\s*[•\-–*]\s*/, '').trim()).filter(x => x.length > 1); }
 // Where a point is made: one sentence that has every key word, or else two neighbouring sentences between them.
 function ipLocate(text, ip, skip){
   const sents = splitSents(text), ok = i => !(skip && skip.has(i)) && !(ip.neg && NEG.some(n => (' '+norm(sents[i])+' ').includes(n)));
@@ -137,11 +136,11 @@ function assess(q, ans){
 
 /* ---------- menus ---------- */
 function renderCrumbs(){
-  const v = store.view, parts = [`<button data-go="home">All ${CFG.groups}</button>`];
-  if (v.unit) parts.push(`<span>›</span><button data-go="unit" data-unit="${v.unit}">${CFG.group} ${v.unit}</button>`);
-  if (v.topic) parts.push(`<span>›</span><button data-go="topic" data-unit="${v.unit}" data-topic="${esc(v.topic)}">${CFG.topicWord} ${esc(v.topic)}</button>`);
-  if (v.name === 'q') parts.push(`<span>›</span><span>${esc(Q[v.id].ref)}</span>`);
-  if (v.name === 'solo') parts.push(`<span>›</span><span>Go solo: ${esc(Q[v.id].ref)}</span>`);
+  const v = store.view, parts = [`<button data-go="home">All ${CFG.groups}</button>`], SEP = '<span class="sep" aria-hidden="true">›</span>';
+  if (v.unit) parts.push(`${SEP}<button data-go="unit" data-unit="${v.unit}">${CFG.group} ${v.unit}</button>`);
+  if (v.topic) parts.push(`${SEP}<button data-go="topic" data-unit="${v.unit}" data-topic="${esc(v.topic)}">${CFG.topicWord} ${esc(v.topic)}</button>`);
+  if (v.name === 'q') parts.push(`${SEP}<span class="here" aria-current="page">${esc(Q[v.id].ref)}</span>`);
+  if (v.name === 'solo') parts.push(`${SEP}<span class="here" aria-current="page">Go solo: ${esc(Q[v.id].ref)}</span>`);
   $('#crumbs').innerHTML = v.name === 'home' ? '' : parts.join('');
 }
 function dueList(){
@@ -359,7 +358,7 @@ function stage4(q,s){
 
 function stage5(q,s){
   const p = s.p5;
-  const boxes = q.prompts.map((pr,i) => `<div class="prompt"><label for="p5-${i}">${esc(pr.l)}</label><span class="hint">${esc(pr.h)}</span><textarea id="p5-${i}" data-p5="${i}" ${p.checked?'':''}>${esc(p.text[i]||'')}</textarea></div>`).join('');
+  const boxes = q.prompts.map((pr,i) => `<div class="prompt"><label for="p5-${i}">${esc(pr.l)}</label><span class="hint">${esc(pr.h)}</span><textarea id="p5-${i}" data-p5="${i}" data-bullets placeholder="Bullet points: press Enter for the next point.">${esc(p.text[i]||'')}</textarea></div>`).join('');
   let res = '';
   if (p.checked){
     const all = Object.values(p.text).join(' \n ');
@@ -478,7 +477,7 @@ function unaided(q,s,key,kindLabel){
   const w = s[key];
   const kind = {w6:'unaided', w7:'revisit', ws:'solo'}[key];
   if (w.phase === 'write'){
-    return `<textarea class="long" id="${key}-text" data-w="${key}" placeholder="Write your answer here, as you would in the exam.">${esc(w.text)}</textarea>
+    return `<textarea class="long" id="${key}-text" data-w="${key}" data-bullets placeholder="Write your answer here as bullet points: press Enter for the next point.">${esc(w.text)}</textarea>
       <div class="bar"><button class="btn main" data-act="finish" data-key="${key}" ${w.text.trim().length>20?'':'disabled'}>I’ve finished: mark it</button><span class="note">No hints here. Aim for about 10 minutes.</span></div>`;
   }
   const ticks = q.ms.map(ip => { const sug = ipFound(w.text, ip); const on = w.ticks.includes(ip.n); return `<li><label><input type="checkbox" data-tickw="${ip.n}" data-key="${key}" ${on?'checked':''} ${w.phase==='done'?'disabled':''}><span><span class="ipn">${ip.n}</span> ${esc(ip.t)}${sug?'<span class="sugg">key words found</span>':''}</span></label></li>`; }).join('');
@@ -632,18 +631,35 @@ document.addEventListener('input', e => {
 });
 
 
+/* ---------- bullet points in the answer boxes (Alex, 8 Dec 2026) ----------
+   Enter starts a new "• " line; Enter on an empty bullet removes it; Backspace straight after "• " removes the bullet;
+   the first letter typed in an empty box gets a bullet; Shift+Enter is a plain new line. */
+const BUL = '• ';
+function bulInsert(t, text, from, to){
+  t.focus(); t.setSelectionRange(from, to);
+  if (!(document.execCommand && document.execCommand(text ? 'insertText' : 'delete', false, text))){ t.setRangeText(text, from, to, 'end'); t.dispatchEvent(new Event('input', {bubbles:true})); }
+}
+document.addEventListener('keydown', e => {
+  const t = e.target; if (!t.matches || !t.matches('textarea[data-bullets]') || e.isComposing) return;
+  const a = t.selectionStart, b = t.selectionEnd, v = t.value, ls = v.lastIndexOf('\n', a - 1) + 1, line = v.slice(ls, a);
+  if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey){
+    e.preventDefault();
+    if (line === BUL && a === b && (v[a] === undefined || v[a] === '\n')) bulInsert(t, '', ls, a);
+    else bulInsert(t, '\n' + BUL, a, b);
+  } else if (e.key === 'Backspace' && a === b && line === BUL){
+    e.preventDefault(); bulInsert(t, '', ls, a);
+  }
+});
+document.addEventListener('beforeinput', e => {
+  const t = e.target; if (!t.matches || !t.matches('textarea[data-bullets]')) return;
+  if (t.value === '' && e.inputType === 'insertText' && e.data && e.data.trim()){ e.preventDefault(); bulInsert(t, BUL + e.data, 0, 0); }
+});
+
+
 /* ---------- display settings (saved on this device) ---------- */
 const DKEY = 'trainer-display-v1';
-const SCHEMES = {
- navy:{name:'Navy', a:'#0f2a4a', hi:'#8fb0dd', btn:'#2d5a92', cr:'#1c3a60'},
- teal:{name:'Teal', a:'#0b4a4e', hi:'#7fcbc5', btn:'#1d7376', cr:'#15605f'},
- plum:{name:'Plum', a:'#45204d', hi:'#d2a8d8', btn:'#77407f', cr:'#5c2c64'},
- forest:{name:'Forest', a:'#1d4429', hi:'#95cfa6', btn:'#2f6c42', cr:'#285936'},
- rust:{name:'Rust', a:'#5a2614', hi:'#f0ad8c', btn:'#9a4527', cr:'#73321c'},
- charcoal:{name:'Charcoal', a:'#24272c', hi:'#b9c0ca', btn:'#4b525c', cr:'#373b42'}
-};
 const FONTS = {
- standard:{name:'Standard', body:'"Public Sans",system-ui,sans-serif', head:'Archivo,"Arial Narrow",sans-serif'},
+ standard:{name:'Standard', body:"'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif", head:"'Big Shoulders Display','Arial Narrow',Impact,sans-serif"},
  atkinson:{name:'Atkinson Hyperlegible', body:'"Atkinson Hyperlegible",system-ui,sans-serif', head:'"Atkinson Hyperlegible",system-ui,sans-serif', url:'family=Atkinson+Hyperlegible:wght@400;700', note:'designed to be easy to tell letters apart'},
  lexend:{name:'Lexend', body:'Lexend,system-ui,sans-serif', head:'Lexend,system-ui,sans-serif', url:'family=Lexend:wght@400;500;600;700', note:'wide letter spacing, often preferred by dyslexic readers'},
  nunito:{name:'Nunito', body:'Nunito,system-ui,sans-serif', head:'Nunito,system-ui,sans-serif', url:'family=Nunito:wght@400;600;700;800', note:'rounded and friendly'},
@@ -651,21 +667,20 @@ const FONTS = {
 };
 const SIZES = {standard:{name:'Standard', z:1}, large:{name:'Large', z:1.125}, xl:{name:'Extra large', z:1.25}};
 const THEMES = {system:'Match my device', light:'Light', dark:'Dark'};
-let disp = {theme:'system', scheme:'navy', font:'standard', size:'standard'};
+let disp = {theme:'system', font:'standard', size:'standard'};
 try { Object.assign(disp, JSON.parse(localStorage.getItem(DKEY) || '{}')); } catch(e) {}
 const loadedFonts = new Set();
 function loadFont(f){ if (!f.url || loadedFonts.has(f.url)) return; loadedFonts.add(f.url); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?${f.url}&display=swap`; document.head.appendChild(l); }
 const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
 function applyDisplay(){
-  const r = document.documentElement, sc = SCHEMES[disp.scheme] || SCHEMES.navy, f = FONTS[disp.font] || FONTS.standard;
+  const r = document.documentElement, f = FONTS[disp.font] || FONTS.standard;
   r.dataset.theme = disp.theme === 'system' ? (darkMQ && darkMQ.matches ? 'dark' : 'light') : disp.theme;
-  r.style.setProperty('--accent', sc.a); r.style.setProperty('--accent-hi', sc.hi); r.style.setProperty('--accent-btn', sc.btn); r.style.setProperty('--accent-crumb', sc.cr);
   loadFont(f); r.style.setProperty('--font-body', f.body); r.style.setProperty('--font-head', f.head);
   document.body.style.zoom = (SIZES[disp.size] || SIZES.standard).z;
   fitTitle();
 }
 function fitTitle(){
-  const h = document.querySelector('header.top h1'); if (!h) return;
+  const h = document.querySelector('header.page-head h1'); if (!h) return;
   h.style.fontSize = ''; let s = parseFloat(getComputedStyle(h).fontSize);
   while (h.scrollWidth > h.clientWidth + 1 && s > 12){ s -= 1; h.style.fontSize = s + 'px'; }
 }
@@ -676,12 +691,11 @@ if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => d
 function renderDisp(){
   const grp = (k, opts, label) => `<h3>${label}</h3><div class="opts" role="group" aria-label="${label}">${Object.entries(opts).map(([v,o]) => {
     const name = typeof o === 'string' ? o : o.name;
-    const sw = k === 'scheme' ? `<span class="sw" style="background:${o.a}"></span>` : '';
     const style = k === 'font' ? ` style="font-family:${o.body.replace(/"/g,"'")}"` : '';
-    return `<button class="opt" data-disp="${k}" data-val="${v}" aria-pressed="${disp[k]===v}"${style}>${sw}${esc(name)}</button>`; }).join('')}</div>`;
+    return `<button class="opt" data-disp="${k}" data-val="${v}" aria-pressed="${disp[k]===v}"${style}>${esc(name)}</button>`; }).join('')}</div>`;
   const f = FONTS[disp.font];
   $('#disp').innerHTML = `<h2>Display <button class="x" data-dispclose aria-label="Close">×</button></h2>
-    ${grp('theme', THEMES, 'Light or dark')}${grp('scheme', SCHEMES, 'Colour scheme')}${grp('font', FONTS, 'Font')}${grp('size', SIZES, 'Text size')}
+    ${grp('theme', THEMES, 'Light or dark')}${grp('font', FONTS, 'Font')}${grp('size', SIZES, 'Text size')}
     <p class="note">${f && f.note ? `${esc(f.name)}: ${esc(f.note)}. ` : ''}Your choices are saved on this device only.</p>`;
 }
 function toggleDisp(open){
