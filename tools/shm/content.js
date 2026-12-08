@@ -280,7 +280,7 @@ const en_q2=rnd=>{
       ['total energy = ½kA²','total energy = ½ × '+k+' × '+calcNum(A/100)+'²','total energy = '+c4(E1)+' J','potential energy at x = ½kx²','potential energy at x = '+c4(E2)+' J','½mv² = '+c4(E1)+' − '+c4(E2),'½mv² = '+c4(E1-E2)+' J','v = '+RT(fr('2 × '+c4(E1-E2),g2(m))),'v = '+c3(sp)+' m s⁻¹'])};
 };
 {
-  const NP=' Give answers to 3 significant figures. Press New problems for another pair.';
+  const NP=' Give answers to 3 significant figures. Next question gives the other kind.';
   const cards=IB?[
     ['T = [[1|f]] = [[2π|ω]]','',[om_q1,om_q2]],
     ['a = −ω²x','',[ac_q1,ac_q2]],
@@ -298,7 +298,8 @@ const en_q2=rnd=>{
     ['T = 2π√([[l|g]])','g = 9.81 N kg⁻¹ on Earth.',[pe_q1,pe_q2]],
     ['Energy: Eₖ = ½mv² and conservation','g = 9.81 N kg⁻¹.',[en_q1,en_q2]]
   ];
-  cards.forEach((c,i)=>calcAct('calc',c[0],(c[1]?c[1]+' ':'')+NP.trim(),[calcFix(c[2][0],61+2*i),calcFix(c[2][1],62+2*i)]));
+  // One question per equation, cycling through its kinds with Next question (Alex, 8 Dec 2026: two per card took too much space)
+  cards.forEach((c,i)=>calcAct('calc',c[0],(c[1]?c[1]+' ':'')+NP.trim(),Object.assign([calcFix(c[2][0],61+2*i)],{cycle:c[2]})));
   for(let i=0;i+1<cards.length;i+=2)pairActs('calc',0,1); // a pair leaves the list, so the next two are 0 and 1 again
 }
 

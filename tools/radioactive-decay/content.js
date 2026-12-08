@@ -278,9 +278,9 @@ const hlPts=[];for(let t=0;t<=300;t+=3)hlPts.push([t,HL_B+HL_C0*Math.pow(2,-t/30
 const hlFig=lineGraph({xMin:0,xMax:300,yMin:0,yMax:200,W:520,H:330,points:hlPts,xTicks:[0,30,60,90,120,150,180,210,240,270,300],yTicks:[0,20,40,60,80,100,120,140,160,180,200],
   xLabel:'time / min',yLabel:'count rate / s⁻¹',label:'Graph of measured count rate against time: it starts at 180 per second and falls, levelling off at 20 per second'}).svg;
 {
-  const NP=' Give answers to 3 significant figures. Press New problems for another pair.';
-  calcAct('calc','Whole numbers of half-lives','Press New problems for another pair.',[calcFix(hl_a,61),calcFix(hl_b,62)]);
-  calcAct('calc','Background count rate','Only the count rate from the source halves each half-life; the background stays the same. Press New problems for another pair.',[calcFix(bg_a,63),calcFix(bg_b,64)]);
+  const NP=' Give answers to 3 significant figures. Next question gives the other kind.';
+  calcAct('calc','Whole numbers of half-lives','Next question gives the other kind.',Object.assign([calcFix(hl_a,61)],{cycle:[hl_a,hl_b]}));
+  calcAct('calc','Background count rate','Only the count rate from the source halves each half-life; the background stays the same. Next question gives the other kind.',Object.assign([calcFix(bg_a,63)],{cycle:[bg_a,bg_b]}));
   calcAct('calc','Half-life from a graph','The graph shows the count rate measured near a sample of a radioactive isotope. It includes the background count rate.',[
     {q:'Use the graph to find the background count rate.',unit:'s⁻¹',answer:20,tol:2,
       hints:['After many half-lives almost none of the isotope is left. What is still counted?','Read where the curve levels off.'],
@@ -289,9 +289,9 @@ const hlFig=lineGraph({xMin:0,xMax:300,yMin:0,yMax:200,W:520,H:330,points:hlPts,
       hints:['Subtract the background first: at t = 0 the count rate from the isotope is 180 − 20.','Halve that, add the background back on, and read the time at that count rate.'],
       working:'at t = 0: count rate from the isotope = 180 − 20 = 160 s⁻¹<br>half of it = 80 s⁻¹<br>measured count rate then = 80 + 20 = 100 s⁻¹<br>read at 100 s⁻¹: t = 30 min<br>half-life = 30 min'}
   ],hlFig);
-  calcAct('calc',HLT+'λ = [[ln 2|'+TH+']] and A = λN',(IB?'HL only. N<sub>A</sub> = 6.02 × 10²³ mol⁻¹.':'1 u = 1.66 × 10⁻²⁷ kg.')+NP,[calcFix(de_a,65),calcFix(de_b,66)]);
-  calcAct('calc',IB?HLB+' N = N₀e<sup>−λt</sup>':'A = A₀e<sup>−λt</sup> and N = N₀e<sup>−λt</sup>',(IB?'HL only.':'')+NP,[calcFix(ex_a,67),calcFix(ex_b,68)]);
-  calcAct('calc',HLT+'ln A = ln A₀ − λt',(IB?'HL only. ':'')+'Take logs of A = A₀e<sup>−λt</sup>: a graph of ln A against t is a straight line of gradient −λ.'+NP,[calcFix(ln_a,69),calcFix(ln_b,70)]);
+  calcAct('calc',HLT+'λ = [[ln 2|'+TH+']] and A = λN',(IB?'HL only. N<sub>A</sub> = 6.02 × 10²³ mol⁻¹.':'1 u = 1.66 × 10⁻²⁷ kg.')+NP,Object.assign([calcFix(de_a,65)],{cycle:[de_a,de_b]}));
+  calcAct('calc',IB?HLB+' N = N₀e<sup>−λt</sup>':'A = A₀e<sup>−λt</sup> and N = N₀e<sup>−λt</sup>',(IB?'HL only.':'')+NP,Object.assign([calcFix(ex_a,67)],{cycle:[ex_a,ex_b]}));
+  calcAct('calc',HLT+'ln A = ln A₀ − λt',(IB?'HL only. ':'')+'Take logs of A = A₀e<sup>−λt</sup>: a graph of ln A against t is a straight line of gradient −λ.'+NP,Object.assign([calcFix(ln_a,69)],{cycle:[ln_a,ln_b]}));
   pairActs('calc',0,1);   // the two whole-half-life cards
   pairActs('calc',1,2);   // λ and the exponential (the graph card is now 0)
   eqFillAct('calc',IB?'Complete the decay equations':'Complete the nuclear equations','Type the mass (nucleon) number on top and the atomic (proton) number underneath in each pair of boxes. The top numbers add up to the same on both sides, and so do the bottom numbers.');   // moved from under the decay chart (6 Dec 2026)

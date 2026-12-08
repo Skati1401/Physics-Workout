@@ -1213,14 +1213,17 @@ function createCalc(cfg){
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
   // shows the same problems.
   const makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
+  // Cycle (Alex, 8 Dec 2026): a one-question card given cfg.cycle (or questions.cycle), a list of generators, shows one
+  // question at a time; Next question steps through the generators in turn (seed % length picks one), with new numbers.
+  const cyc=cfg.cycle||qs.cycle;
   // Saved answers carry a signature of the card's questions and generators, so answers saved before a card was changed
   // are not loaded into its new questions (no STORE_KEY bump needed for a Calculate change). A card built with calcFix
   // ignores answers saved before signatures existed.
-  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
+  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
   const apply=s=>{
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
-      const m=makers[i];
+      const m=cyc?cyc[s%cyc.length]:makers[i];
       Object.assign(q,{hint:undefined,hints:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
@@ -1228,8 +1231,10 @@ function createCalc(cfg){
     });
   };
   if(makers.some(Boolean)){
-    const nb=mk('button','btn','New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
-    nb.addEventListener('click',()=>{apply(1+Math.floor(Math.random()*2147483646));reset();b.say('New problems: same skills, new questions.','');});
+    const nb=mk('button','btn',cyc?'Next question':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
+    nb.addEventListener('click',()=>{
+      if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
+      reset();b.say(cyc?'':'New problems: same skills, new questions.','');});
   }
   function check(){
     let ok=0,blank=0,bad=0;
@@ -2075,7 +2080,7 @@ const en_q2=rnd=>{
       ['total energy = ½kA²','total energy = ½ × '+k+' × '+calcNum(A/100)+'²','total energy = '+c4(E1)+' J','potential energy at x = ½kx²','potential energy at x = '+c4(E2)+' J','½mv² = '+c4(E1)+' − '+c4(E2),'½mv² = '+c4(E1-E2)+' J','v = '+RT(fr('2 × '+c4(E1-E2),g2(m))),'v = '+c3(sp)+' m s⁻¹'])};
 };
 {
-  const NP=' Give answers to 3 significant figures. Press New problems for another pair.';
+  const NP=' Give answers to 3 significant figures. Next question gives the other kind.';
   const cards=IB?[
     ['T = [[1|f]] = [[2π|ω]]','',[om_q1,om_q2]],
     ['a = −ω²x','',[ac_q1,ac_q2]],
@@ -2093,7 +2098,8 @@ const en_q2=rnd=>{
     ['T = 2π√([[l|g]])','g = 9.81 N kg⁻¹ on Earth.',[pe_q1,pe_q2]],
     ['Energy: Eₖ = ½mv² and conservation','g = 9.81 N kg⁻¹.',[en_q1,en_q2]]
   ];
-  cards.forEach((c,i)=>calcAct('calc',c[0],(c[1]?c[1]+' ':'')+NP.trim(),[calcFix(c[2][0],61+2*i),calcFix(c[2][1],62+2*i)]));
+  // One question per equation, cycling through its kinds with Next question (Alex, 8 Dec 2026: two per card took too much space)
+  cards.forEach((c,i)=>calcAct('calc',c[0],(c[1]?c[1]+' ':'')+NP.trim(),Object.assign([calcFix(c[2][0],61+2*i)],{cycle:c[2]})));
   for(let i=0;i+1<cards.length;i+=2)pairActs('calc',0,1); // a pair leaves the list, so the next two are 0 and 1 again
 }
 

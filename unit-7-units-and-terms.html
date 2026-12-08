@@ -1111,14 +1111,17 @@ function createCalc(cfg){
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
   // shows the same problems.
   const makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
+  // Cycle (Alex, 8 Dec 2026): a one-question card given cfg.cycle (or questions.cycle), a list of generators, shows one
+  // question at a time; Next question steps through the generators in turn (seed % length picks one), with new numbers.
+  const cyc=cfg.cycle||qs.cycle;
   // Saved answers carry a signature of the card's questions and generators, so answers saved before a card was changed
   // are not loaded into its new questions (no STORE_KEY bump needed for a Calculate change). A card built with calcFix
   // ignores answers saved before signatures existed.
-  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
+  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
   const apply=s=>{
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
-      const m=makers[i];
+      const m=cyc?cyc[s%cyc.length]:makers[i];
       Object.assign(q,{hint:undefined,hints:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
@@ -1126,8 +1129,10 @@ function createCalc(cfg){
     });
   };
   if(makers.some(Boolean)){
-    const nb=mk('button','btn','New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
-    nb.addEventListener('click',()=>{apply(1+Math.floor(Math.random()*2147483646));reset();b.say('New problems: same skills, new questions.','');});
+    const nb=mk('button','btn',cyc?'Next question':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
+    nb.addEventListener('click',()=>{
+      if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
+      reset();b.say(cyc?'':'New problems: same skills, new questions.','');});
   }
   function check(){
     let ok=0,blank=0,bad=0;
