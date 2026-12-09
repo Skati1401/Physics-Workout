@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Graph Trainer</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<meta name="description" content="Edexcel IGCSE, IAL and IB Physics graph skills, step by step: choose the scale, label the axes with quantity and unit, plot the points and draw the line of best fit (SLAPU), spot the mistakes, then find a gradient and the area under a graph; IAL and IB linearise a relationship, process the data and use the gradient and intercept. Easy, Medium and Hard, with new data every time."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.anim-frame{display:block;width:100%;height:600px;border:0}
+<meta name="description" content="Edexcel IGCSE, IAL and IB Physics graph skills, step by step: choose the scale, label the axes with quantity and unit, plot the points and draw the line of best fit (SLAPU), spot the mistakes, then find a gradient and the area under a graph; IAL and IB linearise a relationship, process the data and use the gradient and intercept; IB adds error bars and max and min gradient lines. Easy, Medium and Hard, with new data every time."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.anim-frame{display:block;width:100%;height:600px;border:0}
 .anim-open{font:600 13px 'IBM Plex Mono',ui-monospace,monospace;margin:4px 0 18px}
 .anim-open a{color:var(--accent)}
   /* link from a workout tab to its core practical page, on the heading line to the right of the title */
@@ -742,6 +742,10 @@ table.data th{background:var(--panel-2);font-weight:500;color:var(--ink-soft);te
 /* 3i: the curve of best fit, the ring round an anomaly, a thinner line of best fit, choices beside a graph */
 .graph .g-curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
 .graph .g-curve.is-shown{stroke-dasharray:8 5}
+.graph .g-ebar{stroke:var(--ink);stroke-width:1.6;fill:none}
+.graph .g-ebar.mine{stroke:var(--accent);stroke-width:2.2}
+.graph .g-ebar.is-shown{stroke-dasharray:4 3}
+.gt-ia{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--panel-border);font:600 12px/1.6 var(--f-mono,monospace);color:var(--ink-soft)}
 .graph .g-thin{stroke-width:2}
 .graph .an-ring{fill:none;stroke:var(--bad);stroke-width:2.6}
 .graph .g-cv{fill:none;stroke:var(--ink-soft);stroke-width:2.6;stroke-linejoin:round}   /* 3j: the curve under a tangent */
@@ -2156,6 +2160,270 @@ function genGI(d){
     end:()=>'<p class="gt-end">Gradient from a large triangle on the best-fit line (not from two data points), with its unit; then use '+(lin?'gradient = '+FR(lin.grad):'the gradient')+' to find the constant.</p>'};
 }
 
+/* ================= IB only: error bars, and the IA max and min gradient lines (TODO 10g, 9 Dec 2026) =================
+   Kinds from the IB Physics Question Index (Tools: graphing and uncertainties), wording from these mark schemes (non-reserved papers):
+   draw error bars from a stated absolute or percentage uncertainty: P2 HL Nov 2009 QA1(a) ("both error bars drawn correctly"),
+     Nov 2006 QA1(b)(ii), May 2007 TZ1 QA1(a), Nov 2014 Q1(c);
+   read the uncertainty off a bar: P2 HL Nov 2009 QA1(c)(i), May 2014 TZ1 Q1(a)(i), May 2012 TZ1 QA1(b)(i);
+   a line or smooth curve of best fit within the error bars: P2 HL May 2011 TZ1 QA1(b) ("smooth curve that does not go outside the error bars"),
+     May 2015 TZ2 Q1(b)(ii), May 2014 TZ1 Q1(a)(iii);
+   proportional, linear or neither: P2 HL Nov 2009 QA1(b) ("a straight line cannot be drawn through the error bars that goes through the origin"),
+     Nov 2006 QA1(c)(i) ("allowing for uncertainties in readings, points lie on straight line and line passes through origin"),
+     May 2004 TZ1 QA1(e)(ii) ("straight line will not pass through the regions of uncertainty; relationship is not linear"),
+     May 2011 TZ1 QA1(d)(ii), Nov 2008 QA1(b)(i);
+   the uncertainty in a squared quantity: P2 HL May 2011 TZ1 QA1(d)(i) ("relative uncertainty in D² of 2 × …").
+   The new P1B papers (May 2025 to May 2026) ask the same kinds; their questions are reserved, so none is copied here.
+   Max and min gradient lines: P3 Nov 2020 Q1(b)(iii); an optional IA extra (no new P1B paper asks it). */
+const ebarSVG=(gx,gy,p,u,cls)=>{const x=gx(p.x),a=gy(p.y+u),b=gy(p.y-u);
+  return '<path class="'+(cls||'g-ebar')+'" d="M'+x+','+a+' V'+b+' M'+(x-6)+','+a+' H'+(x+6)+' M'+(x-6)+','+b+' H'+(x+6)+'"/>';};
+const barsSVG=(gx,gy,P,skip)=>P.map((p,i)=>skip&&skip.indexOf(i)>=0?'':ebarSVG(gx,gy,p,p.u)).join('');
+const svgIn=s=>s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+// the straight lines that pass within every bar: for a gradient m, the range of intercepts; the range of gradients (a convex set, so bisect its ends)
+function cRange(P,m){let lo=-Infinity,hi=Infinity;P.forEach(p=>{lo=Math.max(lo,p.y-p.u-m*p.x);hi=Math.min(hi,p.y+p.u-m*p.x);});return lo<=hi+1e-12?[lo,hi]:null;}
+function mRange(P){
+  const F=lsq(P),xs=P.map(p=>p.x),ys=P.map(p=>p.y),dx=Math.max.apply(null,xs)-Math.min.apply(null,xs),dy=Math.max.apply(null,ys)-Math.min.apply(null,ys);
+  const span=Math.abs(F.m)+2*dy/dx+1e-9,a=F.m-span,b=F.m+span,n=2000;let first=null,last=null;
+  for(let i=0;i<=n;i++){const m=a+(b-a)*i/n;if(cRange(P,m)){if(first===null)first=m;last=m;}}
+  if(first===null)return null;
+  const edge=(ok,bad)=>{for(let k=0;k<40;k++){const mid=(ok+bad)/2;if(cRange(P,mid))ok=mid;else bad=mid;}return ok;};
+  return [edge(first,first-(b-a)/n),edge(last,last+(b-a)/n)];
+}
+function originRange(P){let lo=-Infinity,hi=Infinity;for(const p of P){if(p.x<=1e-12){if(Math.abs(p.y)>p.u)return null;continue;}lo=Math.max(lo,(p.y-p.u)/p.x);hi=Math.min(hi,(p.y+p.u)/p.x);}return lo<=hi?[lo,hi]:null;}
+const lineAt=(P,m)=>{const c=cRange(P,m);return {m:m,c:(c[0]+c[1])/2};};
+
+/* contexts: IB-style experiments with new numbers. fit: prop (a straight line through the origin fits within the bars),
+   lin (a straight line fits, but not through the origin), curve (no straight line fits). Hard ones plot a squared quantity. */
+const EB=[
+  {id:'spring',lv:'em',fit:'prop',x:['F','N'],y:['e','cm'],who:'hangs loads on a spring and measures the extension e for each force F',hyp:'e is proportional to F',
+    gen:()=>{const k=rr(1.1,2.4),dx=pk(R,[1,2]);return {xs:seq(dx,dx,6),f:x=>k*x};}},
+  {id:'heat',lv:'em',fit:'prop',x:['E','kJ'],y:['ΔT','°C'],who:'heats a block with an electric heater and measures the temperature rise ΔT for each energy E supplied',hyp:'ΔT is proportional to E',
+    gen:()=>{const k=rr(0.25,0.6);return {xs:seq(5,5,6),f:x=>k*x};}},
+  {id:'rtemp',lv:'em',fit:'lin',x:['θ','°C'],y:['R','Ω'],who:'measures the resistance R of a metal wire at temperatures θ',hyp:'R is proportional to θ',
+    gen:()=>{const R0=rr(12,30),a=rr(0.004,0.006);return {xs:seq(20,15,6),f:x=>R0*(1+a*x)};}},
+  {id:'trolley',lv:'em',fit:'lin',x:['t','s'],y:['v','m s⁻¹'],gu:'m s⁻²',who:'gives a trolley a push down a slope and measures its speed v at times t',hyp:'v is proportional to t',
+    gen:()=>{const u=rr(0.4,0.8),a=rr(0.25,0.5);return {xs:seq(0.5,0.5,6),f:x=>u+a*x};}},
+  {id:'lamp',lv:'m',fit:'curve',x:['V','V'],y:['I','A'],who:'measures the current I in a filament lamp for each potential difference V',hyp:'I is proportional to V',
+    gen:()=>{const Im=rr(0.25,0.45),dx=pk(R,[1,2]);return {xs:seq(dx,dx,6),f:x=>Im*Math.pow(x/(6*dx),0.5)};}},
+  {id:'fall',lv:'m',fit:'curve',x:['t','s'],y:['d','m'],who:'films a ball falling from rest and measures the distance d fallen at times t',hyp:'d is proportional to t',
+    gen:()=>{return {xs:seq(0.2,0.1,6),f:x=>0.5*9.81*x*x};}},
+  {id:'pend',lv:'h',fit:'prop',x:['l','m'],y:['T²','s²'],raw:'T',rawU:'s',pow:2,who:'times a simple pendulum: T is the period for each length l, measured from the support to the centre of the bob',hyp:'T² is proportional to l',
+    gen:()=>{return {xs:seq(0.4,0.1,6),f:x=>4*Math.PI*Math.PI*x/9.81};}},
+  {id:'pendtop',lv:'h',fit:'lin',x:['l','m'],y:['T²','s²'],raw:'T',rawU:'s',pow:2,rp:[3,3.5,4],who:'times a simple pendulum, but measures each length l from the support to the <b>top</b> of the bob',hyp:'T² is proportional to l',
+    gen:()=>{const r=rr(0.06,0.09);return {xs:seq(0.2,0.1,6),f:x=>4*Math.PI*Math.PI*(x+r)/9.81};}},
+  {id:'mspring',lv:'h',fit:'prop',x:['m','kg'],y:['T²','s²'],raw:'T',rawU:'s',pow:2,who:'times the oscillations of a mass m on a spring; T is the period',hyp:'T² is proportional to m',
+    gen:()=>{const k=rr(8,16);return {xs:seq(0.4,0.1,6),f:x=>4*Math.PI*Math.PI*x/k};}},
+  {id:'ramp',lv:'h',fit:'lin',x:['h','m'],y:['v²','m² s⁻²'],raw:'v',rawU:'m s⁻¹',pow:2,gu:'m s⁻²',who:'releases a trolley from heights h on a ramp and measures its speed v at the bottom (there is some friction)',hyp:'v² is proportional to h',
+    gen:()=>{const k=rr(0.8,0.9),c=rr(1.0,1.8);return {xs:seq(0.4,0.1,6),f:x=>2*9.81*k*x-c};}}
+];
+const ebFit=(E,P)=>{const L=mRange(P),O=originRange(P);return !L?'curve':O?'prop':'lin';};
+/* one data set: the grid, the points and their uncertainties. mode: abs (a fixed ± on every point, a whole number of half small squares)
+   or pct (a percentage of each value); Hard: the raw quantity has a percentage uncertainty, doubled for the square. */
+function ebData(E,d){
+  for(let t=0;t<300;t++){
+    const B=E.gen(),xs=B.xs,f0=xs.map(B.f);if(f0.some(y=>!(y>0)))continue;
+    const mode=E.pow?'pow':d==='e'?'abs':(R()<0.55?'pct':'abs');
+    const xmax=Math.max.apply(null,xs),sx=bestStep(xmax,10);if(!sx||xmax<=5*sx)continue;
+    let sy0=bestStep(Math.max.apply(null,f0)*1.08,8);if(!sy0)continue;const mn=sy0/5;
+    let pc=null,rawP=null,uAbs=null;
+    if(mode==='abs')uAbs=pk(R,E.fit==='curve'?[1,1.5]:[1.5,2,2.5,3])*mn;
+    else if(mode==='pct')pc=pk(R,E.fit==='curve'?[2,3,4]:[4,5,8,10]);
+    else{rawP=pk(R,E.rp||[1.5,2,2.5,3]);pc=2*rawP;}
+    const uOf=y=>uAbs!=null?uAbs:y*pc/100;
+    const noise=E.fit==='curve'?0.3:0.45;
+    const P=xs.map((x,i)=>{const u0=uOf(f0[i]);const y=sig(f0[i]+(R()*2-1)*noise*u0,3);return {x:x,y:y,u:uAbs!=null?uAbs:sig(y*pc/100,2)};});
+    const top=Math.max.apply(null,P.map(p=>p.y+p.u)),sy=bestStep(top,8);if(sy!==sy0&&sy!==nextNice(sy0))continue;
+    const minor=sy/5;
+    if(P.some(p=>p.u<0.7*minor)||P[0].u<0.8*minor||P[P.length-1].u<0.8*minor||P.some(p=>p.u>3.6*minor))continue;
+    if(top<=0.5*8*sy)continue;
+    if(ebFit(E,P)!==E.fit)continue;
+    if(E.fit==='curve'&&P.some(p=>Math.abs(p.y-B.f(p.x))>p.u*0.8))continue;
+    const o=axes([0,10*sx,sx,sx/5],[0,8*sy,sy,sy/5],plab(E.x[0],E.x[1]),plab(E.y[0],E.y[1]),{H:400});
+    return {E:E,f:B.f,P:P,o:o,mode:mode,uAbs:uAbs,pc:pc,rawP:rawP,minor:minor,sx:sx,sy:sy};
+  }
+  return null;
+}
+const ebGraph=(G,o2)=>lineGraph(Object.assign({},G.o,{segments:[],label:'The results with their error bars'},o2||{}));
+const xq=G=>G.E.x[0]+' = '+N(G.P[0].x)+uS(G.E.x[1]);
+
+/* ---- draw error bars: drag the end of each bar (or Up and Down; Left, Right or Space moves to the next point), in quarter small squares.
+   Marked to a quarter of a small square or 30 % of the uncertainty, whichever is more. ---- */
+const ERRBAR=(function(){
+  let drag=-1;
+  return {
+    init:t=>({h:t.want.map(()=>0),act:0}),
+    answer:t=>({h:t.want.map(i=>t.pts[i].u),act:0}),
+    draw:function(g,t,s,api){
+      const o=t.o,svg=api.svg;svg.classList.add('graph');
+      const lg=lineGraph(Object.assign({},o,{segments:[],extra:(gx,gy)=>barsSVG(gx,gy,t.pts,t.want)+crosses(gx,gy,t.pts)}));
+      g.innerHTML=svgIn(lg.svg);const gx=lg.gx,gy=lg.gy,st=o.minor[1]/4;
+      t.want.forEach((i,k)=>{const p=t.pts[i],h=s.h[k];
+        if(h>0)g.insertAdjacentHTML('beforeend',ebarSVG(gx,gy,p,h,'g-ebar mine'+(api.shown()?' is-shown':'')));
+        if(!api.locked)g.insertAdjacentHTML('beforeend','<circle class="bf-h'+(k===s.act?' on':'')+'" cx="'+gx(p.x)+'" cy="'+gy(p.y+h)+'" r="9"/>');});
+      svg.setAttribute('tabindex','0');svg.classList.toggle('mk-svg',!api.locked);
+      const near=ev=>{const q=api.pt(ev);if(!q)return 0;let b=0,dd=1e9;t.want.forEach((i,k)=>{const v=Math.abs(gx(t.pts[i].x)-q.x);if(v<dd){dd=v;b=k;}});return b;};
+      const put=(k,h)=>{const n={h:s.h.slice(),act:k};n.h[k]=r6(clamp(snapTo(Math.abs(h),st),0,o.yMax-o.yMin));api.set(n);};
+      svg.onpointerdown=api.locked?null:ev=>{drag=near(ev);try{svg.setPointerCapture(ev.pointerId);}catch(e){}const q=api.pt(ev);if(q)put(drag,lg.iy(q.y)-t.pts[t.want[drag]].y);ev.preventDefault();};
+      svg.onpointermove=api.locked?null:ev=>{if(drag<0)return;const q=api.pt(ev);if(q)put(drag,lg.iy(q.y)-t.pts[t.want[drag]].y);};
+      svg.onpointerup=svg.onpointercancel=()=>{drag=-1;};
+      svg.onclick=null;
+      svg.onkeydown=api.locked?null:ev=>{const k=ev.key;
+        if(k==='ArrowLeft'||k==='ArrowRight'||k===' '||k==='Enter'){ev.preventDefault();api.set({h:s.h,act:(s.act+(k==='ArrowLeft'?-1:1)+t.want.length)%t.want.length});svg.focus({preventScroll:true});return;}
+        if(k==='ArrowUp'||k==='ArrowDown'){ev.preventDefault();put(s.act,s.h[s.act]+(k==='ArrowUp'?1:-1)*st);svg.focus({preventScroll:true});}};
+    },
+    check:function(t,s){
+      const notes=[];let ok=true;
+      t.want.forEach((i,k)=>{const p=t.pts[i],h=s.h[k],lbl=t.xn+' = '+N(p.x)+uS(t.ux),tol=Math.max(t.o.minor[1]/4,0.3*p.u)+1e-9;
+        if(h>0&&Math.abs(h-p.u)<=tol){notes.push([1,'The bar at '+lbl+' goes from '+N(sig(p.y-p.u,3))+' to '+N(sig(p.y+p.u,3))+': ± '+N(p.u)+uS(t.uy)+'.']);return;}
+        ok=false;
+        if(h<=0)notes.push([0,'There is no bar at '+lbl+' yet: drag up from the cross.']);
+        else if(Math.abs(h-2*p.u)<=Math.max(t.o.minor[1]/4,0.3*p.u))notes.push([0,'The bar at '+lbl+' is twice as long as it should be. The uncertainty goes '+N(p.u)+uS(t.uy)+' above the cross <b>and</b> '+N(p.u)+uS(t.uy)+' below it.']);
+        else notes.push([0,'The bar at '+lbl+' is too '+(h>p.u?'long':'short')+'. It should reach ± '+N(p.u)+uS(t.uy)+' from the cross.']);});
+      return {ok:ok,notes:notes};
+    }
+  };
+})();
+// a line or curve of best fit within the error bars: the ruler (BESTFIT) or the curve handles (CURVEFIT), with the bars drawn and marked against them
+function missNotes(t,F){
+  const tol=t.o.minor[1]*0.15,miss=[];
+  t.pts.forEach(p=>{const v=F(p.x);if(Math.abs(v-p.y)>p.u+tol)miss.push([p,v>p.y?'above':'below']);});
+  return miss;
+}
+function barKind(base,straight,how){
+  return Object.assign({},base,{
+    draw:function(g,t,s,api){base.draw(g,t,s,api);const lg=lineGraph(Object.assign({},t.o,{segments:[]}));const at=g.querySelector('.g-ruler,.g-curve,.bf-h');const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');tmp.innerHTML=barsSVG(lg.gx,lg.gy,t.pts);if(at)g.insertBefore(tmp,at);else g.appendChild(tmp);},
+    answer:t=>how?how.answer(t):base.answer(t),
+    check:function(t,s){
+      const F=straight?(L=>x=>L.m*x+L.c)(lineOf(s)):crSpline(t.hx,s.y),miss=missNotes(t,F),notes=[];
+      if(how){const r=how.check(t,s,miss);if(r)return r;}
+      if(!miss.length)return {ok:true,notes:[[1,(straight?'A single straight line':'One smooth curve')+' that passes within every error bar.']]};
+      miss.forEach(m=>notes.push([0,'Your '+(straight?'line':'curve')+' passes '+m[1]+' the error bar at '+t.xn+' = '+N(m[0].x)+uS(t.ux)+'.']));
+      notes.push([0,'The '+(straight?'line':'curve')+' does not have to touch the crosses, but it must not go outside the error bars.']);
+      return {ok:false,notes:notes};
+    }});
+}
+const BARLINE=barKind(BESTFIT,true);
+const BARCURVE=barKind(CURVEFIT,false);
+// the steepest and the least steep lines that still pass through every error bar (IA)
+function worstKind(dir){
+  return barKind(BESTFIT,true,{
+    answer:t=>{const o=t.o,L=lineAt(t.pts,dir>0?t.mr[1]:t.mr[0]),x1=t.xa,x2=t.xb;return {a:[x1,L.m*x1+L.c],b:[x2,L.m*x2+L.c],act:0};},
+    check:(t,s,miss)=>{
+      if(miss.length)return null;
+      const L=lineOf(s),best=(t.mr[0]+t.mr[1])/2,lim=dir>0?t.mr[1]-0.3*(t.mr[1]-best):t.mr[0]+0.3*(best-t.mr[0]);
+      if(dir>0?L.m>=lim:L.m<=lim)return {ok:true,notes:[[1,'The '+(dir>0?'steepest':'least steep')+' line that still passes through every error bar.']]};
+      return {ok:false,notes:[[0,'Your line passes through every error bar, but it could be '+(dir>0?'steeper':'less steep')+'.'],
+        [0,'Pivot it: '+(dir>0?'low':'high')+' in the first error bar and '+(dir>0?'high':'low')+' in the last one, while it still passes through all the others.']]};
+    }});
+}
+const MAXLINE=worstKind(1),MINLINE=worstKind(-1);
+
+function ebTask(G,extra){
+  const E=G.E;return Object.assign({o:G.o,pts:G.P,xn:E.x[0],ux:E.x[1],uy:E.y[1]},extra||{});
+}
+function fitStepEB(G,info){
+  const E=G.E,straight=E.fit!=='curve';
+  if(straight){const mr=mRange(G.P),L=lineAt(G.P,(mr[0]+mr[1])/2);
+    return drawStep({q:'Draw the line of best fit: drag the two ends of the ruler (or use the arrow keys, Space to swap ends). It must pass within every error bar.',letter:'L',kind:BARLINE,
+      task:ebTask(G,{fit:L,tolFit:0,aria:'Crosses with error bars, and a ruler to place'}),info:info||'',sum:'Line of best fit within all the error bars'});}
+  const xs=G.P.map(p=>p.x),a=Math.min.apply(null,xs),b=Math.max.apply(null,xs);
+  return drawStep({q:'Draw the curve of best fit: drag the five handles up or down (or use the arrow keys). It must not go outside the error bars.',letter:'L',kind:BARCURVE,
+    task:ebTask(G,{hx:[0,1,2,3,4].map(i=>r6(a+(b-a)*i/4)),f:G.f,tolFit:0,aria:'Crosses with error bars, and a curve to shape'}),info:info||'',sum:'Smooth curve of best fit within all the error bars'});
+}
+function judgeStep(G,showLine){
+  const E=G.E,P=G.P,ys=E.hyp.split(' is proportional to ');
+  let fig;
+  if(showLine){
+    const O=originRange(P),mr=mRange(P);
+    const extra=(gx,gy)=>barsSVG(gx,gy,P)+crosses(gx,gy,P)+(E.fit==='prop'?rulerSVG(gx,gy,G.o,(O[0]+O[1])/2,0,'g-ruler is-shown'):E.fit==='lin'?(L=>rulerSVG(gx,gy,G.o,L.m,L.c,'g-ruler is-shown'))(lineAt(P,(mr[0]+mr[1])/2)):'');
+    fig=ebGraph(G,{extra:extra}).svg;
+  }else fig=ebGraph(G,{extra:(gx,gy)=>barsSVG(gx,gy,P)+crosses(gx,gy,P)}).svg;
+  const opts=[
+    {t:'Yes: allowing for the uncertainties, a straight line through the origin can be drawn within all the error bars.',ok:E.fit==='prop',
+      why:E.fit==='lin'?'A straight line fits within the bars, but every one of them misses the origin.':'Not even a straight line passes through all the error bars.'},
+    {t:'No: a straight line can be drawn within all the error bars, but it does not pass through the origin.',ok:E.fit==='lin',
+      why:E.fit==='prop'?'Look again: a straight line through the origin does stay inside every bar.':'No straight line passes through all the error bars.'},
+    {t:'No: a straight line cannot be drawn through all the error bars, so the relationship is not linear.',ok:E.fit==='curve',
+      why:'A ruler can be placed so that it passes within every bar.'},
+    {t:'No: the crosses do not all lie exactly on one straight line.',ok:false,
+      why:'Real data never lie exactly on a line. Allowing for the uncertainties, the line only has to pass within each error bar.'}];
+  const ex={prop:'A straight line through the origin passes within every error bar, so the data support “'+E.hyp+'”.',
+    lin:'A straight line fits within the error bars, so the relationship is linear, but the line does not pass through the origin, so '+ys[0]+' is <b>not</b> proportional to '+ys[1]+'.',
+    curve:'The points follow a curve and no straight line passes through all the error bars: the relationship is not linear, so '+ys[0]+' is not proportional to '+ys[1]+'.'}[E.fit];
+  return choice({q:'Do the data support the hypothesis that <b>'+E.hyp+'</b>?',fig:fig,options:opts,explain:ex,
+    sum:{prop:'Supports '+E.hyp+': straight line through the origin within the bars',lin:'Linear but not proportional: the line misses the origin',curve:'Not linear: no straight line fits within the bars'}[E.fit]});
+}
+function genBars(d){
+  const E=pk(R,EB.filter(e=>e.lv.indexOf(d)>=0)),G=ebData(E,d);if(!G)return null;
+  const P=G.P,n=P.length,want=d==='e'?[0,n-1]:[0,n-1],uy=E.y[1],pers=person(R);
+  const stem='<p>'+pers.n+' '+E.who+'.'+(G.mode==='abs'?' The uncertainty in every value of '+E.y[0]+' is <b>± '+N(G.uAbs)+uS(uy)+'</b>.':G.mode==='pct'?' The uncertainty in every value of '+E.y[0]+' is <b>± '+G.pc+' %</b>.':' Each value of '+E.raw+' has an uncertainty of <b>± '+G.rawP+' %</b>.')+'</p>'+
+    (G.mode==='pow'?'<p class="gt-pre">'+FR(E.y[0]+' is plotted against '+E.x[0]+'.')+'</p>':'');
+  const fig0=ebGraph(G,{extra:(gx,gy)=>barsSVG(gx,gy,P,want)+crosses(gx,gy,P)}).svg;
+  const steps=[];
+  const j=d==='e'?ri(1,n-2):n-1,pj=P[j];
+  if(G.mode==='abs'){
+    steps.push(num({q:'The error bar on the point at '+E.x[0]+' = '+N(pj.x)+uS(E.x[1])+' shows the uncertainty in '+E.y[0]+'. Read the <b>absolute uncertainty</b> in '+E.y[0]+' from it.',fig:fig0,
+      lead:'Δ'+E.y[0]+' = ±',unit:uy,answer:pj.u,tol:G.minor/4,
+      wrong:v=>Math.abs(v-2*pj.u)<=G.minor/4?'That is the whole length of the bar. The uncertainty is half of it: from the cross to one end.':'Count the small squares from the cross to one end of the bar. One small square is '+N(G.minor)+uS(uy)+'.',
+      hints:['One small square up the side is '+N(G.minor)+uS(uy)+'.','The uncertainty is from the cross to <b>one</b> end of the bar, not the whole bar.'],
+      working:'The bar goes from '+N(sig(pj.y-pj.u,3))+' to '+N(sig(pj.y+pj.u,3))+uS(uy)+': Δ'+E.y[0]+' = [['+N(sig(2*pj.u,3))+'|2]] = ± '+N(pj.u)+uS(uy),sum:v=>'Δ'+E.y[0]+' = ± '+N(v)+uS(uy)}));
+  }else if(G.mode==='pct'){
+    steps.push(num({q:'Work out the absolute uncertainty in '+E.y[0]+' for the last point, '+E.y[0]+' = '+N(pj.y)+uS(uy)+'.',fig:fig0,lead:'Δ'+E.y[0]+' = ±',unit:uy,answer:pj.u,
+      ok:v=>Math.abs(v-pj.y*G.pc/100)<=Math.max(pj.y*G.pc/100*0.03,G.minor/10),
+      wrong:v=>Math.abs(v-G.pc)<1e-9?'That is the percentage. Find '+G.pc+' % <b>of</b> '+N(pj.y)+'.':'Absolute uncertainty = [[percentage|100]] × the value.',
+      hints:['Absolute uncertainty = [[percentage uncertainty|100]] × value.'],working:'Δ'+E.y[0]+' = [['+G.pc+'|100]] × '+N(pj.y)+' = ± '+N(sig(pj.y*G.pc/100,2))+uS(uy),sum:v=>'Δ'+E.y[0]+' = ± '+N(v)+uS(uy)}));
+  }else{
+    const rp=G.rawP,yp=G.pc;
+    steps.push(choice({q:'The uncertainty in '+E.raw+' is ± '+rp+' %. What is the percentage uncertainty in <b>'+E.y[0]+'</b>?',fig:fig0,
+      options:[{t:yp+' %',ok:true},{t:rp+' %',why:'Squaring a quantity changes its percentage uncertainty.'},{t:N(r6(rp/2))+' %',why:'That would be for a square root. For a square, multiply the percentage by 2.'},{t:N(r6(rp*rp))+' %',why:'Percentage uncertainties are not squared: multiply by the power instead.'}].filter((x,i,A)=>A.findIndex(y=>y.t===x.t)===i),
+      explain:'For a power, multiply the percentage uncertainty by the power: '+E.y[0]+' has 2 × '+rp+' % = <b>'+yp+' %</b>.',sum:'Percentage uncertainty in '+E.y[0]+' = '+yp+' %'}));
+    steps.push(num({q:'Work out the absolute uncertainty in '+E.y[0]+' for the last point, '+E.y[0]+' = '+N(pj.y)+uS(uy)+'.',fig:fig0,lead:'Δ'+E.y[0]+' = ±',unit:uy,answer:pj.u,
+      ok:v=>Math.abs(v-pj.y*yp/100)<=Math.max(pj.y*yp/100*0.04,G.minor/10),
+      wrong:v=>Math.abs(v-pj.y*rp/100)<=pj.y*rp/100*0.05?'That uses the '+rp+' % for '+E.raw+'. '+E.y[0]+' has '+yp+' %.':'Absolute uncertainty = [[percentage|100]] × the value.',
+      hints:['Use the '+yp+' % for '+E.y[0]+': absolute uncertainty = [['+yp+'|100]] × '+N(pj.y)+'.'],working:'Δ'+E.y[0]+' = [['+yp+'|100]] × '+N(pj.y)+' = ± '+N(sig(pj.y*yp/100,2))+uS(uy),sum:v=>'Δ'+E.y[0]+' = ± '+N(v)+uS(uy)}));
+  }
+  const uTxt=G.mode==='abs'?'± '+N(G.uAbs)+uS(uy)+' on each point':'first point ± '+N(P[0].u)+uS(uy)+', last point ± '+N(P[n-1].u)+uS(uy);
+  steps.push(drawStep({q:'Draw the error bars on the first and last points ('+uTxt+'): drag up from each cross, or use the arrow keys (Space moves to the other point).',letter:'',kind:ERRBAR,
+    task:ebTask(G,{want:want,aria:'Crosses with error bars: two points still need theirs'}),sum:'Both error bars drawn: '+uTxt}));
+  if(d==='e'){steps.push(fitStepEB(G));steps.push(judgeStep(G,true));}
+  else{steps.push(judgeStep(G,false));steps.push(fitStepEB(G));}
+  return {stem:stem,steps:steps,end:()=>'<p class="gt-end">An error bar goes the uncertainty <b>above and below</b> each point. The line (or curve) of best fit must pass within every bar, and the data support “'+E.hyp+'” only if a straight line <b>through the origin</b> does.</p>'};
+}
+
+/* ---------- IA extra: the steepest and least steep lines through the error bars, and the uncertainty in the gradient ---------- */
+function genMaxMin(d){
+  const E=pk(R,EB.filter(e=>e.fit!=='curve'&&(d==='h'?true:e.lv.indexOf(d==='e'?'e':'m')>=0))),G=ebData(E,d==='h'?'h':d);if(!G)return null;
+  const P=G.P,mr=mRange(P);if(!mr||mr[1]-mr[0]<1e-9)return null;
+  const xa=P[0].x,xb=P[P.length-1].x,uy=E.y[1],ux=E.x[1];
+  const gU=E.gu||(uy&&ux?uy+' '+ux+'⁻¹':uy||(ux?ux+'⁻¹':''));
+  const Lb=lineAt(P,(mr[0]+mr[1])/2),Lh=lineAt(P,mr[1]),Ll=lineAt(P,mr[0]);
+  const yAt=(L,x)=>L.m*x+L.c;
+  const rd=v=>sig(v,3);
+  const pH=[[xa,rd(yAt(Lh,xa))],[xb,rd(yAt(Lh,xb))]],pL=[[xa,rd(yAt(Ll,xa))],[xb,rd(yAt(Ll,xb))]];
+  const gH=(pH[1][1]-pH[0][1])/(xb-xa),gL=(pL[1][1]-pL[0][1])/(xb-xa),dm=(gH-gL)/2,gb=(gH+gL)/2;
+  const figBoth=ebGraph(G,{extra:(gx,gy)=>barsSVG(gx,gy,P)+crosses(gx,gy,P)+rulerSVG(gx,gy,G.o,Lh.m,Lh.c,'g-ruler')+rulerSVG(gx,gy,G.o,Ll.m,Ll.c,'g-ruler is-shown')+
+    (d==='e'?'':[pH[0],pH[1],pL[0],pL[1]].map(q=>dot(gx,gy,q[0],q[1])).join('')),label:'The steepest (solid) and least steep (dashed) lines'}).svg;
+  const task=ebTask(G,{mr:mr,xa:xa,xb:xb,fit:Lb,tolFit:0,aria:'Crosses with error bars, and a ruler to place'});
+  const pers=person(R);
+  const steps=[
+    drawStep({q:'Draw the <b>steepest</b> straight line that still passes through every error bar.',letter:'',kind:MAXLINE,task:task,sum:'Steepest line drawn'}),
+    drawStep({q:'Now draw the <b>least steep</b> straight line that still passes through every error bar.',letter:'',kind:MINLINE,task:task,sum:'Least steep line drawn'})];
+  const wM=(p,g)=>'gradient = [[Δy|Δx]] = [['+N(p[1][1])+' − '+N(p[0][1])+'|'+N(p[1][0])+' − '+N(p[0][0])+']] = '+N(sig(g,3))+uS(gU);
+  if(d!=='e'){
+    const pq=q=>'('+N(q[0])+', '+N(q[1])+')';
+    steps.push(num({q:'Use the two marked points on the <b>steepest</b> line (solid) to find its gradient.',fig:figBoth,side:'The steepest line passes through <b>'+pq(pH[0])+'</b> and <b>'+pq(pH[1])+'</b>.',lead:'max gradient =',unit:gU,answer:gH,ok:v=>Math.abs(v-gH)<=Math.abs(gH)*0.02,
+      store:(Q,v)=>{Q.gH=v;},hints:['gradient = [[Δy|Δx]], using the two marked points.'],working:wM(pH,gH),sum:v=>'max gradient = '+N(v)+uS(gU)}));
+    steps.push(num({q:'Use the two marked points on the <b>least steep</b> line (dashed) to find its gradient.',fig:figBoth,side:'The least steep line passes through <b>'+pq(pL[0])+'</b> and <b>'+pq(pL[1])+'</b>.',lead:'min gradient =',unit:gU,answer:gL,ok:v=>Math.abs(v-gL)<=Math.abs(gL)*0.02,
+      store:(Q,v)=>{Q.gL=v;},hints:['gradient = [[Δy|Δx]], using the two marked points.'],working:wM(pL,gL),sum:v=>'min gradient = '+N(v)+uS(gU)}));
+  }
+  steps.push(num({q:'Work out the <b>uncertainty in the gradient</b>.',fig:figBoth,lead:'Δgradient = ±',unit:gU,answer:dm,
+    side:d==='e'?'The steepest line has a gradient of <b>'+N(sig(gH,3))+uS(gU)+'</b>; the least steep has <b>'+N(sig(gL,3))+uS(gU)+'</b>.':'',
+    ok:(v,Q)=>{const a=((Q.gH!=null?Q.gH:gH)-(Q.gL!=null?Q.gL:gL))/2;return Math.abs(v-dm)<=Math.abs(dm)*0.05||Math.abs(v-a)<=Math.abs(a)*0.03;},
+    wrong:v=>Math.abs(v-2*dm)<=Math.abs(dm)*0.1?'That is the whole difference. The uncertainty is <b>half</b> of it.':'Δgradient = [[max gradient − min gradient|2]].',
+    hints:['Δgradient = [[max gradient − min gradient|2]].'],working:'Δgradient = [['+N(sig(gH,3))+' − '+N(sig(gL,3))+'|2]] = ± '+N(sig(dm,2))+uS(gU),sum:v=>'Δgradient = ± '+N(v)+uS(gU)}));
+  return {stem:'<p>'+pers.n+' '+E.who+'. The results are plotted with their error bars. <span class="gt-ia">For your IA</span></p>',steps:steps,
+    end:()=>'<p class="gt-end">Gradient = '+N(sig(gb,3))+' ± '+N(sig(dm,1))+uS(gU)+' (about ± '+N(sig(100*dm/Math.abs(gb),2))+' %). The best-fit gradient lies between the two worst-fit lines; half the difference between them is its uncertainty.</p>'};
+}
+
 /* ================= tabs, switches and the question runner ================= */
 const TABS={
   igcse:[
@@ -2172,7 +2440,9 @@ const TABS={
     {id:'process',label:'Process and Plot',title:'Process and Plot',intro:'Process the readings, choose the scale, plot the points and draw the line of best fit.',gen:genProcess},
     {id:'gi',label:'Gradient and Intercept',title:'Gradient and Intercept',intro:'Find the gradient from a large triangle on the line, give its unit, and use it to find the constant.',gen:genGI}]
 };
-TABS.ib=TABS.ial;
+TABS.ib=TABS.ial.concat([
+  {id:'bars',label:'Error Bars',title:'Error Bars',intro:'An error bar shows the uncertainty <b>above and below</b> a point. Draw them, then a line or curve of best fit that passes within every bar: does a straight line through the origin fit?',gen:genBars},
+  {id:'maxmin',label:'Max and Min (IA)',title:'Max and Min Gradient Lines (IA)',intro:'Optional, for your IA (no new Paper 1B asks it): the steepest and least steep lines that still pass through every error bar. Half the difference in their gradients is the uncertainty in the gradient.',gen:genMaxMin}]);
 const tabsNow=()=>TABS[LV];
 let CUR=null;
 const counted={};
@@ -2242,7 +2512,7 @@ $$('#gt-dif button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v==
 byId('gt-tabs').addEventListener('keydown',e=>{const ids=tabsNow().map(t=>t.id),i=ids.indexOf(CUR);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+ids.length)%ids.length;openTab(ids[j],true);byId('tab-'+ids[j]).focus();}});
 setSwitch('gt-dif',DIF);
 setLevel(LV,true);
-if(/[?&]test\b/.test(location.search))window.__gt={TABS:TABS,CTX:CTX,LIN:LIN,DAT:DAT,dataSet:dataSet,gens:{genScale,genAxes,genPoints,genLine,genWhole,genSpot,genGradient,genArea,genLinearise,genProcess,genGI},setDif:v=>{DIF=v;},setLv:v=>{LV=v;},lv:()=>LV};
+if(/[?&]test\b/.test(location.search))window.__gt={TABS:TABS,CTX:CTX,LIN:LIN,DAT:DAT,dataSet:dataSet,gens:{genScale,genAxes,genPoints,genLine,genWhole,genSpot,genGradient,genArea,genLinearise,genProcess,genGI,genBars,genMaxMin},EB:EB,ebData:ebData,mRange:mRange,originRange:originRange,kinds:{ERRBAR,BARLINE,BARCURVE,MAXLINE,MINLINE},setDif:v=>{DIF=v;},setLv:v=>{LV=v;},lv:()=>LV};
 
 })();
 </script>
