@@ -545,6 +545,8 @@ function render(){
   else html = renderHome();
   $('#app').innerHTML = html;
   const rb = $('#resetBtn'); if (rb){ rb.hidden = !((v.name === 'q' || v.name === 'solo') && Q[v.id]); disarmReset(); }
+  const pb = $('#reportBtn'); if (pb) pb.hidden = !((v.name === 'q' || v.name === 'solo') && Q[v.id]);
+  if ($('#report') && !$('#report').hidden) toggleReport(false);
   save();
 }
 let resetTimer = null;
@@ -713,6 +715,59 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#disp').hidden){ toggleDisp(false); $('#dispBtn').focus(); } });
 applyDisplay();
+
+/* ---------- report a problem (Alex, 9 Dec 2026) ----------
+   Sends the question, stage, problem and an optional note. With CFG.reportForm set
+   ({url, q, stage, problem, note}: the form's viewform URL and its entry.N ids from a pre-filled link)
+   it opens the Google Form pre-filled in a new tab; without it, it is counted as a GoatCounter event
+   (path "six-mark-reasoning-trainer#report-…", the note in the title). */
+const PROBLEMS = {marking:'It marked my answer wrong', question:'The question or figure is wrong', broken:'Something doesn’t work', other:'Something else'};
+let repPick = null;
+function repContext(){
+  const v = store.view, q = Q[v.id], s = q ? st(v.id) : null;
+  const stage = v.name === 'solo' ? 'Write unaided (solo)' : s ? `${s.stage} ${STAGES[s.stage-1]}` : '';
+  return {id: v.id, ref: q ? q.ref : '', stage};
+}
+function renderReport(sent, bad){
+  const c = repContext();
+  $('#report').innerHTML = `<h2 id="reportHead">Report a problem <button class="x" data-repclose aria-label="Close">×</button></h2>
+    <p class="note">${esc(c.ref)} · Stage ${esc(c.stage)}</p>
+    ${sent ? `<p class="sent${bad ? ' bad' : ''}" role="status">${sent}</p><div class="send-row"><button class="btn" data-repclose>Close</button></div>` : `
+    <h3>What’s wrong?</h3><div class="opts" role="group" aria-label="What’s wrong?">${Object.entries(PROBLEMS).map(([k,l]) => `<button class="opt" data-rep="${k}" aria-pressed="${repPick===k}">${esc(l)}</button>`).join('')}</div>
+    <h3><label for="repNote">Tell us more (optional)</label></h3>
+    <textarea id="repNote" maxlength="300" placeholder="e.g. I wrote “the drag equals the weight” and it wasn’t ticked"></textarea>
+    <div class="send-row"><button class="btn main" data-repsend ${repPick ? '' : 'disabled'}>Send</button><span class="note">Don’t write your name: reports are anonymous.</span></div>`}`;
+}
+function toggleReport(open){
+  const p = $('#report'), b = $('#reportBtn'); open = open ?? p.hidden;
+  if (open){ repPick = null; renderReport(); }
+  p.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  if (open) p.querySelector('.opt')?.focus();
+}
+function sendReport(){
+  const c = repContext(), note = ($('#repNote')?.value || '').trim().slice(0, 300), problem = PROBLEMS[repPick] || repPick;
+  const F = CFG.reportForm;
+  if (F && F.url){
+    const u = new URL(F.url), set = (k, val) => { if (F[k]) u.searchParams.set(F[k], val); };
+    u.searchParams.set('usp', 'pp_url'); set('q', c.ref); set('stage', c.stage); set('problem', problem); set('note', note);
+    window.open(u.toString(), '_blank', 'noopener');
+    return renderReport('Thanks! Your report is open in a new tab: press Submit there to send it.');
+  }
+  try {
+    if (!(window.goatcounter && window.goatcounter.count)) throw new Error('no counter');
+    window.goatcounter.count({path: `six-mark-reasoning-trainer#report-${c.id}-s${(c.stage.match(/^\d+/)||['solo'])[0]}-${repPick}`, title: `Report · ${c.ref} · ${c.stage} · ${problem}${note ? ` · “${note}”` : ''}`, event: true});
+    renderReport('Thanks! Your report has been sent.');
+  } catch (err){ renderReport('Sorry, the report couldn’t be sent from this device. Please tell your teacher which question it was.', true); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && b.id === 'reportBtn') return toggleReport();
+  if (b && b.dataset.repclose !== undefined){ toggleReport(false); return $('#reportBtn').focus(); }
+  if (b && b.dataset.rep){ repPick = b.dataset.rep; $('#report').querySelectorAll('[data-rep]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#report').querySelector('[data-repsend]').disabled = false; return; }
+  if (b && b.dataset.repsend !== undefined) return sendReport();
+  if (!$('#report').hidden && !e.target.closest('#report')) toggleReport(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#report').hidden){ toggleReport(false); $('#reportBtn').focus(); } });
 
 window.__T = {Q, INDEX, CFG, ipLocate, ipFound, breakdown, hasAny, assess, modelOrder, splitSents, findIn, scorePts, POINTS, FUZZY};
 render();

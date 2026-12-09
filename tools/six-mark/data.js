@@ -1,4 +1,20 @@
 const INDEX = [
+ {"id":"ial-WPH11-oct-2019_q13~b","ref":"WPH11 Oct 2019 Q13(b)","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"ial-WPH11-oct-2020_q14","ref":"WPH11 Oct 2020 Q14","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"ial-WPH11-jan-2021_q15","ref":"WPH11 Jan 2021 Q15","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"ial-WPH11-jun-2021_q15","ref":"WPH11 Jun 2021 Q15","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"ial-WPH11-oct-2021_q15","ref":"WPH11 Oct 2021 Q15","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"as-8PH0-01-jun-2016_q10~b","ref":"8PH0/01 Jun 2016 Q10(b)","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2017_q5","ref":"9PH0/03 Jun 2017 Q5","unit":1,"topic":"1.3","cw":"Criticise"},
+ {"id":"as-8PH0-01-jun-2018_q14~c","ref":"8PH0/01 Jun 2018 Q14(c)","unit":1,"topic":"1.3","cw":"Discuss"},
+ {"id":"as-8PH0-01-jun-2019_q14~a","ref":"8PH0/01 Jun 2019 Q14(a)","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2019_q12~b","ref":"9PH0/03 Jun 2019 Q12(b)","unit":1,"topic":"1.3","cw":"Assess"},
+ {"id":"as-8PH0-01-jun-2022_q14","ref":"8PH0/01 Jun 2022 Q14","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"as-8PH0-01-jun-2025_q13~a","ref":"8PH0/01 Jun 2025 Q13(a)","unit":1,"topic":"1.3","cw":"Explain"},
+ {"id":"ial-WPH11-jun-2019_q16~c","ref":"WPH11 Jun 2019 Q16(c)","unit":1,"topic":"1.4","cw":"Explain"},
+ {"id":"ial-WPH11-jan-2020_q14","ref":"WPH11 Jan 2020 Q14","unit":1,"topic":"1.4","cw":"Explain"},
+ {"id":"as-8PH0-01-nov-2021_q15~b","ref":"8PH0/01 Nov 2021 Q15(b)","unit":1,"topic":"1.4","cw":"Explain"},
+ {"id":"as-8PH0-02-jun-2024_q13~b","ref":"8PH0/02 Jun 2024 Q13(b)","unit":1,"topic":"1.4","cw":"Explain"},
  {"id":"ial-WPH15-oct-2020_q17~b","ref":"WPH15 Oct 2020 Q17(b)","unit":5,"topic":"5.3","cw":"Explain"},
  {"id":"a2-9PH0-02-jun-2025_q14","ref":"9PH0/02 Jun 2025 Q14","unit":5,"topic":"5.3","cw":"Explain"},
  {"id":"ial-WPH15-jun-2021_q18~e","ref":"WPH15 Jun 2021 Q18(e)","unit":5,"topic":"5.4","cw":"Explain"},
@@ -50,9 +66,12 @@ const CFG = {
  title:'Six-Mark Reasoning Trainer – Physics',
  intro:'IAL Physics six-mark questions, built up step by step: decode the question, order the reasoning, write the links, mark an answer, then write your own.',
  group:'Unit', groups:'units', topicWord:'Topic', qWord:'six-mark question',
- homeHead:'Choose a unit', homeNote:'Questions are grouped by IAL unit. Some come from Edexcel A level (9PH0) papers, which use the same style of mark scheme.',
+ homeHead:'Choose a unit', homeNote:'Questions are grouped by IAL unit. Some come from Edexcel AS and A level (8PH0, 9PH0) papers, which use the same style of mark scheme.',
  groupNote:'Choose a topic. Topic numbers follow the IAL specification.',
- none:'Coming soon'
+ none:'Coming soon',
+ // Report a problem: null sends reports to the GoatCounter dashboard. To use a Google Form, set
+ // {url:'https://docs.google.com/forms/d/e/…/viewform', q:'entry.…', stage:'entry.…', problem:'entry.…', note:'entry.…'}
+ reportForm: null
 };
 const UNITS = [
  {n:1, name:'Mechanics and materials'},
@@ -60,7 +79,7 @@ const UNITS = [
  {n:4, name:'Further mechanics, fields and particles'},
  {n:5, name:'Thermodynamics, radiation, oscillations and cosmology'}
 ];
-const TOPICS = {'5.3':'Thermodynamics','5.4':'Nuclear decay','5.5':'Oscillations','5.6':'Astrophysics and cosmology'};
+const TOPICS = {'1.3':'Mechanics','1.4':'Materials','5.3':'Thermodynamics','5.4':'Nuclear decay','5.5':'Oscillations','5.6':'Astrophysics and cosmology'};
 const tname = k => `${k} – ${TOPICS[k] || ''}`;
 
 const Q = {};
@@ -77,6 +96,989 @@ const SLOWW = ['slower','more slowly','less quickly','less fast','move slowly','
 const AREAW = ['area','f/a','f / a'];
 const PER_COLL = ['each collision','per collision','each time','every collision','each impact','per impact','in a collision','during a collision','during each collision','during collisions','on collision','on impact','when it collides','when they collide','when a molecule','when molecules','when it hits','when they hit','each molecule','a molecule','collides with','collide with','bounce'];
 const INTERMOL = ['(collide|collides|colliding|collisions?) (with|between) (each other|one another|other molecules|other air molecules|themselves)','collisions? between (the )?(air |gas )?molecules(?! and (the )?(wall|walls|container|piston|sides|ball))'];
+
+// ---------- Unit 1 (added 9 Dec 2026) ----------
+const KEW = ['kinetic','k.e',' ke ','ke increases','ke decreases','ke is'];
+const N3W = ['third law','n3','3rd law','newton\'s 3','newtons 3','newton 3'];
+const N2W = ['second law','n2','2nd law','f = ma','f=ma'];
+
+// Topic 1.3 – Mechanics
+
+defQ('ial-WPH11-oct-2019_q13~b', {
+  shape: 'Two chains: vertical motion (forces → deceleration → height) and horizontal motion (force → velocity → distance)',
+  text: `A golf ball is hit from level ground. The diagram shows the trajectory of the ball without air resistance and with air resistance.
+[img:golfpaths]
+Explain the differences between the two paths.`,
+  decode: [
+    [1,'Which forces act on the ball as it moves up, with air resistance','Weight and the vertical component of air resistance both act downwards, so the resultant force is larger.'],
+    [1,'How quickly the upward velocity decreases','A larger downward resultant force gives a larger vertical deceleration.'],
+    [1,'Why the maximum height is lower','The upward velocity reaches zero sooner, so the ball doesn’t rise as high.'],
+    [1,'What air resistance does to the horizontal motion','There is now a horizontal force, so a horizontal deceleration.'],
+    [1,'Why the ball lands closer','A lower horizontal velocity means a shorter horizontal distance.'],
+    [0,'Calculating the range with the equations of motion','No values are given. The question asks you to explain the differences.'],
+    [0,'Why golf balls have dimples','Not asked: the question compares the two paths.'],
+    [0,'The energy of the ball when it lands','The marks are for the forces and motion, vertical and horizontal.']
+  ],
+  ok: [
+    ['v1','When the ball is moving up, both the weight and the vertical component of air resistance act downwards.','IP1'],
+    ['v2','So the vertical deceleration is greater, and the upward velocity decreases more quickly.','IP2'],
+    ['v3','So the maximum height is lower.','IP3'],
+    ['h1','Air resistance also acts horizontally, so there is a horizontal deceleration.','IP4'],
+    ['h2','So the average horizontal velocity is lower.','IP5'],
+    ['h3','So the ball travels a shorter horizontal distance before it lands.','IP6']
+  ],
+  wrong: [
+    ['x1','Air resistance acts upwards on the ball as it rises.','Wrong: air resistance always opposes the motion. While the ball rises, it acts downwards (and backwards), adding to the weight.',['air resistance[^.;]*(acts?|pushes|points) up','upward air resistance']],
+    ['x2','Without air resistance, there is no force on the ball, so it travels further.','Wrong: the weight still acts on the ball all the time. Without air resistance there is just no horizontal force.',['(there is|there are|there.s) no forces?( acting)?( on (it|the ball))?(,|\\.|$| so)'],{neg:false}],
+    ['x3','With air resistance, the horizontal velocity stays constant.','Wrong: air resistance has a horizontal component, so the horizontal velocity decreases. It is only constant without air resistance.',['(?<!out )with air resistance[^.;]*horizontal (velocity|speed)[^.;]*(constant|stays the same|unchanged)']]
+  ],
+  irr: [
+    ['i1','The ball’s kinetic energy is lowest at the top of its path.','True, but it doesn’t explain why the paths are different. It earns nothing.'],
+    ['i2','Golf balls have dimples to change the air flow around them.','True, but not what the question asks about.']
+  ],
+  chains: [['Vertical motion','v1|v2|v3'],['Horizontal motion','h1|h2|h3']],
+  concl: null,
+  gaps: [
+    ['v2','Missing link: what do the extra downward forces do to the upward motion?', [['vertical or upward motion',['vertical','upward','going up','moving up','rising']],['decelerates more / slows more quickly',['decelerat','slows','more quickly','faster']]]],
+    ['h2','Missing link: what does the horizontal deceleration do?', [['names the horizontal velocity',['horizontal']],['says it is lower',['lower','less','smaller','decrease','reduc']]]]
+  ],
+  ms: [
+    ['IP1','when moving up, weight and (the vertical component of) air resistance are acting / air resistance increases the resultant force', [[['weight','gravity','gravitational'],['air resistance','drag'],['down','both','act']],[['air resistance','drag'],['resultant','net force'],['increase','larger','greater','bigger']]]],
+    ['IP2','(when moving up) the downward / vertical deceleration increases, or the upward velocity decreases more quickly', [[['vertical','upward','upwards','going up','moving up','rises','rising'],['decelerat','slows','slow down','velocity decreases','speed decreases'],['more quickly','faster','greater','larger','bigger','more rapid','quicker','increases']]]],
+    ['IP3','(so the maximum) height is lower', [[['height','highest point','peak','as high'],['lower','less','smaller','reduced','not as','decrease']],[['less high','not as high','not go as high','lower maximum','reaches a lower','rises less','goes less high']]]],
+    ['IP4','there is a horizontal deceleration / force (due to air resistance)', [[['horizontal'],['decelerat','force','slows','slowing','slowed','slow down']]]],
+    ['IP5','(so the average) horizontal velocity is lower', [[['horizontal'],['velocity','speed'],['lower','less','smaller','decrease','reduc','slower']]]],
+    ['IP6','the ball travels a shorter (total) distance', [[['shorter','less far','not as far','as far','closer'],['distance','range','lands','travel','goes']],[['range','horizontal distance','distance travelled'],['smaller','less','reduced','lower','decrease']]]]
+  ],
+  ex: {
+    s: ['With air resistance, the ball slows down more quickly as it rises.',
+        'So its maximum height is lower.',
+        'Air resistance acts upwards on the ball as it rises, which slows it down.',
+        'Horizontally, air resistance slows the ball down.',
+        'So the ball does not travel as far.'],
+    credit: {IP2:[0], IP3:[1], IP4:[3], IP6:[4]},
+    missing: {IP1:'Never names the forces acting while the ball rises: the weight and the vertical component of air resistance both act downwards.', IP5:'Never says that the (average) horizontal velocity is lower, which is the link between the horizontal force and the shorter distance.'},
+    wrong: {2:'Air resistance opposes the motion, so while the ball rises it acts downwards (and backwards), not upwards.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. Naming the forces on the rising ball, and the lower horizontal velocity, would complete both chains.'
+  },
+  prompts: [['Going up','Which forces act on the ball as it rises, and what does that do to how quickly it slows down?'],['Height','What does this do to the maximum height?'],['Horizontally','What does air resistance do horizontally, and so to the horizontal velocity and the distance travelled?']]
+});
+
+defQ('ial-WPH11-oct-2020_q14', {
+  shape: 'Two chains: before the parachute (maximum acceleration → terminal velocity) and after it opens (deceleration → lower terminal velocity)',
+  text: `A skydiver jumps from an aeroplane and accelerates until she reaches terminal velocity. At a time t₁, she opens a parachute and a second, lower terminal velocity is reached before landing safely at time t₂.
+The acceleration–time graph for the motion of the skydiver is shown.
+[img:skydiveracc]
+Explain the shape of the graph. You should refer to the forces acting on the skydiver.`,
+  decode: [
+    [1,'Why the acceleration is greatest at the start','At first her weight is the only force (her speed is zero), so the acceleration is g.'],
+    [1,'How the air resistance changes as she speeds up','Air resistance increases with velocity.'],
+    [1,'Why the acceleration falls to zero','The resultant force decreases until the forces balance: terminal velocity.'],
+    [1,'What happens to the forces when the parachute opens at t₁','The air resistance increases and is greater than her weight.'],
+    [1,'Why the graph goes below zero','The resultant force is upwards, so she decelerates.'],
+    [1,'Why the second terminal velocity is lower','Air resistance equals her weight at a lower velocity.'],
+    [0,'Calculating her terminal velocity','No values are given. The question asks you to explain the shape.'],
+    [0,'Her energy changes as she falls','The question asks about the forces on her.']
+  ],
+  ok: [
+    ['p1','At first the only force on her is her weight, so her acceleration is a maximum (equal to g).','IP1'],
+    ['p2','As her velocity increases, the air resistance increases.','IP2'],
+    ['p3','So the resultant force decreases until it is zero, and she reaches terminal velocity: the acceleration is zero.','IP3'],
+    ['q1','When the parachute opens at t₁, the air resistance increases and becomes greater than her weight.','IP4'],
+    ['q2','So the resultant force is upwards and she decelerates: the acceleration is negative.','IP5'],
+    ['q3','The second terminal velocity is lower, because the air resistance equals her weight at a lower velocity.','IP6']
+  ],
+  wrong: [
+    ['x1','When the parachute opens, she moves upwards.','Wrong: she slows down but keeps falling. It is the resultant force that is upwards, not her velocity.',['(she|skydiver|diver)[^.;]*(moves?|goes|travels?|rises?|shoots?) up','upward (velocity|motion)']],
+    ['x2','At terminal velocity there are no forces acting on her.','Wrong: her weight and the air resistance still act. They are equal and opposite, so the resultant force is zero.',['no forces?( are)? act','no forces? on her'],{neg:false}],
+    ['x3','Her weight decreases as she falls, so the acceleration decreases.','Wrong: her weight stays the same. The acceleration decreases because the air resistance increases.',['weight (decreases|gets smaller|reduces|is reduced|goes down)']]
+  ],
+  irr: [
+    ['i1','Her parachute has a large surface area.','True, but the marks are for how the forces change, not why the parachute works.'],
+    ['i2','Her gravitational potential energy decreases as she falls.','True, but the question asks about the forces on her.']
+  ],
+  chains: [['Before the parachute','p1|p2|p3'],['After the parachute opens','q1|q2|q3']],
+  concl: null,
+  gaps: [
+    ['p2','Missing link: why does the acceleration decrease as she speeds up?', [['names air resistance',['air resistance','drag']],['says it increases',['increase','greater','larger','bigger']]]],
+    ['q2','Missing link: why does the graph go below zero at t₁?', [['resultant force upwards',['resultant','upward']],['she decelerates',['decelerat','negative']]]]
+  ],
+  ms: [
+    ['IP1','acceleration is maximum (or acceleration = g) initially', [[['acceleration'],['maximum','greatest','largest','highest','9.81','equal to g','equals g','= g','acceleration of g','acceleration due to gravity']],[['accelerates at g','accelerating at g','accelerates at 9.8','acceleration is g','acceleration = g','acceleration of 9.8','free-fall acceleration','free fall acceleration']]]],
+    ['IP2','as velocity increases the air resistance increases', [[['air resistance','drag'],['increase','larger','greater','bigger','grows'],['velocity','speed','faster','speeds up']]]],
+    ['IP3','resultant force decreases until it becomes zero and the diver reaches terminal velocity / forces balance and she reaches terminal velocity', [[['resultant','net force','unbalanced'],['decrease','smaller','zero','reduc']],[['balance','equal','zero resultant'],['terminal'],['first','reaches','eventually','until']]]],
+    ['IP4','at t₁ the air resistance increases / is greater than the weight', [[['t1','parachute','opens'],['air resistance','drag','upward force'],['increase','greater','larger','bigger','more than','exceeds']]]],
+    ['IP5','the skydiver decelerates / the resultant force is now upwards (negative)', [[['decelerat','slows down','negative acceleration','acceleration is negative','acceleration becomes negative']],[['resultant','net force'],['upward','upwards','negative','opposite']]]],
+    ['IP6','the second terminal velocity is lower because air resistance = weight at a lower velocity', [[['lower','smaller','less','slower'],['terminal'],['equal','balance','same as','=']]]]
+  ],
+  ex: {
+    s: ['At the start her acceleration is 9.81 m s⁻², the largest it gets.',
+        'As she speeds up, the drag increases.',
+        'Eventually the forces balance and she reaches terminal velocity.',
+        'When the parachute opens she moves upwards, so the acceleration is negative.',
+        'Then she falls at a lower terminal velocity.'],
+    credit: {IP1:[0], IP2:[1], IP3:[2]},
+    missing: {IP4:'Never says what happens to the forces at t₁: the air resistance increases and becomes greater than her weight.', IP5:'Never gives the correct reason for the negative part: the resultant force is upwards, so she decelerates.', IP6:'States that the second terminal velocity is lower but not why: air resistance equals her weight at a lower velocity.'},
+    wrong: {3:'She doesn’t move upwards. She keeps falling but slows down, because the resultant force on her is upwards.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table). The first part is well linked, so it gets that 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark. After t₁ the answer never explains the forces, so the second half has no chain.'
+  },
+  prompts: [['At the start','What is her acceleration at the start, and why?'],['Speeding up','What happens to the air resistance and the resultant force as she speeds up?'],['After t₁','What happens to the forces when the parachute opens, and why is the second terminal velocity lower?']]
+});
+
+defQ('ial-WPH11-jan-2021_q15', {
+  shape: 'Three chains, one per stage: what happens to the kinetic energy, then the work done that causes it',
+  text: `In a bungee jump, the bungee jumper falls from a high platform while attached to an elastic cord. The cord is also attached to the platform.
+The cord slows the bungee jumper down, so that he comes to rest before reaching the ground.
+The fall can be divided into three stages:
+- Stage 1: the jumper is in free fall until the cord starts to stretch.
+- Stage 2: the cord is stretching until the acceleration of the jumper decreases to zero.
+- Stage 3: the cord continues to stretch until the jumper is momentarily at rest.
+[img:bungee]
+Explain, in terms of work done, how the kinetic energy of the bungee jumper changes during the three stages of the fall.`,
+  decode: [
+    [1,'What happens to the kinetic energy in stage 1, and why','It increases, because work is done on him by the gravitational force.'],
+    [1,'What happens to the kinetic energy in stage 2','It still increases, but at a decreasing rate.'],
+    [1,'Why the kinetic energy increases more slowly in stage 2','Some of the work done by gravity is now done on the cord, stretching it.'],
+    [1,'What happens to the kinetic energy in stage 3','It decreases, to zero at the lowest point.'],
+    [1,'Why the kinetic energy decreases in stage 3','Work is done on the cord at a greater rate than gravity does work on him.'],
+    [0,'Calculating the elastic strain energy with ½FΔx','No values are given. The question asks you to explain in terms of work done.'],
+    [0,'Whether the cord obeys Hooke’s law','Not needed: the marks are for the energy changes and the work done.'],
+    [0,'What happens after he bounces back up','The question stops when he is momentarily at rest.']
+  ],
+  ok: [
+    ['a1','In stage 1, the kinetic energy of the jumper increases.','IP1'],
+    ['a2','This is because, during free fall, work is done on him by the gravitational force.','IP2'],
+    ['b1','In stage 2, the kinetic energy is still increasing, but at a decreasing rate.','IP3'],
+    ['b2','This is because some of the work done by the gravitational force is now done on the cord, stretching it.','IP4'],
+    ['c1','In stage 3, the kinetic energy decreases to zero.','IP5'],
+    ['c2','This is because work is done on the cord at a greater rate than the gravitational force does work on him.','IP6']
+  ],
+  wrong: [
+    ['x1','In stage 2, the kinetic energy starts to decrease as soon as the cord starts to stretch.','Wrong: while his weight is still greater than the tension in the cord he keeps accelerating, so his kinetic energy keeps increasing (more slowly) until the acceleration is zero.',['(stage 2|cord (starts|begins) to stretch)[^.;]*(kinetic|k\\.e)[^.;]*(starts to decrease|decreases\\b|falls\\b)']],
+    ['x2','The kinetic energy is greatest at the lowest point.','Wrong: he is momentarily at rest at the lowest point, so his kinetic energy is zero there. It is greatest at the end of stage 2.',['(kinetic|k\\.e)[^.;]*(greatest|maximum|highest|largest)[^.;]*(lowest|bottom|maximum extension)','(at the bottom|lowest point)[^.;]*(kinetic|k\\.e)[^.;]*(greatest|maximum)']],
+    ['x3','In stage 3, the gravitational force stops doing work on him.','Wrong: he is still falling, so the gravitational force still does work on him. More work is done on the cord, so his kinetic energy decreases.',['gravit[^.;]*(stops|no longer) (doing|does) work'],{neg:false}]
+  ],
+  irr: [
+    ['i1','The jumper has the most gravitational potential energy on the platform.','True, but the question asks how the kinetic energy changes and why.']
+  ],
+  chains: [['Stage 1','a1|a2'],['Stage 2','b1|b2'],['Stage 3','c1|c2']],
+  concl: null,
+  gaps: [
+    ['b2','Missing link: why does the kinetic energy increase more slowly in stage 2?', [['work is done',['work']],['on the cord',['cord','bungee','stretch']]]],
+    ['c2','Missing link: why does the kinetic energy decrease in stage 3?', [['work done on the cord',['cord','bungee','stretch']],['at a greater rate than gravity does work',['greater','faster','more than','more quickly']]]]
+  ],
+  ms: [
+    ['IP1','in stage 1 the kinetic energy of the jumper is increasing', [[['stage 1','first stage','free fall','freefall'],KEW,['increas','gain','goes up','rises']]]],
+    ['IP2','because work is done by the gravitational force', [[['work'],['gravit','weight'],['stage 1','first stage','free fall','freefall','falling freely','all three stages','all stages','every stage','each stage','whole fall','throughout']]]],
+    ['IP3','in stage 2 the kinetic energy of the jumper is increasing but at a decreasing rate', [[['stage 2','second stage'],KEW,['decreasing rate','slower rate','less quickly','more slowly','rate decreases','smaller rate','lower rate','increases slowly']]]],
+    ['IP4','because work is done on the cord (as the cord stretches)', [[['work'],['on the cord','on the bungee','stretching the cord','stretch the cord','stretching the bungee','stretching it','in stretching','into the cord','elastic','against the cord']]]],
+    ['IP5','in stage 3 the kinetic energy of the jumper is decreasing', [[['stage 3','third stage','final stage','last stage'],KEW,['decreas','falls','reduc','goes down','lose','zero']]]],
+    ['IP6','because work is done on the cord at a greater rate than the gravitational force does work on the jumper / total work done by gravity equals work done stretching the cord', [[['work'],['cord','bungee','elastic','stretch'],['greater rate','faster','more quickly','greater than','more than','larger than','exceeds']],[['work'],['gravit','weight'],['equal','same as','=']]]]
+  ],
+  ex: {
+    s: ['In stage 1, he gains kinetic energy because gravity does work on him.',
+        'In stage 2 the cord starts to stretch and his kinetic energy increases more slowly.',
+        'His kinetic energy is greatest at the lowest point.',
+        'In stage 3 his kinetic energy decreases because the cord pulls up on him.',
+        'Eventually he stops.'],
+    credit: {IP1:[0], IP2:[0], IP3:[1], IP5:[3]},
+    missing: {IP4:'Never explains stage 2 in terms of work: some of the work done by gravity is now done on the cord, stretching it.', IP6:'Explains stage 3 with a force, not work done: work is done on the cord at a greater rate than gravity does work on him.'},
+    wrong: {2:'At the lowest point he is momentarily at rest, so his kinetic energy is zero. It is greatest at the end of stage 2, when his acceleration is zero.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The question says “in terms of work done”: stages 2 and 3 never say what work is done on the cord.'
+  },
+  prompts: [['Stage 1','How does the kinetic energy change in free fall, and what does work on him?'],['Stage 2','How does the kinetic energy change once the cord starts to stretch, and where is some of the work now going?'],['Stage 3','Why does the kinetic energy decrease? Compare the rates at which work is done.']]
+});
+
+defQ('ial-WPH11-jun-2021_q15', {
+  shape: 'Three chains: accelerating (Newton’s third law), using fuel (mass → acceleration → force on the seat), and shut-down',
+  text: `A large spacecraft is made up of several stages. Each stage consists of a rocket motor and a fuel tank. Once a stage has used all its fuel, the rocket motor in that stage shuts down. The stage then disconnects from the spacecraft and falls back to Earth.
+[img:rocketstages]
+As the rocket is rising due to the upward force of the first stage, an astronaut feels himself pushed further and further back, compressing the back of his seat.
+When the first stage shuts down, the astronaut is suddenly projected forwards by the seat. The astronaut is held in place by a safety strap.
+Explain the effects experienced by the astronaut. You may assume that the force provided by the first stage rocket motor is constant until the moment it shuts down.`,
+  decode: [
+    [1,'How the astronaut’s acceleration compares with the spacecraft’s','He accelerates at the same rate as the spacecraft.'],
+    [1,'Why the seat is compressed','The seat pushes him forwards, so by Newton’s third law he pushes back on the seat.'],
+    [1,'What happens to the mass of the spacecraft','It decreases as the fuel is used up.'],
+    [1,'Why he is pushed back further and further','With a constant force and a smaller mass, the acceleration increases, so the force between him and the seat increases.'],
+    [1,'Why he is projected forwards at shut-down','The force from the motor becomes zero, so the compressed seat pushes him forwards until the strap stops him.'],
+    [0,'Calculating the acceleration of the spacecraft','No values are given. The question asks you to explain the effects.'],
+    [0,'How the rocket engine produces its thrust','The force is given as constant. The marks are for its effects on the astronaut.'],
+    [0,'Why the empty stage falls back to Earth','Not about the astronaut.']
+  ],
+  ok: [
+    ['r1','While the spacecraft accelerates, the astronaut accelerates at the same rate.','IP1'],
+    ['r2','The seat applies a forward force on the astronaut, so by Newton’s third law the astronaut applies an equal and opposite force on the seat, which compresses it.','IP2'],
+    ['r3','As the fuel is used up, the mass of the spacecraft decreases.','IP3'],
+    ['r4','The force from the rocket motor is constant, so the acceleration increases (F = ma).','IP4'],
+    ['r5','So the force between the seat and the astronaut increases, compressing the seat further.','IP5'],
+    ['r6','When the motor shuts down the force becomes zero, so the seat decompresses and pushes the astronaut forwards, and the strap then decelerates him.','IP6']
+  ],
+  wrong: [
+    ['x1','The astronaut is pushed back because a backward force acts on him.','Wrong: there is no backward force on the astronaut. The seat pushes him forwards; by Newton’s third law he pushes backwards on the seat.',['backwards? force (acts|acting|is acting|pushes) on (him|the astronaut)','force (pushes|pushing) (him|the astronaut) back']],
+    ['x2','As the fuel is used up, the thrust increases.','Wrong: the force from the motor is constant (the question says so). The acceleration increases because the mass decreases.',['(thrust|force (of|from) the (rocket|motor|engine)( motor)?) (increases|gets bigger|grows|is increasing)']],
+    ['x3','When the motor shuts down, the spacecraft stops moving.','Wrong: the spacecraft keeps moving upwards. It just stops accelerating upwards.',['(spacecraft|rocket)[^.;]*(stops moving|comes to (a )?(stop|rest)|stops instantly)']]
+  ],
+  irr: [
+    ['i1','Each stage falls back to Earth after it disconnects.','True (the question says so), but it explains nothing about the astronaut.']
+  ],
+  chains: [['Accelerating','r1|r2'],['Using fuel','r3|r4|r5'],['Shut-down','r6']],
+  concl: null,
+  gaps: [
+    ['r2','Missing link: why is the seat compressed?', [['names Newton’s third law',N3W.concat(['equal and opposite'])],['the astronaut pushes on the seat',['on the seat']]]],
+    ['r4','Missing link: what does the smaller mass do?', [['names the acceleration',['acceleration']],['says it increases',['increase','greater','larger']]]]
+  ],
+  ms: [
+    ['IP1','when the spacecraft is accelerating the astronaut accelerates at the same rate', [[['accelerat'],['same rate','same acceleration','same as the','along with','together with','with the spacecraft','with the rocket']]]],
+    ['IP2','the seat applies a forward force to the astronaut so (by N3) the astronaut applies a backward / opposite force to the seat (which compresses the seat)', [[N3W,['seat']],[['seat pushes','seat applies','force from the seat','force of the seat','seat exerts'],['pushes back','backward force','backwards force','opposite force','force on the seat','pushes on the seat','pushes the seat','equal and opposite']]]],
+    ['IP3','as the fuel is used up, the mass of the spacecraft decreases', [[['mass'],['decrease','reduc','less','smaller','falls','lower','goes down','gets smaller']],[['fuel'],['lighter','loses mass','less mass']]]],
+    ['IP4','(as the mass decreases) the acceleration increases', [[['acceleration'],['increas','greater','larger','bigger','rises','higher']]]],
+    ['IP5','the force between the seat and the astronaut increases, further compressing the seat', [[['force'],['seat'],['increas','greater','larger','bigger']],[['seat'],['more compress','compressed more','compresses more','further compress','compresses further','compressed further','compressing the seat further']]]],
+    ['IP6','the seat decompresses (pushing the astronaut forwards) when the force from the motor becomes zero / the force from the safety strap decelerates the astronaut', [[['seat'],['decompress','expand','springs back','uncompress','pushes him forward','pushes the astronaut forward','pushes forward']],[['strap','harness','belt'],['decelerat','slows','stops him','force']]]]
+  ],
+  ex: {
+    s: ['The astronaut accelerates with the spacecraft.',
+        'As fuel is burned the mass gets smaller, so the acceleration gets bigger.',
+        'He is pushed back into the seat because a backward force acts on him.',
+        'When the motor stops, the seat springs back and pushes him forwards.',
+        'The strap holds him in place.'],
+    credit: {IP1:[0], IP3:[1], IP4:[1], IP6:[3]},
+    missing: {IP2:'Never uses Newton’s third law: the seat pushes him forwards, so he pushes back on the seat with an equal and opposite force, compressing it.', IP5:'Never links the bigger acceleration to the seat: the force between the seat and the astronaut increases, so the seat is compressed further.'},
+    wrong: {2:'There is no backward force on the astronaut. The seat pushes him forwards, and by Newton’s third law he pushes backwards on the seat.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The chain from mass to acceleration never reaches the seat, which is the effect the question asks about.'
+  },
+  prompts: [['The seat','The spacecraft accelerates. What force does the seat exert on him, and what does Newton’s third law say?'],['Using fuel','What happens to the mass and the acceleration as the fuel is used, and so to the force on the seat?'],['Shut-down','What happens when the force from the motor becomes zero?']]
+});
+
+defQ('ial-WPH11-oct-2021_q15', {
+  shape: 'Two chains: why the floor pushes forwards (Newton’s third law), then how the force and acceleration change',
+  text: `A toy car contains a spring. Pulling the car backwards along the floor compresses the spring. Energy is stored in the compressed spring.
+The car is released and the spring returns to its original state. There is a forward force on the car from the floor and the car moves forwards.
+Explain why the floor exerts a forward force on the car and how this force affects the motion of the car as the spring returns to its original state.`,
+  decode: [
+    [1,'What the wheels do to the floor','The wheels push backwards on the floor (friction).'],
+    [1,'Why the floor pushes forwards on the car','Newton’s third law: an equal and opposite force on the car.'],
+    [1,'What happens to the compression of the spring as the car moves','It decreases.'],
+    [1,'How the force depends on the compression','The force is proportional to the compression (Hooke’s law).'],
+    [1,'How the acceleration depends on the force, and what happens to it','Acceleration is proportional to the resultant force (F = ma), so it decreases to zero.'],
+    [0,'Calculating the energy stored in the spring','No values are given. The question asks about the force and the motion.'],
+    [0,'How the energy is transferred to kinetic energy','True, but the question asks about the forces, not the energy.'],
+    [0,'Air resistance on the car','Not part of the mark scheme’s explanation.']
+  ],
+  ok: [
+    ['c1','As the spring returns to its original state, the wheels push backwards on the floor (friction).','IP1'],
+    ['c2','By Newton’s third law, the floor pushes forwards on the car with an equal and opposite force.','IP2'],
+    ['c3','As the car moves forwards, the compression of the spring decreases.','IP3'],
+    ['c4','The force is proportional to the compression of the spring (Hooke’s law), so the force decreases.','IP4'],
+    ['c5','By Newton’s second law (F = ma), the acceleration is proportional to the resultant force.','IP5'],
+    ['c6','So the acceleration decreases, and it is zero once the spring has returned to its original state.','IP6']
+  ],
+  wrong: [
+    ['x1','The energy stored in the spring is the force that pushes the car forwards.','Wrong: energy is not a force. The forward force on the car comes from the floor, by Newton’s third law.',['energy[^.;]*is (the|a) force','force of (the )?energy']],
+    ['x2','As the spring returns to its original state, the car slows down.','Wrong: the resultant force is still forwards, so the car keeps speeding up. It is the acceleration that decreases.',['(spring (returns|extends|uncompresses|expands)|as the spring)[^.;]*(slows down|decelerates|velocity decreases|speed decreases)']],
+    ['x3','The floor pushes the car forwards because the car pushes the floor forwards.','Wrong: the wheels push the floor backwards. By Newton’s third law, the floor pushes the car forwards.',['(car|wheels?) (push|pushes|pushed) (on )?the floor forwards?','forwards? (force )?on the floor']]
+  ],
+  irr: [
+    ['i1','The car’s kinetic energy comes from the elastic potential energy stored in the spring.','True, but the question asks about the force from the floor and the motion, not the energy.']
+  ],
+  chains: [['Why the floor pushes forwards','c1|c2'],['How the motion changes','c3|c4|c5|c6']],
+  concl: null,
+  gaps: [
+    ['c2','Missing link: why does the floor push forwards on the car?', [['names Newton’s third law',N3W.concat(['equal and opposite'])],['the floor on the car',['floor']]]],
+    ['c4','Missing link: why does the force decrease as the spring extends?', [['force proportional to compression (Hooke’s law)',['proportional','hooke']],['names the compression',['compress','hooke']]]]
+  ],
+  ms: [
+    ['IP1','there is a (backward) force / friction on the floor from the wheels / car', [[['wheel','car','tyre','tire'],['push','force','friction'],['backward','back on the floor','on the floor','against the floor']]]],
+    ['IP2','Newton’s third law implies a forward / opposite force from the floor', [[N3W,['floor','ground']],[['equal and opposite','opposite'],['floor','ground'],['forward']]]],
+    ['IP3','the compression / deformation of the spring reduces (as the car moves forward)', [[['spring'],['compression','compressed','squash','deformation'],['reduc','decrease','less','smaller','falls','goes down','lower']]]],
+    ['IP4','(resultant) force is proportional to the compression / deformation of the spring / reference to Hooke’s law', [[['hooke']],[['force'],['proportional'],['compression','extension','deformation','compressed']]]],
+    ['IP5','acceleration is proportional to resultant force / reference to F = ma', [[['f = ma','f=ma','newton\'s second law','newtons second law','2nd law','second law']],[['acceleration is proportional','acceleration is directly proportional','acceleration proportional','a is proportional','a ∝ f','acceleration ∝','proportional to the acceleration']]]],
+    ['IP6','acceleration reduces (as the distance travelled increases) / acceleration is zero once the spring has returned to its original state', [[['acceleration'],['reduc','decrease','less','smaller','falls','zero','goes down']]]]
+  ],
+  ex: {
+    s: ['The wheels push back on the floor.',
+        'The floor pushes forward on the car, as the forces are an action and reaction pair.',
+        'As the spring returns to its original length, the car slows down.',
+        'The force from the spring gets smaller because the force is proportional to the compression.',
+        'So the acceleration decreases.'],
+    credit: {IP1:[0], IP3:[3], IP4:[3], IP6:[4]},
+    missing: {IP2:'Never names Newton’s third law for the forward force: the floor pushes forwards on the car with an equal and opposite force.', IP5:'Never links the force to the acceleration: by Newton’s second law (F = ma), the acceleration is proportional to the resultant force.'},
+    wrong: {2:'The car doesn’t slow down while the spring is extending: the resultant force is still forwards, so it keeps speeding up with a decreasing acceleration.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The step from force to acceleration (F = ma) is missing, so the second chain is broken.'
+  },
+  prompts: [['The floor','What do the wheels do to the floor, and what does Newton’s third law say?'],['The spring','What happens to the compression of the spring, and so to the force?'],['The motion','How does the acceleration depend on the force, and what happens to it?']]
+});
+
+defQ('a2-9PH0-03-jun-2017_q5', {
+  shape: 'Two chains: forces in pairs (what a third law pair is) and “equal forces” (no acceleration, not at rest)',
+  text: `The following extract comes from a section on forces, on a website written for children.
+“Forces act in pairs. The lift force on a plane pushing it up into the sky is paired with gravity, which pulls the plane back towards the centre of the Earth. If both forces in the pair are equal, the plane will stay at rest in the same place.”
+Criticise this extract.`,
+  decode: [
+    [1,'What makes two forces a Newton’s third law pair','They are the same type of force and act on different bodies.'],
+    [1,'Whether lift and gravity are a third law pair','No: they are different types and both act on the plane.'],
+    [1,'What the lift and the gravitational force should be paired with','The plane pushing on the air, and the plane pulling on the Earth.'],
+    [1,'What equal vertical forces mean for the plane','No resultant force, so no vertical acceleration: it could be moving at a constant velocity.'],
+    [1,'Whether a flying plane can stay in the same place','It must move horizontally to fly.'],
+    [0,'How the shape of the wing produces lift','Not part of the criticism: the marks are for the physics of the pairs and the motion.'],
+    [0,'Calculating the lift on a plane','No values are given.'],
+    [0,'Whether the website is good for children','The criticism is of the physics, not the style.']
+  ],
+  ok: [
+    ['p1','Newton’s third law pairs must be the same type of force and act on different bodies.','IP1'],
+    ['p2','Lift and gravity are not a third law pair: they are different types of force acting on the same body (the plane).','IP2'],
+    ['p3','The lift on the plane should be paired with the push of the plane on the air, and the gravitational force of the Earth on the plane with the gravitational force of the plane on the Earth.','IP3'],
+    ['q1','If the vertical forces are equal, the resultant force is zero, so the plane has no vertical acceleration.','IP4'],
+    ['q2','So the plane could be at rest or moving with a constant velocity vertically.','IP5'],
+    ['q3','A plane must have a horizontal velocity to fly, so it cannot stay in the same place.','IP6']
+  ],
+  wrong: [
+    ['x1','Lift and gravity are a third law pair because they are equal and opposite.','Wrong: equal and opposite forces on the same body are balanced forces, not a third law pair. A third law pair acts on two different bodies.',['(lift|weight|gravity)[^.;]*(are|form|is) a (newton.s )?(third|3rd) law pair']],
+    ['x2','If the lift equals the weight, the plane must be stationary.','Wrong: balanced forces mean no acceleration. The plane could be moving at a constant velocity.',['(equal|balanced)[^.;]*must (be|stay) (stationary|at rest)']]
+  ],
+  irr: [
+    ['i1','Lift is produced by the shape of the wings.','True, but it doesn’t criticise the extract.']
+  ],
+  chains: [['Forces in pairs','p1|p2|p3'],['Equal forces','q1|q2|q3']],
+  concl: null,
+  gaps: [
+    ['p2','Missing link: why are lift and gravity not a third law pair?', [['says they are not a pair',['not','aren']],['gives a reason: same body or different types',['same body','same object','different type','types','both act on','the plane']]]],
+    ['q2','Missing link: what can the plane be doing if there is no vertical acceleration?', [['constant velocity',['constant velocity','uniform velocity','constant speed','steady']]]]
+  ],
+  ms: [
+    ['IP1','Newton’s third law pair of forces must be of the same type / must act on different bodies', [[['same type','same kind','same nature','type of force'],['pair','third law','n3','3rd']],[['different bodies','different objects','two different','act on different','on different']]]],
+    ['IP2','the two forces mentioned are not a third law pair / gravity is not a good description of the force', [[['not','aren\'t','isn\'t'],['pair']],[['gravity'],['not a good','vague','misleading','should be called','weight','gravitational force']]]],
+    ['IP3','the lift on the plane should be paired with the push of the plane on the air / the gravitational force of the Earth on the plane with the gravitational force of the plane on the Earth', [[['plane on the air','plane on air','plane pushes down on the air','plane pushes on the air','pushes the air down','pushes air down','plane on the earth','plane on earth','plane pulls the earth','pulls the earth up','plane pulls earth']]]],
+    ['IP4','if the vertical resultant force is zero the plane will not accelerate vertically', [[['resultant','net','balanced','equal'],['no acceleration','not accelerat','does not accelerate','zero acceleration','won\'t accelerate','will not accelerate','acceleration is zero','no vertical acceleration']]]],
+    ['IP5','so the plane could be at rest or moving with uniform velocity in the vertical direction', [[['constant velocity','uniform velocity','constant speed','steady speed','uniform speed','moving at a constant','steady velocity']]]],
+    ['IP6','there must be some horizontal motion, so the plane can’t be in the same place', [[['horizontal','forward'],['motion','moving','move','velocity','thrust','fly','flying']],[['same place','one place','hover'],['cannot','can\'t','not','impossible','would fall']]]]
+  ],
+  ex: {
+    s: ['The extract is wrong because third law pairs act on different objects.',
+        'Lift and gravity act on the same object, so they are not a third law pair.',
+        'If the lift equals the weight, the plane must be stationary.',
+        'Equal forces mean there is no resultant force, so there is no acceleration.',
+        'The plane could be moving at a constant velocity.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP5:[4]},
+    missing: {IP3:'Never says what the forces should be paired with: the lift with the push of the plane on the air, the Earth’s pull on the plane with the plane’s pull on the Earth.', IP6:'Never points out that a plane must be moving horizontally to fly, so it can’t stay in the same place.'},
+    wrong: {2:'Balanced forces mean no acceleration, not no motion: the plane could be moving at a constant velocity (as sentence 5 says).'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark, even though sentence 5 contradicts it. Saying what the correct pairs are would complete the first chain.'
+  },
+  prompts: [['Third law pairs','What must be true of a Newton’s third law pair? Are lift and gravity one?'],['The correct pairs','What should the lift and the gravitational force on the plane each be paired with?'],['Equal forces','If the vertical forces are equal, what can the plane be doing? Can it stay in the same place?']]
+});
+
+defQ('a2-9PH0-03-jun-2019_q12~b', {
+  shape: 'Two chains: drop height (valid, and why) and sphere size (not supported), then what is needed',
+  text: `Impact craters are formed when meteorites strike the surface of a planet. A student dropped spheres of modelling clay into a tray of sand and measured the diameter of each crater.
+He dropped spheres of different diameters from different heights. His results are shown in the table.
+| Drop height / m | Sphere diameter / cm | Crater diameter / cm
+| 0.30 | 2.0 | 3.6
+| 0.30 | 4.0 | 7.0
+| 0.30 | 6.0 | 6.8
+| 0.60 | 2.0 | 4.8
+| 0.60 | 4.0 | 7.5
+| 0.60 | 6.0 | 7.3
+| 0.90 | 2.0 | 5.6
+| 0.90 | 4.0 | 8.0
+| 0.90 | 6.0 | 8.3
+The student wrote the following conclusion:
+“The greater the drop height, the greater the diameter of the crater formed when a sphere hits the sand. This is because the impact velocity increases as the drop height is increased. As the speed of the sphere increases the diameter of the crater formed also increases. Also, the bigger the sphere the bigger the crater.”
+Assess the validity of the student’s conclusion.`,
+  decode: [
+    [1,'Whether the table supports “greater drop height, bigger crater”','Yes: for each sphere, the crater diameter increases with drop height.'],
+    [1,'Why a greater drop height gives a greater impact velocity','More gravitational potential energy is transferred to kinetic energy (or it accelerates for longer).'],
+    [1,'Whether the table supports “the bigger the sphere the bigger the crater”','Not always: from 4.0 cm to 6.0 cm the crater diameter hardly changes.'],
+    [1,'What the student needs to reach a firmer conclusion','More data.'],
+    [0,'Calculating the impact velocity for each drop height','The question asks you to assess the conclusion, not to calculate.'],
+    [0,'How the vernier calipers are read','Not part of the conclusion.'],
+    [0,'Real meteorite craters on the Moon','The assessment is of this data.'],
+    [0,'Plotting a graph of crater diameter against sphere diameter','Not needed: the table shows the pattern.']
+  ],
+  ok: [
+    ['h1','The table shows that increasing the drop height does increase the crater diameter, so this part is valid.','IP1'],
+    ['h2','Increasing the drop height increases the impact velocity, and so the kinetic energy.','IP2'],
+    ['h3','This is because more gravitational potential energy is transferred to kinetic energy.','IP3'],
+    ['s1','The table does not show that a bigger sphere always makes a bigger crater.','IP4'],
+    ['s2','From 2.0 cm to 4.0 cm the crater diameter increases, but from 4.0 cm to 6.0 cm the sphere diameter has little effect.','IP5'],
+    ['s3','More data is needed before a firm conclusion can be drawn about the sphere size.','IP6']
+  ],
+  wrong: [
+    ['x1','A bigger sphere always makes a bigger crater, so the conclusion is completely valid.','Wrong: from 4.0 cm to 6.0 cm the crater diameter stays about the same (and falls at 0.30 m and 0.60 m).',['bigger sphere[^.;]*always[^.;]*bigger crater','completely valid','(whole|entire|full) conclusion is (valid|correct)']],
+    ['x2','Increasing the drop height increases the mass of the sphere, so the crater is bigger.','Wrong: the mass of a sphere doesn’t depend on the height it is dropped from. A greater height gives a greater impact speed.',['height[^.;]*increases? the mass']],
+    ['x3','The bigger spheres hit the sand faster, so they make bigger craters.','Wrong: spheres dropped from the same height hit the sand at the same speed (air resistance is negligible).',['(bigger|larger|heavier) spheres?[^.;]*(faster|greater speed|higher speed|greater velocity|higher velocity)','heavier objects fall faster']]
+  ],
+  irr: [
+    ['i1','Vernier calipers can measure to 0.1 mm.','True, but the resolution of the instrument doesn’t test whether the conclusion is valid.']
+  ],
+  chains: [['Drop height','h1|h2|h3'],['Sphere size','s1|s2|s3']],
+  concl: null,
+  gaps: [
+    ['h3','Missing link: why does a greater drop height give a greater impact speed?', [['energy transfer (or a longer time accelerating)',['potential','gpe','accelerat','2gh','2as']],['to kinetic energy',['kinetic','speed','velocity','accelerat','2gh','2as']]]],
+    ['s2','Missing link: what does the table actually show for the sphere size?', [['the larger spheres (4.0 to 6.0 cm)',['4.0','6.0','4 cm','6 cm','larger spheres','bigger spheres']],['little or no effect',['little','no effect','same','hardly','inconsistent','not much']]]]
+  ],
+  ms: [
+    ['IP1','the table shows that increasing the drop height does increase the crater diameter', [[['height'],['crater'],['increase','greater','larger','bigger'],['table','data','results','shows','valid','correct','true','support','agree']]]],
+    ['IP2','increasing the drop height increases the impact velocity / Eₖ', [[['height'],['velocity','speed','kinetic','k.e',' ke '],['increase','greater','larger','bigger','higher','faster']]]],
+    ['IP3','because there is a greater acceleration time / a greater transfer of GPE to KE (or an appropriate equation)', [[['potential','gpe','mgh','mgΔh'],['kinetic','k.e',' ke ','speed','velocity']],[['accelerat'],['longer','more time','greater time','for longer']],[['2gh','2as','v² = u²','v2 = u2','v^2','suvat']]]],
+    ['IP4','the table does not show that increasing the sphere diameter (always) increases the crater diameter', [[['sphere'],['not always','not true','doesn\'t always','does not always','not valid','isn\'t valid','not supported','not correct','incorrect','invalid','not shown','not show','doesn\'t show']]]],
+    ['IP5','for smaller spheres (2 to 4 cm) increasing sphere diameter increases crater diameter / for bigger spheres (4 to 6 cm) it has little (no, inconsistent) effect', [[['4 cm to 6','4.0 cm to 6','4.0 to 6.0','4 to 6','6.0 cm','6 cm','bigger spheres','larger spheres','largest sphere','biggest sphere'],['little effect','no effect','inconsistent','hardly','not much','very little','decrease','slightly','barely','no clear','similar','about the same','stays the same']],[['6.0 cm','6 cm','6.0cm','6cm'],['smaller crater','smaller','less','same','similar','decrease']]]],
+    ['IP6','more data is needed for firmer conclusions', [[['more data','more results','more readings','more values','further data','more measurements','repeat','more sphere','more diameters','more heights','wider range','larger range','more tests','more experiments','more trials']]]]
+  ],
+  ex: {
+    s: ['The table shows that the higher the drop height, the bigger the crater.',
+        'This is because a greater drop height means a greater impact speed.',
+        'The bigger spheres also hit the sand faster.',
+        'But for spheres from 4.0 cm to 6.0 cm the crater stays about the same.',
+        'So the student needs more data.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never explains why the impact speed is greater: more gravitational potential energy is transferred to kinetic energy (or the sphere accelerates for longer).', IP4:'Never states plainly that the table does not support “the bigger the sphere the bigger the crater”, which is the judgement the question asks for.'},
+    wrong: {2:'From the same height, all the spheres hit the sand at the same speed (air resistance is negligible). Size doesn’t change the impact speed.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The answer never gives a clear verdict on the last part of the conclusion.'
+  },
+  prompts: [['Drop height','Does the table support the first part? Why does a greater drop height give a greater impact speed?'],['Sphere size','Does the table support “the bigger the sphere the bigger the crater”? Look at 4.0 cm and 6.0 cm.'],['Verdict','What would the student need to reach a firmer conclusion?']]
+});
+
+defQ('as-8PH0-01-jun-2016_q10~b', {
+  shape: 'Two chains: the forces on the rope (tension, Newton’s third law), then why Team A loses (friction → resultant force → acceleration)',
+  text: `In a game of tug-of-war two teams of children pull on opposite ends of a rope. The team that pulls the other team over a marker wins the game.
+[img:tugofwar]
+Team B wins by pulling Team A over the marker.
+By considering the forces on the children and on the rope explain, in terms of Newton’s laws, the process by which Team A loses the game.`,
+  decode: [
+    [1,'The force in the rope','The rope is under tension.'],
+    [1,'How Newton’s third law applies to Team A and the rope','Team A pulls on the rope, so the rope pulls on Team A with an equal and opposite force.'],
+    [1,'How the force of the rope on Team A compares with the friction on Team A','It becomes greater.'],
+    [1,'What this does to Team A (Newton’s first or second law)','There is a resultant force on Team A, so Team A accelerates towards Team B.'],
+    [1,'Why Team B wins','The friction between Team B and the ground is greater than for Team A.'],
+    [0,'The labels on the free-body diagram','That was part (a).'],
+    [0,'Which team has the heavier children','Not given, and not needed.'],
+    [0,'Calculating the tension in the rope','No values are given.']
+  ],
+  ok: [
+    ['t1','The rope is under tension: each team pulls on it.','IP1'],
+    ['t2','Team A pulls on the rope, so by Newton’s third law the rope pulls on Team A with an equal and opposite force.','IP2'],
+    ['t6','The frictional force between Team B and the ground is greater than the frictional force on Team A.','IP6'],
+    ['t3','So the force of the rope on Team A becomes greater than the frictional force from the ground on Team A.','IP3'],
+    ['t4','So there is a resultant force on Team A towards Team B.','IP4'],
+    ['t5','By Newton’s second law, Team A accelerates towards the marker.','IP5']
+  ],
+  wrong: [
+    ['x1','Team B pulls harder, so the tension is greater at Team B’s end of the rope.','Wrong: the tension is the same all along a light rope. The difference is in the friction between each team and the ground.',['tension[^.;]*(greater|larger|bigger|higher) (at|on) (team b|b.s end|one end)','tension[^.;]*different at']],
+    ['x2','Team A moves because the force of the rope on Team A is greater than the force of Team A on the rope.','Wrong: a Newton’s third law pair is always equal. Team A moves because the force of the rope on Team A is greater than the friction on Team A.',['force of the rope on (team )?a[^.;]*(greater|larger|bigger) than[^.;]*force of (team )?a on the rope','(third law|n3)[^.;]*(not equal|unequal)'],{neg:false}]
+  ],
+  irr: [
+    ['i1','The marker is in the middle at the start of the game.','True, but it doesn’t explain how Team A loses.']
+  ],
+  chains: [['Forces on the rope','t1|t2'],['Team A loses','t6|t3|t4|t5']],
+  concl: null,
+  gaps: [
+    ['t2','Missing link: how does the rope pull on Team A?', [['names Newton’s third law',N3W.concat(['equal and opposite'])],['the rope on Team A',['rope']]]],
+    ['t3','Missing link: which two forces on Team A are compared?', [['the force of the rope (tension)',['rope','tension']],['the friction on Team A',['friction','grip']]]]
+  ],
+  ms: [
+    ['IP1','the idea that the rope is under tension', [[['tension','taut']]]],
+    ['IP2','Team A exerts a force on the rope and due to N3 the rope exerts a force on Team A', [[N3W,['rope']],[['rope'],['equal and opposite','opposite force','pulls back on','pulls on team a']]]],
+    ['IP3','force of the rope on Team A > frictional force for Team A', [[['rope','tension'],['friction','grip'],['greater','larger','bigger','more than','exceed']]]],
+    ['IP4','Team A now has a resultant / unbalanced force (towards B)', [[['resultant','unbalanced','net force']]]],
+    ['IP5','Team A accelerates (towards B) due to N1 / N2', [[['accelerat']]]],
+    ['IP6','the frictional force between Team B and the ground is larger / Team B applies a greater force (on the rope) than Team A (both teams referred to)', [[['team b'],['friction','grip','pull','force'],['greater','larger','bigger','more','stronger'],['team a']]]]
+  ],
+  ex: {
+    s: ['The rope is under tension.',
+        'Team B grips the ground better, so Team B has more friction than Team A.',
+        'So the tension is greater at Team B’s end of the rope.',
+        'The forces on Team A are unbalanced.',
+        'So Team A starts to move towards the marker.'],
+    credit: {IP1:[0], IP6:[1], IP4:[3]},
+    missing: {IP2:'Never uses Newton’s third law: Team A pulls on the rope, so the rope pulls on Team A with an equal and opposite force.', IP3:'Never compares the two forces on Team A: the force of the rope on Team A becomes greater than the friction on Team A.', IP5:'Says Team A “starts to move” but not that it accelerates (Newton’s first or second law), which is the word that scores.'},
+    wrong: {2:'The tension is the same all along the rope. The difference between the teams is the friction from the ground.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The question asks for Newton’s laws, and none is used.'
+  },
+  prompts: [['The rope','What is the force in the rope, and how does Newton’s third law link Team A and the rope?'],['Team A','Which two horizontal forces act on Team A, and which is bigger?'],['The result','What does the resultant force do to Team A, and why does Team B win?']]
+});
+
+defQ('as-8PH0-01-jun-2018_q14~c', {
+  shape: 'Three chains: accelerating (drag → smaller acceleration), rocket and fuel (more thrust, less mass), and slowing down',
+  text: `A supersonic car called the Bloodhound has been developed to break the world land speed record. The developers used computer modelling to produce a velocity–time graph for the predicted motion of the car on a straight track.
+[img:bloodhound]
+The car has two engines: a jet engine providing a thrust of 89 kN and a rocket engine providing a thrust of 120 kN. The jet engine runs throughout the car’s acceleration stage. The rocket engine runs for only part of that stage.
+Discuss, with reference to the graph, the factors that would have been used to predict the motion of the car over the 120 s.`,
+  decode: [
+    [1,'How the drag changes as the car speeds up','The drag force is greater at greater speed.'],
+    [1,'What that does to the gradient of the graph','The resultant force and the acceleration decrease.'],
+    [1,'What happens when the rocket engine starts','The thrust, and so the resultant force, increases.'],
+    [1,'What happens to the mass of the car, and its effect','The mass decreases as fuel is used, which increases the acceleration for a given force.'],
+    [1,'Why the car slows down after the peak, and how','Braking gives a deceleration, which decreases as the drag gets smaller at lower speeds.'],
+    [0,'Calculating the distance travelled from the area under the graph','That was part (a). Here the question asks for the factors.'],
+    [0,'The world land speed record of 1997','Background only.'],
+    [0,'How a jet engine works','The factors are the forces and the mass, not the engine design.']
+  ],
+  ok: [
+    ['b1','As the speed increases, the drag force on the car increases.','IP1'],
+    ['b2','So the resultant force decreases, and the acceleration decreases (the gradient of the graph gets smaller).','IP2'],
+    ['b3','When the rocket engine is started, the thrust increases, so the resultant force increases.','IP3'],
+    ['b4','The mass of the car decreases as fuel is used up.','IP4'],
+    ['b5','So the acceleration increases for the same resultant force.','IP5'],
+    ['b6','When the brakes are applied there is a deceleration, which decreases as the speed falls because the drag is smaller at lower speeds.','IP6']
+  ],
+  wrong: [
+    ['x1','After 55 s there are no forces on the car, so it slows down.','Wrong: the car slows down because there is a resultant force backwards (drag and braking). With no forces it would keep moving at a constant velocity.',['no forces?( are)?( acting)?( on (it|the car))?[^.;]*(slows?|decelerat)'],{neg:false}],
+    ['x2','The drag force decreases as the car speeds up.','Wrong: the drag force increases with speed. That is why the acceleration decreases.',['(drag|air resistance)[^.;]*(decreases|gets smaller|reduces)[^.;]*(speeds? up|faster|speed increases)']]
+  ],
+  irr: [
+    ['i1','The world land speed record was 341 m s⁻¹.','True, but it is not a factor used to predict the motion.']
+  ],
+  chains: [['Accelerating','b1|b2'],['Rocket and fuel','b3 b4|b5'],['Slowing down','b6']],
+  concl: null,
+  gaps: [
+    ['b2','Missing link: what does the increasing drag do to the graph?', [['resultant force or acceleration',['resultant','acceleration','gradient']],['decreases',['decrease','smaller','less']]]],
+    ['b5','Missing link: what does the falling mass do?', [['names the acceleration',['acceleration']],['says it increases',['increase','greater','larger']]]]
+  ],
+  ms: [
+    ['IP1','at greater speed, the drag force is greater', [[['drag','air resistance'],['greater','increase','larger','bigger','more'],['speed','velocity','faster']]]],
+    ['IP2','resultant force decreases / acceleration decreases', [[['acceleration decrease','acceleration is decreasing','acceleration falls','acceleration gets smaller','acceleration reduces','acceleration is reduced','smaller acceleration','lower acceleration','less acceleration','decreasing acceleration','resultant force decrease','resultant force is smaller','resultant force gets smaller','resultant force reduces','smaller resultant force','net force decrease','smaller net force','resultant force falls','gradient decrease','gradient gets smaller','less steep','gradient is less']]]],
+    ['IP3','when the rocket is started the (resultant) force / thrust increases', [[['rocket'],['thrust','force'],['increase','greater','larger','more','extra','bigger','adds']]]],
+    ['IP4','the mass / weight of the car decreases as fuel is used up', [[['mass','weight','lighter'],['fuel'],['decrease','less','reduc','smaller','lighter','lose','used']]]],
+    ['IP5','increasing the acceleration (for a given applied force)', [[['acceleration increases','greater acceleration','larger acceleration','acceleration is greater','higher acceleration','increases the acceleration','increasing the acceleration','acceleration gets bigger','acceleration is larger','accelerates more','accelerate more','more acceleration'],['mass','lighter','fuel','given force','same force','same resultant','same thrust','given resultant']]]],
+    ['IP6','when the brakes are applied there is a deceleration / the resultant force is in the opposite direction / the deceleration (due to drag) decreases as the drag is smaller at lower speeds', [[['brake','braking','parachute'],['decelerat','slow','opposite','backward']],[['decelerat'],['decrease','less','smaller','reduc'],['drag','air resistance']]]]
+  ],
+  ex: {
+    s: ['As the car goes faster, the air resistance increases.',
+        'This makes the acceleration decrease.',
+        'When the rocket starts there is more thrust.',
+        'After about 55 s there are no forces on the car, so it slows down.',
+        'The car stops at 120 s.'],
+    credit: {IP1:[0], IP2:[1], IP3:[2]},
+    missing: {IP4:'Never mentions the mass: the mass of the car decreases as the fuel is used up.', IP5:'Never says what the falling mass does: it increases the acceleration for a given resultant force.', IP6:'Never explains the slowing down: braking gives a deceleration, which gets smaller as the drag decreases at lower speeds.'},
+    wrong: {3:'The car slows down because there is a backward resultant force (drag and braking). With no forces it would keep moving at a constant velocity.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark. The rocket point is never linked to what it does to the graph.'
+  },
+  prompts: [['Speeding up','How does the drag change as the speed increases, and what does that do to the gradient?'],['Rocket and fuel','What changes when the rocket starts, and as the fuel is used up?'],['Slowing down','Why does the car slow down, and why does the gradient get smaller near 120 s?']]
+});
+
+defQ('as-8PH0-01-jun-2019_q14~a', {
+  shape: 'Four steps: the force on B, Newton’s third law, the effect on A, the effect on B, then momentum',
+  text: `Two small identical solid metal spheres, A and B, are suspended by light inextensible threads from a frame.
+Sphere A is pulled to one side and released. Sphere A collides with sphere B and stops, and sphere B swings upwards. The time intervals between the photographs below are the same.
+[img:cradle]
+Using Newton’s laws of motion, explain the motion of the spheres during the collision in terms of the forces acting on them.`,
+  decode: [
+    [1,'What sphere A does to sphere B on impact','A applies a force to B.'],
+    [1,'What Newton’s third law says about the force on A','B applies an equal and opposite force to A.'],
+    [1,'What that force does to A (Newton’s second law)','It opposes A’s motion, so A decelerates.'],
+    [1,'What the force on B does','It accelerates B.'],
+    [1,'Why A stops and B moves off with A’s speed','The forces are equal and act for the same time, so the changes in momentum are the same.'],
+    [0,'How high sphere B swings','That is after the collision.'],
+    [0,'Calculating the momentum of A','No values are given.'],
+    [0,'The tension in the threads','Not part of the collision.']
+  ],
+  ok: [
+    ['n1','When they collide, sphere A exerts a force on sphere B.','IP1'],
+    ['n2','By Newton’s third law, sphere B exerts an equal and opposite force on sphere A.','IP2'],
+    ['n3','This force on sphere A opposes the motion of sphere A.','IP3'],
+    ['n4','So, by Newton’s second law, sphere A decelerates until it stops.','IP4'],
+    ['n5','The force on sphere B accelerates sphere B.','IP5'],
+    ['n6','The forces are equal and act for the same time, so the change in momentum of each sphere is the same: B gains the momentum A loses.','IP6']
+  ],
+  wrong: [
+    ['x1','Sphere A stops because it has given all of its force to sphere B.','Wrong: an object doesn’t have or pass on a force. A stops because B exerts a force on it; it is momentum (and energy) that is transferred.',['(gives?|given|transfers?|passes?|passed) (all )?(of )?its force','force is (transferred|passed|given)']],
+    ['x2','Sphere B exerts a smaller force on A, because A is moving.','Wrong: by Newton’s third law the forces are always equal and opposite, whatever the motion.',['smaller force on (sphere )?a\\b','force on (sphere )?b[^.;]*(greater|larger|bigger) than[^.;]*force on (sphere )?a']],
+    ['x3','After the collision, the force from sphere A keeps pushing B upwards.','Wrong: A only exerts a force while they are in contact. After that, B moves on because of its momentum (Newton’s first law), slowed by its weight.',['keeps? pushing (sphere )?b','force from (sphere )?a[^.;]*(keeps|continues|still)']]
+  ],
+  irr: [
+    ['i1','The threads are light and inextensible.','True (the question says so), but it doesn’t explain the collision.']
+  ],
+  chains: [['The collision','n1|n2'],['Sphere A','n3|n4'],['Sphere B','n5'],['Momentum','n6']],
+  concl: null,
+  gaps: [
+    ['n2','Missing link: what force acts on sphere A?', [['names Newton’s third law',N3W],['equal and opposite',['equal and opposite','opposite']]]],
+    ['n4','Missing link: what does that force do to sphere A?', [['A decelerates',['decelerat','slows']],['names Newton’s second law',N2W.concat(['newton'])]]]
+  ],
+  ms: [
+    ['IP1','sphere A applies a force to sphere B (on impact)', [[['force on b','force on sphere b','force to b','force to sphere b','pushes b','pushes sphere b','pushes on b','pushes on sphere b','force onto b','force onto sphere b']]]],
+    ['IP2','according to Newton’s third law sphere B will apply an (equal and) opposite force to sphere A', [[N3W],[['equal and opposite','opposite force'],['on a','on sphere a','to a','to sphere a','b pushes','b exerts']]]],
+    ['IP3','this force opposes the motion of sphere A', [[['opposes the motion','opposite to the motion','opposite to its motion','against the motion','opposite direction to its motion','backwards on a','slows a','slows sphere a']]]],
+    ['IP4','sphere A decelerates, according to N2', [[['decelerat','slows down','negative acceleration']]]],
+    ['IP5','the (resultant) force on sphere B accelerates B', [[['b accelerat','sphere b accelerat','accelerates b','accelerates sphere b','b speeds up','accelerate b','accelerating b']]]],
+    ['IP6','the forces / impulse acting are equal so the changes in speed / momentum are the same for each sphere', [[['momentum','speed','velocity'],['change'],['same','equal']]]]
+  ],
+  ex: {
+    s: ['Sphere A hits sphere B and pushes sphere B.',
+        'Sphere B pushes back on A with an equal force, by Newton’s third law.',
+        'A stops because it has given all its force to B.',
+        'B accelerates and swings up.',
+        'The momentum is transferred from A to B.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3]},
+    missing: {IP3:'Never says that the force on A opposes A’s motion.', IP4:'Never says that A decelerates (Newton’s second law): this is why A stops.', IP6:'Says momentum is transferred but not why A stops and B takes all of it: equal forces for the same time give equal changes in momentum.'},
+    wrong: {2:'An object doesn’t have or pass on a force. A stops because the force from B decelerates it.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. What the force from B does to A is missing, so the chain for sphere A never gets going.'
+  },
+  prompts: [['The collision','What force does A exert, and what does Newton’s third law say about the force on A?'],['Sphere A','What does the force on A do to its motion?'],['Sphere B and momentum','What does the force on B do? Why do the speeds change by the same amount?']]
+});
+
+defQ('as-8PH0-01-jun-2022_q14', {
+  shape: 'Two chains: the push (Newton’s third law), then the motion of each (Newton’s second law and the masses)',
+  text: `A student is travelling forwards at constant speed on a skateboard. The student jumps forward off the skateboard.
+Explain how Newton’s laws of motion apply to the student and the skateboard as he jumps forward off the moving skateboard.`,
+  decode: [
+    [1,'What the student does to the skateboard as he jumps','He applies a (backward) force to it.'],
+    [1,'What Newton’s third law says','The skateboard applies a force to the student, equal in size and opposite in direction.'],
+    [1,'What Newton’s second law says about the student','He accelerates forwards.'],
+    [1,'What Newton’s second law says about the skateboard','It decelerates.'],
+    [1,'Which has the larger change in velocity, and why','The skateboard: it has the smaller mass.'],
+    [0,'Calculating the student’s momentum','No values are given.'],
+    [0,'Friction between the wheels and the ground','The mark scheme is about the forces between the student and the board.'],
+    [0,'How high the student jumps','Not asked.']
+  ],
+  ok: [
+    ['k1','As he jumps, the student pushes backwards on the skateboard.','IP1'],
+    ['k2','By Newton’s third law, the skateboard pushes forwards on the student.','IP2'],
+    ['k3','These two forces are equal in size and opposite in direction.','IP3'],
+    ['k4','By Newton’s second law, the student accelerates forwards.','IP4'],
+    ['k5','The skateboard decelerates (Newton’s second law).','IP5'],
+    ['k6','The skateboard has a smaller mass than the student, so its deceleration is greater than the student’s acceleration.','IP6']
+  ],
+  wrong: [
+    ['x1','The student pushes forwards on the skateboard to jump forwards.','Wrong: to jump forwards he pushes the skateboard backwards. By Newton’s third law the skateboard pushes him forwards.',['pushes (forwards?|ahead) on the (skateboard|board)','pushes the (skateboard|board) forwards?']],
+    ['x2','The force on the skateboard is bigger because it is lighter.','Wrong: by Newton’s third law the two forces are equal. Being lighter gives the skateboard a bigger acceleration, not a bigger force.',['force on the (skateboard|board) is (bigger|greater|larger)','(bigger|greater|larger) force on the (skateboard|board)']]
+  ],
+  irr: [
+    ['i1','Before he jumps, the resultant force on the student and skateboard is zero.','True (constant speed), but the question is about the jump.']
+  ],
+  chains: [['The push','k1|k2 k3'],['The motion','k4 k5|k6']],
+  concl: null,
+  gaps: [
+    ['k2','Missing link: why does the skateboard push on the student?', [['names Newton’s third law',N3W]]],
+    ['k6','Missing link: why does the skateboard change velocity more than the student?', [['smaller mass',['smaller mass','less mass','lighter','lower mass']],['bigger acceleration or deceleration',['acceleration','decelerat']]]]
+  ],
+  ms: [
+    ['IP1','the student applies a force to the skateboard', [[['force on the skateboard','force to the skateboard','pushes the skateboard','pushes on the skateboard','pushes back on the skateboard','pushes backwards on the skateboard','pushes the board','pushes on the board','force on the board','force to the board','pushes off']]]],
+    ['IP2','by Newton’s third law the skateboard also applies a force to the student', [[N3W,['skateboard','board']],[['reaction','equal and opposite','pair'],['skateboard pushes','board pushes','skateboard exerts','board exerts','skateboard applies','force from the skateboard','force of the skateboard']]]],
+    ['IP3','the two forces are equal in size but opposite in direction', [[['equal'],['opposite']]]],
+    ['IP4','the student accelerates according to Newton’s second law', [[['student accelerates','he accelerates','student speeds up','he speeds up','accelerates forward','accelerates the student','student will accelerate','he will accelerate']]]],
+    ['IP5','the skateboard decelerates according to Newton’s second law', [[['skateboard','board'],['decelerat','slows','slower','velocity decreases','speed decreases','loses speed']]]],
+    ['IP6','the skateboard has a higher (magnitude of) acceleration than the student as it has a smaller mass', [[['skateboard','board'],['smaller mass','less mass','lighter','lower mass','mass is smaller','mass is less'],['acceleration','decelerat','change in velocity','change in speed']]]]
+  ],
+  ex: {
+    s: ['The student pushes the skateboard backwards.',
+        'The skateboard pushes the student forwards.',
+        'The force on the skateboard is bigger because it is lighter.',
+        'So the student accelerates forwards.',
+        'The skateboard slows down.'],
+    credit: {IP1:[0], IP4:[3], IP5:[4]},
+    missing: {IP2:'Says the skateboard pushes him forwards but never names Newton’s third law, which is what the question asks for.', IP3:'Never says the two forces are equal in size and opposite in direction.', IP6:'Never compares the motions: the skateboard has the smaller mass, so its deceleration is greater than the student’s acceleration.'},
+    wrong: {2:'By Newton’s third law the two forces are equal. Being lighter gives the skateboard a bigger deceleration, not a bigger force.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The question asks how Newton’s laws apply, and none of them is named.'
+  },
+  prompts: [['The push','What force does the student apply to the skateboard, and what does Newton’s third law say?'],['Accelerations','What does Newton’s second law say about the student and about the skateboard?'],['Masses','Which one has the bigger change in velocity, and why?']]
+});
+
+defQ('as-8PH0-01-jun-2025_q13~a', {
+  shape: 'Two chains: horizontal (equal spacing → constant velocity → no force) and vertical (changing spacing → acceleration → weight)',
+  text: `A textbook has the following statement about the motion of a projectile with negligible air resistance acting on it.
+“The only force acting on a projectile is the weight of the projectile. This affects the vertical motion of the projectile but not the horizontal motion.”
+A ball was projected up from the ground at an angle. The position of the ball was plotted at equal time intervals, as shown.
+[img:projectile]
+Explain how the diagram gives evidence to support the statement in the textbook.`,
+  decode: [
+    [1,'What the horizontal spacing of the dots shows','The ball moves the same horizontal distance in each time interval.'],
+    [1,'What that means for the horizontal velocity and the horizontal force','The horizontal velocity is constant, so there is no horizontal force.'],
+    [1,'What the vertical spacing of the dots shows','The vertical distance in each time interval changes.'],
+    [1,'What that means for the vertical velocity and the vertical force','The vertical velocity changes, so there is a vertical acceleration and a vertical force: the weight.'],
+    [0,'Calculating the time of flight','No values are given.'],
+    [0,'What happens with air resistance','The statement is about negligible air resistance.'],
+    [0,'The energy of the ball at the top','The question asks about the evidence in the diagram.'],
+    [0,'The angle the ball was projected at','Not needed for the evidence.']
+  ],
+  ok: [
+    ['j1','On the diagram, the horizontal distance moved in each time interval is the same.','IP1'],
+    ['j2','So the horizontal velocity is constant: there is no horizontal acceleration.','IP2'],
+    ['j3','So there is no horizontal force on the ball.','IP3'],
+    ['j4','The vertical distance moved in each time interval changes.','IP4'],
+    ['j5','So the vertical velocity changes: there is a vertical acceleration.','IP5'],
+    ['j6','So there is a vertical force on the ball, which is its weight.','IP6']
+  ],
+  wrong: [
+    ['x1','At the top of its path the ball has no forces acting on it.','Wrong: the weight acts on the ball all the time, including at the top. Only its vertical velocity is zero there.',['(top|highest point)[^.;]*no forces?'],{neg:false}],
+    ['x2','The horizontal velocity decreases because the ball slows down as it rises.','Wrong: the dots are equally spaced horizontally, so the horizontal velocity is constant. Only the vertical velocity decreases as it rises.',['horizontal (velocity|speed)[^.;]*(decreases|is reduced|gets smaller|slows|increases)']],
+    ['x3','The weight slows the horizontal motion of the ball.','Wrong: the weight acts vertically, so it has no effect on the horizontal motion.',['weight[^.;]*(affects?|changes?|slows?) (the )?horizontal']]
+  ],
+  irr: [
+    ['i1','The ball has the most gravitational potential energy at the top of its path.','True, but it isn’t evidence from the diagram for the statement.']
+  ],
+  chains: [['Horizontal','j1|j2|j3'],['Vertical','j4|j5|j6']],
+  concl: null,
+  gaps: [
+    ['j3','Missing link: what does a constant horizontal velocity tell you about the forces?', [['no force',['no horizontal force','no force','zero']],['horizontally',['horizontal']]]],
+    ['j6','Missing link: what does the vertical acceleration tell you about the forces?', [['a vertical force',['force']],['the weight',['weight','vertical','gravit']]]]
+  ],
+  ms: [
+    ['IP1','there is a constant horizontal distance moved in each time interval on the diagram', [[['horizontal'],['distance','spacing','spaced','gap','apart','moves','moved','travels','dots'],['same','constant','equal','equally','evenly','does not change']]]],
+    ['IP2','so the horizontal (component of) velocity is constant / horizontal acceleration is zero', [[['horizontal'],['velocity','speed'],['constant','same','does not change','doesn\'t change','unchanged','steady','uniform']],[['horizontal'],['acceleration'],['zero','no ','none']]]],
+    ['IP3','and there is no horizontal force on the projectile', [[['no horizontal force','no force horizontally','no force in the horizontal','no horizontal resultant','horizontal force is zero','zero horizontal force','no resultant horizontal','no force acting horizontally','no forces horizontally','no forces in the horizontal','no horizontal forces']]]],
+    ['IP4','the vertical distance moved in each equal time interval changes', [[['vertical','height'],['distance','spacing','spaced','gap','apart','moves','moved','travels','dots'],['changes','different','decrease','increase','not the same','not equal','varies','gets smaller','gets larger','closer','further apart']]]],
+    ['IP5','so there is a change in vertical (component of) velocity / there is a vertical (component of) acceleration', [[['vertical'],['velocity','speed'],['changes','change','decrease','increase','not constant','varies','slows','speeds up']],[['vertical'],['acceleration','decelerat'],['there is','is a','has a','constant','downward','9.81','non-zero']],[['vertical'],['is decelerating','decelerates','accelerating downwards','accelerates downwards','accelerates down']]]],
+    ['IP6','so there is a vertical force on the projectile (which is weight)', [[['vertical force','force vertically','force in the vertical','downward force','vertical resultant','resultant force downwards','force acting downwards','force acts downwards','force downwards','vertical forces']],[['weight'],['acts vertically','acting vertically','acts downwards','acting downwards','vertical direction']]]]
+  ],
+  ex: {
+    s: ['The dots are equally spaced horizontally.',
+        'So the horizontal speed stays the same.',
+        'At the top of its path the ball has no forces acting on it.',
+        'Vertically, the dots get closer together near the top.',
+        'So the ball slows down as it goes up.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3]},
+    missing: {IP3:'Never links the constant horizontal velocity to the forces: there is no horizontal force on the ball.', IP5:'Says the ball slows down but not that its vertical velocity changes, so there is a vertical acceleration.', IP6:'Never says that there is a vertical force, which is the weight. That is the part of the statement the diagram supports.'},
+    wrong: {2:'The weight acts on the ball all the time, including at the top. Only its vertical velocity is zero there.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. Neither chain reaches the forces, which is what the statement is about.'
+  },
+  prompts: [['Horizontally','What does the horizontal spacing of the dots show about the velocity and the force?'],['Vertically','What does the vertical spacing show about the vertical velocity?'],['The forces','So what force acts vertically, and what does that support in the statement?']]
+});
+
+// Topic 1.4 – Materials
+
+defQ('ial-WPH11-jun-2019_q16~c', {
+  shape: 'Two causes (length and thickness), each with its proportional relationship, then why a large extension helps',
+  text: `A student carried out an experiment to determine the Young modulus of copper. She used a clamp, a marker and a rule to observe the position of the marker as a copper wire extended under increasing applied loads.
+Explain why the sample of wire used in this experiment should be long and thin.`,
+  decode: [
+    [1,'How the original length affects the extension','For the same load, the extension is proportional to the original length, so a longer wire extends more.'],
+    [1,'How the cross-sectional area affects the extension','For the same load, the extension is inversely proportional to the area, so a thinner wire extends more.'],
+    [1,'Why a larger extension is better','The percentage uncertainty in the extension is lower.'],
+    [1,'What a long, thin wire means for the loads','Smaller loads can be used.'],
+    [0,'Calculating the Young modulus from the graph','That was part (b).'],
+    [0,'How to measure the diameter with a micrometer','That was part (a).'],
+    [0,'Why copper is used','Not asked.'],
+    [0,'Safety precautions if the wire snaps','Not part of the explanation.']
+  ],
+  ok: [
+    ['l1','For a longer wire, the extension will be larger.','IP1'],
+    ['l2','This is because, for the same load, the extension is proportional to the original length.','IP2'],
+    ['t1','For a thinner wire, the extension will also be larger.','IP3'],
+    ['t2','For the same load, the extension is inversely proportional to the cross-sectional area.','IP4'],
+    ['u1','A larger extension can be measured with a lower percentage uncertainty.','IP5'],
+    ['u2','A long, thin wire also means that smaller loads can be used.','IP6']
+  ],
+  wrong: [
+    ['x1','A thinner wire has a smaller Young modulus, so it stretches more.','Wrong: the Young modulus is a property of the material, the same for any length or thickness of copper. A thin wire stretches more because the stress is larger.',['thin[^.;]*(smaller|lower|less) young','young.?s? modulus[^.;]*(depends on|changes with|smaller for|larger for)']],
+    ['x2','A longer wire has a larger stress, so it extends more.','Wrong: stress = F/A doesn’t depend on the length. A longer wire extends more because extension is proportional to the original length (the strain is the same).',['long[^.;]*(larger|greater|bigger|more|higher) stress','stress[^.;]*(depends on|increases with) (the )?length']],
+    ['x3','A thin wire is used so that it is less likely to break.','Wrong: a thin wire breaks under a smaller load, because the stress is larger. It is used because it extends more.',['thin[^.;]*(less likely|harder) to (break|snap)','thin[^.;]*stronger']]
+  ],
+  irr: [
+    ['i1','Copper is a ductile metal.','True, but it doesn’t explain why the wire should be long and thin.'],
+    ['i2','The Young modulus is stress divided by strain.','True, but the definition alone doesn’t explain the choice of wire.']
+  ],
+  chains: [['Long and thin','l1 l2 t1 t2|u1 u2']],
+  concl: null,
+  gaps: [
+    ['l2','Missing link: why does a longer wire extend more?', [['proportional',['proportional','constant']],['original length',['length']]]],
+    ['t2','Missing link: why does a thinner wire extend more?', [['inversely proportional (or a larger stress)',['inversely','stress']],['cross-sectional area',['area']]]]
+  ],
+  ms: [
+    ['IP1','for a long(er) wire, the extension will be large(r)', [[['long'],['extension','extend','stretch'],['large','greater','bigger','more','increase']]]],
+    ['IP2','(for the same load) extension is proportional to the original length / extension ÷ original length = constant', [[['proportional','∝'],['length'],['extension','extend']],[['constant'],['extension'],['length']]]],
+    ['IP3','for a thin(ner) wire, the extension will be large(r)', [[['thin','small cross','smaller cross','small area','smaller area','small diameter','smaller diameter','narrow'],['extension','extend','stretch'],['large','greater','bigger','more','increase']]]],
+    ['IP4','(for the same load) extension is inversely proportional to cross-sectional area (may be explained in terms of E, σ and ε)', [[['inversely','inverse proportion'],['area']],[['stress'],['smaller area','small area','smaller cross','thin','thinner'],['larger','greater','bigger','increase','higher','more']]]],
+    ['IP5','the percentage uncertainty in the extension / length will be lower', [[['percentage uncertainty','% uncertainty','percentage error','relative uncertainty'],['lower','smaller','less','reduc','decrease']]]],
+    ['IP6','a small(er) load can be used with a long / thin wire', [[['smaller load','smaller force','lower load','less load','lighter load','small load','smaller weight','smaller masses','smaller mass','lower force','less force','lighter masses']]]]
+  ],
+  ex: {
+    s: ['A long wire gives a bigger extension.',
+        'A thin wire also extends more for the same load.',
+        'A thinner wire has a smaller Young modulus, so it stretches more.',
+        'This makes the extension easier to measure, so the percentage uncertainty is smaller.',
+        'It also means the wire will not break.'],
+    credit: {IP1:[0], IP3:[1], IP5:[3]},
+    missing: {IP2:'Never gives the reason a longer wire extends more: for the same load, the extension is proportional to the original length.', IP4:'Never gives the reason a thinner wire extends more: the extension is inversely proportional to the cross-sectional area (the stress is larger).', IP6:'Never mentions that smaller loads can be used.'},
+    wrong: {2:'The Young modulus is a property of copper, the same for a thin wire and a thick one. A thin wire stretches more because the stress (F/A) is larger.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The answer says what happens but never why (the two proportional relationships).'
+  },
+  prompts: [['Length','For the same load, how does the extension depend on the original length?'],['Thickness','How does the extension depend on the cross-sectional area?'],['Why it helps','Why is a larger extension better for the measurement, and what does a long, thin wire mean for the loads?']]
+});
+
+defQ('ial-WPH11-jan-2020_q14', {
+  shape: 'Three comparisons from the graph: low stress (no change), gradient (stiffer), maximum stress and area (stronger, more energy)',
+  text: `When concrete is placed under stress, cracks may form. Scientists are investigating ways to prevent cracks from spreading through the concrete. One way to do this is by adding very small capsules containing glue to the concrete mix. As a crack spreads through the concrete, some capsules break, releasing glue which fills the crack, as shown.
+[img:capsules]
+Two samples of concrete, of identical size, were placed under stress. Sample A consisted of concrete only, Sample B consisted of concrete with capsules containing glue.
+The stress–strain graphs for the samples up to the maximum stress before fracture are shown.
+[img:concrete]
+Explain how adding capsules containing glue changes the properties of the concrete.`,
+  decode: [
+    [1,'What the graphs show at low stress','They are the same: no change in properties.'],
+    [1,'What the steeper gradient at high stress means','Sample B is stiffer: a greater Young modulus.'],
+    [1,'What the maximum stress shows','Sample B can take a greater stress before fracture: it is stronger.'],
+    [1,'What the area under the graph shows','The area is greater, so sample B absorbs more energy before it fractures.'],
+    [0,'How the glue is made','Not asked: the question is about the properties shown by the graphs.'],
+    [0,'Calculating the Young modulus','No values are given on the axes.'],
+    [0,'Why concrete is used in buildings','Not asked.'],
+    [0,'The cost of adding capsules','Not physics.']
+  ],
+  ok: [
+    ['c1','At low stress, the two graphs are the same, so adding the capsules makes no change to the properties.','IP1'],
+    ['c5','At higher stress, the graph for sample B is steeper.','IP5'],
+    ['c4','So the concrete with capsules is stiffer: it has a greater Young modulus.','IP4'],
+    ['c6','The maximum stress before fracture is greater for sample B, so the concrete with capsules is stronger.','IP6'],
+    ['c3','The area under the stress–strain graph is greater for sample B.','IP3'],
+    ['c2','So the concrete with capsules can absorb more energy before it fractures.','IP2']
+  ],
+  wrong: [
+    ['x1','Sample B has a smaller Young modulus because its graph is steeper.','Wrong: a steeper stress–strain graph means a greater Young modulus (stiffer).',['(young.?s? modulus|stiffness)[^.;]*(smaller|lower|less|decrease)','(smaller|lower|less) (young|stiffness)','less stiff']],
+    ['x2','The glue makes sample B weaker, so it breaks at a lower stress.','Wrong: the graph for sample B goes to a higher maximum stress, so it is stronger.',['(sample b|capsules?|glue)[^.;]*(weaker|lower stress|less strong|breaks? (more )?easily)']],
+    ['x3','The area under the graph shows the Young modulus.','Wrong: the gradient gives the Young modulus. The area under a stress–strain graph gives the energy absorbed (per unit volume).',['area[^.;]*(young|stiffness)','gradient[^.;]*energy']]
+  ],
+  irr: [
+    ['i1','Concrete is strong in compression but weak in tension.','True, but these graphs don’t show it, so it earns nothing.'],
+    ['i2','Stress is force per unit area.','True, but the definition doesn’t explain the change in properties.']
+  ],
+  chains: [['Low stress','c1'],['Stiffness','c5|c4'],['Strength and energy','c6 c3|c2']],
+  concl: null,
+  gaps: [
+    ['c4','Missing link: what does the steeper gradient tell you?', [['stiffer or greater Young modulus',['stiff','young']]]],
+    ['c2','Missing link: what does the larger area under the graph tell you?', [['names energy',['energy']],['more is absorbed before fracture',['more','greater','larger']]]]
+  ],
+  ms: [
+    ['IP1','no change in properties at low strain / stress, or a change in properties after a certain point / stress', [[['low','small','start','beginning','initially','at first','up to','below a certain','before'],['stress','strain'],['same','identical','no change','no difference','overlap','both']],[['after a certain','above a certain','beyond a certain','after a point','beyond a point'],['change','differ','diverge','separate','split']]]],
+    ['IP2','energy absorbed by capsule concrete can be greater than plain concrete', [[['energy'],['absorb','store','needed','required','to break','fracture','before'],['more','greater','larger','higher','bigger']]]],
+    ['IP3','area under graph for capsule concrete greater', [[['area'],['more','greater','larger','bigger']]]],
+    ['IP4','(at greater stress) capsule concrete is stiffer / has greater Young modulus', [[['stiffer','more stiff','stiffness is greater','stiffness increases','higher stiffness','greater stiffness']],[['young modulus','young\'s modulus'],['greater','larger','higher','bigger','increase']]]],
+    ['IP5','graph is steeper for capsule concrete (at high stress) / ratio of stress to strain is greater', [[['steeper','gradient is greater','greater gradient','larger gradient','higher gradient','gradient increases','gradient is larger','gradient is higher','more steep','steeper gradient']],[['ratio','stress/strain','stress over strain','stress divided by strain'],['greater','larger','higher','bigger','increase']]]],
+    ['IP6','maximum stress / force greater for capsule concrete / capsule concrete is stronger', [[['maximum stress','breaking stress','ultimate','max stress','fracture stress','stress at fracture','maximum force','breaking force','highest stress'],['greater','larger','higher','bigger','more','increase']],[['stronger','greater strength','higher strength','more strength','strength increases','strength is greater','strength is higher']],[['stress','force','load'],['before it breaks','before breaking','before fracture','before it fractures','to break','to fracture','at fracture'],['greater','larger','higher','bigger','more']]]]
+  ],
+  ex: {
+    s: ['Both samples behave the same at low stress.',
+        'At high stress, sample B has a steeper gradient, so it is stiffer.',
+        'The area under the graph shows that sample B has a greater Young modulus.',
+        'Sample B can take a greater stress before it breaks.',
+        'So adding glue capsules improves the concrete.'],
+    credit: {IP1:[0], IP4:[1], IP5:[1], IP6:[3]},
+    missing: {IP2:'Never says that the concrete with capsules absorbs more energy before it fractures.', IP3:'Never uses the area under the graph, which is greater for sample B (and shows the energy).'},
+    wrong: {2:'The area under a stress–strain graph shows the energy absorbed (per unit volume). The Young modulus is the gradient.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. Using the area correctly (more energy absorbed) would add two more points.'
+  },
+  prompts: [['Low stress','What do the graphs show at low stress?'],['Gradient','What does the steeper gradient of sample B mean?'],['Maximum stress and area','What do the maximum stress and the area under each graph tell you?']]
+});
+
+defQ('as-8PH0-01-nov-2021_q15~b', {
+  shape: 'Two chains: the force meter (upthrust → less force needed → F falls) and the balance (Newton’s third law → extra force → R rises)',
+  text: `A beaker of water is placed on a balance and a rock is hung from a force meter as shown in diagram 1.
+The initial reading on the balance is R, and the initial reading on the force meter is F.
+The rock is lowered gently into the beaker of water until it is completely submerged.
+[img:rockwater]
+Explain any changes in the readings R and F as the rock is lowered into the water as shown in diagram 2.`,
+  decode: [
+    [1,'What force the water exerts on the rock','An upthrust, as the rock displaces water.'],
+    [1,'What happens to the force needed to hold the rock','It is reduced, so F decreases (to a minimum when fully submerged).'],
+    [1,'What force the rock exerts on the water','By Newton’s third law, the rock pushes down on the water.'],
+    [1,'What happens to the balance reading','There is an extra force on the balance, so R increases (to a maximum when fully submerged).'],
+    [0,'Calculating the density of the rock','No values are given.'],
+    [0,'How a force meter works (Hooke’s law)','That was part (a).'],
+    [0,'Whether the water level rises','The marks are for the forces.'],
+    [0,'The mass of the rock','It doesn’t change.']
+  ],
+  ok: [
+    ['w1','As the rock enters the water, it displaces water, so there is an upthrust on the rock.','IP1'],
+    ['w2','So the force needed to hold the rock up is reduced.','IP2'],
+    ['w3','So the force meter reading F decreases, reaching a minimum once the rock is fully submerged.','IP3'],
+    ['w4','By Newton’s third law, the rock pushes down on the water with a force equal to the upthrust.','IP4'],
+    ['w5','So there is an extra force on the balance.','IP5'],
+    ['w6','So the balance reading R increases, reaching a maximum once the rock is fully submerged.','IP6']
+  ],
+  wrong: [
+    ['x1','The rock loses mass when it is in the water.','Wrong: the mass (and weight) of the rock doesn’t change. The force meter reading falls because the upthrust supports some of the weight.',['rock[^.;]*(loses|lose) (some )?mass','mass of the rock[^.;]*(decreases|is less|is reduced)']],
+    ['x2','The balance reading stays the same because the rock is held by the force meter.','Wrong: the water exerts an upthrust on the rock, so by Newton’s third law the rock pushes down on the water, and the balance reading increases.',['(balance|reading r)[^.;]*(stays the same|does not change|doesn.t change|unchanged|constant)'],{neg:false}],
+    ['x3','The upthrust increases the weight of the water.','Wrong: the weight of the water doesn’t change. The extra force on the balance is the force of the rock on the water (the Newton’s third law partner of the upthrust).',['upthrust[^.;]*(increases|adds to) the weight']]
+  ],
+  irr: [
+    ['i1','The density of the rock is greater than the density of water.','True (it sinks), but it doesn’t explain the changes in the readings.']
+  ],
+  chains: [['Force meter','w1|w2|w3'],['Balance','w4|w5|w6']],
+  concl: null,
+  gaps: [
+    ['w2','Missing link: what does the upthrust do to the force the force meter must provide?', [['the force needed',['force needed','force required','support','hold','net downward','tension']],['is reduced',['reduc','less','smaller','decrease']]]],
+    ['w4','Missing link: why does the balance reading change?', [['names Newton’s third law',N3W.concat(['equal and opposite','reaction'])],['the rock pushes down on the water',['down']]]]
+  ],
+  ms: [
+    ['IP1','there is an upthrust on the rock (as the rock displaces water)', [[['upthrust','buoyan']]]],
+    ['IP2','hence the net downward force on the rock is reduced', [[['net downward','downward force','apparent weight','tension','force needed','force required','force to hold','force to support'],['reduc','decrease','less','smaller','lower']]]],
+    ['IP3','F decreases to a minimum once the rock is fully submerged', [[['force meter','reading f','value of f','f reading'],['decrease','reduc','less','smaller','lower','falls','minimum','goes down','drops']],[[' f decreases',' f falls',' f goes down',' f reduces',' f will decrease',' f is reduced',' f drops',' f gets smaller']]]],
+    ['IP4','the rock pushes downwards on the water', [[['rock pushes down','rock pushes downwards','rock exerts a downward','force of the rock on the water','rock pushes on the water','rock pushes the water','downward force on the water','force on the water','pushes down on the water','pushes downwards on the water','pushes the water down']]]],
+    ['IP5','so there is an extra force on the balance', [[['extra force','additional force','extra downward force','additional downward force','extra weight','more force','greater force','larger force','bigger force'],['balance','beaker','water','scale']]]],
+    ['IP6','hence R increases to a maximum once the rock is fully submerged', [[['balance reading','reading on the balance','reading r','value of r','r reading','balance shows','balance will'],['increase','more','greater','larger','higher','rises','maximum','goes up']],[[' r increases',' r rises',' r goes up',' r will increase',' r is greater',' r gets bigger']]]]
+  ],
+  ex: {
+    s: ['The water pushes up on the rock with an upthrust.',
+        'This means the force meter reading F goes down.',
+        'The rock loses mass when it is in the water.',
+        'The reading on the balance goes up.',
+        'This is because the water level rises.'],
+    credit: {IP1:[0], IP3:[1], IP6:[3]},
+    missing: {IP2:'Never says why F falls: the net downward force on the rock (the force needed to hold it) is reduced.', IP4:'Never uses Newton’s third law: the rock pushes down on the water.', IP5:'Never links this to the balance: there is an extra force on the balance.'},
+    wrong: {2:'The mass of the rock doesn’t change. The force meter reading falls because the upthrust supports some of its weight.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The rise in R is given the wrong cause: it is the force of the rock on the water, not the water level.'
+  },
+  prompts: [['The rock','What force does the water exert on the rock, and what does it do to the force the force meter must provide?'],['Newton’s third law','What force does the rock exert on the water?'],['The balance','So what happens to the balance reading, and when do both readings stop changing?']]
+});
+
+defQ('as-8PH0-02-jun-2024_q13~b', {
+  shape: 'Two chains: each ball bearing (resultant force → acceleration → drag → terminal velocity), then comparing the fluids',
+  text: `A teacher demonstrated the viscosity of fluids using a falling-ball method. The teacher released a ball bearing at the surface of a tall column of a viscous fluid.
+The teacher repeated the demonstration using an identical ball bearing falling through a fluid with a higher viscosity.
+Explain the motion of the two ball bearings as they fell.`,
+  decode: [
+    [1,'The forces on a ball bearing at the start','Its weight is greater than the upthrust: a downward resultant force.'],
+    [1,'What the ball bearing does at first','It accelerates downwards.'],
+    [1,'How the drag changes as it speeds up','The viscous drag increases with speed.'],
+    [1,'When it reaches terminal velocity','When weight = upthrust + drag, the resultant force is zero.'],
+    [1,'How the more viscous fluid changes the drag','The drag is greater at any given velocity.'],
+    [1,'Which ball bearing has the lower terminal velocity','The one in the more viscous fluid.'],
+    [0,'Calculating the terminal velocity with Stokes’ law','No values are given.'],
+    [0,'The conditions for Stokes’ law to apply','That was part (a).']
+  ],
+  ok: [
+    ['v1','At first, the weight is greater than the upthrust, so there is a downward resultant force on each ball bearing.','IP1'],
+    ['v2','So each ball bearing accelerates downwards.','IP2'],
+    ['v3','The viscous drag force increases as the speed increases.','IP3'],
+    ['v5','Eventually weight = upthrust + drag, so the resultant force is zero and the ball bearing falls at terminal velocity.','IP5'],
+    ['v4','In the more viscous fluid, the drag force is greater at any given velocity.','IP4'],
+    ['v6','So in the fluid with the higher viscosity, the terminal velocity is lower.','IP6']
+  ],
+  wrong: [
+    ['x1','At terminal velocity there are no forces on the ball bearing.','Wrong: the weight, upthrust and drag still act. They balance, so the resultant force is zero.',['terminal[^.;]*no forces?','no forces?[^.;]*terminal'],{neg:false}],
+    ['x2','The upthrust increases as the ball bearing speeds up.','Wrong: the upthrust depends on the volume of fluid displaced, not on the speed. It is the drag that increases with speed.',['upthrust[^.;]*(increases|gets bigger|grows)[^.;]*(speed|velocity|faster)']],
+    ['x3','In the more viscous fluid the ball bearing reaches a higher terminal velocity.','Wrong: the drag is greater in the more viscous fluid, so the forces balance at a lower velocity.',['(more viscous|higher viscosity)[^.;]*(higher|greater|faster|larger) terminal','(higher|greater|faster|larger) terminal velocity[^.;]*(more viscous|higher viscosity)']]
+  ],
+  irr: [
+    ['i1','Stokes’ law applies to small spheres moving slowly, with laminar flow.','True, but it doesn’t explain the motion of the ball bearings.']
+  ],
+  chains: [['Each ball bearing','v1|v2|v3|v5'],['Comparing the fluids','v4|v6']],
+  concl: null,
+  gaps: [
+    ['v3','Missing link: why does the acceleration not continue?', [['names the drag',['drag','viscous force']],['increases with speed',['speed','velocity','faster']]]],
+    ['v4','Missing link: why is the terminal velocity lower in the more viscous fluid?', [['the drag is greater',['greater','larger','bigger','more']],['in the more viscous fluid',['viscous','viscosity']]]]
+  ],
+  ms: [
+    ['IP1','(initially) there is a downward resultant force on the ball bearing / weight is greater than upthrust', [[['weight'],['greater','larger','bigger','more than','exceeds'],['upthrust']],[['resultant','net','unbalanced'],['down']]]],
+    ['IP2','(so) the ball bearing accelerates downwards', [[['accelerat'],['down']],[['accelerates','accelerating','speeds up','gets faster']]]],
+    ['IP3','the (viscous) drag force increases with speed', [[['drag','viscous force','resistive force','frictional force'],['increases with speed','increases with velocity','increases as the speed','increases as the velocity','increases as it speeds','increases as its speed','increases as its velocity','increases as it gets faster','as it gets faster','as the speed increases','as the velocity increases','as it accelerates','as the ball accelerates','greater at higher','larger at higher']]]],
+    ['IP4','the (viscous) drag force (at any given velocity) is greater in the more viscous fluid', [[['drag','viscous force','resistive force','frictional force','resistance'],['greater','larger','bigger','more','higher','increase'],['viscous','viscosity','second fluid','thicker','other fluid']]]],
+    ['IP5','eventually resultant force is zero so the ball reaches terminal velocity / when weight = upthrust + drag the ball falls at a constant speed', [[['resultant','net force'],['zero','0']],[['weight'],['upthrust'],['drag','viscous'],['equal','=','balance']]]],
+    ['IP6','in the higher viscosity fluid the terminal velocity is lower', [[['terminal','constant speed','final speed','final velocity','maximum speed','top speed'],['lower','smaller','less','slower','reduced']]]]
+  ],
+  ex: {
+    s: ['At first the ball bearing speeds up.',
+        'As it gets faster, the drag increases.',
+        'Eventually the drag and upthrust balance the weight, so it moves at terminal velocity.',
+        'In the more viscous fluid the ball bearing reaches a higher terminal velocity.',
+        'This is because there is more drag in the more viscous fluid.'],
+    credit: {IP2:[0], IP3:[1], IP5:[2], IP4:[4]},
+    missing: {IP1:'Never says why it speeds up at first: the weight is greater than the upthrust, so there is a downward resultant force.', IP6:'Gets the comparison the wrong way round: more drag means the terminal velocity is lower in the more viscous fluid.'},
+    wrong: {3:'More drag means the forces balance at a lower velocity, so the terminal velocity is lower in the more viscous fluid, not higher.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark. Sentence 5 then gives a correct reason for the wrong conclusion, so the second chain is broken.'
+  },
+  prompts: [['At the start','Compare the weight and the upthrust. What does the ball bearing do at first?'],['Terminal velocity','What happens to the drag as it speeds up, and when does it reach terminal velocity?'],['The two fluids','How is the drag different in the more viscous fluid, and what does that do to the terminal velocity?']]
+});
+
+// ---------- Unit 5 ----------
 
 // Topic 5.3 – Thermodynamics
 
