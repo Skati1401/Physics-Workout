@@ -24,7 +24,7 @@ To build by hand:
 
     python3 tools/sets/build.py
 """
-import os, re
+import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC, OUT = 'calculation-generator.html', 'calculations.html'
@@ -71,6 +71,9 @@ def build():
     s = swap(s, r'\n<script>\n\(function\(\)\{\nconst \$=',
              '\n<!-- Built by tools/sets/build.py from %s. Do not edit by hand: edit %s; this page rebuilds on push. -->'
              '\n<script>\n(function(){\nconst $=' % (SRC, SRC))
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'display'))
+    import sync as display  # the display block copied from SRC carries SRC's dark setting: write OUT's
+    s = display.add_block(s, OUT)
     open(os.path.join(ROOT, OUT), 'w', encoding='utf-8').write(s)
     print('built', OUT, 'from', SRC)
 
