@@ -63,7 +63,7 @@ function defQ(id, s){
 }
 const CFG = {
  key:'ial-physics-reasoning-trainer-v1', mode:'levels', course:'IAL',
- title:'Six-Mark Reasoning Trainer – Physics',
+ title:'6 Mark Linkage Questions',
  intro:'IAL Physics six-mark questions, built up step by step: decode the question, order the reasoning, write the links, mark an answer, then write your own.',
  group:'Unit', groups:'units', topicWord:'Topic', qWord:'six-mark question',
  homeHead:'Choose a unit', homeNote:'Questions are grouped by IAL unit. Some come from Edexcel AS and A level (8PH0, 9PH0) papers, which use the same style of mark scheme.',
