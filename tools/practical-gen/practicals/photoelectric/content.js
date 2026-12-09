@@ -4,8 +4,7 @@
    and "Emax = hf − Φ", and the guidance on the features the wave theory of light cannot explain.
    Symbols and equations as in the IB guide and data booklet: E = hf, Emax = hf − Φ, V = W/q (B.5), so eVs = Emax.
    Constants as in quantum-physics.html (IB data booklet): h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C.
-   The Do the Experiment tab frames animations/photoelectric.html?show=measure&level=ib, whose fixed readings must match
-   PE_LAM and PE_VS below (MEAS_LAM and MEAS_VS in the animation; tools/CORE-PRACTICALS.md, "Measure modes").
+   No Do the Experiment tab (Alex, 9 Dec 2026: taking and plotting the readings is not required at this level; students play with the animation in Watch Experiment instead). The animation keeps its measure mode (?show=measure), no longer framed here.
    Written without the IB Question Index (14 Nov 2026: Alex's PC offline). Mark-scheme check later on 14 Nov 2026 (TODO 5g)
    against P2 HL May 2005 TZ2 A4(b), May 2007 TZ1 B1 Pt2 (c), May 2013 TZ1 B2 Pt1, May 2017 TZ1 Q9(b)(c), May 2026 TZ1 Q4(c):
    the Method, Exam and Analysis wording already matched (stopping voltage as the smallest reverse voltage giving zero
@@ -85,100 +84,6 @@ function peFrame(panel,show,title){
     {id:'s',l:'Variable d.c. supply',r:'Makes the collector negative, by a voltage that can be raised in small steps'},
     {id:'a',l:'Microammeter',r:'Shows the tiny photoelectric current, so you can see when it first reaches zero'},
     {id:'v',l:'Voltmeter across the photocell',r:'Measures the reverse voltage, which is the stopping voltage once the current is zero'}
-  ]});
-}
-
-/* ================= DO THE EXPERIMENT ================= */
-// The student reads the voltmeter for each filter in the animation's measure mode (?show=measure) and works out f = c/λ.
-// PE_LAM and PE_VS must match MEAS_LAM and MEAS_VS in animations/photoelectric.html. The 600 nm filter frees no electrons.
-const PE_LAM=[600,500,462,428,375,333,300], PE_VS=[null,0.24,0.44,0.64,1.06,1.46,1.90];
-const PE_F=PE_LAM.map(l=>3.00e8/(l*1e-9)/1e14);          // in units of 10¹⁴ Hz: 5.00, 6.00, 6.49, 7.01, 8.00, 9.01, 10.0
-const peF3=k=>PE_F[k]>=10?PE_F[k].toFixed(1):PE_F[k].toFixed(2);
-let peTable=null,pePlotRows=()=>{};
-{
-  act('do','Your turn','Take your own readings','1. Choose a filter and press Switch on. 2. Raise the reverse voltage until the microammeter first reads zero, and write the voltmeter reading in the table as V<sub>s</sub>. 3. Repeat with every filter. 4. Work out f = [[c|λ]] for each.');
-}
-peFrame('do','measure','Photoelectric effect experiment: read the voltmeter and the microammeter');
-{
-  const body=act('do','Calculate','Your results table','Give f to 3 significant figures, in units of 10¹⁴ Hz, using c = 3.00 × 10⁸ m s⁻¹. Write V<sub>s</sub> exactly as the voltmeter shows it. If no current flows even with no reverse voltage, write none. Press Check.');
-  const wrap=mk('div','table-scroll');body.appendChild(wrap);
-  const cell=(c,k,lab,txt)=>'<td><input class="calc-num-input" data-c="'+c+'" data-k="'+k+'" inputmode="'+(txt?'text':'decimal')+'" autocomplete="off" aria-label="'+lab+'"></td>';
-  wrap.innerHTML='<table class="units res-tbl ga-tbl pe-tbl"><thead><tr><th>Filter λ (nm)</th><th>f (×10¹⁴ Hz)</th><th>V<sub>s</sub> (V)</th></tr></thead><tbody>'+
-    PE_LAM.map((l,k)=>'<tr><td class="given">'+l+'</td>'+cell('f',k,'Frequency for the '+l+' nanometre filter, in units of 10 to the 14 hertz')+cell('v',k,'Stopping voltage with the '+l+' nanometre filter, volts',PE_VS[k]===null)+'</tr>').join('')+'</tbody></table>';
-  const inp=(c,k)=>$('input[data-c="'+c+'"][data-k="'+k+'"]',wrap), all=()=>$$('input',wrap);
-  const val=e=>{const t=e.value.trim().replace(/[−–]/g,'-').replace(',','.').replace(/\s*[×x]\s*10\s*\^\s*/i,'e');if(t===''||!/^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t))return NaN;let v=parseFloat(t);return v;};
-  const NONE=/^(none|no current|no electrons|no reading|no emission|n\/a|-|0|0\.0+)$/i;
-  // f to 3 significant figures (± 0.006 × 10¹⁴ Hz; a whole frequency such as 6.49e14 is accepted too), V_s to 0.01 V
-  const ok=(c,k,e)=>{
-    if(c==='v'&&PE_VS[k]===null)return NONE.test(e.value.trim());
-    let v=val(e);if(!isFinite(v))return false;
-    if(c==='f'){if(v>=1e10)v/=1e14;return Math.abs(v-PE_F[k])<=0.006;}
-    return Math.abs(v-PE_VS[k])<=0.005+1e-9;
-  };
-  const show=(c,k)=>c==='f'?peF3(k):PE_VS[k]===null?'none':PE_VS[k].toFixed(2);
-  const b=bar(body,[{label:'Check table',primary:true,fn:check},{label:'Clear',fn:reset}]);
-  const ans=answerBtn(b,()=>{
-    all().forEach(e=>{if(e.disabled)return;e.value=show(e.dataset.c,+e.dataset.k);e.disabled=true;e.classList.add('is-shown');e.classList.remove('is-wrong');});
-    b.say('Answers shown (dashed). Now plot Vₛ against f below.','');pePlotRows();
-  });
-  function check(){
-    let n_ok=0,bad=0,blank=0;
-    all().forEach(e=>{
-      if(e.disabled){n_ok++;return;}
-      if(e.value.trim()===''){blank++;return;}
-      if(ok(e.dataset.c,+e.dataset.k,e)){e.disabled=true;e.classList.remove('is-wrong');e.classList.add('pop');n_ok++;}
-      else{bad++;e.classList.add('is-wrong');}
-    });
-    const n=all().length;
-    if(n_ok===n){b.say('All correct. Now plot Vₛ against f.','good');celebrate(b.msg);ans.off();}
-    else{b.say(n_ok+' of '+n+' correct'+(blank?', '+blank+' left blank':'')+'.'+(bad?' f = c/λ with λ in metres (500 nm = 500 × 10⁻⁹ m), then divide by 10¹⁴. Vₛ is the voltmeter reading at the moment the current first reads zero, not after it.':''),bad?'bad':'');ans.on();}
-    pePlotRows();
-  }
-  // Show answer is always there for this table (as on CP15), so students can skip it and go on to the plot
-  function reset(){all().forEach(e=>{e.value='';e.disabled=false;e.classList.remove('is-wrong','is-shown','pop');});ans.on();b.say('','');pePlotRows();}
-  all().forEach(e=>e.addEventListener('input',()=>e.classList.remove('is-wrong')));
-  ans.on();
-  const got=(c,k)=>{const e=inp(c,k);return e.value.trim()===''||!e.disabled?null:e.value.trim();};
-  peTable={f:k=>got('f',k),v:k=>got('v',k)};
-  track(body,{reset:reset,
-    getState:()=>({v:all().map(e=>e.value),ok:all().map(e=>e.disabled),sh:all().map(e=>e.classList.contains('is-shown'))}),
-    setState:s=>{reset();all().forEach((e,i)=>{if(!s||!s.v||typeof s.v[i]!=='string')return;e.value=s.v[i];if(s.ok&&s.ok[i]){e.disabled=true;if(s.sh&&s.sh[i])e.classList.add('is-shown');}});if(all().every(e=>e.disabled)){b.say('All correct. Now plot Vₛ against f.','good');ans.off();}pePlotRows();},
-    isDone:()=>all().every(e=>e.disabled)});
-}
-{
-  // the same steps as a worked answer: from the data booklet equation to y = mx + c
-  const body=act('do','Explain','Why plot Vₛ against f?','Start from the data booklet equation. A charge e that crosses a p.d. V<sub>s</sub> loses energy eV<sub>s</sub> (V = [[W|q]]), and V<sub>s</sub> just stops the fastest photoelectrons, so eV<sub>s</sub> = E<sub>max</sub>:');
-  body.insertAdjacentHTML('beforeend',FR(
-    '<div class="ln-steps"><span>E<sub>max</sub></span><span>=</span><span>hf − Φ</span>'+
-    '<span>eV<sub>s</sub></span><span>=</span><span>hf − Φ</span>'+
-    '<span>V<sub>s</sub></span><span>=</span><span>[[h|e]]f − [[Φ|e]]</span></div>'+
-    '<p class="act-intro">In the order of y = mx + c:</p>'+
-    '<div class="ln-match"><span>V<sub>s</sub></span><span>=</span><span>[[h|e]]</span><span>f</span><span>+</span><span>(−[[Φ|e]])</span>'+
-    '<span>y</span><span>=</span><span>m</span><span>x</span><span>+</span><span>c</span></div>'+
-    '<p class="act-intro">So V<sub>s</sub> against f is a straight line. Gradient = [[h|e]], so h = e × gradient. Intercept on the V<sub>s</sub> axis = −[[Φ|e]]. Where the line crosses the f axis, E<sub>max</sub> = 0: that is the threshold frequency, f<sub>0</sub>, and hf<sub>0</sub> = Φ.</p>'+
-    '<p class="act-intro">The 600 nm filter is left off the graph. Its frequency, 5.00 × 10¹⁴ Hz, is below f<sub>0</sub>, so it frees no photoelectrons at all, however bright the lamp. V<sub>s</sub> = 0 would be wrong: there is nothing to stop.</p>'));
-}
-{
-  const body=act('do','Plot','Plot your results','Plot Vₛ against f from your table as small crosses (leave out the 600 nm filter). Click the graph paper, or click it and then use the arrow keys and Enter. Click a cross to take it off.');
-  const ks=[1,2,3,4,5,6];
-  createPlot({host:body,next:' Now find h, Φ and f₀ from the line of best fit below.',
-    points:ks.map(k=>({x:+PE_F[k].toFixed(2),y:PE_VS[k]})),
-    rowText:p=>{const k=ks.find(j=>+PE_F[j].toFixed(2)===p.x);return rowLabel(k);},
-    graph:{xMin:4,xMax:11,yMin:0,yMax:2.4,xTicks:[4,5,6,7,8,9,10,11],yTicks:[0,0.4,0.8,1.2,1.6,2.0,2.4],minor:[0.2,0.04],snap:[0.1,0.02],xLabel:'f (×10¹⁴ Hz)',yLabel:'Vₛ (V)',W:560,H:340}});
-  function rowLabel(k){let f=peTable&&peTable.f(k);const v=peTable&&peTable.v(k);if(f&&/e|10\^/i.test(f))f=peF3(k);return (f?'f = '+f:'your f')+', '+(v?'Vₛ = '+v+' V':'your Vₛ');}
-  // the animation and the results table side by side, as on CP15; Your turn sits above the animation
-  {const fr=$('#panel-do .anim-wrap'),tb=$('#panel-do .pe-tbl').closest('.act'),yt=$('#panel-do .act[data-title="Take your own readings"]');
-   if(fr&&tb){const sp=mk('div','hk-split'),left=mk('div','ga-left');fr.parentNode.insertBefore(sp,fr);sp.appendChild(left);if(yt)left.appendChild(yt);left.appendChild(fr);sp.appendChild(tb);}}
-  pePlotRows=()=>{$$('.plot-row',body).forEach((li,i)=>{const s=li.firstElementChild;if(s)s.textContent=rowLabel(ks[i]);});};
-  pePlotRows();
-}
-{
-  const body=act('do','Calculate','h, Φ and f₀ from your line','A good line of best fit through your points passes through (6.00 × 10¹⁴ Hz, 0.23 V) and (11.00 × 10¹⁴ Hz, 2.30 V). Read nothing else off the graph. '+CONSTS);
-  createCalc({host:body,questions:[
-    {q:'What is the gradient of the line?',unit:'V s',answer:4.14e-15,working:'first point = (6.00 × 10¹⁴ Hz, 0.23 V)<br>second point = (11.00 × 10¹⁴ Hz, 2.30 V)<br>gradient = ?||gradient = [[change in V<sub>s</sub>|change in f]]<br>gradient = [[2.30 − 0.23|(11.00 − 6.00) × 10¹⁴]]<br>gradient = [[2.07|5.00 × 10¹⁴]]<br>gradient = 4.14 × 10⁻¹⁵ V s'},
-    {q:'What value of the Planck constant, h, does the line give?',unit:'J s',answer:6.62e-34,working:'gradient = 4.14 × 10⁻¹⁵ V s<br>e = 1.60 × 10⁻¹⁹ C<br>h = ?||gradient = [[h|e]]<br>4.14 × 10⁻¹⁵ = [[h|1.60 × 10⁻¹⁹]]<br>h = 4.14 × 10⁻¹⁵ × 1.60 × 10⁻¹⁹<br>h = 6.62 × 10⁻³⁴ J s'},
-    {q:'What is the work function, Φ, of the metal, in eV?',unit:'eV',answer:2.25,working:'gradient = 4.14 × 10⁻¹⁵ V s<br>point on the line = (6.00 × 10¹⁴ Hz, 0.23 V)<br>Φ = ?||y = mx + c<br>0.23 = 4.14 × 10⁻¹⁵ × 6.00 × 10¹⁴ + c<br>0.23 = 2.484 + c<br>c = −2.254 V<br>c = −[[Φ|e]]<br>[[Φ|e]] = 2.254 V<br>Φ = 2.25 eV'},
-    {q:'What is the threshold frequency, f₀?',unit:'Hz',answer:5.44e14,working:'gradient = 4.14 × 10⁻¹⁵ V s<br>intercept c = −2.254 V<br>f<sub>0</sub> = ?||V<sub>s</sub> = [[h|e]]f − [[Φ|e]]<br>0 = 4.14 × 10⁻¹⁵ × f<sub>0</sub> − 2.254<br>4.14 × 10⁻¹⁵ × f<sub>0</sub> = 2.254<br>f<sub>0</sub> = [[2.254|4.14 × 10⁻¹⁵]]<br>f<sub>0</sub> = 5.44 × 10¹⁴ Hz'}
   ]});
 }
 

@@ -105,10 +105,6 @@ const DX=levelDiag(LX,'atom X',-8),DY=levelDiag(LY,'atom Y',-5);
 exploreFrameQ('experiment','The Geiger–Marsden experiment','Drag the detector round the gold foil and press <b>Play</b>. Watch the counts under 10°, from 10° to 90° and over 90°, and read the observation and conclusion for each place. Then switch the model of the atom to <b>Plum pudding</b> to see what Thomson’s model predicts. Then press <b>Questions</b> in the animation for questions on the paths and where the detector counts most.',
   ANIM,'part=foil&'+LQ,'Alpha scattering animation: alpha particles fired at a thin gold foil in a vacuum chamber, with a detector moved round the foil','alpha scattering');
 
-/* ================= 2. THE RESULTS (frame show=exp) ================= */
-exploreFrameQ('results','Count at each angle','Press <b>Count for 1 minute</b>, move the detector, and count again, from 10° out to 150°. Switch the graph to <b>Log</b> to see the large angles, and compare your crosses with the two models’ curves.',
-  ANIM,'show=exp&'+LQ,'Alpha scattering experiment: count the alpha particles for one minute at each angle and plot them on the graph','alpha scattering');
-
 /* ================= 3. NEAR A NUCLEUS (frame part=nucleus) ================= */
 exploreFrameQ('nucleus','One alpha particle, one nucleus','Aim an alpha particle past the nucleus (drag it or use the slider) and press <b>Fire</b>. The closer to the centre you aim, the more it is deflected; head-on it stops at the distance of closest approach and comes straight back. Watch kinetic energy become electric potential energy on the graph.'+(IB?' At HL, raise the energy until the alpha particle reaches the nucleus, where the strong nuclear force acts.':'')+' Then press <b>Questions</b> in the animation: pick or draw the path of a second alpha particle'+(IB?', and say how the deflection changes.':'.'),
   ANIM,'part=nucleus&'+LQ,'Alpha particles fired past one nucleus, drawn to scale in femtometres, with a graph of kinetic and potential energy against distance','alpha scattering');

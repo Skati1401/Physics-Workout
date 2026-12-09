@@ -1,6 +1,7 @@
 /* CP12 Calibrate a thermistor in a potential divider circuit as a thermostat (IAL spec 126).
    Model thermistor (same as animations/thermistor.html): R = R₀e^(b/T), b = 3900 K, 5.00 kΩ at 25 °C,
-   so ln (R₀ / Ω) = −4.57. T = θ + 273. 
+   so ln (R₀ / Ω) = −4.57. T = θ + 273. Alex, 9 Dec 2026: no ln R against 1/T anywhere on the page (not required for CP12;
+   no IAL paper asks it): the calibration is the graph of R against θ, a curve read in both directions.
    Rebuilt on the CP15 model on 14 Nov 2026 (TODO.md 5z): no Variables or Results tab, no Predicts; a ninth tab, Use the Divider,
    keeps Part 2 of the practical. Do the Experiment frames animations/thermistor.html?show=measure&part=cal and Use the Divider
    ?show=measure&part=pd; TH_TH, TH_R, TH_RV, TH_VR and TH_VT below must match MEAS_TH, MEAS_R, MEAS_RV, MEAS_VR and MEAS_VT
@@ -60,8 +61,7 @@ function splitDo(tab,turnTitle){
   const parts=[
     'Put the thermistor and a thermometer side by side in a beaker of ',['b1','ice and water'],', so you start at 0 °C. Measure the thermistor’s resistance with an ',['b2','ohmmeter'],
     '. Heat the water slowly and keep ',['b3','stirring'],'; before each reading, wait for the thermistor to reach the same temperature as the water (thermal equilibrium). Read θ and R every 10 °C. The resistance of an NTC thermistor ',['b4','decreases'],
-    ' as its temperature rises. R = R₀e<sup>b/T</sup>, where T is the ',['b5','absolute temperature'],', in kelvin. Taking natural logs gives ln R = b × (1/T) + ln R₀, so a graph of ',['b6','ln R against 1/T'],
-    ' is a straight line, and its gradient is ',['b7','b'],'. To make a thermostat, put the thermistor in series with a variable resistor across a 6.0 V supply: a ',['b8','potential divider'],
+    ' as its temperature rises. A graph of ',['b6','R against θ'],' is a ',['b7','curve'],': this calibration curve gives the temperature from any resistance. To make a thermostat, put the thermistor in series with a variable resistor across a 6.0 V supply: a ',['b8','potential divider'],
     '. The output across the thermistor is 3.0 V at 40 °C when the variable resistor is set to the ',['b9','thermistor’s resistance at 40 °C'],'.'
   ];
   const cloze=mk('div','cloze'),slots=[],chips=[];
@@ -69,7 +69,7 @@ function splitDo(tab,turnTitle){
     if(typeof p==='string')cloze.appendChild(mk('span','',p));
     else{const s=mk('span','blank');cloze.appendChild(s);slots.push({id:p[0],el:s,answer:p[1]});chips.push({id:'c-'+p[0],text:p[1]});}
   });
-  ['increases','ammeter','R against θ','ln R₀','temperature in °C'].forEach((t,i)=>chips.push({id:'d'+i,text:t}));
+  ['increases','ammeter','straight line','V against I','temperature in °C'].forEach((t,i)=>chips.push({id:'d'+i,text:t}));
   body.appendChild(cloze);
   body.appendChild(mk('div','pool-label','Word bank'));
   const pool=mk('div','chip-pool');body.appendChild(pool);
@@ -88,10 +88,9 @@ function splitDo(tab,turnTitle){
     {id:'d',text:'Heat the water gently with the Bunsen burner, stirring all the time.'},
     {id:'e',text:'At each 10 °C rise, remove the heat, stir and wait for the reading to settle, then record θ and R.'},
     {id:'f',text:'Repeat up to 80 °C.'},
-    {id:'g',text:'Convert each θ to T in kelvin, then work out 1/T and ln R.'},
-    {id:'h',text:'Plot ln R against 1/T: the gradient is b and the intercept is ln R₀.'}
-  ],constraints:[['a','c'],['b','c'],['c','d'],['d','e'],['e','f'],['f','h'],['g','h']],
-  why:'The first reading is in ice and water at 0 °C, before any heating; the graph needs every reading converted first.'});
+    {id:'h',text:'Plot R against θ and draw a smooth curve of best fit: the calibration curve.'}
+  ],constraints:[['a','c'],['b','c'],['c','d'],['d','e'],['e','f'],['f','h']],
+  why:'The first reading is in ice and water at 0 °C, before any heating; the graph comes after the last reading.'});
 }
 {
   const body=act('method','Match','What each piece of equipment is for','Pair each piece of equipment with its job. Drag one card onto the other, or tap one card and then the other.');
@@ -107,56 +106,54 @@ function splitDo(tab,turnTitle){
 /* ================= DO THE EXPERIMENT (Part 1: calibration) ================= */
 // The student reads the thermometer close-up and the ohmmeter in the animation's measure mode (?show=measure&part=cal).
 const TH_TH=[0.0,11.0,21.0,30.0,39.5,50.5,59.5,70.5,79.0], TH_R=[16.57,9.47,5.97,4.03,2.71,1.788,1.286,0.886,0.671];   // θ in °C, R in kΩ
-const TH_IT=TH_TH.map(t=>1000/(t+273)), TH_LN=TH_R.map(r=>Math.log(r*1000));   // 1/T in 10⁻³ K⁻¹, ln (R / Ω)
+// The model thermistor's calibration curve (as in the animation), and its graph, used in Do, Use the Divider and Analysis.
+const RT=t=>5*Math.exp(3900*(1/(t+273)-1/298));
+const GR={xMin:0,xMax:80,yMin:0,yMax:18,xTicks:[0,10,20,30,40,50,60,70,80],yTicks:[0,2,4,6,8,10,12,14,16,18],xLabel:'θ (°C)',yLabel:'R (kΩ)',W:560,H:340};
+// small squares of 2 °C by 0.5 kΩ, so the curve can be read to half a small square, as on exam graph paper
+const rtMinor=g0=>{let m='';for(let x=0;x<=80;x+=2)m+='<line class="g-minor" x1="'+g0.gx(x)+'" x2="'+g0.gx(x)+'" y1="'+g0.gy(18)+'" y2="'+g0.gy(0)+'"/>';for(let y=0;y<=18;y+=0.5)m+='<line class="g-minor" y1="'+g0.gy(y)+'" y2="'+g0.gy(y)+'" x1="'+g0.gx(0)+'" x2="'+g0.gx(80)+'"/>';return m;};
+const rtCurve=()=>{const pts=[];for(let t=0;t<=80;t+=1)pts.push([t,+RT(t).toFixed(3)]);return pts;};
 let thTable=null,thPlotRows=()=>{};
 {
-  act('do','Your turn','Take your own readings','1. Read the thermometer and the ohmmeter in the ice and water. 2. Press Heat the water and read both again; do this eight times, up to about 80 °C. 3. Fill in the table, then work out 1/T (T = θ + 273) and ln (R / Ω) for each reading.');
+  act('do','Your turn','Take your own readings','1. Read the thermometer and the ohmmeter in the ice and water. 2. Press Heat the water and read both again; do this eight times, up to about 80 °C. 3. Fill in the table.');
 }
 frameAct('do','animations/thermistor.html','measure&part=cal','Thermistor calibration experiment: read the thermometer and the ohmmeter','thermistor',false);
 {
-  const body=act('do','Calculate','Your results table','Write θ to 0.5 °C and R as the ohmmeter shows it, in kΩ. Give 1/T in 10⁻³ K⁻¹ to 4 significant figures and ln (R / Ω) to 3 decimal places. Press Check.');
-  thTable=measTable(body,{n:TH_TH.length,next:'Now plot ln R against 1/T below.',
-    hint:'T = θ + 273, so at 11.0 °C, 1/T = 1 ÷ 284.0 = 3.521 × 10⁻³ K⁻¹. Change R to ohms before taking ln: 9.47 kΩ = 9470 Ω, ln 9470 = 9.156.',
+  const body=act('do','Calculate','Your results table','Write θ to 0.5 °C and R as the ohmmeter shows it, in kΩ. Press Check.');
+  thTable=measTable(body,{n:TH_TH.length,next:'Now plot R against θ below.',
+    hint:'Read the thermometer close-up to the nearest 0.5 °C, and copy R exactly as the ohmmeter shows it.',
     onChange:()=>thPlotRows(),
     cols:[
       {c:'th',head:'θ (°C)',val:k=>TH_TH[k],tol:0.05,show:k=>TH_TH[k].toFixed(1),lab:k=>'Temperature, reading '+(k+1)+', degrees Celsius'},
-      {c:'r',head:'R (kΩ)',val:k=>TH_R[k],tol:0.0005,show:k=>String(TH_R[k]),lab:k=>'Resistance, reading '+(k+1)+', kilohms'},
-      {c:'it',head:'1/T (10⁻³ K⁻¹)',val:k=>TH_IT[k],tol:0.0011,show:k=>TH_IT[k].toFixed(3),lab:k=>'One over T, reading '+(k+1)+', times 10 to the minus 3 per kelvin'},
-      {c:'ln',head:'ln (R / Ω)',val:k=>TH_LN[k],tol:0.0015,show:k=>TH_LN[k].toFixed(3),lab:k=>'Natural log of R in ohms, reading '+(k+1)}
+      {c:'r',head:'R (kΩ)',val:k=>TH_R[k],tol:0.0005,show:k=>String(TH_R[k]),lab:k=>'Resistance, reading '+(k+1)+', kilohms'}
     ]});
 }
 {
-  const body=act('do','Explain','Why plot ln R against 1/T?','R = R<sub>0</sub>e<sup>b/T</sup> is a curve. Take ln of each side:');
-  body.insertAdjacentHTML('beforeend',
-    '<div class="ln-steps"><span>ln R</span><span>=</span><span>ln (R<sub>0</sub>e<sup>b/T</sup>)</span>'+
-    '<span>ln R</span><span>=</span><span>ln R<sub>0</sub> + ln (e<sup>b/T</sup>)</span>'+
-    '<span>ln R</span><span>=</span><span>ln R<sub>0</sub> + b/T</span></div>'+
-    '<p class="act-intro">In the order of y = mx + c:</p>'+
-    '<div class="ln-match"><span>ln R</span><span>=</span><span>b</span><span>1/T</span><span>+</span><span>ln R<sub>0</sub></span>'+
-    '<span>y</span><span>=</span><span>m</span><span>x</span><span>+</span><span>c</span></div>'+
-    '<p class="act-intro">So ln R against 1/T is a straight line: gradient = b, intercept = ln R<sub>0</sub>. T must be in kelvin, and R in ohms before taking the log. The line is the calibration: from any resistance it gives the temperature.</p>');
-}
-{
-  const body=act('do','Plot','Plot your results','Plot ln (R / Ω) against 1/T from your table as small crosses. Click the graph paper, or click it and then use the arrow keys and Enter. Click a cross to take it off.');
-  const rowT=k=>{const a=thTable&&thTable.cell('it',k),c=thTable&&thTable.cell('ln',k);return TH_TH[k].toFixed(1)+' °C: '+(a&&c?'1/T = '+a+', ln R = '+c:'your 1/T and ln R');};
-  createPlot({host:body,next:' Now find b from the line of best fit below.',
-    points:TH_IT.map((x,k)=>({x:+x.toFixed(3),y:+TH_LN[k].toFixed(3)})),
-    rowText:p=>rowT(TH_IT.findIndex(x=>Math.abs(x-p.x)<0.0006)),
-    graph:{xMin:2.8,xMax:3.7,yMin:6,yMax:10,xTicks:[2.8,3.0,3.2,3.4,3.6],yTicks:[6,7,8,9,10],minor:[0.05,0.25],snap:[0.01,0.05],xLabel:'1/T (10⁻³ K⁻¹)',yLabel:'ln (R / Ω)',W:560,H:340}});
+  const body=act('do','Plot','Plot your results','Plot R against θ from your table as small crosses. Click the graph paper, or click it and then use the arrow keys and Enter. Click a cross to take it off.');
+  const rowT=k=>{const a=thTable&&thTable.cell('th',k),c=thTable&&thTable.cell('r',k);return (a&&c?'θ = '+a+' °C, R = '+c+' kΩ':'your reading '+(k+1));};
+  createPlot({host:body,next:' Now read your calibration curve below.',
+    points:TH_TH.map((x,k)=>({x:x,y:TH_R[k]})),
+    rowText:p=>rowT(TH_TH.findIndex(x=>Math.abs(x-p.x)<0.3)),
+    graph:{xMin:0,xMax:80,yMin:0,yMax:18,xTicks:[0,10,20,30,40,50,60,70,80],yTicks:[0,2,4,6,8,10,12,14,16,18],minor:[2,0.5],snap:[0.5,0.1],tol:[1,0.25],xLabel:'θ (°C)',yLabel:'R (kΩ)',W:560,H:340}});
   splitDo('do','Take your own readings');
   thPlotRows=()=>{$$('.plot-row',body).forEach((li,k)=>{const s=li.firstElementChild;if(s)s.textContent=rowT(k);});};
   thPlotRows();
 }
 {
-  const body=act('do','Calculate','b from your line','A good line of best fit through your points passes through (2.80, 6.351) and (3.60, 9.467), with 1/T in 10⁻³ K⁻¹.');
-  createCalc({host:body,questions:[
-    {q:'What is the gradient of the line, b?',unit:'K',answer:3895,working:'first point = (2.80 × 10⁻³, 6.351)<br>second point = (3.60 × 10⁻³, 9.467)<br>b = ?||b = [[change in ln R|change in 1/T]]<br>b = [[9.467 − 6.351|(3.60 − 2.80) × 10⁻³]]<br>b = [[3.116|0.80 × 10⁻³]]<br>b = 3895 K'},
-    {q:'Use the line to find the resistance of the thermistor at 25 °C.',unit:'kΩ',answer:5.0,working:'T = 25 + 273 = 298 K<br>[[1|T]] = [[1|298]] = 3.356 × 10⁻³ K⁻¹<br>b = 3895 K<br>R = ?||ln R = 6.351 + b × ([[1|T]] − 2.80 × 10⁻³)<br>ln R = 6.351 + 3895 × (3.356 − 2.80) × 10⁻³<br>ln R = 6.351 + 2.166<br>ln R = 8.517<br>R = e<sup>8.517</sup><br>R = 5000 Ω = 5.0 kΩ'}
+  const body=act('do','Calculate','Read your calibration curve','The graph shows your readings with a smooth curve of best fit: the calibration curve. Read your answers off the curve.');
+  const split=mk('div','graph-split');body.appendChild(split);
+  const g0=lineGraph(Object.assign({points:[[0,0]]},GR));
+  const cross=(x,y)=>{const cx=g0.gx(x),cy=g0.gy(y);return '<path class="pc" d="M'+(cx-5)+','+(cy-5)+' L'+(cx+5)+','+(cy+5)+' M'+(cx+5)+','+(cy-5)+' L'+(cx-5)+','+(cy+5)+'"/>';};
+  split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'Resistance against temperature: nine crosses on a smooth curve that falls steeply from 16.6 kilohms at 0 degrees, then levels off towards 0.7 kilohms at 80 degrees',segments:[{pts:rtCurve()}],
+    extra:rtMinor(g0)+TH_TH.map((t,k)=>cross(t,TH_R[k])).join('')},GR)).svg));
+  const side=mk('div','graph-side');split.appendChild(side);
+  createCalc({host:side,questions:[
+    {q:'What is the resistance of the thermistor at 25 °C?',unit:'kΩ',answer:5.0,working:'Read up from 25 °C to the curve, then across.<br>R = 5.0 kΩ'},
+    {q:'At what temperature is the resistance 4.0 kΩ?',unit:'°C',answer:30,working:'Read across from 4.0 kΩ to the curve, then down.<br>θ = 30 °C'}
   ]});
 }
 /* ================= WATCH THE EXPERIMENT ================= */
 {
-  act('experiment','Your turn','Watch the readings','Press Experiment. Read θ and R at 0 °C, then heat 10 °C at a time up to 80 °C and watch your table and graph fill in. Choose “ln R against 1/T” to find b and R₀. Then do it again with No stirring: how far out is b, and why?');
+  act('experiment','Your turn','Watch the readings','Press Experiment. Read θ and R at 0 °C, then heat 10 °C at a time up to 80 °C and watch your table and graph of R against θ fill in. Then do it again with No stirring: are the readings too high or too low, and why?');
 }
 frameAct('experiment','animations/thermistor.html','cal','Thermistor calibration animation','thermistor calibration',false);
 /* ================= USE THE DIVIDER (Part 2) ================= */
@@ -180,10 +177,14 @@ frameAct('divider','animations/thermistor.html','measure&part=pd','Thermistor po
   splitDo('divider','Find the temperature');
 }
 {
-  const body=act('divider','Calculate','The temperature of the water','Use the mean of your three values of R<sub>T</sub> and the calibration line from Do the Experiment: it passes through (2.80 × 10⁻³ K⁻¹, 6.351) with gradient b = 3895 K.');
-  createCalc({host:body,questions:[
+  const body=act('divider','Calculate','The temperature of the water','Use the mean of your three values of R<sub>T</sub> and the calibration curve from Do the Experiment.');
+  const split=mk('div','graph-split');body.appendChild(split);
+  const g0=lineGraph(Object.assign({points:[[0,0]]},GR));
+  split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'The calibration curve: resistance against temperature for the thermistor, falling steeply at first and then levelling off',segments:[{pts:rtCurve()}],extra:rtMinor(g0)},GR)).svg));
+  const side=mk('div','graph-side');split.appendChild(side);
+  createCalc({host:side,questions:[
     {q:'What is the mean resistance of the thermistor?',unit:'kΩ',answer:3.41,working:'R<sub>T</sub> = 3.41, 3.40, 3.42 kΩ<br>mean = ?||mean = [[3.41 + 3.40 + 3.42|3]]<br>mean = 3.41 kΩ'},
-    {q:'What is the temperature of the water?',unit:'°C',answer:34,working:'R<sub>T</sub> = 3410 Ω<br>ln R<sub>T</sub> = 8.135<br>b = 3895 K<br>θ = ?||ln R = 6.351 + b × ([[1|T]] − 2.80 × 10⁻³)<br>8.135 = 6.351 + 3895 × ([[1|T]] − 2.80 × 10⁻³)<br>[[1|T]] − 2.80 × 10⁻³ = [[1.784|3895]] = 0.458 × 10⁻³<br>[[1|T]] = 3.258 × 10⁻³ K⁻¹<br>T = 306.9 K<br>θ = 306.9 − 273 = 34 °C'}
+    {q:'Use the calibration curve to find the temperature of the water.',unit:'°C',answer:34,working:'R<sub>T</sub> = 3.41 kΩ<br>θ = ?||Read across from 3.41 kΩ to the curve, then down.<br>θ = 34 °C'}
   ]});
 }
 {
@@ -203,59 +204,22 @@ frameAct('divider','animations/thermistor.html','measure&part=pd','Thermistor po
   ],explain:'V<sub>out</sub> = [[R<sub>T</sub>|R<sub>T</sub> + R]] × V. As the water warms, R<sub>T</sub> falls, so the thermistor’s share of the 6.0 V falls. The voltage across the variable resistor rises by the same amount.'});
 }
 /* ================= ANALYSIS ================= */
-const GL={xMin:2.8,xMax:3.7,yMin:6,yMax:10,xTicks:[2.8,3.0,3.2,3.4,3.6],yTicks:[6,7,8,9,10],xLabel:'1/T (10⁻³ K⁻¹)',yLabel:'ln (R / Ω)',W:560,H:340};
-function dot(g0,x,y,t,dx,dy){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="5" fill="var(--accent)"/><text x="'+(g0.gx(x)+(dx||8))+'" y="'+(g0.gy(y)+(dy||-8))+'" font-size="13" fill="var(--ink)" text-anchor="'+((dx||8)<0?'end':'start')+'">'+t+'</text>';}
-{
-  const body=act('graphs','Calculate','Read the ln R graph','Read your answers off the graph. The two marked points are on the line.');
-  const split=mk('div','graph-split');body.appendChild(split);
-  const g0=lineGraph(Object.assign({points:[[2.8,6.35]]},GL));
-  split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'ln R against 1/T for a thermistor',segments:[{pts:[[2.8,6.35],[3.7,9.86]]}],
-    extra:dot(g0,2.8,6.35,'(2.80, 6.35)',10,4)+dot(g0,3.7,9.86,'(3.70, 9.86)',-10,-8)},GL)).svg));
-  const side=mk('div','graph-side');split.appendChild(side);
-  createCalc({host:side,questions:[
-    {q:'Find b from the gradient.',unit:'K',answer:3900,working:'gradient = [[change in ln R|change in 1/T]]<br>gradient = [[9.86 − 6.35|(3.70 − 2.80) × 10⁻³]]<br>gradient = [[3.51|0.90 × 10⁻³]]<br>b = 3900 K'},
-    {q:'Find ln R₀ (R₀ in Ω). The intercept is off the graph, so use y = mx + c.',unit:'',answer:-4.57,working:'ln R = b × [[1|T]] + ln R₀<br>6.35 = 3900 × 2.80 × 10⁻³ + ln R₀<br>6.35 = 10.92 + ln R₀<br>ln R₀ = 6.35 − 10.92<br>ln R₀ = −4.57'},
-    {q:'Read ln R at 1/T = 3.30 × 10⁻³ K⁻¹, then find R.',unit:'kΩ',answer:4.02,working:'At 1/T = 3.30, ln R = 8.30<br>R = e<sup>8.30</sup><br>R = 4024 Ω<br>R = 4.02 kΩ'}
-  ]});
-}
-{
-  const body=act('graphs','Multiple choice','Hot or cold?','');
-  createPredict({host:body,q:'On the ln R against 1/T graph, which end of the line is the hottest water?',options:[
-    {text:'The left end, where 1/T is smallest',correct:true},
-    {text:'The right end, where 1/T is largest',why:'A large 1/T means a small T. The right end is the coldest water.'},
-    {text:'The top end, where ln R is largest',why:'The largest resistance is at the lowest temperature for an NTC thermistor, so the top is the coldest.'},
-    {text:'You cannot tell from this graph',why:'You can: T gets bigger as 1/T gets smaller, so temperature rises to the left.'}
-  ],explain:'1/T is smallest when T is largest, so the hottest readings are on the left, where ln R is also smallest (an NTC thermistor’s resistance is lowest when hot).'});
-}
-const GR={xMin:0,xMax:80,yMin:0,yMax:18,xTicks:[0,10,20,30,40,50,60,70,80],yTicks:[0,3,6,9,12,15,18],xLabel:'θ (°C)',yLabel:'R (kΩ)',W:560,H:340};
-const RT=t=>5*Math.exp(3900*(1/(t+273)-1/298));
 {
   const body=act('graphs','Calculate','Read the R against θ graph','The calibration curve of the same thermistor. Read your answers off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);
-  const pts=[];for(let t=0;t<=80;t+=2)pts.push([t,+RT(t).toFixed(3)]);
-  split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'Resistance against temperature for an NTC thermistor',segments:[{pts}]},GR)).svg));
+  split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'Resistance against temperature for an NTC thermistor',segments:[{pts:rtCurve()}],extra:rtMinor(lineGraph(Object.assign({points:[[0,0]]},GR)))},GR)).svg));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
     {q:'What is the resistance at 20 °C?',unit:'kΩ',answer:6.25,working:'Read up from 20 °C to the curve, then across.<br>R = 6.25 kΩ'},
     {q:'At what temperature is the resistance 10 kΩ?',unit:'°C',answer:10,working:'Read across from 10 kΩ to the curve, then down.<br>θ = 10 °C'}
   ]});
 }
-{
-  const body=act('graphs','Multiple choice','The axes the other way round','');
-  createPredict({host:body,q:'Fariha plots 1/T up the side and ln R along the bottom instead. What is the gradient of her straight line?',options:[
-    {text:'1/b',correct:true},
-    {text:'b',why:'b is the gradient when ln R is up the side. Swapping the axes turns the gradient upside down.'},
-    {text:'ln R₀',why:'ln R₀ is the intercept of the ln R against 1/T graph, not a gradient.'},
-    {text:'−b',why:'Swapping the axes does not change the sign of the gradient: both quantities still go up together.'}
-  ],explain:'ln R = b(1/T) + ln R₀ rearranges to 1/T = (1/b) ln R − (ln R₀)/b. With 1/T up the side, the gradient is 1/b, so b = 1/gradient. Always check which way round the axes are.'});
-}
 /* ================= CALCULATE ================= */
 {
-  const body=act('calculate','Calculate','Using the calibration','Use T = θ + 273. For this thermistor, b = 3900 K and ln (R₀ / Ω) = −4.57.');
+  const body=act('calculate','Calculate','Using the calibration','The thermistor is 6.25 kΩ at 20 °C and 2.67 kΩ at 40 °C (read off its calibration curve). It is in series with a 4.0 kΩ resistor across a 6.0 V supply.');
   createCalc({host:body,questions:[
-    {q:'Find the resistance of the thermistor at 50 °C.',unit:'kΩ',answer:1.82,working:'ln R = [[b|T]] + ln R₀<br>ln R = [[3900|323]] + (−4.57)<br>ln R = 12.07 − 4.57<br>ln R = 7.504<br>R = e<sup>7.504</sup><br>R = 1816 Ω<br>R = 1.82 kΩ'},
-    {q:'In a mystery beaker the thermistor’s resistance is 1.20 kΩ. Find the temperature of the water in °C.',unit:'°C',answer:61.5,working:'ln R = [[b|T]] + ln R₀<br>ln 1200 = [[3900|T]] + (−4.57)<br>7.090 + 4.57 = [[3900|T]]<br>11.66 = [[3900|T]]<br>T = [[3900|11.66]]<br>T = 334.5 K<br>θ = 334.5 − 273<br>θ = 61.5 °C'},
-    {q:'A thermistor is 16.6 kΩ at 0 °C and 0.651 kΩ at 80 °C. Find b.',unit:'K',answer:3900,working:'ln R₁ − ln R₂ = b × ([[1|T₁]] − [[1|T₂]])<br>ln 16 600 − ln 651 = b × ([[1|273]] − [[1|353]])<br>3.239 = b × 8.301 × 10⁻⁴<br>b = [[3.239|8.301 × 10⁻⁴]]<br>b = 3902 K'},
+    {q:'What is the voltage across the thermistor at 20 °C?',unit:'V',answer:3.66,working:'R<sub>T</sub> = 6.25 kΩ<br>R = 4.0 kΩ<br>V = 6.0 V<br>V<sub>out</sub> = ?||V<sub>out</sub> = [[R<sub>T</sub>|R<sub>T</sub> + R]] × V<br>V<sub>out</sub> = [[6.25|6.25 + 4.0]] × 6.0<br>V<sub>out</sub> = [[6.25|10.25]] × 6.0<br>V<sub>out</sub> = 3.66 V'},
+    {q:'What is the voltage across the 4.0 kΩ resistor at 40 °C?',unit:'V',answer:3.60,working:'R<sub>T</sub> = 2.67 kΩ<br>R = 4.0 kΩ<br>V = 6.0 V<br>V<sub>R</sub> = ?||V<sub>R</sub> = [[R|R<sub>T</sub> + R]] × V<br>V<sub>R</sub> = [[4.0|2.67 + 4.0]] × 6.0<br>V<sub>R</sub> = [[4.0|6.67]] × 6.0<br>V<sub>R</sub> = 3.60 V'},
     {q:'In the divider, R = 2.70 kΩ. The voltmeters read 4.10 V across R and 1.88 V across the thermistor. Find R<sub>T</sub>.',unit:'kΩ',answer:1.24,working:'[[R<sub>T</sub>|R]] = [[V<sub>T</sub>|V<sub>R</sub>]]<br>[[R<sub>T</sub>|2.70]] = [[1.88|4.10]]<br>R<sub>T</sub> = [[1.88 × 2.70|4.10]]<br>R<sub>T</sub> = 1.24 kΩ'}
   ]});
 }
@@ -298,23 +262,24 @@ const RT=t=>5*Math.exp(3900*(1/(t+273)-1/298));
 }
 /* ================= EXAM PRACTICE ================= */
 {
-  const body=act('exam','Exam style','Calibrating a thermistor','Anna calibrates an NTC thermistor. From her graph of ln R against 1/T she finds b = 3900 K and ln (R₀ / Ω) = −4.57. One result in her table is missing.');
+  const body=act('exam','Exam style','Calibrating a thermistor','Anna calibrates an NTC thermistor. She measures its resistance R at several temperatures θ and plots a graph of R against θ.');
   const tbl=mk('div','table-scroll');
-  tbl.innerHTML='<table class="units res-tbl"><thead><tr><th>θ (°C)</th><th>0</th><th>30</th><th>60</th><th>80</th></tr></thead><tbody><tr><th>R (kΩ)</th><td>16.6</td><td>4.03</td><td><b>?</b></td><td>0.651</td></tr></tbody></table>';
+  tbl.innerHTML='<table class="units res-tbl"><thead><tr><th>θ (°C)</th><th>0</th><th>30</th><th>60</th><th>80</th></tr></thead><tbody><tr><th>R (kΩ)</th><td>16.6</td><td>4.03</td><td>1.26</td><td>0.651</td></tr></tbody></table>';
   body.appendChild(tbl);
   body.appendChild(mk('p','sub','(a) 3 marks'));
-  createCalc({host:body,questions:[
-    {q:'Calculate the missing resistance at 60 °C.',unit:'kΩ',answer:1.26,working:'T = 60 + 273 = 333 K<br>ln R = [[b|T]] + ln R₀<br>ln R = [[3900|333]] + (−4.57)<br>ln R = 11.71 − 4.57<br>ln R = 7.142<br>R = e<sup>7.142</sup><br>R = 1264 Ω = 1.26 kΩ'}
-  ]});
+  body.appendChild(mk('p','','Explain why the resistance of the thermistor decreases as its temperature increases.'));
+  const d0=mk('details','');
+  d0.innerHTML='<summary>Check your answer</summary><div><ul><li>As the temperature increases, more (conduction) electrons are released, so the number of charge carriers per unit volume, n, increases.</li><li>The lattice vibrations increase too, which on its own would increase the resistance.</li><li>The increase in n has the greater effect, so the current for a given p.d. increases and the resistance decreases (I = nqvA).</li></ul></div>';
+  body.appendChild(d0);
   body.appendChild(mk('p','sub','(b) 6 marks'));
   body.appendChild(mk('p','','Describe how Anna should obtain accurate readings of θ and R from 0 °C to 80 °C.'));
   const d1=mk('details','');
   d1.innerHTML='<summary>Check your answer</summary><div><ul><li>Connect the thermistor to an ohmmeter (or measure V and I and use R = V/I).</li><li>Put the thermistor and thermometer bulb side by side in a beaker of ice and water, to start at 0 °C.</li><li>Heat the water slowly (Bunsen, tripod and gauze), stirring all the time.</li><li>Before each reading, remove the heat, stir and wait for the readings to become steady, so the thermistor is at the water’s temperature.</li><li>Record θ and R at regular intervals, e.g. every 10 °C, up to 80 °C.</li><li>Read the thermometer at eye level; a data logger with temperature and resistance probes can record both together.</li></ul></div>';
   body.appendChild(d1);
   body.appendChild(mk('p','sub','(c) 3 marks'));
-  body.appendChild(mk('p','','R = R₀e<sup>b/T</sup>. Explain why Anna plots ln R against 1/T, and how she finds b and R₀ from it.'));
+  body.appendChild(mk('p','','Explain how Anna can use her thermistor and her graph to find the temperature of the water in a beaker.'));
   const d2=mk('details','');
-  d2.innerHTML='<summary>Check your answer</summary><div><ul><li>Taking natural logs: ln R = b(1/T) + ln R₀, which has the form y = mx + c.</li><li>So ln R against 1/T is a straight line (with T in kelvin); the gradient is b.</li><li>The y-intercept is ln R₀, so R₀ = e<sup>intercept</sup>; as the intercept is far off the graph, work it out from c = y − mx for a point on the line.</li></ul></div>';
+  d2.innerHTML='<summary>Check your answer</summary><div><ul><li>Put the thermistor in the water and measure its resistance with the ohmmeter.</li><li>Stir and wait until the reading is steady, so the thermistor is at the temperature of the water.</li><li>Read across from this resistance to the curve on her graph, then down to the temperature axis.</li></ul></div>';
   body.appendChild(d2);
   body.appendChild(mk('p','sub','(d) 3 marks'));
   body.appendChild(mk('p','','Anna puts the thermistor in series with a variable resistor across a 6.0 V supply. Explain how she should set the resistor so that the output across the thermistor is 3.0 V at 40 °C, and what happens to the output above 40 °C.'));
@@ -322,8 +287,8 @@ const RT=t=>5*Math.exp(3900*(1/(t+273)-1/298));
   d3.innerHTML='<summary>Check your answer</summary><div><ul><li>3.0 V is half of 6.0 V, so both parts must have the same resistance: set R equal to R<sub>T</sub> at 40 °C (2.67 kΩ, from the calibration).</li><li>The same current passes through both, so the voltage is shared in proportion to resistance.</li><li>Above 40 °C, R<sub>T</sub> falls (NTC), so the output across the thermistor falls below 3.0 V.</li></ul></div>';
   body.appendChild(d3);
   body.appendChild(mk('p','sub','(e) 2 marks'));
-  body.appendChild(mk('p','','Anna’s value of b is 6% lower than the manufacturer’s value. Suggest two improvements to her experiment (not her circuit design).'));
+  body.appendChild(mk('p','','Anna’s readings of R are a few per cent higher than the manufacturer’s values at the same temperatures. Suggest two improvements to her experiment (not her circuit design).'));
   const d4=mk('details','');
-  d4.innerHTML='<summary>Check your answer</summary><div><ul><li>Heat more slowly and stir, waiting at each temperature, so the thermistor reaches thermal equilibrium with the water.</li><li>Keep the thermometer bulb right next to the thermistor, or use a data logger with temperature and resistance probes so θ and R are read at the same moment.</li><li>Take more readings over the whole range, so the line of best fit is more reliable.</li></ul><p class="sub">Any two. “Repeat the experiment” on its own is not enough: say what you would change.</p></div>';
+  d4.innerHTML='<summary>Check your answer</summary><div><ul><li>Heat more slowly and stir, waiting at each temperature, so the thermistor reaches thermal equilibrium with the water.</li><li>Keep the thermometer bulb right next to the thermistor, or use a data logger with temperature and resistance probes so θ and R are read at the same moment.</li><li>Take more readings over the whole range, so the curve of best fit is more reliable.</li></ul><p class="sub">Any two. “Repeat the experiment” on its own is not enough: say what you would change.</p></div>';
   body.appendChild(d4);
 }

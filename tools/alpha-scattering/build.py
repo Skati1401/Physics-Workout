@@ -29,7 +29,6 @@ LEVELS = {
         'note': '<span class="head-note">HL = higher level only</span>',
         'tabs': [
             ('experiment', 'The Experiment', 'The Experiment', '<b>E.1</b>', False),
-            ('results', 'Results', 'The Results', '<b>E.1</b>', False),
             ('nucleus', 'Near a Nucleus', 'Near a Nucleus', '<b>E.1</b>', False),
             ('spectra', 'Energy Levels', 'Energy Levels and Spectra', '<b>E.1</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>E.1</b>', False),
@@ -49,7 +48,6 @@ LEVELS = {
         'note': '',
         'tabs': [
             ('experiment', 'The Experiment', 'The Experiment', '<b>112</b>', False),
-            ('results', 'Results', 'The Results', '<b>112</b>', False),
             ('nucleus', 'Near a Nucleus', 'Near a Nucleus', '<b>112</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>98</b><b>112</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>112</b>', False),

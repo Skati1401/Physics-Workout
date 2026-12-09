@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thermistor Calibration Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<meta name="description" content="Interactive physics animation. Calibrate an NTC thermistor in water from 0 to 80 °C, find b and R₀ from ln R against 1/T, then use it in a potential divider to find a mystery temperature, or build and design the divider yourself (IAL CP12).">
+<meta name="description" content="Interactive physics animation. Calibrate an NTC thermistor in water from 0 to 80 °C, plot the calibration curve of R against θ, then use it in a potential divider to find a mystery temperature, or build and design the divider yourself (IAL CP12).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1063,7 +1063,7 @@ function expKey(x, y, upLabel, downLabel){
 
   // ---- graphs
   function setGraphButtons(){
-    var gs = cal() ? [['r','R against θ'],['ln','ln R against 1/T']] : (exp() ? [['ln','Calibration: ln R against 1/T']] : [['v','V_out against θ']]);
+    var gs = cal() ? [['r','R against θ']] : (exp() ? [['r','Calibration: R against θ']] : [['v','V_out against θ']]);   // no ln R against 1/T (Alex, 9 Dec 2026: not required for CP12)
     var cur=graphSeg.value(), ok=gs.some(function(g){ return g[0]===cur; });
     graphEl.innerHTML=gs.map(function(g,i){ return '<button type="button" data-v="'+g[0]+'" aria-pressed="'+(ok ? g[0]===cur : i===0)+'">'+g[1].replace('V_out','V<sub>out</sub>')+'</button>'; }).join('');
   }
@@ -1082,8 +1082,6 @@ function expKey(x, y, upLabel, downLabel){
     var g=graphSeg.value();
     if(g==='r')  return {x0:0, x1:80, xs:10, y0:0, y1:18, ys:3, xl:'θ (°C)', yl:'R (kΩ)', dpx:0, dpy:0,
                          fx:function(t,R){ return t; }, fy:function(t,R){ return R; }, th:function(u){ return Rth(u); }, u0:0, u1:80};
-    if(g==='ln') return {x0:2.8, x1:3.7, xs:0.1, lx:2, y0:5.5, y1:10, ys:0.5, xl:'1/T (10⁻³ K⁻¹)', yl:'ln (R / Ω)', dpx:1, dpy:1,
-                         fx:function(t,R){ return 1000/(t+TK); }, fy:function(t,R){ return Math.log(R*1000); }, th:function(u){ return LNR0+B*u/1000; }, u0:2.8, u1:3.7, line:true};
     return {x0:0, x1:100, xs:20, y0:0, y1:6, ys:1, xl:'θ (°C)', yl:'V_out (V)', dpx:0, dpy:0,
             fx:function(t){ return t; }, fy:function(t){ return vout(t, Rv(), outSeg.value()); }, th:function(u){ return vout(u, Rv(), outSeg.value()); }, u0:0, u1:100};
   }
@@ -1209,13 +1207,13 @@ function expKey(x, y, upLabel, downLabel){
       E.rd.forEach(function(r){ var u=a.fx(r.th,r.R), w=a.fy(r.th,r.R); if(inG(a,u,w)) g+=expCross(+gx(a,u).toFixed(1), +gy(a,w).toFixed(1), 4); });
       var f=calFit();
       if(f){
-        g+= g2==='ln' ? curve(function(u){ return f.lnR0+f.b*u/1000; }, 'var(--accent)', true) : curve(function(t){ return Math.exp(f.lnR0+f.b/(t+TK))/1000; }, 'var(--accent)', true);
+        g+=curve(function(t){ return Math.exp(f.lnR0+f.b/(t+TK))/1000; }, 'var(--accent)', true);
         g+=txt(G.x+G.w-4, G.y+12, 'best fit', {a:'end', fs:12, c:'var(--accent)'});
       }
     } else if(!cal() && exp()){
-      // Part 2 Experiment: the calibration line from Part 1 (or the model's)
+      // Part 2 Experiment: the calibration curve from Part 1 (or the model's)
       var c=calibration();
-      g+=curve(function(u){ return c.lnR0+c.b*u/1000; }, 'var(--accent)', true);
+      g+=curve(function(t){ return Math.exp(c.lnR0+c.b/(t+TK))/1000; }, 'var(--accent)', true);
       g+=txt(G.x+G.w-4, G.y+12, c.own ? 'your calibration' : 'model calibration', {a:'end', fs:12, c:'var(--accent)'});
     } else {
       g+=curve(a.th, 'var(--topic)', false);
@@ -1249,7 +1247,7 @@ function expKey(x, y, upLabel, downLabel){
     if(cal()){
       if(E.heat) return E.heat.stir ? 'Stirring and waiting, so that the thermistor is at the same temperature as the water and the thermometer.' : 'Heating the water…';
       var n=E.rd.length, s='Reading '+n+' of '+MEAS_TH.length+(n===1?': ice and water':'')+'. Read the <b>thermometer</b> on the close-up to the nearest 0.5 °C and the <b>ohmmeter</b>, and write both in your table. ';
-      return s+(calDone() ? 'That was the last reading: now work out T, 1/T and ln R for each row.' : 'Then press <b>Heat the water</b>.');
+      return s+(calDone() ? 'That was the last reading: now plot R against θ.' : 'Then press <b>Heat the water</b>.');
     }
     return (M.read ? 'Write down R and the reading of each voltmeter. Then choose another setting of the variable resistor and read the voltmeters again, until you have all three.'
       : 'The thermistor is in a beaker of water whose temperature you do not know. The variable resistor is set to '+Rv().toFixed(1)+' kΩ. Press <b>Read the voltmeters</b>.');
@@ -1276,10 +1274,10 @@ function expKey(x, y, upLabel, downLabel){
     if(C){
       var last=E.rd[E.rd.length-1];
       if(ex){ s=stat('θ', last ? last.th.toFixed(1)+' °C' : '–')+stat('R', last ? ohmTxt(last.R)+' kΩ' : '–', true)+stat('Readings', E.rd.length+' of '+(TMAX/step()+1)); }
-      else s=stat('θ', t.toFixed(1)+' °C')+stat('T', (t+TK).toFixed(1)+' K')+stat('R', ohmTxt(Rth(t))+' kΩ', true);
+      else s=stat('θ', t.toFixed(1)+' °C')+stat('R', ohmTxt(Rth(t))+' kΩ', true);
     } else if(ex){
       var c=calibration();
-      s=stat('R', R.toFixed(1)+' kΩ')+stat('b'+(c.own?' (yours)':''), sig(c.b,4)+' K', true)+stat('ln (R₀ / Ω)', sig(c.lnR0,4), true);
+      s=stat('R', R.toFixed(1)+' kΩ')+stat('Calibration', c.own ? 'yours' : 'model', true);
     } else {
       var rt=Rth(t);
       s=stat('R<sub>T</sub>', ohmTxt(rt)+' kΩ')+stat('Current', sig(VSUP/(rt+R),3)+' mA')+stat('V<sub>out</sub>', vout(t,R,out).toFixed(2)+' V', true);
@@ -1287,54 +1285,45 @@ function expKey(x, y, upLabel, downLabel){
     $('#th-stats').innerHTML=s;
 
     // results table (Part 1)
-    if(C && ex) expTable($('#th-table'), [{label:'θ (°C)', key:'v', dp:1}, {label:'R (kΩ)', key:'R', dp:3}, {label:'T (K)', key:'T', dp:1}, {label:'1/T (10⁻³ K⁻¹)', key:'x', dp:3}, {label:'ln (R / Ω)', key:'y', dp:3}],
-      E.rd.map(function(r){ return {v:r.th, R:r.R, T:r.th+TK, x:1000/(r.th+TK), y:Math.log(r.R*1000)}; }), E.justAdded);
+    if(C && ex) expTable($('#th-table'), [{label:'θ (°C)', key:'v', dp:1}, {label:'R (kΩ)', key:'R', dp:3}],
+      E.rd.map(function(r){ return {v:r.th, R:r.R}; }), E.justAdded);
     if(C && ex) Array.prototype.forEach.call(document.querySelectorAll('#th-table td:nth-child(2)'), function(td, i){ td.textContent=ohmTxt(E.rd[i].R); });
 
     // working
     var w1='', w2='', w3='';
     if(C && !ex){
-      var T=t+TK, lr=LNR0+B/T;
-      w1='T = θ + 273<br>T = '+sn(t,1)+' + 273<br>T = <b>'+sn(T,1)+' K</b>';
-      w2='ln R = [[b|T]] + ln R<sub>0</sub><br>ln R = [['+B+'|'+sn(T,1)+']] + ('+sig(LNR0,4)+')<br>ln R = '+sig(lr,4)+'<br>R = e<sup>'+sig(lr,4)+'</sup><br>R = <b>'+ohmTxt(Math.exp(lr)/1000)+' kΩ</b>';
-      w3='R = R₀e<sup>b/T</sup>, so ln R = b × (1/T) + ln R₀. A graph of ln R against 1/T is a straight line (y = mx + c): gradient b, y-intercept ln R₀. This model thermistor has b = '+B+' K and ln (R₀ / Ω) = '+sig(LNR0,4)+'.';
+      w1='θ = '+sn(t,1)+' °C<br>R = <b>'+ohmTxt(Rth(t))+' kΩ</b>';
+      w3='An NTC thermistor: R falls as θ rises, steeply at first and then more slowly, so R against θ is a curve.';
     } else if(C){
       var f=calFit();
-      if(f && graphSeg.value()==='ln'){
-        w1='ln R = b × [[1|T]] + ln R<sub>0</sub><br>gradient = b<br>b = <b>'+grp(Math.round(f.b))+' K</b>';
-        w2='y-intercept = ln R<sub>0</sub><br>ln R<sub>0</sub> = '+sig(f.lnR0,4)+'<br>R<sub>0</sub> = e<sup>'+sig(f.lnR0,4)+'</sup><br>R<sub>0</sub> = <b>'+sig(Math.exp(f.lnR0),3)+' Ω</b>';
-        w3='The intercept is far off the graph (at 1/T = 0), so work it out from c = y − mx at a point on the line, not by reading it. The model thermistor has b = '+B+' K; yours is '+sig(Math.abs(f.b-B)/B*100,2)+'% '+(f.b>B?'higher':'lower')+'.';
-      } else if(f){ w1='R falls steeply, then more slowly: a curve.'; w3='Choose “ln R against 1/T” to get a straight line and find b and R₀.'; }
+      if(f){ w1='R falls steeply, then more slowly: a curve.'; w3='This curve is the calibration: read across from any resistance to the curve, then down, to find the temperature.'; }
       else w1='Take a reading at 0 °C (ice and water), then every '+step()+' °C up to '+TMAX+' °C.';
     } else if(!ex){
       var rt2=Rth(t), T2=t+TK, top=out==='res' ? 'R' : 'R<sub>T</sub>', topv=out==='res' ? R.toFixed(1) : sig(rt2,3);
-      w1='ln R<sub>T</sub> = [[b|T]] + ln R<sub>0</sub><br>ln R<sub>T</sub> = [['+B+'|'+sn(T2,0)+']] + ('+sig(LNR0,4)+')<br>ln R<sub>T</sub> = '+sig(LNR0+B/T2,4)+'<br>R<sub>T</sub> = <b>'+sig(rt2,3)+' kΩ</b>';
+      w1='At θ = '+sn(t,0)+' °C, from the calibration curve:<br>R<sub>T</sub> = <b>'+sig(rt2,3)+' kΩ</b>';
       w2='V<sub>out</sub> = [['+top+'|R<sub>T</sub> + R]] × V<br>V<sub>out</sub> = [['+topv+'|'+sig(rt2,3)+' + '+R.toFixed(1)+']] × '+VSUP.toFixed(1)+'<br>V<sub>out</sub> = <b>'+vout(t,R,out).toFixed(2)+' V</b>';
       w3='The design (Pearson CP12): V<sub>out</sub> = 3.0 V at 40 °C from 6.0 V. Half the supply means R = R<sub>T</sub> at 40 °C = '+ohmTxt(Rth(40))+' kΩ.';
     } else if(M.read){
       var c2=calibration(), rd=M.read, rT=rd.R*rd.VT/rd.VR, lnRT=Math.log(rT*1000), Tm=c2.b/(lnRT-c2.lnR0);
       w1='[[R<sub>T</sub>|R]] = [[V<sub>T</sub>|V<sub>R</sub>]]<br>[[R<sub>T</sub>|'+rd.R.toFixed(1)+']] = [['+rd.VT.toFixed(2)+'|'+rd.VR.toFixed(2)+']]<br>R<sub>T</sub> = [['+rd.VT.toFixed(2)+' × '+rd.R.toFixed(1)+'|'+rd.VR.toFixed(2)+']]<br>R<sub>T</sub> = '+sig(rT,4)+' kΩ';
       if(M.checked){
-        w2='ln R<sub>T</sub> = [[b|T]] + ln R<sub>0</sub><br>ln '+grp(Math.round(rT*1000))+' = [['+grp(Math.round(c2.b))+'|T]] + ('+sig(c2.lnR0,4)+')<br>'+sig(lnRT,4)+' + '+sig(-c2.lnR0,4)+' = [['+grp(Math.round(c2.b))+'|T]]<br>T = [['+grp(Math.round(c2.b))+'|'+sig(lnRT-c2.lnR0,4)+']]<br>T = '+sig(Tm,4)+' K<br>θ = '+sig(Tm,4)+' − 273<br>θ = <b>'+sn(Tm-TK,1)+' °C</b>';
-        w3=c2.own ? 'Worked with your own b and R₀ from Part 1.' : 'Worked with the model calibration (b = '+B+' K): calibrate in Part 1 to use your own.';
-      } else w3='Next: ln R<sub>T</sub> = [[b|T]] + ln R<sub>0</sub>, with b and ln R₀ from your calibration. Check to see the rest.';
+        w2='R<sub>T</sub> = '+sig(rT,3)+' kΩ<br>Read across from '+sig(rT,3)+' kΩ to the calibration curve, then down.<br>θ = <b>'+sn(Tm-TK,1)+' °C</b>';
+        w3=c2.own ? 'Read off your own calibration curve from Part 1.' : 'Read off the model calibration curve: calibrate in Part 1 to use your own.';
+      } else w3='Next: read across from R<sub>T</sub> to the calibration curve, then down to θ. Check to see the rest.';
     } else w1='Press “Read the voltmeters”.';
     $('#th-eq1').innerHTML=FR(w1); $('#th-eq2').innerHTML=FR(w2); $('#th-eq2').hidden=!w2; $('#th-eq3').innerHTML=FR(w3); $('#th-eq3').hidden=!w3;
 
     // note
     var note;
     if(C && !ex){
-      note = graphSeg.value()==='ln' ? 'Plotted as ln R against 1/T, the curve becomes a straight line: R = R₀e<sup>b/T</sup>. Hotter water is to the <b>left</b> (smaller 1/T).'
-        : 'The thermistor and the thermometer sit side by side in the water. As the water heats, R falls, steeply at first, then more slowly: a negative temperature coefficient (NTC) thermistor. <b>Play</b> to heat the water.';
+      note = 'The thermistor and the thermometer sit side by side in the water. As the water heats, R falls, steeply at first, then more slowly: a negative temperature coefficient (NTC) thermistor. <b>Play</b> to heat the water.';
     } else if(C){
       if(E.heat) note = E.heat.stir ? 'Stirring and waiting, so the thermistor reaches the same temperature as the water and the thermometer.' : 'Heating to about '+E.heat.to+' °C'+(stirOn()?'.':', with no stirring.');
       else if(!E.rd.length) note='Experiment: start with ice and water at 0 °C. Read the thermometer and the ohmmeter, then heat '+step()+' °C at a time up to '+TMAX+' °C, '+(stirOn()?'stirring and waiting before each reading.':'reading straight away without stirring.');
       else if(!calDone()) note='You have '+E.rd.length+' reading'+(E.rd.length===1?'':'s')+'. Next: heat to about '+nextTarget()+' °C and read again.';
       else {
-        var f2=calFit(), off=Math.abs(f2.b-B)/B*100;
-        if(graphSeg.value()!=='ln') note='Done: R against θ is a curve. Choose <b>ln R against 1/T</b> to get a straight line and find b and R₀.';
-        else if(stirOn()) note='Done: ln R against 1/T is a straight line, so R = R₀e<sup>b/T</sup>. Gradient b = <b>'+grp(Math.round(f2.b))+' K</b>, within '+sig(Math.max(off,0.1),1)+'% of the model. Now try Part 2.';
-        else note='Done, but without stirring the thermistor lagged behind the thermometer, so each R is too high for the θ you wrote down: b = <b>'+grp(Math.round(f2.b))+' K</b>, '+sig(off,2)+'% out. Try again with <b>Stir and wait</b>.';
+        if(stirOn()) note='Done: R against θ is a curve, the calibration curve. Now try Part 2.';
+        else note='Done, but without stirring the thermistor lagged behind the thermometer, so each R is too high for the θ you wrote down: your crosses sit above the model curve. Try again with <b>Stir and wait</b>.';
       }
     } else if(!ex){
       var V=vout(t,R,out);
@@ -1345,7 +1334,7 @@ function expKey(x, y, upLabel, downLabel){
     } else {
       var own=calibration().own;
       if(!M.read) note='Mystery beaker: the thermistor is in water at an unknown temperature. <b>Read the voltmeters</b>, find R<sub>T</sub>, then use '+(own?'your calibration':'the calibration (do Part 1 to use your own)')+' to find θ. Closest wins!';
-      else if(!M.checked) note='Find R<sub>T</sub> from the two voltmeter readings, then T from ln R<sub>T</sub> = b/T + ln R₀. Type θ in °C and press <b>Check</b>.';
+      else if(!M.checked) note='Find R<sub>T</sub> from the two voltmeter readings, then read θ off the calibration curve. Type θ in °C and press <b>Check</b>.';
       else note='The mystery beaker was at <b>'+M.theta+' °C</b>. Press <b>New mystery beaker</b> for another.';
     }
     if(MEAS) note=measNote();

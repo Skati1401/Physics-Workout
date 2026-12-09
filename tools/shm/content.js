@@ -4,7 +4,7 @@
    Edit the source, never the built pages.
    Format (tools/handoffs/ial-workouts.md, Alex 6 Dec 2026): a tab per animation (its questions are in the animation's own Questions mode, never under the frame), Calculations
    (two generated questions per equation), then three multiple-choice tabs. No Warm Up, Sum Up, Exam or small activities.
-   Every frame is animations/simple-harmonic-motion.html with its level and view (?graph=ax|xva|et, ?show=exp); IB HL adds
+   Every frame is animations/simple-harmonic-motion.html with its level and view (?graph=ax|xva|et); IB HL adds
    animations/phase-and-radians.html. The animation's defaults are used in the questions: 200 g on 20 N m⁻¹, amplitude
    30 mm (T = 0.628 s, ω = 10.0 rad s⁻¹, E = 9.00 mJ); Experiment: k = 20 N m⁻¹, 100 to 300 g; pendulum 1.00 m; Moon g = 1.62.
    Which three MC kinds: counted in the indexes. IB Physics Question Index, C.1 Paper 1 (103): Choose the graph 30, Ratio
@@ -71,9 +71,9 @@ exploreFrameQ('graphs','Displacement, velocity and acceleration','Press <b>Play<
 if(IB)exploreFrameQ('phase','Phase difference, degrees and radians','Press <b>Play</b> and watch A and B go round the reference circle a phase angle ϕ apart: B reaches each peak Δt sooner, and ϕ = [[Δt|T]] × 2π. Drag B to change ϕ, then switch <b>Show</b> to Degrees and radians. When you are ready, press <b>Questions</b>: find ϕ from a graph or from where the mass starts, and change between degrees and radians.',
   'animations/phase-and-radians.html','level=ib','Phase angle and radians animation: two oscillators a phase angle apart on one reference circle with their displacement–time graphs, and an angle shown in degrees and radians','phase angle and radians');
 
-/* ================= 4. SPRINGS AND PENDULUMS (frame ?show=exp) ================= */
-exploreFrameQ('springs','Time the oscillations','Time 10 oscillations for each of the five masses, and watch T² against m plotted. Then switch to the <b>Pendulum</b> and the <b>Moon pendulum</b> and do the same for the lengths. Then press <b>Questions</b> in the animation for questions on what it shows.',
-  ANIM,'show=exp'+LQ,'Simple harmonic motion experiment: time 10 oscillations for five masses or lengths and plot T squared against mass or length','simple harmonic motion');
+/* ================= 4. SPRINGS AND PENDULUMS (frame ?graph=xva; Explore, not the Experiment: Alex, 9 Dec 2026) ================= */
+exploreFrameQ('springs','What sets the period?','Press <b>Play</b> and read the period T. Change the mass, then the spring constant, then the amplitude: which ones change T? Then switch to the <b>Pendulum</b> and change the length, and try the <b>Moon pendulum</b>. Then press <b>Questions</b> in the animation for questions on what it shows.',
+  ANIM,'graph=xva'+LQ,'Simple harmonic motion animation: a mass on a spring or a pendulum, with sliders for the mass, spring constant, length and amplitude and a readout of the period','simple harmonic motion');
 
 /* ================= 5. ENERGY (frame ?graph=et) ================= */
 exploreFrameQ('energy','Energy against time','Press <b>Play</b>. Watch the kinetic and potential energy swap over while the total stays the same. Switch the graph to <b>Energy against x</b> too. Then press <b>Questions</b> in the animation for questions on what it shows.',

@@ -211,8 +211,8 @@
   #rs-stats.three{grid-template-columns:repeat(3,minmax(0,1fr));}
   #rs-stats .stat small{white-space:normal;}
   #rs-stats .stat strong{font-size:14px;}
-  #rs-model,#rs-scale,#rs-tg,#rs-jump,#rs-try{display:flex;flex-wrap:wrap;}
-  #rs-model>button,#rs-scale>button,#rs-tg>button,#rs-jump>button,#rs-try>button{padding-inline:10px;}
+  #rs-model,#rs-tg,#rs-jump,#rs-try{display:flex;flex-wrap:wrap;}
+  #rs-model>button,#rs-tg>button,#rs-jump>button,#rs-try>button{padding-inline:10px;}
   .nb{white-space:nowrap;}
   #rs-working .eq{font-size:13.5px;}
   #rs-working .eq[hidden]{display:none;}
@@ -389,8 +389,6 @@
       <div class="cgrid" id="rs-grid">
         <span class="rowlab" id="rs-modellab">Model of the atom</span>
         <div class="seg" id="rs-model" role="group" aria-label="Model of the atom"><button type="button" data-v="nuc" aria-pressed="true">Nuclear</button><button type="button" data-v="pud" aria-pressed="false">Plum pudding</button></div>
-        <span class="rowlab" id="rs-scalelab">Graph scale</span>
-        <div class="seg" id="rs-scale" role="group" aria-label="Scale of the count axis"><button type="button" data-v="lin" aria-pressed="true">Linear</button><button type="button" data-v="log" aria-pressed="false">Log</button></div>
         <span class="rowlab" id="rs-jumplab">Move the detector to</span>
         <div class="seg" id="rs-jump" role="group" aria-label="Move the detector"><button type="button" data-v="0">Straight on</button><button type="button" data-v="30">Small angle</button><button type="button" data-v="140">Back</button></div>
         <span class="rowlab" id="rs-tglab" hidden>Nucleus</span>
@@ -621,7 +619,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var levelSeg=levelGroup($('#rs-level'), function(){ setLevel(); });
   var modeSeg=segGroup($('#rs-mode'), function(){ setMode(); });
   var modelSeg=segGroup($('#rs-model'), function(){ clearFoil(); refresh(); });
-  var scaleSeg=segGroup($('#rs-scale'), function(){ refresh(); });
+  var scaleSeg={value:function(){ return 'lin'; }};   // linear only (Alex, 9 Dec 2026: no log graph, not required at IAL or IB)
   var tgSeg=segGroup($('#rs-tg'), function(){ clearNuc(); refresh(); });
   function ial(){ return levelSeg.value()==='ial'; }
   function qmode(){ return modeSeg.value()==='predict'; }
@@ -1046,7 +1044,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(ex){
       if(EXP.cur) note='Counting the alpha particles that reach the detector at <b>θ = '+TH+'°</b> for one minute…';
       else if(EXP.done){ lo=r[0]; hi=r[r.length-1];
-        note='<b>The number detected falls steeply as θ increases, but it never reaches zero:</b> '+gs(lo.n)+' a minute at '+lo.th+'° and still '+gs(hi.n)+' a minute at '+hi.th+'°. The dashed curves are the two models: the plum pudding model predicts none beyond a few degrees, so only a <b>small, massive, charged nucleus</b> fits the readings.'+(scaleSeg.value()==='lin' ? ' Set the graph scale to Log to see the large angles.' : ''); }
+        note='<b>The number detected falls steeply as θ increases, but it never reaches zero:</b> '+gs(lo.n)+' a minute at '+lo.th+'° and still '+gs(hi.n)+' a minute at '+hi.th+'°. The dashed curves are the two models: the plum pudding model predicts none beyond a few degrees, so only a <b>small, massive, charged nucleus</b> fits the readings.'; }
       else note=!r.length ? '<b>Experiment.</b> Drag the detector to an angle from 10° to 150°, then press Count for 1 minute. Take at least 6 readings, from 30° or less to 120° or more.'
         : 'Reading '+r.length+' is in the table and on the graph. '+(r.length<6 ? 'Take at least 6 readings. ' : '')+(r[0].th>30 ? 'Take one at 30° or less. ' : '')+(r[r.length-1].th<120 ? 'Take one at 120° or more.' : '');
     } else if(pud()){
@@ -1129,7 +1127,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var q=qmode(), p=part(), fo=p==='foil', ex=expOn(), I=ial(), fixed=EMBED && SHOW;   // a frame with ?part= keeps its Explore | Questions switch (the workout's one frame per part, 8 Dec 2026)
     hide('#rs-partbox',q);
     hide('#rs-toprow',!!fixed || ex);
-    ['model','scale','jump'].forEach(function(k){ var h=q||!fo||(ex && k!=='scale'); hide('#rs-'+k+'lab',h); hide('#rs-'+k,h); });
+    ['model','jump'].forEach(function(k){ var h=q||!fo||ex; hide('#rs-'+k+'lab',h); hide('#rs-'+k,h); });
     ['tg','try'].forEach(function(k){ var h=q||fo; hide('#rs-'+k+'lab',h); hide('#rs-'+k,h); });
     hide('#rs-high',I);
     hide('#rs-grid',q);
@@ -1361,7 +1359,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- end of teach kit ----
   if(!EMBED && window.self===window.top){
     // the strip: each label with its buttons, side by side (setRows still shows and hides them by id)
-    var tkIds=['model','scale','jump','tg','try'].map(function(k){ var b=document.createElement('div'); b.id='rs-tk-'+k; b.className='cgrid';
+    var tkIds=['model','jump','tg','try'].map(function(k){ var b=document.createElement('div'); b.id='rs-tk-'+k; b.className='cgrid';
       b.appendChild($('#rs-'+k+'lab')); b.appendChild($('#rs-'+k)); $('#rs-grid').parentNode.insertBefore(b, $('#rs-grid')); return b.id; });
     // the student link follows the part: the Experiment tab or the One nucleus tab of the workout
     var tkQ=function(){ var a=document.querySelector('.tk-q'); if(a) a.href='../alpha-scattering'+(ial()?'-ial':'')+'.html#'+(partSeg.value()==='foil'?'experiment':'nucleus'); };
