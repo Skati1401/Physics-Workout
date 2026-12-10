@@ -17,7 +17,7 @@ SEP = '<span class="sep" aria-hidden="true">›</span>'
 C = {
     'file': 'quantum-physics.html',
     'title': 'E.2 Quantum Physics Workout',
-    'store': 'ib-e2-quantum-v3',
+    'store': 'ib-e2-quantum-v4',
     'desc': 'IB Diploma Physics E.2 Quantum Physics revision (HL) with animations, calculations on every equation and exam-style multiple-choice questions: '
             'photons and E = hf, the photoelectric effect, E<sub>max</sub> = hf &minus; &Phi; and the stopping potential, the E<sub>max</sub>&ndash;f graph, '
             'matter waves and electron diffraction with &lambda; = h/p, and Compton scattering.',

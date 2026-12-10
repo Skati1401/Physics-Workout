@@ -23,7 +23,8 @@
    (photon rate and momentum); Nov 2022 Q37 R (E_max at a multiple of the threshold frequency).
    Pattern questions (10 Dec 2026, from the index check: the workout had none on the pattern itself): Which Row? "Raise the
    voltage" replaced "Double the frequency" (Ratios "Above the threshold" covers E_max scaling), modelled on P1 HL Nov 2024 Q38 R
-   (maxima closer together) and IAL WPH12 Oct 2023 Q15(b)(iii) R; Explain "Why graphite?" replaced "A range of energies",
+   (maxima closer together) and IAL WPH12 Oct 2023 Q15(b)(iii) R; Explain "Why graphite?" added (6 questions: Alex allows more than 5 when each is different;
+   "A range of energies" put back),
    modelled on P2 HL Nov 2008 QB3 Part 2(g) and IAL WPH12 Oct 2023 Q15(a) R. Wording from their mark schemes ("atoms are
    regularly arranged ... with a small separation between them"; "increase the momentum of the electrons", "(de Broglie)
    wavelength of the electrons decreases", "the diameter of the circles would decrease", "graphite acts as a diffraction
@@ -203,6 +204,12 @@ quickCheck('explain','Which statement?',[
       {text:'I, II and III',why:'Attraction by the nuclei does not make rings: the rings come from diffraction, and their size depends on the wavelength λ = [[h|p]].'},
       {text:'I and III only',why:'Diffraction is only noticeable when the gap is similar to the wavelength. The gap between the carbon atoms, about 10⁻¹⁰ m, is close to λ for these electrons.'}],
     explain:'Graphite acts as a diffraction grating: the atoms are regularly arranged, with a small separation between them, similar to the de Broglie wavelength of the electrons. Light, with a wavelength thousands of times larger, is not diffracted by graphite.'},
+  {title:'A range of energies',q:'Light of one frequency releases photoelectrons from a metal. Why do the photoelectrons have a range of kinetic energies, from zero up to '+EM+'?',
+    options:[{text:'Many electrons need more energy than the work function to leave the metal',correct:true},
+      {text:'The photons in the light have a range of energies',why:'Light of one frequency is made of photons that all have the same energy, hf.'},
+      {text:'Some electrons absorb more than one photon',why:'A single electron absorbs the energy of a single photon. That is why there is a threshold frequency.'},
+      {text:'The intensity of the light is not the same all over the plate',why:'The intensity sets how many photons arrive, not the energy of each one, so it cannot change an electron’s kinetic energy.'}],
+    explain:'Every electron gets the same energy, hf. The work function is the minimum energy needed to remove an electron, so only the least tightly bound electrons leave with '+EM+' = hf − Φ. Electrons from deeper in the metal use more energy getting out and leave more slowly.'},
   {title:'Compton scattering',q:'X-rays scattered by the electrons in a block of graphite have a longer wavelength than the X-rays that went in, and the increase is larger at larger angles. What does this show?',
     options:[{text:'Photons carry momentum and collide with electrons like particles',correct:true},
       {text:'X-rays are diffracted by the atoms in the graphite',why:'Diffraction spreads a wave out but does not change its wavelength. The change of wavelength needs a collision.'},
