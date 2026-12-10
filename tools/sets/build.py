@@ -29,7 +29,7 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC, OUT = 'calculation-generator.html', 'calculations.html'
 TITLE = 'Calculations Workout'
-DESCRIPTION = ('Edexcel IGCSE Physics calculations: tick the units you want, choose Easy, Hard or Exam style, '
+DESCRIPTION = ('Edexcel IGCSE, IAL and IB Physics calculations: tick the units or topics you want, choose Easy, Hard or Exam style, '
                'then answer one new question after another, with hints and the full working.')
 
 LEVEL = ('<div class="q-level" role="radiogroup" aria-label="Difficulty">'
