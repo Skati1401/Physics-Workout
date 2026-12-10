@@ -2116,8 +2116,11 @@ function triFig(o,m,c,x0,x1,P,dxl,dyl,pts){
 /* ---------- area under a velocity–time graph (IGCSE) ---------- */
 // Examples 1 to 4 (Alex, 10 Dec 2026): a rectangle, a triangle, a trapezium that does not start at the origin, then a curve (count the squares)
 // ex null: Easy | Medium | Hard, one, two or three shapes
+// Hard (Alex, 10 Dec 2026): the area under one section of the graph, between two times, not starting at the origin or on an axis
+// (a rectangle with a triangle on top, as 4PH1/1P Nov 2025 Q9(d), May 2011 Q8(b)(ii)), or count the squares under a curve
+// (4PH1/1P May 2024 Q12(b): trapeziums, rectangles and triangles or counting squares, marked on a range)
 function genArea(d,ex){
-  if(ex==null)return genAreaOne(d,null);
+  if(ex==null)return d==='h'?(R()<0.6?genAreaSection(d):genAreaCurve(d)):genAreaOne(d,null);
   return [()=>genAreaOne(d,'rect'),()=>genAreaOne(d,'tri'),()=>genAreaTrap(d),()=>genAreaCurve(d)][ex||0]();
 }
 function genAreaTrap(d){
@@ -2140,6 +2143,49 @@ function genAreaTrap(d){
         sum:x=>'distance = '+N(x)+' m'})];
     return {stem:'<p>'+who+' is already moving when the timing starts, then '+(up?'speeds up':'slows down')+' steadily. The velocity–time graph shows its motion.</p>',steps:steps,
       end:()=>'<p class="gt-end">A line that does not start at the origin gives a <b>trapezium</b>: a rectangle plus a triangle, or ½ × (a + b) × h. Here it is '+N(r6(area))+' m.</p>'};
+  }
+  return null;
+}
+function genAreaSection(d){
+  for(let t=0;t<300;t++){
+    const sx=pk(R,[1,2,5,10]),sy=pk(R,[1,2,5]),M=10,K=8,res=sy===2?1:sy/5;   // speeds on a grid line: no 0.4 m/s small squares
+    const v=snapTo(K*sy*rr(0.6,0.95),res),u=snapTo(v*rr(0.3,0.6),res);if(u<=0||v-u<sy||Math.abs(v/(sy/5)-Math.round(v/(sy/5)))>1e-6||Math.abs(u/(sy/5)-Math.round(u/(sy/5)))>1e-6)continue;
+    // up: speeds up from rest to u, then from u to v (the section), steady at v, then stops
+    // down: speeds up to v, steady, slows from v to u (the section), then steady at u
+    const up=R()<0.5,w=up?[ri(2,3),ri(3,4),2]:[2,ri(2,3),ri(3,4)];w.push(ri(1,M-w[0]-w[1]-w[2]));if(w[3]<1)continue;
+    const X=[0];w.forEach(x=>X.push(X[X.length-1]+x*sx));
+    const pts=up?[[0,0],[X[1],u],[X[2],v],[X[3],v],[X[4],0]]:[[0,0],[X[1],v],[X[2],v],[X[3],u],[X[4],u]];
+    const a=up?X[1]:X[2],b=up?X[2]:X[3],pa=up?u:v,pb=up?v:u,T=b-a,lo=u,dv=v-u;
+    // the section's slope must look different from the stage next to it
+    if(up&&Math.abs(u/X[1]-dv/T)<0.3*dv/T)continue;
+    const rect=T*lo,tri=0.5*T*dv,total=rect+tri;if(!tidy(total)||!tidy(rect)||!tidy(tri))continue;
+    const o=axes([0,M*sx,sx,sx/5],[0,K*sy,sy,sy/5],'Time / s','Velocity / m/s',{H:400});
+    const vline=(gx,gy,x)=>'<line class="g-guide" x1="'+gx(x)+'" y1="'+gy(0)+'" x2="'+gx(x)+'" y2="'+gy(K*sy)+'"/>';
+    const plain=lineGraph(Object.assign({},o,{segments:[{pts:pts}],label:'Velocity–time graph with dashed lines at '+N(a)+' s and '+N(b)+' s',extra:(gx,gy)=>vline(gx,gy,a)+vline(gx,gy,b)})).svg;
+    const shaded=lineGraph(Object.assign({},o,{segments:[{pts:pts}],label:'Velocity–time graph: the area under the line from '+N(a)+' s to '+N(b)+' s, split into a rectangle A and a triangle B',
+      under:(gx,gy)=>shade(gx,gy,[[a,0],[b,0],[b,lo],[a,lo]],'A')+shade(gx,gy,up?[[a,lo],[b,lo],[b,v]]:[[a,lo],[b,lo],[a,v]],'B')})).svg;
+    const who=pk(R,['A train','A cyclist','A delivery drone','A Mars rover','A speedboat','A tram']);
+    const tw='between <b>'+N(a)+' s</b> and <b>'+N(b)+' s</b>';
+    const steps=[
+      choice({q:'The distance travelled '+tw+' is the <b>area under</b> the line between the dashed lines. What shape is that area?',fig:plain,keep:true,
+        options:[{t:'a rectangle with a triangle on top',ok:true},{t:'a triangle',ok:false,why:'The line does not reach the time axis between the dashed lines, so the area does not come to a point. Look at the bottom of it.'},
+          {t:'a rectangle',ok:false,why:'The line slopes between the dashed lines, so the top of the area is not flat.'}],
+        explain:'The line is above the time axis at both times, so the area is a <b>rectangle</b> (under the lower speed) with a <b>triangle</b> on top: a trapezium.',sum:'A rectangle with a triangle on top'}),
+      num({q:'Work out the area of the rectangle <b>A</b>.',fig:shaded,lead:'area A =',unit:'m',answer:rect,tol:rect*0.01,
+        hints:['Area of a rectangle = base × height.','The base is the time from '+N(a)+' s to '+N(b)+' s. The height is the lower speed: read it off the velocity axis.'],
+        wrong:x=>Math.abs(x-b*lo)<=b*lo*0.01?'The base starts at '+N(a)+' s, not at 0: it is the time from '+N(a)+' s to '+N(b)+' s.':Math.abs(x-T*v)<=T*v*0.01?'The rectangle only goes up to the <b>lower</b> speed; the triangle sits on top of it.':null,
+        working:'area A = base × height = '+N(r6(T))+' × '+N(lo)+' = '+N(r6(rect))+' m',store:(Q,x)=>{Q.ra=x;},sum:x=>'area A = '+N(x)+' m'}),
+      num({q:'Work out the area of the triangle <b>B</b> on top.',fig:shaded,lead:'area B =',unit:'m',answer:tri,tol:tri*0.01,
+        hints:['Area of a triangle = ½ × base × height.','The height of the triangle is the <b>change</b> in speed: the higher speed minus the lower speed.'],
+        wrong:x=>Math.abs(x-0.5*T*v)<=0.5*T*v*0.01?'The triangle sits on top of the rectangle: its height is the higher speed <b>minus</b> the lower speed.':Math.abs(x-T*dv)<=T*dv*0.01?'Don’t forget the ½.':null,
+        working:'area B = ½ × base × height = ½ × '+N(r6(T))+' × ('+N(v)+' − '+N(u)+') = '+N(r6(tri))+' m',store:(Q,x)=>{Q.tb=x;},sum:x=>'area B = '+N(x)+' m'}),
+      num({q:'Add the areas to find the distance travelled '+tw+'.',fig:shaded,lead:'distance =',unit:'m',answer:total,
+        ok:(x,Q)=>{const e=(Q.ra!=null?Q.ra:rect)+(Q.tb!=null?Q.tb:tri);return Math.abs(x-total)<=total*0.01||Math.abs(x-e)<=Math.abs(e)*0.01;},
+        working:'distance = '+N(r6(rect))+' + '+N(r6(tri))+' = '+N(r6(total))+' m<br>or ½ × ('+N(pa)+' + '+N(pb)+') × '+N(r6(T))+' = '+N(r6(total))+' m',sum:x=>'distance = '+N(x)+' m'}),
+      choice({q:'What is the unit of the area under a velocity–time graph?',options:[{t:'m',ok:true},{t:'m/s',ok:false,why:'Multiply the units: m/s × s.'},{t:'m/s²',ok:false,why:'That is the unit of the gradient (acceleration).'},{t:'s',ok:false,why:'Multiply the units: m/s × s.'}],
+        explain:'Area = velocity × time, so the unit is m/s × s = m: a distance.',sum:'Unit: m (a distance)'})];
+    return {stem:'<p>'+who+' '+(up?'starts from rest, speeds up, then speeds up more quickly':'speeds up, travels at a steady speed, then slows down')+'. The velocity–time graph shows its motion. Find the distance it travels '+tw+' only.</p>',steps:steps,
+      end:()=>'<p class="gt-end">For one section, take the area under the line <b>between those two times only</b>: a rectangle under the lower speed plus a triangle on top (or ½ × (a + b) × h). Here it is '+N(r6(total))+' m.</p>'};
   }
   return null;
 }
