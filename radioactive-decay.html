@@ -496,6 +496,14 @@ details>div{margin-top:6px;padding:8px 10px;background:var(--panel-2);border-rad
 .goals .sp{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;color:var(--ink-faint);margin-left:6px;white-space:nowrap}
 .goals b.ta,.act-title b.ta{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap;vertical-align:2px}
 .act-pair>.act{margin-bottom:0}
+/* Graph Calculate cards (Alex, 10 Dec 2026): questions under the graph, and the card beside its neighbour (graphRows) */
+.act.graph-card .graph-split{grid-template-columns:minmax(0,1fr)}
+.act.graph-card .graph-split>.graph-fig{max-width:520px}
+.act.graph-card .calc-inputs{grid-template-columns:minmax(0,1fr)}
+.graph-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.graph-row>.act,.graph-row-side>.act{margin-bottom:0}
+.graph-row-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+@media (max-width:900px){.graph-row{grid-template-columns:minmax(0,1fr)}}
 /* a slider explore inside a pair: picture above its controls */
 .act-pair .sim,.act-pair .sim.sim-small{grid-template-columns:minmax(0,1fr)}
 .act-pair .sim .sim-view{max-width:var(--simw,340px);justify-self:center;width:100%}
@@ -2415,6 +2423,28 @@ if(!IB){
 
 /* ================= tabs, startup ================= */
 // Two Predict activities in a row sit side by side (they stack again on narrow screens).
+// Graph Calculate cards (Alex, 10 Dec 2026): the questions go under the graph, and the card sits beside the
+// card after it (or, if there is none, the card before it), so the screen is used in two columns.
+// A pair of cards beside it is stacked in one column.
+function graphRows(){
+  const isAct=a=>a&&a.classList&&a.classList.contains('act');
+  const graphCalc=a=>isAct(a)&&(($('.kind',a)||{}).textContent==='Calculate')&&a.querySelector('.graph-split');
+  const ok=n=>n&&(isAct(n)||n.classList.contains('act-pair'));
+  $$('.acts').forEach(list=>{
+    Array.from(list.children).forEach(a=>{
+      if(!graphCalc(a)||a.parentNode!==list)return;
+      a.classList.add('graph-card');
+      let n=a.nextElementSibling,before=false;
+      if(!ok(n)){n=a.previousElementSibling;before=true;}
+      if(!ok(n))return;
+      const row=mk('div','graph-row');list.insertBefore(row,before?n:a);
+      let side=n;
+      if(!isAct(n)){side=mk('div','graph-row-side');Array.from(n.children).forEach(c=>side.appendChild(c));n.remove();}
+      if(graphCalc(side))side.classList.add('graph-card');
+      if(before){row.appendChild(side);row.appendChild(a);}else{row.appendChild(a);row.appendChild(side);}
+    });
+  });
+}
 function pairPredicts(){
   const isPred=a=>a&&a.classList.contains('act')&&(($('.kind',a)||{}).textContent==='Predict');
   $$('.acts').forEach(list=>{
@@ -2483,7 +2513,7 @@ function watchEquals(sel){
     new MutationObserver(function(){ alignEquals(el); }).observe(el, {childList:true});
   });
 }
-pairPredicts();
+pairPredicts();graphRows();
 stackSliders('.sim','sim-view','.ctl-row','.seg');
 watchEquals('.eq');
 watchEquals('.cw');
