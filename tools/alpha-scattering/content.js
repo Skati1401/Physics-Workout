@@ -111,8 +111,11 @@ exploreFrameQ('nucleus','One alpha particle, one nucleus','Aim an alpha particle
 
 /* ================= 4. ENERGY LEVELS AND SPECTRA (IB only: frame energy-levels.html) ================= */
 if(IB){
-  exploreFrameQ('spectra','Energy levels and line spectra','Click a level to move the electron up, then press <b>Play</b>: each photon it gives out on the way down makes one line in the emission spectrum, with E = hf equal to the difference in energy between the levels. Switch <b>Spectrum</b> to Absorption to see the dark lines at the same wavelengths, try <b>Atom X</b>, and press <b>Star spectrum</b> to find which atoms are in a star. At HL, switch <b>Picture</b> to the Bohr atom.',
+  exploreFrameQ('spectra','Energy levels and line spectra','Click a level to move the electron up, then press <b>Play</b>: each photon it gives out on the way down makes one line in the emission spectrum, with E = hf equal to the difference in energy between the levels. Switch <b>Spectrum</b> to Absorption to see the dark lines at the same wavelengths. Then switch <b>Picture</b> to Three spectra and press <b>Play</b>: one lamp gives a continuous, an absorption and an emission spectrum. Switch the lamp off or take the gas away and predict what changes.'+(IB?' At HL, switch <b>Picture</b> to the Bohr atom.':''),
     'animations/energy-levels.html',LQ,'Energy levels animation: an atom’s energy levels beside a gas, prism and screen, with the emission and absorption spectra','energy levels');
+  // Star Spectra (Alex, 10 Dec 2026): the animation's second part, which elements are in a star (it replaced the Star spectrum button)
+  exploreFrameQ('star','Which elements are in this star?','Light from a star has dark lines where atoms in its outer layers absorbed photons. Move the ruler across to compare the dark lines with each element’s emission spectrum, tick the elements in the star and press <b>Check</b>. An element is there only if <b>every</b> one of its lines is dark. Then press <b>New star</b>.',
+    'animations/energy-levels.html','show=star&'+LQ,'A star’s spectrum with dark lines above the emission spectra of hydrogen, helium, sodium, magnesium and calcium','energy levels');
 }
 
 /* ================= 5. CALCULATIONS: every equation, one question on screen, Next question cycles its kinds ================= */

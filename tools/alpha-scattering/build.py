@@ -31,6 +31,7 @@ LEVELS = {
             ('experiment', 'The Experiment', 'The Experiment', '<b>E.1</b>', False),
             ('nucleus', 'Near a Nucleus', 'Near a Nucleus', '<b>E.1</b>', False),
             ('spectra', 'Energy Levels', 'Energy Levels and Spectra', '<b>E.1</b>', False),
+            ('star', 'Star Spectra', 'Which Elements Are in a Star?', '<b>E.1</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>E.1</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>E.1</b>', False),
             ('readdiagram', 'Read the Diagram MCQs', 'Read the Diagram', '<b>E.1</b>', False),
