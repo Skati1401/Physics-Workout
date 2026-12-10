@@ -57,13 +57,12 @@ const SHMDEF=IB?'the acceleration (or restoring force) is proportional to the di
   :'the resultant force is proportional to the displacement from the equilibrium position, and always acting towards the equilibrium position';
 const FORCE=IB?'restoring force':'resultant force';
 
-/* ================= 1. THE SHM CONDITION (frame ?graph=ax) ================= */
-exploreFrameQ('condition','Acceleration against displacement','Drag the mass down and let it go. The graph plots the acceleration against the displacement as it moves. Watch which way the arrows point on each side of the equilibrium position, then try the <b>Pendulum</b>. Then press <b>Questions</b> in the animation for questions on what it shows.',
-  ANIM,'graph=ax'+LQ,'Simple harmonic motion animation: a mass on a spring with a graph of acceleration against displacement','simple harmonic motion');
-
-/* ================= 2. GRAPHS (frame ?graph=xva) ================= */
-exploreFrameQ('graphs','Displacement, velocity and acceleration','Press <b>Play</b> and watch the three graphs on one time axis. The tangent on each graph shows its gradient, which is the value on the graph below. Pause it to read values, and change <b>Starts at</b> to see each graph shift. Then press <b>Questions</b> in the animation for questions on what it shows.',
-  ANIM,'graph=xva'+LQ,'Simple harmonic motion animation: displacement, velocity and acceleration against time','simple harmonic motion');
+/* ================= 1. EXPLORE SHM: one frame, three steps (Alex, 10 Dec 2026: was three tabs on the same animation) ================= */
+exploreSteps('explore','Explore SHM in three steps','One animation, three things to look at. Work through steps 1 to 3, then press <b>Questions</b> in the animation for questions on what it shows.',ANIM,[
+  {label:'1 The SHM condition',query:'graph=ax',text:'Drag the mass down and let it go. The graph plots the acceleration against the displacement as it moves. Watch which way the arrows point on each side of the equilibrium position, then try the <b>Pendulum</b>.',frameTitle:'Simple harmonic motion animation: a mass on a spring with a graph of acceleration against displacement'},
+  {label:'2 x, v, a vs t',query:'graph=xva',text:'Press <b>Play</b> and watch the three graphs on one time axis. The tangent on each graph shows its gradient, which is the value on the graph below. Pause it to read values, and change <b>Starts at</b> to see each graph shift.',frameTitle:'Simple harmonic motion animation: displacement, velocity and acceleration against time'},
+  {label:'3 What sets the period?',query:'graph=xva',text:'Press <b>Play</b> and read the period T. Change the mass, then the spring constant, then the amplitude: which ones change T? Then switch to the <b>Pendulum</b> and change the length, and try the <b>Moon pendulum</b>.',frameTitle:'Simple harmonic motion animation: a mass on a spring or a pendulum, with sliders for the mass, spring constant, length and amplitude and a readout of the period'}
+]);
 
 /* ================= 3. PHASE ANGLE (IB HL only, 6 Dec 2026) =================
    animations/phase-and-radians.html: what a phase difference is (two oscillators on one reference circle, with their graphs) and
@@ -71,12 +70,9 @@ exploreFrameQ('graphs','Displacement, velocity and acceleration','Press <b>Play<
 if(IB)exploreFrameQ('phase','Phase difference, degrees and radians','Press <b>Play</b> and watch A and B go round the reference circle a phase angle ϕ apart: B reaches each peak Δt sooner, and ϕ = [[Δt|T]] × 2π. Drag B to change ϕ, then switch <b>Show</b> to Degrees and radians. When you are ready, press <b>Questions</b>: find ϕ from a graph or from where the mass starts, and change between degrees and radians.',
   'animations/phase-and-radians.html','level=ib','Phase angle and radians animation: two oscillators a phase angle apart on one reference circle with their displacement–time graphs, and an angle shown in degrees and radians','phase angle and radians');
 
-/* ================= 4. SPRINGS AND PENDULUMS (frame ?graph=xva; Explore, not the Experiment: Alex, 9 Dec 2026) ================= */
-exploreFrameQ('springs','What sets the period?','Press <b>Play</b> and read the period T. Change the mass, then the spring constant, then the amplitude: which ones change T? Then switch to the <b>Pendulum</b> and change the length, and try the <b>Moon pendulum</b>. Then press <b>Questions</b> in the animation for questions on what it shows.',
-  ANIM,'graph=xva'+LQ,'Simple harmonic motion animation: a mass on a spring or a pendulum, with sliders for the mass, spring constant, length and amplitude and a readout of the period','simple harmonic motion');
 
 /* ================= 5. ENERGY (frame ?graph=et) ================= */
-exploreFrameQ('energy','Energy against time','Press <b>Play</b>. Watch the kinetic and potential energy swap over while the total stays the same. Switch the graph to <b>Energy against x</b> too. Then press <b>Questions</b> in the animation for questions on what it shows.',
+exploreFrameQ('energy','Energy against time','Press <b>Play</b>. Watch the kinetic and potential energy swap over while the total stays the same. Switch the graph to <b>E vs x</b> too. Then press <b>Questions</b> in the animation for questions on what it shows.',
   ANIM,'graph=et'+LQ,'Simple harmonic motion animation: kinetic, potential and total energy against time','simple harmonic motion');
 
 /* ================= 6. CALCULATIONS: every equation, two generated questions each ================= */
@@ -304,14 +300,21 @@ const en_q2=rnd=>{
 }
 
 // Gradients of graphs (moved from under the frames, 6 Dec 2026: Alex, no questions under the animations)
-calcAct('calc','Gradients of graphs','Give answers to 3 significant figures.',[
-  {q:'A graph of acceleration against displacement for a mass on a spring is a straight line through the origin. At a displacement of +30 mm the acceleration is −3.0 m s⁻². Use the gradient of the line to calculate the frequency of the oscillation.',unit:'Hz',answer:1.59,
+// One question at a time (Alex, 10 Dec 2026): Next question cycles the two kinds with new numbers.
+const P4=x=>Number(x).toPrecision(4); // 4 s.f. in the working, trailing zeros kept
+const gr_q1=rnd=>{
+  const xm=calcPick(rnd,[20,25,30,40]),w=calcPick(rnd,[5,8,10,12]),a=+(w*w*xm/1000).toPrecision(2),w2=R4(a/(xm/1000)),om=R4(Math.sqrt(w2)),f=R3(om/(2*Math.PI));
+  return {q:'A graph of acceleration against displacement for a mass on a spring is a straight line through the origin. At a displacement of +'+xm+' mm the acceleration is −'+g2(a)+' m s⁻². Use the gradient of the line to calculate the frequency of the oscillation.',unit:'Hz',answer:f,
     hints:['The gradient is [[a|x]] = −ω². Put x in metres.','f = [[ω|2π]].'],
-    working:wk(['x = 30 mm = 0.030 m','a = −3.0 m s⁻²','f = ?'],['gradient = [[a|x]]','gradient = [[−3.0|0.030]]','gradient = −100 s⁻²','−ω² = −100','ω = 10.0 rad s⁻¹','f = [[ω|2π]]','f = [[10.0|2π]]','f = 1.59 Hz'])},
-  {q:'A student times the oscillations of one spring with five different masses and plots T² against m. The gradient of the line is 1.97 s² kg⁻¹. Find the mass that would oscillate on this spring with a period of 1.00 s.',unit:'kg',answer:0.508,
+    working:wk(['x = '+xm+' mm = '+calcNum(xm/1000)+' m','a = −'+g2(a)+' m s⁻²','f = ?'],['gradient = [[a|x]]','gradient = [[−'+g2(a)+'|'+calcNum(xm/1000)+']]','gradient = −'+P4(w2)+' s⁻²','−ω² = −'+P4(w2),'ω = '+P4(om)+' rad s⁻¹','f = [[ω|2π]]','f = [['+P4(om)+'|2π]]','f = '+c3(f)+' Hz'])};
+};
+const gr_q2=rnd=>{
+  const gr=calcPick(rnd,[1.58,1.97,2.47,3.16]),T=calcPick(rnd,[0.80,1.00,1.20]),m=R3(T*T/gr);
+  return {q:'A student times the oscillations of one spring with five different masses and plots T² against m. The gradient of the line is '+gr.toFixed(2)+' s² kg⁻¹. Find the mass that would oscillate on this spring with a period of '+T.toFixed(2)+' s.',unit:'kg',answer:m,
     hints:['T² = [[4π²|k]] × m, so the gradient of T² against m is [[4π²|k]].','m = [[T²|gradient]].'],
-    working:wk(['gradient = 1.97 s² kg⁻¹','T = 1.00 s','m = ?'],['T² = gradient × m','1.00² = 1.97 × m','m = [[1.00|1.97]]','m = 0.508 kg'])}
-]);
+    working:wk(['gradient = '+gr.toFixed(2)+' s² kg⁻¹','T = '+T.toFixed(2)+' s','m = ?'],['T² = gradient × m',T.toFixed(2)+'² = '+gr.toFixed(2)+' × m','m = [['+(T*T).toPrecision(3)+'|'+gr.toFixed(2)+']]','m = '+c3(m)+' kg'])};
+};
+calcAct('calc','Gradients of graphs','Give answers to 3 significant figures. Next question gives the other kind.',Object.assign([calcFix(gr_q1,97)],{cycle:[gr_q1,gr_q2]}));
 pairActs('calc',0,1);   // pairs it with the odd generated card left over
 
 /* ================= 7. PICK THE GRAPH (MC: graph options) ================= */

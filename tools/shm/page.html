@@ -402,6 +402,7 @@ details>div{margin-top:6px;padding:8px 10px;background:var(--panel-2);border-rad
 input[type=range]{width:100%;accent-color:var(--accent)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{font:500 12.5px var(--f-body);padding:6px 10px;border:1px solid var(--panel-border);border-radius:6px;background:var(--panel-2);cursor:pointer}
+.ex-steps{margin-bottom:8px}.ex-step-text{margin:0 0 10px}
 .seg button.is-on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .eq{font:500 14px/1.5 var(--f-mono);padding:10px 12px;border-radius:6px;background:var(--panel-2);border-left:4px solid var(--accent);overflow-wrap:anywhere}
 .eqg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.45em;row-gap:.2em;align-items:center}
@@ -1121,8 +1122,9 @@ const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true}
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
   // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
-  // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it.
-  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;return e&&!h.some(x=>x.indexOf(e)>=0)?['Use '+e+'.'].concat(h):h;};
+  // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it. A hint that is only
+  // one of those equations again ("T = 2π/ω." after "Use T = 1/f = 2π/ω.") is then left out.
+  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
   // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
   // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
@@ -1593,6 +1595,27 @@ window.addEventListener('message',e=>{
 
 /* ================= page builders shared by the Unit 1 workouts ================= */
 // The same, with a query for the framed page (e.g. show=one).
+// One framed animation with numbered steps (Alex, 10 Dec 2026): each step has its own instruction and opening view
+// (query); the frame reloads only when the step's query changes. steps: [{label,query,text,frameTitle}]
+function exploreSteps(panel,title,intro,file,steps){
+  const body=act(panel,'Explore',title,intro);
+  const seg=mk('div','seg ex-steps');seg.setAttribute('role','group');seg.setAttribute('aria-label','Steps');body.appendChild(seg);
+  const say=mk('p','ex-step-text');say.setAttribute('aria-live','polite');body.appendChild(say);
+  const fr=mk('iframe','anim-frame');body.appendChild(fr);
+  const op=mk('p','anim-open');body.appendChild(op);
+  let q=null;
+  const go=i=>{
+    const st=steps[i];
+    $$('button',seg).forEach((b,j)=>{b.classList.toggle('is-on',j===i);b.setAttribute('aria-pressed',j===i);});
+    say.innerHTML='<b>Step '+(i+1)+'.</b> '+FR(st.text);
+    const sq=st.query+LQ;fr.title=st.frameTitle;
+    if(sq!==q){q=sq;fr.src=file+'?embed&'+sq;}
+    op.innerHTML='<a href="'+file+'?'+sq+'">Open the simple harmonic motion animation full screen &rarr;</a>';
+  };
+  steps.forEach((st,i)=>{const b=mk('button','',st.label);b.type='button';b.addEventListener('click',()=>go(i));seg.appendChild(b);});
+  go(0);
+  return body;
+}
 function exploreFrameQ(panel,title,intro,file,query,frameTitle,name){
   const body=act(panel,'Explore',title,intro);
   body.innerHTML='<iframe class="anim-frame" src="'+file+'?embed'+(query?'&'+query:'')+'" title="'+frameTitle+'"></iframe><p class="anim-open"><a href="'+file+(query?'?'+query:'')+'">Open the '+name+' animation full screen &rarr;</a></p>';

@@ -28,10 +28,8 @@ LEVELS = {
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ib.html">IB</a>' + SEP + '<a href="ib.html#theme-c">Theme C</a>' + SEP,
         'note': '<span class="head-note">HL = higher level only</span>',
         'tabs': [
-            ('condition', 'The SHM Condition', 'The Condition for SHM', '<b>C.1</b>', False),
-            ('graphs', 'Graphs', 'Displacement, Velocity and Acceleration', '<b>C.1</b>', False),
+            ('explore', 'Explore SHM', 'Explore SHM', '<b>C.1</b>', False),
             ('phase', 'Phase Angle', 'Phase Angle and Radians', '<b>C.1</b>', True),
-            ('springs', 'Springs and Pendulums', 'Springs and Pendulums', '<b>C.1</b>', False),
             ('energy', 'Energy', 'Energy in SHM', '<b>C.1</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>C.1</b>', False),
             ('pickgraph', 'Pick the Graph MCQs', 'Pick the Graph', '<b>C.1</b>', False),
@@ -49,9 +47,7 @@ LEVELS = {
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-5">Unit 5</a>' + SEP,
         'note': '',
         'tabs': [
-            ('condition', 'The SHM Condition', 'The Condition for SHM', '<b>143</b><b>144</b>', False),
-            ('graphs', 'Graphs', 'Displacement, Velocity and Acceleration', '<b>144</b><b>146</b><b>147</b>', False),
-            ('springs', 'Springs and Pendulums', 'Springs and Pendulums', '<b>145</b>', False),
+            ('explore', 'Explore SHM', 'Explore SHM', '<b>143</b><b>144</b><b>145</b><b>146</b><b>147</b>', False),
             ('cp', 'resonance-practical.html', 'CP16 Practical &rarr;', 'Core practical 16: an unknown mass from the oscillations of known masses'),
             ('energy', 'Energy', 'Energy in SHM', '<b>150</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>144</b><b>145</b><b>150</b>', False),
