@@ -1736,6 +1736,35 @@ function pairActs(panel,i,j){
   const as=$$('#panel-'+panel+' .acts > .act');if(!as[i]||!as[j])return;
   const pair=mk('div','act-pair');as[i].parentNode.insertBefore(pair,as[i]);pair.appendChild(as[i]);pair.appendChild(as[j]);
 }
+// One card at a time (Alex, 10 Dec 2026): a tab's Calculate cards shown one at a time, with the total and a dot per card,
+// like the MCQ tabs. Cards not showing get .qc-off (display:none), never hidden, so they still count towards the tab's tick.
+function oneAtATime(panel,noun){
+  const acts=$('#panel-'+panel+' .acts'),cards=$$('#panel-'+panel+' .acts > .act'),n=cards.length;if(n<2)return;
+  const nav=mk('div','qc-nav');acts.insertBefore(nav,cards[0]);
+  const count=mk('p','qc-count');count.setAttribute('aria-live','polite');nav.appendChild(count);
+  const dots=mk('div','qc-dots');dots.setAttribute('role','group');dots.setAttribute('aria-label',noun+'s');nav.appendChild(dots);
+  const prev=mk('button','btn','&larr; Previous');prev.type='button';prev.addEventListener('click',()=>go(cur-1,true));
+  const next=mk('button','btn','Next &rarr;');next.type='button';next.addEventListener('click',()=>go(cur+1,true));
+  nav.appendChild(prev);nav.appendChild(next);
+  let cur=0;
+  const done=i=>{const ins=$$('.calc-num-input',cards[i]);return ins.length>0&&ins.every(x=>x.disabled);};
+  cards.forEach((c,i)=>{const d=mk('button','qc-dot',String(i+1));d.type='button';d.addEventListener('click',()=>go(i,true));dots.appendChild(d);});
+  function update(){
+    count.textContent=noun+' '+(cur+1)+' of '+n;
+    $$('.qc-dot',dots).forEach((d,i)=>{const k=done(i);d.classList.toggle('is-done',k);d.setAttribute('aria-current',i===cur?'step':'false');d.setAttribute('aria-label',noun+' '+(i+1)+(k?', answered':''));});
+    prev.disabled=cur===0;next.disabled=cur===n-1;next.classList.toggle('primary',done(cur)&&cur<n-1);
+  }
+  function go(i,focus){
+    cur=Math.max(0,Math.min(n-1,i));
+    cards.forEach((c,j)=>c.classList.toggle('qc-off',j!==cur));update();
+    if(focus){const c=cards[cur];c.classList.remove('qc-in');void c.offsetWidth;c.classList.add('qc-in');}
+  }
+  acts.addEventListener('click',()=>setTimeout(update,0));
+  acts.addEventListener('keydown',e=>{if(e.key==='Enter')setTimeout(update,0);});
+  go(0,false);
+  // after saved answers are restored: open on the first card not yet answered
+  setTimeout(()=>{const f=cards.findIndex((c,i)=>!done(i));go(f<0?0:f,false);},0);
+}
 // An animation shown in a frame, inside an Explore card (one copy of each animation; see CLAUDE.md).
 function exploreFrame(panel,title,intro,file,frameTitle,name){
   const body=act(panel,'Explore',title,intro);
@@ -2197,19 +2226,25 @@ const en_q2=rnd=>{
   ];
   // One question per equation, cycling through its kinds with Next question (Alex, 8 Dec 2026: two per card took too much space)
   cards.forEach((c,i)=>calcAct('calc',c[0],(c[1]?c[1]+' ':'')+NP.trim(),Object.assign([calcFix(c[2][0],61+2*i)],{cycle:c[2]})));
-  for(let i=0;i+1<cards.length;i+=2)pairActs('calc',0,1); // a pair leaves the list, so the next two are 0 and 1 again
 }
 
 // Gradients of graphs (moved from under the frames, 6 Dec 2026: Alex, no questions under the animations)
-calcAct('calc','Gradients of graphs','Give answers to 3 significant figures.',[
-  {q:'A graph of acceleration against displacement for a mass on a spring is a straight line through the origin. At a displacement of +30 mm the acceleration is −3.0 m s⁻². Use the gradient of the line to calculate the frequency of the oscillation.',unit:'Hz',answer:1.59,
+// One question at a time (Alex, 10 Dec 2026): Next question cycles the two kinds with new numbers.
+const P4=x=>Number(x).toPrecision(4); // 4 s.f. in the working, trailing zeros kept
+const gr_q1=rnd=>{
+  const xm=calcPick(rnd,[20,25,30,40]),w=calcPick(rnd,[5,8,10,12]),a=+(w*w*xm/1000).toPrecision(2),w2=R4(a/(xm/1000)),om=R4(Math.sqrt(w2)),f=R3(om/(2*Math.PI));
+  return {q:'A graph of acceleration against displacement for a mass on a spring is a straight line through the origin. At a displacement of +'+xm+' mm the acceleration is −'+g2(a)+' m s⁻². Use the gradient of the line to calculate the frequency of the oscillation.',unit:'Hz',answer:f,
     hints:['The gradient is [[a|x]] = −ω². Put x in metres.','f = [[ω|2π]].'],
-    working:wk(['x = 30 mm = 0.030 m','a = −3.0 m s⁻²','f = ?'],['gradient = [[a|x]]','gradient = [[−3.0|0.030]]','gradient = −100 s⁻²','−ω² = −100','ω = 10.0 rad s⁻¹','f = [[ω|2π]]','f = [[10.0|2π]]','f = 1.59 Hz'])},
-  {q:'A student times the oscillations of one spring with five different masses and plots T² against m. The gradient of the line is 1.97 s² kg⁻¹. Find the mass that would oscillate on this spring with a period of 1.00 s.',unit:'kg',answer:0.508,
+    working:wk(['x = '+xm+' mm = '+calcNum(xm/1000)+' m','a = −'+g2(a)+' m s⁻²','f = ?'],['gradient = [[a|x]]','gradient = [[−'+g2(a)+'|'+calcNum(xm/1000)+']]','gradient = −'+P4(w2)+' s⁻²','−ω² = −'+P4(w2),'ω = '+P4(om)+' rad s⁻¹','f = [[ω|2π]]','f = [['+P4(om)+'|2π]]','f = '+c3(f)+' Hz'])};
+};
+const gr_q2=rnd=>{
+  const gr=calcPick(rnd,[1.58,1.97,2.47,3.16]),T=calcPick(rnd,[0.80,1.00,1.20]),m=R3(T*T/gr);
+  return {q:'A student times the oscillations of one spring with five different masses and plots T² against m. The gradient of the line is '+gr.toFixed(2)+' s² kg⁻¹. Find the mass that would oscillate on this spring with a period of '+T.toFixed(2)+' s.',unit:'kg',answer:m,
     hints:['T² = [[4π²|k]] × m, so the gradient of T² against m is [[4π²|k]].','m = [[T²|gradient]].'],
-    working:wk(['gradient = 1.97 s² kg⁻¹','T = 1.00 s','m = ?'],['T² = gradient × m','1.00² = 1.97 × m','m = [[1.00|1.97]]','m = 0.508 kg'])}
-]);
-pairActs('calc',0,1);   // pairs it with the odd generated card left over
+    working:wk(['gradient = '+gr.toFixed(2)+' s² kg⁻¹','T = '+T.toFixed(2)+' s','m = ?'],['T² = gradient × m',T.toFixed(2)+'² = '+gr.toFixed(2)+' × m','m = [['+(T*T).toPrecision(3)+'|'+gr.toFixed(2)+']]','m = '+c3(m)+' kg'])};
+};
+calcAct('calc','Gradients of graphs','Give answers to 3 significant figures. Next question gives the other kind.',Object.assign([calcFix(gr_q1,97)],{cycle:[gr_q1,gr_q2]}));
+oneAtATime('calc','Calculation');
 
 /* ================= 7. PICK THE GRAPH (MC: graph options) ================= */
 // The best four, one at a time (Alex, 6 Dec 2026): a or F against x, v from x, Eₖ against t and against x (the most-asked graphs).
