@@ -506,6 +506,7 @@ details>div{margin-top:6px;padding:8px 10px;background:var(--panel-2);border-rad
 input[type=range]{width:100%;accent-color:var(--accent)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{font:500 12.5px var(--f-body);padding:6px 10px;border:1px solid var(--panel-border);border-radius:6px;background:var(--panel-2);cursor:pointer}
+.ex-steps{margin-bottom:8px}.ex-step-text{margin:0 0 10px}
 .seg button.is-on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .eq{font:500 14px/1.5 var(--f-mono);padding:10px 12px;border-radius:6px;background:var(--panel-2);border-left:4px solid var(--accent);overflow-wrap:anywhere}
 .eqg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.45em;row-gap:.2em;align-items:center}
@@ -674,30 +675,20 @@ details.model li{margin:4px 0}
 <span class="head-note">HL = higher level only</span>
 </header>
 <nav class="tabs" role="tablist" aria-label="Activities">
-<button class="tab-btn is-active" role="tab" id="tab-condition" data-tab="condition" data-grp="" aria-selected="true" aria-controls="panel-condition">The SHM Condition</button>
-<button class="tab-btn" role="tab" id="tab-graphs" data-tab="graphs" data-grp="" aria-selected="false" aria-controls="panel-graphs">Graphs</button>
+<button class="tab-btn is-active" role="tab" id="tab-explore" data-tab="explore" data-grp="" aria-selected="true" aria-controls="panel-explore">Explore SHM</button>
 <button class="tab-btn" role="tab" id="tab-phase" data-tab="phase" data-grp="" data-hl aria-selected="false" aria-controls="panel-phase">Phase Angle</button>
-<button class="tab-btn" role="tab" id="tab-springs" data-tab="springs" data-grp="" aria-selected="false" aria-controls="panel-springs">Springs and Pendulums</button>
 <button class="tab-btn" role="tab" id="tab-energy" data-tab="energy" data-grp="" aria-selected="false" aria-controls="panel-energy">Energy</button>
 <button class="tab-btn" role="tab" id="tab-calc" data-tab="calc" data-grp="" aria-selected="false" aria-controls="panel-calc">Calculations</button>
 <button class="tab-btn" role="tab" id="tab-pickgraph" data-tab="pickgraph" data-grp="" aria-selected="false" aria-controls="panel-pickgraph">Pick the Graph MCQs</button>
 <button class="tab-btn" role="tab" id="tab-ratios" data-tab="ratios" data-grp="" aria-selected="false" aria-controls="panel-ratios">Ratio MCQs</button>
 <button class="tab-btn" role="tab" id="tab-explain" data-tab="explain" data-grp="" aria-selected="false" aria-controls="panel-explain">Explain MCQs</button>
 </nav>
-<section id="panel-condition" class="panel" role="tabpanel" aria-labelledby="tab-condition">
-<div class="panel-head"><h2>The Condition for SHM</h2><div class="spec"><b>C.1</b></div></div>
-<div class="acts"></div>
-</section>
-<section id="panel-graphs" class="panel" role="tabpanel" aria-labelledby="tab-graphs" hidden>
-<div class="panel-head"><h2>Displacement, Velocity and Acceleration</h2><div class="spec"><b>C.1</b></div></div>
+<section id="panel-explore" class="panel" role="tabpanel" aria-labelledby="tab-explore">
+<div class="panel-head"><h2>Explore SHM</h2><div class="spec"><b>C.1</b></div></div>
 <div class="acts"></div>
 </section>
 <section id="panel-phase" class="panel" role="tabpanel" aria-labelledby="tab-phase" hidden>
 <div class="panel-head"><h2>Phase Angle and Radians</h2><div class="spec"><b>C.1</b></div></div>
-<div class="acts"></div>
-</section>
-<section id="panel-springs" class="panel" role="tabpanel" aria-labelledby="tab-springs" hidden>
-<div class="panel-head"><h2>Springs and Pendulums</h2><div class="spec"><b>C.1</b></div></div>
 <div class="acts"></div>
 </section>
 <section id="panel-energy" class="panel" role="tabpanel" aria-labelledby="tab-energy" hidden>
@@ -739,7 +730,7 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const raf=f=>requestAnimationFrame(f);
 
 const STORE_KEY='ib-c1-shm-v4';
-const TAB_IDS=['condition','graphs','phase','springs','energy','calc','pickgraph','ratios','explain'];
+const TAB_IDS=['explore','phase','energy','calc','pickgraph','ratios','explain'];
 let activeTab=TAB_IDS[0];
 const reflowers=[];
 const tickers=[];
@@ -1731,6 +1722,27 @@ window.addEventListener('message',e=>{
 
 /* ================= page builders shared by the Unit 1 workouts ================= */
 // The same, with a query for the framed page (e.g. show=one).
+// One framed animation with numbered steps (Alex, 10 Dec 2026): each step has its own instruction and opening view
+// (query); the frame reloads only when the step's query changes. steps: [{label,query,text,frameTitle}]
+function exploreSteps(panel,title,intro,file,steps){
+  const body=act(panel,'Explore',title,intro);
+  const seg=mk('div','seg ex-steps');seg.setAttribute('role','group');seg.setAttribute('aria-label','Steps');body.appendChild(seg);
+  const say=mk('p','ex-step-text');say.setAttribute('aria-live','polite');body.appendChild(say);
+  const fr=mk('iframe','anim-frame');body.appendChild(fr);
+  const op=mk('p','anim-open');body.appendChild(op);
+  let q=null;
+  const go=i=>{
+    const st=steps[i];
+    $$('button',seg).forEach((b,j)=>{b.classList.toggle('is-on',j===i);b.setAttribute('aria-pressed',j===i);});
+    say.innerHTML='<b>Step '+(i+1)+'.</b> '+FR(st.text);
+    const sq=st.query+LQ;fr.title=st.frameTitle;
+    if(sq!==q){q=sq;fr.src=file+'?embed&'+sq;}
+    op.innerHTML='<a href="'+file+'?'+sq+'">Open the simple harmonic motion animation full screen &rarr;</a>';
+  };
+  steps.forEach((st,i)=>{const b=mk('button','',st.label);b.type='button';b.addEventListener('click',()=>go(i));seg.appendChild(b);});
+  go(0);
+  return body;
+}
 function exploreFrameQ(panel,title,intro,file,query,frameTitle,name){
   const body=act(panel,'Explore',title,intro);
   body.innerHTML='<iframe class="anim-frame" src="'+file+'?embed'+(query?'&'+query:'')+'" title="'+frameTitle+'"></iframe><p class="anim-open"><a href="'+file+(query?'?'+query:'')+'">Open the '+name+' animation full screen &rarr;</a></p>';
@@ -1740,35 +1752,6 @@ function exploreFrameQ(panel,title,intro,file,query,frameTitle,name){
 function pairActs(panel,i,j){
   const as=$$('#panel-'+panel+' .acts > .act');if(!as[i]||!as[j])return;
   const pair=mk('div','act-pair');as[i].parentNode.insertBefore(pair,as[i]);pair.appendChild(as[i]);pair.appendChild(as[j]);
-}
-// One card at a time (Alex, 10 Dec 2026): a tab's Calculate cards shown one at a time, with the total and a dot per card,
-// like the MCQ tabs. Cards not showing get .qc-off (display:none), never hidden, so they still count towards the tab's tick.
-function oneAtATime(panel,noun){
-  const acts=$('#panel-'+panel+' .acts'),cards=$$('#panel-'+panel+' .acts > .act'),n=cards.length;if(n<2)return;
-  const nav=mk('div','qc-nav');acts.insertBefore(nav,cards[0]);
-  const count=mk('p','qc-count');count.setAttribute('aria-live','polite');nav.appendChild(count);
-  const dots=mk('div','qc-dots');dots.setAttribute('role','group');dots.setAttribute('aria-label',noun+'s');nav.appendChild(dots);
-  const prev=mk('button','btn','&larr; Previous');prev.type='button';prev.addEventListener('click',()=>go(cur-1,true));
-  const next=mk('button','btn','Next &rarr;');next.type='button';next.addEventListener('click',()=>go(cur+1,true));
-  nav.appendChild(prev);nav.appendChild(next);
-  let cur=0;
-  const done=i=>{const ins=$$('.calc-num-input',cards[i]);return ins.length>0&&ins.every(x=>x.disabled);};
-  cards.forEach((c,i)=>{const d=mk('button','qc-dot',String(i+1));d.type='button';d.addEventListener('click',()=>go(i,true));dots.appendChild(d);});
-  function update(){
-    count.textContent=noun+' '+(cur+1)+' of '+n;
-    $$('.qc-dot',dots).forEach((d,i)=>{const k=done(i);d.classList.toggle('is-done',k);d.setAttribute('aria-current',i===cur?'step':'false');d.setAttribute('aria-label',noun+' '+(i+1)+(k?', answered':''));});
-    prev.disabled=cur===0;next.disabled=cur===n-1;next.classList.toggle('primary',done(cur)&&cur<n-1);
-  }
-  function go(i,focus){
-    cur=Math.max(0,Math.min(n-1,i));
-    cards.forEach((c,j)=>c.classList.toggle('qc-off',j!==cur));update();
-    if(focus){const c=cards[cur];c.classList.remove('qc-in');void c.offsetWidth;c.classList.add('qc-in');}
-  }
-  acts.addEventListener('click',()=>setTimeout(update,0));
-  acts.addEventListener('keydown',e=>{if(e.key==='Enter')setTimeout(update,0);});
-  go(0,false);
-  // after saved answers are restored: open on the first card not yet answered
-  setTimeout(()=>{const f=cards.findIndex((c,i)=>!done(i));go(f<0?0:f,false);},0);
 }
 // An animation shown in a frame, inside an Explore card (one copy of each animation; see CLAUDE.md).
 function exploreFrame(panel,title,intro,file,frameTitle,name){
@@ -1988,13 +1971,12 @@ const SHMDEF=IB?'the acceleration (or restoring force) is proportional to the di
   :'the resultant force is proportional to the displacement from the equilibrium position, and always acting towards the equilibrium position';
 const FORCE=IB?'restoring force':'resultant force';
 
-/* ================= 1. THE SHM CONDITION (frame ?graph=ax) ================= */
-exploreFrameQ('condition','Acceleration against displacement','Drag the mass down and let it go. The graph plots the acceleration against the displacement as it moves. Watch which way the arrows point on each side of the equilibrium position, then try the <b>Pendulum</b>. Then press <b>Questions</b> in the animation for questions on what it shows.',
-  ANIM,'graph=ax'+LQ,'Simple harmonic motion animation: a mass on a spring with a graph of acceleration against displacement','simple harmonic motion');
-
-/* ================= 2. GRAPHS (frame ?graph=xva) ================= */
-exploreFrameQ('graphs','Displacement, velocity and acceleration','Press <b>Play</b> and watch the three graphs on one time axis. The tangent on each graph shows its gradient, which is the value on the graph below. Pause it to read values, and change <b>Starts at</b> to see each graph shift. Then press <b>Questions</b> in the animation for questions on what it shows.',
-  ANIM,'graph=xva'+LQ,'Simple harmonic motion animation: displacement, velocity and acceleration against time','simple harmonic motion');
+/* ================= 1. EXPLORE SHM: one frame, three steps (Alex, 10 Dec 2026: was three tabs on the same animation) ================= */
+exploreSteps('explore','Explore SHM in three steps','One animation, three things to look at. Work through steps 1 to 3, then press <b>Questions</b> in the animation for questions on what it shows.',ANIM,[
+  {label:'1 The SHM condition',query:'graph=ax',text:'Drag the mass down and let it go. The graph plots the acceleration against the displacement as it moves. Watch which way the arrows point on each side of the equilibrium position, then try the <b>Pendulum</b>.',frameTitle:'Simple harmonic motion animation: a mass on a spring with a graph of acceleration against displacement'},
+  {label:'2 x, v and a against time',query:'graph=xva',text:'Press <b>Play</b> and watch the three graphs on one time axis. The tangent on each graph shows its gradient, which is the value on the graph below. Pause it to read values, and change <b>Starts at</b> to see each graph shift.',frameTitle:'Simple harmonic motion animation: displacement, velocity and acceleration against time'},
+  {label:'3 What sets the period?',query:'graph=xva',text:'Press <b>Play</b> and read the period T. Change the mass, then the spring constant, then the amplitude: which ones change T? Then switch to the <b>Pendulum</b> and change the length, and try the <b>Moon pendulum</b>.',frameTitle:'Simple harmonic motion animation: a mass on a spring or a pendulum, with sliders for the mass, spring constant, length and amplitude and a readout of the period'}
+]);
 
 /* ================= 3. PHASE ANGLE (IB HL only, 6 Dec 2026) =================
    animations/phase-and-radians.html: what a phase difference is (two oscillators on one reference circle, with their graphs) and
@@ -2002,9 +1984,6 @@ exploreFrameQ('graphs','Displacement, velocity and acceleration','Press <b>Play<
 if(IB)exploreFrameQ('phase','Phase difference, degrees and radians','Press <b>Play</b> and watch A and B go round the reference circle a phase angle ϕ apart: B reaches each peak Δt sooner, and ϕ = [[Δt|T]] × 2π. Drag B to change ϕ, then switch <b>Show</b> to Degrees and radians. When you are ready, press <b>Questions</b>: find ϕ from a graph or from where the mass starts, and change between degrees and radians.',
   'animations/phase-and-radians.html','level=ib','Phase angle and radians animation: two oscillators a phase angle apart on one reference circle with their displacement–time graphs, and an angle shown in degrees and radians','phase angle and radians');
 
-/* ================= 4. SPRINGS AND PENDULUMS (frame ?graph=xva; Explore, not the Experiment: Alex, 9 Dec 2026) ================= */
-exploreFrameQ('springs','What sets the period?','Press <b>Play</b> and read the period T. Change the mass, then the spring constant, then the amplitude: which ones change T? Then switch to the <b>Pendulum</b> and change the length, and try the <b>Moon pendulum</b>. Then press <b>Questions</b> in the animation for questions on what it shows.',
-  ANIM,'graph=xva'+LQ,'Simple harmonic motion animation: a mass on a spring or a pendulum, with sliders for the mass, spring constant, length and amplitude and a readout of the period','simple harmonic motion');
 
 /* ================= 5. ENERGY (frame ?graph=et) ================= */
 exploreFrameQ('energy','Energy against time','Press <b>Play</b>. Watch the kinetic and potential energy swap over while the total stays the same. Switch the graph to <b>Energy against x</b> too. Then press <b>Questions</b> in the animation for questions on what it shows.',
@@ -2231,6 +2210,7 @@ const en_q2=rnd=>{
   ];
   // One question per equation, cycling through its kinds with Next question (Alex, 8 Dec 2026: two per card took too much space)
   cards.forEach((c,i)=>calcAct('calc',c[0],(c[1]?c[1]+' ':'')+NP.trim(),Object.assign([calcFix(c[2][0],61+2*i)],{cycle:c[2]})));
+  for(let i=0;i+1<cards.length;i+=2)pairActs('calc',0,1); // a pair leaves the list, so the next two are 0 and 1 again
 }
 
 // Gradients of graphs (moved from under the frames, 6 Dec 2026: Alex, no questions under the animations)
@@ -2249,7 +2229,7 @@ const gr_q2=rnd=>{
     working:wk(['gradient = '+gr.toFixed(2)+' s² kg⁻¹','T = '+T.toFixed(2)+' s','m = ?'],['T² = gradient × m',T.toFixed(2)+'² = '+gr.toFixed(2)+' × m','m = [['+(T*T).toPrecision(3)+'|'+gr.toFixed(2)+']]','m = '+c3(m)+' kg'])};
 };
 calcAct('calc','Gradients of graphs','Give answers to 3 significant figures. Next question gives the other kind.',Object.assign([calcFix(gr_q1,97)],{cycle:[gr_q1,gr_q2]}));
-oneAtATime('calc','Calculation');
+pairActs('calc',0,1);   // pairs it with the odd generated card left over
 
 /* ================= 7. PICK THE GRAPH (MC: graph options) ================= */
 // The best four, one at a time (Alex, 6 Dec 2026): a or F against x, v from x, Eₖ against t and against x (the most-asked graphs).
