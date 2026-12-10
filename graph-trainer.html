@@ -1587,7 +1587,8 @@ function plotStep(o){
 function drawStep(o){
   return {q:o.q,letter:o.letter||'L',open:(box,done,ctx)=>{
     if(o.info)box.appendChild(mk('p','gt-pre',FR(o.info)));
-    const host=mk('div','gt-draw gq-fit');box.appendChild(host);
+    const host=mk('div','gt-draw gq-fit');
+    if(o.side){const sp=mk('div','gt-split');box.appendChild(sp);sp.appendChild(host);sp.appendChild(mk('div','gt-side',FR(o.side)));}else box.appendChild(host);
     const W=watch(host);
     createDrawTasks({host:host,tasks:[Object.assign({q:''},o.task)],kind:o.kind,single:true,W:560,H:o.task.o.H||400,
       onDone:s=>{W.stop();nextBtn(box,()=>done(o.sum,s===1&&!W.bad),ctx.last);}});
@@ -2294,9 +2295,9 @@ function genProcess(d){
   const procCol=T.proc,pq=procCol==='y'?T.plot[2]:T.plot[0],pu=procCol==='y'?T.plot[3]:T.plot[1];
   const blanks=shuffle(S.pts.map((p,i)=>i)).slice(0,d==='e'?2:3).sort((a,b)=>a-b);
   const val=i=>procCol==='y'?S.pts[i].y:S.pts[i].x;
-  const fmt=v=>N(sig(v,3));
+  const fmt=v=>Math.abs(v)>=1000?N(sig(v,3)):(+v).toPrecision(3);   // keep trailing zeros: 1.10, 0.0500 (3 s.f.)
   const tableHTML=(ans)=>'<div class="data-wrap"><table class="data gt-proc"><thead><tr><th>'+T.raw[0]+' / '+T.raw[1]+'</th><th>'+T.raw[2]+' / '+T.raw[3]+'</th><th>'+plab(pq,pu)+'</th></tr></thead><tbody>'+
-    S.rows.map((r,i)=>'<tr><td>'+(T.fx?T.fx(r[0]):N(r[0]))+'</td><td>'+N(r[1])+'</td><td>'+(blanks.indexOf(i)>=0&&!ans?'<input class="calc-num-input gt-cell" data-i="'+i+'" type="text" inputmode="decimal" autocomplete="off" aria-label="'+pq.replace(/<[^>]+>|\[\[|\]\]/g,'')+' for row '+(i+1)+'">':fmt(val(i)))+'</td></tr>').join('')+'</tbody></table></div>';
+    S.rows.map((r,i)=>'<tr><td>'+(T.fx?T.fx(r[0]):N(r[0]))+'</td><td>'+fmt(r[1])+'</td><td>'+(blanks.indexOf(i)>=0&&!ans?'<input class="calc-num-input gt-cell" data-i="'+i+'" type="text" inputmode="decimal" autocomplete="off" aria-label="'+pq.replace(/<[^>]+>|\[\[|\]\]/g,'')+' for row '+(i+1)+'">':fmt(val(i)))+'</td></tr>').join('')+'</tbody></table></div>';
   const how=id==='pend'||id==='spring'?'Square each value of T.':id==='ramp'?'Square each value of v.':id==='boyle'?'Work out [[1|V]] for each volume.':'Take the natural log (ln) of each activity.';
   const fillStep={q:'Process the data: fill in the missing values of '+FR(pq)+', to 3 significant figures.',open:(box,done,ctx)=>{
     box.innerHTML=tableHTML(false);const fb=mk('div','calc-fb');fb.setAttribute('aria-live','polite');box.appendChild(fb);
@@ -2307,18 +2308,19 @@ function genProcess(d){
       c.classList.toggle('is-wrong',!ok);c.classList.toggle('is-correct',ok);if(!ok)bad++;});
       if(!bad){fb.textContent=tries?'Correct.':'Correct, first time.';fb.className='calc-fb good';cells.forEach(c=>c.disabled=true);fin(tries===0&&!ctx.hinted);return;}
       tries++;fb.innerHTML=bad+' not right yet. '+FR(how)+(id==='boyle'?' Write it to 3 s.f., for example 0.0400.':'');fb.className='calc-fb bad';show.on();}
-    // the filled-in table stays up in the stem for the scale, plot and line steps (Alex, 10 Dec 2026): you can't choose a scale without the data
-    function fin(clean){show.off();bb.el.querySelectorAll('.btn').forEach(b=>b.hidden=true);const st=box.closest('.gt-card')&&box.closest('.gt-card').querySelector('.gt-stem');if(st&&!st.querySelector('.gt-proc'))st.insertAdjacentHTML('beforeend',tableHTML(true));nextBtn(box,()=>done(FR(pq)+' column filled in',clean),ctx.last);}
+    function fin(clean){show.off();bb.el.querySelectorAll('.btn').forEach(b=>b.hidden=true);nextBtn(box,()=>done(FR(pq)+' column filled in',clean),ctx.last);}
   }};
   const K=8,M=10,D=procGrid(T,S.pts,K,M);
   const o=axes([0,M*D.sx,D.sx,D.sx/5],[0,K*D.sy,D.sy,D.sy/5],plab(D.x[0],D.x[1]),plab(D.y[0],D.y[1]),{H:400});
   o.snap=[D.sx/10,D.sy/10];o.tol=[D.sx/10+1e-9,D.sy/10+1e-9];
   const Dq=D;
   const sStep=scaleStep(Object.assign({},Dq,{pts:S.pts}),'y',d==='e'?'m':d);
+  // the filled-in table sits beside the graph for the scale and line steps (Alex, 10 Dec 2026): you can't choose a scale without the data; the plot step has its own table
+  const full=tableHTML(true);if(d==='h')sStep.o.side=full+(sStep.o.side||'');else sStep.o.pre=full+(sStep.o.pre||'');
   const fit=lsq(S.pts);
   const steps=[fillStep,sStep,
     plotStep({q:'Plot the points: click the grid, or use the arrow keys and Enter. Put a cross halfway between small squares where you need to.',points:S.pts,graph:o}),
-    drawStep({q:'Draw the line of best fit with the ruler.',letter:'L',kind:BESTFIT,task:{o:o,pts:S.pts,fit:fit,tolFit:Math.max(1.5*o.minor[1],0.04*D.ymax),aria:'Your plotted points with a ruler'},sum:'Line of best fit drawn'})];
+    drawStep({q:'Draw the line of best fit with the ruler.',letter:'L',kind:BESTFIT,side:full,task:{o:o,pts:S.pts,fit:fit,tolFit:Math.max(1.5*o.minor[1],0.04*D.ymax),aria:'Your plotted points with a ruler'},sum:'Line of best fit drawn'})];
   const lin=LIN.find(i=>i.id===id);
   return {stem:'<p>'+FR(lin?'Plot <b>'+lin.pair+'</b> to test '+lin.eq+'.':'')+hlTag(lin||{crs:''})+'</p>',steps:steps,
     end:()=>'<p class="gt-end">The points lie close to a straight line'+(lin&&lin.icpt==='0'?' through the origin':'')+', which supports '+FR(lin?lin.eq:'the relationship')+'. Its gradient gives '+T.ask+': try the Gradient and Intercept tab.</p>'};
