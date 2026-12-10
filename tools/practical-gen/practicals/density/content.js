@@ -406,6 +406,7 @@ const RB=[['A',2.0,2.0,2.0,8.0,11.0],['B',4.0,2.0,2.0,16.0,22.5],['C',4.0,3.0,2.
 }
 
 /* ================= 5. GRAPHS ================= */
+window.GRAPH_ROWS=true; // each graph's Calculate card beside its questions (tail.js)
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
 const GM={xMin:0,xMax:40,yMin:0,yMax:160,xTicks:[0,5,10,15,20,25,30,35,40],yTicks:[0,20,40,60,80,100,120,140,160],xLabel:'volume (cm³)',yLabel:'mass (g)',W:560,H:340};
 function massGraph(){

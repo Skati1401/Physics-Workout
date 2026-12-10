@@ -278,6 +278,7 @@ function riseGraph(){
   return lineGraph(Object.assign({label:'Rise in temperature against energy supplied for samples A, B and C',segments:[{pts:[[0,0],[18,40]]},{pts:[[0,0],[36,40]],cls:'g-line-b'},{pts:[[0,0],[48,48/42*10]],cls:'g-line-c'}],
     extra:lab(g0,'A',18,40)+lab(g0,'B',36,40)+lab(g0,'C',46,48/42*10+3.2)},GT)).svg;
 }
+window.GRAPH_ROWS=true; // each graph's Calculate card beside its questions (tail.js)
 {
   const body=act('graphs','Calculate','Read the graph','Three 1.0 kg samples (water, aluminium and iron) are heated in turn. The graph shows each sample’s rise in temperature against the energy supplied. Read your answers off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);
@@ -290,7 +291,7 @@ function riseGraph(){
 }
 {
   const body=act('graphs','Multiple choice','Which line is water?','');
-  createPredict({host:body,q:'Look at the graph above. Which line is the water?',options:[
+  createPredict({host:body,q:'Look at the graph. Which line is the water?',options:[
     {text:'C: it needs the most energy for each 1 °C',correct:true},
     {text:'A: it has the steepest line on the graph',why:'The steepest line has the biggest rise for each kilojoule, so it needs the least energy: that is the iron.'},
     {text:'B: its line is between the other two lines',why:'B needs 0.9 kJ for each 1 °C: that is the aluminium.'},

@@ -260,6 +260,7 @@ function waxGraph(){
     next:' The ice line rises at 5 °C per minute. Water needs twice the energy for each 1 °C, so it rises at half that rate, 2.5 °C per minute, and takes 8 minutes to warm by 20 °C. In an exam sketch, the marks are for: the start and end temperatures marked on the axis; one flat section at 0 °C; and the ice section steeper than the water section.',
     graph:{xMin:0,xMax:20,yMin:-10,yMax:25,xTicks:[0,2,4,6,8,10,12,14,16,18,20],yTicks:[-10,-5,0,5,10,15,20,25],minor:[1,5],snap:[1,5],xLabel:'time (min)',yLabel:'temperature (°C)',W:560,H:340}});
 }
+window.GRAPH_ROWS=true; // each graph's Calculate card beside its questions (tail.js)
 {
   const body=act('graphs','Calculate','Read the graph','Tanvi heats a solid wax gently and records its temperature. Read your answers off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);
@@ -272,7 +273,7 @@ function waxGraph(){
 }
 {
   const body=act('graphs','Multiple choice','Which part?','');
-  createPredict({host:body,q:'Look at the graph above. In which part are the wax particles sliding past each other and moving faster and faster?',options:[
+  createPredict({host:body,q:'Look at Tanvi’s graph. In which part are the wax particles sliding past each other and moving faster and faster?',options:[
     {text:'Part C: the wax is a liquid and getting hotter',correct:true},
     {text:'Part A: the temperature is rising there too',why:'In part A the wax is still solid, so its particles vibrate about fixed positions; they do not slide past each other.'},
     {text:'Part B: the wax is turning into a liquid',why:'In part B the bonds between the particles are breaking, but their kinetic energy is constant, so they are not getting faster.'},

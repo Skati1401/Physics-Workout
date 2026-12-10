@@ -207,7 +207,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- /pw-display -->
-</head><body>
+</head><body class="c-ial">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -443,6 +443,9 @@ details>div{margin-top:6px;padding:8px 10px;background:var(--panel-2);border-rad
 @media (max-width:720px){.sim.sim-small{grid-template-columns:minmax(0,1fr)}}
 .act-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start;margin-bottom:18px}
 .act-pair>.act{margin-bottom:0}
+.act-pair.act-trio{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.res-split{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start}.res-split>.table-scroll{flex:0 1 auto;max-width:100%;margin:0}.res-side{flex:1 1 420px;min-width:min(100%,420px)}.res-side .calc-inputs{grid-template-columns:minmax(0,1fr)}
+.c-igcse .pred-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:8px 12px}
 /* a slider explore inside a pair: picture above its controls */
 .act-pair .sim,.act-pair .sim.sim-small{grid-template-columns:minmax(0,1fr)}
 .act-pair .sim .sim-view{max-width:var(--simw,340px);justify-self:center;width:100%}
@@ -508,6 +511,13 @@ table.units.res-tbl{min-width:0}
 .graph-split{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:16px 22px;align-items:start}
 @media (max-width:900px){.graph-split{grid-template-columns:minmax(0,1fr)}}
 .graph-side .calc-inputs{grid-template-columns:minmax(0,1fr)}
+/* a graph's Calculate card beside its questions, the Calculate questions under the graph (window.GRAPH_ROWS, tail.js) */
+.graph-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.graph-row>.act,.graph-row-side>.act{margin-bottom:0}
+.graph-row-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+.graph-row .graph-split{grid-template-columns:minmax(0,1fr)}
+.graph-row .graph-box{justify-self:center;width:100%}
+@media (max-width:900px){.graph-row{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:861px){.match-grid{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}}
 .res-tbl td,.res-tbl th{text-align:center}
 .cp-link{font:500 12.5px var(--f-mono);color:var(--ink-soft);margin:0}
@@ -2047,6 +2057,43 @@ function pairPredicts(){
       const pair=mk('div','act-pair');list.insertBefore(pair,a);pair.appendChild(a);pair.appendChild(b);
     });
   });
+  // IGCSE pages (Alex, 10 Dec 2026): use the width on laptops. A Multiple choice card left over after a pair
+  // joins it (three in a row); one left after a short one-question Calculate card pairs with it.
+  // Any card still on its own lays its options out two to a row (CSS, .c-igcse .pred-opts).
+  if(!document.body.classList.contains('c-igcse'))return;
+  // A results table with Calculate questions under it: the questions move beside the table (below it if the table is wide).
+  $$('.act .table-scroll').forEach(t=>{
+    const q=t.nextElementSibling;if(!q||!q.classList.contains('calc-inputs'))return;
+    const sp=mk('div','res-split'),side=mk('div','res-side');t.parentNode.insertBefore(sp,t);sp.appendChild(t);
+    let n=q;while(n){const nx=n.nextElementSibling;side.appendChild(n);n=nx;}sp.appendChild(side);
+  });
+  const small=a=>a&&a.classList.contains('act')&&(($('.kind',a)||{}).textContent)==='Calculate'&&$$('.calc-input-row',a).length===1&&!a.querySelector('table,svg,iframe');
+  $$('.acts').forEach(list=>{
+    Array.from(list.children).forEach(a=>{
+      if(!isPred(a)||a.parentNode!==list)return;
+      const p=a.previousElementSibling;
+      if(p&&p.classList.contains('act-pair')&&!p.classList.contains('act-trio')&&Array.from(p.children).every(isPred)){p.appendChild(a);p.classList.add('act-trio');}
+      else if(small(p)){const pair=mk('div','act-pair');list.insertBefore(pair,p);pair.appendChild(p);pair.appendChild(a);}
+    });
+  });
+  // Pages that set window.GRAPH_ROWS (Alex, 10 Dec 2026): a Calculate card with a graph sits beside the
+  // multiple-choice cards after it (stacked in the right column), or beside the next graph Calculate card,
+  // with its questions under the graph.
+  if(window.GRAPH_ROWS){
+    const graphCalc=a=>a&&a.classList.contains('act')&&(($('.kind',a)||{}).textContent)==='Calculate'&&a.querySelector('.graph-split');
+    const predGroup=n=>n&&(isPred(n)||n.classList.contains('act-pair')&&Array.from(n.children).every(isPred));
+    $$('.acts').forEach(list=>{
+      Array.from(list.children).forEach(a=>{
+        if(!graphCalc(a)||a.parentNode!==list)return;
+        const n=a.nextElementSibling;if(!graphCalc(n)&&!predGroup(n))return;
+        const row=mk('div','graph-row');list.insertBefore(row,a);row.appendChild(a);
+        if(graphCalc(n)){row.appendChild(n);return;}
+        const col=mk('div','graph-row-side');row.appendChild(col);
+        (isPred(n)?[n]:Array.from(n.children)).forEach(c=>col.appendChild(c));
+        if(!isPred(n))n.remove();
+      });
+    });
+  }
 }
 // Each line of a working readout becomes left | = | right, so the = signs sit under each other.
 function alignEquals(el){

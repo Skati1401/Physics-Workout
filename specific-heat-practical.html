@@ -511,6 +511,13 @@ table.units.res-tbl{min-width:0}
 .graph-split{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:16px 22px;align-items:start}
 @media (max-width:900px){.graph-split{grid-template-columns:minmax(0,1fr)}}
 .graph-side .calc-inputs{grid-template-columns:minmax(0,1fr)}
+/* a graph's Calculate card beside its questions, the Calculate questions under the graph (window.GRAPH_ROWS, tail.js) */
+.graph-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.graph-row>.act,.graph-row-side>.act{margin-bottom:0}
+.graph-row-side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+.graph-row .graph-split{grid-template-columns:minmax(0,1fr)}
+.graph-row .graph-box{justify-self:center;width:100%}
+@media (max-width:900px){.graph-row{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:861px){.match-grid{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}}
 .res-tbl td,.res-tbl th{text-align:center}
 .cp-link{font:500 12.5px var(--f-mono);color:var(--ink-soft);margin:0}
@@ -1991,6 +1998,7 @@ function riseGraph(){
   return lineGraph(Object.assign({label:'Rise in temperature against energy supplied for samples A, B and C',segments:[{pts:[[0,0],[18,40]]},{pts:[[0,0],[36,40]],cls:'g-line-b'},{pts:[[0,0],[48,48/42*10]],cls:'g-line-c'}],
     extra:lab(g0,'A',18,40)+lab(g0,'B',36,40)+lab(g0,'C',46,48/42*10+3.2)},GT)).svg;
 }
+window.GRAPH_ROWS=true; // each graph's Calculate card beside its questions (tail.js)
 {
   const body=act('graphs','Calculate','Read the graph','Three 1.0 kg samples (water, aluminium and iron) are heated in turn. The graph shows each sample’s rise in temperature against the energy supplied. Read your answers off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);
@@ -2003,7 +2011,7 @@ function riseGraph(){
 }
 {
   const body=act('graphs','Multiple choice','Which line is water?','');
-  createPredict({host:body,q:'Look at the graph above. Which line is the water?',options:[
+  createPredict({host:body,q:'Look at the graph. Which line is the water?',options:[
     {text:'C: it needs the most energy for each 1 °C',correct:true},
     {text:'A: it has the steepest line on the graph',why:'The steepest line has the biggest rise for each kilojoule, so it needs the least energy: that is the iron.'},
     {text:'B: its line is between the other two lines',why:'B needs 0.9 kJ for each 1 °C: that is the aluminium.'},
@@ -2098,6 +2106,24 @@ function pairPredicts(){
       else if(small(p)){const pair=mk('div','act-pair');list.insertBefore(pair,p);pair.appendChild(p);pair.appendChild(a);}
     });
   });
+  // Pages that set window.GRAPH_ROWS (Alex, 10 Dec 2026): a Calculate card with a graph sits beside the
+  // multiple-choice cards after it (stacked in the right column), or beside the next graph Calculate card,
+  // with its questions under the graph.
+  if(window.GRAPH_ROWS){
+    const graphCalc=a=>a&&a.classList.contains('act')&&(($('.kind',a)||{}).textContent)==='Calculate'&&a.querySelector('.graph-split');
+    const predGroup=n=>n&&(isPred(n)||n.classList.contains('act-pair')&&Array.from(n.children).every(isPred));
+    $$('.acts').forEach(list=>{
+      Array.from(list.children).forEach(a=>{
+        if(!graphCalc(a)||a.parentNode!==list)return;
+        const n=a.nextElementSibling;if(!graphCalc(n)&&!predGroup(n))return;
+        const row=mk('div','graph-row');list.insertBefore(row,a);row.appendChild(a);
+        if(graphCalc(n)){row.appendChild(n);return;}
+        const col=mk('div','graph-row-side');row.appendChild(col);
+        (isPred(n)?[n]:Array.from(n.children)).forEach(c=>col.appendChild(c));
+        if(!isPred(n))n.remove();
+      });
+    });
+  }
 }
 // Each line of a working readout becomes left | = | right, so the = signs sit under each other.
 function alignEquals(el){
