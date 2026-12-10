@@ -63,6 +63,7 @@ def build(slug):
                     print('warning: core title not found as a literal in content.js: %s: %s' % (k, t))
 
     head = read(T, 'head.html').replace('{{TITLE}}', cfg['title'])
+    head = head.replace('</head><body>', '</head><body class="c-%s">' % cfg.get('course', 'igcse'), 1)
     head = head.replace('{{DESCRIPTION}}', ('\n<meta name="description" content="%s">' % html.escape(cfg['description'], quote=True)) if cfg.get('description') else '')
     head = head.replace('{{NOINDEX}}', '<meta name="robots" content="noindex">' if cfg.get('draft') else '')
 

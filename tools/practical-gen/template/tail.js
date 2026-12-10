@@ -41,6 +41,25 @@ function pairPredicts(){
       const pair=mk('div','act-pair');list.insertBefore(pair,a);pair.appendChild(a);pair.appendChild(b);
     });
   });
+  // IGCSE pages (Alex, 10 Dec 2026): use the width on laptops. A Multiple choice card left over after a pair
+  // joins it (three in a row); one left after a short one-question Calculate card pairs with it.
+  // Any card still on its own lays its options out two to a row (CSS, .c-igcse .pred-opts).
+  if(!document.body.classList.contains('c-igcse'))return;
+  // A results table with Calculate questions under it: the questions move beside the table (below it if the table is wide).
+  $$('.act .table-scroll').forEach(t=>{
+    const q=t.nextElementSibling;if(!q||!q.classList.contains('calc-inputs'))return;
+    const sp=mk('div','res-split'),side=mk('div','res-side');t.parentNode.insertBefore(sp,t);sp.appendChild(t);
+    let n=q;while(n){const nx=n.nextElementSibling;side.appendChild(n);n=nx;}sp.appendChild(side);
+  });
+  const small=a=>a&&a.classList.contains('act')&&(($('.kind',a)||{}).textContent)==='Calculate'&&$$('.calc-input-row',a).length===1&&!a.querySelector('table,svg,iframe');
+  $$('.acts').forEach(list=>{
+    Array.from(list.children).forEach(a=>{
+      if(!isPred(a)||a.parentNode!==list)return;
+      const p=a.previousElementSibling;
+      if(p&&p.classList.contains('act-pair')&&!p.classList.contains('act-trio')&&Array.from(p.children).every(isPred)){p.appendChild(a);p.classList.add('act-trio');}
+      else if(small(p)){const pair=mk('div','act-pair');list.insertBefore(pair,p);pair.appendChild(p);pair.appendChild(a);}
+    });
+  });
 }
 // Each line of a working readout becomes left | = | right, so the = signs sit under each other.
 function alignEquals(el){

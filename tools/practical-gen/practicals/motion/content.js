@@ -327,9 +327,8 @@ function rmTable(){
 }
 {
   const body=act('results','Calculate','Complete Freya’s results','Freya timed her toy car three times to each mark with a stopwatch, on a ramp 20 cm high.');
-  const split=mk('div','res-split');body.appendChild(split);split.appendChild(rmTable());
-  const side=mk('div','res-side');split.appendChild(side);
-  createCalc({host:side,questions:[
+  body.appendChild(rmTable());
+  createCalc({host:body,questions:[
     {q:'Work out the mean time for 1.20 m.',unit:'s',answer:1.76,working:'mean = [[1.78 + 1.73 + 1.77|3]]<br>mean = [[5.28|3]]<br>mean = 1.76 s'},
     {q:'What is the car’s average speed over the whole 1.20 m?',unit:'m/s',answer:0.68,working:'average speed = [[distance|time]]<br>average speed = [[1.20|1.76]]<br>average speed = 0.68 m/s'},
     {q:'The car sped up steadily from rest, so its final speed was twice its average speed. What was its acceleration?',unit:'m/s²',answer:0.775,working:'final speed = 2 × 0.682<br>final speed = 1.364 m/s<br>a = [[v − u|t]]<br>a = [[1.364 − 0|1.76]]<br>a = 0.775 m/s²'}
@@ -364,8 +363,6 @@ function rmTable(){
     {text:'None: stopwatch times always spread by this much',why:'Reaction time spreads the times by a few hundredths of a second, not by 0.35 s.'}
   ],explain:'Runs 1 and 2 agree to within 0.02 s, but run 3 is 0.35 s longer: perhaps the car rubbed the side of the ramp, or she stopped the stopwatch late. Time it again, and leave it out of the mean.'});
 }
-// On wide screens the three Multiple choice cards sit in one row (pairPredicts has paired the first two by now).
-setTimeout(()=>{const pr=$('#panel-results .act-pair');const a=pr&&pr.nextElementSibling;if(a&&a.classList.contains('act')){pr.appendChild(a);pr.classList.add('act-trio');}},0);
 
 /* ================= 5. GRAPHS ================= */
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
