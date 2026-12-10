@@ -900,17 +900,17 @@ function expKey(x, y, upLabel, downLabel){
   var MYST=[0.70,0.85,1.10,1.25,1.60,1.90];
   // ---- measure mode (?show=measure): the "Do Experiment" tab of the CP2 practical page frames this page with ?embed&show=measure.
   // The student chooses a ball, reads its diameter on a micrometer close-up, reads where the three bands are on close-ups of the rule,
-  // and times the ball with the stopwatch button (start at A, lap at B, stop at C). A press within MEAS_WIN seconds of the ball passing
-  // a band counts as on the band, so the readings are fixed: nothing is read, recorded or worked out for the student (no table, graph,
-  // reading boxes or working). Glycerol at 20 °C. The practical page's content.js (tools/practical-gen/practicals/viscosity/, not built
-  // yet) must check against these same numbers: MEAS_D, MEAS_BAND, MEAS_LAP and MEAS_T must match VS_D, VS_BAND, VS_LAP and VS_T.
+  // and presses Drop the ball. The stopwatch starts by itself as the ball passes A, takes a lap time at B and stops at C (Alex, 10 Dec 2026:
+  // timing by hand belongs to Watch Experiment; here the student reads the instruments, as on CP15), so the readings are fixed: nothing
+  // is recorded or worked out for the student (no table, graph, reading boxes or working). Glycerol at 20 °C. The practical page's
+  // content.js (tools/practical-gen/practicals/viscosity/) must check against these same numbers: MEAS_D, MEAS_BAND, MEAS_LAP and MEAS_T must match VS_D, VS_BAND, VS_LAP and VS_T.
   // They are also listed in tools/CORE-PRACTICALS.md, "Measure modes".
-  var MEAS=/[?&]show=measure\b/.test(location.search), MEAS_WIN=0.25;
+  var MEAS=/[?&]show=measure\b/.test(location.search);
   var MEAS_D=[3.16,4.24,5.30,6.16,6.92];                                   // micrometer, mm: the diameter of balls 1 to 5
   var MEAS_BAND=[7.6,18.6,29.6];                                           // bands A, B, C on the rule, cm below the surface
   var MEAS_LAP=[[4.35,4.39,4.36],[2.46,2.41,2.44],[1.54,1.57,1.55],[1.16,1.13,1.15],[0.93,0.89,0.91]];   // stopwatch lap at B (A to B), s: drops 1, 2, 3 of each ball
   var MEAS_T=[[8.68,8.75,8.73],[4.90,4.84,4.87],[3.07,3.12,3.11],[2.31,2.26,2.30],[1.85,1.79,1.82]];     // stopwatch at C (A to C), s
-  var M={ball:0, n:[0,0,0,0,0], k:0, miss:-1, hint:''};                    // n: timings taken with each ball; k: which of the three this drop is
+  var M={ball:0, n:[0,0,0,0,0], k:0};                    // n: timings taken with each ball; k: which of the three this drop is
   if(MEAS){ BANDS=MEAS_BAND.map(function(c){ return c/100; }); TIMED=BANDS[2]-BANDS[0]; }
   function bandT(p,k){ return BANDS[k]/p.vt+p.tau; }                       // when the ball passes band k (it is at terminal velocity long before band A)
   var svg=$('#vs-svg'), playBtn=$('#vs-play'), swBtn=$('#vs-sw'), slowBtn=$('#vs-slow'), expBtn=$('#vs-exp'), newBtn=$('#vs-new'), rIn=$('#vs-r');
@@ -1104,37 +1104,24 @@ function expKey(x, y, upLabel, downLabel){
     return g+'</g>';
   }
   function drawMeas(){
-    var p=par(), s=X.falling||X.done ? sAt(p,t) : 0, g='', T=MEAS_T[M.ball][M.k], lap=MEAS_LAP[M.ball][M.k], tA=bandT(p,0), tC=bandT(p,2), main, void_=M.miss>=0;
-    if(X.sw===0 || (X.done && void_)) main='0.00';
+    var p=par(), s=X.falling||X.done ? sAt(p,t) : 0, g='', T=MEAS_T[M.ball][M.k], lap=MEAS_LAP[M.ball][M.k], tA=bandT(p,0), tC=bandT(p,2), main;
+    if(X.sw===0) main='0.00';
     else if(X.sw===3) main=T.toFixed(2);
     else main=Math.max(0,Math.min(T,(t-tA)*T/(tC-tA))).toFixed(2);   // it runs at the rate that brings it to this drop's reading at band C
     g+=cylinder(s)+txt(FX,22,'Stopwatch',{a:'middle',fs:13,c:'var(--ink)'})+stopwatch(FX-62,40,main+' s',1.6);
     g+=txt(FX,134,'Lap time (at band B)',{a:'middle',fs:12.5,c:'var(--ink)'})+rect(FX-50,142,100,32,'var(--panel)',' rx="5" stroke="var(--case)" stroke-width="2"')+
-      txt(FX,164,X.sw>=2 && !void_ ? lap.toFixed(2)+' s' : '– –',{a:'middle',fs:17,w:600,c:'var(--ink)'});
+      txt(FX,164,X.sw>=2 ? lap.toFixed(2)+' s' : '– –',{a:'middle',fs:17,w:600,c:'var(--ink)'});
     g+=TALL ? ruleCloses(16,360,398)+micClose(16,536,398) : ruleCloses(410,0,400)+micClose(430,196,360);
     live.innerHTML=g; if(picksHtml!==''){ picksG.innerHTML=''; picksHtml=''; }
   }
   function measNote(){
     var note, B=function(k){ return 'band <b>'+BNAME[k]+'</b>'; };
-    if(X.falling){
-      if(M.miss>=0) note='The ball passed '+B(M.miss)+' before the stopwatch button was pressed, so this drop gives no reading.';
-      else if(X.sw===3) note='Stopped. The ball falls to the bottom.';
-      else note=(M.hint ? 'Too early: the ball has not reached '+B(X.sw)+' yet. ' : '')+(X.sw===0 ? 'The ball is falling. Press <b>Start</b> as it passes '+B(0)+'.' : X.sw===1 ? 'Timing. Press <b>Lap</b> as it passes '+B(1)+'.' : 'Press <b>Stop</b> as it passes '+B(2)+'.');
-    }
-    else if(X.done && M.miss>=0) note='No reading: the ball passed '+B(M.miss)+' before the stopwatch button was pressed. Press <b>Drop the ball</b> and time it again.';
-    else if(X.done && X.sw===3) note='Write down the lap time (A to B) and the time on the stopwatch (A to C), each to 0.01 s. That was drop '+(M.k+1)+' of ball '+(M.ball+1)+'. Time each ball three times, then choose another ball.';
-    else note='Read the diameter of the ball on the <b>micrometer</b> close-up, to 0.01 mm, and where each band is on the <b>rule</b> close-ups, to the nearest millimetre. Then press <b>Drop the ball</b> and time it with the stopwatch button: start at A, lap at B, stop at C. A press within '+MEAS_WIN.toFixed(2)+' s of the ball passing a band counts as on the band. Time each ball three times.';
+    if(X.falling) note = X.sw===0 ? 'The ball is falling. The stopwatch starts as it passes '+B(0)+'.' : X.sw===1 ? 'Timing. The stopwatch takes a lap time as the ball passes '+B(1)+'.' : X.sw===2 ? 'The stopwatch stops as the ball passes '+B(2)+'.' : 'Stopped. The ball falls to the bottom.';
+    else if(X.done) note='Write down the lap time (A to B) and the time on the stopwatch (A to C), each to 0.01 s. That was drop '+(M.k+1)+' of ball '+(M.ball+1)+'. Drop each ball three times, then choose another ball.';
+    else note='Read the diameter of the ball on the <b>micrometer</b> close-up, to 0.01 mm, and where each band is on the <b>rule</b> close-ups, to the nearest millimetre. Then press <b>Drop the ball</b>: the stopwatch starts at A, takes a lap time at B and stops at C. Drop each ball three times.';
     if(note!==lastNote){ $('#vs-note').innerHTML=note; lastNote=note; }
     playBtn.innerHTML='&#9654; Drop the ball'; playBtn.disabled=X.falling;
-    swBtn.textContent = X.sw===0 ? 'Start (ball at A)' : X.sw===1 ? 'Lap (ball at B)' : X.sw===2 ? 'Stop (ball at C)' : 'Stopped'; swBtn.disabled=!X.falling || X.sw===3 || M.miss>=0;
     Array.prototype.forEach.call($('#vs-ball').children, function(b){ b.disabled=X.falling; });
-  }
-  function measPress(){
-    if(!X.falling || X.sw===3 || M.miss>=0) return;
-    var tb=bandT(par(),X.sw);
-    if(t<tb-MEAS_WIN){ M.hint='early'; lastNote=''; draw(); return; }
-    if(t>tb+MEAS_WIN){ M.miss=X.sw; M.hint=''; lastNote=''; draw(); return; }
-    M.hint=''; X.sw++; lastNote=''; draw();
   }
 
   // ---- Predict: the directions of the three forces and of the resultant, picked on the diagram
@@ -1242,8 +1229,8 @@ function expKey(x, y, upLabel, downLabel){
     if(predict()){
       if(Q.phase==='run'){ Q.u=Math.min(1, Q.u+real/3.2*(slowOn()?0.3:1)); if(Q.u>=1){ Q.phase='done'; running=false; mark(); } }
     } else if(exp()){
-      if(X.falling){ t+=real*(MEAS && (X.sw===3 || M.miss>=0) ? 6 : 1);   // measure mode: once it is timed (or missed) the ball finishes its fall quickly
-        if(MEAS && M.miss<0 && X.sw<3 && t>bandT(p,X.sw)+MEAS_WIN){ M.miss=X.sw; M.hint=''; lastNote=''; }
+      if(X.falling){ t+=real*(MEAS && X.sw===3 ? 6 : MEAS && X.sw===0 ? 3 : 1);   // measure mode: quicker before A and after C, real time while the stopwatch runs
+        if(MEAS && X.sw<3 && t>=bandT(p,X.sw)){ X.sw++; lastNote=''; }   // the stopwatch starts at A, laps at B and stops at C by itself
         if(sAt(p,t)>=DEPTH){ landed(); } }
     } else if(running){
       var dt=real*(slowOn()?0.3:1), tm=tMaxMs(p)/1000;
@@ -1261,16 +1248,15 @@ function expKey(x, y, upLabel, downLabel){
 
   // ---- Experiment: dropping and timing
   function swReset(){ X.sw=0; X.tA=X.tB=X.tC=0; X.falling=false; X.done=false; X.msg=''; t=0; }
-  function drop(){ swReset(); if(MEAS){ M.k=M.n[M.ball]%3; M.miss=-1; M.hint=''; } X.falling=true; lastNote=''; loop(); swBtn.focus(); }
+  function drop(){ swReset(); if(MEAS) M.k=M.n[M.ball]%3; X.falling=true; lastNote=''; loop(); if(!MEAS) swBtn.focus(); }
   function swPress(){
-    if(MEAS){ measPress(); return; }
     if(!X.falling || X.sw===3) return;
     if(X.sw===0){ X.tA=t; X.sw=1; } else if(X.sw===1){ X.tB=t; X.sw=2; } else { X.tC=t; X.sw=3; }
     lastNote=''; draw();
   }
   function landed(){
     X.falling=false; X.done=true; t=par().tau*8+ (DEPTH/par().vt);   // it rests on the bottom
-    if(MEAS){ if(X.sw===3 && M.miss<0) M.n[M.ball]++; lastNote=''; return; }   // the fixed readings; nothing is stored
+    if(MEAS){ M.n[M.ball]++; lastNote=''; return; }   // the fixed readings; nothing is stored
     if(X.sw===3){
       var tac=X.tC-X.tA, tab=X.tB-X.tA, tbc=X.tC-X.tB, q={r:+rIn.value, tab:tab, tbc:tbc, tac:tac, v:TIMED/tac*100};
       X.rd.push(q);
@@ -1323,10 +1309,10 @@ function expKey(x, y, upLabel, downLabel){
   if(MEAS){
     liqSeg.pick('gly'); tempSeg.pick('20'); expBtn.setAttribute('aria-pressed','true'); setExp();
     rIn.min='1'; rIn.max='4'; rIn.step='0.01'; rIn.value=String(MEAS_D[0]/2);
-    ['.toprow','#vs-liq','#vs-temp','#vs-jlab','#vs-jump','#vs-slow','#vs-exp','#vs-undo','#vs-clear','#vs-new','#vs-reset','.to-q','#vs-sliders','#vs-stats','#vs-tablewrap','#vs-working'].forEach(function(q){ var e=$(q); if(e) e.classList.add('meas-off'); });
+    ['.toprow','#vs-liq','#vs-temp','#vs-jlab','#vs-jump','#vs-slow','#vs-exp','#vs-undo','#vs-clear','#vs-new','#vs-reset','#vs-sw','.to-q','#vs-sliders','#vs-stats','#vs-tablewrap','#vs-working'].forEach(function(q){ var e=$(q); if(e) e.classList.add('meas-off'); });
     Array.prototype.forEach.call($('#vs-grid').querySelectorAll('.rowlab'), function(e){ if(e.id!=='vs-blab'){ e.classList.add('meas-off'); e.hidden=true; } });
     $('#vs-liq').hidden=$('#vs-temp').hidden=true; $('#vs-blab').hidden=$('#vs-ball').hidden=false;
-    segGroup($('#vs-ball'), function(v){ if(X.falling) return; M.ball=+v; M.k=M.n[M.ball]%3; M.miss=-1; M.hint=''; rIn.value=String(MEAS_D[M.ball]/2); swReset(); lastNote=''; draw(); });
+    segGroup($('#vs-ball'), function(v){ if(X.falling) return; M.ball=+v; M.k=M.n[M.ball]%3; rIn.value=String(MEAS_D[M.ball]/2); swReset(); lastNote=''; draw(); });
     svg.setAttribute('aria-label','A steel ball falls through glycerol in a tall measuring cylinder with three rubber bands round it, beside a rule. Beside it are a stopwatch, close-ups of the rule at each band and a close-up of a micrometer on the ball, for you to read');
     document.documentElement.classList.add('measure');
     draw();

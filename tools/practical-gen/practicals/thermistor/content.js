@@ -215,14 +215,12 @@ frameAct('divider','animations/thermistor.html','measure&part=pd','Thermistor po
   ]});
 }
 /* ================= CALCULATE ================= */
-{
-  const body=act('calculate','Calculate','Using the calibration','The thermistor is 6.25 kΩ at 20 °C and 2.67 kΩ at 40 °C (read off its calibration curve). It is in series with a 4.0 kΩ resistor across a 6.0 V supply.');
-  createCalc({host:body,questions:[
-    {q:'What is the voltage across the thermistor at 20 °C?',unit:'V',answer:3.66,working:'R<sub>T</sub> = 6.25 kΩ<br>R = 4.0 kΩ<br>V = 6.0 V<br>V<sub>out</sub> = ?||V<sub>out</sub> = [[R<sub>T</sub>|R<sub>T</sub> + R]] × V<br>V<sub>out</sub> = [[6.25|6.25 + 4.0]] × 6.0<br>V<sub>out</sub> = [[6.25|10.25]] × 6.0<br>V<sub>out</sub> = 3.66 V'},
-    {q:'What is the voltage across the 4.0 kΩ resistor at 40 °C?',unit:'V',answer:3.60,working:'R<sub>T</sub> = 2.67 kΩ<br>R = 4.0 kΩ<br>V = 6.0 V<br>V<sub>R</sub> = ?||V<sub>R</sub> = [[R|R<sub>T</sub> + R]] × V<br>V<sub>R</sub> = [[4.0|2.67 + 4.0]] × 6.0<br>V<sub>R</sub> = [[4.0|6.67]] × 6.0<br>V<sub>R</sub> = 3.60 V'},
-    {q:'In the divider, R = 2.70 kΩ. The voltmeters read 4.10 V across R and 1.88 V across the thermistor. Find R<sub>T</sub>.',unit:'kΩ',answer:1.24,working:'[[R<sub>T</sub>|R]] = [[V<sub>T</sub>|V<sub>R</sub>]]<br>[[R<sub>T</sub>|2.70]] = [[1.88|4.10]]<br>R<sub>T</sub> = [[1.88 × 2.70|4.10]]<br>R<sub>T</sub> = 1.24 kΩ'}
-  ]});
-}
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'Voltage across the thermistor',intro:'The thermistor is 6.25 kΩ at 20 °C and 2.67 kΩ at 40 °C (read off its calibration curve). It is in series with a 4.0 kΩ resistor across a 6.0 V supply.',hints:['V<sub>out</sub> = [[R<sub>T</sub>|R<sub>T</sub> + R]] × V, with R<sub>T</sub> at 20 °C.','The kΩ cancel, so the resistances can stay in kΩ.'],q:{q:'What is the voltage across the thermistor at 20 °C?',unit:'V',answer:3.66,working:'R<sub>T</sub> = 6.25 kΩ<br>R = 4.0 kΩ<br>V = 6.0 V<br>V<sub>out</sub> = ?||V<sub>out</sub> = [[R<sub>T</sub>|R<sub>T</sub> + R]] × V<br>V<sub>out</sub> = [[6.25|6.25 + 4.0]] × 6.0<br>V<sub>out</sub> = [[6.25|10.25]] × 6.0<br>V<sub>out</sub> = 3.66 V'}},
+  {title:'Voltage across the resistor',intro:'The thermistor is 6.25 kΩ at 20 °C and 2.67 kΩ at 40 °C (read off its calibration curve). It is in series with a 4.0 kΩ resistor across a 6.0 V supply.',hints:['V<sub>R</sub> = [[R|R<sub>T</sub> + R]] × V, with R<sub>T</sub> at 40 °C.','The kΩ cancel, so the resistances can stay in kΩ.'],q:{q:'What is the voltage across the 4.0 kΩ resistor at 40 °C?',unit:'V',answer:3.60,working:'R<sub>T</sub> = 2.67 kΩ<br>R = 4.0 kΩ<br>V = 6.0 V<br>V<sub>R</sub> = ?||V<sub>R</sub> = [[R|R<sub>T</sub> + R]] × V<br>V<sub>R</sub> = [[4.0|2.67 + 4.0]] × 6.0<br>V<sub>R</sub> = [[4.0|6.67]] × 6.0<br>V<sub>R</sub> = 3.60 V'}},
+  {title:'R<sub>T</sub> from the voltmeters',intro:'In a potential divider the current is the same through both, so the p.d.s are in the ratio of the resistances.',hints:['[[R<sub>T</sub>|R]] = [[V<sub>T</sub>|V<sub>R</sub>]].','Multiply both sides by R.'],q:{q:'In the divider, R = 2.70 kΩ. The voltmeters read 4.10 V across R and 1.88 V across the thermistor. Find R<sub>T</sub>.',unit:'kΩ',answer:1.24,working:'[[R<sub>T</sub>|R]] = [[V<sub>T</sub>|V<sub>R</sub>]]<br>[[R<sub>T</sub>|2.70]] = [[1.88|4.10]]<br>R<sub>T</sub> = [[1.88 × 2.70|4.10]]<br>R<sub>T</sub> = 1.24 kΩ'}}
+]);
 /* ================= ACCURACY AND SAFETY ================= */
 {
   const body=act('accuracy','Sort','Better results or safer?','Sort each card into the right bin, then press Check.');

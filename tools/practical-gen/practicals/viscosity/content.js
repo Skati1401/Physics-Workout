@@ -88,7 +88,7 @@ const VS_V=VS_TM.map(t=>VS_AC/t*100);                                           
 const VS_R2=VS_D.map(d=>Math.pow(d/2,2));                                              // mm²
 let vsTable=null,vsPlotRows=()=>{};
 {
-  act('do','Your turn','Take your own readings','1. Choose Ball 1. Read the micrometer, and read bands A, B and C on the rule. 2. Press Drop the ball, then Start at A, Lap at B and Stop at C. Time each ball three times. 3. Fill in the table: the mean time, v and r² (r = d/2).');
+  act('do','Your turn','Take your own readings','1. Choose Ball 1. Read the micrometer, and read bands A, B and C on the rule. 2. Press Drop the ball: the stopwatch starts at A, takes a lap time at B and stops at C. Write down the time at C. Drop each ball three times. 3. Fill in the table: the mean time, v and r² (r = d/2).');
 }
 frameAct('do','animations/viscosity.html','measure','Viscosity experiment: read the micrometer and the rule, and time the ball with the stopwatch','viscosity',false);
 {
@@ -228,10 +228,12 @@ const vq1=rnd=>{
   if(kind==='eta'){
     const a=Fg/(6*Math.PI*r*vm);
     return {q:`A steel ball of radius ${rs} mm falls through ${l[0]} at a steady ${vcs} cm s⁻¹. The viscous drag on it is ${ex(Fg,3)} N. Calculate the viscosity of ${l[3]}.`,unit:'Pa s',answer:+a.toPrecision(3),
+      hints:['Change r to metres and v to m s⁻¹.','F = 6πηrv, so η = [[F|6πrv]].'],
       working:`r = ${rs} mm = ${rs} × 10⁻³ m<br>v = ${vcs} cm s⁻¹ = ${nm(vm,3)} m s⁻¹<br>F = ${ex(Fg,3)} N<br>η = ?||F = 6πηrv<br>${ex(Fg,3)} = 6π × η × ${rs} × 10⁻³ × ${nm(vm,3)}<br>η = [[${ex(Fg,3)}|6π × ${rs} × 10⁻³ × ${nm(vm,3)}]]<br>η = ${nm(a,3)} Pa s`};
   }
   const a=Fg/(6*Math.PI*eta*r)*100;
   return {q:`A steel ball of radius ${rs} mm falls through ${l[0]}, of viscosity ${eta.toFixed(2)} Pa s, at terminal velocity. The viscous drag on it is ${ex(Fg,3)} N. Calculate its terminal velocity in cm s⁻¹.`,unit:'cm s⁻¹',answer:+a.toPrecision(3),
+    hints:['Change r to metres.','F = 6πηrv, so v = [[F|6πηr]], in m s⁻¹.','Multiply by 100 for cm s⁻¹.'],
     working:`r = ${rs} mm = ${rs} × 10⁻³ m<br>η = ${eta.toFixed(2)} Pa s<br>F = ${ex(Fg,3)} N<br>v = ?||F = 6πηrv<br>${ex(Fg,3)} = 6π × ${eta.toFixed(2)} × ${rs} × 10⁻³ × v<br>v = [[${ex(Fg,3)}|6π × ${eta.toFixed(2)} × ${rs} × 10⁻³]]<br>v = ${nm(a/100,3)} m s⁻¹<br>v = ${nm(a,3)} cm s⁻¹`};
 };
 const vq2=rnd=>{
@@ -260,14 +262,13 @@ const vq4=rnd=>{
     hints:['v = [[distance|time]], in m s⁻¹, and r is half the diameter, in metres.','At terminal velocity F = W − U = (ρ<sub>s</sub> − ρ<sub>f</sub>)Vg, with V = [[4|3]]πr³.','Then F = 6πηrv gives η.'],
     working:`d = ${d.toFixed(1)} mm<br>r = ${rs} mm = ${rs} × 10⁻³ m<br>s = ${(s*100).toFixed(1)} cm = ${s.toFixed(3)} m<br>t = ${tt.toPrecision(3)} s<br>η = ?||v = [[s|t]]<br>v = [[${s.toFixed(3)}|${tt.toPrecision(3)}]]<br>v = ${nm(vm,4)} m s⁻¹<br>V = [[4|3]]π × (${rs} × 10⁻³)³<br>V = ${ex(V,4)} m³<br>F = W − U<br>F = (7800 − ${l[1]}) × ${ex(V,4)} × 9.81<br>F = ${ex(F,4)} N<br>F = 6πηrv<br>${ex(F,4)} = 6π × η × ${rs} × 10⁻³ × ${nm(vm,4)}<br>η = [[${ex(F,4)}|6π × ${rs} × 10⁻³ × ${nm(vm,4)}]]<br>η = ${nm(eta,3)} Pa s`};
 };
-{
-  const body=act('calculate','Calculate','Stokes’ law and upthrust','Use F = 6πηrv, V = [[4|3]]πr³ and upthrust = weight of liquid displaced; g = 9.81 N kg⁻¹. Type a power of ten as e.g. 6.0e-4. Press New problems for another set.');
-  createCalc({host:body,questions:[calcFix(vq1,3),calcFix(vq2,2)]});
-}
-{
-  const body=act('calculate','Calculate','Terminal velocity','At terminal velocity weight = upthrust + viscous drag. Press New problems for another set.');
-  createCalc({host:body,questions:[calcFix(vq3,5),calcFix(vq4,1)]});
-}
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'Stokes’ law',intro:'Use F = 6πηrv. Type a power of ten as e.g. 6.0e-4.',gen:vq1,seed:3},
+  {title:'Upthrust',intro:'Upthrust = weight of liquid displaced, with V = [[4|3]]πr³; g = 9.81 N kg⁻¹.',gen:vq2,seed:2},
+  {title:'Terminal velocity',intro:'At terminal velocity weight = upthrust + viscous drag; g = 9.81 N kg⁻¹.',gen:vq3,seed:5},
+  {title:'Viscosity from a timed fall',intro:'v = [[distance|time]] at terminal velocity, and weight = upthrust + viscous drag; g = 9.81 N kg⁻¹.',gen:vq4,seed:1}
+]);
 
 /* ================= 7. ACCURACY AND SAFETY ================= */
 {

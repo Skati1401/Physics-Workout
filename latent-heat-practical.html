@@ -1198,7 +1198,7 @@ function createCalc(cfg){
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
-  const b=bar(host,[{label:'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
@@ -1222,10 +1222,10 @@ function createCalc(cfg){
     });
   };
   if(makers.some(Boolean)){
-    const nb=mk('button','btn',cyc?'Next question':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
+    const nb=mk('button','btn',cyc?'Next question':qs.length===1?'New problem':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
     nb.addEventListener('click',()=>{
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
-      reset();b.say(cyc?'':'New problems: same skills, new questions.','');});
+      reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
   function check(){
     let ok=0,blank=0,bad=0;
@@ -1239,7 +1239,7 @@ function createCalc(cfg){
       if(isFinite(v)&&numClose(v,q.answer)){inp.disabled=true;inp.classList.add('pop');inp.classList.remove('is-wrong');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
       else{bad++;inp.classList.add('is-wrong');inp.closest('.calc-input-row').querySelector('.calc-show').hidden=false;fb.textContent=q.hint||'Not quite. Check the rearrangement and the units, then try again.';fb.className='calc-fb bad';}
     });
-    if(ok===qs.length){b.say('All '+qs.length+' correct.','good');celebrate(b.msg);}
+    if(ok===qs.length){b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');celebrate(b.msg);}
     else b.say(ok+' of '+qs.length+' correct'+(blank?', '+blank+' left blank':'')+'.',bad?'bad':'');
   }
   function reset(){
@@ -1258,9 +1258,26 @@ function createCalc(cfg){
         e.value=v;
         if(s.ok&&s.ok[i]){e.disabled=true;const fb=e.closest('.calc-input-row').querySelector('.calc-fb');fb.textContent='Correct.';fb.className='calc-fb good';}
       });
-      if(qs.every((q,i)=>inp(i).disabled))b.say('All '+qs.length+' correct.','good');
+      if(qs.every((q,i)=>inp(i).disabled))b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');
     },
     isDone:()=>qs.every((q,i)=>inp(i).disabled)});
+}
+
+// One question per card (Alex, 10 Dec 2026): an IAL or IB practical's Calculate tab shows one question on each card, with hints,
+// paired two to a row. New problem (or Next question, on a card given cycle) gives another version. cards: [{title, intro, and one of
+// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none)}].
+function calcCards(panel,cards){
+  const made=cards.map((c,i)=>{
+    const body=act(panel,'Calculate',c.title,c.intro||'');
+    const add=g=>c.hints?rnd=>{const q=g(rnd);if(!q.hints)q.hints=c.hints;return q;}:g;
+    let qs;
+    if(c.cycle){const cy=c.cycle.map(add);qs=Object.assign([calcFix(cy[0],c.seed||i+1)],{cycle:cy});}
+    else if(c.gen)qs=[calcFix(add(c.gen),c.seed||i+1)];
+    else{const q=Object.assign({},c.q);if(c.hints&&!q.hints)q.hints=c.hints;if(q.make)q.make=add(q.make);qs=[q];}
+    createCalc({host:body,questions:qs});
+    return body.closest('.act');
+  });
+  for(let i=0;i+1<made.length;i+=2){const pr=mk('div','act-pair');made[i].parentNode.insertBefore(pr,made[i]);pr.appendChild(made[i]);pr.appendChild(made[i+1]);}
 }
 
 /* ================= reorder (live reorder + up/down buttons) ================= */
@@ -2001,15 +2018,13 @@ function meltGraph(){
   ],explain:'Always check the axes. Energy up the side: gradient = L, so steeper means bigger L. Mass up the side: gradient = 1/L, so steeper means smaller L.'});
 }
 /* ================= CALCULATE ================= */
-{
-  const body=act('calculate','Calculate','Using ΔE = LΔm and ΔE = mcΔθ','Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.');
-  createCalc({host:body,questions:[
-    {q:'How much energy melts 0.25 kg of ice at 0 °C?',unit:'J',answer:83500,working:'ΔE = LΔm<br>ΔE = 3.34 × 10⁵ × 0.25<br>ΔE = 83 500 J'},
-    {q:'A 60 W heater keeps water boiling for 5.0 minutes. What mass of water boils away?',unit:'g',answer:7.96,working:'ΔE = P × t<br>ΔE = 60 × 300<br>ΔE = 18 000 J<br>ΔE = LΔm<br>18 000 = 2.26 × 10⁶ × Δm<br>Δm = [[18 000|2.26 × 10⁶]]<br>Δm = 0.00796 kg = 7.96 g'},
-    {q:'How much energy turns 0.20 kg of ice at −10 °C into water at 0 °C?',unit:'J',answer:71000,working:'warm the ice: ΔE = mcΔθ<br>ΔE = 0.20 × 2100 × 10<br>ΔE = 4200 J<br>melt it: ΔE = LΔm<br>ΔE = 3.34 × 10⁵ × 0.20<br>ΔE = 66 800 J<br>total = 4200 + 66 800<br>total = 71 000 J'},
-    {q:'A joulemeter reads 30 000 J. The heated funnel gives 95.0 g of water and the control 5.0 g. Find L<sub>f</sub>.',unit:'kJ kg⁻¹',answer:333,working:'Δm = 95.0 − 5.0<br>Δm = 90.0 g = 0.0900 kg<br>ΔE = LΔm<br>30 000 = L<sub>f</sub> × 0.0900<br>L<sub>f</sub> = [[30 000|0.0900]]<br>L<sub>f</sub> = 333 000 J kg⁻¹ = 333 kJ kg⁻¹'}
-  ]});
-}
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'Energy to melt ice',intro:'Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.',hints:['ΔE = LΔm, with L<sub>f</sub> of ice.','Multiply L<sub>f</sub> by the mass in kg.'],q:{q:'How much energy melts 0.25 kg of ice at 0 °C?',unit:'J',answer:83500,working:'ΔE = LΔm<br>ΔE = 3.34 × 10⁵ × 0.25<br>ΔE = 83 500 J'}},
+  {title:'Mass boiled away',intro:'Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.',hints:['ΔE = Pt, with t in seconds.','ΔE = L<sub>v</sub>Δm, so Δm = [[ΔE|L<sub>v</sub>]]. Then change kg to g.'],q:{q:'A 60 W heater keeps water boiling for 5.0 minutes. What mass of water boils away?',unit:'g',answer:7.96,working:'ΔE = P × t<br>ΔE = 60 × 300<br>ΔE = 18 000 J<br>ΔE = LΔm<br>18 000 = 2.26 × 10⁶ × Δm<br>Δm = [[18 000|2.26 × 10⁶]]<br>Δm = 0.00796 kg = 7.96 g'}},
+  {title:'Warm the ice, then melt it',intro:'Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.',hints:['Warm the ice to 0 °C: ΔE = mcΔθ.','Melt it: ΔE = L<sub>f</sub>Δm.','Add the two energies.'],q:{q:'How much energy turns 0.20 kg of ice at −10 °C into water at 0 °C?',unit:'J',answer:71000,working:'warm the ice: ΔE = mcΔθ<br>ΔE = 0.20 × 2100 × 10<br>ΔE = 4200 J<br>melt it: ΔE = LΔm<br>ΔE = 3.34 × 10⁵ × 0.20<br>ΔE = 66 800 J<br>total = 4200 + 66 800<br>total = 71 000 J'}},
+  {title:'L<sub>f</sub> from the experiment',intro:'Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.',hints:['Δm = mass from the heated funnel − mass from the control, in kg.','L<sub>f</sub> = [[ΔE|Δm]] in J kg⁻¹; divide by 1000 for kJ kg⁻¹.'],q:{q:'A joulemeter reads 30 000 J. The heated funnel gives 95.0 g of water and the control 5.0 g. Find L<sub>f</sub>.',unit:'kJ kg⁻¹',answer:333,working:'Δm = 95.0 − 5.0<br>Δm = 90.0 g = 0.0900 kg<br>ΔE = LΔm<br>30 000 = L<sub>f</sub> × 0.0900<br>L<sub>f</sub> = [[30 000|0.0900]]<br>L<sub>f</sub> = 333 000 J kg⁻¹ = 333 kJ kg⁻¹'}}
+]);
 /* ================= ACCURACY AND SAFETY ================= */
 {
   const body=act('accuracy','Sort','Better results or safer?','Sort each card into the right bin, then press Check.');

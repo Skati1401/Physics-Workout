@@ -211,15 +211,13 @@ function vGraph(label){
   ],explain:'The average kinetic energy of the molecules, and so pV, is proportional to the absolute temperature. At absolute zero (0 K) pV would be zero; at 0 °C (273 K) it is not.'});
 }
 /* ================= CALCULATE ================= */
-{
-  const body=act('calculate','Calculate','Boyle’s law and pV = NkT','The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.');
-  createCalc({host:body,questions:[
-    {q:'Air at 120 kPa has a volume of 25.0 cm³. It is squashed to 15.0 cm³. What is its new pressure?',unit:'kPa',answer:200,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>120 × 25.0 = p<sub>2</sub> × 15.0<br>3000 = p<sub>2</sub> × 15.0<br>p<sub>2</sub> = [[3000|15.0]]<br>p<sub>2</sub> = 200 kPa'},
-    {q:'Air at 180 kPa has a volume of 20.0 cm³. The pressure is let down to 100 kPa. What is its new volume?',unit:'cm³',answer:36,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>180 × 20.0 = 100 × V<sub>2</sub><br>3600 = 100 × V<sub>2</sub><br>V<sub>2</sub> = [[3600|100]]<br>V<sub>2</sub> = 36.0 cm³'},
-    {q:'Trapped air at 1.00 × 10⁵ Pa has a volume of 30.0 cm³ at 293 K. How many molecules are there?',unit:'molecules',answer:7.42e20,working:'30.0 cm³ = 3.00 × 10⁻⁵ m³<br>pV = NkT<br>(1.00 × 10⁵) × (3.00 × 10⁻⁵) = N × 1.38 × 10⁻²³ × 293<br>3.00 = N × 4.043 × 10⁻²¹<br>N = [[3.00|4.043 × 10⁻²¹]]<br>N = 7.42 × 10²⁰'},
-    {q:'9.00 × 10²⁰ molecules of a gas are at 1.20 × 10⁵ Pa in a volume of 3.00 × 10⁻⁵ m³. What is their temperature?',unit:'K',answer:290,working:'pV = NkT<br>(1.20 × 10⁵) × (3.00 × 10⁻⁵) = 9.00 × 10²⁰ × 1.38 × 10⁻²³ × T<br>3.60 = 1.242 × 10⁻² × T<br>T = [[3.60|1.242 × 10⁻²]]<br>T = 290 K'}
-  ]});
-}
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'Boyle’s law: the new pressure',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.',hints:['p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>, so p<sub>2</sub> = [[p<sub>1</sub>V<sub>1</sub>|V<sub>2</sub>]].','The units of volume cancel, so p<sub>2</sub> comes out in kPa.'],q:{q:'Air at 120 kPa has a volume of 25.0 cm³. It is squashed to 15.0 cm³. What is its new pressure?',unit:'kPa',answer:200,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>120 × 25.0 = p<sub>2</sub> × 15.0<br>3000 = p<sub>2</sub> × 15.0<br>p<sub>2</sub> = [[3000|15.0]]<br>p<sub>2</sub> = 200 kPa'}},
+  {title:'Boyle’s law: the new volume',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.',hints:['p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>, so V<sub>2</sub> = [[p<sub>1</sub>V<sub>1</sub>|p<sub>2</sub>]].','The units of pressure cancel, so V<sub>2</sub> comes out in cm³.'],q:{q:'Air at 180 kPa has a volume of 20.0 cm³. The pressure is let down to 100 kPa. What is its new volume?',unit:'cm³',answer:36,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>180 × 20.0 = 100 × V<sub>2</sub><br>3600 = 100 × V<sub>2</sub><br>V<sub>2</sub> = [[3600|100]]<br>V<sub>2</sub> = 36.0 cm³'}},
+  {title:'pV = NkT: the number of molecules',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.',hints:['Change cm³ to m³: 1 cm³ = 10⁻⁶ m³.','pV = NkT, so N = [[pV|kT]].'],q:{q:'Trapped air at 1.00 × 10⁵ Pa has a volume of 30.0 cm³ at 293 K. How many molecules are there?',unit:'molecules',answer:7.42e20,working:'30.0 cm³ = 3.00 × 10⁻⁵ m³<br>pV = NkT<br>(1.00 × 10⁵) × (3.00 × 10⁻⁵) = N × 1.38 × 10⁻²³ × 293<br>3.00 = N × 4.043 × 10⁻²¹<br>N = [[3.00|4.043 × 10⁻²¹]]<br>N = 7.42 × 10²⁰'}},
+  {title:'pV = NkT: the temperature',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.',hints:['Work out pV, then Nk.','pV = NkT, so T = [[pV|Nk]].'],q:{q:'9.00 × 10²⁰ molecules of a gas are at 1.20 × 10⁵ Pa in a volume of 3.00 × 10⁻⁵ m³. What is their temperature?',unit:'K',answer:290,working:'pV = NkT<br>(1.20 × 10⁵) × (3.00 × 10⁻⁵) = 9.00 × 10²⁰ × 1.38 × 10⁻²³ × T<br>3.60 = 1.242 × 10⁻² × T<br>T = [[3.60|1.242 × 10⁻²]]<br>T = 290 K'}}
+]);
 /* ================= ACCURACY AND SAFETY ================= */
 {
   const body=act('accuracy','Sort','Better results or safer?','Sort each card into the right bin, then press Check.');

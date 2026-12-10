@@ -307,15 +307,13 @@ function meltGraph(){
   ],explain:'Always check the axes. Energy up the side: gradient = L, so steeper means bigger L. Mass up the side: gradient = 1/L, so steeper means smaller L.'});
 }
 /* ================= CALCULATE ================= */
-{
-  const body=act('calculate','Calculate','Using ΔE = LΔm and ΔE = mcΔθ','Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.');
-  createCalc({host:body,questions:[
-    {q:'How much energy melts 0.25 kg of ice at 0 °C?',unit:'J',answer:83500,working:'ΔE = LΔm<br>ΔE = 3.34 × 10⁵ × 0.25<br>ΔE = 83 500 J'},
-    {q:'A 60 W heater keeps water boiling for 5.0 minutes. What mass of water boils away?',unit:'g',answer:7.96,working:'ΔE = P × t<br>ΔE = 60 × 300<br>ΔE = 18 000 J<br>ΔE = LΔm<br>18 000 = 2.26 × 10⁶ × Δm<br>Δm = [[18 000|2.26 × 10⁶]]<br>Δm = 0.00796 kg = 7.96 g'},
-    {q:'How much energy turns 0.20 kg of ice at −10 °C into water at 0 °C?',unit:'J',answer:71000,working:'warm the ice: ΔE = mcΔθ<br>ΔE = 0.20 × 2100 × 10<br>ΔE = 4200 J<br>melt it: ΔE = LΔm<br>ΔE = 3.34 × 10⁵ × 0.20<br>ΔE = 66 800 J<br>total = 4200 + 66 800<br>total = 71 000 J'},
-    {q:'A joulemeter reads 30 000 J. The heated funnel gives 95.0 g of water and the control 5.0 g. Find L<sub>f</sub>.',unit:'kJ kg⁻¹',answer:333,working:'Δm = 95.0 − 5.0<br>Δm = 90.0 g = 0.0900 kg<br>ΔE = LΔm<br>30 000 = L<sub>f</sub> × 0.0900<br>L<sub>f</sub> = [[30 000|0.0900]]<br>L<sub>f</sub> = 333 000 J kg⁻¹ = 333 kJ kg⁻¹'}
-  ]});
-}
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'Energy to melt ice',intro:'Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.',hints:['ΔE = LΔm, with L<sub>f</sub> of ice.','Multiply L<sub>f</sub> by the mass in kg.'],q:{q:'How much energy melts 0.25 kg of ice at 0 °C?',unit:'J',answer:83500,working:'ΔE = LΔm<br>ΔE = 3.34 × 10⁵ × 0.25<br>ΔE = 83 500 J'}},
+  {title:'Mass boiled away',intro:'Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.',hints:['ΔE = Pt, with t in seconds.','ΔE = L<sub>v</sub>Δm, so Δm = [[ΔE|L<sub>v</sub>]]. Then change kg to g.'],q:{q:'A 60 W heater keeps water boiling for 5.0 minutes. What mass of water boils away?',unit:'g',answer:7.96,working:'ΔE = P × t<br>ΔE = 60 × 300<br>ΔE = 18 000 J<br>ΔE = LΔm<br>18 000 = 2.26 × 10⁶ × Δm<br>Δm = [[18 000|2.26 × 10⁶]]<br>Δm = 0.00796 kg = 7.96 g'}},
+  {title:'Warm the ice, then melt it',intro:'Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.',hints:['Warm the ice to 0 °C: ΔE = mcΔθ.','Melt it: ΔE = L<sub>f</sub>Δm.','Add the two energies.'],q:{q:'How much energy turns 0.20 kg of ice at −10 °C into water at 0 °C?',unit:'J',answer:71000,working:'warm the ice: ΔE = mcΔθ<br>ΔE = 0.20 × 2100 × 10<br>ΔE = 4200 J<br>melt it: ΔE = LΔm<br>ΔE = 3.34 × 10⁵ × 0.20<br>ΔE = 66 800 J<br>total = 4200 + 66 800<br>total = 71 000 J'}},
+  {title:'L<sub>f</sub> from the experiment',intro:'Give each answer in the unit shown. L<sub>f</sub> of ice = 3.34 × 10⁵ J kg⁻¹, L<sub>v</sub> of water = 2.26 × 10⁶ J kg⁻¹, c of ice = 2100 J kg⁻¹ K⁻¹.',hints:['Δm = mass from the heated funnel − mass from the control, in kg.','L<sub>f</sub> = [[ΔE|Δm]] in J kg⁻¹; divide by 1000 for kJ kg⁻¹.'],q:{q:'A joulemeter reads 30 000 J. The heated funnel gives 95.0 g of water and the control 5.0 g. Find L<sub>f</sub>.',unit:'kJ kg⁻¹',answer:333,working:'Δm = 95.0 − 5.0<br>Δm = 90.0 g = 0.0900 kg<br>ΔE = LΔm<br>30 000 = L<sub>f</sub> × 0.0900<br>L<sub>f</sub> = [[30 000|0.0900]]<br>L<sub>f</sub> = 333 000 J kg⁻¹ = 333 kJ kg⁻¹'}}
+]);
 /* ================= ACCURACY AND SAFETY ================= */
 {
   const body=act('accuracy','Sort','Better results or safer?','Sort each card into the right bin, then press Check.');

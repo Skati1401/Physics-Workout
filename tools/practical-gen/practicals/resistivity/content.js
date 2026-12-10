@@ -190,22 +190,22 @@ const GR={xMin:0,xMax:1,yMin:0,yMax:12,xTicks:[0,0.2,0.4,0.6,0.8,1],yTicks:[0,2,
 
 /* ================= 6. CALCULATE ================= */
 {
-  const body=act('calculate','Calculate','Resistivity','Use R = [[ρL|A]] and A = [[πd²|4]]. Type a power of ten as e.g. 4.9e-7. Press New problems for another set.');
   const MET=[['constantan',4.9e-7],['nichrome',1.1e-6],['manganin',4.4e-7],['copper',1.7e-8]];
-  createCalc({host:body,questions:[
-    {q:'A constantan wire has a diameter of 0.40 mm and a resistance of 3.9 Ω. Its resistivity is 4.9 × 10⁻⁷ Ω m. How long is it?',unit:'m',answer:1.0,working:'d = 0.40 mm = 0.40 × 10⁻³ m<br>R = 3.9 Ω<br>ρ = 4.9 × 10⁻⁷ Ω m<br>L = ?||A = [[πd²|4]]<br>A = [[π × (0.40 × 10⁻³)²|4]]<br>A = 1.257 × 10⁻⁷ m²<br>R = [[ρL|A]]<br>3.9 = [[4.9 × 10⁻⁷ × L|1.257 × 10⁻⁷]]<br>L = [[3.9 × 1.257 × 10⁻⁷|4.9 × 10⁻⁷]]<br>L = 1.0 m',
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'Length of a wire',intro:'Use R = [[ρL|A]] and A = [[πd²|4]]. Type a power of ten as e.g. 4.9e-7.',hints:['A = [[πd²|4]], with d in metres.','R = [[ρL|A]], so L = [[RA|ρ]].'],q:{q:'A constantan wire has a diameter of 0.40 mm and a resistance of 3.9 Ω. Its resistivity is 4.9 × 10⁻⁷ Ω m. How long is it?',unit:'m',answer:1.0,working:'d = 0.40 mm = 0.40 × 10⁻³ m<br>R = 3.9 Ω<br>ρ = 4.9 × 10⁻⁷ Ω m<br>L = ?||A = [[πd²|4]]<br>A = [[π × (0.40 × 10⁻³)²|4]]<br>A = 1.257 × 10⁻⁷ m²<br>R = [[ρL|A]]<br>3.9 = [[4.9 × 10⁻⁷ × L|1.257 × 10⁻⁷]]<br>L = [[3.9 × 1.257 × 10⁻⁷|4.9 × 10⁻⁷]]<br>L = 1.0 m',
      make:rnd=>{const m=calcPick(rnd,MET.slice(0,3)),d=calcPick(rnd,[0.20,0.25,0.30,0.32,0.40,0.50]),L=calcPick(rnd,[0.50,0.75,1.20,1.50,2.00]),A=Math.PI*Math.pow(d*1e-3,2)/4,R=+(m[1]*L/A).toPrecision(2),Lc=R*A/m[1];
        const ex=(v)=>{const e=Math.floor(Math.log10(v)),mm=v/Math.pow(10,e);return g4(mm)+' × 10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);};
        return {q:`A ${m[0]} wire has a diameter of ${d.toFixed(2)} mm and a resistance of ${R} Ω. Its resistivity is ${ex(m[1])} Ω m. How long is it?`,unit:'m',answer:+Lc.toPrecision(2),
-         working:`d = ${d.toFixed(2)} mm = ${d.toFixed(2)} × 10⁻³ m<br>R = ${R} Ω<br>ρ = ${ex(m[1])} Ω m<br>L = ?||A = [[πd²|4]]<br>A = [[π × (${d.toFixed(2)} × 10⁻³)²|4]]<br>A = ${ex(A)} m²<br>R = [[ρL|A]]<br>${R} = [[${ex(m[1])} × L|${ex(A)}]]<br>L = [[${R} × ${ex(A)}|${ex(m[1])}]]<br>L = ${g3(Lc)} m`};}},
-    {q:'A wire 1.50 m long with a diameter of 0.25 mm has a resistance of 33.6 Ω. What is the resistivity of the metal?',unit:'Ω m',answer:1.1e-6,working:'L = 1.50 m<br>d = 0.25 mm = 0.25 × 10⁻³ m<br>R = 33.6 Ω<br>ρ = ?||A = [[πd²|4]]<br>A = [[π × (0.25 × 10⁻³)²|4]]<br>A = 4.909 × 10⁻⁸ m²<br>R = [[ρL|A]]<br>ρ = [[RA|L]]<br>ρ = [[33.6 × 4.909 × 10⁻⁸|1.50]]<br>ρ = 1.10 × 10⁻⁶ Ω m',
+         working:`d = ${d.toFixed(2)} mm = ${d.toFixed(2)} × 10⁻³ m<br>R = ${R} Ω<br>ρ = ${ex(m[1])} Ω m<br>L = ?||A = [[πd²|4]]<br>A = [[π × (${d.toFixed(2)} × 10⁻³)²|4]]<br>A = ${ex(A)} m²<br>R = [[ρL|A]]<br>${R} = [[${ex(m[1])} × L|${ex(A)}]]<br>L = [[${R} × ${ex(A)}|${ex(m[1])}]]<br>L = ${g3(Lc)} m`};}}},
+  {title:'Resistivity of the metal',intro:'Use R = [[ρL|A]] and A = [[πd²|4]]. Type a power of ten as e.g. 4.9e-7.',q:{q:'A wire 1.50 m long with a diameter of 0.25 mm has a resistance of 33.6 Ω. What is the resistivity of the metal?',unit:'Ω m',answer:1.1e-6,working:'L = 1.50 m<br>d = 0.25 mm = 0.25 × 10⁻³ m<br>R = 33.6 Ω<br>ρ = ?||A = [[πd²|4]]<br>A = [[π × (0.25 × 10⁻³)²|4]]<br>A = 4.909 × 10⁻⁸ m²<br>R = [[ρL|A]]<br>ρ = [[RA|L]]<br>ρ = [[33.6 × 4.909 × 10⁻⁸|1.50]]<br>ρ = 1.10 × 10⁻⁶ Ω m',
      hints:['Change d to metres and work out A = πd²/4 first.','Rearrange R = ρL/A to ρ = RA/L.'],
      make:rnd=>{const m=calcPick(rnd,MET),d=calcPick(rnd,[0.20,0.25,0.30,0.40,0.50]),L=calcPick(rnd,[0.80,1.00,1.20,1.50,2.00]),A=Math.PI*Math.pow(d*1e-3,2)/4,R=+(m[1]*L/A).toPrecision(3),rho=R*A/L;
        const ex=(v)=>{const e=Math.floor(Math.log10(v)),mm=v/Math.pow(10,e);return g3(mm)+' × 10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);};
        return {q:`A wire ${L.toFixed(2)} m long with a diameter of ${d.toFixed(2)} mm has a resistance of ${R} Ω. What is the resistivity of the metal?`,unit:'Ω m',answer:+rho.toPrecision(3),
          hints:['Change d to metres and work out A = πd²/4 first.','Rearrange R = ρL/A to ρ = RA/L.'],
-         working:`L = ${L.toFixed(2)} m<br>d = ${d.toFixed(2)} mm = ${d.toFixed(2)} × 10⁻³ m<br>R = ${R} Ω<br>ρ = ?||A = [[πd²|4]]<br>A = [[π × (${d.toFixed(2)} × 10⁻³)²|4]]<br>A = ${ex(A)} m²<br>R = [[ρL|A]]<br>ρ = [[RA|L]]<br>ρ = [[${R} × ${ex(A)}|${L.toFixed(2)}]]<br>ρ = ${ex(rho)} Ω m`};}}
-  ]});
+         working:`L = ${L.toFixed(2)} m<br>d = ${d.toFixed(2)} mm = ${d.toFixed(2)} × 10⁻³ m<br>R = ${R} Ω<br>ρ = ?||A = [[πd²|4]]<br>A = [[π × (${d.toFixed(2)} × 10⁻³)²|4]]<br>A = ${ex(A)} m²<br>R = [[ρL|A]]<br>ρ = [[RA|L]]<br>ρ = [[${R} × ${ex(A)}|${L.toFixed(2)}]]<br>ρ = ${ex(rho)} Ω m`};}}}
+]);
 }
 
 /* ================= 7. ACCURACY AND SAFETY ================= */

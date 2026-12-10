@@ -292,14 +292,13 @@ const oq4=rnd=>{
     hints:['f = [[1|T]], so squaring T = 2π'+RT('[[m|k]]')+' and turning it over gives f² = [[k|4π²]] × [[1|m]].','So the gradient of f² against [[1|m]] is [[k|4π²]].'],
     working:`first point = (${x1.toFixed(1)}, ${y1})<br>second point = (${x2.toFixed(1)}, ${y2})<br>k = ?||f² = [[k|4π²]] × [[1|m]]<br>gradient = [[k|4π²]]<br>gradient = [[${y2} − ${y1}|${x2.toFixed(1)} − ${x1.toFixed(1)}]]<br>gradient = ${g4(gg)} kg s⁻²<br>${g4(gg)} = [[k|4π²]]<br>k = 4π² × ${g4(gg)}<br>k = ${g3(a)} N m⁻¹`};
 };
-{
-  const body=act('calculate','Calculate','Period, mass and stiffness','Use '+TM+', with T = [[time for 10 oscillations|10]]. Press New problems for another set.');
-  createCalc({host:body,questions:[calcFix(oq1,2),calcFix(oq2,3)]});
-}
-{
-  const body=act('calculate','Calculate','Using the straight-line graph','Use the gradient (and the intercept) of the line of best fit. Press New problems for another set.');
-  createCalc({host:body,questions:[calcFix(oq3,1),calcFix(oq4,4)]});
-}
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'Period, mass and stiffness',intro:'Use '+TM+', with T = [[time for 10 oscillations|10]].',hints:['T = [[time for 10 oscillations|10]].','Square both sides of '+TM+': T² = [[4π²m|k]].','Rearrange for the unknown.'],gen:oq1,seed:2},
+  {title:'Period of a mass on a spring',intro:'Use '+TM+'.',gen:oq2,seed:3},
+  {title:'Using the gradient of T² against m',intro:'Use the gradient (and the intercept) of the line of best fit.',hints:['T² = [[4π²|k]]m, so the gradient = [[4π²|k]].','Rearrange for k.'],gen:oq3,seed:1},
+  {title:'Using a gradient and an intercept',intro:'Use the gradient (and the intercept) of the line of best fit.',gen:oq4,seed:4}
+]);
 
 /* ================= 7. ACCURACY AND SAFETY ================= */
 {

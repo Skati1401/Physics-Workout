@@ -1198,7 +1198,7 @@ function createCalc(cfg){
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
-  const b=bar(host,[{label:'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
@@ -1222,10 +1222,10 @@ function createCalc(cfg){
     });
   };
   if(makers.some(Boolean)){
-    const nb=mk('button','btn',cyc?'Next question':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
+    const nb=mk('button','btn',cyc?'Next question':qs.length===1?'New problem':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
     nb.addEventListener('click',()=>{
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
-      reset();b.say(cyc?'':'New problems: same skills, new questions.','');});
+      reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
   function check(){
     let ok=0,blank=0,bad=0;
@@ -1239,7 +1239,7 @@ function createCalc(cfg){
       if(isFinite(v)&&numClose(v,q.answer)){inp.disabled=true;inp.classList.add('pop');inp.classList.remove('is-wrong');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
       else{bad++;inp.classList.add('is-wrong');inp.closest('.calc-input-row').querySelector('.calc-show').hidden=false;fb.textContent=q.hint||'Not quite. Check the rearrangement and the units, then try again.';fb.className='calc-fb bad';}
     });
-    if(ok===qs.length){b.say('All '+qs.length+' correct.','good');celebrate(b.msg);}
+    if(ok===qs.length){b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');celebrate(b.msg);}
     else b.say(ok+' of '+qs.length+' correct'+(blank?', '+blank+' left blank':'')+'.',bad?'bad':'');
   }
   function reset(){
@@ -1258,9 +1258,26 @@ function createCalc(cfg){
         e.value=v;
         if(s.ok&&s.ok[i]){e.disabled=true;const fb=e.closest('.calc-input-row').querySelector('.calc-fb');fb.textContent='Correct.';fb.className='calc-fb good';}
       });
-      if(qs.every((q,i)=>inp(i).disabled))b.say('All '+qs.length+' correct.','good');
+      if(qs.every((q,i)=>inp(i).disabled))b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');
     },
     isDone:()=>qs.every((q,i)=>inp(i).disabled)});
+}
+
+// One question per card (Alex, 10 Dec 2026): an IAL or IB practical's Calculate tab shows one question on each card, with hints,
+// paired two to a row. New problem (or Next question, on a card given cycle) gives another version. cards: [{title, intro, and one of
+// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none)}].
+function calcCards(panel,cards){
+  const made=cards.map((c,i)=>{
+    const body=act(panel,'Calculate',c.title,c.intro||'');
+    const add=g=>c.hints?rnd=>{const q=g(rnd);if(!q.hints)q.hints=c.hints;return q;}:g;
+    let qs;
+    if(c.cycle){const cy=c.cycle.map(add);qs=Object.assign([calcFix(cy[0],c.seed||i+1)],{cycle:cy});}
+    else if(c.gen)qs=[calcFix(add(c.gen),c.seed||i+1)];
+    else{const q=Object.assign({},c.q);if(c.hints&&!q.hints)q.hints=c.hints;if(q.make)q.make=add(q.make);qs=[q];}
+    createCalc({host:body,questions:qs});
+    return body.closest('.act');
+  });
+  for(let i=0;i+1<made.length;i+=2){const pr=mk('div','act-pair');made[i].parentNode.insertBefore(pr,made[i]);pr.appendChild(made[i]);pr.appendChild(made[i+1]);}
 }
 
 /* ================= reorder (live reorder + up/down buttons) ================= */
@@ -1818,27 +1835,25 @@ const GL={xMin:0,xMax:200,yMin:1,yMax:5.5,xTicks:[0,50,100,150,200],yTicks:[1,1.
 }
 
 /* ================= 6. CALCULATE ================= */
-{
-  const body=act('calculate','Calculate','Decay constant and count rate','Use C = C<sub>0</sub>e<sup>−λt</sup> and λ = [[ln 2|t<sub>½</sub>]]. C is the corrected count rate, unless the question says otherwise. Press New problems for another set.');
-  createCalc({host:body,questions:[
-    {q:'An isotope has a half-life of 52 s. What is its decay constant?',unit:'s⁻¹',answer:0.0133,working:'t<sub>½</sub> = 52 s<br>λ = ?||λ = [[ln 2|t<sub>½</sub>]]<br>λ = [[0.6931|52]]<br>λ = 0.0133 s⁻¹',
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'λ from the half-life',intro:'Use C = C<sub>0</sub>e<sup>−λt</sup> and λ = [[ln 2|t<sub>½</sub>]]. C is the corrected count rate, unless the question says otherwise.',hints:['λ = [[ln 2|t<sub>½</sub>]].','ln 2 = 0.693, and λ is in s⁻¹.'],q:{q:'An isotope has a half-life of 52 s. What is its decay constant?',unit:'s⁻¹',answer:0.0133,working:'t<sub>½</sub> = 52 s<br>λ = ?||λ = [[ln 2|t<sub>½</sub>]]<br>λ = [[0.6931|52]]<br>λ = 0.0133 s⁻¹',
      make:rnd=>{const h=calcPick(rnd,[26,38,45,52,56,64,75,88]),lam=Math.LN2/h;
        return {q:`An isotope has a half-life of ${h} s. What is its decay constant?`,unit:'s⁻¹',answer:+lam.toPrecision(3),
-         working:`t<sub>½</sub> = ${h} s<br>λ = ?||λ = [[ln 2|t<sub>½</sub>]]<br>λ = [[0.6931|${h}]]<br>λ = ${g3(lam)} s⁻¹`};}},
-    {q:'C₀ = 85 s⁻¹ and λ = 0.012 s⁻¹. What is C after 90 s?',unit:'s⁻¹',answer:28.9,working:'C<sub>0</sub> = 85 s⁻¹<br>λ = 0.012 s⁻¹<br>t = 90 s<br>C = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>C = 85 × e<sup>−0.012 × 90</sup><br>C = 85 × e<sup>−1.08</sup><br>C = 85 × 0.3396<br>C = 28.9 s⁻¹',
+         working:`t<sub>½</sub> = ${h} s<br>λ = ?||λ = [[ln 2|t<sub>½</sub>]]<br>λ = [[0.6931|${h}]]<br>λ = ${g3(lam)} s⁻¹`};}}},
+  {title:'Count rate after a time',intro:'Use C = C<sub>0</sub>e<sup>−λt</sup> and λ = [[ln 2|t<sub>½</sub>]]. C is the corrected count rate, unless the question says otherwise.',hints:['Work out λt first.','C = C<sub>0</sub>e<sup>−λt</sup>: use the eˣ key with −λt.'],q:{q:'C₀ = 85 s⁻¹ and λ = 0.012 s⁻¹. What is C after 90 s?',unit:'s⁻¹',answer:28.9,working:'C<sub>0</sub> = 85 s⁻¹<br>λ = 0.012 s⁻¹<br>t = 90 s<br>C = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>C = 85 × e<sup>−0.012 × 90</sup><br>C = 85 × e<sup>−1.08</sup><br>C = 85 × 0.3396<br>C = 28.9 s⁻¹',
      make:rnd=>{const C0=calcPick(rnd,[60,75,85,96,110,125]),lam=calcPick(rnd,[0.008,0.01,0.012,0.015,0.02]),t=calcPick(rnd,[40,60,90,120,150]),p=g4(lam*t),f=Math.exp(-lam*t),C=C0*f;
        return {q:`C₀ = ${C0} s⁻¹ and λ = ${lam} s⁻¹. What is C after ${t} s?`,unit:'s⁻¹',answer:+C.toPrecision(3),
-         working:`C<sub>0</sub> = ${C0} s⁻¹<br>λ = ${lam} s⁻¹<br>t = ${t} s<br>C = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>C = ${C0} × e<sup>−${lam} × ${t}</sup><br>C = ${C0} × e<sup>−${p}</sup><br>C = ${C0} × ${g4(f)}<br>C = ${g3(C)} s⁻¹`};}},
-    {q:'C falls from 96 s⁻¹ to 24 s⁻¹ in 150 s. What is λ?',unit:'s⁻¹',answer:0.00924,working:'C<sub>0</sub> = 96 s⁻¹<br>C = 24 s⁻¹<br>t = 150 s<br>λ = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>24 = 96 × e<sup>−150λ</sup><br>[[24|96]] = e<sup>−150λ</sup><br>ln 0.25 = −150λ<br>−1.386 = −150λ<br>λ = [[1.386|150]]<br>λ = 0.00924 s⁻¹',
+         working:`C<sub>0</sub> = ${C0} s⁻¹<br>λ = ${lam} s⁻¹<br>t = ${t} s<br>C = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>C = ${C0} × e<sup>−${lam} × ${t}</sup><br>C = ${C0} × e<sup>−${p}</sup><br>C = ${C0} × ${g4(f)}<br>C = ${g3(C)} s⁻¹`};}}},
+  {title:'λ from two count rates',intro:'Use C = C<sub>0</sub>e<sup>−λt</sup> and λ = [[ln 2|t<sub>½</sub>]]. C is the corrected count rate, unless the question says otherwise.',hints:['Divide by C<sub>0</sub>: [[C|C<sub>0</sub>]] = e<sup>−λt</sup>.','Take ln of both sides: ln([[C|C<sub>0</sub>]]) = −λt.','Divide by −t to find λ.'],q:{q:'C falls from 96 s⁻¹ to 24 s⁻¹ in 150 s. What is λ?',unit:'s⁻¹',answer:0.00924,working:'C<sub>0</sub> = 96 s⁻¹<br>C = 24 s⁻¹<br>t = 150 s<br>λ = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>24 = 96 × e<sup>−150λ</sup><br>[[24|96]] = e<sup>−150λ</sup><br>ln 0.25 = −150λ<br>−1.386 = −150λ<br>λ = [[1.386|150]]<br>λ = 0.00924 s⁻¹',
      make:rnd=>{const C0=calcPick(rnd,[60,120,180,240,300]),r=calcPick(rnd,[3,4,5,6]),t=calcPick(rnd,[60,90,120,150,200]),C=C0/r,ln=Math.log(r),lam=ln/t;
        return {q:`C falls from ${C0} s⁻¹ to ${C} s⁻¹ in ${t} s. What is λ?`,unit:'s⁻¹',answer:+lam.toPrecision(3),
-         working:`C<sub>0</sub> = ${C0} s⁻¹<br>C = ${C} s⁻¹<br>t = ${t} s<br>λ = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>${C} = ${C0} × e<sup>−${t}λ</sup><br>[[${C}|${C0}]] = e<sup>−${t}λ</sup><br>ln ${g4(1/r)} = −${t}λ<br>−${g4(ln)} = −${t}λ<br>λ = [[${g4(ln)}|${t}]]<br>λ = ${g3(lam)} s⁻¹`};}},
-    {q:'Priya counts 412 in 10 s from a sample. The background was 96 counts in 240 s. What is the corrected count rate?',unit:'s⁻¹',answer:40.8,working:'count = 412 in 10 s<br>background = 96 counts in 240 s<br>C = ?||count rate = [[412|10]]<br>count rate = 41.2 s⁻¹<br>background count rate = [[96|240]]<br>background count rate = 0.4 s⁻¹<br>C = 41.2 − 0.4<br>C = 40.8 s⁻¹',
+         working:`C<sub>0</sub> = ${C0} s⁻¹<br>C = ${C} s⁻¹<br>t = ${t} s<br>λ = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>${C} = ${C0} × e<sup>−${t}λ</sup><br>[[${C}|${C0}]] = e<sup>−${t}λ</sup><br>ln ${g4(1/r)} = −${t}λ<br>−${g4(ln)} = −${t}λ<br>λ = [[${g4(ln)}|${t}]]<br>λ = ${g3(lam)} s⁻¹`};}}},
+  {title:'Background correction',intro:'Use C = C<sub>0</sub>e<sup>−λt</sup> and λ = [[ln 2|t<sub>½</sub>]]. C is the corrected count rate, unless the question says otherwise.',hints:['Count rate = [[count|time]], in s⁻¹, for the sample and for the background.','Take the background count rate away.'],q:{q:'Priya counts 412 in 10 s from a sample. The background was 96 counts in 240 s. What is the corrected count rate?',unit:'s⁻¹',answer:40.8,working:'count = 412 in 10 s<br>background = 96 counts in 240 s<br>C = ?||count rate = [[412|10]]<br>count rate = 41.2 s⁻¹<br>background count rate = [[96|240]]<br>background count rate = 0.4 s⁻¹<br>C = 41.2 − 0.4<br>C = 40.8 s⁻¹',
      make:rnd=>{const who=calcPick(rnd,['Priya','Hugo','Clara','Mateo','Sofia','Finn','Meera','Luca']),raw=calcPick(rnd,[186,238,294,357,412,468,523]),b=calcPick(rnd,[0.3,0.4,0.5,0.6]),T=calcPick(rnd,[120,180,240,300]),bc=Math.round(b*T),C=raw/10-b;
        return {q:`${who} counts ${raw} in 10 s from a sample. The background was ${bc} counts in ${T} s. What is the corrected count rate?`,unit:'s⁻¹',answer:+C.toFixed(1),
-         working:`count = ${raw} in 10 s<br>background = ${bc} counts in ${T} s<br>C = ?||count rate = [[${raw}|10]]<br>count rate = ${raw/10} s⁻¹<br>background count rate = [[${bc}|${T}]]<br>background count rate = ${b} s⁻¹<br>C = ${raw/10} − ${b}<br>C = ${C.toFixed(1)} s⁻¹`};}}
-  ]});
-}
+         working:`count = ${raw} in 10 s<br>background = ${bc} counts in ${T} s<br>C = ?||count rate = [[${raw}|10]]<br>count rate = ${raw/10} s⁻¹<br>background count rate = [[${bc}|${T}]]<br>background count rate = ${b} s⁻¹<br>C = ${raw/10} − ${b}<br>C = ${C.toFixed(1)} s⁻¹`};}}}
+]);
 
 /* ================= WHICH ISOTOPE? (TODO 9f) =================
    The Which Isotope? game, framed from animations/isotope-choice.html at this level, opening on its Questions: pick the

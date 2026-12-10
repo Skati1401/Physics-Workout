@@ -22,7 +22,8 @@ IAL and IB practical pages follow `gamma-absorption-practical.html` and its anim
   5. A Calculate from a given best-fit line (two points on it): gradient, the constant (μ, in both mm⁻¹ and m⁻¹ where the spec uses SI) and any derived value (half-thickness).
 - **Watch Experiment:** a "Your turn" card and the framed full Experiment mode (`?show=abs`), where the table and graph fill in by themselves; the student switches between the raw and the straight-line graph.
 - **Analysis:** graph-reading Calculates beside a graph (`.graph-split`): the curve itself (read I₀ and the half-thickness), then two straight-line (log) graphs on one set of axes (two materials) to compare gradients.
-- **Calculate:** about 4 questions using the practical's equations, including a background correction and a log rearrangement.
+- **Calculate:** about 4 questions using the practical's equations, including a background correction and a log rearrangement. **One question per card, with hints (Alex, 10 Dec 2026)**, two cards to a row, never two questions on one card: build the tab with `calcCards('calculate',[{title,intro,q|gen|cycle,hints}])` from the template engine; New problem (or Next question for a `cycle`) gives another version.
+- **Do Experiment is for reading the instruments, not a repeat of Watch Experiment (Alex, 10 Dec 2026):** a skill Watch Experiment practises by hand (timing with a stopwatch button) is done by the animation in measure mode, and the student reads the result (CP2: the stopwatch starts at A, laps at B and stops at C by itself).
 - **Accuracy:** a Sort of "Better results" against "Keeps people safe".
 - **Exam:** an original exam-style question (never a past-paper one): a results table with one missing reading to predict, calculation parts, an "explain why you plot …" part, a 6-mark method with safety, and a short "why must X stay fixed" part; model answers as bullet points.
 

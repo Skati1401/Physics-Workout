@@ -4,7 +4,7 @@ answer. Also checks 380px has no sideways scroll with every working open. Usage:
 (server on localhost:8765, repo root)."""
 import sys,re
 from playwright.sync_api import sync_playwright
-JS_ROWS="""(()=>[...document.querySelectorAll('.calc-inputs')].map((w,ci)=>({ci,n:w.children.length,np:!!w.parentElement.querySelector('.bar .btn')&&[...w.parentElement.querySelectorAll('.bar .btn')].some(b=>b.textContent==='New problems'||b.textContent==='Next question')})))()"""
+JS_ROWS="""(()=>[...document.querySelectorAll('.calc-inputs')].map((w,ci)=>({ci,n:w.children.length,np:!!w.parentElement.querySelector('.bar .btn')&&[...w.parentElement.querySelectorAll('.bar .btn')].some(b=>b.textContent==='New problems'||b.textContent==='New problem'||b.textContent==='Next question')})))()"""
 def run(pg,page):
     probs=[]
     cards=pg.evaluate(JS_ROWS)
@@ -16,13 +16,13 @@ def run(pg,page):
               const btn=t=>[...host.querySelectorAll('.bar .btn')].find(b=>b.textContent===t);
               btn('Clear').click();const out=[];
               [...w.children].forEach(row=>{const inp=row.querySelector('input');inp.value='999999.123';});
-              btn('Check answers').click();
+              (btn('Check answers')||btn('Check')).click();
               [...w.children].forEach((row,i)=>{const sb=row.querySelector('.calc-show');if(!sb.hidden)sb.click();
                 const ans=row.querySelector('input').value,cw=row.querySelector('.cw'),txt=cw.innerText,lab=row.querySelector('label').innerText;
                 const lines=txt.trim().split(/\\n/);out.push({i,ans,lab,txt,split:!!cw.querySelector('.cw-split'),last:lines.slice(-3).join(' ')});});
               btn('Clear').click();
               [...w.children].forEach((row,i)=>{row.querySelector('input').value=out[i].ans.replace('×10^','e');});
-              btn('Check answers').click();
+              (btn('Check answers')||btn('Check')).click();
               [...w.children].forEach((row,i)=>{out[i].ok=row.querySelector('input').disabled;});
               btn('Clear').click();
               const title=(act&&act.querySelector('.act-title')||{}).textContent||'';
@@ -40,7 +40,7 @@ def run(pg,page):
                 except: pass
                 if not o['split']: bad.append('no givens||steps layout')
                 if bad: probs.append((res['title'],'fixed' if r==0 else 'new%d'%r,o['i'],o['lab'][:60],'; '.join(bad)))
-            if c['np']: pg.evaluate("""(ci)=>{const host=document.querySelectorAll('.calc-inputs')[ci].parentElement;[...host.querySelectorAll('.bar .btn')].find(b=>b.textContent==='New problems'||b.textContent==='Next question').click();}""",c['ci'])
+            if c['np']: pg.evaluate("""(ci)=>{const host=document.querySelectorAll('.calc-inputs')[ci].parentElement;[...host.querySelectorAll('.bar .btn')].find(b=>b.textContent==='New problems'||b.textContent==='New problem'||b.textContent==='Next question').click();}""",c['ci'])
     return cards,probs
 with sync_playwright() as p:
     b=p.chromium.launch()

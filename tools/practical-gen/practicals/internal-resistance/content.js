@@ -184,23 +184,21 @@ const GV={xMin:0,xMax:2,yMin:0,yMax:10,xTicks:[0,0.5,1,1.5,2],yTicks:[0,2,4,6,8,
 }
 
 /* ================= 6. CALCULATE ================= */
-{
-  const body=act('calculate','Calculate','E.m.f. and internal resistance','Use ε = I(R + r) and ε = V + Ir. Press New problems for another set.');
-  createCalc({host:body,questions:[
-    {q:'A cell of e.m.f. 1.50 V and internal resistance 0.60 Ω is connected to a 4.4 Ω resistor. What is the terminal p.d.?',unit:'V',answer:1.32,working:'ε = 1.50 V<br>r = 0.60 Ω<br>R = 4.4 Ω<br>V = ?||ε = I(R + r)<br>1.50 = I × (4.4 + 0.60)<br>1.50 = 5.0 × I<br>I = [[1.50|5.0]]<br>I = 0.30 A<br>V = IR<br>V = 0.30 × 4.4<br>V = 1.32 V',
+// One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
+calcCards('calculate',[
+  {title:'Terminal p.d.',intro:'Use ε = I(R + r) and ε = V + Ir.',q:{q:'A cell of e.m.f. 1.50 V and internal resistance 0.60 Ω is connected to a 4.4 Ω resistor. What is the terminal p.d.?',unit:'V',answer:1.32,working:'ε = 1.50 V<br>r = 0.60 Ω<br>R = 4.4 Ω<br>V = ?||ε = I(R + r)<br>1.50 = I × (4.4 + 0.60)<br>1.50 = 5.0 × I<br>I = [[1.50|5.0]]<br>I = 0.30 A<br>V = IR<br>V = 0.30 × 4.4<br>V = 1.32 V',
      hints:['First find the current from ε = I(R + r).','Then V = IR across the 4.4 Ω resistor.'],
      make:rnd=>{const e=calcPick(rnd,[1.50,1.60,3.00,4.50,6.00,9.00]),r=calcPick(rnd,[0.40,0.50,0.60,0.80,1.0,1.5]),R=calcPick(rnd,[2.0,3.5,4.4,5.0,7.5,10]),T=R+r,I=e/T,V=I*R;
        return {q:`A cell of e.m.f. ${e.toFixed(2)} V and internal resistance ${r.toFixed(2)} Ω is connected to a ${R} Ω resistor. What is the terminal p.d.?`,unit:'V',answer:+V.toPrecision(3),
          hints:['First find the current from ε = I(R + r).',`Then V = IR across the ${R} Ω resistor.`],
-         working:`ε = ${e.toFixed(2)} V<br>r = ${r.toFixed(2)} Ω<br>R = ${R} Ω<br>V = ?||ε = I(R + r)<br>${e.toFixed(2)} = I × (${R} + ${r.toFixed(2)})<br>${e.toFixed(2)} = ${g3(T)} × I<br>I = [[${e.toFixed(2)}|${g3(T)}]]<br>I = ${g3(I)} A<br>V = IR<br>V = ${g3(I)} × ${R}<br>V = ${g3(V)} V`};}},
-    {q:'The terminal p.d. of a battery is 8.2 V when the current is 0.40 A, and 7.0 V when the current is 1.0 A. What is its internal resistance?',unit:'Ω',answer:2,working:'V₁ = 8.2 V, I₁ = 0.40 A<br>V₂ = 7.0 V, I₂ = 1.0 A<br>r = ?||ε = V₁ + I₁r = V₂ + I₂r<br>8.2 + 0.40r = 7.0 + 1.0r<br>8.2 − 7.0 = 1.0r − 0.40r<br>1.2 = 0.60r<br>r = [[1.2|0.60]]<br>r = 2.0 Ω',
+         working:`ε = ${e.toFixed(2)} V<br>r = ${r.toFixed(2)} Ω<br>R = ${R} Ω<br>V = ?||ε = I(R + r)<br>${e.toFixed(2)} = I × (${R} + ${r.toFixed(2)})<br>${e.toFixed(2)} = ${g3(T)} × I<br>I = [[${e.toFixed(2)}|${g3(T)}]]<br>I = ${g3(I)} A<br>V = IR<br>V = ${g3(I)} × ${R}<br>V = ${g3(V)} V`};}}},
+  {title:'Internal resistance from two readings',intro:'Use ε = I(R + r) and ε = V + Ir.',q:{q:'The terminal p.d. of a battery is 8.2 V when the current is 0.40 A, and 7.0 V when the current is 1.0 A. What is its internal resistance?',unit:'Ω',answer:2,working:'V₁ = 8.2 V, I₁ = 0.40 A<br>V₂ = 7.0 V, I₂ = 1.0 A<br>r = ?||ε = V₁ + I₁r = V₂ + I₂r<br>8.2 + 0.40r = 7.0 + 1.0r<br>8.2 − 7.0 = 1.0r − 0.40r<br>1.2 = 0.60r<br>r = [[1.2|0.60]]<br>r = 2.0 Ω',
      hints:['ε is the same both times, so V₁ + I₁r = V₂ + I₂r.','Collect the r terms on one side.'],
      make:rnd=>{const e=calcPick(rnd,[4.5,6.0,9.0,12.0]),r=calcPick(rnd,[0.5,1.0,1.5,2.0,2.5]),I1=calcPick(rnd,[0.20,0.40,0.50]),I2=calcPick(rnd,[1.0,1.2,1.5,2.0]),V1=+(e-I1*r).toFixed(2),V2=+(e-I2*r).toFixed(2),dV=+(V1-V2).toFixed(2),dI=+(I2-I1).toFixed(2);
        return {q:`The terminal p.d. of a battery is ${V1} V when the current is ${I1.toFixed(2)} A, and ${V2} V when the current is ${I2.toFixed(1)} A. What is its internal resistance?`,unit:'Ω',answer:r,
          hints:['ε is the same both times, so V₁ + I₁r = V₂ + I₂r.','Collect the r terms on one side.'],
-         working:`V₁ = ${V1} V, I₁ = ${I1.toFixed(2)} A<br>V₂ = ${V2} V, I₂ = ${I2.toFixed(1)} A<br>r = ?||ε = V₁ + I₁r = V₂ + I₂r<br>${V1} + ${I1.toFixed(2)}r = ${V2} + ${I2.toFixed(1)}r<br>${V1} − ${V2} = ${I2.toFixed(1)}r − ${I1.toFixed(2)}r<br>${dV} = ${dI}r<br>r = [[${dV}|${dI}]]<br>r = ${g3(r)} Ω`};}}
-  ]});
-}
+         working:`V₁ = ${V1} V, I₁ = ${I1.toFixed(2)} A<br>V₂ = ${V2} V, I₂ = ${I2.toFixed(1)} A<br>r = ?||ε = V₁ + I₁r = V₂ + I₂r<br>${V1} + ${I1.toFixed(2)}r = ${V2} + ${I2.toFixed(1)}r<br>${V1} − ${V2} = ${I2.toFixed(1)}r − ${I1.toFixed(2)}r<br>${dV} = ${dI}r<br>r = [[${dV}|${dI}]]<br>r = ${g3(r)} Ω`};}}}
+]);
 
 /* ================= 7. ACCURACY AND SAFETY ================= */
 {

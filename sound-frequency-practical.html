@@ -1189,7 +1189,7 @@ function createCalc(cfg){
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
-  const b=bar(host,[{label:'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
@@ -1213,10 +1213,10 @@ function createCalc(cfg){
     });
   };
   if(makers.some(Boolean)){
-    const nb=mk('button','btn',cyc?'Next question':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
+    const nb=mk('button','btn',cyc?'Next question':qs.length===1?'New problem':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
     nb.addEventListener('click',()=>{
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
-      reset();b.say(cyc?'':'New problems: same skills, new questions.','');});
+      reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
   function check(){
     let ok=0,blank=0,bad=0;
@@ -1230,7 +1230,7 @@ function createCalc(cfg){
       if(isFinite(v)&&numClose(v,q.answer)){inp.disabled=true;inp.classList.add('pop');inp.classList.remove('is-wrong');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
       else{bad++;inp.classList.add('is-wrong');inp.closest('.calc-input-row').querySelector('.calc-show').hidden=false;fb.textContent=q.hint||'Not quite. Check the rearrangement and the units, then try again.';fb.className='calc-fb bad';}
     });
-    if(ok===qs.length){b.say('All '+qs.length+' correct.','good');celebrate(b.msg);}
+    if(ok===qs.length){b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');celebrate(b.msg);}
     else b.say(ok+' of '+qs.length+' correct'+(blank?', '+blank+' left blank':'')+'.',bad?'bad':'');
   }
   function reset(){
@@ -1249,9 +1249,26 @@ function createCalc(cfg){
         e.value=v;
         if(s.ok&&s.ok[i]){e.disabled=true;const fb=e.closest('.calc-input-row').querySelector('.calc-fb');fb.textContent='Correct.';fb.className='calc-fb good';}
       });
-      if(qs.every((q,i)=>inp(i).disabled))b.say('All '+qs.length+' correct.','good');
+      if(qs.every((q,i)=>inp(i).disabled))b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');
     },
     isDone:()=>qs.every((q,i)=>inp(i).disabled)});
+}
+
+// One question per card (Alex, 10 Dec 2026): an IAL or IB practical's Calculate tab shows one question on each card, with hints,
+// paired two to a row. New problem (or Next question, on a card given cycle) gives another version. cards: [{title, intro, and one of
+// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none)}].
+function calcCards(panel,cards){
+  const made=cards.map((c,i)=>{
+    const body=act(panel,'Calculate',c.title,c.intro||'');
+    const add=g=>c.hints?rnd=>{const q=g(rnd);if(!q.hints)q.hints=c.hints;return q;}:g;
+    let qs;
+    if(c.cycle){const cy=c.cycle.map(add);qs=Object.assign([calcFix(cy[0],c.seed||i+1)],{cycle:cy});}
+    else if(c.gen)qs=[calcFix(add(c.gen),c.seed||i+1)];
+    else{const q=Object.assign({},c.q);if(c.hints&&!q.hints)q.hints=c.hints;if(q.make)q.make=add(q.make);qs=[q];}
+    createCalc({host:body,questions:qs});
+    return body.closest('.act');
+  });
+  for(let i=0;i+1<made.length;i+=2){const pr=mk('div','act-pair');made[i].parentNode.insertBefore(pr,made[i]);pr.appendChild(made[i]);pr.appendChild(made[i+1]);}
 }
 
 /* ================= reorder (live reorder + up/down buttons) ================= */
