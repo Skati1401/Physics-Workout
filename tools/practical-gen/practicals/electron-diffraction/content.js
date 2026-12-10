@@ -122,10 +122,10 @@ const GS={xMin:0,xMax:64,yMin:-3,yMax:2,xTicks:[0,8,16,24,32,40,48,56,64],yTicks
 calcCards('calculate',[
   {title:'Wavelength after acceleration',eq:'E<sub>k</sub> = eV, E<sub>k</sub> = [[p²|2m]], p = mv and λ = [[h|p]]',intro:''+CONSTS,q:{q:'A spaceship’s electron microscope accelerates electrons from rest through 4.5 kV. What is their de Broglie wavelength?',unit:'m',answer:1.83e-11,
      working:'V = 4.5 kV = 4500 V<br>λ = ?||E<sub>k</sub> = eV<br>E<sub>k</sub> = 1.60 × 10⁻¹⁹ × 4500<br>E<sub>k</sub> = 7.200 × 10⁻¹⁶ J<br>E<sub>k</sub> = [[p²|2m<sub>e</sub>]]<br>p = √(2 × 9.11 × 10⁻³¹ × 7.200 × 10⁻¹⁶)<br>p = 3.622 × 10⁻²³ kg m s⁻¹<br>λ = [[h|p]]<br>λ = [[6.63 × 10⁻³⁴|3.622 × 10⁻²³]]<br>λ = 1.83 × 10⁻¹¹ m',
-     hints:['E<sub>k</sub> = eV, with V in volts.','p = √(2m<sub>e</sub>E<sub>k</sub>).','λ = [[h|p]].'],
+     hints:['Find E<sub>k</sub> first, with V in volts.','p = √(2m<sub>e</sub>E<sub>k</sub>).','λ = [[h|p]].'],
      make:rnd=>{const kv=calcPick(rnd,[1.5,2.5,3.5,4.5,6.0,8.0,10]),ctx=calcPick(rnd,['A spaceship’s electron microscope accelerates','A Mars rover’s electron gun accelerates','An electron diffraction tube accelerates','A space probe’s electron beam instrument accelerates']),V=kv*1000,Ek=EC*V,p=Math.sqrt(2*ME*Ek),l=H/p;
        return {q:`${ctx} electrons from rest through ${kv} kV. What is their de Broglie wavelength?`,unit:'m',answer:+l.toPrecision(3),
-         hints:['E<sub>k</sub> = eV, with V in volts.','p = √(2m<sub>e</sub>E<sub>k</sub>).','λ = [[h|p]].'],
+         hints:['Find E<sub>k</sub> first, with V in volts.','p = √(2m<sub>e</sub>E<sub>k</sub>).','λ = [[h|p]].'],
          working:`V = ${kv} kV = ${calcNum(V)} V<br>λ = ?||E<sub>k</sub> = eV<br>E<sub>k</sub> = 1.60 × 10⁻¹⁹ × ${calcNum(V)}<br>E<sub>k</sub> = ${sf(Ek,4)} J<br>E<sub>k</sub> = [[p²|2m<sub>e</sub>]]<br>p = √(2 × 9.11 × 10⁻³¹ × ${sf(Ek,4)})<br>p = ${sf(p,4)} kg m s⁻¹<br>λ = [[h|p]]<br>λ = [[6.63 × 10⁻³⁴|${sf(p,4)}]]<br>λ = ${sf(l)} m`};}}},
   {title:'Accelerating p.d. for a wavelength',eq:'E<sub>k</sub> = eV, E<sub>k</sub> = [[p²|2m]], p = mv and λ = [[h|p]]',intro:''+CONSTS,q:{q:'Kenji wants electrons with a de Broglie wavelength of 2.50 × 10⁻¹¹ m. Through what potential difference must he accelerate them from rest?',unit:'V',answer:2410,
      working:'λ = 2.50 × 10⁻¹¹ m<br>V = ?||λ = [[h|p]]<br>2.50 × 10⁻¹¹ = [[6.63 × 10⁻³⁴|p]]<br>p = [[6.63 × 10⁻³⁴|2.50 × 10⁻¹¹]]<br>p = 2.652 × 10⁻²³ kg m s⁻¹<br>E<sub>k</sub> = [[p²|2m<sub>e</sub>]]<br>E<sub>k</sub> = [[(2.652 × 10⁻²³)²|2 × 9.11 × 10⁻³¹]]<br>E<sub>k</sub> = 3.860 × 10⁻¹⁶ J<br>E<sub>k</sub> = eV<br>3.860 × 10⁻¹⁶ = 1.60 × 10⁻¹⁹ × V<br>V = [[3.860 × 10⁻¹⁶|1.60 × 10⁻¹⁹]]<br>V = 2410 V',
@@ -136,18 +136,18 @@ calcCards('calculate',[
          working:`λ = ${l.toFixed(2)} × 10⁻¹¹ m<br>V = ?||λ = [[h|p]]<br>${l.toFixed(2)} × 10⁻¹¹ = [[6.63 × 10⁻³⁴|p]]<br>p = [[6.63 × 10⁻³⁴|${l.toFixed(2)} × 10⁻¹¹]]<br>p = ${sf(p,4)} kg m s⁻¹<br>E<sub>k</sub> = [[p²|2m<sub>e</sub>]]<br>E<sub>k</sub> = [[(${sf(p,4)})²|2 × 9.11 × 10⁻³¹]]<br>E<sub>k</sub> = ${sf(Ek,4)} J<br>E<sub>k</sub> = eV<br>${sf(Ek,4)} = 1.60 × 10⁻¹⁹ × V<br>V = [[${sf(Ek,4)}|1.60 × 10⁻¹⁹]]<br>V = ${calcNum(+V.toPrecision(3))} V`};}}},
   {title:'Diameter of a ring',eq:'E<sub>k</sub> = eV, E<sub>k</sub> = [[p²|2m]], p = mv and λ = [[h|p]]',intro:''+CONSTS,q:{q:'Electrons accelerated through 3.0 kV pass through graphite with atom spacing d = 2.13 × 10⁻¹⁰ m. The screen is 14.0 cm from the graphite. Use θ ≈ [[λ|d]] to find the diameter of the ring.',unit:'cm',answer:2.96,
      working:'V = 3000 V<br>d = 2.13 × 10⁻¹⁰ m<br>L = 0.140 m<br>D = ?||λ = [[h|√(2m<sub>e</sub>eV)]]<br>λ = [[6.63 × 10⁻³⁴|√(2 × 9.11 × 10⁻³¹ × 1.60 × 10⁻¹⁹ × 3000)]]<br>λ = 2.242 × 10⁻¹¹ m<br>θ ≈ [[λ|d]]<br>θ = [[2.242 × 10⁻¹¹|2.13 × 10⁻¹⁰]]<br>θ = 0.1053 rad<br>D = 2L tan θ<br>D = 2 × 0.140 × tan 0.1053<br>D = 0.0296 m = 2.96 cm',
-     hints:['First find λ from eV = [[p²|2m<sub>e</sub>]] and λ = [[h|p]].','θ ≈ [[λ|d]] gives θ in radians.','The ring’s radius is L tan θ, so D = 2L tan θ.'],
+     hints:['First find λ from the accelerating voltage.','θ ≈ [[λ|d]] gives θ in radians.','The ring’s radius is L tan θ, so D = 2L tan θ.'],
      make:rnd=>{const kv=calcPick(rnd,[2.0,2.5,3.0,4.0,5.0]),dd=calcPick(rnd,[1.23,2.13]),Lc=calcPick(rnd,[12.0,13.5,14.0,15.0]),l=lamV(kv*1000),th=l/(dd*1e-10),D=2*Lc*Math.tan(th);
        return {q:`Electrons accelerated through ${kv.toFixed(1)} kV pass through graphite with atom spacing d = ${dd.toFixed(2)} × 10⁻¹⁰ m. The screen is ${Lc.toFixed(1)} cm from the graphite. Use θ ≈ [[λ|d]] to find the diameter of the ring.`,unit:'cm',answer:+D.toPrecision(3),
-         hints:['First find λ from eV = [[p²|2m<sub>e</sub>]] and λ = [[h|p]].','θ ≈ [[λ|d]] gives θ in radians.','The ring’s radius is L tan θ, so D = 2L tan θ.'],
+         hints:['First find λ from the accelerating voltage.','θ ≈ [[λ|d]] gives θ in radians.','The ring’s radius is L tan θ, so D = 2L tan θ.'],
          working:`V = ${calcNum(kv*1000)} V<br>d = ${dd.toFixed(2)} × 10⁻¹⁰ m<br>L = ${(Lc/100).toFixed(3)} m<br>D = ?||λ = [[h|√(2m<sub>e</sub>eV)]]<br>λ = [[6.63 × 10⁻³⁴|√(2 × 9.11 × 10⁻³¹ × 1.60 × 10⁻¹⁹ × ${calcNum(kv*1000)})]]<br>λ = ${sf(l,4)} m<br>θ ≈ [[λ|d]]<br>θ = [[${sf(l,4)}|${dd.toFixed(2)} × 10⁻¹⁰]]<br>θ = ${th.toFixed(4)} rad<br>D = 2L tan θ<br>D = 2 × ${(Lc/100).toFixed(3)} × tan ${th.toFixed(4)}<br>D = ${(D/100).toPrecision(3)} m = ${D.toPrecision(3)} cm`};}}},
   {title:'Angle of the first minimum',intro:''+CONSTS,q:{q:'A beam of electrons moving at 4.0 × 10⁶ m s⁻¹ passes through a gap of width 6.0 × 10⁻¹⁰ m. Find the angle of the first minimum, in degrees.',unit:'°',answer:17.4,
      working:'v = 4.0 × 10⁶ m s⁻¹<br>b = 6.0 × 10⁻¹⁰ m<br>θ = ?||p = m<sub>e</sub>v<br>p = 9.11 × 10⁻³¹ × 4.0 × 10⁶<br>p = 3.644 × 10⁻²⁴ kg m s⁻¹<br>λ = [[h|p]]<br>λ = [[6.63 × 10⁻³⁴|3.644 × 10⁻²⁴]]<br>λ = 1.819 × 10⁻¹⁰ m<br>θ = [[λ|b]]<br>θ = [[1.819 × 10⁻¹⁰|6.0 × 10⁻¹⁰]]<br>θ = 0.3032 rad<br>θ = 17.4°',
-     hints:['p = m<sub>e</sub>v, then λ = [[h|p]].','θ = [[λ|b]] is in radians: multiply by [[180|π]].'],
+     hints:['Find p, then λ.','θ = [[λ|b]] is in radians: multiply by [[180|π]].'],
      make:retry(rnd=>{const v=calcPick(rnd,[2.0,2.5,3.0,4.0,5.0,6.0]),b=calcPick(rnd,[4.0,5.0,6.0,8.0,10]),p=ME*v*1e6,l=H/p,th=l/(b*1e-10);
        if(th>0.45||th<0.08)return null;const deg=th*180/Math.PI;
        return {q:`A beam of electrons moving at ${v.toFixed(1)} × 10⁶ m s⁻¹ passes through a gap of width ${b.toFixed(1)} × 10⁻¹⁰ m. Find the angle of the first minimum, in degrees.`,unit:'°',answer:+deg.toPrecision(3),
-         hints:['p = m<sub>e</sub>v, then λ = [[h|p]].','θ = [[λ|b]] is in radians: multiply by [[180|π]].'],
+         hints:['Find p, then λ.','θ = [[λ|b]] is in radians: multiply by [[180|π]].'],
          working:`v = ${v.toFixed(1)} × 10⁶ m s⁻¹<br>b = ${b.toFixed(1)} × 10⁻¹⁰ m<br>θ = ?||p = m<sub>e</sub>v<br>p = 9.11 × 10⁻³¹ × ${v.toFixed(1)} × 10⁶<br>p = ${sf(p,4)} kg m s⁻¹<br>λ = [[h|p]]<br>λ = [[6.63 × 10⁻³⁴|${sf(p,4)}]]<br>λ = ${sf(l,4)} m<br>θ = [[λ|b]]<br>θ = [[${sf(l,4)}|${b.toFixed(1)} × 10⁻¹⁰]]<br>θ = ${th.toFixed(4)} rad<br>θ = ${deg.toPrecision(3)}°`};})}}
 ]);
 }

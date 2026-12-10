@@ -294,7 +294,7 @@ const oq4=rnd=>{
 };
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Period, mass and stiffness',eq:''+TM+', with T = [[time for 10 oscillations|10]]',intro:'',hints:['T = [[time for 10 oscillations|10]].','Square both sides of '+TM+': T² = [[4π²m|k]].','Rearrange for the unknown.'],gen:oq1,seed:2},
+  {title:'Period, mass and stiffness',eq:''+TM+', with T = [[time for 10 oscillations|10]]',intro:'',hints:['T = [[time for 10 oscillations|10]].','Square both sides: T² = [[4π²m|k]].','Rearrange for the unknown.'],gen:oq1,seed:2},
   {title:'Period of a mass on a spring',eq:''+TM+'',intro:'',gen:oq2,seed:3},
   {title:'Using the gradient of T² against m',intro:'Use the gradient (and the intercept) of the line of best fit.',hints:['T² = [[4π²|k]]m, so the gradient = [[4π²|k]].','Rearrange for k.'],gen:oq3,seed:1},
   {title:'Using a gradient and an intercept',intro:'Use the gradient (and the intercept) of the line of best fit.',gen:oq4,seed:4}

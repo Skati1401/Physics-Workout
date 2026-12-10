@@ -199,24 +199,24 @@ const GV={xMin:0,xMax:2.5,yMin:0,yMax:100,xTicks:[0,0.5,1,1.5,2,2.5],yTicks:[0,2
 calcCards('calculate',[
   {title:'Wave speed from the tension',eq:'v = √(T/μ) and v = fλ',intro:'With n loops on a string of length L, each loop is half a wavelength.',q:{q:'A string has a mass per unit length of 2.50 × 10⁻³ kg m⁻¹ and is under a tension of 40.0 N. What is the speed of waves on the string?',unit:'m s⁻¹',answer:126,
      working:'T = 40.0 N<br>μ = 2.50 × 10⁻³ kg m⁻¹<br>v = ?||v = √(T/μ)<br>v² = [[T|μ]]<br>v² = [[40.0|2.50 × 10⁻³]]<br>v² = 16 000<br>v = 126 m s⁻¹',
-     hints:['v = √(T/μ): divide first, then take the square root.'],
+     hints:['Divide T by μ first, then take the square root.'],
      make:rnd=>{const T=calcPick(rnd,[10,20,30,60,90]),mu=calcPick(rnd,[1.5,2,4,5,6]),v2=T/(mu/1000);
        return {q:`A string has a mass per unit length of ${mu.toFixed(2)} × 10⁻³ kg m⁻¹ and is under a tension of ${T.toFixed(1)} N. What is the speed of waves on the string?`,unit:'m s⁻¹',answer:+Math.sqrt(v2).toPrecision(3),
-         hints:['v = √(T/μ): divide first, then take the square root.'],
+         hints:['Divide T by μ first, then take the square root.'],
          working:`T = ${T.toFixed(1)} N<br>μ = ${mu.toFixed(2)} × 10⁻³ kg m⁻¹<br>v = ?||v = √(T/μ)<br>v² = [[T|μ]]<br>v² = [[${T.toFixed(1)}|${mu.toFixed(2)} × 10⁻³]]<br>v² = ${g4(v2)}<br>v = ${g3(Math.sqrt(v2))} m s⁻¹`};}}},
   {title:'Lowest frequency',eq:'v = √(T/μ) and v = fλ',intro:'With n loops on a string of length L, each loop is half a wavelength.',q:{q:'A string 0.650 m long is under a tension of 72.0 N. Its mass per unit length is 1.80 × 10⁻³ kg m⁻¹. What is the lowest frequency that gives a standing wave on it?',unit:'Hz',answer:154,
      working:'L = 0.650 m<br>T = 72.0 N<br>μ = 1.80 × 10⁻³ kg m⁻¹<br>f = ?||v² = [[T|μ]]<br>v² = [[72.0|1.80 × 10⁻³]]<br>v = 200.0 m s⁻¹<br>λ = 2L<br>λ = 2 × 0.650<br>λ = 1.300 m<br>v = fλ<br>f = [[v|λ]]<br>f = [[200.0|1.300]]<br>f = 154 Hz',
-     hints:['The lowest frequency gives one loop, so the wavelength is twice the length of the string.','Find v from √(T/μ), then use v = fλ.'],
+     hints:['The lowest frequency gives one loop, so the wavelength is twice the length of the string.','Find v from the tension first, then f.'],
      make:rnd=>{const L=calcPick(rnd,[0.45,0.55,0.65,0.75,0.85]),T=calcPick(rnd,[50,60,80,100]),mu=calcPick(rnd,[1.2,2,2.5,4]),v=Math.sqrt(T/(mu/1000)),f=v/(2*L);
        return {q:`A string ${L.toFixed(3)} m long is under a tension of ${T.toFixed(1)} N. Its mass per unit length is ${mu.toFixed(2)} × 10⁻³ kg m⁻¹. What is the lowest frequency that gives a standing wave on it?`,unit:'Hz',answer:+f.toPrecision(3),
-         hints:['The lowest frequency gives one loop, so the wavelength is twice the length of the string.','Find v from √(T/μ), then use v = fλ.'],
+         hints:['The lowest frequency gives one loop, so the wavelength is twice the length of the string.','Find v from the tension first, then f.'],
          working:`L = ${L.toFixed(3)} m<br>T = ${T.toFixed(1)} N<br>μ = ${mu.toFixed(2)} × 10⁻³ kg m⁻¹<br>f = ?||v² = [[T|μ]]<br>v² = [[${T.toFixed(1)}|${mu.toFixed(2)} × 10⁻³]]<br>v = ${g4(v)} m s⁻¹<br>λ = 2L<br>λ = 2 × ${L.toFixed(3)}<br>λ = ${g4(2*L)} m<br>v = fλ<br>f = [[v|λ]]<br>f = [[${g4(v)}|${g4(2*L)}]]<br>f = ${g3(f)} Hz`};}}},
   {title:'Wave speed from the loops',eq:'v = √(T/μ) and v = fλ',intro:'With n loops on a string of length L, each loop is half a wavelength.',q:{q:'A string 1.20 m long vibrates with three loops when the frequency is 60.0 Hz. What is the speed of the waves on the string?',unit:'m s⁻¹',answer:48,
      working:'L = 1.20 m<br>three loops<br>f = 60.0 Hz<br>v = ?||L = 3 × [[λ|2]]<br>λ = [[2 × 1.20|3]]<br>λ = 0.800 m<br>v = fλ<br>v = 60.0 × 0.800<br>v = 48.0 m s⁻¹',
      hints:['Each loop is half a wavelength, so three loops are one and a half wavelengths.']}},
   {title:'Mass per unit length',eq:'v = √(T/μ) and v = fλ',intro:'With n loops on a string of length L, each loop is half a wavelength.',q:{q:'A 0.500 kg mass hangs from a string that passes over a pulley. The string vibrates in one loop, 0.800 m long, at 35.0 Hz. What is the mass per unit length of the string, in g m⁻¹?',unit:'g m⁻¹',answer:1.56,
      working:'m = 0.500 kg<br>L = 0.800 m<br>f = 35.0 Hz<br>μ = ?||λ = 2L<br>λ = 1.600 m<br>v = fλ<br>v = 35.0 × 1.600<br>v = 56.00 m s⁻¹<br>T = mg<br>T = 0.500 × 9.81<br>T = 4.905 N<br>v² = [[T|μ]]<br>μ = [[T|v²]]<br>μ = [[4.905|56.00²]]<br>μ = 1.564 × 10⁻³ kg m⁻¹<br>μ = 1.56 g m⁻¹',
-     hints:['Find the speed from v = fλ, with λ = 2L for one loop.','The tension is the weight of the hanging mass. Then rearrange v² = T/μ.']}}
+     hints:['Find the speed first, with λ = 2L for one loop.','The tension is the weight of the hanging mass. Then rearrange v² = T/μ.']}}
 ]);
 
 /* ================= 7. ACCURACY AND SAFETY ================= */
