@@ -15,6 +15,35 @@ const INDEX = [
  {"id":"ial-WPH11-jan-2020_q14","ref":"WPH11 Jan 2020 Q14","unit":1,"topic":"1.4","cw":"Explain"},
  {"id":"as-8PH0-01-nov-2021_q15~b","ref":"8PH0/01 Nov 2021 Q15(b)","unit":1,"topic":"1.4","cw":"Explain"},
  {"id":"as-8PH0-02-jun-2024_q13~b","ref":"8PH0/02 Jun 2024 Q13(b)","unit":1,"topic":"1.4","cw":"Explain"},
+ {"id":"ial-WPH12-oct-2020_q13~b","ref":"WPH12 Oct 2020 Q13(b)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"a2-9PH0-02-specimen_q13","ref":"9PH0/02 Specimen Q13","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"as-8PH0-01-specimen_q17~b","ref":"8PH0/01 Specimen Q17(b)","unit":2,"topic":"2.3","cw":"Discuss"},
+ {"id":"as-8PH0-02-jun-2019_q11~a","ref":"8PH0/02 Jun 2019 Q11(a)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"a2-9PH0-02-jun-2023_q17~a","ref":"9PH0/02 Jun 2023 Q17(a)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"as-8PH0-02-oct-2020_q13~b","ref":"8PH0/02 Oct 2020 Q13(b)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"as-8PH0-02-specimen_q13~b","ref":"8PH0/02 Specimen Q13(b)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"a2-9PH0-02-jun-2017_q15","ref":"9PH0/02 Jun 2017 Q15","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"as-8PH0-02-nov-2021_q13","ref":"8PH0/02 Nov 2021 Q13","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"as-8PH0-02-jun-2016_q13~a","ref":"8PH0/02 Jun 2016 Q13(a)","unit":2,"topic":"2.3","cw":"Discuss"},
+ {"id":"ial-WPH12-jan-2020_q13","ref":"WPH12 Jan 2020 Q13","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"as-8PH0-02-jun-2022_q10","ref":"8PH0/02 Jun 2022 Q10","unit":2,"topic":"2.3","cw":"Describe"},
+ {"id":"as-8PH0-02-jun-2017_q15","ref":"8PH0/02 Jun 2017 Q15","unit":2,"topic":"2.3","cw":"Discuss"},
+ {"id":"a2-9PH0-02-oct-2020_q17~a","ref":"9PH0/02 Oct 2020 Q17(a)","unit":2,"topic":"2.3","cw":"Discuss"},
+ {"id":"a2-9PH0-02-jun-2017_q17~a","ref":"9PH0/02 Jun 2017 Q17(a)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"ial-WPH12-jun-2021_q15~b","ref":"WPH12 Jun 2021 Q15(b)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2023_q7~a","ref":"9PH0/03 Jun 2023 Q7(a)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"a2-9PH0-02-jun-2024_q18~a","ref":"9PH0/02 Jun 2024 Q18(a)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"ial-WPH12-oct-2021_q16~a","ref":"WPH12 Oct 2021 Q16(a)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"a2-9PH0-02-jun-2022_q19~b","ref":"9PH0/02 Jun 2022 Q19(b)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"as-8PH0-02-jun-2023_q15~d","ref":"8PH0/02 Jun 2023 Q15(d)","unit":2,"topic":"2.3","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2024_q3","ref":"9PH0/03 Jun 2024 Q3","unit":2,"topic":"2.4","cw":"Explain"},
+ {"id":"as-8PH0-01-jun-2023_q14","ref":"8PH0/01 Jun 2023 Q14","unit":2,"topic":"2.4","cw":"Explain"},
+ {"id":"as-8PH0-01-jun-2024_q14~b","ref":"8PH0/01 Jun 2024 Q14(b)","unit":2,"topic":"2.4","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2022_q9~a","ref":"9PH0/03 Jun 2022 Q9(a)","unit":2,"topic":"2.4","cw":"Discuss"},
+ {"id":"ial-WPH12-jan-2021_q16","ref":"WPH12 Jan 2021 Q16","unit":2,"topic":"2.4","cw":"Explain"},
+ {"id":"as-8PH0-01-jun-2017_q14~c","ref":"8PH0/01 Jun 2017 Q14(c)","unit":2,"topic":"2.4","cw":"Explain"},
+ {"id":"as-8PH0-01-oct-2020_q14~b","ref":"8PH0/01 Oct 2020 Q14(b)","unit":2,"topic":"2.4","cw":"Explain"},
+ {"id":"ial-WPH12-oct-2019_q14~a","ref":"WPH12 Oct 2019 Q14(a)","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2024_q8~a","ref":"9PH0/03 Jun 2024 Q8(a)","unit":4,"topic":"4.3","cw":"Describe"},
  {"id":"a2-9PH0-03-jun-2019_q8~b","ref":"9PH0/03 Jun 2019 Q8(b)","unit":4,"topic":"4.3","cw":"Discuss"},
  {"id":"a2-9PH0-03-nov-2021_q6~a","ref":"9PH0/03 Nov 2021 Q6(a)","unit":4,"topic":"4.3","cw":"Explain"},
@@ -2695,4 +2724,1734 @@ Explain why colliding beam experiments allow a new particle with the larger mass
     rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
   },
   prompts: [['Fixed target','What momentum is there before a fixed-target collision, so what must the products have?'],['Colliding beams','What is the total momentum before and after a head-on collision?'],['Energy to mass','In each case, how much of the kinetic energy can become mass?']]
+});
+// ---------- Unit 2 (added 10 Dec 2026) ----------
+
+// Topic 2.3 – Waves and the particle nature of light
+
+defQ('ial-WPH12-oct-2020_q13~b', {
+  shape: 'Three short chains: diffraction to the far ear; one ear (antiphase → destructive → cancelled); the other ear (in phase → constructive → louder); the ears are half a wavelength apart',
+  text: `Active Noise Reduction (ANR) is a system used to reduce unwanted noise. In ANR a second sound wave is produced that cancels the first. ANR is used in aircraft to reduce the noise heard from the engine.
+For a particular passenger in an aircraft, the noise from the engine travels as a wave towards the passenger from the front. An ANR system creates a second sound wave that is directed towards the passenger from the side, as shown.
+[img:anrplan]
+Explain how this can lead to the sound being cancelled for one ear but louder for the other ear.`,
+  decode: [
+    [1,'How the ANR sound reaches the far ear','It has to diffract around the head.'],
+    [1,'Why the sound cancels at one ear','The waves arrive in antiphase, so there is destructive interference.'],
+    [1,'Why the sound is louder at the other ear','The waves arrive in phase, so there is constructive interference.'],
+    [1,'Why the two ears are different','The ears are about half a wavelength apart (about 20 cm).'],
+    [0,'Calculating the wavelength of the engine noise','That was part (a).'],
+    [0,'How loud an aircraft engine is','Not part of the explanation.'],
+    [0,'Why the noise travels faster in warm air','Not relevant.'],
+    [0,'How a microphone picks up the engine noise','You need to explain the interference, not how the system works.']
+  ],
+  ok: [
+    ['d1','The sound from the ANR system has to diffract around the head to reach the far ear.','IP1'],
+    ['n1','At one ear the two waves arrive in antiphase.','IP4'],
+    ['n2','So destructive interference happens there and the sound is cancelled.','IP2'],
+    ['l1','At the other ear the two waves arrive in phase.','IP5'],
+    ['l2','So constructive interference happens there and the sound is louder.','IP3'],
+    ['d2','This can happen because the distance between the ears is about half a wavelength.','IP6']
+  ],
+  wrong: [
+    ['x1','The two waves have different frequencies, so they cancel at one ear only.','Wrong: to cancel, the two waves must have the same frequency (be coherent). The ears differ because the path lengths differ.',['different frequenc']],
+    ['x2','Constructive interference happens where the waves are in antiphase.','Wrong: constructive interference happens where the waves are in phase. In antiphase they interfere destructively.',['constructive[^.;]*antiphase','antiphase[^.;]*constructive']]
+  ],
+  irr: [
+    ['i1','Aircraft engines are very loud.','True, but it doesn’t explain the difference between the ears.'],
+    ['i2','The speed of sound in air is about 340 m/s.','True, but on its own it doesn’t explain the difference between the ears.']
+  ],
+  chains: [['Reaching the ears','d1 d2'],['Cancelled','n1|n2'],['Louder','l1|l2']],
+  concl: null,
+  gaps: [
+    ['n1','Missing link: how do the two waves arrive at the ear where the sound cancels?', [['phase',['phase','antiphase','180']],['opposite / antiphase',['antiphase','out of phase','180','half']]]],
+    ['d2','Missing link: why are the two ears different?', [['distance between the ears',['ear','head']],['half a wavelength',['half','20 cm','0.2 m','λ/2']]]]
+  ],
+  ms: [
+    ['IP1','sound (from the ANR) has to diffract to reach the furthest ear', [[['diffract'],['ear','reach','around','head','other side','far']]]],
+    ['IP2','(sound) cancelled when destructive interference takes place (accept minimum amplitude)', [[['destructive'],['cancel','quiet','silent','no sound','minimum']],[['cancel'],['interfer','superpos']]]],
+    ['IP3','(sound) louder when constructive interference takes place (accept maximum amplitude)', [[['constructive'],['loud','maximum','larger amplitude','reinforce']]]],
+    ['IP4','destructive interference is where the waves are in antiphase', [[['antiphase','out of phase','180','π','pi rad','half a wavelength','half wavelength','λ/2']]]],
+    ['IP5','constructive interference is where the waves are in phase', [[['constructive','louder','reinforce','in phase'],['in phase','whole number of wavelengths','nλ','zero phase']]]],
+    ['IP6','when the distance between the ears is half a wavelength (approximately 20 cm)', [[['ears','ear','head'],['half a wavelength','half wavelength','λ/2','20 cm','0.2 m','20cm']]]]
+  ],
+  ex: {
+    s: ['The sound from the ANR system diffracts around the head to reach the far ear.',
+        'At one ear the two waves are in antiphase, so destructive interference cancels the sound.',
+        'At the other ear the waves are in phase, so they interfere constructively.',
+        'The two waves have different frequencies, so they cancel at one ear only.',
+        'So the sound is louder at that ear.'],
+    credit: {IP1:[0], IP2:[1], IP4:[1], IP5:[2]},
+    missing: {IP3:'The answer says the waves interfere constructively but never links that to the sound being louder in the same step. Sentence 5 comes after the wrong sentence, so the link is lost.', IP6:'Never says why the ears differ: they are about half a wavelength apart.'},
+    wrong: {3:'The two waves must have the same frequency to cancel. It is the different path lengths to the two ears that matter.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. This mark scheme also says each linkage mark needs at least 2 points from its own half (IP1–IP3, then IP4–IP6). The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Reaching both ears','How does the ANR sound get to the ear on the far side?'],['Cancelled','How do the waves arrive at the ear where the sound cancels, and what happens?'],['Louder','How do they arrive at the other ear, and why are the two ears different?']]
+});
+
+defQ('a2-9PH0-02-specimen_q13', {
+  shape: 'Two chains: quieter (reflections → antiphase → destructive) and louder (in phase → constructive), then the fix (absorbing material)',
+  text: `The photograph shows a pipe organ in a concert hall.
+When the organ is played, sound travels through the air to a person in the audience as a wave. It is found that there are some positions in the concert hall where particular frequencies are quieter than others.
+Explain why this might be the case and give an action that could be taken to eliminate this problem.`,
+  decode: [
+    [1,'What happens to sound at the surfaces of the hall','It is reflected, so sound reaches a seat by more than one path.'],
+    [1,'How some frequencies arrive at some seats','With a phase difference of π (an odd number of half wavelengths).'],
+    [1,'What that does to those frequencies','Destructive interference: they are quieter.'],
+    [1,'How other frequencies arrive','In phase (a whole number of wavelengths), so constructive interference makes them louder.'],
+    [1,'How to fix it','Cover the surfaces with absorbing material to reduce the reflections.'],
+    [0,'How an organ pipe makes its note','The question is about the hall, not the pipe.'],
+    [0,'The speed of sound in air','Not needed for the explanation.'],
+    [0,'How loud the organ is','The problem is about some frequencies at some places.']
+  ],
+  ok: [
+    ['r1','Sound waves are reflected from the walls and other surfaces of the hall.','IP1'],
+    ['q1','At some positions, some frequencies arrive by different paths with a phase difference of π, an odd number of half wavelengths.','IP2'],
+    ['q2','So destructive interference happens, and those frequencies are quieter.','IP3'],
+    ['l1','Other frequencies arrive in phase, a whole number of wavelengths apart.','IP4'],
+    ['l2','So constructive interference happens, and those frequencies are louder.','IP5'],
+    ['a1','To fix it, cover the walls with absorbing material to reduce the reflections.','IP6']
+  ],
+  wrong: [
+    ['x1','Higher frequencies travel faster, so they arrive first and are louder.','Wrong: all frequencies of sound travel at the same speed in air. The differences come from interference between reflected waves.',['higher frequenc[^.;]*(travel|move|go)[^.;]*faster','(travel|move) faster[^.;]*higher frequenc']],
+    ['x2','Constructive interference makes some frequencies quieter.','Wrong: constructive interference makes the sound louder. Destructive interference makes it quieter.',['constructive[^.;]*quiet']]
+  ],
+  irr: [
+    ['i1','An organ pipe produces a stationary wave in the air inside it.','True, but it doesn’t explain why some places in the hall are quieter.'],
+    ['i2','Sound is a longitudinal wave.','True, but not what the question asks.']
+  ],
+  chains: [['Quieter','r1|q1|q2'],['Louder','l1|l2'],['The fix','a1']],
+  concl: null,
+  gaps: [
+    ['q1','Missing link: how do the waves arrive at the quiet places?', [['phase or path difference',['phase','path']],['π / half wavelength / antiphase',['π','half','antiphase','180']]]],
+    ['a1','Missing link: what action would stop it?', [['absorbing material',['absorb','soft','curtain','carpet','foam']],['on the walls / surfaces',['wall','surface']]]]
+  ],
+  ms: [
+    ['IP1','sound waves incident upon surfaces within the concert hall will be reflected', [[['reflect'],['wall','surface','ceiling','floor','hall']]]],
+    ['IP2','some frequencies will arrive from different directions with a phase difference of (any odd multiple of) π radians, or path difference is an odd number of half wavelengths', [[['antiphase','out of phase','180','π','pi rad','half a wavelength','half wavelength','half-wavelength','half wavelengths','λ/2']]]],
+    ['IP3','destructive superposition / interference will occur, causing those frequencies to be quieter than others', [[['destructive','cancel'],['quiet','softer','less loud','smaller amplitude','minimum']],[['destructive'],['interfer','superpos']]]],
+    ['IP4','other frequencies arrive with a phase difference of zero or (any multiple of) 2π radians, or a whole number of wavelengths', [[['in phase','whole number of wavelengths','2π','phase difference of zero','nλ','zero phase']]]],
+    ['IP5','constructive superposition / interference will occur, causing those frequencies to be louder than others', [[['constructive'],['loud','maximum','larger amplitude','reinforce']],[['constructive'],['interfer','superpos']]]],
+    ['IP6','the problem arises due to reflections from walls, so use absorbing material on surfaces to reduce reflections', [[['absorb','soft','curtain','carpet','padding','foam','damp'],['wall','surface','reflect','hall']]]]
+  ],
+  ex: {
+    s: ['Sound reflects off the walls of the concert hall.',
+        'At some positions the waves arrive in antiphase, so destructive interference makes the sound quieter.',
+        'Higher frequencies travel faster, so they arrive first and are louder.',
+        'To fix it, put soft material on the walls to absorb the sound.'],
+    credit: {IP1:[0], IP2:[1], IP3:[1], IP6:[3]},
+    missing: {IP4:'Never explains the other frequencies: they arrive in phase.', IP5:'Never says that constructive interference makes those frequencies louder.'},
+    wrong: {2:'All frequencies of sound travel at the same speed in air. The loud and quiet places come from interference.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Reflections','What happens to the sound at the surfaces of the hall?'],['Quieter and louder','How do the waves arrive at the quiet places, and at the loud places?'],['The fix','What could be done to the hall to stop it?']]
+});
+
+defQ('as-8PH0-01-specimen_q17~b', {
+  shape: 'Two chains: the student is right (diffraction at the track → interference → constructive where in phase) and why colours (white light is a mixture → each wavelength reinforces at a different angle)',
+  text: `An energy-efficient light bulb is used as a reading lamp. The light from the lamp is reflected from the surface of a CD, which consists of a spiral track of elongated bumps with a smooth reflective surface in between.
+A physics student notices that although the light from the lamp is white, different colours are seen in the reflected light. He suggests that the colours are produced when diffraction occurs at the surface of the CD.
+Discuss the extent to which the student’s suggestion explains the presence of colours in the light reflected from the surface of the CD.`,
+  decode: [
+    [1,'Whether the student is right','Diffraction does occur when light reflects from the CD surface.'],
+    [1,'What each part of the track does','Each ring of the track acts as a diffraction centre, spreading light in all directions.'],
+    [1,'What then happens to the light from the many centres','It superposes: there is interference.'],
+    [1,'Where the light is reinforced','Where the path difference is a whole number of wavelengths (constructive interference).'],
+    [1,'Why colours appear','White light is a mixture of wavelengths, and each wavelength reinforces in a different direction.'],
+    [0,'How a CD stores music','Not relevant.'],
+    [0,'Calculating the number of electrons in the lamp circuit','That was part (a).'],
+    [0,'Whether the lamp is energy efficient','Not relevant.']
+  ],
+  ok: [
+    ['c1','The student is right: diffraction occurs when light is reflected from the CD surface.','IP1'],
+    ['c2','Each ring of the track acts as a diffraction centre, scattering light in all directions.','IP2'],
+    ['c3','Light from these many sources superposes, so interference occurs.','IP3'],
+    ['c4','In directions where the path difference is a whole number of wavelengths, there is constructive interference.','IP4'],
+    ['w1','White light is a mixture of different wavelengths.','IP5'],
+    ['w2','Each wavelength reinforces in a different direction, so a spectrum of colours is seen.','IP6']
+  ],
+  wrong: [
+    ['x1','The colours are produced by refraction in the plastic, like a prism.','Wrong: the question is about the reflected light. The colours come from diffraction and interference at the track, not refraction.',['refract','prism']],
+    ['x2','The CD absorbs some colours and reflects the others.','Wrong: the colours appear in different directions because each wavelength reinforces at a different angle, not because some are absorbed.',['absorbs? (some|certain|the other)[^.;]*colou?rs?']]
+  ],
+  irr: [
+    ['i1','A CD stores data as a pattern of bumps.','True, but it doesn’t explain the colours.'],
+    ['i2','The lamp is energy efficient.','True, but not relevant.']
+  ],
+  chains: [['Diffraction','c1|c2|c3|c4'],['Colours','w1|w2']],
+  concl: null,
+  gaps: [
+    ['c3','Missing link: what happens to the light from the many diffraction centres?', [['superpose / interfere',['superpos','interfer']]]],
+    ['w2','Missing link: why does white light give colours?', [['each wavelength',['each wavelength','each colour','different wavelength','different colour']],['different direction',['different direction','different angle','spectrum']]]]
+  ],
+  ms: [
+    ['IP1','analyses the text to conclude that diffraction occurs when light is reflected from the CD surface', [[['suggestion','student','conclude','correct','right','explains','does occur','agree'],['diffract']]]],
+    ['IP2','each ring on the CD acts as a diffraction centre, scattering light in all directions', [[['bump','track','ring','groove','line'],['diffraction centre','diffraction center','source','scatter','spread','all directions','slit','grating']]]],
+    ['IP3','interference occurs (superposition of light from the multiple light sources)', [[['interfer','superpos']]]],
+    ['IP4','in directions with a phase difference of an even multiple of π, or a path difference of a whole number of wavelengths, constructive interference occurs', [[['constructive','reinforce'],['in phase','whole number','path difference','nλ','2π','even multiple']]]],
+    ['IP5','white light is a range (mixture) of wavelengths', [[['white light'],['range','mixture','mix','different wavelength','all wavelength','many wavelength','colours']]]],
+    ['IP6','hence each wavelength of light reinforces in a different direction, which explains why a spectrum is seen', [[['each wavelength','each colour','every wavelength'],['different direction','different angle','different place','spectrum']]]]
+  ],
+  ex: {
+    s: ['The student is right: diffraction occurs when light reflects off the CD.',
+        'The light then interferes.',
+        'The colours are produced by refraction in the plastic, like a prism.',
+        'White light is a mixture of different wavelengths.',
+        'Each wavelength reinforces at a different angle, so we see a spectrum.'],
+    credit: {IP1:[0], IP3:[1], IP5:[3], IP6:[4]},
+    missing: {IP2:'Never says what diffracts the light: each ring of the track acts as a diffraction centre.', IP4:'Never says where the light reinforces: where the path difference is a whole number of wavelengths.'},
+    wrong: {2:'The colours come from diffraction and interference at the track. Refraction is not involved in light reflected from the surface.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Diffraction','Is the student right? What does each part of the track do to the light?'],['Interference','What happens to light from the many diffraction centres, and where is it reinforced?'],['Colours','Why does white light give a spectrum?']]
+});
+
+defQ('as-8PH0-02-jun-2019_q11~a', {
+  shape: 'One chain: two waves in opposite directions → superpose → constructive (in phase) and destructive (antiphase) → antinodes and nodes',
+  text: `The photograph shows a guitar. The strings of the guitar are at the same tension.
+When a string is plucked, a standing wave is set up on the string.
+Explain how a standing wave is set up on a string.`,
+  decode: [
+    [1,'Where the two waves come from','Waves reflect at the fixed ends, so two waves travel in opposite directions.'],
+    [1,'What the two waves do','They superpose (interfere).'],
+    [1,'Where they reinforce, and where they cancel','Constructive where in phase; destructive where in antiphase.'],
+    [1,'How nodes and antinodes form','Nodes from destructive interference, antinodes from constructive.'],
+    [1,'What nodes and antinodes are','Nodes: minimum amplitude. Antinodes: maximum amplitude.'],
+    [0,'How the tension affects the frequency','Not part of how the standing wave forms.'],
+    [0,'How the sound reaches your ear','The question is about the string.'],
+    [0,'Calculating the wave speed','No values are given.']
+  ],
+  ok: [
+    ['s1','When the string is plucked, waves reflect at the fixed ends, so two waves travel in opposite directions along the string.','IP1'],
+    ['s2','The two waves superpose.','IP2'],
+    ['s3','Where the waves are in phase there is constructive interference.','IP3'],
+    ['s4','Where the waves are in antiphase there is destructive interference.','IP4'],
+    ['s5','Nodes form at points of destructive interference, and antinodes at points of constructive interference.','IP5'],
+    ['s6','Nodes are points of minimum amplitude and antinodes are points of maximum amplitude.','IP6']
+  ],
+  wrong: [
+    ['x1','Nodes are points where the string vibrates with maximum amplitude.','Wrong: nodes are points of minimum (zero) amplitude. The maximum amplitude is at the antinodes.',['(?<!anti)nodes? (are|is) (points |places )?(where|of|with)(?:(?!antinode|minimum)[^.;])*maximum']],
+    ['x2','A standing wave transfers energy along the string.','Wrong: a standing wave doesn’t transfer energy along the string. The two travelling waves carry energy in opposite directions.',['standing wave[^.;]*transfers? energy']]
+  ],
+  irr: [
+    ['i1','The strings are at the same tension.','True (the question says so), but it doesn’t explain how the standing wave forms.'],
+    ['i2','The sound from a guitar is a longitudinal wave in air.','True, but the question is about the wave on the string.']
+  ],
+  chains: [['Standing wave','s1|s2|s3 s4|s5|s6']],
+  concl: null,
+  gaps: [
+    ['s2','Missing link: what do the two waves do when they meet?', [['superpose / interfere',['superpos','interfer']]]],
+    ['s5','Missing link: how do nodes and antinodes form?', [['nodes',['node']],['destructive / constructive',['destructive','constructive']]]]
+  ],
+  ms: [
+    ['IP1','two waves travelling in opposite directions', [[['opposite'],['direction','way']]]],
+    ['IP2','superpose / interfere', [[['superpos','interfer']]]],
+    ['IP3','constructive (interference) if waves in phase, or if path difference = nλ', [[['constructive'],['in phase','nλ','whole number']]]],
+    ['IP4','destructive (interference) if waves in antiphase, or if path difference = (n + ½)λ', [[['destructive'],['antiphase','out of phase','180','π','half','n + ½','n+½']]]],
+    ['IP5','nodes are formed from points of destructive (interference), or antinodes from points of constructive (interference)', [[['node'],['destructive']],[['antinode'],['constructive']]]],
+    ['IP6','nodes are points with minimum amplitude and antinodes are points with maximum amplitude', [[['node'],['minimum','zero','no amplitude','smallest','does not move','doesn\'t move','stationary']],[['antinode'],['maximum','largest','biggest']]]]
+  ],
+  ex: {
+    s: ['When the string is plucked, waves travel along it and reflect at the ends, so two waves travel in opposite directions.',
+        'The two waves superpose.',
+        'Where they are in phase there is constructive interference.',
+        'Nodes are points where the string vibrates with maximum amplitude.',
+        'Antinodes form where the interference is constructive.'],
+    credit: {IP1:[0], IP2:[1], IP3:[2], IP5:[4]},
+    missing: {IP4:'Never explains the destructive interference where the waves are in antiphase.', IP6:'Never says correctly what nodes and antinodes are: minimum and maximum amplitude.'},
+    wrong: {3:'Nodes are points of minimum amplitude. The maximum amplitude is at the antinodes.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Two waves','Where do the two waves on the string come from, and what do they do?'],['Interference','Where do they interfere constructively, and where destructively?'],['Nodes and antinodes','How do nodes and antinodes form, and what are they?']]
+});
+
+defQ('a2-9PH0-02-jun-2023_q17~a', {
+  shape: 'Two chains: the bright lines (superposition → constructive → bright lines; central maximum both colours) and the colours (nλ = d sin θ → red further out than blue)',
+  text: `Scientists can analyse light from stars that has passed through a diffraction grating.
+Explain the pattern produced when a mixture of blue and red light, from the same source, passes through a diffraction grating.`,
+  decode: [
+    [1,'What the waves from different slits do','They superpose (interfere).'],
+    [1,'Where the waves reinforce','Where the path difference is nλ: constructive interference.'],
+    [1,'What is seen there','Bright lines (maxima).'],
+    [1,'What the central line looks like','Red and blue together: a mixture (purple).'],
+    [1,'Where the red and blue lines are','nλ = d sin θ: the longer red wavelength gives larger angles, so the next blue line is closer to the centre.'],
+    [0,'How the dark lines in a star’s spectrum form','That is part (b).'],
+    [0,'The temperature of the star','Not part of this question.'],
+    [0,'How the grating is made','Not relevant.']
+  ],
+  ok: [
+    ['g1','Waves from the different slits superpose.','IP1'],
+    ['g2','Constructive interference happens where the path difference is a whole number of wavelengths, nλ.','IP2'],
+    ['g3','Bright lines are seen where there is constructive interference.','IP3'],
+    ['g4','The central maximum is a mixture of red and blue light, so it looks purple.','IP4'],
+    ['c1','Since nλ = d sin θ, the angle of each line is larger for a greater wavelength.','IP5'],
+    ['c2','Blue light has a shorter wavelength than red, so the next blue line is closer to the centre than the red line.','IP6']
+  ],
+  wrong: [
+    ['x1','The central maximum is white because all colours go straight through.','Wrong: only red and blue light are present, so the central maximum is a mixture of the two (purple), not white.',['central[^.;]*white','white[^.;]*central']],
+    ['x2','Blue light is diffracted through a larger angle than red because it has more energy.','Wrong: the angle depends on the wavelength (nλ = d sin θ). Red has the longer wavelength, so it is diffracted through the larger angle.',['blue[^.;]*(larger|greater|bigger|wider) angle','blue[^.;]*further (out|from the centre)']]
+  ],
+  irr: [
+    ['i1','A diffraction grating has hundreds of slits per millimetre.','True, but it doesn’t explain the pattern on its own.'],
+    ['i2','Stars emit light over a wide range of wavelengths.','True, but the question is about a mixture of blue and red light.']
+  ],
+  chains: [['Bright lines','g1|g2|g3|g4'],['Colours','c1|c2']],
+  concl: null,
+  gaps: [
+    ['g2','Missing link: where do the waves reinforce?', [['constructive',['constructive','reinforce']],['path difference nλ / in phase',['path difference','nλ','whole number','in phase']]]],
+    ['c2','Missing link: so where are the blue lines compared with the red?', [['blue',['blue']],['closer to the centre',['closer','nearer','smaller angle']]]]
+  ],
+  ms: [
+    ['IP1','(waves from different slits) undergo superposition / interference', [[['superpos','interfer']]]],
+    ['IP2','constructive (interference) where path difference = nλ, or where in phase', [[['constructive'],['path difference','nλ','whole number','in phase']]]],
+    ['IP3','(bright) lines seen where constructive interference', [[['bright','maxim','line','spot','fringe'],['constructive']]]],
+    ['IP4','central maximum / line due to mixture of red and blue light (accept purple / magenta)', [[['central','centre','center','middle','zero order','zeroth'],['purple','magenta','violet','mauve','mixture','both colours','red and blue','blue and red']]]],
+    ['IP5','nλ = d sin θ, so the angle / spacing of lines is larger for a greater wavelength', [[['dsin','d sin','sinθ','sin θ'],['larger','greater','bigger','longer','more']],[['longer wavelength','greater wavelength','larger wavelength'],['larger angle','greater angle','further','bigger angle']]]],
+    ['IP6','blue wavelength shorter than red, so the next blue spot is closer than the red spot to the centre spot', [[['blue'],['closer','nearer','smaller angle']],[['red'],['further','larger angle','greater angle']]]]
+  ],
+  ex: {
+    s: ['Waves from the slits superpose.',
+        'Where they are in phase there is constructive interference.',
+        'The central maximum is white because all colours go straight through.',
+        'Red light has a longer wavelength, so it is diffracted through a larger angle.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[3]},
+    missing: {IP3:'Never says that the constructive interference gives the bright lines you see.', IP4:'Never describes the central maximum correctly: a mixture of red and blue (purple).'},
+    wrong: {2:'Only red and blue light are present, so the central maximum is a red and blue mixture (purple), not white.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Bright lines','What do the waves from the slits do, and where are the bright lines?'],['The centre','What colour is the central maximum, and why?'],['Red and blue','Which colour is diffracted through the larger angle, and why?']]
+});
+
+defQ('as-8PH0-02-oct-2020_q13~b', {
+  shape: 'Two chains: intensity (atmosphere absorbs UV → lower intensity → fewer photons per second → fewer electrons per second) and photon energy (same frequency → same photon energy, one photon per electron)',
+  text: `Spacecraft in orbit will be exposed to ultraviolet radiation from the Sun. Due to the photoelectric effect they can become charged.
+The graph shows how the intensity of ultraviolet radiation varies with height above the surface of the Earth.
+[img:uvheight]
+An aeroplane made of the same metal as the spacecraft is flying at a height of 10 km.
+Explain why the aeroplane charges at a slower rate than the spacecraft due to the photoelectric effect.`,
+  decode: [
+    [1,'How the UV intensity at 10 km compares','It is lower at lower altitude.'],
+    [1,'Why the intensity is lower','UV is absorbed by the atmosphere.'],
+    [1,'Whether each photon has less energy at 10 km','No: E = hf and the frequency is the same, so the photoelectric effect still happens.'],
+    [1,'What a lower intensity means for photons','Fewer photons arrive per second.'],
+    [1,'How that changes the number of electrons released','One photon releases one electron, so fewer electrons are released per second.'],
+    [0,'Which metal the spacecraft is made of','That was part (a).'],
+    [0,'How fast the aeroplane flies','Not relevant to the photoelectric effect.'],
+    [0,'Why UV is harmful to skin','Not relevant.']
+  ],
+  ok: [
+    ['i1','At 10 km the intensity of the UV radiation is lower than at the height of the spacecraft.','IP1'],
+    ['i2','This is because UV radiation is absorbed in the atmosphere.','IP2'],
+    ['p1','E = hf and the frequency is unchanged, so the energy of each photon is the same at lower altitude and the photoelectric effect still occurs.','IP3'],
+    ['i3','A lower intensity means fewer photons arrive per second.','IP4'],
+    ['p2','Each photon releases one electron.','IP5'],
+    ['i4','So electrons are released at a lower rate at lower altitude.','IP6']
+  ],
+  wrong: [
+    ['x1','At lower altitude each photon has less energy, so fewer electrons are released.','Wrong: the photon energy depends only on the frequency (E = hf), which doesn’t change. There are fewer photons, not weaker ones.',['(each photon|photons?) (has|have) (less|lower|smaller) energy','energy of (each|the|a) photons? (is |gets |becomes )?(less|lower|smaller|decreases)']],
+    ['x2','The work function of the metal is larger at lower altitude.','Wrong: the work function is a property of the metal. It doesn’t depend on the altitude.',['work function[^.;]*(larger|greater|higher|increase)']]
+  ],
+  irr: [
+    ['i5','The aeroplane flies much more slowly than the spacecraft.','True, but the speed doesn’t affect the photoelectric effect.'],
+    ['i6','Ultraviolet radiation can damage skin.','True, but not relevant.']
+  ],
+  chains: [['Intensity','i1|i2 i3|i4'],['Photons','p1 p2']],
+  concl: null,
+  gaps: [
+    ['i3','Missing link: what does a lower intensity mean for the photons?', [['photons',['photon']],['fewer per second',['fewer','per second','each second','number']]]],
+    ['p1','Missing link: does each photon have less energy at 10 km?', [['photon energy',['energy']],['unchanged, since E = hf',['same','unchanged','hf','frequency']]]]
+  ],
+  ms: [
+    ['IP1','intensity of UV radiation decreases as altitude decreases', [[['intensity'],['lower','less','smaller','decrease','reduc'],['10 km','lower altitude','lower height','aeroplane','plane','closer to']]]],
+    ['IP2','(because) UV radiation is absorbed in the atmosphere', [[['absorb'],['atmosphere','air']]]],
+    ['IP3','E ∝ frequency, so the energy of a photon is unchanged at lower altitude (so the photoelectric effect still occurs)', [[['photon energy','energy of each photon','energy of the photon','energy of a photon','photon has the same energy','photons have the same energy','photons still have','photon still has','each photon still'],['same','unchanged','does not change','doesn\'t change','still','frequency']]]],
+    ['IP4','links intensity of UV to number of photons per second', [[['intensity'],['number of photons','photons per second','fewer photons','photons each second']]]],
+    ['IP5','one electron to one photon', [[['one photon','each photon','a photon','a single photon'],['one electron','an electron','a single electron']]]],
+    ['IP6','resulting in a lower rate of electrons released at lower altitude', [[['electrons'],['fewer','lower rate','slower','per second','each second'],['released','emitted','lost','leave']]]]
+  ],
+  ex: {
+    s: ['At 10 km the intensity of the UV is lower than in orbit.',
+        'This is because the atmosphere absorbs some of the UV.',
+        'At lower altitude each photon has less energy, so fewer electrons are released.',
+        'A lower intensity means fewer photons per second.',
+        'So electrons are released at a lower rate.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP6:[4]},
+    missing: {IP3:'Never says that each photon still has the same energy (E = hf, same frequency), so the photoelectric effect still happens.', IP5:'Never says that one photon releases one electron, which links fewer photons to fewer electrons.'},
+    wrong: {2:'The photon energy depends only on the frequency, which is the same at 10 km. There are fewer photons per second, not weaker photons.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Intensity','How does the UV intensity at 10 km compare with orbit, and why?'],['Each photon','Does each photon have less energy at 10 km?'],['Rate','What does a lower intensity mean for the number of photons and electrons each second?']]
+});
+
+defQ('as-8PH0-02-specimen_q13~b', {
+  shape: 'Two chains: the ray width (narrow → less uncertainty in its position) and the angles (large range → protractor precision → smaller percentage uncertainty → better final answer)',
+  text: `The refractive index of glass may be determined by measuring angles of incidence and angles of refraction for light passing into a glass block.
+Explain how the choice of the width of the ray of light and the range of the angles of incidence can ensure the accuracy of the result.`,
+  decode: [
+    [1,'What width of ray to use','A narrow ray.'],
+    [1,'Why a narrow ray helps','Its position (and so its angle) can be found with less uncertainty.'],
+    [1,'What angles to use','A range of large angles of incidence.'],
+    [1,'What limits the precision of each angle','The protractor (to the nearest degree).'],
+    [1,'Why large angles help','The percentage uncertainty is smaller, so the uncertainty in sin i / sin r (or the graph) is smaller.'],
+    [0,'The refractive index of glass','The question is about the method, not the value.'],
+    [0,'Total internal reflection','Not part of this method.'],
+    [0,'Which colour of light to use','Not asked.']
+  ],
+  ok: [
+    ['w1','A narrow ray of light should be used.','IP1'],
+    ['w2','This reduces the uncertainty in the position of the ray, so its angle can be found more precisely.','IP2'],
+    ['a1','A range of large angles of incidence should be used.','IP3'],
+    ['a2','The precision of each angle is set by the protractor, which reads to the nearest degree.','IP4'],
+    ['a3','For larger angles the percentage uncertainty in each angle is smaller.','IP5'],
+    ['a4','So the uncertainty in the final value from sin i / sin r, or from the graph, is smaller.','IP6']
+  ],
+  wrong: [
+    ['x1','A wide ray is better because it is brighter and easier to see.','Wrong: the edges of a wide ray are hard to locate, so the uncertainty in its position is larger. A narrow ray is better.',['wide (ray|beam)[^.;]*better','(use|choose) a wide (ray|beam)']],
+    ['x2','Small angles should be used so the ray doesn’t bend too much.','Wrong: with small angles, the protractor’s uncertainty of 1° is a large percentage of each angle. Large angles give smaller percentage uncertainties.',['(use|choose|should be used)[^.;]*small angles','small angles (should|are better)']]
+  ],
+  irr: [
+    ['i1','The refractive index of glass is about 1.5.','True, but it doesn’t explain how to make the result accurate.'],
+    ['i2','Light bends towards the normal when it enters glass.','True, but it doesn’t explain the choices of width and angles.']
+  ],
+  chains: [['Ray width','w1|w2'],['Angles','a1|a2|a3|a4']],
+  concl: null,
+  gaps: [
+    ['w2','Missing link: why is a narrow ray better?', [['position / angle of the ray',['position','angle','where']],['less uncertainty',['uncertain','precis','accura']]]],
+    ['a3','Missing link: why are large angles better?', [['percentage uncertainty',['percentage','%','fractional']],['smaller',['smaller','less','lower','reduce']]]]
+  ],
+  ms: [
+    ['IP1','a narrow ray should be used', [[['narrow','thin'],['ray','beam']]]],
+    ['IP2','because it reduces uncertainty in the position (angle) of the ray (accept allows position to be determined with greater precision)', [[['narrow','thin'],['uncertain','precis','accura'],['position','where','direction','centre','middle']],[['position of the ray','position of ray','where the ray','centre of the ray','middle of the ray','edge of the ray'],['uncertain','precis','accura']]]],
+    ['IP3','a range of large angles should be used', [[['range','large','wide'],['angle']]]],
+    ['IP4','because the precision of the measurement will be determined by the protractor', [[['protractor'],['precision','resolution','1°','1 degree','uncertainty','nearest']]]],
+    ['IP5','for larger angles the percentage uncertainty will be smaller', [[['percentage uncertainty','% uncertainty','percentage error','fractional uncertainty'],['smaller','less','lower','reduce']]]],
+    ['IP6','a smaller uncertainty in the final answer from sin i / sin r (and thus greater accuracy), or graph', [[['sin i','sin r','refractive index','graph','final answer','final value','result'],['uncertain','accura','precis']]]]
+  ],
+  ex: {
+    s: ['A narrow ray should be used.',
+        'Small angles should be used so the ray doesn’t bend too much.',
+        'Using a large range of angles reduces the uncertainty.',
+        'The protractor can only measure to the nearest degree.',
+        'So the percentage uncertainty in each angle is smaller for large angles.'],
+    credit: {IP1:[0], IP3:[2], IP4:[3], IP5:[4]},
+    missing: {IP2:'Says to use a narrow ray but never says why: it reduces the uncertainty in the position of the ray.', IP6:'Never links the angles to the final answer: the uncertainty in sin i / sin r (or the graph) is smaller.'},
+    wrong: {1:'Small angles give large percentage uncertainties, because the protractor’s uncertainty is the same for every angle. It also contradicts sentence 3.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Ray width','What width of ray should be used, and why?'],['Angles','What range of angles should be used, and what limits the precision of each one?'],['Uncertainty','How does that affect the percentage uncertainty and the final result?']]
+});
+
+defQ('a2-9PH0-02-jun-2017_q15', {
+  shape: 'One chain: unpolarised → filter 1 halves it (absorbs perpendicular components) → filter 2 aligned passes all → rotating passes only a component → none at 90°',
+  text: `The diagram shows apparatus used to investigate polarising filters.
+[img:polfilters]
+The arrows show the orientation of the plane of polarisation of the filters.
+Light is incident on filter 1 and the intensity of the light is measured, using the light detector, when the filters are in the positions shown. Filter 2 is then rotated and the intensity of light is measured for different angles of rotation θ.
+The intensity of light measured with no filters present is I₀. The results are shown on the graph.
+[img:polgraph]
+Explain the effect of the filters on the intensity of light and why the intensity varies as shown.`,
+  decode: [
+    [1,'What the light from the source is like','Unpolarised: oscillations in all planes.'],
+    [1,'What filter 1 does to the intensity','It halves it, to I₀/2.'],
+    [1,'How filter 1 does it','It absorbs the components perpendicular to its plane (and transmits the parallel ones).'],
+    [1,'What happens at 0° and 180°','Filter 2 is aligned with filter 1, so all the light from filter 1 passes.'],
+    [1,'What happens as filter 2 is rotated, and at 90°','Only the component in filter 2’s plane passes, so the intensity falls, to zero at 90°.'],
+    [0,'How the light detector works','Not part of the explanation.'],
+    [0,'Why sound can’t be polarised','Not asked.'],
+    [0,'Calculating the intensity at 45°','No calculation is asked for.']
+  ],
+  ok: [
+    ['p1','Light from the source is unpolarised: it has oscillations in all planes.','IP1'],
+    ['p2','Filter 1 reduces the intensity to half, I₀/2.','IP2'],
+    ['p3','It does this by absorbing the components perpendicular to its plane and transmitting the parallel components.','IP3'],
+    ['p4','At 0° and 180° filter 2 is aligned with filter 1, so all the light from filter 1 passes through filter 2.','IP4'],
+    ['p5','As filter 2 is rotated, only the component of the light in the plane of filter 2 is allowed through, so the intensity decreases.','IP5'],
+    ['p6','At 90° all the light is absorbed, because the planes of polarisation are at right angles.','IP6']
+  ],
+  wrong: [
+    ['x1','Light is a longitudinal wave, so it can be polarised.','Wrong: light is a transverse wave. Only transverse waves can be polarised.',['longitudinal']],
+    ['x2','Each filter halves the intensity, so with both filters it is always I₀/4.','Wrong: filter 2 lets through all, part or none of the light from filter 1, depending on the angle. That is why the graph varies.',['always[^.;]*(i0/4|quarter)','each filter halves']]
+  ],
+  irr: [
+    ['i1','The light detector gives a reading proportional to the intensity.','True, but it doesn’t explain the effect of the filters.'],
+    ['i2','Polarising filters are used in sunglasses.','True, but not relevant.']
+  ],
+  chains: [['Through the filters','p1|p2 p3|p4|p5|p6']],
+  concl: null,
+  gaps: [
+    ['p3','Missing link: how does filter 1 halve the intensity?', [['absorbs / transmits',['absorb','transmit','block','let through']],['perpendicular / parallel components',['perpendicular','parallel','right angles','one plane']]]],
+    ['p5','Missing link: what happens as filter 2 is rotated?', [['component',['component','part','some']],['intensity decreases',['decrease','less','reduc','falls']]]]
+  ],
+  ms: [
+    ['IP1','light from the source is unpolarised, or has oscillations in all planes', [[['unpolari','all planes','all directions','every plane','many planes']]]],
+    ['IP2','intensity is reduced to ½ by filter 1', [[['half','halves','halved','½','i0/2','50%'],['filter 1','first filter','intensity']]]],
+    ['IP3','by absorbing the perpendicular components, or by transmitting the parallel components', [[['absorb','block','remove'],['perpendicular','at right angles']],[['transmit','let through','allow','pass'],['parallel','same plane','one plane']]]],
+    ['IP4','at 0° / 180° filter 2 is aligned with filter 1, so all light through filter 1 passes through filter 2', [[['0°','180','aligned','parallel'],['all','maximum','i0/2','same intensity']]]],
+    ['IP5','as filter 2 is rotated only the component of the light from filter 1 in the plane of filter 2 is allowed through, so the intensity reduces', [[['rotat','turn'],['component','only part','less','reduc','decrease']]]],
+    ['IP6','at 90°, all light is absorbed because their planes (of polarisation) are at right angles', [[['90'],['absorb','zero','no light','none','block','dark','minimum']]]]
+  ],
+  ex: {
+    s: ['Light from the bulb is unpolarised.',
+        'Filter 1 halves the intensity to I₀/2.',
+        'Light is a longitudinal wave, so it can be polarised.',
+        'As filter 2 is rotated, less of the light passes through.',
+        'At 90° no light passes because the filters are at right angles.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never says how filter 1 halves the intensity: it absorbs the components perpendicular to its plane.', IP4:'Never explains the maximum at 0° and 180°: the filters are aligned, so all the light from filter 1 passes.'},
+    wrong: {2:'Light is a transverse wave. Longitudinal waves can’t be polarised.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Filter 1','What is the light like before filter 1, and what does filter 1 do to it?'],['Filter 2 aligned','What happens at 0° and 180°?'],['Rotating','What happens as filter 2 is rotated, and at 90°?']]
+});
+
+defQ('as-8PH0-02-nov-2021_q13', {
+  shape: 'Two chains: bright at 180° (oscillations parallel → all transmitted) and dark at 270° (perpendicular → all absorbed), resting on the screen’s light being polarised, with a gradual change between',
+  text: `A student views a laptop screen through a polarising filter. Initially the screen appears normal brightness. He rotates the filter to 90° and observes that the screen appears dark.
+Explain what the student observes as he gradually rotates the filter to 180° and then to 270°.`,
+  decode: [
+    [1,'Why the filter makes any difference','Light from the screen is (partially) polarised.'],
+    [1,'What he sees at 180°','The screen is normal brightness again.'],
+    [1,'Why it is bright at 180°','The oscillations are parallel to the filter, so all the light is transmitted.'],
+    [1,'What he sees at 270°','The screen is dark again.'],
+    [1,'Why it is dark at 270°, and what happens in between','The oscillations are perpendicular, so all the light is absorbed. The change is gradual.'],
+    [0,'How a laptop screen makes light','Not part of the explanation.'],
+    [0,'What happens at 360°','Not asked, though it would be bright again.'],
+    [0,'Why sunglasses use polarising filters','Not relevant.']
+  ],
+  ok: [
+    ['p1','Light from the laptop screen is polarised.','IP6'],
+    ['b1','At 180° the screen appears normal brightness again.','IP1'],
+    ['b2','The oscillations of the light are parallel to the filter, so all the light is transmitted.','IP2'],
+    ['d1','At 270° the screen appears dark again.','IP3'],
+    ['d2','The oscillations are perpendicular to the filter, so all the light is absorbed.','IP4'],
+    ['g1','Between these angles the brightness changes gradually.','IP5']
+  ],
+  wrong: [
+    ['x1','At 180° the screen is dark again, because the filter has turned through another 90°.','Wrong: at 180° the filter is back in line with the light’s plane of polarisation, so the screen is bright. It is dark at 90° and 270°.',['180[^.;]*dark','dark[^.;]*180']],
+    ['x2','The screen gives out unpolarised light, so it goes dark at 90°.','Wrong: unpolarised light would look the same at every angle. The screen goes dark at 90° because its light is polarised.',['screen[^.;]*unpolari','unpolari[^.;]*screen']]
+  ],
+  irr: [
+    ['i1','Laptop screens use liquid crystals.','True, but it doesn’t explain what the student sees.'],
+    ['i2','Light is an electromagnetic wave.','True, but it doesn’t explain what the student sees.']
+  ],
+  chains: [['Bright at 180°','b1|b2'],['Dark at 270°','d1|d2'],['Why it changes','p1 g1']],
+  concl: null,
+  gaps: [
+    ['b2','Missing link: why is the screen bright at 180°?', [['parallel / aligned',['parallel','aligned','same direction']],['all transmitted',['transmit','pass','through']]]],
+    ['d2','Missing link: why is the screen dark at 270°?', [['perpendicular',['perpendicular','right angles']],['absorbed',['absorb','block','no light']]]]
+  ],
+  ms: [
+    ['IP1','at 180° the screen is normal / bright', [[['180'],['bright','normal','same as']]]],
+    ['IP2','when oscillations / vibrations are parallel to the filter all the light is transmitted (or no light is absorbed)', [[['parallel','same direction','aligned','line up'],['transmit','pass','through','not absorbed','no light is absorbed']]]],
+    ['IP3','at 270° the screen is dark / darkest / black', [[['270'],['dark','black']]]],
+    ['IP4','when oscillations / vibrations are perpendicular to the filter all the light is absorbed (or no light is transmitted)', [[['perpendicular','right angles'],['absorb','block','no light','not transmitted','none']]]],
+    ['IP5','the idea of a gradual change as the filter is rotated', [[['gradual','steadily','progressively','gets darker','gets brighter','becomes darker','becomes brighter','smoothly','slowly']]]],
+    ['IP6','light from the screen is (partially) polarised', [[['screen','laptop','light from'],['polarised','polarized']]]]
+  ],
+  ex: {
+    s: ['Light from a laptop screen is polarised.',
+        'At 180° the screen is bright again.',
+        'The screen gives out unpolarised light, so it goes dark at 90°.',
+        'At 270° the screen is dark.',
+        'Then the oscillations are perpendicular to the filter, so the light is absorbed.'],
+    credit: {IP6:[0], IP1:[1], IP3:[3], IP4:[4]},
+    missing: {IP2:'Never explains why the screen is bright at 180°: the oscillations are parallel to the filter, so all the light is transmitted.', IP5:'Never mentions the gradual change between the bright and dark positions.'},
+    wrong: {2:'If the light were unpolarised, rotating the filter would make no difference. This contradicts the first sentence.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The screen’s light','Why does rotating the filter make any difference?'],['180°','What does he see at 180°, and why?'],['270° and between','What does he see at 270°, and how does the brightness change in between?']]
+});
+
+defQ('as-8PH0-02-jun-2016_q13~a', {
+  shape: 'Two chains: electrons (diffraction pattern → waves → faster gives smaller rings → shorter wavelength, by nλ = d sin θ and λ = h/p) and graphite (regular structure)',
+  text: `An electron beam is directed onto crystalline graphite. A fluorescent screen on the other side of the crystal shows the pattern in Figure 1 (left). The brighter areas correspond to higher electron intensity.
+The speed of the electrons is increased and the resulting pattern is shown in Figure 2 (right).
+[img:graphite]
+Discuss the conclusions that can be drawn from this information about the behaviour of electrons and the structure of graphite.`,
+  decode: [
+    [1,'What the rings are','A diffraction (interference) pattern.'],
+    [1,'What that says about electrons','Electrons behave as waves.'],
+    [1,'What happens when the electrons go faster','The rings get smaller.'],
+    [1,'Why the rings get smaller','nλ = d sin θ: smaller angles mean a shorter wavelength, which fits λ = h/p as the momentum increases.'],
+    [1,'What it says about graphite','It has a regular, layered structure with uniform spacing.'],
+    [0,'How the fluorescent screen glows','Not part of the conclusions.'],
+    [0,'Calculating the de Broglie wavelength','No values are given.'],
+    [0,'Why graphite conducts electricity','Not relevant.']
+  ],
+  ok: [
+    ['e1','The rings are a diffraction pattern.','IP1'],
+    ['e2','So the electrons are behaving as waves.','IP2'],
+    ['e3','When the speed of the electrons increases, the rings get smaller.','IP3'],
+    ['e4','Using nλ = d sin θ, a smaller angle θ means a smaller wavelength.','IP4'],
+    ['e5','This fits the de Broglie equation λ = h/p: as the momentum increases, the wavelength decreases.','IP5'],
+    ['g1','The graphite must have a regular, layered structure, with gaps at uniform distances.','IP6']
+  ],
+  wrong: [
+    ['x1','Faster electrons have a longer wavelength, so the rings get smaller.','Wrong: faster electrons have more momentum, so λ = h/p gives a shorter wavelength. That is why the rings get smaller.',['faster[^.;]*longer wavelength','longer wavelength[^.;]*faster']],
+    ['x2','The rings are caused by electrons bouncing off the atoms like particles.','Wrong: a ring pattern of bright and dark areas is a diffraction pattern, which shows wave behaviour.',['(bounc|rebound)[^.;]*(like|as) particles']]
+  ],
+  irr: [
+    ['i1','The screen glows where electrons hit it.','True, but it is how the pattern is seen, not a conclusion.'],
+    ['i2','Graphite is a form of carbon.','True, but not a conclusion from the patterns.']
+  ],
+  chains: [['Electrons','e1|e2|e3|e4 e5'],['Graphite','g1']],
+  concl: null,
+  gaps: [
+    ['e2','Missing link: what does a diffraction pattern show about electrons?', [['electrons',['electron']],['behave as waves',['wave']]]],
+    ['e5','Missing link: why does a higher speed give a shorter wavelength?', [['de Broglie / λ = h/p',['de broglie','h/p','λ = h']],['wavelength decreases',['decrease','smaller','shorter']]]]
+  ],
+  ms: [
+    ['IP1','this is a diffraction / interference pattern', [[['diffraction','interference'],['pattern','rings','circles']]]],
+    ['IP2','electrons behave as waves (not ‘waves or particles’ on its own)', [[['electron'],['wave','wavelike','wave-like']]]],
+    ['IP3','as speed / momentum increases the circles get smaller', [[['speed','momentum','faster','velocity'],['smaller','closer','condensed','shrink']]]],
+    ['IP4','nλ = d sin θ used to justify that as θ decreases λ decreases', [[['dsin','d sin','sinθ','sin θ'],['angle','θ','wavelength','smaller','decrease']]]],
+    ['IP5','refers to the de Broglie equation (λ = h/p) to confirm that as speed / momentum increases, wavelength decreases', [[['de broglie','h/p','λ = h','λ=h'],['decrease','smaller','shorter','increase']]]],
+    ['IP6','crystal has a regular / layered structure (small gaps at uniform distances)', [[['regular','layer','uniform','evenly spaced','lattice','ordered','repeating'],['structure','spacing','atoms','gaps','arrange','graphite','crystal']]]]
+  ],
+  ex: {
+    s: ['The rings are a diffraction pattern.',
+        'So the electrons are behaving as waves.',
+        'When the speed increases, the rings get smaller.',
+        'Faster electrons have a longer wavelength, so the rings get smaller.',
+        'Graphite must have a regular structure.'],
+    credit: {IP1:[0], IP2:[1], IP3:[2], IP6:[4]},
+    missing: {IP4:'Never uses nλ = d sin θ to link the smaller rings (smaller angles) to a smaller wavelength.', IP5:'Never uses λ = h/p: faster electrons have more momentum, so a shorter wavelength.'},
+    wrong: {3:'Faster electrons have more momentum, so their wavelength is shorter (λ = h/p), not longer.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The pattern','What kind of pattern is this, and what does it show about electrons?'],['Faster electrons','What happens to the rings when the electrons go faster, and why?'],['Graphite','What does the pattern tell you about the structure of graphite?']]
+});
+
+defQ('ial-WPH12-jan-2020_q13', {
+  shape: 'Two chains: reflection (boundaries → change in density) and distance (time measured → known speed → distance = speed × time, halved)',
+  text: `A pulse‑echo technique, using ultrasound, can be used to produce images of an unborn baby.
+Explain how the ultrasound scan of the unborn baby is produced.`,
+  decode: [
+    [1,'What happens to ultrasound at the baby','It is reflected from the boundaries.'],
+    [1,'What causes the reflection','A change in density at the boundary.'],
+    [1,'What is measured','The time between sending the pulse and receiving the echo.'],
+    [1,'What else must be known','The speed of ultrasound in the body.'],
+    [1,'How the distance is found','distance = speed × time, using half the time (there and back).'],
+    [0,'Why ultrasound is safe for the baby','Not asked.'],
+    [0,'The frequency of the ultrasound','Not needed for the explanation.'],
+    [0,'How the image is printed','Not part of the physics.']
+  ],
+  ok: [
+    ['r1','Ultrasound pulses are reflected from the boundaries of the baby and the tissues.','IP1'],
+    ['r2','The reflection is caused by a change in density at each boundary.','IP2'],
+    ['t1','The time taken between a pulse being sent and the echo being received is measured.','IP3'],
+    ['t2','The speed of ultrasound in the body is known.','IP4'],
+    ['t3','So the distance to each boundary can be calculated with distance = speed × time.','IP5'],
+    ['t4','The time must be halved, because the pulse travels to the boundary and back.','IP6']
+  ],
+  wrong: [
+    ['x1','Ultrasound is used because it is a type of electromagnetic wave.','Wrong: ultrasound is a sound wave (longitudinal, mechanical), not an electromagnetic wave.',['ultrasound[^.;]*electromagnetic','electromagnetic wave']],
+    ['x2','The ultrasound passes straight through the baby without being reflected.','Wrong: some ultrasound is reflected at every boundary. The echoes are what make the image.',['without being reflected']]
+  ],
+  irr: [
+    ['i1','Ultrasound is safer than X-rays for an unborn baby.','True, but it doesn’t explain how the scan is produced.'],
+    ['i2','Ultrasound has a frequency above 20 kHz.','True, but it doesn’t explain how the scan is produced.']
+  ],
+  chains: [['Reflection','r1|r2'],['Distance','t1 t2|t3|t4']],
+  concl: null,
+  gaps: [
+    ['r2','Missing link: what causes the ultrasound to reflect?', [['density',['density']],['changes at the boundary',['change','different','differ']]]],
+    ['t4','Missing link: why must the time be halved?', [['half',['half','halve','½','divide']],['there and back',['back','return','twice','both ways']]]]
+  ],
+  ms: [
+    ['IP1','ultrasound is reflected from boundaries / baby', [[['reflect'],['boundar','baby','tissue','surface','interface','organ','bone']]]],
+    ['IP2','(the reflection is caused by a) change in density', [[['density'],['change','different','differ']]]],
+    ['IP3','time taken between pulse being sent and received measured', [[['time'],['sent','emit','transmit','pulse','sending'],['receiv','return','detect','echo','back']]]],
+    ['IP4','speed of ultrasound is known', [[['speed'],['known','given','constant','1500','1540']]]],
+    ['IP5','speed = distance / time can be used (to calculate the distance to the boundary)', [[['distance'],['speed'],['time']]]],
+    ['IP6','clear indication that this calculation includes ½ time or ½ distance', [[['half','halve','halved','½','divide by 2','divided by 2','/2','twice'],['time','distance','there and back']]]]
+  ],
+  ex: {
+    s: ['Pulses of ultrasound are sent into the body.',
+        'Some ultrasound is reflected at each boundary between tissues.',
+        'Ultrasound is used because it is a type of electromagnetic wave.',
+        'The time between sending a pulse and receiving the echo is measured.',
+        'The distance to each boundary is calculated using distance = speed × time, using half the time.'],
+    credit: {IP1:[1], IP3:[3], IP5:[4], IP6:[4]},
+    missing: {IP2:'Never says what causes the reflection: a change in density at the boundary.', IP4:'Never says that the speed of ultrasound in the body must be known.'},
+    wrong: {2:'Ultrasound is a sound wave, not an electromagnetic wave.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table). This mark scheme gives one linkage mark for IP1 and IP2 together, and one for 3 of IP3–IP6: this answer has the second. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Echoes','What happens to the ultrasound at each boundary, and why?'],['Timing','What is measured, and what else must be known?'],['Distance','How is the distance to each boundary calculated?']]
+});
+
+defQ('as-8PH0-02-jun-2022_q10', {
+  shape: 'One chain: pulses sent → reflected by the mirrors → time to return measured → distance = speed × time with c → halved',
+  text: `In 1969, astronauts placed an array of mirrors on the surface of the Moon. Scientists can use these to monitor the distance from Earth to the Moon. Light from a laser is used with a pulse‑echo technique.
+Describe how the distance of the Moon from Earth can be determined using a pulse‑echo technique.`,
+  decode: [
+    [1,'What is sent from Earth','Pulses of light from a laser.'],
+    [1,'What happens at the Moon','The light reflects from the mirrors.'],
+    [1,'What is measured','The time for the reflected light to return.'],
+    [1,'How the distance is calculated','distance = speed × time, with the speed of light c.'],
+    [1,'Why there is a factor of 2','The light travels there and back, so halve the time (or the distance).'],
+    [0,'How the mirrors were placed on the Moon','Not part of the method.'],
+    [0,'Why lasers give a narrow beam','Not part of the method.'],
+    [0,'The distance to the Moon in km','No values are asked for.']
+  ],
+  ok: [
+    ['m1','A laser on Earth emits short pulses of light towards the Moon.','IP1'],
+    ['m2','The light reflects from the mirrors on the Moon.','IP2'],
+    ['m3','The time taken for the reflected light to return is measured.','IP3'],
+    ['m4','The distance is calculated using distance = speed × time.','IP4'],
+    ['m5','The speed used is the speed of light, c = 3.00 × 10⁸ m/s.','IP5'],
+    ['m6','The measured time must be halved, because the light travels there and back.','IP6']
+  ],
+  wrong: [
+    ['x1','The light slows down as it travels through space.','Wrong: light travels at c in a vacuum. It doesn’t slow down in space.',['slows? down[^.;]*space','space[^.;]*slows? down']],
+    ['x2','Sound pulses could be used instead of light.','Wrong: sound can’t travel through the vacuum of space.',['sound (pulses?|waves?)[^.;]*(could|would|instead)']]
+  ],
+  irr: [
+    ['i1','The mirrors were placed on the Moon in 1969.','True, but it isn’t part of how the distance is found.'],
+    ['i2','A laser produces a narrow beam.','True, but it isn’t one of the steps.']
+  ],
+  chains: [['Pulse-echo','m1|m2|m3|m4 m5|m6']],
+  concl: null,
+  gaps: [
+    ['m3','Missing link: what is measured?', [['time',['time']],['to return',['return','back','receiv','detect']]]],
+    ['m6','Missing link: why must the time be halved?', [['half',['half','halve','½','divide']],['there and back',['back','return','both ways','twice']]]]
+  ],
+  ms: [
+    ['IP1','pulses of light are emitted from the laser / Earth, or sent to the Moon / mirror', [[['pulse'],['emit','sent','send','fire','towards','to the moon','laser']]]],
+    ['IP2','light reflects from the mirrors', [[['reflect'],['mirror','moon']]]],
+    ['IP3','measure the time taken for the reflected light to return', [[['time'],['return','back','receiv','detect']]]],
+    ['IP4','calculate distance = speed × time', [[['distance'],['speed'],['time']]]],
+    ['IP5','use the speed of light c', [[['speed of light','3 × 10','3.0 × 10','3.00 × 10','3x10','3 x 10','c =','= c']]]],
+    ['IP6','measured time must be divided by 2, or calculated distance must be divided by 2', [[['half','halve','halved','½','divide by 2','divided by 2','/2','twice'],['time','distance']]]]
+  ],
+  ex: {
+    s: ['A laser sends pulses of light to the Moon.',
+        'The light reflects off the mirrors.',
+        'The light slows down as it travels through space.',
+        'The time taken for the light to return is measured.',
+        'The distance is found using distance = speed × time.'],
+    credit: {IP1:[0], IP2:[1], IP3:[3], IP4:[4]},
+    missing: {IP5:'Never says which speed to use: the speed of light, c.', IP6:'Never halves the time: the light travels to the Moon and back.'},
+    wrong: {2:'Light travels at c through the vacuum of space. It doesn’t slow down.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Sending','What is sent from Earth, and what happens at the Moon?'],['Measuring','What is measured?'],['Calculating','How is the distance calculated, and why is there a factor of 2?']]
+});
+// Topic 2.3 – photons, the photoelectric effect and energy levels
+
+defQ('as-8PH0-02-jun-2017_q15', {
+  shape: 'Two chains: the photon model (one photon, one electron → E = hf → emitted only above the work function → the rest becomes kinetic energy) and why the wave model fails (energy builds up; kinetic energy would depend on intensity)',
+  text: `The behaviour of electromagnetic radiation can be described in terms of a photon model or a wave model.
+In the photoelectric effect, electromagnetic radiation is incident on a metal plate and under certain conditions electrons are emitted.
+It is observed that, for a given metal,
+- no electrons are emitted if the frequency of the incident radiation is below a certain threshold frequency
+- electrons are emitted instantaneously if the frequency of the incident radiation is above a certain threshold frequency
+- the kinetic energy of the emitted electrons depends only on the frequency of the incident radiation.
+Discuss how the photon model of electromagnetic radiation can explain these observations and why the wave model of electromagnetic radiation cannot.`,
+  decode: [
+    [1,'How radiation and electrons interact in the photon model','One photon interacts with one electron.'],
+    [1,'What decides the energy of a photon','E = hf: it is proportional to the frequency.'],
+    [1,'When an electron can be emitted','Only if the photon energy is greater than the work function: this explains the threshold.'],
+    [1,'Where the extra photon energy goes','It becomes kinetic energy of the electron, so the kinetic energy depends on frequency.'],
+    [1,'What the wave model would predict','Energy would build up over time (a delay), and the kinetic energy would depend on intensity.'],
+    [0,'How to measure the threshold frequency','The question asks you to explain the observations.'],
+    [0,'The value of the Planck constant','No calculation is asked for.'],
+    [0,'Uses of photocells','Not relevant.']
+  ],
+  ok: [
+    ['p1','In the photon model, one photon interacts with one electron.','IP1'],
+    ['p2','Each photon has energy E = hf, proportional to its frequency.','IP2'],
+    ['p3','An electron is emitted instantly, but only if the photon energy is greater than the work function of the metal.','IP3'],
+    ['p4','Any photon energy above the work function becomes kinetic energy of the electron.','IP4'],
+    ['w1','In the wave model, the energy would build up gradually, so electrons would eventually be emitted at any frequency.','IP5'],
+    ['w2','In the wave model, the kinetic energy of the electrons would depend on the intensity of the wave, not the frequency.','IP6']
+  ],
+  wrong: [
+    ['x1','One photon can release several electrons if it has enough energy.','Wrong: each photon gives all its energy to a single electron.',['one photon[^.;]*(several|many|more than one|two) electrons']],
+    ['x2','Photons with energy below the work function release electrons more slowly.','Wrong: a photon with energy below the work function releases no electrons at all, however long you wait.',['below the work function[^.;]*(release|emit)[^.;]*slow']]
+  ],
+  irr: [
+    ['i1','The photoelectric effect is used in solar cells.','True, but it doesn’t explain the observations.'],
+    ['i2','Electrons are negatively charged.','True, but it doesn’t explain the observations.']
+  ],
+  chains: [['Photon model','p1|p2|p3|p4'],['Wave model','w1 w2']],
+  concl: null,
+  gaps: [
+    ['p3','Missing link: when can a photon release an electron?', [['work function',['work function']],['photon energy greater',['greater','more','larger','exceed','above','enough']]]],
+    ['w2','Missing link: what would the wave model predict about the kinetic energy?', [['wave model',['wave']],['depends on intensity',['intensity','brightness']]]]
+  ],
+  ms: [
+    ['IP1','one photon interacts with one electron', [[['one photon','a single photon','each photon','a photon'],['one electron','a single electron','an electron','each electron']]]],
+    ['IP2','each photon has energy proportional to the frequency, or E = hf', [[['photon'],['hf','proportional to','depends on the frequency','depends on frequency']]]],
+    ['IP3','the electron is emitted (instantly) only if the energy of the photon is greater than the work function (of the metal)', [[['work function','energy needed','energy to escape','break free'],['greater','more','larger','exceed','enough','above']]]],
+    ['IP4','any photon energy over and above the work function is gained by the electron as kinetic energy', [[['kinetic'],['extra','excess','left over','remaining','rest','above the work function','minus']]]],
+    ['IP5','(wave model) the energy of the electron would build up and eventually it would be emitted', [[['wave'],['build up','builds up','accumulat','gradually','eventually','delay']]]],
+    ['IP6','(wave model) the (kinetic) energy of the emitted electrons would depend on the intensity of the wave (and not the frequency)', [[['wave'],['intensity','brightness'],['kinetic','energy']]]]
+  ],
+  ex: {
+    s: ['In the photon model, one photon gives all its energy to one electron.',
+        'Photons with energy below the work function release electrons more slowly.',
+        'An electron is only emitted if the photon energy is greater than the work function.',
+        'In the wave model, energy would build up over time, so there would be a delay before electrons were emitted.'],
+    credit: {IP1:[0], IP3:[2], IP5:[3]},
+    missing: {IP2:'Never says that the photon energy depends on the frequency (E = hf), which is why there is a threshold frequency.', IP4:'Never explains the kinetic energy: the photon energy above the work function becomes kinetic energy.', IP6:'Never says what the wave model predicts for the kinetic energy: it would depend on the intensity.'},
+    wrong: {1:'A photon with energy below the work function releases no electrons at all. It doesn’t release them slowly.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points with some linkage earn 1 linkage mark. In this mark scheme, 2 linkage marks need 4 or more points, from both models. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['One photon','How does radiation interact with electrons in the photon model, and what decides a photon’s energy?'],['The observations','How does this explain the threshold frequency and the kinetic energy?'],['The wave model','What would the wave model predict instead?']]
+});
+
+defQ('a2-9PH0-02-oct-2020_q17~a', {
+  shape: 'Observations linked to models: instant emission and the threshold (one photon, one electron) against the wave model (energy builds up); the intensity observations',
+  text: `In 1905 Einstein published his equation for the photoelectric effect. In 1916 Millikan demonstrated that the maximum kinetic energy of photoelectrons is consistent with Einstein’s equation.
+Discuss the extent to which our current understanding of observations of the photoelectric effect supports the idea that light behaves as photons rather than as waves.`,
+  decode: [
+    [1,'When photoelectrons are emitted','Instantly, when the radiation hits the surface.'],
+    [1,'What happens below the threshold frequency','No photoemission, however bright the light.'],
+    [1,'What the maximum kinetic energy depends on','Not on the intensity.'],
+    [1,'What the intensity does change','The rate of photoemission, which is proportional to the intensity.'],
+    [1,'How each model explains these','Photons: one photon gives all its energy to one electron. Waves: energy would be supplied continuously and build up.'],
+    [0,'Calculating the Planck constant from Millikan’s graph','That is part (b).'],
+    [0,'Mercury energy levels','That is part (c).'],
+    [0,'The history of Einstein’s Nobel Prize','Not part of the physics.']
+  ],
+  ok: [
+    ['o1','Photoelectrons are emitted instantaneously when radiation hits the surface.','IP1'],
+    ['o2','There is no photoemission below the threshold frequency.','IP2'],
+    ['o3','The maximum kinetic energy of the photoelectrons is independent of the intensity of the radiation.','IP3'],
+    ['o4','The rate of photoemission is proportional to the intensity of the radiation.','IP4'],
+    ['m1','In the photon model, one photon is absorbed by one electron, giving it all its energy at once.','IP5'],
+    ['m2','With waves, energy would be supplied to the electron continuously and build up, so there would be a delay and no threshold.','IP6']
+  ],
+  wrong: [
+    ['x1','The wave model explains the threshold frequency.','Wrong: in the wave model, energy builds up at any frequency, so there should be no threshold. Only the photon model explains it.',['wave model (explains|predicts|can explain)[^.;]*threshold']],
+    ['x2','A brighter light gives the photoelectrons a greater maximum kinetic energy.','Wrong: the maximum kinetic energy is independent of the intensity. A brighter light gives more photoelectrons per second.',['(brighter|more intense|higher intensity|greater intensity)[^.;]*(greater|more|higher|larger) (maximum )?kinetic']]
+  ],
+  irr: [
+    ['i1','Einstein published his equation in 1905.','True (the question says so), but it isn’t evidence for either model.'],
+    ['i2','Light shows diffraction and interference.','True, but the question asks about the photoelectric effect.']
+  ],
+  chains: [['Photons','o1 o2|m1'],['Waves','m2'],['Intensity','o3 o4']],
+  concl: null,
+  gaps: [
+    ['m1','Missing link: how does the photon model explain instant emission and the threshold?', [['one photon',['one photon','a photon','each photon','single photon']],['one electron',['one electron','an electron','single electron']]]],
+    ['m2','Missing link: what would happen if light were a wave?', [['wave',['wave']],['energy builds up / continuous',['build','continuous','accumulat','gradual']]]]
+  ],
+  ms: [
+    ['IP1','photoelectrons are emitted instantaneously when radiation is incident on the surface', [[['instant','immediate','straight away','no delay','no time delay','without delay']]]],
+    ['IP2','there is no photoemission below the threshold frequency', [[['threshold'],['below','less than','under','lower than']]]],
+    ['IP3','the maximum kinetic energy of the photoelectrons is independent of the intensity of the incident radiation', [[['kinetic'],['independent','does not depend','doesn\'t depend','not depend','unchanged','not affected'],['intensity','brightness']]]],
+    ['IP4','the rate of photoemission is proportional to the intensity of the incident radiation', [[['rate','number of electrons','number of photoelectrons','more electrons','electrons per second','more photoelectrons'],['intensity','brightness'],['proportional','increase','more','depends']]]],
+    ['IP5','one photon is absorbed by one electron, or all of the energy of one photon is transferred to one electron', [[['one photon','a single photon','each photon','a photon'],['one electron','a single electron','an electron','each electron']]]],
+    ['IP6','with waves, energy can be supplied to the electron continuously, or energy can ‘build up’', [[['wave'],['continuous','build up','builds up','accumulat','gradually','over time']]]]
+  ],
+  ex: {
+    s: ['Photoelectrons are emitted instantly when light hits the surface.',
+        'No electrons are emitted below the threshold frequency.',
+        'The wave model explains the threshold frequency.',
+        'One photon is absorbed by one electron, so this supports the photon model.',
+        'With waves, energy would build up gradually, so there would be a delay.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never mentions that the maximum kinetic energy is independent of the intensity.', IP4:'Never mentions that the rate of photoemission is proportional to the intensity.'},
+    wrong: {2:'The wave model can’t explain the threshold: energy would build up at any frequency.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer links observations to both models, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Observations','What is observed about when electrons are emitted, and how intensity affects them?'],['Photons','How does the photon model explain these?'],['Waves','What would the wave model predict instead?']]
+});
+
+defQ('a2-9PH0-02-jun-2017_q17~a', {
+  shape: 'Two chains: which light works (E = hf → must exceed the work function → UV does, lab light doesn’t) and how fast (one photon, one electron → larger sheet, more photons → more electrons per second)',
+  text: `A coulombmeter is used to measure charge. In a laboratory demonstration of the photoelectric effect, a sheet of zinc was placed on top of a coulombmeter and the zinc was given a negative charge.
+The following observations were made:
+- under normal lighting conditions the charge remained constant
+- when the zinc was illuminated with ultraviolet light, the magnitude of the charge on the zinc decreased as time passed
+- when a larger sheet of zinc was used the charge on the zinc decreased more rapidly.
+In each case the initial charge on the zinc was the same.
+Explain these observations.`,
+  decode: [
+    [1,'What decides the energy of a photon','E = hf.'],
+    [1,'When a photon can release an electron','Its energy must be greater than the work function of zinc.'],
+    [1,'Why UV works but lab light doesn’t','UV photons have enough energy; visible light photons don’t.'],
+    [1,'How many electrons one photon releases','One photon interacts with one electron.'],
+    [1,'Why the larger sheet loses charge faster','More photons are absorbed per second, so more electrons are emitted per second.'],
+    [0,'How a coulombmeter works','Not part of the explanation.'],
+    [0,'Whether the decrease is exponential','That is part (b).'],
+    [0,'Why zinc is used','Not asked.']
+  ],
+  ok: [
+    ['e1','Each photon has energy E = hf.','IP1'],
+    ['e2','An electron is only released if the photon energy is greater than the work function of zinc.','IP2'],
+    ['e3','Ultraviolet photons have enough energy to release electrons, but photons of normal light do not.','IP3'],
+    ['r1','One photon interacts with one electron.','IP4'],
+    ['r2','With a larger sheet, more photons are absorbed in a given time.','IP5'],
+    ['r3','So more electrons are emitted per second, and the charge is lost more quickly.','IP6']
+  ],
+  wrong: [
+    ['x1','Normal light has too low an intensity to release electrons.','Wrong: no intensity of normal light will release electrons, because each photon has too little energy. It is the frequency that matters.',['(intensity|brightness)[^.;]*(too low|not (high|bright) enough)','too low an? (intensity|brightness)','too (dim|faint)'],{neg:false}],
+    ['x2','The ultraviolet light heats the zinc, so the electrons evaporate off.','Wrong: the electrons are released by single photons (the photoelectric effect), not by heating.',['evaporat','heats? the zinc']]
+  ],
+  irr: [
+    ['i1','Zinc is a metal.','True, but it doesn’t explain the observations.'],
+    ['i2','A coulombmeter measures charge.','True (the question says so), but it doesn’t explain the observations.']
+  ],
+  chains: [['Which light works','e1|e2|e3'],['How fast','r1|r2|r3']],
+  concl: null,
+  gaps: [
+    ['e2','Missing link: when can a photon release an electron?', [['work function',['work function','threshold']],['greater than / enough',['greater','more','enough','exceed','above']]]],
+    ['r3','Missing link: what do more photons per second do?', [['more electrons',['electron']],['per second / faster',['per second','each second','given time','faster','more quickly','rate']]]]
+  ],
+  ms: [
+    ['IP1','photon energy E = hf', [[['e = hf','e=hf','hf']],[['photon'],['energy'],['frequency','proportional']]]],
+    ['IP2','photon energy must be greater than the work function (of the metal) for the photon to provide enough energy for photoemission (accept threshold frequency)', [[['work function','threshold'],['greater','more','larger','exceed','enough','above']]]],
+    ['IP3','UV photons have sufficient energy for photoemission but lab light photons do not', [[['uv','ultraviolet'],['enough','sufficient','high enough','more energy']],[['lab','normal','visible','room'],['not enough','too low','less than','insufficient','below','do not','don\'t']]]],
+    ['IP4','one photon interacts with one electron', [[['one photon','a single photon','each photon','a photon'],['one electron','a single electron','an electron','each electron']]]],
+    ['IP5','with a larger area more photons are absorbed / incident in a given time', [[['larger','bigger','more area','larger area'],['photon']]]],
+    ['IP6','more electrons are emitted in a given time (so the charge is lost more quickly)', [[['electrons'],['given time','per second','each second','faster','more quickly','rate']]]]
+  ],
+  ex: {
+    s: ['Photons of ultraviolet light have enough energy to release electrons.',
+        'Normal light has too low an intensity to release electrons.',
+        'Each photon releases one electron.',
+        'A larger sheet absorbs more photons.'],
+    credit: {IP3:[0], IP4:[2], IP5:[3]},
+    missing: {IP1:'Never says that the photon energy is E = hf, so depends on frequency.', IP2:'Never compares the photon energy with the work function.', IP6:'Never says that more electrons are emitted per second, which is why the charge falls faster.'},
+    wrong: {1:'Intensity doesn’t matter here: each photon of normal light has too little energy, however bright the light.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points with some linkage earn 1 linkage mark (in this mark scheme, 2 or 3 points allow 1 linkage mark). The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Photon energy','What decides the energy of a photon, and when can it release an electron?'],['UV and lab light','Why does UV discharge the zinc but normal light doesn’t?'],['The larger sheet','Why does a larger sheet lose its charge faster?']]
+});
+
+defQ('ial-WPH12-jun-2021_q15~b', {
+  shape: 'Two chains: what the photon energies show (A below both work functions; B between copper and zinc → limits on the work functions) and what the intensity shows (more photons per second, one electron each)',
+  text: `A student used two sources, A and B, of electromagnetic radiation to investigate the photoelectric effect for two different metals, copper and zinc. Radiation from A has a photon energy of 2.0 eV, and radiation from B has a photon energy of 4.4 eV.
+The following statements were made by the student.
+- When radiation of photon energy 2.0 eV from source A is directed towards either of the metal plates no electrons are released, even when the intensity of the radiation is increased.
+- When radiation of photon energy 4.4 eV from source B is directed towards the copper plate, no electrons are released. However, when the radiation is directed towards the zinc plate, electrons are released. As the intensity of radiation is increased, electrons are released at a greater rate.
+Explain the conclusions that can be made from these statements.`,
+  decode: [
+    [1,'What source A’s result shows about its frequency','It is below the threshold frequency of both metals.'],
+    [1,'What it shows about the photon energy','2.0 eV is less than the work function of either metal.'],
+    [1,'What source B’s results show','4.4 eV is less than copper’s work function but greater than zinc’s.'],
+    [1,'What you can conclude about the work functions','Zinc’s is between 2.0 eV and 4.4 eV; copper’s is greater than 4.4 eV.'],
+    [1,'What the intensity result shows','Intensity is the number of photons per second, and each photon releases one electron.'],
+    [0,'Calculating the wavelength of source B','That was part (a).'],
+    [0,'Which metal is more reactive','Not relevant.'],
+    [0,'The speed of the released electrons','Not asked.']
+  ],
+  ok: [
+    ['a1','The frequency of source A is less than the threshold frequency of either metal.','IP1'],
+    ['a2','So the photon energy of source A, 2.0 eV, is less than the work function of either metal.','IP2'],
+    ['b1','The photon energy of source B is less than the work function of copper but greater than the work function of zinc.','IP3'],
+    ['b2','So the work function of zinc must be between 2.0 eV and 4.4 eV, and the work function of copper is greater than 4.4 eV.','IP4'],
+    ['n1','The intensity is linked to the number of photons per second.','IP5'],
+    ['n2','Each photon releases one electron, so a greater intensity releases more electrons per second.','IP6']
+  ],
+  wrong: [
+    ['x1','Copper has a lower work function than zinc.','Wrong: B releases electrons from zinc but not copper, so copper’s work function is higher.',['copper[^.;]*(lower|smaller|less) work function','zinc[^.;]*(higher|greater|larger) work function']],
+    ['x2','Increasing the intensity of source A would eventually release electrons.','Wrong: the student found no electrons even at higher intensity. Each photon from A has too little energy, however many there are.',['intensity of (source )?a[^.;]*(would|will|eventually|could) release']]
+  ],
+  irr: [
+    ['i1','Copper is a better electrical conductor than zinc.','True, but it isn’t a conclusion from these statements.'],
+    ['i2','Electromagnetic radiation travels at 3.00 × 10⁸ m/s in a vacuum.','True, but it isn’t a conclusion from these statements.']
+  ],
+  chains: [['Photon energy','a1|a2|b1|b2'],['Intensity','n1|n2']],
+  concl: null,
+  gaps: [
+    ['b2','Missing link: what do the two sources tell you about the work function of zinc?', [['zinc',['zinc']],['between 2.0 and 4.4 eV',['between','2.0','4.4']]]],
+    ['n2','Missing link: why does a greater intensity release electrons at a greater rate?', [['one photon',['one photon','each photon','a photon']],['one electron',['one electron','an electron']]]]
+  ],
+  ms: [
+    ['IP1','frequency of source A is less than the threshold frequency for either metal (or source B’s is less than copper’s but greater than zinc’s)', [[['frequency'],['threshold']]]],
+    ['IP2','(photon) energy of source A is less than the work function for either metal', [[['source a','a\'s','2.0 ev','2 ev','2.0ev'],['work function'],['less','smaller','lower','below']]]],
+    ['IP3','(photon) energy of source B is less than the work function for copper but greater than the work function for zinc', [[['source b','b\'s','4.4'],['work function'],['copper'],['zinc']]]],
+    ['IP4','work function of zinc must be between 2.0 eV and 4.4 eV, or work function of copper must be greater than 4.4 eV', [[['work function'],['between','greater than 4.4','more than 4.4','above 4.4','> 4.4']]]],
+    ['IP5','intensity is (linked to) the number of photons per second', [[['intensity'],['number of photons','photons per second','more photons','photons each second']]]],
+    ['IP6','each photon releases one electron (so greater intensity leads to a greater number of electrons per second)', [[['one photon','each photon','a photon','a single photon'],['one electron','an electron','a single electron']]]]
+  ],
+  ex: {
+    s: ['Source A has a frequency below the threshold frequency of both metals.',
+        'So the photon energy of 2.0 eV is less than the work function of either metal.',
+        'Copper has a lower work function than zinc.',
+        'Increasing the intensity increases the number of photons per second.',
+        'Each photon releases one electron, so more electrons are released per second.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never compares source B’s photon energy with the work functions of copper and zinc.', IP4:'Never states the conclusion about the work functions: zinc’s is between 2.0 eV and 4.4 eV, copper’s above 4.4 eV.'},
+    wrong: {2:'B releases electrons from zinc but not from copper, so copper has the higher work function.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Source A','What does source A’s result tell you about its frequency and photon energy?'],['Source B','What does source B tell you about the two work functions?'],['Intensity','Why does a higher intensity release electrons at a greater rate?']]
+});
+
+defQ('a2-9PH0-03-jun-2023_q7~a', {
+  shape: 'One chain: current of electrons → collide with neon atoms → energy transferred → atomic electrons excited → return to a lower state → photon emitted',
+  text: `The neon lamp shown is a glass bulb filled with neon gas at low pressure, with two electrodes inside.
+When in use, the neon gas between the electrodes emits electromagnetic radiation.
+Explain why this happens when there is an electric current between the electrodes.`,
+  decode: [
+    [1,'What the current is','A movement of electrons between the electrodes.'],
+    [1,'What the moving electrons do to the gas','They collide with neon atoms, transferring energy to them.'],
+    [1,'What happens inside the neon atoms','Electrons are excited to higher energy states.'],
+    [1,'What happens next','The electrons return to lower (ground) states.'],
+    [1,'Where the radiation comes from','A photon is emitted each time an electron drops to a lower state.'],
+    [0,'The colour of a neon lamp','Not needed for the explanation.'],
+    [0,'Why the gas is at low pressure','Not asked.'],
+    [0,'Calculating the photon energy','That is part (b).']
+  ],
+  ok: [
+    ['n1','The electric current is a movement of electrons between the electrodes.','IP1'],
+    ['n2','These electrons collide with the neon atoms.','IP2'],
+    ['n3','In the collisions, energy is transferred to the neon atoms.','IP3'],
+    ['n4','Electrons in the neon atoms are excited to higher energy states.','IP4'],
+    ['n5','After a short time the electrons return to their ground state.','IP5'],
+    ['n6','When an electron returns to a lower energy state, it emits a photon.','IP6']
+  ],
+  wrong: [
+    ['x1','The current heats the neon until it glows, like a filament.','Wrong: the gas glows because of photons emitted as excited atoms de-excite, not because it is hot like a filament.',['glows?[^.;]*(like a filament|because it is hot)','heats? the (neon|gas)[^.;]*glow']],
+    ['x2','A photon is emitted when an electron moves up to a higher energy state.','Wrong: an electron absorbs energy to move up. It emits a photon when it drops back down.',['emit[^.;]*(moves?|jumps?|goes) up','(moves?|jumps?|goes) up[^.;]*emit']]
+  ],
+  irr: [
+    ['i1','Neon lamps glow orange-red.','True, but it doesn’t explain why radiation is emitted.'],
+    ['i2','The gas is at low pressure.','True (the question says so), but it doesn’t explain the emission.']
+  ],
+  chains: [['Current to light','n1|n2|n3|n4|n5|n6']],
+  concl: null,
+  gaps: [
+    ['n3','Missing link: what do the collisions do to the neon atoms?', [['energy',['energy']],['transferred to the atoms',['transfer','given','gain','absorb','pass']]]],
+    ['n5','Missing link: what happens to the excited electrons?', [['return / drop down',['return','drop','fall','de-excit','down']],['lower / ground state',['lower','ground']]]]
+  ],
+  ms: [
+    ['IP1','the electric current is a movement of electrons (between the electrodes) (accept charge carriers)', [[['current'],['electrons','charge carriers','charged particles'],['flow','movement','moving','move']]]],
+    ['IP2','the electrons collide with neon atoms (accept interact)', [[['collide','collision','interact','hit'],['neon','atom']]]],
+    ['IP3','energy is transferred to the neon atoms (in the collisions)', [[['energy'],['transfer','given','gain','absorb','pass'],['neon','atom']]]],
+    ['IP4','electrons in the neon atoms are promoted to higher energy states, or are excited', [[[' excit','higher energy','higher level','higher state','promoted','move up','moves up','jump up','jumps up']]]],
+    ['IP5','(after a short time) electrons in the neon atoms return to their normal / ground state, or de-excite', [[['de-excit','deexcit','return','fall','drop','come back','comes back','move down','moves down','lower energy','lower level','ground state']]]],
+    ['IP6','when an electron returns to a lower energy state it emits a photon (of electromagnetic radiation)', [[['photon'],['emit','release','given out','produce']]]]
+  ],
+  ex: {
+    s: ['The current is a flow of electrons between the electrodes.',
+        'The electrons collide with the neon atoms.',
+        'The current heats the neon until it glows, like a filament.',
+        'This excites electrons in the neon atoms to higher energy levels.',
+        'They then emit photons.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP6:[4]},
+    missing: {IP3:'Never says that energy is transferred to the neon atoms in the collisions.', IP5:'Never says that the excited electrons return to a lower (ground) state, which is when the photon is emitted.'},
+    wrong: {2:'The gas doesn’t glow because it is hot. It emits photons as excited atoms de-excite.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The current','What is the current, and what do its electrons do to the neon atoms?'],['Excitation','What happens to the electrons in the neon atoms?'],['Emission','What happens next, and where does the radiation come from?']]
+});
+
+defQ('a2-9PH0-02-jun-2024_q18~a', {
+  shape: 'One chain: discrete levels → absorbing a photon moves an electron up → photon energy hf must equal the gap → each element has its own levels → its own absorbed wavelengths (dark lines)',
+  text: `In 1864, William Huggins and William Miller used dark lines in the spectrum of the Sun to identify elements in the Sun’s atmosphere.
+Explain how gases in the Sun’s atmosphere cause dark lines in the spectrum corresponding to different elements.`,
+  decode: [
+    [1,'What the energy levels of electrons are like','Discrete: only certain energies.'],
+    [1,'What absorbing a photon does','It moves an electron to a higher energy level.'],
+    [1,'What decides a photon’s energy','E = hf.'],
+    [1,'Which photons can be absorbed','Only those whose energy equals a difference between levels.'],
+    [1,'Why each element gives its own lines','The levels are specific to each element, so different wavelengths are absorbed.'],
+    [0,'How the Doppler effect shifts the lines','That is part (c).'],
+    [0,'The temperature of the Sun’s surface','Not part of the explanation.'],
+    [0,'How a spectrometer works','Not asked.']
+  ],
+  ok: [
+    ['s1','Electrons in the atoms can only have discrete energy levels.','IP1'],
+    ['s2','Absorbing a photon causes an electron to move to a higher energy level.','IP2'],
+    ['s3','The energy of a photon is E = hf.','IP3'],
+    ['s4','A photon is only absorbed if its energy equals the difference between two energy levels.','IP4'],
+    ['s5','The energy levels are specific to each element.','IP5'],
+    ['s6','So each element absorbs its own set of frequencies, giving dark lines at different wavelengths.','IP6']
+  ],
+  wrong: [
+    ['x1','The dark lines are caused by the gases emitting light of those wavelengths.','Wrong: dark lines are where light has been absorbed. Emission gives bright lines.',['dark lines?[^.;]*(emit|emission)','gases? emit[^.;]*dark']],
+    ['x2','Any photon can be absorbed, as long as it has enough energy.','Wrong: only photons whose energy exactly equals a gap between energy levels are absorbed.',['any photon[^.;]*absorb']]
+  ],
+  irr: [
+    ['i1','The Sun’s spectrum is a continuous spectrum crossed by dark lines.','True, but it describes the spectrum rather than explaining the lines.'],
+    ['i2','Hydrogen is the most common element in the Sun.','True, but it doesn’t explain how the lines form.']
+  ],
+  chains: [['Absorption','s1|s2|s3 s4|s5|s6']],
+  concl: null,
+  gaps: [
+    ['s4','Missing link: which photons can be absorbed?', [['photon energy',['energy']],['equals the difference between levels',['equal','same','match']]]],
+    ['s5','Missing link: why does each element give different lines?', [['each element',['element']],['its own levels',['own','specific','different','unique']]]]
+  ],
+  ms: [
+    ['IP1','electrons are in (discrete) energy levels', [[['discrete','fixed','certain','specific','particular','only certain','quantised','quantized'],['energy level','level','energy state']]]],
+    ['IP2','absorption of (a single) photon causes an electron to move to a higher energy level', [[['absorb'],['photon'],[' excit','higher','move up','moves up','jump','promot']]]],
+    ['IP3','photon energy = hf, or photon energy is proportional to frequency', [[['e = hf','e=hf','hf','proportional to frequency','proportional to the frequency']]]],
+    ['IP4','energy of the (absorbed) photon must equal the difference in energy levels', [[['energy'],['equal','same as','match'],['difference','gap','between']]]],
+    ['IP5','the (changes in) energy levels are specific to each element', [[['element'],['different','own','specific','unique','particular','each']]]],
+    ['IP6','different wavelengths / frequencies of light are absorbed', [[['wavelength','frequenc','colour','color'],['absorb','missing','removed']]]]
+  ],
+  ex: {
+    s: ['Electrons in the gas atoms can only have discrete energy levels.',
+        'An electron absorbs a photon and moves to a higher energy level.',
+        'Any photon can be absorbed, as long as it has enough energy.',
+        'The energy levels are different for each element.',
+        'So each element absorbs different wavelengths, giving dark lines in different places.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never links the photon’s energy to its frequency: E = hf.', IP4:'Never says that the photon energy must equal the difference between two energy levels. The answer says the opposite.'},
+    wrong: {2:'Only photons whose energy equals a gap between energy levels are absorbed. That is why the lines are sharp.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Energy levels','What are the energy levels of electrons in an atom like?'],['Absorption','What happens when an electron absorbs a photon, and which photons can be absorbed?'],['Elements','Why does each element give its own dark lines?']]
+});
+
+defQ('ial-WPH12-oct-2021_q16~a', {
+  shape: 'One chain: absorb energy → move up → drop down, emitting photons → levels are discrete → hydrogen has few level differences → E = hf and v = fλ give only certain wavelengths',
+  text: `After an atom of hydrogen has been exposed to suitable electromagnetic radiation, the atom can emit visible light. The emitted light contains a small number of different wavelengths of visible light.
+Explain the process that results in the emission of different wavelengths of visible light. Your answer should include reference to energy levels in atoms.`,
+  decode: [
+    [1,'What the atom does with the radiation','It absorbs photons (energy).'],
+    [1,'What happens to its electrons','They move to higher energy levels.'],
+    [1,'How the light is emitted','The electrons drop down energy levels, releasing photons.'],
+    [1,'What the energy levels are like','Discrete.'],
+    [1,'Why only a few wavelengths','Hydrogen has only a few possible level differences; E = hf and v = fλ link each to one wavelength.'],
+    [0,'Why air emits many wavelengths','That is part (b).'],
+    [0,'The colour of hydrogen light','Not needed.'],
+    [0,'How a diffraction grating separates the colours','Not asked.']
+  ],
+  ok: [
+    ['h1','The hydrogen atoms absorb photons from the radiation.','IP1'],
+    ['h2','Electrons move up to higher energy levels.','IP2'],
+    ['h3','They then drop down energy levels, releasing photons.','IP3'],
+    ['h4','The energy levels are discrete.','IP4'],
+    ['h5','For hydrogen there is only a small number of possible energy level differences that give visible light.','IP5'],
+    ['h6','Since E = hf and v = fλ, only certain wavelengths are emitted.','IP6']
+  ],
+  wrong: [
+    ['x1','A photon is emitted when an electron moves up to a higher energy level.','Wrong: moving up needs energy to be absorbed. A photon is emitted when the electron drops down.',['emit[^.;]*(moves?|jumps?|goes) up','(moves?|jumps?|goes) up[^.;]*emit']],
+    ['x2','The hydrogen emits light of all wavelengths, giving a continuous spectrum.','Wrong: hydrogen emits only a few wavelengths (a line spectrum), because the energy levels are discrete.',['all wavelengths','continuous spectrum']]
+  ],
+  irr: [
+    ['i1','Hydrogen is the simplest atom, with one proton and one electron.','True, but it doesn’t explain the emission.'],
+    ['i2','Visible light has wavelengths from about 400 nm to 700 nm.','True, but it doesn’t explain the emission.']
+  ],
+  chains: [['Emission','h1|h2|h3|h4|h5|h6']],
+  concl: null,
+  gaps: [
+    ['h3','Missing link: how is the light emitted?', [['drop down',['drop','fall','down','de-excit','lower']],['photon released',['photon','emit','releas']]]],
+    ['h5','Missing link: why only a small number of wavelengths for hydrogen?', [['few / small number',['few','small number','limited']],['level differences',['difference','transition','gap']]]]
+  ],
+  ms: [
+    ['IP1','atoms / electrons absorb energy / photons (not ‘gain energy’)', [[['absorb'],['energy','photon','radiation']]]],
+    ['IP2','electrons move to higher energy levels (allow excited)', [[['higher','move up','moves up','jump up','promot',' excit'],['level','state','electron']]]],
+    ['IP3','then drop down energy levels, releasing photons (allow de-excited)', [[['drop','fall','return','move down','de-excit','come down','lower'],['photon','emit','releas']]]],
+    ['IP4','energy levels are discrete (allow atoms only have certain energy levels)', [[['discrete','fixed','certain','specific','only certain','quantised'],['level','state']]]],
+    ['IP5','for hydrogen atoms, there are only a small number of possible energy level differences', [[['small number','few','limited','not many'],['difference','transition','gap']]]],
+    ['IP6','since E = hf and v = fλ, only certain wavelengths are emitted', [[['e = hf','e=hf','hf'],['wavelength','v = fλ','c = fλ','fλ']]]]
+  ],
+  ex: {
+    s: ['The hydrogen atoms absorb photons.',
+        'A photon is emitted when an electron moves up to a higher energy level.',
+        'The electron then drops down to a lower level, releasing a photon.',
+        'The energy levels are discrete.',
+        'Hydrogen has only a few possible energy differences between levels.'],
+    credit: {IP1:[0], IP3:[2], IP4:[3], IP5:[4]},
+    missing: {IP2:'The only sentence about moving up is the wrong one, so the excitation step earns nothing.', IP6:'Never links the energy differences to wavelengths: E = hf and v = fλ.'},
+    wrong: {1:'Moving up needs energy to be absorbed. The photon is emitted when the electron drops back down.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Absorbing','What does the atom absorb, and what happens to its electrons?'],['Emitting','How is the light emitted?'],['Few wavelengths','Why are only a small number of wavelengths emitted?']]
+});
+
+defQ('a2-9PH0-02-jun-2022_q19~b', {
+  shape: 'One chain: collisions give energy → electrons excited → drop down, releasing photons → discrete levels → frequency set by the difference → only certain frequencies',
+  text: `A fine-beam tube is used for investigating properties of electrons. An electron beam is produced inside a spherical glass bulb. The bulb contains neon gas at a very low pressure.
+Interactions between electrons and the neon atoms in the tube make the beam visible. Part of the spectrum of visible light produced by these interactions is a set of separate coloured lines.
+Explain the process that results in the emission of this spectrum. Your answer should include reference to energy levels in atoms.`,
+  decode: [
+    [1,'How the neon atoms gain energy','By collisions with electrons in the beam.'],
+    [1,'What happens inside the neon atoms','Electrons move to higher energy levels (are excited).'],
+    [1,'How the light is produced','A photon is released when an electron drops down a level.'],
+    [1,'What the energy levels are like','Discrete.'],
+    [1,'Why only certain colours','Each photon’s frequency is set by a level difference (E₂ − E₁ = hf), and only certain differences are possible.'],
+    [0,'Calculating the number of neon atoms','That was part (a).'],
+    [0,'How the beam is bent by a magnetic field','Not part of this question.'],
+    [0,'Why the gas is at low pressure','Not asked.']
+  ],
+  ok: [
+    ['f1','Neon atoms absorb energy from collisions with the electrons in the beam.','IP1'],
+    ['f2','Electrons in the neon atoms move to higher energy levels.','IP2'],
+    ['f3','A photon is released when an electron drops down energy levels.','IP3'],
+    ['f4','The atoms have discrete energy levels.','IP4'],
+    ['f5','The frequency of each photon is determined by the difference in energy levels: E₂ − E₁ = hf.','IP5'],
+    ['f6','There is only a limited number of possible level differences, so only certain frequencies are emitted.','IP6']
+  ],
+  wrong: [
+    ['x1','The neon emits light of all wavelengths, giving a continuous spectrum.','Wrong: the spectrum is a set of lines, because only certain energy changes are possible.',['all wavelengths','continuous spectrum']],
+    ['x2','The light comes from the electrons in the beam as they slow down.','Wrong: the light comes from electrons inside the neon atoms dropping between energy levels.',['electrons in the beam[^.;]*(emit|give out|light)','light comes from the (beam|electrons in the beam)']]
+  ],
+  irr: [
+    ['i1','The fine-beam tube is used to find the specific charge of the electron.','True, but it doesn’t explain the spectrum.'],
+    ['i2','Neon is a noble gas.','True, but it doesn’t explain the spectrum.']
+  ],
+  chains: [['Emission','f1|f2|f3|f4|f5|f6']],
+  concl: null,
+  gaps: [
+    ['f2','Missing link: what does the absorbed energy do inside the atom?', [['electrons move up / excited',['higher',' excit','move up','promot']],['energy levels',['level','state']]]],
+    ['f5','Missing link: what decides the frequency of each photon?', [['frequency',['frequency','hf']],['difference in energy levels',['difference','e2','gap']]]]
+  ],
+  ms: [
+    ['IP1','electrons in neon atoms (or neon atoms) absorb energy due to electron collisions', [[['collision','collide','hit'],['energy','absorb',' excit']],[['absorb'],['energy'],['neon','atom']]]],
+    ['IP2','electrons in neon atoms move to higher energy levels / states, or are excited', [[[' excit','higher'],['level','state','electron','atom']]]],
+    ['IP3','a photon is released when an electron drops down energy levels, or de-excites', [[['photon'],['drop','fall','return','de-excit','down','lower']]]],
+    ['IP4','electrons / atoms have discrete energy levels / states', [[['discrete','fixed','certain','specific','quantised'],['level','state']]]],
+    ['IP5','frequency / wavelength (of emitted photon) is determined by the difference in energy levels, or E₂ − E₁ = hf', [[['frequency','wavelength'],['difference','e2','δe','gap']]]],
+    ['IP6','limited number of possible energy levels, and so only certain frequencies / wavelengths are emitted', [[['only','limited','particular','few'],['frequenc','wavelength','lines','colours']]]]
+  ],
+  ex: {
+    s: ['Electrons in the beam collide with neon atoms and give them energy.',
+        'Electrons in the neon atoms are excited to higher energy levels.',
+        'The neon emits light of all wavelengths, giving a continuous spectrum.',
+        'When an electron drops back down, it releases a photon.',
+        'The frequency of the photon depends on the difference between the energy levels.'],
+    credit: {IP1:[0], IP2:[1], IP3:[3], IP5:[4]},
+    missing: {IP4:'Never says that the energy levels are discrete.', IP6:'Never explains why only certain frequencies are emitted: there is only a limited number of level differences. The answer says the opposite.'},
+    wrong: {2:'The spectrum is a set of separate lines, not continuous, because only certain energy changes are possible.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Energy in','How do the neon atoms gain energy, and what happens to their electrons?'],['Light out','How is each photon produced?'],['Separate lines','Why are only certain frequencies emitted?']]
+});
+
+defQ('as-8PH0-02-jun-2023_q15~d', {
+  shape: 'One chain: discrete levels → excited electron falls → photon emitted → photon energy = level difference → only certain transitions → only certain wavelengths',
+  text: `A laser produces light with discrete wavelengths.
+The laser contains a gas. A current in the gas causes the atoms in the gas to move to an excited state.
+Explain why the excited atoms emit light with discrete wavelengths.`,
+  decode: [
+    [1,'What the energy levels of the electrons are like','Discrete: only certain energies.'],
+    [1,'What an excited electron does','It falls back down to a lower level.'],
+    [1,'What is emitted','A photon.'],
+    [1,'What decides the photon’s energy','It equals the difference between the two energy levels.'],
+    [1,'Why only certain wavelengths','Only certain transitions are possible, and the wavelength depends on the energy change.'],
+    [0,'How the standing wave in the laser forms','That is part (a).'],
+    [0,'Why laser light is coherent','Not asked.'],
+    [0,'How the current excites the atoms','The question tells you this happens.']
+  ],
+  ok: [
+    ['l1','Electron energy levels in the atoms are discrete.','IP1'],
+    ['l2','An excited electron falls back down to a lower energy level.','IP2'],
+    ['l3','As it does, a photon is emitted.','IP3'],
+    ['l4','The photon energy is equal to the difference in energy between the two levels.','IP4'],
+    ['l5','Only certain transitions are possible, so only certain photon energies are possible.','IP5'],
+    ['l6','The wavelength is inversely proportional to the photon energy, so only discrete wavelengths are emitted.','IP6']
+  ],
+  wrong: [
+    ['x1','The atoms emit light because they are hot, like a filament lamp.','Wrong: the light comes from electrons dropping between discrete energy levels, not from the gas being hot.',['(because|as) (they are|it is) hot','like a filament']],
+    ['x2','An electron emits a photon as it moves up to the excited state.','Wrong: moving up needs energy to be absorbed. The photon is emitted when the electron falls back down.',['emit[^.;]*(moves?|jumps?|goes) up','(moves?|jumps?|goes) up[^.;]*emit']]
+  ],
+  irr: [
+    ['i1','Laser light is coherent and monochromatic.','True, but it doesn’t explain why the wavelengths are discrete.'],
+    ['i2','The gas is inside a glass tube.','True, but not relevant.']
+  ],
+  chains: [['Emission','l1|l2|l3|l4|l5|l6']],
+  concl: null,
+  gaps: [
+    ['l4','Missing link: what decides the energy of the emitted photon?', [['photon energy',['energy']],['equal to the level difference',['difference','gap','between']]]],
+    ['l6','Missing link: how does the photon energy decide the wavelength?', [['wavelength',['wavelength']],['inversely / depends on energy',['inversely','depends','proportional','corresponds','hc']]]]
+  ],
+  ms: [
+    ['IP1','electron energy levels are discrete, or electrons can only have certain energy states', [[['discrete','fixed','certain','specific','quantised'],['level','state']]]],
+    ['IP2','(an excited) electron falls back down (to a lower energy level)', [[['fall','drop','return','move down','moves down','de-excit','come down','comes down','lower']]]],
+    ['IP3','a photon is emitted', [[['photon'],['emit','releas','given out','produced']]]],
+    ['IP4','the photon energy is equal to the difference in energy between the energy levels', [[['photon','energy'],['equal','same as','match'],['difference','gap','between']]]],
+    ['IP5','only certain (energy level) transitions are possible, so only discrete amounts of (photon) energy are possible', [[['only certain','only some','only particular','limited','only specific'],['transition','change','jump','energies','amounts']]]],
+    ['IP6','wavelength is inversely proportional to energy (difference), or the wavelength emitted corresponds to the change in energy', [[['wavelength'],['inversely','proportional','corresponds','depends','determined','related','hc']]]]
+  ],
+  ex: {
+    s: ['Electrons in the atoms can only have discrete energy levels.',
+        'An excited electron falls back down to a lower level.',
+        'The atoms emit light because they are hot, like a filament lamp.',
+        'It emits a photon.',
+        'The wavelength of the photon depends on the change in energy.'],
+    credit: {IP1:[0], IP2:[1], IP3:[3], IP6:[4]},
+    missing: {IP4:'Never says that the photon energy equals the difference between the energy levels.', IP5:'Never says that only certain transitions are possible, which is why the wavelengths are discrete.'},
+    wrong: {2:'The light doesn’t come from the gas being hot. It comes from electrons falling between discrete energy levels.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Energy levels','What are the energy levels of the electrons like, and what does an excited electron do?'],['The photon','What is emitted, and what decides its energy?'],['Discrete wavelengths','Why are only certain wavelengths emitted?']]
+});
+
+// Topic 2.4 – DC electricity
+
+defQ('a2-9PH0-03-jun-2024_q3', {
+  shape: 'One chain: before (equal) → S2 closed (current in bulb 3) → parallel pair has less resistance → p.d. shifts to bulb 2 → bulb 2 brighter, bulb 1 dimmer',
+  text: `A student connects three identical 3 V bulbs to a 6 V battery of negligible internal resistance. The circuit includes two switches, S1 and S2, as shown.
+[img:bulbs3]
+The student closes S1 and records the brightness of each bulb. With S1 still closed, the student closes S2.
+Explain how the brightness of bulb 1 compares with the brightness of bulb 2 before and after S2 is closed.`,
+  decode: [
+    [1,'How bulbs 1 and 2 compare before S2 is closed','They are in series with the same current and p.d., so equally bright.'],
+    [1,'What closing S2 does','It lets current flow in bulb 3, which has the same p.d. as bulb 1.'],
+    [1,'What happens to the resistance of bulbs 1 and 3 together','They are in parallel, so their combined resistance is lower.'],
+    [1,'How the 6 V is now shared','The p.d. across bulb 1 decreases and the p.d. across bulb 2 increases.'],
+    [1,'What that does to the brightness','Bulb 2 gets brighter, bulb 1 dimmer: bulb 1 is no longer as bright as bulb 2.'],
+    [0,'The internal resistance of the battery','The question says it is negligible.'],
+    [0,'Calculating the resistance of each bulb','No calculation is needed.'],
+    [0,'How a filament bulb’s resistance changes with temperature','Not needed here.']
+  ],
+  ok: [
+    ['c1','Before S2 is closed, bulbs 1 and 2 have the same current and potential difference, so they are equally bright.','IP1'],
+    ['c2','Closing S2 allows a current in bulb 3.','IP2'],
+    ['c3','Bulbs 1 and 3 are in parallel, so the resistance of that combination decreases.','IP3'],
+    ['c4','So the potential difference across bulb 1 decreases and the potential difference across bulb 2 increases.','IP4'],
+    ['c5','The current in bulb 2 increases, so its power increases.','IP5'],
+    ['c6','So after S2 is closed, bulb 1 is not as bright as bulb 2.','IP6']
+  ],
+  wrong: [
+    ['x1','Closing S2 increases the resistance of the circuit, so the current decreases.','Wrong: adding bulb 3 in parallel with bulb 1 gives another path, so the total resistance decreases and the current increases.',['(increas|more|greater|higher)[^.;]*resistance of the (whole )?circuit','resistance of the (whole )?circuit (increases|goes up)']],
+    ['x2','Bulbs 1 and 2 are in parallel with each other.','Wrong: bulbs 1 and 2 are in series. It is bulbs 1 and 3 that are in parallel once S2 is closed.',['bulbs? 1 and (bulb )?2 (are )?in parallel']]
+  ],
+  irr: [
+    ['i1','The bulbs are rated at 3 V.','True (the question says so), but it doesn’t explain the change.'],
+    ['i2','The ammeter reads the current from the battery.','True, but it doesn’t explain the change in brightness.']
+  ],
+  chains: [['Before and after','c1|c2|c3|c4|c5|c6']],
+  concl: null,
+  gaps: [
+    ['c3','Missing link: what happens to the resistance when bulb 3 is added?', [['parallel',['parallel']],['resistance decreases',['decrease','less','lower','smaller']]]],
+    ['c4','Missing link: how is the 6 V now shared between the bulbs?', [['potential difference',['potential difference','voltage','p.d','pd']],['bulb 1 less, bulb 2 more',['decrease','increase','less','more']]]]
+  ],
+  ms: [
+    ['IP1','before closing S2, bulb 1 and bulb 2 have the same p.d. / current, so both bulbs have equal brightness', [[['equal','same'],['brightness','bright']],[['before','at first','initially','only s1'],['same','equal'],['current','p.d','pd','potential difference','voltage','3 v']]]],
+    ['IP2','closing switch S2 allows current to flow in bulb 3, or places the same p.d. across bulb 3 as bulb 1', [[['bulb 3'],['current','p.d','pd','potential difference','voltage','lights']]]],
+    ['IP3','bulb 1 and bulb 3 are in parallel, so the resistance of the combination decreases', [[['parallel'],['resistance'],['decrease','less','lower','smaller','halve','reduc']]]],
+    ['IP4','the p.d. across bulb 1 (and bulb 3) decreases, or the p.d. across bulb 2 increases', [[['p.d','pd','potential difference','voltage'],['bulb 1','bulb 2'],['decrease','increase','less','more','lower','higher','smaller','greater']]]],
+    ['IP5','the current in the circuit / bulb 2 increases, so the brightness / power of bulb 2 increases (or the reverse for bulb 1)', [[['current','power'],['bulb 2','bulb 1'],['increase','decrease','more','less','higher','lower']]]],
+    ['IP6','(when S2 is closed) bulb 1 is not as bright as bulb 2', [[['bulb 1','bulb 2'],['not as bright','dimmer than','less bright','brighter than','fainter']]]]
+  ],
+  ex: {
+    s: ['Before S2 is closed, bulbs 1 and 2 have the same current, so they are equally bright.',
+        'Closing S2 increases the resistance of the circuit, so the current decreases.',
+        'Bulbs 1 and 3 are in parallel, so their combined resistance is lower.',
+        'So the potential difference across bulb 2 increases.',
+        'So bulb 1 is now dimmer than bulb 2.'],
+    credit: {IP1:[0], IP3:[2], IP4:[3], IP6:[4]},
+    missing: {IP2:'Never says that closing S2 lets current flow through bulb 3.', IP5:'Never links the change in p.d. to the current or power of each bulb, which is what sets the brightness.'},
+    wrong: {1:'Adding a parallel path lowers the total resistance, so the current increases. This contradicts sentence 3.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Before','How do bulbs 1 and 2 compare with only S1 closed?'],['Closing S2','What happens to the resistance when bulb 3 is added, and how is the 6 V shared?'],['After','What happens to the current and power in each bulb, so how do they compare?']]
+});
+
+defQ('as-8PH0-01-jun-2023_q14', {
+  shape: 'Two chains: dimmer (less resistance → more current → more lost volts → lower terminal p.d.) and warmer (more power in the internal resistance → more thermal energy)',
+  text: `A student connects a filament bulb to a battery. The battery has internal resistance. The student connects an identical bulb in parallel with the first bulb, as shown.
+[img:parallelbulbs]
+He continues to connect identical bulbs in parallel.
+The student observes that the bulbs get dimmer as more bulbs are connected. He also observes that the temperature of the battery increases.
+Explain these observations.`,
+  decode: [
+    [1,'What adding bulbs in parallel does to the circuit','The total resistance decreases (more paths).'],
+    [1,'What happens to the current from the battery','It increases.'],
+    [1,'What happens across the internal resistance','The p.d. across it (the lost volts) increases.'],
+    [1,'Why the bulbs get dimmer','The terminal p.d. decreases, so each bulb has a smaller p.d.'],
+    [1,'Why the battery gets warmer','More power is transferred in the internal resistance as thermal energy.'],
+    [0,'How a filament’s resistance depends on temperature','Not needed here.'],
+    [0,'The e.m.f. of the battery changing','The e.m.f. stays the same: it is the terminal p.d. that falls.'],
+    [0,'Calculating the internal resistance','No values are given.']
+  ],
+  ok: [
+    ['d1','As more bulbs are added in parallel, the resistance of the circuit decreases.','IP1'],
+    ['d2','So the current in the battery increases.','IP2'],
+    ['d3','So the potential difference across the internal resistance (the lost volts) increases.','IP3'],
+    ['d4','So the terminal potential difference decreases, and the bulbs get dimmer.','IP4'],
+    ['w1','More power is transferred in the battery’s internal resistance.','IP5'],
+    ['w2','So the thermal energy in the battery increases, and its temperature rises.','IP6']
+  ],
+  wrong: [
+    ['x1','The current is used up by the bulbs, so each bulb gets less.','Wrong: current is not used up. The current from the battery increases; the bulbs are dimmer because the terminal p.d. falls.',['used up','current is (used|consumed)']],
+    ['x2','The battery warms up because the bulbs heat it.','Wrong: the battery heats up because of the energy transferred in its own internal resistance.',['bulbs? (heat|warm)[^.;]*battery','battery[^.;]*because (of )?the bulbs? (heat|warm)']]
+  ],
+  irr: [
+    ['i1','Filament bulbs get hot when they are lit.','True, but it doesn’t explain the observations.'],
+    ['i2','The bulbs are identical.','True (the question says so), but it doesn’t explain the observations.']
+  ],
+  chains: [['Dimmer','d1|d2|d3|d4'],['Warmer','w1|w2']],
+  concl: null,
+  gaps: [
+    ['d3','Missing link: what does a larger current do across the internal resistance?', [['internal resistance / lost volts',['internal','lost volts']],['p.d. increases',['increase','more','greater','larger']]]],
+    ['w2','Missing link: why does the battery get warmer?', [['thermal energy / heating',['thermal','heat']],['in the battery',['battery','internal']]]]
+  ],
+  ms: [
+    ['IP1','the resistance of the circuit decreases (as more bulbs are added), or there are more paths for the current', [[['resistance'],['decrease','less','lower','smaller','reduc','falls']],[['more paths','more routes']]]],
+    ['IP2','(so) current in the battery increases', [[['current'],['battery','cell','total','drawn','supply'],['increase','more','greater','larger','higher','bigger','goes up','rises']]]],
+    ['IP3','p.d. across the internal resistance increases', [[['internal resistance','lost volts'],['p.d','pd','potential difference','voltage','lost volts'],['increase','more','greater','larger','higher','bigger','goes up','rises']]]],
+    ['IP4','terminal p.d. of the battery decreases and the bulbs get dimmer', [[['terminal'],['decrease','less','lower','smaller','reduc','falls','drops']]]],
+    ['IP5','(more) energy / power transferred in the battery', [[['energy','power'],['battery','internal'],['more','increase','greater','transferred','dissipated','wasted']]]],
+    ['IP6','so thermal energy increases in the battery', [[['thermal','heat'],['battery','internal']]]]
+  ],
+  ex: {
+    s: ['Adding bulbs in parallel decreases the resistance of the circuit.',
+        'So the current in the battery increases.',
+        'The current is used up by the bulbs, so each bulb gets less.',
+        'The terminal potential difference decreases, so the bulbs get dimmer.',
+        'More power is wasted in the battery.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP5:[4]},
+    missing: {IP3:'Never explains why the terminal p.d. falls: the larger current means a larger p.d. across the internal resistance.', IP6:'Never says that the power in the battery becomes thermal energy, which is why its temperature rises.'},
+    wrong: {2:'Current is not used up. The current from the battery increases; the bulbs are dimmer because the terminal p.d. falls.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['More bulbs','What happens to the resistance and the current as bulbs are added?'],['Dimmer','Why does the terminal p.d. fall?'],['Warmer','Why does the battery get warmer?']]
+});
+
+defQ('as-8PH0-01-jun-2024_q14~b', {
+  shape: 'Two halves of the cycle: A to B (positive p.d. → current → lit) and B to C (negative p.d. → no current → not lit)',
+  text: `A light emitting diode (LED) is placed in a circuit with a fixed resistor. The power supply is replaced by a signal generator and an oscilloscope, as shown.
+[img:ledcct]
+The output from the signal generator is shown on the oscilloscope screen below. The output varies between +6 V and –6 V. Points A, B and C represent instants of time.
+[img:ledscope]
+Explain why the LED flashes. Your answer should refer to the output between times A and C.`,
+  decode: [
+    [1,'The p.d. from A to B','It is positive: the LED is forward biased.'],
+    [1,'What that gives in the LED','A current, so the LED is lit.'],
+    [1,'The p.d. from B to C','It is negative: the LED is reverse biased.'],
+    [1,'What that gives in the LED','No current (the LED has a very high resistance), so it is not lit.'],
+    [0,'Calculating the resistance of the fixed resistor','That was part (a).'],
+    [0,'Why LEDs are efficient','Not relevant.'],
+    [0,'The frequency of the signal generator','Not needed to explain the flashing.'],
+    [0,'The colour of the LED','Not relevant.']
+  ],
+  ok: [
+    ['p1','From A to B the potential difference is positive.','IP1'],
+    ['p2','So there is a current in the LED.','IP2'],
+    ['p3','Therefore the LED is lit.','IP3'],
+    ['n1','From B to C the potential difference is negative.','IP4'],
+    ['n2','So the resistance of the LED is very high and there is no current in it.','IP5'],
+    ['n3','Therefore the LED is not lit, so it flashes on and off.','IP6']
+  ],
+  wrong: [
+    ['x1','The LED is lit for the whole cycle because the current flows in both directions.','Wrong: an LED only conducts in one direction. With a negative p.d. there is no current, so it goes off.',['both directions','whole (cycle|time)[^.;]*lit']],
+    ['x2','The LED flashes because the signal generator switches on and off at random.','Wrong: the output is a regular square wave, positive then negative. The LED only conducts when the p.d. is positive.',['random']]
+  ],
+  irr: [
+    ['i1','LEDs are more efficient than filament lamps.','True, but it doesn’t explain the flashing.'],
+    ['i2','The oscilloscope shows how the p.d. varies with time.','True, but it doesn’t explain the flashing.']
+  ],
+  chains: [['A to B','p1|p2|p3'],['B to C','n1|n2|n3']],
+  concl: null,
+  gaps: [
+    ['p2','Missing link: what does a positive p.d. give in the LED?', [['a current',['current']],['in the LED',['led','diode']]]],
+    ['n2','Missing link: what happens in the LED when the p.d. is negative?', [['no current / very high resistance',['no current','high resistance','zero','does not conduct']]]]
+  ],
+  ms: [
+    ['IP1','positive potential difference from A (to B)', [[['positive','+6','forward'],['a to b','a and b','from a','between a']]]],
+    ['IP2','so there is a current (12.5 mA) in the LED', [[['current'],['led','diode'],['is a','there is','flows','12.5']]], {neg:true}],
+    ['IP3','therefore the LED is lit', [[['led','diode'],['lit','lights','glows','switches on','turns on','is on','emits light']]], {neg:true}],
+    ['IP4','negative potential difference from B (to C)', [[['negative','-6','reverse'],['b to c','b and c','from b','between b']]]],
+    ['IP5','so there is no current in the LED, or the resistance of the LED is (very) high', [[['no current','current is zero','zero current','doesn\'t conduct','does not conduct','high resistance','very high','infinite resistance']]]],
+    ['IP6','therefore the LED is not lit', [[['led','diode'],['not lit','off','not on','does not light','doesn\'t light','unlit','no light']]]]
+  ],
+  ex: {
+    s: ['Between A and B the potential difference is positive.',
+        'So there is a current in the LED.',
+        'The LED is lit for the whole cycle because the current flows in both directions.',
+        'Between B and C the potential difference is negative.',
+        'So the LED is off.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP6:[4]},
+    missing: {IP3:'Never says that the LED is lit from A to B.', IP5:'Never says why the LED is off from B to C: there is no current (its resistance is very high).'},
+    wrong: {2:'An LED only conducts in one direction. This contradicts the last sentence.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points with linkage earn 1 linkage mark (in this mark scheme, 3 or 4 points allow 1, and 5 or 6 allow 2). The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['A to B','What is the p.d. from A to B, and what happens in the LED?'],['B to C','What is the p.d. from B to C, and what happens in the LED?'],['Flashing','So why does the LED flash?']]
+});
+
+defQ('a2-9PH0-03-jun-2022_q9~a', {
+  shape: 'Discuss both circuits: both work; circuit 1 gives 0 V up to the supply p.d.; circuit 2 shares the p.d., so its minimum depends on the variable resistor; so circuit 1 is better',
+  text: `A student is planning to collect data to produce a current-potential difference graph for a filament lamp. Her teacher suggests two circuits that she could use.
+[img:twocircuits]
+Circuit 1 uses a potential divider and circuit 2 uses a variable resistor to vary the potential difference across the filament lamp.
+Discuss the suitability of each circuit to collect the data.`,
+  decode: [
+    [1,'Whether both circuits work at all','Yes: both let her measure the p.d. and current for the lamp.'],
+    [1,'The range of circuit 1','From 0 V (slider at one end) up to the supply p.d. (slider at the other).'],
+    [1,'How circuit 2 varies the p.d.','The variable resistor changes the circuit resistance, sharing the battery p.d. with the lamp.'],
+    [1,'Circuit 2’s smallest p.d.','It can’t reach 0 V: it depends on the maximum resistance of the variable resistor.'],
+    [1,'Which is better','Circuit 1, because it gives a bigger range, down to 0 V.'],
+    [0,'Calculating the p.d. across the lamp','That is part (b).'],
+    [0,'How the lamp’s resistance changes','Not what the question asks.'],
+    [0,'The resistance of the voltmeter','That is part (b)(ii).']
+  ],
+  ok: [
+    ['c1','Both circuits are suitable, because they allow readings of p.d. and current for the lamp.','IP1'],
+    ['c2','In circuit 1 the minimum p.d. across the lamp is 0 V, with the slider at one end.','IP2'],
+    ['c3','In circuit 1 the maximum p.d. across the lamp is the supply p.d., with the slider at the other end.','IP3'],
+    ['c4','In circuit 2, adjusting the variable resistor changes the circuit resistance, and the battery p.d. is shared between the lamp and the resistor.','IP4'],
+    ['c5','So in circuit 2 the minimum p.d. depends on the resistance of the variable resistor, and it can’t reach 0 V.','IP5'],
+    ['c6','Circuit 1 is better because it allows a bigger range, down to 0 V.','IP6']
+  ],
+  wrong: [
+    ['x1','Circuit 2 is better because the variable resistor can reduce the potential difference across the lamp to zero.','Wrong: in circuit 2 the lamp always shares the battery p.d. with the resistor, so its p.d. can’t reach 0 V. Circuit 1 can.',['circuit 2[^.;]*(reduce|bring|lower|go|goes|down)[^.;]*(to zero|to 0 ?v)','variable resistor[^.;]*(reduce|bring|lower)[^.;]*(to zero|to 0 ?v)']],
+    ['x2','A potential divider can only give one fixed potential difference.','Wrong: moving the slider of a potential divider varies the output p.d. continuously from 0 V to the supply p.d.',['potential divider[^.;]*(one|single|a) fixed'],{neg:false}]
+  ],
+  irr: [
+    ['i1','The current–potential difference graph of a filament lamp is a curve.','True, but it doesn’t judge the circuits.'],
+    ['i2','The battery has negligible internal resistance.','True for part (b), but it doesn’t judge the circuits.']
+  ],
+  chains: [['Circuit 1','c1|c2 c3|c6'],['Circuit 2','c4|c5']],
+  concl: null,
+  gaps: [
+    ['c2','Missing link: what is the smallest p.d. circuit 1 can give the lamp?', [['circuit 1',['circuit 1']],['0 V',['0 v','zero']]]],
+    ['c5','Missing link: what limits the smallest p.d. in circuit 2?', [['minimum p.d.',['minimum','lowest','smallest']],['depends on the variable resistor',['depends','resistance of the variable','maximum resistance']]]]
+  ],
+  ms: [
+    ['IP1','both circuits are suitable because they allow readings of p.d. / current for the lamp', [[['both'],['suitable','work','can be used','allow','measure','readings']]]],
+    ['IP2','for circuit 1 the minimum p.d. across the lamp is 0 V, or for circuit 2 the minimum p.d. across the lamp is greater than 0 V', [[['circuit 1'],['0 v','0v','zero']],[['circuit 2'],['minimum','lowest'],['greater','more','above','not zero','cannot reach','can\'t reach','never']]]],
+    ['IP3','for circuit 1 the maximum p.d. across the lamp is the supply p.d.', [[['circuit 1'],['maximum','max','highest','up to'],['supply','battery','full','emf']]]],
+    ['IP4','for circuit 2 adjusting the resistor changes the circuit resistance (so the current is varied), or the battery p.d. is shared between the lamp and the variable resistor', [[['circuit 2','variable resistor'],['share','changes the resistance','circuit resistance','total resistance','changes the current','varies the current']]]],
+    ['IP5','so for circuit 2 the minimum p.d. depends on the resistance of the variable resistor', [[['minimum','lowest','smallest'],['depends','maximum resistance','resistance of the variable resistor','largest resistance']]]],
+    ['IP6','circuit 1 is better because it allows a bigger range, or p.d.s down to 0 V', [[['circuit 1'],['better','more suitable','best','preferred','larger range','bigger range','wider range','greater range']]]]
+  ],
+  ex: {
+    s: ['Both circuits can be used to measure the current and potential difference for the lamp.',
+        'In circuit 1 the potential difference across the lamp can go down to 0 V.',
+        'Circuit 2 is better because the variable resistor can reduce the potential difference across the lamp to zero.',
+        'In circuit 1 the potential difference can also go up to the supply voltage.',
+        'So circuit 1 gives a bigger range of readings.'],
+    credit: {IP1:[0], IP2:[1], IP3:[3], IP6:[4]},
+    missing: {IP4:'Never explains how circuit 2 works: the variable resistor shares the battery p.d. with the lamp.', IP5:'Never says what limits circuit 2: its minimum p.d. depends on the resistance of the variable resistor.'},
+    wrong: {2:'In circuit 2 the lamp always shares the battery p.d. with the resistor, so its p.d. can’t reach zero. It also contradicts the conclusion.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Both circuits','Can both circuits be used at all?'],['Circuit 1','What range of p.d. does the potential divider give?'],['Circuit 2','What limits the range in circuit 2, so which circuit is better?']]
+});
+
+defQ('ial-WPH12-jan-2021_q16', {
+  shape: 'Two chains: filament bulb (hotter → ions vibrate more → more collisions → resistance increases) and thermistor (hotter → more conduction electrons → I = nAqv → resistance decreases)',
+  text: `The graphs show how current I varies with potential difference V for a filament bulb and for a negative temperature coefficient thermistor.
+[img:ivgraphs]
+Explain the shape of each graph. Your answer should include reference to the movement of conduction electrons in each component.`,
+  decode: [
+    [1,'What happens to the filament bulb’s resistance as V increases','It increases: the current rises less and less.'],
+    [1,'Why, in terms of the ions','The temperature rises, so the ions (lattice) vibrate more.'],
+    [1,'What that does to the conduction electrons','They collide with the ions more often.'],
+    [1,'What happens to the thermistor’s resistance as V increases','It decreases: the current rises more and more.'],
+    [1,'Why, in terms of electrons','More conduction electrons are released, so I = nAqv increases.'],
+    [0,'Finding the resistance from the gradient','R = V/I at a point. The gradient of an I–V curve is not the resistance.'],
+    [0,'Uses of thermistors as temperature sensors','Not asked.'],
+    [0,'Calculating the resistance at a point','No values are given.']
+  ],
+  ok: [
+    ['f1','As the temperature of the filament increases, the ions in the lattice vibrate more.','IP2'],
+    ['f2','So the conduction electrons collide with the ions more often.','IP3'],
+    ['f3','So for the filament bulb the resistance increases as the potential difference increases.','IP1'],
+    ['t1','In the thermistor, a higher temperature increases the number of conduction electrons.','IP5'],
+    ['t2','Since I = nAqv, the current increases more quickly.','IP6'],
+    ['t3','So for the thermistor the resistance decreases as the potential difference increases.','IP4']
+  ],
+  wrong: [
+    ['x1','For the filament bulb, the gradient of the graph is the resistance.','Wrong: the resistance at any point is R = V/I. The gradient of a curved I–V graph is not the resistance.',['gradient[^.;]*(is|equals|=|gives) (the )?resistance','resistance[^.;]*(is|equals|=) (the )?gradient']],
+    ['x2','In the thermistor, the electrons vibrate more, so the resistance decreases.','Wrong: it is the ions in the lattice that vibrate. In the thermistor, more conduction electrons are released, which lowers the resistance.',['electrons? vibrat']]
+  ],
+  irr: [
+    ['i1','Thermistors are used as temperature sensors.','True, but it doesn’t explain the shape of the graph.'],
+    ['i2','A filament bulb gives out light when it is hot.','True, but it doesn’t explain the shape of the graph.']
+  ],
+  chains: [['Filament bulb','f1|f2|f3'],['Thermistor','t1|t2|t3']],
+  concl: null,
+  gaps: [
+    ['f2','Missing link: what do the vibrating ions do to the conduction electrons?', [['collisions',['collision','collide']],['more often',['more','frequent','rate']]]],
+    ['t2','Missing link: why does the current increase more quickly in the thermistor?', [['I = nAqv / more charge carriers',['naqv','i = n','number','more']],['current increases',['current']]]]
+  ],
+  ms: [
+    ['IP1','for the filament bulb, resistance increases (as p.d. increases), or the rate of increase of current decreases', [[['filament','bulb','lamp'],['resistance'],['increase','more','greater','larger','higher','bigger','goes up','rises']]]],
+    ['IP2','increased temperature leads to increased vibration of ions / atoms / lattice', [[['vibrat','oscillat'],['ion','atom','lattice'],['increase','more','greater','larger','higher','bigger','faster']]]],
+    ['IP3','increased rate of collision between electrons and ions / atoms / lattice', [[['collision','collide'],['ion','atom','lattice'],['increase','more often','more','frequent','rate']]]],
+    ['IP4','for a thermistor, resistance decreases (as p.d. increases), or the rate of increase of current increases', [[['thermistor'],['resistance'],['decrease','less','lower','smaller','reduc','falls','drops']]]],
+    ['IP5','increased number of conduction electrons', [[['conduction electrons','free electrons','charge carriers','number of electrons','more electrons'],['increase','more','greater','released','freed']]]],
+    ['IP6','I = nAqv, so current increases', [[['naqv','nqva','i = n','i=n'],['current','increase']]]]
+  ],
+  ex: {
+    s: ['For the filament bulb, the resistance increases as the potential difference increases.',
+        'This is because the temperature rises, so the ions vibrate more.',
+        'For the filament bulb, the gradient of the graph is the resistance.',
+        'For the thermistor, the resistance decreases as it gets hotter.',
+        'This is because more conduction electrons are released.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP5:[4]},
+    missing: {IP3:'Never links the vibrating ions to the conduction electrons: they collide more often.', IP6:'Never uses I = nAqv to explain why more conduction electrons give a larger current.'},
+    wrong: {2:'The resistance at a point is R = V/I. The gradient of a curved I–V graph is not the resistance.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Filament bulb','What happens to the ions as the filament heats up, and what does that do to the electrons?'],['Thermistor','What happens to the number of conduction electrons as the thermistor heats up?'],['Resistance','So what happens to the resistance of each one as V increases?']]
+});
+
+defQ('as-8PH0-01-jun-2017_q14~c', {
+  shape: 'One chain: higher V → electrons gain energy → more energy given to the lattice → hotter → larger vibrations → more collisions → resistance increases, so I is not proportional to V',
+  text: `The graph shows how the current through a filament bulb varies with the potential difference across the bulb: the current increases less and less steeply as the potential difference increases.
+Explain the variation of resistance with potential difference for the filament bulb in terms of particle behaviour.`,
+  decode: [
+    [1,'What a higher p.d. does to the electrons','They gain more energy (they accelerate more).'],
+    [1,'What happens in collisions with the lattice','More energy is transferred to the ions.'],
+    [1,'What happens to the temperature','The filament gets hotter.'],
+    [1,'What happens to the ions','They vibrate with a larger amplitude.'],
+    [1,'What that does to the electrons, and so to the resistance','More collisions, so the resistance increases and I is no longer proportional to V.'],
+    [0,'Finding the resistance from the gradient','R = V/I at a point, not the gradient.'],
+    [0,'How bright the bulb is','Not part of the particle explanation.'],
+    [0,'The material of the filament','Not needed.']
+  ],
+  ok: [
+    ['b1','As the p.d. increases, the electrons gain more energy.','IP1'],
+    ['b2','So more energy is transferred to the lattice ions in collisions.','IP2'],
+    ['b3','This increases the temperature of the filament.','IP3'],
+    ['b4','So the amplitude of vibration of the lattice ions increases.','IP4'],
+    ['b5','So the rate of collisions between the electrons and the ions increases.','IP5'],
+    ['b6','The resistance increases, so the current doesn’t increase in proportion to the p.d.','IP6']
+  ],
+  wrong: [
+    ['x1','The electrons collide with each other more often, so the resistance increases.','Wrong: the resistance comes from conduction electrons colliding with the vibrating ions of the lattice, not with each other.',['electrons? (collide|collides|colliding|collisions?) (with|between) (each other|one another|other electrons)','collisions? between (the )?electrons(?! and)']],
+    ['x2','The resistance increases because the filament gets longer when it is hot.','Wrong: the expansion is tiny. The resistance increases because the ions vibrate more.',['(gets|becomes|is) longer','expands?']]
+  ],
+  irr: [
+    ['i1','The filament glows white-hot.','True, but it doesn’t explain the resistance in terms of particles.'],
+    ['i2','Tungsten has a very high melting point.','True, but not relevant.']
+  ],
+  chains: [['Particles','b1|b2|b3|b4|b5|b6']],
+  concl: null,
+  gaps: [
+    ['b4','Missing link: what does the higher temperature do to the lattice ions?', [['vibrate',['vibrat','oscillat']],['larger amplitude / more',['amplitude','more','larger','faster']]]],
+    ['b5','Missing link: what do the larger vibrations do to the electrons?', [['collisions',['collision','collide']],['more often',['more','rate','frequent','chance']]]]
+  ],
+  ms: [
+    ['IP1','(as V increases) acceleration / velocity / energy of the electrons increases', [[['electron'],['speed','velocit','accelerat','energy','faster','kinetic'],['increase','more','greater','larger','higher','bigger','faster','gain']]]],
+    ['IP2','greater energy transfer in collisions with the lattice / ions', [[['energy'],['transfer','given','pass'],['lattice','ion','atom','collision']]]],
+    ['IP3','increasing the temperature of the metal / filament / ions', [[['temperature','hotter','heats up','warmer'],['increase','more','greater','higher','rises','hotter','heats','warmer']]]],
+    ['IP4','amplitude of vibrations of the lattice / ions increases', [[['vibrat','oscillat'],['ion','lattice','atom'],['increase','more','greater','larger','faster','amplitude']]]],
+    ['IP5','collision (rate) between lattice / ions and electrons increases (or shorter distance between collisions, or greater chance of collision)', [[['collision','collide'],['rate','more often','frequent','chance','shorter distance','more collisions','collide more']]]],
+    ['IP6','due to the increase in resistance, current doesn’t increase in proportion to potential difference (or the ratio I/V decreases)', [[['proportion','i/v','ratio'],['not','doesn\'t','decreas','less']]]]
+  ],
+  ex: {
+    s: ['As the potential difference increases, the electrons move faster.',
+        'The electrons collide with each other more often, so the resistance increases.',
+        'The filament gets hotter, so the ions vibrate with a larger amplitude.',
+        'So the resistance of the bulb increases.'],
+    credit: {IP1:[0], IP3:[2], IP4:[2]},
+    missing: {IP2:'Never says that the faster electrons transfer more energy to the lattice in collisions, which is why it gets hotter.', IP5:'Never links the larger vibrations to more collisions between the electrons and the ions.', IP6:'Never says what this means for the graph: the current doesn’t increase in proportion to the p.d.'},
+    wrong: {1:'The resistance comes from electrons colliding with the lattice ions, not with each other.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), and the answer has some linkage, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The electrons','What happens to the electrons as the p.d. increases, and where does their energy go?'],['The lattice','What happens to the temperature and to the ions?'],['Resistance','What does that do to the collisions, and so to the resistance and the graph?']]
+});
+
+defQ('as-8PH0-01-oct-2020_q14~b', {
+  shape: 'One chain: R = ρl/A → wide part has half the resistance → 1.5 V shared 0.5 V and 1.0 V → same current, so the potential rises linearly in each part → 0 V to 1.5 V end to end',
+  text: `Carbon paper is an electrically conducting paper. A student cut a sheet of this paper into the shape shown, to carry out an investigation.
+[img:carbonshape]
+The student set up a potential divider circuit: the 16 cm and 8 cm wide ends were connected to a 1.5 V cell, with the 16 cm wide end connected to the negative (0 V) terminal. A voltmeter measured the potential at points along the shape.
+The following graph was plotted from an investigation in which the potential was measured at various distances from the 16.0 cm wide end of the shape.
+[img:carbongraph]
+Explain the shape of this graph.`,
+  decode: [
+    [1,'How the resistance of each part depends on its width','R = ρl/A: the same length but twice the width gives half the resistance.'],
+    [1,'How the 1.5 V is shared','In proportion to resistance: 0.5 V across the wide part, 1.0 V across the narrow part.'],
+    [1,'Why the current matters','It is the same throughout, because the two parts are in series.'],
+    [1,'Why each part of the graph is a straight line','R ∝ l in each part, so the potential rises linearly.'],
+    [1,'The readings at the two ends','0 V at the 16 cm end, 1.5 V across the whole length.'],
+    [0,'How to connect the voltmeter','That was part (a).'],
+    [0,'The resistivity of carbon','No value is needed.'],
+    [0,'Why carbon conducts','Not asked.']
+  ],
+  ok: [
+    ['c1','Using R = ρl/A, the resistance of each part depends on its cross-sectional area.','IP1'],
+    ['c2','The wider section has twice the width, so it has half the resistance of the narrow section.','IP2'],
+    ['c3','So the cell’s p.d. is divided into 0.5 V across the wide section and 1.0 V across the narrow section.','IP3'],
+    ['c4','The current is the same throughout the length, because the sections are in series.','IP5'],
+    ['c5','So the potential varies linearly along each section, because R is proportional to length.','IP4'],
+    ['c6','At the end of the narrow section the voltmeter reads the full 1.5 V of the cell.','IP6']
+  ],
+  wrong: [
+    ['x1','The current is larger in the wide section.','Wrong: the two sections are in series, so the current is the same in both.',['current[^.;]*(larger|greater|bigger|more)[^.;]*wide','wide[^.;]*(larger|greater|bigger|more) current']],
+    ['x2','The potential rises faster in the wide section because it has more resistance.','Wrong: the wide section has less resistance (half), so less p.d. across it and a smaller gradient.',['wide(r)? (section|part)[^.;]*(has|have) (more|greater|higher|larger|a larger|a greater) resistance']]
+  ],
+  irr: [
+    ['i1','Carbon is a conductor.','True, but it doesn’t explain the shape of the graph.'],
+    ['i2','The cell has an e.m.f. of 1.5 V.','True (the question says so), but on its own it doesn’t explain the shape.']
+  ],
+  chains: [['The graph','c1|c2|c3 c4|c5|c6']],
+  concl: null,
+  gaps: [
+    ['c2','Missing link: how do the resistances of the two sections compare?', [['wide section',['wide','16']],['half the resistance',['half','twice','double']]]],
+    ['c5','Missing link: why is each part of the graph a straight line?', [['linear / straight',['linear','straight','constant gradient','uniform']],['R proportional to length',['proportional','length']]]]
+  ],
+  ms: [
+    ['IP1','use of R = ρl/A', [[['ρl/a','r = ρ','r=ρ','ρ l/a','resistivity']],[['resistance'],['cross-sectional area','area','width'],['inversely','depends','half']]]],
+    ['IP2','the wider section will be half the resistance of the narrow section', [[['wide','wider','16'],['half','½','twice','double']]]],
+    ['IP3','the p.d. will be divided into 0.5 V across the wide section and 1.0 V across the narrow section', [[['0.5'],['1.0','1 v']],[['wide','wider'],['0.5']]]],
+    ['IP4','the potential will vary linearly along each resistance section (as R is proportional to l)', [[['linear','straight line','constant gradient','steady','uniform'],['potential','distance','each section','graph','length']]]],
+    ['IP5','this is because the current is constant throughout the length', [[['current'],['same','constant','equal']]]],
+    ['IP6','when the voltmeter is across the whole length it will read the p.d. across the cell / 1.5 V, or with its terminals together it reads 0 V', [[['1.5'],['end','whole','total','full','across the cell']],[['0 v','zero'],['start','0 cm','negative','16 cm end','together']]]]
+  ],
+  ex: {
+    s: ['The wider section has a larger cross-sectional area, so using R = ρl/A its resistance is half that of the narrow section.',
+        'So the cell voltage is shared: 0.5 V across the wide section and 1.0 V across the narrow section.',
+        'The current is larger in the wide section.',
+        'The potential rises linearly along each section.'],
+    credit: {IP1:[0], IP2:[0], IP3:[1], IP4:[3]},
+    missing: {IP5:'Never says the current is the same throughout, which is why the potential rises steadily in each section.', IP6:'Never links the ends of the graph to the cell: 0 V at the start and the full 1.5 V at the end.'},
+    wrong: {2:'The two sections are in series, so the current is the same in both.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Resistance','How do the resistances of the wide and narrow sections compare, and why?'],['Sharing the p.d.','How is the 1.5 V shared between them?'],['Straight lines','Why is each part of the graph a straight line, and what are the readings at the ends?']]
+});
+
+defQ('ial-WPH12-oct-2019_q14~a', {
+  shape: 'One chain: hotter → electrons gain energy → more conduction electrons → thermistor resistance falls → p.d. across YZ falls, across XY rises → connect the air conditioner across XY',
+  text: `The circuit shown includes a fixed resistor and a negative temperature coefficient thermistor.
+[img:thermcct]
+A potential divider circuit can be created by making connections to a secondary circuit across the resistor (XY) or across the thermistor (YZ). As the temperature changes, the potential differences (p.d.) across XY and YZ both change.
+Such a circuit can be used to operate an air conditioning unit in a hot classroom in order to keep the classroom cool. The air conditioning unit starts operating when the p.d. in the secondary circuit exceeds a certain value.
+Explain how the circuit should be set up to keep the classroom cool. Your answer should include details of how a negative temperature coefficient thermistor works, in terms of particles.`,
+  decode: [
+    [1,'What a higher temperature does to the electrons in the thermistor','They gain energy.'],
+    [1,'What that does to the number of conduction electrons','It increases.'],
+    [1,'What happens to the thermistor’s resistance','It decreases.'],
+    [1,'How the p.d.s change','The p.d. across the thermistor (YZ) falls; the p.d. across the fixed resistor (XY) rises.'],
+    [1,'Where to connect the air conditioner','Across XY, where the p.d. rises as the room gets hotter.'],
+    [0,'How an air conditioner cools a room','Not part of the physics asked.'],
+    [0,'Calculating the change in resistance of an LDR','That is part (b).'],
+    [0,'Why the battery has negligible internal resistance','Not relevant.']
+  ],
+  ok: [
+    ['t1','When the temperature is higher, the electrons in the thermistor gain energy.','IP1'],
+    ['t2','So more conduction electrons are released.','IP2'],
+    ['t3','So the resistance of the thermistor decreases.','IP3'],
+    ['t4','So the p.d. across the thermistor, YZ, decreases.','IP4'],
+    ['t5','So the p.d. across the fixed resistor, XY, increases.','IP5'],
+    ['t6','So the secondary circuit for the air conditioning should be connected across XY.','IP6']
+  ],
+  wrong: [
+    ['x1','As the temperature rises, the resistance of the thermistor increases.','Wrong: in an NTC thermistor, more conduction electrons are released as it warms, so its resistance decreases.',['(temperature (rises|increases|goes up)|hotter|warmer)[^.;]*resistance[^.;]*(increase|goes up|rises|higher)']],
+    ['x2','The air conditioner should be connected across YZ, because the thermistor is the sensor.','Wrong: the p.d. across the thermistor falls as the room heats up. The p.d. across XY rises, so the air conditioner goes across XY.',['(connect|connected|put|placed)[^.;]*(across|to) yz']]
+  ],
+  irr: [
+    ['i1','Air conditioning units use a lot of electrical power.','True, but it doesn’t explain how to set up the circuit.'],
+    ['i2','Thermistors are made of semiconductor material.','True, but on its own it doesn’t explain how the thermistor works.']
+  ],
+  chains: [['Hotter to switching on','t1|t2|t3|t4|t5|t6']],
+  concl: null,
+  gaps: [
+    ['t2','Missing link: what does the extra energy do in the thermistor?', [['conduction electrons',['electron','charge carrier']],['more released',['more','released','increase','freed']]]],
+    ['t5','Missing link: what happens to the p.d. across the fixed resistor?', [['fixed resistor / XY',['xy','fixed resistor']],['increases',['increase','more','greater','higher','rise']]]]
+  ],
+  ms: [
+    ['IP1','when temperature is higher, greater energy to electrons (in the thermistor) (allow converse)', [[['temperature','hotter','warmer','heat'],['energy'],['electron']]]],
+    ['IP2','when temperature is higher, more conduction / free electrons (allow converse)', [[['conduction electrons','free electrons','charge carriers','more electrons','number of electrons','electrons are released','electrons released'],['increase','more','greater','released','freed']]]],
+    ['IP3','when temperature is higher, lower resistance in the thermistor (allow converse)', [[['thermistor'],['resistance'],['decrease','less','lower','smaller','reduc','falls','drops']]]],
+    ['IP4','decreased p.d. across the thermistor / YZ, or current in the circuit / thermistor increases', [[['yz','thermistor'],['p.d','pd','potential difference','voltage'],['decrease','less','lower','smaller','reduc','falls','drops']],[['current'],['increase','more','greater','larger','higher','goes up','rises']]]],
+    ['IP5','increased p.d. across the fixed resistor / XY', [[['xy','fixed resistor'],['p.d','pd','potential difference','voltage'],['increase','more','greater','larger','higher','bigger','goes up','rises']]]],
+    ['IP6','so for the air conditioning application, the secondary circuit should be across XY', [[['xy','fixed resistor'],['secondary','air con','air-con','connected','connect the']]]]
+  ],
+  ex: {
+    s: ['When the room gets hotter, more conduction electrons are released in the thermistor.',
+        'So the resistance of the thermistor decreases.',
+        'The air conditioner should be connected across YZ, because the thermistor is the sensor.',
+        'So the potential difference across the fixed resistor XY increases.'],
+    credit: {IP2:[0], IP3:[1], IP5:[3]},
+    missing: {IP1:'Never says why more conduction electrons are released: they gain energy at the higher temperature.', IP4:'Never says what happens to the p.d. across the thermistor (it falls).', IP6:'The only sentence about where to connect the air conditioner gives the wrong place: it should be across XY.'},
+    wrong: {2:'The p.d. across YZ falls as the room heats up, so the air conditioner would never switch on. It belongs across XY.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The thermistor','What happens to the electrons in the thermistor when the room gets hotter, and so to its resistance?'],['The p.d.s','How do the p.d.s across YZ and XY change?'],['Setting it up','Where should the air conditioner be connected?']]
 });

@@ -161,7 +161,21 @@ const P = [
  ['ial-WPH14-oct-2021_q13~a','Rutherford expected them to pass straight through.',['IP2'],[],false],
  ['a2-9PH0-03-jun-2023_q4','The nucleus is charged.',['IP4'],[],false],
  ['ial-WPH14-jan-2021_q15~a','The magnetic force does not change the speed of the particles.',[],[],false],
- ['a2-9PH0-03-jun-2025_q11~b','Not all of the kinetic energy can become mass.',['IP3'],['IP6'],false]
+ ['a2-9PH0-03-jun-2025_q11~b','Not all of the kinetic energy can become mass.',['IP3'],['IP6'],false],
+ ['ial-WPH12-oct-2020_q13~b','The waves are out of phase at one ear.',['IP4'],[],false],
+ ['a2-9PH0-02-specimen_q13','Hang curtains on the walls to absorb the sound.',['IP6'],[],false],
+ ['as-8PH0-02-jun-2019_q11~a','Nodes are points of zero amplitude and antinodes are points of maximum amplitude.',['IP6'],[],false],
+ ['a2-9PH0-02-jun-2023_q17~a','The central maximum is purple.',['IP4'],[],false],
+ ['as-8PH0-02-oct-2020_q13~b','Each photon still has the same energy because the frequency is the same.',['IP3'],[],false],
+ ['a2-9PH0-02-jun-2017_q15','At 0° all the light from filter 1 passes through.',['IP4'],[],false],
+ ['as-8PH0-02-nov-2021_q13','At 180° the screen is bright again.',['IP1'],[],false],
+ ['ial-WPH12-jan-2020_q13','Halve the time because the pulse goes there and back.',['IP6'],[],false],
+ ['as-8PH0-02-jun-2017_q15','In the wave model the kinetic energy would depend on the intensity.',['IP6'],[],false],
+ ['ial-WPH12-jun-2021_q15~b','Zinc has a work function between 2.0 eV and 4.4 eV.',['IP4'],[],false],
+ ['a2-9PH0-03-jun-2023_q7~a','The electrons de-excite and emit photons.',['IP5','IP6'],['IP4'],false],
+ ['ial-WPH12-jan-2021_q16','The resistance of the thermistor decreases.',['IP4'],['IP1'],false],
+ ['ial-WPH12-oct-2019_q14~a','As the room cools, the resistance of the thermistor increases.',[],[],false],
+ ['as-8PH0-01-jun-2024_q14~b','There is no current in the LED.',['IP5'],['IP2'],false]
 ];
 for (const [id, text, must, mustNot, wrong] of P){
   const b = breakdown(Q[id], text), f = Object.keys(b.ipSents);
