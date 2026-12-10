@@ -700,6 +700,11 @@ table.data th{background:var(--panel-2);font-weight:500;color:var(--ink-soft);te
 .q-unit-name{font:800 20px/1.1 var(--f-head)}
 .q-unit-eqs{font-size:13px;color:var(--ink-soft)}
 @media (prefers-reduced-motion: no-preference){.q-unit,.q-level label{transition:background .15s ease-out}}
+.lv-switch{display:inline-flex;order:1;gap:0;border:1px solid var(--panel-border);border-radius:999px;overflow:hidden;background:var(--panel)}
+.lv-switch a{padding:3px 12px;font:500 13px var(--f-mono);color:var(--ink-soft);text-decoration:none}
+.lv-switch a:hover{background:var(--panel-2)}
+.lv-switch a[aria-current]{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.lv-switch a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style>
 <div class="page">
 <header class="page-head">
@@ -717,7 +722,6 @@ table.data th{background:var(--panel-2);font-weight:500;color:var(--ink-soft);te
 <label class="gen-opt"><input type="checkbox" id="opt-conv"><span><b>Unit conversions</b><span>g, cm, km, minutes, hours, km/h, cm², cm³, °C.</span></span></label>
 <label class="gen-opt"><input type="checkbox" id="opt-mult"><span><b>Multipliers</b><span>kW, MJ, kV, mA, ms, kΩ, MHz, nm.</span></span></label>
 <label class="gen-opt"><input type="checkbox" id="opt-sf"><span><b>Significant figures</b><span>Values given to 2 or 3 s.f.; give the answer to the fewest s.f. in the data.</span></span></label>
-<label class="gen-opt"><input type="checkbox" id="opt-show"><span><b>Show the equation</b><span>Each question says which equation to use.</span></span></label>
 <label class="gen-opt"><input type="checkbox" id="opt-exam"><span><b>Exam style</b><span>Data in a table with a value you don't need, state the formula, give the unit, show that.</span></span></label>
 </div></fieldset>
 <div class="ch-units" id="ch-units"></div>
@@ -731,6 +735,28 @@ table.data th{background:var(--panel-2);font-weight:500;color:var(--ink-soft);te
 (function(){
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+// Course (Alex, 10 Dec 2026): ?level=ial or ?level=ib; IGCSE when there is none (the IGCSE list's links)
+const LV=(()=>{const m=/[?&]level=(igcse|ial|ib)\b/i.exec(location.search);return m?m[1].toLowerCase():'igcse';})();
+const TAG=LV==='ib'?'HL':'TA',TAGNAME=LV==='ib'?'Additional higher level (HL)':'Triple Award (TA)';
+// the course switch by the heading, and the breadcrumb, notes and option texts for IAL and IB
+(function(){
+  const head=document.querySelector('.page-head'),h1=head&&head.querySelector('h1');
+  if(h1){const nav=document.createElement('nav');nav.className='lv-switch';nav.setAttribute('aria-label','Course');
+    nav.innerHTML=[['igcse','IGCSE'],['ial','IAL'],['ib','IB']].map(x=>'<a href="?level='+x[0]+'"'+(x[0]===LV?' aria-current="page"':'')+'>'+x[1]+'</a>').join('');
+    h1.insertAdjacentElement('afterend',nav);}
+  if(LV==='igcse')return;
+  const L=LV==='ial'?'IAL':'IB',cr=document.querySelectorAll('.crumbs a');
+  if(cr[1]){cr[1].textContent=L;cr[1].href=LV+'.html';}
+  if(cr[2]){cr[2].textContent='Calculations and Graphs';cr[2].href=LV+'.html#unit-skills';}
+  const note=document.querySelector('.page-head .head-note');
+  if(note){if(LV==='ib')note.textContent='HL = Additional higher level only';else note.remove();}
+  const da=document.getElementById('ch-da');if(da){if(LV==='ial')da.hidden=true;else da.textContent='Leave out HL';}
+  const txt=(id,t)=>{const i=document.getElementById(id),sp=i&&i.parentNode.querySelector('span span');if(sp)sp.textContent=t;};
+  txt('opt-conv','eV, MeV, u, °C, km, minutes, hours, days, years, km h⁻¹, cm², cm³.');
+  txt('opt-mult','kN, MPa, GPa, mA, μA, kV, μF, nF, mT, nm, pm, MHz.');
+  txt('opt-exam','Awkward data, “Show that” questions and answers to a stated number of significant figures.');
+  document.querySelectorAll('input[data-level][value="exam"]').forEach(r=>{const sm=r.parentNode.querySelector('small');if(sm)sm.textContent='Set out like the papers: awkward data, “show that”';});
+})();
 const mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const FR=t=>String(t).replace(/(\d) (?=\d{3}\b)/g,'$1\u00a0').replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
@@ -820,7 +846,7 @@ const toSI=(x,f)=>f==='C'?x+273:x*f, fromSI=(x,f)=>f==='C'?x-273:x/f;
 const CONST={'½':0.5,'2':2,'π':Math.PI,'1':1};
 const U1='Unit 1 Forces and Motion',U2='Unit 2 Electricity',U3='Unit 3 Waves',U4='Unit 4 Energy Resources and Energy Transfers',
       U5='Unit 5 Solids, Liquids and Gases',U6='Unit 6 Magnetism and Electromagnetism',U8='Unit 8 Astrophysics';
-const EQS=[
+const EQS_IGCSE=[
  {id:'speed',unit:U1,label:'Average speed',show:'v = [[s|t]]',kind:'m',L:['v'],R:['s'],RD:['t'],
   vars:{v:{f:'speed',name:'average speed'},s:{f:'dist',name:'distance travelled'},t:{f:'time',name:'time taken'}},
   ctx:[{t:'Aarav cycles to school.',v:{v:[4,5,6,8],t:[300,400,600,900,1200]},d:'s'},
@@ -960,6 +986,594 @@ const EQS=[
   vars:{dl:{f:'nm',name:'change in wavelength',sym:'Δλ'},l0:{f:'nm',name:'wavelength measured on Earth',sym:'λ₀'},v:{f:'fspeed',name:'speed of the galaxy'},c:{f:'c',name:'speed of light',take:true}},
   ctx:[{t:'Light from a distant galaxy is red-shifted.',v:{c:[3e8],v:[3e6,6e6,1.2e7,1.5e7,3e7],l0:[400,500,600,656]},d:'dl',fix:['c']}]}
 ];
+
+/* ================= IAL and IB (Alex, 10 Dec 2026, TODO 10e) =================
+   The same engine with each course's own equations, symbols and units (m s⁻¹, kg m⁻³ …). ?level=ial or ?level=ib
+   picks the course (the switch by the heading); the IGCSE view is unchanged. Equations: the IAL formulae sheet by unit
+   (Units 1, 2, 4 and 5) and the IB data booklet by sub-topic (A.5, B.5, C.1–C.3, C.5, E.1–E.3, E.5; HL tagged like TA).
+   Question kinds and contexts come from the IAL Past Paper Index (1457 calculation parts in WPH11/12/14/15 and the
+   old-spec Unit 1, 2, 4 and 5 papers) and the IB Physics Question Index (Calculate, Determine, Show that parts), with
+   new numbers: e.g. a rocket's average acceleration, a horse towing a canal boat at an angle, Stokes' law for a ball
+   bearing, a balloon's molecules from pV = NkT, the energy released in an alpha decay from masses in u, a satellite's
+   gravitational potential, the radius of a star from L = σAT⁴, a galaxy's speed from a shifted spectral line. */
+Object.assign(FAM,{
+  Aspeed:{u:'m s⁻¹',conv:[['km h⁻¹',1/3.6]]},
+  Afspeed:{u:'m s⁻¹',conv:[['km s⁻¹',1000]]},
+  Avel:{u:'m s⁻¹'},
+  Aacc:{u:'m s⁻²'},
+  Agfs:{u:'N kg⁻¹'},
+  Amom:{u:'kg m s⁻¹'},
+  Adens:{u:'kg m⁻³',conv:[['g cm⁻³',1000]]},
+  Avisc:{u:'Pa s'},
+  Astiff:{u:'N m⁻¹',pre:[['kN m⁻¹',1e3]]},
+  Astress:{u:'Pa',pre:[['kPa',1e3],['MPa',1e6]]},
+  Ayoung:{u:'Pa',pre:[['MPa',1e6],['GPa',1e9]]},
+  Ashc:{u:'J kg⁻¹ K⁻¹'},
+  Alat:{u:'J kg⁻¹',pre:[['kJ kg⁻¹',1e3],['MJ kg⁻¹',1e6]]},
+  AdT:{u:'K'},
+  Anum:{u:''},
+  Aact:{u:'Bq',pre:[['kBq',1e3],['MBq',1e6]]},
+  Adc:{u:'s⁻¹'},
+  Ahl:{u:'s',conv:[['min',60],['h',3600],['days',86400],['years',3.15e7]]},
+  Aomega:{u:'rad s⁻¹'},
+  Arad:{u:'rad'},
+  Agpot:{u:'J kg⁻¹',pre:[['MJ kg⁻¹',1e6]]},
+  Alum:{u:'W'},
+  Aint:{u:'W m⁻²'},
+  Ahub:{u:'s⁻¹'},
+  Aefield:{u:'N C⁻¹'},
+  Aefv:{u:'V m⁻¹',pre:[['kV m⁻¹',1e3]]},
+  Acharge:{u:'C',pre:[['mC',1e-3],['μC',1e-6],['nC',1e-9]]},
+  Acap:{u:'F',pre:[['mF',1e-3],['μF',1e-6],['nF',1e-9],['pF',1e-12]]},
+  Abf:{u:'T',pre:[['mT',1e-3]]},
+  Awb:{u:'Wb',pre:[['mWb',1e-3]]},
+  Arho:{u:'Ω m'},
+  Amul:{u:'kg m⁻¹',conv:[['g m⁻¹',1e-3]]},
+  Acur:{u:'A',pre:[['mA',1e-3],['μA',1e-6]]},
+  Andens:{u:'m⁻³'},
+  Aev:{u:'J',conv:[['eV',1.6e-19]]},
+  Amev:{u:'J',conv:[['MeV',1.6e-13]]},
+  Au:{u:'kg',conv:[['u',1.66e-27]],always:true},
+  Awlp:{u:'m',pre:[['nm',1e-9],['pm',1e-12]]},
+  Asmall:{u:'m',pre:[['mm',1e-3],['μm',1e-6]]},
+  Atime:{u:'s',conv:[['min',60],['h',3600]],pre:[['ms',1e-3],['μs',1e-6]]},
+  Ac:{u:'m s⁻¹'},Ah:{u:'J s'},Ae:{u:'C'},Ak:{u:'J K⁻¹'},AG:{u:'N m² kg⁻²'},Aeps:{u:'F m⁻¹'},Asig:{u:'W m⁻² K⁻⁴'},Ab:{u:'m K'},
+  Apc:{u:'pc'},Aarc:{u:'arcsec'},Afc:{u:'c'},Aly:{u:'ly'}
+});
+Object.assign(CONST,{'4':4,'6':6,'³⁄₂':1.5,'ln 2':Math.LN2,'2.898 × 10⁻³':2.898e-3});
+const MEV=1.6e-13,UU=1.66e-27,YR=3.15e7,DAY=86400,KM=(id,unit,label,show,L,R,LD,RD,vars,ctx,o)=>Object.assign({id:id,unit:unit,label:label,show:show,kind:'m',L:L,R:R,LD:LD,RD:RD,vars:vars,ctx:ctx},o||{});
+// the data-sheet constants (IAL; IB's booklet gives the same values, with g = 9.8)
+const TK={g:{f:'Agfs',name:'gravitational field strength',take:true},h:{f:'Ah',name:'Planck constant',take:true},c:{f:'Ac',name:'speed of light',take:true},
+  e:{f:'Ae',name:'charge of an electron',take:true},k:{f:'Ak',name:'Boltzmann constant',take:true},G:{f:'AG',name:'gravitational constant',take:true},
+  e0:{f:'Aeps',name:'permittivity of free space',sym:'ε₀',take:true},s:{f:'Asig',name:'Stefan–Boltzmann constant',sym:'σ',take:true}};
+const KC={g:9.81,h:6.63e-34,c:3e8,e:1.6e-19,k:1.38e-23,G:6.67e-11,e0:8.85e-12,s:5.67e-8};
+const I1='Unit 1 Mechanics and Materials',I2='Unit 2 Waves and Electricity',I4='Unit 4 Further Mechanics, Fields and Particles',
+      I5='Unit 5 Thermodynamics, Radiation, Oscillations and Cosmology';
+const EQS_IAL=[
+ {id:'a-vuat',unit:I1,label:'Velocity, acceleration and time',show:'v = u + at',kind:'vuat'},
+ {id:'a-suvt',unit:I1,label:'Displacement from the average velocity',show:'s = [[(u + v)t|2]]',kind:'suvt'},
+ {id:'a-sutat',unit:I1,label:'Displacement, acceleration and time',show:'s = ut + ½at²',kind:'sutat'},
+ {id:'a-vuas',unit:I1,label:'Velocity, acceleration and displacement',show:'v² = u² + 2as',kind:'vuas'},
+ {id:'a-resF',unit:I1,label:'Resolving a force',show:'F<sub>H</sub> = F cos θ  and  F<sub>V</sub> = F sin θ',kind:'resF'},
+ {id:'a-resv',unit:I1,label:'Components of a velocity',show:'v<sub>H</sub> = v cos θ  and  v<sub>V</sub> = v sin θ',kind:'resv'},
+ {id:'a-pyth',unit:I1,label:'Adding vectors at right angles',show:'v = √(v<sub>H</sub>² + v<sub>V</sub>²)  and  tan θ = [[v<sub>V</sub>|v<sub>H</sub>]]',kind:'pyth'},
+ KM('a-fma',I1,'Newton’s second law','ΣF = ma',['F'],['m','a'],[],[],
+  {F:{f:'force',name:'resultant force',sym:'ΣF'},m:{f:'mass',name:'mass'},a:{f:'Aacc',name:'acceleration'}},
+  [{t:'A rocket lifts off from its launch pad.',v:{m:[5e5,8e5,1.2e6,2.9e6],a:[1.5,2,3.5,4]},d:'F'},
+   {t:'A delivery drone climbs vertically.',v:{m:[1.2,1.8,2.5,4],a:[1.5,2.5,3,4.5]},d:'F'},
+   {t:'A car accelerates along a straight road.',v:{m:[950,1200,1450],a:[1.8,2.4,3.2]},d:'F'}]),
+ KM('a-weight',I1,'Weight','W = mg',['W'],['m','g'],[],[],
+  {W:{f:'force',name:'weight'},m:{f:'mass',name:'mass'},g:{f:'Agfs',name:'gravitational field strength'}},
+  [{t:'An astronaut stands on the surface of Mars.',v:{m:[65,72,85,110],g:[3.71]},d:'W'},
+   {t:'A submarine floats at the surface of the sea.',v:{m:[6.5e6,7.2e6,8e6],g:[9.81]},d:'W',fix:['g']},
+   {t:'A space probe sits on the surface of Europa.',v:{m:[250,480,720],g:[1.31]},d:'W'}]),
+ KM('a-mom',I1,'Momentum','p = mv',['p'],['m','v'],[],[],
+  {p:{f:'Amom',name:'momentum'},m:{f:'mass',name:'mass'},v:{f:'Avel',name:'velocity'}},
+  [{t:'A railway carriage rolls along a level track.',v:{m:[2.5e4,3.2e4,4.5e4],v:[2.5,3,4.5]},d:'p'},
+   {t:'An air-hockey puck slides across the table.',v:{m:[0.025,0.03,0.04],v:[2.4,3.5,5]},d:'p'},
+   {t:'A Mars rover drives across flat ground.',v:{m:[900,1025],v:[0.04,0.05]},d:'p'}]),
+ KM('a-moment',I1,'Moment of a force','moment = Fx',['M'],['F','x'],[],[],
+  {M:{f:'moment',name:'moment',sym:'moment'},F:{f:'force',name:'force'},x:{f:'dist',name:'perpendicular distance from the pivot'}},
+  [{t:'A plank rests on a pivot with a load near one end.',v:{F:[120,250,400],x:[0.35,0.6,0.85,1.2]},d:'M'},
+   {t:'A wind pushes on a parasol, about the edge of its base.',v:{F:[14,18,25],x:[1.1,1.4,1.8]},d:'M'},
+   {t:'A mechanic turns a wheel nut with a long spanner.',v:{F:[150,220,300],x:[0.3,0.45,0.5]},d:'M'}]),
+ KM('a-work',I1,'Work done','ΔW = FΔs',['W'],['F','s'],[],[],
+  {W:{f:'energy',name:'work done',sym:'ΔW'},F:{f:'force',name:'force'},s:{f:'dist',name:'distance moved in the direction of the force',sym:'Δs'}},
+  [{t:'A cyclist rides along a level road against air resistance.',v:{F:[25,35,48],s:[215,400,850]},d:'W'},
+   {t:'A crane lifts a steel girder at a steady speed.',v:{F:[8500,12000,24000],s:[12,18,25]},d:'W'},
+   {t:'A tug pulls a ship along a harbour.',v:{F:[4e4,6.5e4],s:[150,300,450]},d:'W'}]),
+ {id:'a-workcos',unit:I1,label:'Work done by a force at an angle',show:'ΔW = FΔs cos θ',kind:'workcos'},
+ KM('a-ke',I1,'Kinetic energy','E<sub>k</sub> = ½mv²',['E'],['½','m',['v',2]],[],[],
+  {E:{f:'energy',name:'kinetic energy',sym:'E<sub>k</sub>'},m:{f:'mass',name:'mass'},v:{f:'Avel',name:'speed'}},
+  [{t:'A toy car rolls down a slope.',v:{m:[0.045,0.08,0.12],v:[1.2,1.8,2.5]},d:'E'},
+   {t:'A roller coaster carriage reaches the bottom of a drop.',v:{m:[600,850,1200],v:[18,24,32]},d:'E'},
+   {t:'A pinball is fired up the table.',v:{m:[0.08],v:[1.5,2.4,3.2]},d:'E'}]),
+ KM('a-gpe',I1,'Gravitational potential energy','ΔE<sub>grav</sub> = mgΔh',['E'],['m','g','h'],[],[],
+  {E:{f:'energy',name:'gain in gravitational potential energy',sym:'ΔE<sub>grav</sub>'},m:{f:'mass',name:'mass'},g:TK.g,h:{f:'dist',name:'height gained',sym:'Δh'}},
+  [{t:'A climber climbs up a rock face.',v:{m:[58,66,74],g:[9.81],h:[12,25,40]},d:'E'},
+   {t:'A lift carries passengers up a tall building.',v:{m:[650,900,1200],g:[9.81],h:[35,60,120]},d:'E'},
+   {t:'A box is pulled up a ramp onto a lorry.',v:{m:[15,25,40],g:[9.81],h:[1.2,1.5,2]},d:'E'}]),
+ KM('a-power',I1,'Power','P = [[E|t]]',['P'],['E'],[],['t'],
+  {P:{f:'power',name:'power'},E:{f:'energy',name:'energy transferred'},t:{f:'Atime',name:'time taken'}},
+  [{t:'An electric motor lifts a load.',v:{E:[1800,4500,7200],t:[6,12,15,20]},d:'P'},
+   {t:'A cyclist climbs a hill.',v:{E:[2.4e4,3.6e4,5.4e4],t:[90,120,180]},d:'P'},
+   {t:'A kettle heats some water.',v:{E:[1.8e5,2.7e5,3.6e5],t:[60,90,120,150]},d:'P'}]),
+ KM('a-eff',I1,'Efficiency','efficiency = [[useful power output|total power input]]',['e'],['U'],[],['T'],
+  {e:{f:'eff',name:'efficiency',sym:'efficiency'},U:{f:'power',name:'useful power output',sym:'useful power output'},T:{f:'power',name:'total power input',sym:'total power input'}},
+  [{t:'A moving walkway carries passengers up a slope.',v:{T:[8000,12000,15000],e:[0.65,0.72,0.78]},d:'U'},
+   {t:'A lift motor raises its cabin.',v:{T:[1.5e4,2.2e4,3e4],e:[0.4,0.55,0.6]},d:'U'},
+   {t:'A car engine drives the car along a road.',v:{T:[6e4,8e4,1.2e5],e:[0.25,0.3,0.35]},d:'U'}]),
+ KM('a-dens',I1,'Density','ρ = [[m|V]]',['r'],['m'],[],['V'],
+  {r:{f:'Adens',name:'density',sym:'ρ'},m:{f:'mass',name:'mass'},V:{f:'vol',name:'volume'}},
+  [{t:'A steel ball bearing is weighed and its volume found.',v:{r:[7800],V:[4e-6,6e-6,1.4e-5]},d:'m'},
+   {t:'A weather balloon is filled with helium.',v:{r:[0.18],V:[2.5,4,6.5]},d:'m'},
+   {t:'Seawater fills a ballast tank in a submarine.',v:{r:[1030],V:[12,25,40]},d:'m'}]),
+ KM('a-upthrust',I1,'Upthrust','upthrust = weight of fluid displaced = ρVg',['U'],['r','V','g'],[],[],
+  {U:{f:'force',name:'upthrust'},r:{f:'Adens',name:'density of the fluid',sym:'ρ'},V:{f:'vol',name:'volume of fluid displaced'},g:TK.g},
+  [{t:'A submarine is fully under the sea.',v:{r:[1030],V:[2500,4000,7000],g:[9.81]},d:'U',fix:['r']},
+   {t:'A hot-air balloon floats in the air.',v:{r:[1.2,1.25],V:[1800,2500,3200],g:[9.81]},d:'U',fix:['r']},
+   {t:'A glass bead falls through a tube of oil.',v:{r:[880,920],V:[3.5e-8,4.2e-8,6e-8],g:[9.81]},d:'U',fix:['r']}]),
+ KM('a-stokes',I1,'Viscous drag (Stokes’ law)','F = 6πηrv',['F'],['6','π','n','r','v'],[],[],
+  {F:{f:'force',name:'viscous drag'},n:{f:'Avisc',name:'viscosity of the liquid',sym:'η'},r:{f:'Asmall',name:'radius of the sphere'},v:{f:'Aspeed',name:'speed of the sphere'}},
+  [{t:'A small ball bearing falls at its terminal velocity through glycerol.',v:{n:[1.4,1.5],r:[1e-3,1.5e-3,2e-3],v:[0.012,0.02,0.035]},d:'F'},
+   {t:'A tiny water droplet falls slowly through oil.',v:{n:[0.08,0.12],r:[2e-4,3e-4,5e-4],v:[0.004,0.006,0.008]},d:'F'},
+   {t:'A glass bead sinks through washing-up liquid.',v:{n:[2,2.5],r:[2e-3,2.5e-3],v:[0.015,0.022,0.03]},d:'F'}]),
+ KM('a-hooke',I1,'Hooke’s law','ΔF = kΔx',['F'],['k','x'],[],[],
+  {F:{f:'force',name:'force',sym:'ΔF'},k:{f:'Astiff',name:'stiffness',sym:'k'},x:{f:'dist',name:'extension',sym:'Δx'}},
+  [{t:'A trampoline sags as a gymnast stands on it.',v:{k:[1600,2400,3200],x:[0.25,0.3,0.4]},d:'F'},
+   {t:'A car’s suspension compresses when a passenger gets in.',v:{k:[3e4,4.5e4,6e4],x:[0.015,0.02,0.025]},d:'F'},
+   {t:'A spring in a force meter is stretched.',v:{k:[200,250,400],x:[0.02,0.035,0.05]},d:'F'}]),
+ KM('a-stress',I1,'Stress','σ = [[F|A]]',['s'],['F'],[],['A'],
+  {s:{f:'Astress',name:'stress',sym:'σ'},F:{f:'force',name:'tension'},A:{f:'area',name:'cross-sectional area'}},
+  [{t:'A steel strand holds up part of a bridge.',v:{F:[1.2e4,2e4,3.5e4],A:[1.5e-4,2e-4,3e-4]},d:'s'},
+   {t:'A copper wire is stretched in a lab.',v:{F:[20,35,50],A:[2e-7,3.1e-7,4.5e-7]},d:'s'},
+   {t:'A climbing rope holds a climber after a fall.',v:{F:[3000,5500,8000],A:[7e-5,8e-5,9e-5]},d:'s'}]),
+ KM('a-strain',I1,'Strain','ε = [[Δx|x]]',['e'],['d'],[],['x'],
+  {e:{f:'ratio',name:'strain',sym:'ε'},d:{f:'Asmall',name:'extension',sym:'Δx'},x:{f:'dist',name:'original length',sym:'x'}},
+  [{t:'A copper wire is stretched by hanging masses on it.',v:{x:[1.5,2,2.5],d:[1.2e-3,1.8e-3,2.5e-3]},d:'e'},
+   {t:'A nylon climbing rope stretches when it holds a climber.',v:{x:[8,12,20],d:[0.4,0.6,1.1]},d:'e'},
+   {t:'A steel cable on a crane stretches under a load.',v:{x:[15,25,30],d:[6e-3,9e-3,1.2e-2]},d:'e'}]),
+ KM('a-young',I1,'Young modulus','E = [[σ|ε]]',['E'],['s'],[],['e'],
+  {E:{f:'Ayoung',name:'Young modulus'},s:{f:'Astress',name:'stress',sym:'σ'},e:{f:'ratio',name:'strain',sym:'ε'}},
+  [{t:'A steel wire is tested in a tensile testing machine.',v:{E:[2e11,2.1e11],e:[5e-4,8e-4,1.2e-3]},d:'s'},
+   {t:'A copper wire is stretched in the lab.',v:{E:[1.2e11,1.3e11],e:[4e-4,6e-4,1e-3]},d:'s'},
+   {t:'A nylon rope is stretched by a climber’s weight.',v:{E:[2e9,3e9],e:[0.02,0.03,0.05]},d:'s'}]),
+ KM('a-eel',I1,'Elastic strain energy','ΔE<sub>el</sub> = ½FΔx',['E'],['½','F','x'],[],[],
+  {E:{f:'energy',name:'elastic strain energy stored',sym:'ΔE<sub>el</sub>'},F:{f:'force',name:'force',sym:'F'},x:{f:'dist',name:'extension',sym:'Δx'}},
+  [{t:'A bungee cord is stretched as a jumper falls.',v:{F:[1800,2500,3200],x:[12,15,18]},d:'E'},
+   {t:'A spring in a toy launcher is compressed.',v:{F:[12,18,25],x:[0.03,0.04,0.06]},d:'E'},
+   {t:'A climbing rope stretches when it stops a fall.',v:{F:[4000,6000,9000],x:[1.2,1.6,2]},d:'E'}]),
+
+ KM('a-wave',I2,'The wave equation','v = fλ',['v'],['f','l'],[],[],
+  {v:{f:'Avel',name:'wave speed',noconv:true},f:{f:'freq',name:'frequency'},l:{f:'wl',name:'wavelength',sym:'λ'}},
+  [{t:'A loudspeaker sends sound through air.',v:{v:[340],f:[850,1700,4000,15000]},d:'l'},
+   {t:'Water waves travel across the sea.',v:{f:[0.08,0.1,0.125],l:[60,80,120]},d:'v'},
+   {t:'A microwave oven uses microwaves.',v:{v:[3e8],f:[2.45e9]},d:'l',fix:['v']},
+   {t:'A wave travels along a stretched string.',v:{f:[50,120,250],l:[0.4,0.8,1.2]},d:'v'}]),
+ {id:'a-string',unit:I2,label:'Speed of a transverse wave on a string',show:'v = √[[T|μ]]',kind:'vstring'},
+ KM('a-int',I2,'Intensity of radiation','I = [[P|A]]',['I'],['P'],[],['A'],
+  {I:{f:'Aint',name:'intensity'},P:{f:'power',name:'power'},A:{f:'area',name:'area'}},
+  [{t:'Sunlight falls on a solar panel at right angles.',v:{I:[800,950,1050],A:[1.6,2,2.5]},d:'P'},
+   {t:'A laser beam hits a screen.',v:{P:[1e-3,5e-3],A:[2e-6,3e-6,5e-6]},d:'I'},
+   {t:'Sunlight falls on an ice floe.',v:{I:[600,750],A:[150,400,900]},d:'P'}]),
+ KM('a-ncv',I2,'Refractive index and speed','n = [[c|v]]',['n'],['c'],[],['v'],
+  {n:{f:'ratio',name:'refractive index'},c:TK.c,v:{f:'Avel',name:'speed of light in the material'}},
+  [{t:'Light travels through a block of glass.',v:{c:[3e8],n:[1.5,1.52,1.6]},d:'v'},
+   {t:'Light travels through a gemstone.',v:{c:[3e8],n:[1.77,2.42]},d:'v'},
+   {t:'Light travels through ice.',v:{c:[3e8],v:[2.29e8,2.3e8]},d:'n'}]),
+ {id:'a-snell',unit:I2,label:'Refraction at a boundary',show:'n₁ sin θ₁ = n₂ sin θ₂',kind:'snell2'},
+ {id:'a-crit',unit:I2,label:'Critical angle',show:'sin C = [[1|n]]',kind:'critical'},
+ {id:'a-grating',unit:I2,label:'Diffraction grating',show:'nλ = d sin θ',kind:'grating'},
+ KM('a-debroglie',I2,'de Broglie wavelength','λ = [[h|p]] = [[h|mv]]',['l'],['h'],[],['m','v'],
+  {l:{f:'Awlp',name:'de Broglie wavelength',sym:'λ'},h:TK.h,m:{f:'mass',name:'mass'},v:{f:'Avel',name:'speed'}},
+  [{t:'Electrons in a beam are diffracted by a thin layer of graphite. The mass of an electron is 9.11 × 10⁻³¹ kg.',v:{h:[6.63e-34],m:[9.11e-31],v:[5.3e5,3.6e6,1.2e7,3.6e7]},d:'l',fix:['m']},
+   {t:'Neutrons from a reactor are diffracted by a crystal. The mass of a neutron is 1.67 × 10⁻²⁷ kg.',v:{h:[6.63e-34],m:[1.67e-27],v:[2000,2500,4000]},d:'l',fix:['m']}],{quiet:['m']}),
+ KM('a-ehf',I2,'Photon energy','E = hf',['E'],['h','f'],[],[],
+  {E:{f:'Aev',name:'energy of a photon'},h:TK.h,f:{f:'freq',name:'frequency'}},
+  [{t:'A mobile phone mast sends out radio waves.',v:{h:[6.63e-34],f:[9.02e8,1.8e9]},d:'E'},
+   {t:'An atom gives out a photon of infrared radiation.',v:{h:[6.63e-34],f:[7.5e13,2.4e14]},d:'E'},
+   {t:'An X-ray tube gives out X-ray photons.',v:{h:[6.63e-34],f:[1.2e18,3e18]},d:'E'}]),
+ KM('a-ehcl',I2,'Photon energy from the wavelength','E = [[hc|λ]]',['E'],['h','c'],[],['l'],
+  {E:{f:'Aev',name:'energy of a photon'},h:TK.h,c:TK.c,l:{f:'wl',name:'wavelength',sym:'λ'}},
+  [{t:'A green laser pointer gives out light.',v:{h:[6.63e-34],c:[3e8],l:[5.32e-7]},d:'E'},
+   {t:'An ultraviolet lamp is used to sterilise water.',v:{h:[6.63e-34],c:[3e8],l:[2.54e-7,2.8e-7]},d:'E'},
+   {t:'A hydrogen atom gives out a photon of red light.',v:{h:[6.63e-34],c:[3e8],E:[1.89*1.6e-19,1.51*1.6e-19]},d:'l',units:{E:['eV',1.6e-19]}}]),
+ {id:'a-photo',unit:I2,label:'Photoelectric equation',show:'hf = φ + ½mv²<sub>max</sub>',kind:'photoA'},
+ KM('a-iqt',I2,'Current and charge','I = [[ΔQ|Δt]]',['I'],['Q'],[],['t'],
+  {I:{f:'Acur',name:'current'},Q:{f:'Acharge',name:'charge',sym:'ΔQ'},t:{f:'Atime',name:'time',sym:'Δt'}},
+  [{t:'A lightning strike carries charge to the ground.',v:{I:[2e4,3e4,4.5e4],t:[1e-3,2e-3,3e-4]},d:'Q'},
+   {t:'A skateboard motor draws a steady current from its battery.',v:{I:[2.5,4,6],t:[60,120,300]},d:'Q'},
+   {t:'Charge flows through a filament lamp.',v:{Q:[5,12,30],t:[4,10,25]},d:'I'}]),
+ KM('a-vwq',I2,'Potential difference','V = [[W|Q]]',['V'],['W'],[],['Q'],
+  {V:{f:'pd',name:'potential difference'},W:{f:'energy',name:'energy transferred'},Q:{f:'Acharge',name:'charge'}},
+  [{t:'A resistor transfers energy as charge flows through it.',v:{W:[24,60,150],Q:[4,6,12.5]},d:'V'},
+   {t:'A battery in an electric skateboard drives charge round the circuit.',v:{V:[24,36],Q:[12,600,1800]},d:'W'},
+   {t:'An electron is accelerated across a gap.',v:{V:[108,2400,4900],Q:[1.6e-19]},d:'W',fix:['Q']}]),
+ KM('a-rvi',I2,'Resistance','R = [[V|I]]',['R'],['V'],[],['I'],
+  {R:{f:'res',name:'resistance'},V:{f:'pd',name:'potential difference'},I:{f:'Acur',name:'current'}},
+  [{t:'A filament lamp is connected to a power supply.',v:{V:[6,12],I:[0.25,0.44,0.5]},d:'R'},
+   {t:'A thermistor is connected in a circuit.',v:{V:[3,4.5,6],R:[1200,2200,4700]},d:'I'},
+   {t:'A nichrome wire carries a current.',v:{R:[12,24,35],I:[0.15,0.25,0.4]},d:'V'}]),
+ KM('a-piv',I2,'Electrical power','P = VI',['P'],['V','I'],[],[],
+  {P:{f:'power',name:'power'},V:{f:'pd',name:'potential difference'},I:{f:'Acur',name:'current'}},
+  [{t:'A shower heater runs from the mains.',v:{V:[230],I:[24,30,40]},d:'P'},
+   {t:'A car headlamp runs from the car battery.',v:{V:[12],I:[4.5,5,5.5]},d:'P'},
+   {t:'A phone charges from a USB port.',v:{V:[5],I:[0.5,1.5,2.4]},d:'P'}]),
+ KM('a-wvit',I2,'Energy transferred','W = VIt',['W'],['V','I','t'],[],[],
+  {W:{f:'energy',name:'energy transferred'},V:{f:'pd',name:'potential difference'},I:{f:'Acur',name:'current'},t:{f:'Atime',name:'time'}},
+  [{t:'A resistor is connected to a battery.',v:{V:[6,9,12],I:[0.2,0.4,0.75],t:[60,120,300]},d:'W'},
+   {t:'An immersion heater warms a tank of water.',v:{V:[230],I:[8,12,13],t:[1800,3600]},d:'W'},
+   {t:'An electric car is charged overnight.',v:{V:[230],I:[16,32],t:[18000,28800]},d:'W'}]),
+ KM('a-pi2r',I2,'Power from current and resistance','P = I²R',['P'],[['I',2],'R'],[],[],
+  {P:{f:'power',name:'power dissipated'},I:{f:'Acur',name:'current'},R:{f:'res',name:'resistance'}},
+  [{t:'A transmission cable carries a current.',v:{I:[200,400,800],R:[0.5,1.2,2.5]},d:'P'},
+   {t:'A resistor in a circuit warms up.',v:{I:[0.2,0.35,0.5],R:[6,22,47]},d:'P'},
+   {t:'A heating element in a hair dryer carries a current.',v:{I:[5,7,8],R:[30,40]},d:'P'}]),
+ KM('a-pv2r',I2,'Power from potential difference and resistance','P = [[V²|R]]',['P'],[['V',2]],[],['R'],
+  {P:{f:'power',name:'power'},V:{f:'pd',name:'potential difference'},R:{f:'res',name:'resistance'}},
+  [{t:'A heater is connected to the mains.',v:{V:[230],R:[18,26,35,53]},d:'P'},
+   {t:'A resistor is connected across a battery.',v:{V:[6,9,12],R:[5,15,22,47]},d:'P'},
+   {t:'A 12 V lamp lights at its normal brightness.',v:{V:[12],P:[24,36,60]},d:'R',fix:['V']}]),
+ KM('a-resistivity',I2,'Resistivity','R = [[ρl|A]]',['R'],['r','l'],[],['A'],
+  {R:{f:'res',name:'resistance'},r:{f:'Arho',name:'resistivity',sym:'ρ'},l:{f:'dist',name:'length'},A:{f:'area',name:'cross-sectional area'}},
+  [{t:'A nichrome wire is used as a heating element.',v:{r:[1.1e-6],l:[0.75,1.5,2.4],A:[2e-8,1.8e-7,3.1e-7]},d:'R',fix:['r']},
+   {t:'A copper cable carries power to a house.',v:{r:[1.7e-8],l:[20,35,50],A:[2.5e-6,4e-6,6e-6]},d:'R',fix:['r']},
+   {t:'A tungsten filament lamp has a thin coiled wire.',v:{r:[5.6e-7],l:[0.5,0.6,0.8],A:[8e-10,1.2e-9]},d:'R',fix:['r']}]),
+ KM('a-drift',I2,'Current and drift velocity','I = nqvA',['I'],['n','q','v','A'],[],[],
+  {I:{f:'Acur',name:'current'},n:{f:'Andens',name:'number of free electrons per cubic metre'},q:{f:'Ae',name:'charge of an electron',take:true},v:{f:'Avel',name:'drift velocity'},A:{f:'area',name:'cross-sectional area'}},
+  [{t:'A copper wire carries a current.',v:{n:[8.5e28],q:[1.6e-19],A:[1e-6,1.5e-6,2.5e-6],I:[2.5,4,6]},d:'v',fix:['n']},
+   {t:'A tungsten filament carries a current.',v:{n:[6.3e28],q:[1.6e-19],A:[5e-9,8e-9],I:[0.25,0.5]},d:'v',fix:['n']}]),
+ {id:'a-parallel',unit:I2,label:'Resistors in parallel',show:'[[1|R]] = [[1|R₁]] + [[1|R₂]]',kind:'par'},
+ {id:'a-pdiv',unit:I2,label:'Potential divider',show:'V<sub>out</sub> = [[R₂|R₁ + R₂]] × V<sub>in</sub>',kind:'pdiv'},
+ {id:'a-emf',unit:I2,label:'E.m.f. and internal resistance',show:'ε = I(R + r)',kind:'emf'},
+
+ KM('a-impulse',I4,'Impulse','FΔt = Δp',['F','t'],['p'],[],[],
+  {F:{f:'force',name:'average force'},t:{f:'Atime',name:'time of contact',sym:'Δt'},p:{f:'Amom',name:'change in momentum',sym:'Δp'}},
+  [{t:'A hockey stick hits an air-hockey puck.',v:{t:[0.01,0.02,0.04],p:[0.06,0.09,0.12]},d:'F'},
+   {t:'A rocket motor pushes on a model car.',v:{F:[4,6.5,8],t:[1.2,1.6,2]},d:'p'},
+   {t:'A footballer kicks a ball.',v:{t:[0.008,0.01,0.012],p:[9,11,13.5]},d:'F'}]),
+ KM('a-ekp',I4,'Kinetic energy from momentum','E<sub>k</sub> = [[p²|2m]]',['E'],[['p',2]],[],['2','m'],
+  {E:{f:'Aev',name:'kinetic energy',sym:'E<sub>k</sub>'},p:{f:'Amom',name:'momentum'},m:{f:'mass',name:'mass'}},
+  [{t:'An alpha particle leaves a nucleus. Its mass is 6.64 × 10⁻²⁷ kg.',v:{m:[6.64e-27],p:[1.07e-19,1.15e-19]},d:'E',fix:['m'],units:{E:['MeV',1.6e-13]}},
+   {t:'An electron is accelerated in a beam tube. Its mass is 9.11 × 10⁻³¹ kg.',v:{m:[9.11e-31],p:[2.7e-23,3.8e-23]},d:'E',fix:['m'],units:{E:['keV',1.6e-16]}},
+   {t:'A proton moves through a detector. Its mass is 1.67 × 10⁻²⁷ kg.',v:{m:[1.67e-27],p:[5e-20,8.5e-20]},d:'E',fix:['m']}],{quiet:['m']}),
+ KM('a-vwr',I4,'Speed and angular velocity','v = ωr',['v'],['w','r'],[],[],
+  {v:{f:'Avel',name:'speed'},w:{f:'Aomega',name:'angular velocity',sym:'ω'},r:{f:'dist',name:'radius'}},
+  [{t:'A point on the rim of a turntable turns round.',v:{w:[3.5,4.7],r:[0.12,0.15]},d:'v'},
+   {t:'A rider on a fairground wheel goes round.',v:{w:[0.1,0.15,0.2],r:[8,12,20]},d:'v'},
+   {t:'A drum in a washing machine spins.',v:{w:[80,120,150],r:[0.22,0.25]},d:'v'}]),
+ KM('a-tw',I4,'Period and angular velocity','T = [[2π|ω]]',['T'],['2','π'],[],['w'],
+  {T:{f:'period',name:'time period'},w:{f:'Aomega',name:'angular velocity',sym:'ω'}},
+  [{t:'A satellite orbits the Earth.',v:{T:[5400,5760,6000]},d:'w'},
+   {t:'A wheel on a fairground ride turns round.',v:{T:[30,45,60]},d:'w'},
+   {t:'A blade on a wind turbine turns.',v:{w:[1.5,2.1,2.6]},d:'T'}]),
+ KM('a-cacc',I4,'Centripetal acceleration','a = [[v²|r]]',['a'],[['v',2]],[],['r'],
+  {a:{f:'Aacc',name:'centripetal acceleration'},v:{f:'Aspeed',name:'speed'},r:{f:'dist',name:'radius'}},
+  [{t:'A car goes round a roundabout at a steady speed.',v:{v:[8,10,12],r:[15,20,25]},d:'a'},
+   {t:'A satellite orbits the Earth at a steady speed.',v:{v:[7600,7700],r:[6.8e6,6.9e6]},d:'a'},
+   {t:'A racing cyclist rides round a curved track.',v:{v:[14,16,18],r:[25,30,40]},d:'a'}]),
+ KM('a-cforce',I4,'Centripetal force','F = [[mv²|r]]',['F'],['m',['v',2]],[],['r'],
+  {F:{f:'force',name:'centripetal force'},m:{f:'mass',name:'mass'},v:{f:'Aspeed',name:'speed'},r:{f:'dist',name:'radius'}},
+  [{t:'A car goes round a bend at a steady speed.',v:{m:[900,1200,1500],v:[12,15,20],r:[40,60,80]},d:'F'},
+   {t:'A roller coaster carriage goes over the top of a curved hill.',v:{m:[500,650,800],v:[8,10,12],r:[12,15,20]},d:'F'},
+   {t:'A child sits on a roundabout as it turns.',v:{m:[25,32,40],v:[2,3,4],r:[1.2,1.5,2]},d:'F'}]),
+ KM('a-cforcew',I4,'Centripetal force from angular velocity','F = mrω²',['F'],['m','r',['w',2]],[],[],
+  {F:{f:'force',name:'centripetal force'},m:{f:'mass',name:'mass'},r:{f:'dist',name:'radius'},w:{f:'Aomega',name:'angular velocity',sym:'ω'}},
+  [{t:'Clothes in a spin dryer go round.',v:{m:[0.5,1.2,2],r:[0.22,0.25],w:[80,100,120]},d:'F'},
+   {t:'A rider on a chair-o-plane ride is swung round.',v:{m:[55,65,80],r:[6,8],w:[0.8,1,1.2]},d:'F'},
+   {t:'A sample spins in a centrifuge.',v:{m:[0.01,0.02],r:[0.08,0.1],w:[400,600]},d:'F'}]),
+ KM('a-efq',I4,'Electric field strength','E = [[F|Q]]',['E'],['F'],[],['Q'],
+  {E:{f:'Aefield',name:'electric field strength'},F:{f:'force',name:'force on the charge'},Q:{f:'Acharge',name:'charge'}},
+  [{t:'An ionised atom moves between two charged plates.',v:{E:[8e5,1.6e6],Q:[1.6e-19,3.2e-19]},d:'F'},
+   {t:'A charged oil droplet sits in an electric field.',v:{F:[3.2e-14,4.8e-14],Q:[3.2e-19,4.8e-19]},d:'E'},
+   {t:'A small charged sphere hangs between two plates.',v:{E:[2e4,5e4],Q:[2e-9,5e-9]},d:'F'}]),
+ KM('a-coul',I4,'Coulomb’s law','F = [[Q₁Q₂|4πε₀r²]]',['F'],['Q1','Q2'],[],['4','π','e0',['r',2]],
+  {F:{f:'force',name:'force between the charges'},Q1:{f:'Acharge',name:'first charge',sym:'Q₁'},Q2:{f:'Acharge',name:'second charge',sym:'Q₂'},e0:TK.e0,r:{f:'dist',name:'separation'}},
+  [{t:'Two charged balloons hang near each other.',v:{Q1:[2e-7,3.5e-7],Q2:[2e-7,4e-7],e0:[8.85e-12],r:[0.05,0.08,0.12]},d:'F'},
+   {t:'Two small charged spheres are held apart.',v:{Q1:[1.5e-8,4e-8],Q2:[2e-8,6e-8],e0:[8.85e-12],r:[0.04,0.06]},d:'F'},
+   {t:'An alpha particle (charge 3.2 × 10⁻¹⁹ C) approaches a gold nucleus (charge 1.26 × 10⁻¹⁷ C).',v:{Q1:[3.2e-19],Q2:[1.26e-17],e0:[8.85e-12],r:[4e-14,5e-14,8e-14]},d:'F',fix:['Q1','Q2']}],{quietFix:true}),
+ KM('a-epoint',I4,'Field of a point charge','E = [[Q|4πε₀r²]]',['E'],['Q'],[],['4','π','e0',['r',2]],
+  {E:{f:'Aefield',name:'electric field strength'},Q:{f:'Acharge',name:'charge'},e0:TK.e0,r:{f:'dist',name:'distance from the charge'}},
+  [{t:'A charged metal sphere sits on an insulating stand.',v:{Q:[2e-8,4.5e-8,8e-8],e0:[8.85e-12],r:[0.2,0.325,0.5]},d:'E'},
+   {t:'A van de Graaff dome holds charge.',v:{Q:[1e-6,2e-6],e0:[8.85e-12],r:[0.15,0.3]},d:'E'},
+   {t:'A helium nucleus (charge 3.2 × 10⁻¹⁹ C) is near a proton.',v:{Q:[3.2e-19],e0:[8.85e-12],r:[2.5e-11,5e-11]},d:'E',fix:['Q']}],{quietFix:true}),
+ KM('a-evd',I4,'Uniform field between plates','E = [[V|d]]',['E'],['V'],[],['d'],
+  {E:{f:'Aefv',name:'electric field strength'},V:{f:'pd',name:'potential difference between the plates'},d:{f:'dist',name:'separation of the plates'}},
+  [{t:'Two parallel plates are connected to a power supply.',v:{V:[500,2000,5000],d:[0.02,0.04,0.05]},d:'E'},
+   {t:'An oil-drop experiment uses two horizontal plates.',v:{V:[300,450,600],d:[0.008,0.01]},d:'E'},
+   {t:'A spark jumps across the gap in a spark plug.',v:{E:[3e6],d:[6e-4,8e-4,1e-3]},d:'V'}]),
+ KM('a-vrad',I4,'Electric potential of a point charge','V = [[Q|4πε₀r]]',['V'],['Q'],[],['4','π','e0','r'],
+  {V:{f:'pd',name:'electric potential'},Q:{f:'Acharge',name:'charge'},e0:TK.e0,r:{f:'dist',name:'distance from the charge'}},
+  [{t:'A charged balloon is held up.',v:{Q:[5e-8,1.2e-7],e0:[8.85e-12],r:[0.3,0.5]},d:'V'},
+   {t:'A charged sphere sits on an insulating stand.',v:{Q:[2e-8,4e-8],e0:[8.85e-12],r:[0.1,0.2,0.25]},d:'V'},
+   {t:'A helium nucleus has a charge of 3.2 × 10⁻¹⁹ C.',v:{Q:[3.2e-19],e0:[8.85e-12],r:[2.66e-11,5e-11]},d:'V',fix:['Q']}],{quietFix:true}),
+ KM('a-cqv',I4,'Capacitance','C = [[Q|V]]',['C'],['Q'],[],['V'],
+  {C:{f:'Acap',name:'capacitance'},Q:{f:'Acharge',name:'charge stored'},V:{f:'pd',name:'potential difference'}},
+  [{t:'A capacitor in a touchscreen is charged.',v:{C:[2.2e-5,4.7e-5],V:[3,6]},d:'Q'},
+   {t:'A camera flash capacitor is charged.',v:{C:[1e-4,2.2e-4],V:[300,330]},d:'Q'},
+   {t:'A capacitor is charged by a battery.',v:{Q:[1.5e-4,3.2e-4,6e-4],V:[6,9,12]},d:'C'}]),
+ KM('a-wqv',I4,'Energy stored by a capacitor','W = ½QV',['W'],['½','Q','V'],[],[],
+  {W:{f:'energy',name:'energy stored'},Q:{f:'Acharge',name:'charge stored'},V:{f:'pd',name:'potential difference'}},
+  [{t:'A capacitor in a defibrillator is charged.',v:{Q:[0.1,0.15],V:[2000,3000]},d:'W'},
+   {t:'A capacitor in a circuit is fully charged.',v:{Q:[2.4e-4,6e-4,1.2e-3],V:[6,9,12]},d:'W'}]),
+ KM('a-wcv',I4,'Energy stored from capacitance','W = ½CV²',['W'],['½','C',['V',2]],[],[],
+  {W:{f:'energy',name:'energy stored'},C:{f:'Acap',name:'capacitance'},V:{f:'pd',name:'potential difference'}},
+  [{t:'A capacitor in a camera flash is charged.',v:{C:[1e-4,2.2e-4,4.7e-4],V:[300,330]},d:'W'},
+   {t:'An ultracapacitor in a bus is charged.',v:{C:[50,100,150],V:[2.5,2.7]},d:'W'},
+   {t:'A capacitor in a lab circuit is charged.',v:{C:[4.7e-4,1e-3],V:[6,9,12]},d:'W'}]),
+ KM('a-tau',I4,'Time constant','time constant = RC',['T'],['R','C'],[],[],
+  {T:{f:'Atime',name:'time constant',sym:'time constant'},R:{f:'res',name:'resistance'},C:{f:'Acap',name:'capacitance'}},
+  [{t:'A capacitor discharges through a resistor.',v:{R:[1e4,4.7e4,6.8e4],C:[1e-4,2.2e-4,4.7e-4]},d:'T'},
+   {t:'A night light runs from a charged capacitor through a resistor.',v:{R:[1000,2200],C:[0.5,1]},d:'T'}]),
+ {id:'a-capdis',unit:I4,label:'Capacitor discharge',show:'V = V₀e<sup>−t/RC</sup>',kind:'capdis'},
+ KM('a-flux',I4,'Magnetic flux','Φ = BA',['P'],['B','A'],[],[],
+  {P:{f:'Awb',name:'magnetic flux',sym:'Φ'},B:{f:'Abf',name:'magnetic flux density'},A:{f:'area',name:'area'}},
+  [{t:'A search coil sits in a magnetic field.',v:{B:[0.12,0.18,0.25],A:[4.9e-4,8e-4]},d:'P'},
+   {t:'A generator coil sits between two magnets.',v:{B:[0.08,0.15],A:[0.01,0.02,0.035]},d:'P'}]),
+ KM('a-faraday',I4,'Faraday’s law','ε = [[NΔΦ|Δt]]',['E'],['N','P'],[],['t'],
+  {E:{f:'pd',name:'average induced e.m.f.',sym:'ε'},N:{f:'none',int:true,name:'number of turns'},P:{f:'Awb',name:'change in flux',sym:'ΔΦ'},t:{f:'Atime',name:'time taken',sym:'Δt'}},
+  [{t:'A coil is turned through a quarter of a turn in a magnetic field.',v:{N:[100,250,500],P:[2e-4,5e-4,1.2e-3],t:[0.04,0.08,0.1]},d:'E'},
+   {t:'A magnet is pushed into a coil.',v:{N:[200,400,600],P:[1.5e-4,3e-4],t:[0.15,0.2,0.3]},d:'E'}]),
+ KM('a-bqv',I4,'Force on a moving charge','F = Bqv',['F'],['B','q','v'],[],[],
+  {F:{f:'force',name:'force on the particle'},B:{f:'Abf',name:'magnetic flux density'},q:{f:'Acharge',name:'charge'},v:{f:'Avel',name:'speed'}},
+  [{t:'A proton moves at right angles to a magnetic field.',v:{B:[0.2,0.35,0.5],q:[1.6e-19],v:[2e6,4.5e6,8e6]},d:'F',fix:['q']},
+   {t:'An alpha particle moves at right angles to a magnetic field.',v:{B:[0.4,0.8],q:[3.2e-19],v:[1.5e7,2e7]},d:'F',fix:['q']},
+   {t:'An electron moves at right angles to a magnetic field.',v:{B:[1e-3,2.5e-3,4e-3],q:[1.6e-19],v:[1e7,2e7]},d:'F',fix:['q']}]),
+ KM('a-bil',I4,'Force on a current-carrying wire','F = BIl',['F'],['B','I','l'],[],[],
+  {F:{f:'force',name:'force on the wire'},B:{f:'Abf',name:'magnetic flux density'},I:{f:'Acur',name:'current'},l:{f:'dist',name:'length of wire in the field'}},
+  [{t:'A copper rod sits between the poles of a magnet on a top-pan balance.',v:{B:[0.04,0.06,0.08],I:[2,3.5,5],l:[0.05,0.06]},d:'F'},
+   {t:'A wire in a motor sits at right angles to a magnetic field.',v:{B:[0.15,0.25],I:[1.5,2.5],l:[0.04,0.08]},d:'F'},
+   {t:'A power cable runs at right angles to the Earth’s magnetic field.',v:{B:[5e-5],I:[300,500,800],l:[100,250]},d:'F',fix:['B']}]),
+ KM('a-rpbq',I4,'Radius of a charged particle’s path','r = [[p|BQ]]',['r'],['p'],[],['B','Q'],
+  {r:{f:'dist',name:'radius of the path'},p:{f:'Amom',name:'momentum'},B:{f:'Abf',name:'magnetic flux density'},Q:{f:'Acharge',name:'charge'}},
+  [{t:'A proton moves in a circle in a cyclotron.',v:{p:[3.3e-20,6e-20,9e-20],B:[0.5,1.2,1.5],Q:[1.6e-19]},d:'r',fix:['Q']},
+   {t:'A muon is held in a storage ring.',v:{p:[1.6e-18],B:[1.45],Q:[1.6e-19]},d:'r',fix:['Q']},
+   {t:'A pion leaves a curved track in a detector.',v:{p:[1.2e-19,2.5e-19],B:[0.8,1.5],Q:[1.6e-19]},d:'r',fix:['Q']}]),
+
+ KM('a-shc',I5,'Specific heat capacity','ΔE = mcΔθ',['E'],['m','c','T'],[],[],
+  {E:{f:'energy',name:'energy transferred',sym:'ΔE'},m:{f:'mass',name:'mass'},c:{f:'Ashc',name:'specific heat capacity'},T:{f:'AdT',name:'temperature rise',sym:'Δθ'}},
+  [{t:'A swimming pool is heated.',v:{c:[4180],m:[2.5e5,4e5],T:[6,8]},d:'E',fix:['c']},
+   {t:'A steel sphere cools in air.',v:{c:[490],m:[0.8,1.5,2.4],T:[35,47,60]},d:'E',fix:['c']},
+   {t:'A washing machine heats its water.',v:{c:[4180],m:[12,15],T:[30,45]},d:'E',fix:['c']},
+   {t:'A stainless steel teapot warms up.',v:{m:[0.45,0.6],T:[55,60],E:[1.2e4,1.5e4]},d:'c'}]),
+ KM('a-lat',I5,'Specific latent heat','ΔE = LΔm',['E'],['L','m'],[],[],
+  {E:{f:'energy',name:'energy transferred',sym:'ΔE'},L:{f:'Alat',name:'specific latent heat'},m:{f:'mass',name:'mass that changes state',sym:'Δm'}},
+  [{t:'Ice melts on a heater in a funnel.',v:{L:[3.34e5],m:[0.02,0.035,0.05]},d:'E',fix:['L']},
+   {t:'Water boils away in a kettle.',v:{L:[2.26e6],m:[0.05,0.12,0.2]},d:'E',fix:['L']},
+   {t:'A sample of wax melts.',v:{m:[0.08,0.12],E:[1.6e4,2.4e4,3.5e4]},d:'L'}]),
+ KM('a-pvnkt',I5,'Ideal gas equation','pV = NkT',['p','V'],['N','k','T'],[],[],
+  {p:{f:'press',name:'pressure'},V:{f:'vol',name:'volume'},N:{f:'Anum',name:'number of molecules',sym:'N'},k:TK.k,T:{f:'temp',name:'temperature'}},
+  [{t:'A balloon is filled with helium.',v:{p:[1.01e5,1.05e5],V:[8.2e-3,0.012,0.02],k:[1.38e-23],T:[288,295,300]},d:'N'},
+   {t:'An aerosol can is heated in a fire.',v:{N:[2.5e23,4e23],V:[4e-4,5e-4],k:[1.38e-23],T:[600,750,900]},d:'p'},
+   {t:'A bicycle tyre is pumped up.',v:{p:[3e5,4.5e5],V:[6e-4,8e-4],k:[1.38e-23],T:[290,293]},d:'N'}]),
+ KM('a-kt',I5,'Mean kinetic energy of a molecule','½m⟨c²⟩ = ³⁄₂kT',['½','m',['c',2]],['³⁄₂','k','T'],[],[],
+  {m:{f:'mass',name:'mass of a molecule'},c:{f:'Avel',name:'root mean square speed',sym:'c<sub>rms</sub>'},k:TK.k,T:{f:'temp',name:'temperature'}},
+  [{t:'Nitrogen molecules move about in the air. The mass of a nitrogen molecule is 4.65 × 10⁻²⁶ kg.',v:{m:[4.65e-26],k:[1.38e-23],T:[273,293,300]},d:'c',fix:['m']},
+   {t:'Hydrogen molecules move about in a balloon. The mass of a hydrogen molecule is 3.34 × 10⁻²⁷ kg.',v:{m:[3.34e-27],k:[1.38e-23],T:[220,298]},d:'c',fix:['m']},
+   {t:'Thermal neutrons move about in a reactor. The mass of a neutron is 1.67 × 10⁻²⁷ kg.',v:{m:[1.67e-27],k:[1.38e-23],T:[310,330]},d:'c',fix:['m']}],{quiet:['m']}),
+ KM('a-binding',I5,'Mass and energy','ΔE = c²Δm',['E'],[['c',2],'m'],[],[],
+  {E:{f:'Amev',name:'energy released',sym:'ΔE'},c:TK.c,m:{f:'Au',name:'mass difference',sym:'Δm'}},
+  [{t:'A plutonium-238 nucleus decays by alpha emission.',v:{c:[3e8],m:[0.00601*UU,0.00605*UU]},d:'E'},
+   {t:'Deuterium and tritium nuclei fuse in a fusion reactor.',v:{c:[3e8],m:[0.0189*UU,0.0188*UU]},d:'E'},
+   {t:'A uranium-235 nucleus splits in a reactor.',v:{c:[3e8],m:[0.186*UU,0.2*UU]},d:'E'}]),
+ KM('a-act',I5,'Activity','A = λN',['A'],['l','N'],[],[],
+  {A:{f:'Aact',name:'activity'},l:{f:'Adc',name:'decay constant',sym:'λ'},N:{f:'Anum',name:'number of undecayed nuclei'}},
+  [{t:'A sample of caesium-137 is used in a school.',v:{l:[7.3e-10],N:[1e13,5e13,1e14]},d:'A',fix:['l']},
+   {t:'A polonium-210 pellet powers a space probe.',v:{l:[5.8e-8],N:[1.4e18,2.6e18]},d:'A',fix:['l']},
+   {t:'A sample of iodine-131 is prepared for a hospital.',v:{l:[1e-6],A:[1.5e6,3e6,6e6]},d:'N',fix:['l']}]),
+ KM('a-lam',I5,'Decay constant and half-life','λ = [[ln 2|t<sub>½</sub>]]',['l'],['ln 2'],[],['t'],
+  {l:{f:'Adc',name:'decay constant',sym:'λ'},t:{f:'Ahl',name:'half-life',sym:'t<sub>½</sub>'}},
+  [{t:'Carbon-14 in a wooden boat decays.',v:{t:[5700*3.15e7,5730*3.15e7]},d:'l',units:{t:['years',3.15e7]}},
+   {t:'A sample of iodine-131 decays.',v:{t:[8.0*86400]},d:'l',units:{t:['days',86400]}},
+   {t:'Polonium-210 in a pellet decays.',v:{t:[138*86400]},d:'l',units:{t:['days',86400]}},
+   {t:'A tracer of technetium-99m decays.',v:{l:[3.2e-5]},d:'t',units:{t:['h',3600]}}]),
+ {id:'a-decay',unit:I5,label:'Radioactive decay',show:'N = N₀e<sup>−λt</sup>',kind:'decay'},
+ KM('a-w2pf',I5,'Angular frequency','ω = 2πf',['w'],['2','π','f'],[],[],
+  {w:{f:'Aomega',name:'angular frequency',sym:'ω'},f:{f:'freq',name:'frequency'}},
+  [{t:'The cone of a loudspeaker oscillates with simple harmonic motion.',v:{f:[100,250,440]},d:'w'},
+   {t:'A wand on a clock swings with simple harmonic motion.',v:{f:[0.8,1.6,2.5]},d:'w'},
+   {t:'A child bounces on a baby bouncer with simple harmonic motion.',v:{w:[3.9,4.2]},d:'f'}]),
+ {id:'a-shma',unit:I5,label:'Acceleration in simple harmonic motion',show:'a = −ω²x',kind:'shma'},
+ KM('a-vmax',I5,'Maximum speed in simple harmonic motion','v<sub>max</sub> = ωA',['v'],['w','A'],[],[],
+  {v:{f:'Avel',name:'maximum speed',sym:'v<sub>max</sub>'},w:{f:'Aomega',name:'angular frequency',sym:'ω'},A:{f:'Asmall',name:'amplitude'}},
+  [{t:'The centre of a woofer cone oscillates with simple harmonic motion.',v:{w:[628,1257],A:[2e-3,2.5e-3]},d:'v'},
+   {t:'An apple hanging on a spring oscillates with simple harmonic motion.',v:{w:[3.93,4.4],A:[0.08,0.1]},d:'v'},
+   {t:'A bridge sways with simple harmonic motion.',v:{w:[6.3],v:[0.18,0.22]},d:'A'}]),
+ {id:'a-shmx',unit:I5,label:'Displacement in simple harmonic motion',show:'x = A cos ωt',kind:'shmx'},
+ {id:'a-spring',unit:I5,label:'Mass on a spring',show:'T = 2π√[[m|k]]',kind:'spring'},
+ {id:'a-pend',unit:I5,label:'Simple pendulum',show:'T = 2π√[[l|g]]',kind:'pend'},
+ KM('a-grav',I5,'Newton’s law of gravitation','F = [[Gm₁m₂|r²]]',['F'],['G','m1','m2'],[],[['r',2]],
+  {F:{f:'force',name:'gravitational force'},G:TK.G,m1:{f:'mass',name:'mass of the first body',sym:'m₁'},m2:{f:'mass',name:'mass of the second body',sym:'m₂'},r:{f:'dist',name:'separation'}},
+  [{t:'Mars (mass 6.4 × 10²³ kg) and the Earth (mass 6.0 × 10²⁴ kg) are at their closest approach.',v:{G:[6.67e-11],m1:[6.4e23],m2:[6e24],r:[5.6e10,7.8e10]},d:'F',fix:['m1','m2']},
+   {t:'A satellite orbits the Earth (mass 6.0 × 10²⁴ kg).',v:{G:[6.67e-11],m1:[6e24],m2:[420,850,1200],r:[6.9e6,7.2e6,4.2e7]},d:'F',fix:['m1']},
+   {t:'Two lead spheres, of masses 158 kg and 0.73 kg, attract each other in a Cavendish experiment.',v:{G:[6.67e-11],m1:[158],m2:[0.73],r:[0.23]},d:'F',fix:['m1','m2']}],{quietFix:true}),
+ KM('a-gpoint',I5,'Gravitational field of a point mass','g = [[Gm|r²]]',['g'],['G','m'],[],[['r',2]],
+  {g:{f:'Agfs',name:'gravitational field strength'},G:TK.G,m:{f:'mass',name:'mass'},r:{f:'dist',name:'distance from the centre'}},
+  [{t:'The Hubble Space Telescope orbits the Earth (mass 6.0 × 10²⁴ kg).',v:{G:[6.67e-11],m:[6e24],r:[6.92e6,6.95e6]},d:'g',fix:['m']},
+   {t:'A space probe lands on Europa.',v:{G:[6.67e-11],m:[4.8e22],r:[1.56e6]},d:'g'},
+   {t:'An astronaut stands on the surface of Venus.',v:{G:[6.67e-11],m:[4.87e24],r:[6.05e6]},d:'g'}],{quietFix:true}),
+ {id:'a-vgrav',unit:I5,label:'Gravitational potential',show:'V<sub>grav</sub> = −[[Gm|r]]',kind:'vgrav'},
+ KM('a-stefan',I5,'Stefan–Boltzmann law','L = σAT⁴',['L'],['s','A',['T',4]],[],[],
+  {L:{f:'Alum',name:'luminosity'},s:TK.s,A:{f:'area',name:'surface area'},T:{f:'temp',name:'surface temperature',noconv:true}},
+  [{t:'A star radiates as a black body.',v:{s:[5.67e-8],A:[6.1e18,2.4e19,1.5e20],T:[3200,4000,5800]},d:'L'},
+   {t:'A hot coal in a fire radiates as a black body.',v:{s:[5.67e-8],A:[7.9e-3,1.2e-2],T:[1200,1500]},d:'L'},
+   {t:'A red giant star radiates as a black body.',v:{s:[5.67e-8],L:[3.8e28,1.5e29],T:[3500,4000]},d:'A'}]),
+ KM('a-wien',I5,'Wien’s law','λ<sub>max</sub>T = 2.898 × 10⁻³ m K',['l','T'],['2.898 × 10⁻³'],[],[],
+  {l:{f:'wl',name:'peak wavelength',sym:'λ<sub>max</sub>'},T:{f:'temp',name:'surface temperature',noconv:true}},
+  [{t:'The star Mintaka radiates as a black body.',v:{T:[2.9e4,3.1e4]},d:'l'},
+   {t:'A red dwarf star radiates as a black body.',v:{T:[2700,3000,3500]},d:'l'},
+   {t:'The intensity–wavelength graph of a star peaks in the visible.',v:{l:[4.6e-7,5e-7,6.4e-7]},d:'T'}]),
+ KM('a-ild',I5,'Intensity from a star','I = [[L|4πd²]]',['I'],['L'],[],['4','π',['d',2]],
+  {I:{f:'Aint',name:'intensity at the Earth'},L:{f:'Alum',name:'luminosity'},d:{f:'dist',name:'distance'}},
+  [{t:'Light from the Sun reaches the Earth.',v:{L:[3.83e26],d:[1.5e11]},d:'I',fix:['L']},
+   {t:'Light from Sirius reaches the Earth.',v:{L:[9.8e27],I:[1.1e-7,1.2e-7]},d:'d',fix:['L']},
+   {t:'Light from a distant star reaches the Earth.',v:{L:[2e26,5e27,6e28],d:[2e17,5e17,9e17]},d:'I'}]),
+ KM('a-z',I5,'Red-shift','[[Δλ|λ]] = [[v|c]]',['dl'],['v'],['l'],['c'],
+  {dl:{f:'wl',name:'change in wavelength',sym:'Δλ'},l:{f:'wl',name:'wavelength from a source at rest',sym:'λ'},v:{f:'Afspeed',name:'speed of the galaxy'},c:TK.c},
+  [{t:'A spectral line in the light from a galaxy is red-shifted.',v:{l:[6.563e-7,4.861e-7],v:[1.5e6,3e6,6e6],c:[3e8]},d:'dl',units:{l:['nm',1e-9],dl:['nm',1e-9]}},
+   {t:'A calcium line in the spectrum of a star is shifted.',v:{l:[3.934e-7,3.968e-7],v:[4.5e4,7.2e4],c:[3e8]},d:'dl',units:{l:['nm',1e-9],dl:['nm',1e-9]}}]),
+ KM('a-hubble',I5,'Hubble’s law','v = H₀d',['v'],['H','d'],[],[],
+  {v:{f:'Afspeed',name:'speed of the galaxy'},H:{f:'Ahub',name:'Hubble constant',sym:'H₀'},d:{f:'dist',name:'distance to the galaxy'}},
+  [{t:'A distant galaxy is moving away from the Earth.',v:{H:[2.3e-18],d:[1e24,2.5e24,4e24]},d:'v',fix:['H']},
+   {t:'The galaxy NGC 6052 is moving away from the Earth.',v:{H:[2.3e-18],v:[4.7e6,4.8e6]},d:'d',fix:['H']}])
+];
+
+// IB: the data booklet's equations for Alex's priority sub-topics; HL-only ones carry ta (shown as HL)
+const TB=Object.assign({},TK,{g:{f:'Aacc',name:'acceleration of free fall',take:true},b:{f:'Ab',name:'Wien’s constant',sym:'b',take:true}});
+const BA5='A.5 Galilean and Special Relativity',BB5='B.5 Current and Circuits',BC1='C.1 Simple Harmonic Motion',BC2='C.2 Wave Model',
+      BC3='C.3 Wave Phenomena',BC5='C.5 Doppler Effect',BE1='E.1 Structure of the Atom',BE2='E.2 Quantum Physics',BE3='E.3 Radioactive Decay',
+      BE5='E.5 Fusion and Stars';
+const EQS_IB=[
+ {id:'b-gal',unit:BA5,label:'Galilean velocity addition',show:'u′ = u − v',kind:'galilean'},
+ {id:'b-gamma',unit:BA5,ta:true,label:'Lorentz factor',show:'γ = [[1|√(1 − v²/c²)]]',kind:'gamma'},
+ KM('b-tdil',BA5,'Time dilation','Δt = γΔt₀',['t'],['g','t0'],[],[],
+  {t:{f:'Atime',name:'time measured in the Earth frame',sym:'Δt'},g:{f:'ratio',name:'Lorentz factor',sym:'γ'},t0:{f:'Atime',name:'proper time',sym:'Δt₀'}},
+  [{t:'A muon moves through the atmosphere at high speed.',v:{g:[3.2,4.5,5],t0:[2.2e-6]},d:'t'},
+   {t:'A clock on a fast spaceship ticks slowly as seen from the Earth.',v:{g:[1.25,1.67,2.3],t0:[12,30,60]},d:'t'},
+   {t:'A pion travels along a particle beam.',v:{g:[2.5,7],t0:[2.6e-8]},d:'t'}],{ta:true}),
+ KM('b-lcon',BA5,'Length contraction','L = [[L₀|γ]]',['L'],['L0'],[],['g'],
+  {L:{f:'dist',name:'length measured by the moving observer'},L0:{f:'dist',name:'proper length',sym:'L₀'},g:{f:'ratio',name:'Lorentz factor',sym:'γ'}},
+  [{t:'An observer moving at high speed measures the length of a space station.',v:{L0:[100,150,240],g:[1.25,1.6,2.3]},d:'L'},
+   {t:'A probe flies past a spaceship at high speed.',v:{L0:[8,12],g:[1.15,1.4]},d:'L'},
+   {t:'A spaceship travels between two stars.',v:{L0:[4.8e16,9.5e16],g:[1.6,2.5]},d:'L'}],{ta:true}),
+ {id:'b-veladd',unit:BA5,ta:true,label:'Relativistic velocity addition',show:'u′ = [[u − v|1 − uv/c²]]',kind:'veladd'},
+
+ KM('b-iqt',BB5,'Current and charge','I = [[Δq|Δt]]',['I'],['q'],[],['t'],
+  {I:{f:'Acur',name:'current'},q:{f:'Acharge',name:'charge',sym:'Δq'},t:{f:'Atime',name:'time',sym:'Δt'}},
+  [{t:'A battery drives charge round a circuit.',v:{I:[0.25,0.5,1.2],t:[60,300,1800]},d:'q'},
+   {t:'A lightning strike carries charge to the ground.',v:{q:[15,24,30],t:[1e-3,2e-3]},d:'I'},
+   {t:'A phone battery is charged.',v:{I:[1.5,2],t:[3600,5400]},d:'q'}]),
+ KM('b-vwq',BB5,'Potential difference','V = [[W|q]]',['V'],['W'],[],['q'],
+  {V:{f:'pd',name:'potential difference'},W:{f:'energy',name:'energy transferred'},q:{f:'Acharge',name:'charge'}},
+  [{t:'A battery transfers energy as charge flows round a circuit.',v:{V:[1.5,9,12],q:[50,200,1200]},d:'W'},
+   {t:'A lamp transfers energy as charge flows through it.',v:{W:[36,90,240],q:[6,15,20]},d:'V'}]),
+ KM('b-rvi',BB5,'Resistance','R = [[V|I]]',['R'],['V'],[],['I'],
+  {R:{f:'res',name:'resistance'},V:{f:'pd',name:'potential difference'},I:{f:'Acur',name:'current'}},
+  [{t:'A filament lamp is connected to a supply.',v:{V:[6,12],I:[0.25,0.5,2]},d:'R'},
+   {t:'A resistor is connected across a cell.',v:{V:[1.5,3,4.5],R:[10,15,22]},d:'I'},
+   {t:'A heating element carries a current.',v:{R:[20,25,40],I:[2,4.5,6]},d:'V'}]),
+ KM('b-rho',BB5,'Resistivity','R = [[ρL|A]]',['R'],['r','L'],[],['A'],
+  {R:{f:'res',name:'resistance'},r:{f:'Arho',name:'resistivity',sym:'ρ'},L:{f:'dist',name:'length'},A:{f:'area',name:'cross-sectional area'}},
+  [{t:'A copper rod is part of a circuit.',v:{r:[1.7e-8],L:[0.5,1.2],A:[3e-6,1.2e-5,2e-5]},d:'R',fix:['r']},
+   {t:'A carbon film resistor is made from a thin layer of carbon.',v:{r:[3.5e-5],L:[0.006,0.008],A:[1e-9,2e-9]},d:'R',fix:['r']},
+   {t:'A nichrome wire is used in a heater.',v:{r:[1.1e-6],L:[0.8,1.5,2],A:[1.5e-7,3e-7]},d:'R',fix:['r']}]),
+ KM('b-piv',BB5,'Electrical power','P = IV',['P'],['I','V'],[],[],
+  {P:{f:'power',name:'power'},I:{f:'Acur',name:'current'},V:{f:'pd',name:'potential difference'}},
+  [{t:'An electric shower runs from the mains.',v:{V:[230],P:[8500,9500,10500]},d:'I',fix:['V']},
+   {t:'A lamp in a car runs from the battery.',v:{V:[12],I:[3,4.5,5]},d:'P',fix:['V']},
+   {t:'A battery powers a small motor.',v:{V:[6,9],I:[0.4,0.8,1.5]},d:'P'}]),
+ KM('b-pi2r',BB5,'Power from current and resistance','P = I²R',['P'],[['I',2],'R'],[],[],
+  {P:{f:'power',name:'power dissipated'},I:{f:'Acur',name:'current'},R:{f:'res',name:'resistance'}},
+  [{t:'Identical resistors are connected in series to a battery.',v:{I:[0.2,0.4,0.6],R:[10,22,47]},d:'P'},
+   {t:'A cable is limited by the power it can dissipate.',v:{P:[5,12,20],R:[0.5,1.2,2]},d:'I'}]),
+ KM('b-pv2r',BB5,'Power from potential difference and resistance','P = [[V²|R]]',['P'],[['V',2]],[],['R'],
+  {P:{f:'power',name:'power'},V:{f:'pd',name:'potential difference'},R:{f:'res',name:'resistance'}},
+  [{t:'A heater is connected to the mains.',v:{V:[230],R:[20,26,40]},d:'P'},
+   {t:'A resistor is connected across a battery.',v:{V:[4.5,6,12],R:[8,15,47]},d:'P'}]),
+ {id:'b-emf',unit:BB5,label:'E.m.f. and internal resistance',show:'ε = I(R + r)',kind:'emf'},
+ {id:'b-par',unit:BB5,label:'Resistors in parallel',show:'[[1|R]] = [[1|R₁]] + [[1|R₂]]',kind:'par'},
+
+ KM('b-tf',BC1,'Period and frequency','T = [[1|f]]',['T'],['1'],[],['f'],
+  {T:{f:'period',name:'time period'},f:{f:'freq',name:'frequency'}},
+  [{t:'A pen on a vibrating arm oscillates with simple harmonic motion.',v:{f:[2.5,4,6.3]},d:'T'},
+   {t:'A mass on a spring oscillates with simple harmonic motion.',v:{T:[0.4,0.8,1.25]},d:'f'}]),
+ {id:'b-shma',unit:BC1,label:'Acceleration in simple harmonic motion',show:'a = −ω²x',kind:'shma'},
+ {id:'b-spring',unit:BC1,label:'Mass on a spring',show:'T = 2π√[[m|k]]',kind:'spring'},
+ {id:'b-pend',unit:BC1,label:'Simple pendulum',show:'T = 2π√[[l|g]]',kind:'pendB'},
+ KM('b-w',BC1,'Angular frequency','ω = [[2π|T]]',['w'],['2','π'],[],['T'],
+  {w:{f:'Aomega',name:'angular frequency',sym:'ω'},T:{f:'period',name:'time period'}},
+  [{t:'A tuning fork prong oscillates with simple harmonic motion.',v:{T:[2.27e-3,3.8e-3]},d:'w'},
+   {t:'A floating cylinder bobs up and down with simple harmonic motion.',v:{w:[4.4,5.2,6.3]},d:'T'}],{ta:true}),
+ {id:'b-shmx',unit:BC1,ta:true,label:'Displacement in simple harmonic motion',show:'x = x₀ sin ωt',kind:'shmxB'},
+ {id:'b-vshm',unit:BC1,ta:true,label:'Speed at a displacement',show:'v = ±ω√(x₀² − x²)',kind:'vshm'},
+ KM('b-et',BC1,'Total energy in simple harmonic motion','E<sub>T</sub> = ½mω²x₀²',['E'],['½','m',['w',2],['x',2]],[],[],
+  {E:{f:'energy',name:'total energy',sym:'E<sub>T</sub>'},m:{f:'mass',name:'mass'},w:{f:'Aomega',name:'angular frequency',sym:'ω'},x:{f:'Asmall',name:'amplitude',sym:'x₀'}},
+  [{t:'A block on a spring oscillates with simple harmonic motion.',v:{m:[0.25,0.4,0.8],w:[6,8.5,12],x:[0.03,0.05,0.08]},d:'E'},
+   {t:'A floating cylinder bobs up and down with simple harmonic motion.',v:{m:[0.6,1.2],w:[4.4,5.2],x:[0.02,0.04]},d:'E'}],{ta:true}),
+
+ KM('b-wave',BC2,'The wave equation','v = fλ',['v'],['f','l'],[],[],
+  {v:{f:'Avel',name:'wave speed',noconv:true},f:{f:'freq',name:'frequency'},l:{f:'wl',name:'wavelength',sym:'λ'}},
+  [{t:'A sound wave travels through air.',v:{v:[340],f:[210,850,1700]},d:'l'},
+   {t:'Water waves travel across a lake.',v:{f:[0.5,0.8,1.2],l:[2.4,4,8]},d:'v'},
+   {t:'A wireless router gives out microwaves.',v:{v:[3e8],l:[0.06,0.125]},d:'f',fix:['v']},
+   {t:'A wave travels along a rope.',v:{f:[2,4,6],l:[0.5,0.8,1.5]},d:'v'}]),
+
+ {id:'b-snell',unit:BC3,label:'Snell’s law with refractive indices',show:'[[n₁|n₂]] = [[sin θ₂|sin θ₁]]',kind:'snell2'},
+ {id:'b-snellv',unit:BC3,label:'Snell’s law with wave speeds',show:'[[sin θ₁|sin θ₂]] = [[v₁|v₂]]',kind:'snellv'},
+ KM('b-slit',BC3,'Double-slit interference','s = [[λD|d]]',['s'],['l','D'],[],['d'],
+  {s:{f:'Asmall',name:'fringe spacing'},l:{f:'wl',name:'wavelength',sym:'λ'},D:{f:'dist',name:'distance from the slits to the screen'},d:{f:'Asmall',name:'slit separation'}},
+  [{t:'Red laser light passes through two narrow slits onto a screen.',v:{l:[6.33e-7,6.5e-7],D:[1.5,2,2.5],d:[2.5e-4,4e-4,5e-4]},d:'s'},
+   {t:'Blue light passes through a double slit onto a screen.',v:{l:[4.5e-7,4.7e-7],D:[1.2,1.8],d:[2e-4,3e-4]},d:'s'},
+   {t:'Microwaves pass through two gaps in a metal sheet.',v:{l:[0.028,0.03],D:[0.8,1],d:[0.06,0.08]},d:'s'}]),
+ {id:'b-grating',unit:BC3,ta:true,label:'Diffraction grating',show:'nλ = d sin θ',kind:'grating'},
+ KM('b-single',BC3,'Single-slit diffraction','θ = [[λ|b]]',['t'],['l'],[],['b'],
+  {t:{f:'Arad',name:'angle of the first minimum',sym:'θ'},l:{f:'wl',name:'wavelength',sym:'λ'},b:{f:'Asmall',name:'slit width'}},
+  [{t:'Laser light passes through a single narrow slit.',v:{l:[6.33e-7,5.32e-7],b:[5e-5,8e-5,1.2e-4]},d:'t'},
+   {t:'Light from a sodium lamp passes through a narrow slit.',v:{l:[5.89e-7],b:[1e-4,2e-4,2.5e-4]},d:'t'}],{ta:true}),
+
+ KM('b-dopl',BC5,'Doppler shift of light','[[Δλ|λ]] = [[v|c]]',['dl'],['v'],['l'],['c'],
+  {dl:{f:'wl',name:'change in wavelength',sym:'Δλ'},l:{f:'wl',name:'wavelength from a source at rest',sym:'λ'},v:{f:'Afspeed',name:'speed of the source'},c:TK.c},
+  [{t:'A hydrogen line in the light from a galaxy is shifted.',v:{l:[6.561e-7,4.861e-7],v:[1.2e6,2.7e6,4.4e6],c:[3e8]},d:'dl',units:{l:['nm',1e-9],dl:['nm',1e-9]}},
+   {t:'A spectral line from the edge of the Sun is shifted as the Sun rotates.',v:{l:[6.563e-7],v:[1900,2000],c:[3e8]},d:'dl',units:{l:['nm',1e-9],dl:['nm',1e-9]}},
+   {t:'A spectral line in the light from a star is shifted.',v:{l:[1.15e-7,5.9e-7],dl:[4.2e-11,1.04e-9],c:[3e8]},d:'v',units:{l:['nm',1e-9],dl:['nm',1e-9]}}]),
+ {id:'b-dsound',unit:BC5,ta:true,label:'Doppler effect for sound (moving source)',show:'f′ = f[[v|v ± u<sub>s</sub>]]',kind:'dsound'},
+
+ KM('b-ehf',BE1,'Photon energy','E = hf',['E'],['h','f'],[],[],
+  {E:{f:'Aev',name:'energy of the photon'},h:TK.h,f:{f:'freq',name:'frequency'}},
+  [{t:'A nucleus gives out a gamma-ray photon.',v:{h:[6.63e-34],E:[1.5e-13,2.2e-13]},d:'f'},
+   {t:'A hydrogen atom gives out a photon of blue light.',v:{h:[6.63e-34],f:[6.17e14,6.91e14]},d:'E'}]),
+ KM('b-ehcl',BE1,'Photon energy from the wavelength','E = [[hc|λ]]',['E'],['h','c'],[],['l'],
+  {E:{f:'Aev',name:'energy of the photon'},h:TK.h,c:TK.c,l:{f:'wl',name:'wavelength',sym:'λ'}},
+  [{t:'An atom drops between two energy levels and gives out a photon.',v:{h:[6.63e-34],c:[3e8],E:[1.89*1.6e-19,2.55*1.6e-19,3.4*1.6e-19]},d:'l',units:{E:['eV',1.6e-19]}},
+   {t:'A lamp gives out light with a peak wavelength in the visible.',v:{h:[6.63e-34],c:[3e8],l:[5.6e-7,4.86e-7]},d:'E'},
+   {t:'A mercury lamp gives out ultraviolet photons.',v:{h:[6.63e-34],c:[3e8],l:[2.54e-7,1.85e-7]},d:'E'}]),
+ KM('b-rnuc',BE1,'Nuclear radius','R = R₀A<sup>1/3</sup>',['R'],['R0',['A',1/3]],[],[],
+  {R:{f:'dist',name:'nuclear radius'},R0:{f:'dist',name:'Fermi radius',sym:'R₀',take:true},A:{f:'none',int:true,name:'nucleon number'}},
+  [{t:'Electron diffraction is used to find the size of a nucleus.',v:{R0:[1.2e-15],A:[30,56,232,238]},d:'R'}],{ta:true}),
+
+ {id:'b-photo',unit:BE2,ta:true,label:'Photoelectric equation',show:'E<sub>max</sub> = hf − Φ',kind:'photoB'},
+ KM('b-debroglie',BE2,'de Broglie wavelength','λ = [[h|p]]',['l'],['h'],[],['p'],
+  {l:{f:'Awlp',name:'de Broglie wavelength',sym:'λ'},h:TK.h,p:{f:'Amom',name:'momentum'}},
+  [{t:'Electrons in a beam are diffracted by a crystal.',v:{h:[6.63e-34],p:[2.5e-24,5.6e-24,1.2e-23]},d:'l'},
+   {t:'Neutrons from a reactor are diffracted by a crystal.',v:{h:[6.63e-34],p:[3.3e-24,4.2e-24]},d:'l'},
+   {t:'An electron is scattered by a carbon-12 nucleus.',v:{h:[6.63e-34],l:[3e-15,5e-15]},d:'p'}],{ta:true}),
+
+ KM('b-emc2',BE3,'Mass defect and energy','ΔE = Δmc²',['E'],['m',['c',2]],[],[],
+  {E:{f:'Amev',name:'energy released',sym:'ΔE'},m:{f:'Au',name:'mass defect',sym:'Δm'},c:TK.c},
+  [{t:'A radium nucleus decays by alpha emission.',v:{c:[3e8],m:[0.00521*UU,0.0053*UU]},d:'E'},
+   {t:'Deuterium and tritium fuse to make helium-4 and a neutron.',v:{c:[3e8],m:[0.0189*UU]},d:'E'},
+   {t:'A bismuth-204 nucleus decays by beta-plus emission.',v:{c:[3e8],m:[0.0028*UU,0.0042*UU]},d:'E'}]),
+ {id:'b-halves',unit:BE3,label:'Half-lives',show:'N = N₀(½)<sup>n</sup>, n = [[t|T<sub>½</sub>]]',kind:'halves'},
+ KM('b-act',BE3,'Activity','A = λN',['A'],['l','N'],[],[],
+  {A:{f:'Aact',name:'activity'},l:{f:'Adc',name:'decay constant',sym:'λ'},N:{f:'Anum',name:'number of undecayed nuclei'}},
+  [{t:'A sample of xenon-133 is used in a hospital.',v:{l:[1.52e-6],N:[2e12,5e12,1e13]},d:'A',fix:['l']},
+   {t:'A sample of tritium glows in a watch.',v:{l:[1.79e-9],A:[3e8,7.4e8]},d:'N',fix:['l']}],{ta:true}),
+ KM('b-thalf',BE3,'Half-life and decay constant','T<sub>½</sub> = [[ln 2|λ]]',['T'],['ln 2'],[],['l'],
+  {T:{f:'Ahl',name:'half-life',sym:'T<sub>½</sub>'},l:{f:'Adc',name:'decay constant',sym:'λ'}},
+  [{t:'A sample of strontium-90 decays.',v:{T:[28.8*3.15e7]},d:'l',units:{T:['years',3.15e7]}},
+   {t:'A sample of xenon-133 decays.',v:{T:[5.3*86400]},d:'l',units:{T:['days',86400]}},
+   {t:'A sample of protactinium-234 decays.',v:{l:[9.9e-3,0.01]},d:'T'}],{ta:true}),
+ {id:'b-decay',unit:BE3,ta:true,label:'Radioactive decay',show:'N = N₀e<sup>−λt</sup>',kind:'decay'},
+
+ KM('b-stefan',BE5,'Stefan–Boltzmann law','L = σAT⁴',['L'],['s','A',['T',4]],[],[],
+  {L:{f:'Alum',name:'luminosity'},s:TK.s,A:{f:'area',name:'surface area'},T:{f:'temp',name:'surface temperature',noconv:true}},
+  [{t:'A main-sequence star radiates as a black body.',v:{s:[5.67e-8],A:[6.1e18,4.2e19],T:[5800,9600,11000]},d:'L'},
+   {t:'A red giant radiates as a black body.',v:{s:[5.67e-8],L:[3.8e28,1.2e29],T:[3800,4200]},d:'A'}]),
+ KM('b-wien',BE5,'Wien’s displacement law','λ<sub>max</sub>T = b',['l','T'],['b'],[],[],
+  {l:{f:'wl',name:'peak wavelength',sym:'λ<sub>max</sub>'},T:{f:'temp',name:'surface temperature',noconv:true},b:TB.b},
+  [{t:'A star radiates as a black body.',v:{b:[2.9e-3],T:[3500,6000,11000]},d:'l'},
+   {t:'A lamp filament radiates as a black body.',v:{b:[2.9e-3],l:[1e-6,1.2e-6]},d:'T'}]),
+ KM('b-bright',BE5,'Apparent brightness','b = [[L|4πd²]]',['b'],['L'],[],['4','π',['d',2]],
+  {b:{f:'Aint',name:'apparent brightness'},L:{f:'Alum',name:'luminosity'},d:{f:'dist',name:'distance'}},
+  [{t:'Light from the Sun reaches the Earth.',v:{L:[3.8e26],d:[1.5e11]},d:'b',fix:['L']},
+   {t:'Light from a distant star reaches the Earth.',v:{L:[4e26,2.4e27,9e28],d:[1.5e17,4e17,2e18]},d:'b'},
+   {t:'Light from Vega reaches the Earth.',v:{L:[2e28],b:[2.4e-8,2.5e-8]},d:'d',fix:['L']}]),
+ KM('b-parsec',BE5,'Parallax','d = [[1|p]]',['d'],['1'],[],['p'],
+  {d:{f:'Apc',name:'distance to the star'},p:{f:'Aarc',name:'parallax angle'}},
+  [{t:'The parallax angle of a nearby star is measured.',v:{p:[0.131,0.379,0.74]},d:'d'},
+   {t:'A star is close enough for its parallax to be measured.',v:{d:[2.6,7.6,12.5]},d:'p'}])
+];
+const EQS=LV==='ial'?EQS_IAL:LV==='ib'?EQS_IB:EQS_IGCSE;
 EQS.forEach(e=>{if(e.kind==='m'){e.L=e.L||[];e.LD=e.LD||[];e.R=e.R||[];e.RD=e.RD||[];}});
 
 /* ---- monomial equations: solve for any one variable, and write its working ---- */
@@ -974,12 +1588,14 @@ function mSolve(e,vals,u){
   return Math.pow(rest/coef,1/f.p);
 }
 const symOf=(e,k)=>(e.vars[k]&&e.vars[k].sym)||k;
+// a power as written: ², ³, ⁴, or a superscript (A<sup>1/3</sup>)
+const pw=p=>p===1?'':p===2?'²':p===3?'³':p===4?'⁴':'<sup>'+(Math.abs(p-1/3)<1e-9?'1/3':p)+'</sup>';
 // one side as written, with numbers in place of the known symbols
 function mSide(e,num,den,g,u){
   const part=list=>list.map(fac).map(f=>{
     if(f.c)return f.c;
     const s=f.k===u?symOf(e,f.k):(g[f.k]<0?'('+fmt(g[f.k])+')':fmt(g[f.k]));
-    return f.p===2?s+'²':s;
+    return s+pw(f.p);
   });
   // numbers first, then the unknown with no × in front of it (2.5v², not 2.5 × v²)
   const fmtList=list=>{const p=part(list),k=list.map(fac).findIndex(f=>f.k===u);
@@ -1000,9 +1616,9 @@ function mWork(e,g,u){
   const si=has(e.L)||has(e.RD)?0:1,f=has(sides[si][0])||has(sides[si][1]);
   const S=sides[si][0].concat(sides[si][1]),O=sides[1-si][0].concat(sides[1-si][1]);
   const coef=mProd(S,g,u),rest=mProd(O,g);
-  const us=symOf(e,u)+(f.p===2?'²':'');
+  const us=symOf(e,u)+pw(f.p);
   const anyDen=e.LD.length||e.RD.length;
-  const oNum=O.map(fac).map(x=>x.c?x.c:(x.p===2?fmt(g[x.k])+'²':fmt(g[x.k])));
+  const oNum=O.map(fac).map(x=>x.c?x.c:(x.p===1?fmt(g[x.k]):(g[x.k]<0?'('+fmt(g[x.k])+')':fmt(g[x.k]))+pw(x.p)));
   const oExpr=oNum.join(' × ');
   const uLeft=si===0||coef===1;
   const cu=(coef===1?'':fmt(coef)+(/ /.test(us)?' × ':''))+us;
@@ -1014,7 +1630,8 @@ function mWork(e,g,u){
   if(oNum.length>1&&!(coef===1&&f.p===1)){line=eq(cu,fmt(rest));if(line!==lines[lines.length-1])lines.push(line);}
   if(coef!==1)lines.push(us+' = [['+fmt(rest)+'|'+fmt(coef)+']]');
   const val=rest/coef;
-  if(f.p===2){lines.push(us+' = '+fmt(val));lines.push(symOf(e,u)+' = √'+fmt(val));}
+  if(f.p!==1){lines.push(us+' = '+fmt(val));
+    lines.push(symOf(e,u)+' = '+(Math.abs(f.p-1/3)<1e-9?fmt(val)+'³':({2:'√',3:'∛',4:'∜'}[f.p]||'')+fmt(val)));}
   return {ans:Math.pow(val,1/f.p),lines:lines};
 }
 // values: pick from the context's lists (or awkward 3 s.f. values in range for the s.f. option), work out d
@@ -1104,6 +1721,402 @@ SP.critical={vars:{c:{f:'angle',name:'critical angle'},n:{f:'ratio',name:'refrac
   work(g,u){const L=['sin c = [[1|n]]'];
     if(u==='c'){L.push('sin c = [[1|'+fmt(g.n)+']]','sin c = '+r4(1/g.n),'c = sin⁻¹ '+r4(1/g.n));return {ans:asinD(1/g.n),lines:L,dp:1};}
     const s=r4(sinD(g.c));L.push('sin '+fmt(g.c)+'° = [[1|n]]',s+' = [[1|n]]',s+'n = 1','n = [[1|'+s+']]');return {ans:1/sinD(g.c),lines:L};}};
+
+/* ---- IAL and IB: the equations that are not one product over another ---- */
+const nP=x=>x<0?'('+fmt(x)+')':fmt(x), pm=x=>x<0?' − '+fmt(-x):' + '+fmt(x), cosD=x=>Math.cos(x*Math.PI/180), tanD=x=>Math.tan(x*Math.PI/180);
+const acosD=x=>Math.acos(x)*180/Math.PI, atanD=x=>Math.atan(x)*180/Math.PI;
+// v = u + at
+SP.vuat={vars:{v:{f:'Aspeed',name:'final velocity'},u:{f:'Aspeed',name:'initial velocity'},a:{f:'Aacc',name:'acceleration'},t:{f:'Atime',name:'time taken'}},
+  subject:'v',
+  ctx:[{t:'A rocket accelerates upwards from rest at launch.',u:[0],a:[12,15,18,25],tt:[20,40,60,150]},
+       {t:'A train speeds up along a straight track.',u:[5,8,12],a:[0.4,0.5,0.8],tt:[20,30,45]},
+       {t:'A car brakes on a straight road.',u:[20,25,30],a:[-4,-5,-6.5],tt:[2,2.5,3]},
+       {t:'A delivery drone climbs vertically, speeding up.',u:[2,3,4],a:[1.5,2.5,3.5],tt:[2,3,4]}],
+  vals(c,rnd){for(let i=0;i<100;i++){const u=calcPick(rnd,c.u),a=calcPick(rnd,c.a),t=calcPick(rnd,c.tt),v=u+a*t;if(v>0)return {u,a,t,v};}return {u:20,a:-4,t:2,v:12};},
+  given(k,c,g){return !(k==='u'&&g.u===0);},
+  phrase(k,g){if(k==='a'&&g.a<0)return 'the deceleration is '+vu(-g.a,'m s⁻²');return null;},
+  askName(u,g){return u==='a'&&g.a<0?'deceleration':null;},
+  work(g,u){const n=fmt,L=['v = u + at'],at=g.a*g.t;
+    if(u==='v'){L.push('v = '+n(g.u)+' + '+nP(g.a)+' × '+n(g.t),'v = '+n(g.u)+pm(at));return {ans:g.u+at,lines:L};}
+    if(u==='u'){L.push(n(g.v)+' = u + '+nP(g.a)+' × '+n(g.t),n(g.v)+' = u'+pm(at),'u = '+n(g.v)+pm(-at));return {ans:g.v-at,lines:L};}
+    if(u==='t'){L.push(n(g.v)+' = '+n(g.u)+' + '+nP(g.a)+'t',n(g.v-g.u)+' = '+nP(g.a)+'t','t = [['+n(g.v-g.u)+'|'+n(g.a)+']]');return {ans:(g.v-g.u)/g.a,lines:L};}
+    L.push(n(g.v)+' = '+n(g.u)+' + a × '+n(g.t),n(g.v-g.u)+' = '+n(g.t)+'a','a = [['+n(g.v-g.u)+'|'+n(g.t)+']]');
+    const a=(g.v-g.u)/g.t;if(a<0){L.push('a = '+n(a)+' m s⁻²');return {ans:-a,lines:L,sym:'deceleration'};}return {ans:a,lines:L};}};
+// s = (u + v)t/2
+SP.suvt={vars:{s:{f:'dist',name:'displacement'},u:{f:'Aspeed',name:'initial velocity'},v:{f:'Aspeed',name:'final velocity'},t:{f:'Atime',name:'time taken'}},
+  subject:'s',
+  ctx:[{t:'A car slows down uniformly on a straight road.',u:[15,20,25],v:[5,8,10],tt:[4,5,6]},
+       {t:'A sprinter speeds up uniformly from rest at the start of a race.',u:[0],v:[8,9,10],tt:[2.5,3,4]},
+       {t:'A lift slows uniformly to a stop at the top floor.',u:[2,2.5,3],v:[0],tt:[1.5,2,2.5]},
+       {t:'A Mars lander slows uniformly as it descends towards the surface.',u:[80,100,120],v:[2,4,5],tt:[15,20,25]}],
+  unknownsFor(c){return c.u[0]===0?['s','t','v']:c.v[0]===0?['s','t','u']:['s','t','u','v'];},
+  vals(c,rnd){const u=calcPick(rnd,c.u),v=calcPick(rnd,c.v),t=calcPick(rnd,c.tt);return {u,v,t,s:(u+v)*t/2};},
+  given(k,c,g){return !(k==='u'&&g.u===0)&&!(k==='v'&&g.v===0);},
+  work(g,u){const n=fmt,L=['s = [[(u + v)t|2]]'];
+    if(u==='s'){L.push('s = [[('+n(g.u)+' + '+n(g.v)+') × '+n(g.t)+'|2]]');return {ans:(g.u+g.v)*g.t/2,lines:L};}
+    if(u==='t'){L.push(n(g.s)+' = [[('+n(g.u)+' + '+n(g.v)+') × t|2]]',n(2*g.s)+' = '+n(g.u+g.v)+'t','t = [['+n(2*g.s)+'|'+n(g.u+g.v)+']]');return {ans:2*g.s/(g.u+g.v),lines:L};}
+    const k=u==='u'?'v':'u',sy=u;
+    L.push(n(g.s)+' = [[('+(u==='u'?'u + '+n(g.v):n(g.u)+' + v')+') × '+n(g.t)+'|2]]',n(2*g.s)+' = '+n(g.t)+'('+(u==='u'?'u + '+n(g.v):n(g.u)+' + v')+')',
+      (u==='u'?'u + '+n(g.v):n(g.u)+' + v')+' = [['+n(2*g.s)+'|'+n(g.t)+']]',sy+' = '+n(2*g.s/g.t)+' − '+n(g[k]));
+    return {ans:2*g.s/g.t-g[k],lines:L};}};
+// s = ut + ½at²
+SP.sutat={vars:{s:{f:'dist',name:'displacement'},u:{f:'Aspeed',name:'initial velocity'},a:{f:'Aacc',name:'acceleration'},t:{f:'Atime',name:'time taken'}},
+  subject:'s',
+  ctx:[{t:'A stone is dropped from rest down a well. Take g = 9.81 m s⁻².',type:'drop',tt:[1.2,1.5,2,2.5,3]},
+       {t:'A car accelerates uniformly along a straight road.',u:[5,8,10],a:[1.5,2,2.5],tt:[4,5,6]},
+       {t:'A sprinter accelerates uniformly from rest at the start of a race.',u:[0],a:[3,3.5,4],tt:[2,2.5,3]},
+       {t:'A Mars rover speeds up uniformly from rest across flat ground.',u:[0],a:[0.05,0.08,0.1],tt:[10,15,20]}],
+  unknownsFor(c){return c.type==='drop'?['s','t']:c.u[0]===0?['s','t','a']:['s','a','u'];},
+  vals(c,rnd){const u=c.type==='drop'?0:calcPick(rnd,c.u),a=c.type==='drop'?9.81:calcPick(rnd,c.a),t=calcPick(rnd,c.tt);return {u,a,t,s:u*t+0.5*a*t*t};},
+  given(k,c,g){return !(k==='u'&&g.u===0)&&!(c.type==='drop'&&k==='a');},
+  work(g,u){const n=fmt,L=['s = ut + ½at²'],ut=g.u*g.t,h=0.5*g.t*g.t;
+    if(u==='s'){L.push('s = '+n(g.u)+' × '+n(g.t)+' + ½ × '+n(g.a)+' × '+n(g.t)+'²','s = '+n(ut)+' + '+n(h*g.a));return {ans:ut+h*g.a,lines:L};}
+    if(u==='a'){L.push(n(g.s)+' = '+n(g.u)+' × '+n(g.t)+' + ½ × a × '+n(g.t)+'²',n(g.s)+' = '+n(ut)+' + '+n(h)+'a',n(h)+'a = '+n(g.s-ut),'a = [['+n(g.s-ut)+'|'+n(h)+']]');return {ans:(g.s-ut)/h,lines:L};}
+    if(u==='u'){L.push(n(g.s)+' = u × '+n(g.t)+' + ½ × '+n(g.a)+' × '+n(g.t)+'²',n(g.s)+' = '+n(g.t)+'u + '+n(h*g.a),n(g.t)+'u = '+n(g.s-h*g.a),'u = [['+n(g.s-h*g.a)+'|'+n(g.t)+']]');return {ans:(g.s-h*g.a)/g.t,lines:L};}
+    L.push(n(g.s)+' = 0 × t + ½ × '+n(g.a)+' × t²',n(g.s)+' = '+n(0.5*g.a)+'t²','t² = [['+n(g.s)+'|'+n(0.5*g.a)+']]','t² = '+n(g.s/(0.5*g.a)),'t = √'+n(g.s/(0.5*g.a)));
+    return {ans:Math.sqrt(g.s/(0.5*g.a)),lines:L};}};
+// v² = u² + 2as
+SP.vuas={vars:{v:{f:'Aspeed',name:'final velocity'},u:{f:'Aspeed',name:'initial velocity'},a:{f:'Aacc',name:'acceleration'},s:{f:'dist',name:'displacement'}},
+  subject:'v',
+  ctx:[{t:'A coin falls from rest off a table. Take g = 9.81 m s⁻².',type:'drop'},
+       {t:'A ball is thrown vertically upwards. At its highest point it is momentarily at rest. Take g = 9.81 m s⁻².',type:'up'},
+       {t:'A car brakes to a stop on a straight road.',type:'stop'},
+       {t:'A cyclist speeds up uniformly along a straight road.',type:'go'}],
+  unknownsFor(c){return c.type==='drop'?['v','s']:c.type==='up'?['u','s']:c.type==='stop'?['a','s','u']:['v','s','a','u'];},
+  vals(c,rnd){
+    if(c.type==='drop'){const s=calcPick(rnd,[0.72,0.85,0.95,1.25]);return {u:0,a:9.81,s,v:Math.sqrt(2*9.81*s)};}
+    if(c.type==='up'){const u=calcPick(rnd,[8,12,15,20]);return {u,v:0,a:-9.81,s:u*u/(2*9.81)};}
+    if(c.type==='stop'){const u=calcPick(rnd,[12,15,20,25,30]),a=-calcPick(rnd,[3,4,5,6.5]);return {u,v:0,a,s:u*u/(-2*a)};}
+    const u=calcPick(rnd,[2,3,4,5]),v=calcPick(rnd,[6,8,10]),a=calcPick(rnd,[0.5,0.8,1.2]);return {u,v,a,s:(v*v-u*u)/(2*a)};},
+  given(k,c){return !(c.type==='drop'&&(k==='u'||k==='a'))&&!(c.type==='up'&&(k==='v'||k==='a'))&&!(c.type==='stop'&&k==='v');},
+  phrase(k,g){if(k==='a'&&g.a<0)return 'the deceleration is '+vu(-g.a,'m s⁻²');return null;},
+  askName(u,g){return u==='a'&&g.a<0?'deceleration':u==='s'&&g.v===0&&g.a===-9.81?'maximum height':null;},
+  work(g,u){const n=fmt,sq=x=>x<0?'('+n(x)+')²':n(x)+'²',A=nP(g.a),L=['v² = u² + 2as'],k2=2*g.a*g.s;
+    if(u==='v'){L.push('v² = '+sq(g.u)+' + 2 × '+A+' × '+n(g.s),'v² = '+n(g.u*g.u)+pm(k2),'v = √'+n(g.u*g.u+k2));return {ans:Math.sqrt(g.u*g.u+k2),lines:L};}
+    if(u==='u'){const r=g.v*g.v-k2;L.push(sq(g.v)+' = u² + 2 × '+A+' × '+n(g.s),n(g.v*g.v)+' = u²'+pm(k2),'u² = '+n(g.v*g.v)+pm(-k2),'u = √'+n(r));return {ans:Math.sqrt(r),lines:L};}
+    if(u==='s'){const k=2*g.a,r=g.v*g.v-g.u*g.u;L.push(sq(g.v)+' = '+sq(g.u)+' + 2 × '+A+' × s',n(g.v*g.v)+' = '+n(g.u*g.u)+pm(k)+'s',n(k)+'s = '+n(r),'s = [['+n(r)+'|'+n(k)+']]');return {ans:r/k,lines:L};}
+    const k=2*g.s,r=g.v*g.v-g.u*g.u;L.push(sq(g.v)+' = '+sq(g.u)+' + 2 × a × '+n(g.s),n(g.v*g.v)+' = '+n(g.u*g.u)+' + '+n(k)+'a',n(k)+'a = '+n(r),'a = [['+n(r)+'|'+n(k)+']]');
+    const a=r/k;if(a<0){L.push('a = '+n(a)+' m s⁻²');return {ans:-a,lines:L,sym:'deceleration'};}return {ans:a,lines:L};}};
+// components: X = F cos θ (next to the angle) or F sin θ
+function mkRes(fam,S,what,ctx){return {vars:{F:{f:fam,name:what},th:{f:'angle',name:'angle to the horizontal',sym:'θ'},X:{f:fam,name:'component'}},
+  subject:'X',ctx:ctx,unknownsFor(){return ['X','F','th'];},
+  symFor(k,g){return k==='X'?S+'<sub>'+(g._h?'H':'V')+'</sub>':k==='F'?S:null;},
+  vals(c,rnd){const F=calcPick(rnd,c.F),th=calcPick(rnd,c.th),side=calcPick(rnd,c.sides||['H','V']);
+    const nm=(c.names||{})[side]||(side==='H'?'horizontal':'vertical')+' component of the '+what;
+    return {F,th,X:F*(side==='H'?cosD(th):sinD(th)),_h:side==='H'?1:0,_n:nm,_a:c.ang||'angle to the horizontal',_w:c.what||what};},
+  phrase(k,g){if(k==='X')return 'the '+g._n+' is '+vu(g.X,FAM[fam].u);if(k==='th')return 'the '+g._a+' is '+vu(g.th,'°');if(k==='F')return 'the '+g._w+' is '+vu(g.F,FAM[fam].u);return null;},
+  askName(u,g){return u==='X'?g._n:u==='th'?g._a:u==='F'?g._w:null;},
+  work(g,u){const n=fmt,cs=g._h?'cos':'sin',fn=g._h?cosD:sinD,inv=g._h?acosD:asinD,XS=S+'<sub>'+(g._h?'H':'V')+'</sub>',L=[XS+' = '+S+' '+cs+' θ'];
+    if(u==='X'){L.push(XS+' = '+n(g.F)+' × '+cs+' '+n(g.th)+'°');return {ans:g.F*fn(g.th),lines:L,sym:XS};}
+    if(u==='F'){L.push(n(g.X)+' = '+S+' × '+cs+' '+n(g.th)+'°',S+' = [['+n(g.X)+'|'+cs+' '+n(g.th)+'°]]',S+' = [['+n(g.X)+'|'+r4(fn(g.th))+']]');return {ans:g.X/fn(g.th),lines:L,sym:S};}
+    L.push(n(g.X)+' = '+n(g.F)+' × '+cs+' θ',cs+' θ = [['+n(g.X)+'|'+n(g.F)+']]',cs+' θ = '+r4(g.X/g.F),'θ = '+cs+'⁻¹ '+r4(g.X/g.F));return {ans:inv(g.X/g.F),lines:L,dp:1};}};}
+SP.resF=mkRes('force','F','force',[
+  {t:'A horse tows a canal boat with a rope at an angle to the canal.',F:[300,450,600],th:[10,12,15,20],sides:['H'],names:{H:'component of the tension along the canal'},ang:'angle between the rope and the canal',what:'tension in the rope'},
+  {t:'Freya pulls a suitcase by its handle, at an angle above the horizontal.',F:[30,40,55],th:[25,30,35,40],what:'pull on the handle'},
+  {t:'A kite string pulls on Hiroshi’s hand at an angle above the horizontal.',F:[12,18,25],th:[35,40,50,55],what:'tension in the string'},
+  {t:'A cable pulls a zip-line trolley at an angle above the horizontal.',F:[420,560,740],th:[8,12,15],what:'tension in the cable'}]);
+SP.resv=mkRes('Avel','v','velocity',[
+  {t:'Arjun kicks a ball at an angle above the horizontal.',F:[12,16,20,25],th:[30,35,40,50]},
+  {t:'A cork shoots out of a bottle at an angle above the horizontal.',F:[18,22,26],th:[45,55,60,65]},
+  {t:'A rocket climbs at an angle above the horizontal.',F:[150,220,300],th:[60,70,75]},
+  {t:'A long jumper takes off at an angle above the horizontal.',F:[8.5,9.2,9.8],th:[18,20,22]}]);
+// two velocities at right angles: v = √(vH² + vV²), tan θ = vV/vH
+SP.pyth={vars:{H:{f:'Avel',name:'horizontal component of the velocity',sym:'v<sub>H</sub>'},V:{f:'Avel',name:'vertical component of the velocity',sym:'v<sub>V</sub>'},
+    R:{f:'Avel',name:'velocity',sym:'v'},th:{f:'angle',name:'angle of the velocity below the horizontal',sym:'θ'}},
+  subject:'R',
+  ctx:[{t:'An athlete lands after a long jump.',H:[7,8,9],V:[3,3.5,4.2]},
+       {t:'A ball rolls off a table and hits the floor.',H:[1.5,2,2.5],V:[3.5,4,4.4]},
+       {t:'A coin slides off a table and hits the floor.',H:[0.8,1.2,1.6],V:[3.8,4.1,4.3]},
+       {t:'A package is dropped from a moving drone and hits the ground.',H:[5,6,8],V:[9,12,14]}],
+  unknownsFor(){return ['R','th','H'];},
+  skip(k,u){return k==='th'||(u==='th'&&k==='R');},
+  vals(c,rnd){const H=calcPick(rnd,c.H),V=calcPick(rnd,c.V);return {H,V,R:Math.hypot(H,V),th:atanD(V/H)};},
+  askName(u){return u==='R'?'size of the velocity':null;},
+  work(g,u){const n=fmt;
+    if(u==='R')return {ans:Math.hypot(g.H,g.V),lines:['v = √(v<sub>H</sub>² + v<sub>V</sub>²)','v = √('+n(g.H)+'² + '+n(g.V)+'²)','v = √'+n(g.H*g.H+g.V*g.V)]};
+    if(u==='th')return {ans:atanD(g.V/g.H),dp:1,lines:['tan θ = [[v<sub>V</sub>|v<sub>H</sub>]]','tan θ = [['+n(g.V)+'|'+n(g.H)+']]','tan θ = '+r4(g.V/g.H),'θ = tan⁻¹ '+r4(g.V/g.H)]};
+    const r=g.R*g.R-g.V*g.V;return {ans:Math.sqrt(r),lines:['v² = v<sub>H</sub>² + v<sub>V</sub>²',n(g.R)+'² = v<sub>H</sub>² + '+n(g.V)+'²','v<sub>H</sub>² = '+n(g.R*g.R)+' − '+n(g.V*g.V),'v<sub>H</sub> = √'+n(r)]};}};
+// ΔW = FΔs cos θ
+SP.workcos={vars:{W:{f:'energy',name:'work done',sym:'ΔW'},F:{f:'force',name:'force'},s:{f:'dist',name:'distance moved',sym:'Δs'},th:{f:'angle',name:'angle between the force and the direction of motion',sym:'θ'}},
+  subject:'W',
+  ctx:[{t:'A horse tows a canal boat with a rope at an angle to the canal.',F:[300,450,600],s:[200,500,800],th:[10,12,15]},
+       {t:'Mei pulls a suitcase along a level path by its handle.',F:[30,40,55],s:[50,120,250],th:[25,30,35,40]},
+       {t:'A tow truck pulls a car along a level road with a cable at an angle.',F:[1200,1800,2500],s:[80,150,300],th:[15,20,25]}],
+  unknownsFor(){return ['W','F','s'];},
+  vals(c,rnd){const F=calcPick(rnd,c.F),s=calcPick(rnd,c.s),th=calcPick(rnd,c.th);return {F,s,th,W:F*s*cosD(th)};},
+  work(g,u){const n=fmt,c=r4(cosD(g.th)),L=['ΔW = FΔs cos θ'];
+    if(u==='W'){L.push('ΔW = '+n(g.F)+' × '+n(g.s)+' × cos '+n(g.th)+'°','ΔW = '+n(g.F)+' × '+n(g.s)+' × '+c);return {ans:g.F*g.s*cosD(g.th),lines:L};}
+    if(u==='F'){L.push(n(g.W)+' = F × '+n(g.s)+' × cos '+n(g.th)+'°',n(g.W)+' = '+n(g.s*cosD(g.th))+'F','F = [['+n(g.W)+'|'+n(g.s*cosD(g.th))+']]');return {ans:g.W/(g.s*cosD(g.th)),lines:L};}
+    L.push(n(g.W)+' = '+n(g.F)+' × Δs × cos '+n(g.th)+'°',n(g.W)+' = '+n(g.F*cosD(g.th))+'Δs','Δs = [['+n(g.W)+'|'+n(g.F*cosD(g.th))+']]');return {ans:g.W/(g.F*cosD(g.th)),lines:L};}};
+// v = √(T/μ)
+SP.vstring={vars:{v:{f:'Avel',name:'speed of the waves on the string'},T:{f:'force',name:'tension'},m:{f:'Amul',name:'mass per unit length',sym:'μ'}},
+  subject:'v',
+  ctx:[{t:'A guitar string is tuned by changing its tension.',T:[60,80,120],m:[5e-4,1.2e-3,3e-3]},
+       {t:'A string runs over a pulley with a mass hanging from its end.',T:[4.9,9.8,19.6],m:[1e-3,2e-3,4e-3]},
+       {t:'A violin string vibrates when it is bowed.',T:[40,55,70],m:[3e-4,6e-4]}],
+  vals(c,rnd){const T=calcPick(rnd,c.T),m=calcPick(rnd,c.m);return {T,m,v:Math.sqrt(T/m)};},
+  work(g,u){const n=fmt;
+    if(u==='v')return {ans:Math.sqrt(g.T/g.m),lines:['v = √[[T|μ]]','v = √[['+n(g.T)+'|'+n(g.m)+']]','v = √'+n(g.T/g.m)]};
+    if(u==='T')return {ans:g.v*g.v*g.m,lines:['v = √[[T|μ]]',n(g.v)+' = √[[T|'+n(g.m)+']]',n(g.v)+'² = [[T|'+n(g.m)+']]','T = '+n(g.v)+'² × '+n(g.m)]};
+    return {ans:g.T/(g.v*g.v),lines:['v = √[[T|μ]]',n(g.v)+' = √[['+n(g.T)+'|μ]]',n(g.v)+'² = [['+n(g.T)+'|μ]]','μ = [['+n(g.T)+'|'+n(g.v*g.v)+']]']};}};
+// n₁ sin θ₁ = n₂ sin θ₂
+SP.snell2={vars:{n1:{f:'ratio',name:'refractive index of the first material',sym:'n₁'},t1:{f:'angle',name:'angle of incidence',sym:'θ₁'},
+    n2:{f:'ratio',name:'refractive index of the second material',sym:'n₂'},t2:{f:'angle',name:'angle of refraction',sym:'θ₂'}},
+  subject:'t2',
+  ctx:[{t:'Light passes from water into glass.',m:['water','glass'],n1:[1.33],n2:[1.5,1.52],t1:[25,35,43,55,60],u:['t2','t1','n2']},
+       {t:'Light passes from glass into air. Take the refractive index of air as 1.00.',m:['glass','air'],n1:[1.5,1.52],n2:[1],t1:[15,20,25,30,35],u:['t2','n1','t1']},
+       {t:'Light passes from air into a gemstone. Take the refractive index of air as 1.00.',m:['air','the gemstone'],n1:[1],n2:[1.77,2.42],t1:[30,40,50,60],u:['t2','n2','t1']},
+       {t:'Light passes from air into a block of ice. Take the refractive index of air as 1.00.',m:['air','ice'],n1:[1],n2:[1.31],t1:[30,40,50],u:['t2','n2','t1']}],
+  unknownsFor(c){return c.u;},
+  vals(c,rnd){const n1=calcPick(rnd,c.n1),n2=calcPick(rnd,c.n2),t1=calcPick(rnd,c.t1);return {n1,n2,t1,t2:+asinD(n1*sinD(t1)/n2).toFixed(1),_m1:c.m[0],_m2:c.m[1]};},
+  given(k,c,g){return g[k]!==1;},
+  phrase(k,g){if(k==='n1')return 'the refractive index of '+g._m1+' is '+fmt(g.n1);if(k==='n2')return 'the refractive index of '+g._m2+' is '+fmt(g.n2);return null;},
+  askName(u,g){return u==='n1'?'refractive index of '+g._m1:u==='n2'?'refractive index of '+g._m2:null;},
+  work(g,u){const n=fmt,L=['n₁ sin θ₁ = n₂ sin θ₂'];
+    if(u==='t2'||u==='t1'){const a=u==='t2',kn=a?g.n1:g.n2,ka=a?g.t1:g.t2,on=a?g.n2:g.n1,s=kn*sinD(ka)/on,S=a?'θ₂':'θ₁';
+      L.push(a?n(g.n1)+' × sin '+n(g.t1)+'° = '+n(g.n2)+' × sin θ₂':n(g.n1)+' × sin θ₁ = '+n(g.n2)+' × sin '+n(g.t2)+'°','sin '+S+' = [['+n(kn)+' × sin '+n(ka)+'°|'+n(on)+']]','sin '+S+' = '+r4(s),S+' = sin⁻¹ '+r4(s));
+      return {ans:asinD(s),lines:L,dp:1};}
+    const a=u==='n2',kn=a?g.n1:g.n2,ka=a?g.t1:g.t2,oa=a?g.t2:g.t1,S=a?'n₂':'n₁';
+    L.push(a?n(g.n1)+' × sin '+n(g.t1)+'° = n₂ × sin '+n(g.t2)+'°':'n₁ × sin '+n(g.t1)+'° = '+n(g.n2)+' × sin '+n(g.t2)+'°',S+' = [['+n(kn)+' × sin '+n(ka)+'°|sin '+n(oa)+'°]]',S+' = [['+r4(kn*sinD(ka))+'|'+r4(sinD(oa))+']]');
+    return {ans:kn*sinD(ka)/sinD(oa),lines:L};}};
+// IB: sin θ₁/sin θ₂ = v₁/v₂
+SP.snellv={vars:{v1:{f:'Avel',name:'speed in the first material',sym:'v₁'},t1:{f:'angle',name:'angle of incidence',sym:'θ₁'},v2:{f:'Avel',name:'speed in the second material',sym:'v₂'},t2:{f:'angle',name:'angle of refraction',sym:'θ₂'}},
+  subject:'t2',
+  ctx:[{t:'Sound passes from a layer of sea water where its speed is lower into a layer where it is higher.',v1:[1450],v2:[1480,1500],t1:[30,40,45,50],u:['t2','v2']},
+       {t:'Light passes from air into a block of ice.',v1:[3e8],v2:[2.29e8,2.3e8],t1:[30,40,50,60],u:['t2','v2']},
+       {t:'A water wave passes from deep water into shallow water.',v1:[1.2,1.5],v2:[0.6,0.8],t1:[30,40,50],u:['t2','v2']}],
+  unknownsFor(c){return c.u;},
+  vals(c,rnd){const v1=calcPick(rnd,c.v1),v2=calcPick(rnd,c.v2),t1=calcPick(rnd,c.t1),s=v2*sinD(t1)/v1;if(s>=0.98)return {v1,v2,t1:30,t2:+asinD(v2*0.5/v1).toFixed(1)};return {v1,v2,t1,t2:+asinD(s).toFixed(1)};},
+  work(g,u){const n=fmt,L=['[[sin θ₁|sin θ₂]] = [[v₁|v₂]]'];
+    if(u==='t2'){const s=g.v2*sinD(g.t1)/g.v1;L.push('[[sin '+n(g.t1)+'°|sin θ₂]] = [['+n(g.v1)+'|'+n(g.v2)+']]','sin θ₂ = [['+n(g.v2)+' × sin '+n(g.t1)+'°|'+n(g.v1)+']]','sin θ₂ = '+r4(s),'θ₂ = sin⁻¹ '+r4(s));return {ans:asinD(s),lines:L,dp:1};}
+    L.push('[[sin '+n(g.t1)+'°|sin '+n(g.t2)+'°]] = [['+n(g.v1)+'|v₂]]','v₂ = [['+n(g.v1)+' × sin '+n(g.t2)+'°|sin '+n(g.t1)+'°]]','v₂ = [['+n(g.v1*sinD(g.t2))+'|'+r4(sinD(g.t1))+']]');return {ans:g.v1*sinD(g.t2)/sinD(g.t1),lines:L};}};
+// nλ = d sin θ
+SP.grating={vars:{n:{f:'none',int:true,name:'order'},l:{f:'wl',name:'wavelength',sym:'λ'},d:{f:'Asmall',name:'slit spacing of the grating'},th:{f:'angle',name:'angle of the maximum from the straight-through position',sym:'θ'}},
+  subject:'l',
+  ctx:[{t:'Light from a laser passes through a diffraction grating.',lines:[250,300,450,600],l:[5.32e-7,6.33e-7,6.5e-7],fix:['d'],u:['th','l']},
+       {t:'Light from a lamp passes through a diffraction grating.',lines:[300,500],l:[4.86e-7,5.89e-7,6.56e-7],fix:['d'],u:['th','l']},
+       {t:'A student tests a diffraction grating with a laser.',d:[1.67e-6,2e-6,3.33e-6],l:[5.32e-7,6.33e-7],u:['th','d','l']}],
+  unknownsFor(c){return c.u;},
+  vals(c,rnd){for(let i=0;i<50;i++){const d=c.lines?1e-3/calcPick(rnd,c.lines):calcPick(rnd,c.d),l=calcPick(rnd,c.l),n=calcPick(rnd,[1,1,2]),s=n*l/d;
+      if(s<0.9)return {n,l,d,th:+asinD(s).toFixed(1),_N:c.lines?Math.round(1e-3/d):0};}return {n:1,l:5.32e-7,d:2e-6,th:+asinD(0.266).toFixed(1),_N:500};},
+  phrase(k,g){if(k==='n')return 'the maximum is '+(g.n===1?'first':'second')+' order';if(k==='d'&&g._N)return 'the grating has '+g._N+' lines per mm';return null;},
+  work(g,u){const n=fmt,L=['nλ = d sin θ'];if(g._N)L.push('d = [[1 × 10⁻³|'+g._N+']] = '+n(g.d)+' m');
+    if(u==='th'){const s=g.n*g.l/g.d;L.push(g.n+' × '+n(g.l)+' = '+n(g.d)+' × sin θ','sin θ = [['+n(g.n*g.l)+'|'+n(g.d)+']]','sin θ = '+r4(s),'θ = sin⁻¹ '+r4(s));return {ans:asinD(s),lines:L,dp:1};}
+    if(u==='l'){L.push(g.n+' × λ = '+n(g.d)+' × sin '+n(g.th)+'°',g.n===1?'λ = '+n(g.d)+' × '+r4(sinD(g.th)):'λ = [['+n(g.d)+' × '+r4(sinD(g.th))+'|'+g.n+']]');return {ans:g.d*sinD(g.th)/g.n,lines:L};}
+    L.push(g.n+' × '+n(g.l)+' = d × sin '+n(g.th)+'°','d = [['+n(g.n*g.l)+'|sin '+n(g.th)+'°]]','d = [['+n(g.n*g.l)+'|'+r4(sinD(g.th))+']]');return {ans:g.n*g.l/sinD(g.th),lines:L};}};
+// photoelectric equation: IAL hf = φ + ½mv²max, IB Emax = hf − Φ
+function mkPhoto(ib){const W=ib?'Φ':'φ',K=ib?'E<sub>max</sub>':'½mv²<sub>max</sub>',EQ=ib?'E<sub>max</sub> = hf − Φ':'hf = φ + ½mv²<sub>max</sub>';
+  return {vars:{f:{f:'freq',name:'frequency of the light'},P:{f:'Aev',name:'work function',sym:W},E:{f:'Aev',name:'maximum kinetic energy of the photoelectrons',sym:K},h:TK.h},
+  subject:'E',
+  ctx:[{t:'Ultraviolet light shines on a zinc plate.',P:[4.3],f:[1.2e15,1.5e15,2e15],units:{P:['eV',1.6e-19]}},
+       {t:'Light shines on a sodium surface in a photocell.',P:[2.28],f:[6.5e14,7.5e14,8.5e14],units:{P:['eV',1.6e-19]}},
+       {t:'Ultraviolet light shines on a magnesium plate.',P:[3.68],f:[1e15,1.3e15,1.5e15],units:{P:['eV',1.6e-19]}}],
+  vals(c,rnd){const P=calcPick(rnd,c.P)*1.6e-19,f=calcPick(rnd,c.f),h=6.63e-34;return {P,f,h,E:h*f-P};},
+  work(g,u){const n=fmt,hf=g.h*g.f,L=[EQ];
+    if(u==='E'){L.push(ib?K+' = '+n(g.h)+' × '+n(g.f)+' − '+n(g.P):n(g.h)+' × '+n(g.f)+' = '+n(g.P)+' + '+K,K+' = '+n(hf)+' − '+n(g.P));return {ans:hf-g.P,lines:L};}
+    if(u==='P'){L.push(ib?n(g.E)+' = '+n(g.h)+' × '+n(g.f)+' − '+W:n(g.h)+' × '+n(g.f)+' = '+W+' + '+n(g.E),W+' = '+n(hf)+' − '+n(g.E));return {ans:hf-g.E,lines:L};}
+    L.push(ib?n(g.E)+' = '+n(g.h)+' × f − '+n(g.P):n(g.h)+' × f = '+n(g.P)+' + '+n(g.E),n(g.h)+' × f = '+n(g.P+g.E),'f = [['+n(g.P+g.E)+'|'+n(g.h)+']]');return {ans:(g.P+g.E)/g.h,lines:L};}};}
+SP.photoA=mkPhoto(false);SP.photoB=mkPhoto(true);
+// 1/R = 1/R₁ + 1/R₂
+SP.par={vars:{R:{f:'res',name:'total resistance of the parallel pair'},R1:{f:'res',name:'resistance of the first resistor',sym:'R₁'},R2:{f:'res',name:'resistance of the second resistor',sym:'R₂'}},
+  subject:'R',
+  ctx:[{t:'Two resistors are connected in parallel.',R1:[10,12,22,47,100],R2:[15,33,68,220]},
+       {t:'A thermistor is connected in parallel with a fixed resistor.',R1:[1000,2200],R2:[1500,4700]},
+       {t:'Two lamps are connected in parallel to a supply.',R1:[12,18,24],R2:[6,12,36]}],
+  unknownsFor(){return ['R','R2'];},
+  vals(c,rnd){const R1=calcPick(rnd,c.R1),R2=calcPick(rnd,c.R2);return {R1,R2,R:1/(1/R1+1/R2)};},
+  work(g,u){const n=fmt;
+    if(u==='R'){const s=1/g.R1+1/g.R2;return {ans:1/s,lines:['[[1|R]] = [[1|R₁]] + [[1|R₂]]','[[1|R]] = [[1|'+n(g.R1)+']] + [[1|'+n(g.R2)+']]','[[1|R]] = '+r4(s),'R = [[1|'+r4(s)+']]']};}
+    const s=1/g.R-1/g.R1;return {ans:1/s,lines:['[[1|R]] = [[1|R₁]] + [[1|R₂]]','[[1|'+n(g.R)+']] = [[1|'+n(g.R1)+']] + [[1|R₂]]','[[1|R₂]] = '+r4(1/g.R)+' − '+r4(1/g.R1),'[[1|R₂]] = '+r4(s),'R₂ = [[1|'+r4(s)+']]']};}};
+// potential divider
+SP.pdiv={vars:{Vo:{f:'pd',name:'output p.d. across R₂',sym:'V<sub>out</sub>'},Vi:{f:'pd',name:'p.d. of the supply',sym:'V<sub>in</sub>'},R1:{f:'res',name:'resistance of R₁',sym:'R₁'},R2:{f:'res',name:'resistance of R₂',sym:'R₂'}},
+  subject:'Vo',
+  ctx:[{t:'Two resistors, R₁ and R₂, form a potential divider across a battery.',Vi:[6,9,12],R1:[1000,2200,4700],R2:[1200,3300,10000],u:['Vo','R2','R1']},
+       {t:'An LDR (R₂) and a fixed resistor (R₁) form a potential divider across a battery.',Vi:[6,9],R1:[4700,10000],R2:[800,1500,12000,47000],u:['R2','Vo']},
+       {t:'A thermistor (R₂) and a fixed resistor (R₁) form a potential divider across a supply.',Vi:[12],R1:[1500,2200],R2:[800,1200,3000],u:['R2','Vo']}],
+  unknownsFor(c){return c.u;},
+  vals(c,rnd){const Vi=calcPick(rnd,c.Vi),R1=calcPick(rnd,c.R1),R2=calcPick(rnd,c.R2);return {Vi,R1,R2,Vo:R2/(R1+R2)*Vi};},
+  work(g,u){const n=fmt,L=['V<sub>out</sub> = [[R₂|R₁ + R₂]] × V<sub>in</sub>'];
+    if(u==='Vo'){L.push('V<sub>out</sub> = [['+n(g.R2)+'|'+n(g.R1)+' + '+n(g.R2)+']] × '+n(g.Vi),'V<sub>out</sub> = [['+n(g.R2)+'|'+n(g.R1+g.R2)+']] × '+n(g.Vi));return {ans:g.R2/(g.R1+g.R2)*g.Vi,lines:L};}
+    if(u==='R2'){L.push(n(g.Vo)+' = [[R₂|'+n(g.R1)+' + R₂]] × '+n(g.Vi),n(g.Vo)+' × ('+n(g.R1)+' + R₂) = '+n(g.Vi)+'R₂',n(g.Vo*g.R1)+' + '+n(g.Vo)+'R₂ = '+n(g.Vi)+'R₂',n(g.Vo*g.R1)+' = '+n(g.Vi-g.Vo)+'R₂','R₂ = [['+n(g.Vo*g.R1)+'|'+n(g.Vi-g.Vo)+']]');return {ans:g.Vo*g.R1/(g.Vi-g.Vo),lines:L};}
+    L.push(n(g.Vo)+' = [['+n(g.R2)+'|R₁ + '+n(g.R2)+']] × '+n(g.Vi),n(g.Vo)+' × (R₁ + '+n(g.R2)+') = '+n(g.Vi*g.R2),'R₁ + '+n(g.R2)+' = [['+n(g.Vi*g.R2)+'|'+n(g.Vo)+']]','R₁ = '+n(g.Vi*g.R2/g.Vo)+' − '+n(g.R2));return {ans:g.Vi*g.R2/g.Vo-g.R2,lines:L};}};
+// ε = I(R + r)
+SP.emf={vars:{E:{f:'pd',name:'e.m.f.',sym:'ε'},I:{f:'Acur',name:'current'},R:{f:'res',name:'resistance of the external resistor'},r:{f:'res',name:'internal resistance'}},
+  subject:'E',
+  ctx:[{t:'A cell is connected to a resistor.',E:[1.5,1.6],r:[0.4,0.6,0.8,1.2],R:[2,3.3,4.7,6.8]},
+       {t:'A 9.0 V battery is connected to a load resistor.',E:[9],r:[12,15,20],R:[150,270,330]},
+       {t:'A car battery drives the starter motor.',E:[12],r:[0.01,0.015,0.02],R:[0.05,0.06,0.08]}],
+  vals(c,rnd){const E=calcPick(rnd,c.E),r=calcPick(rnd,c.r),R=calcPick(rnd,c.R);return {E,r,R,I:E/(R+r)};},
+  work(g,u){const n=fmt,L=['ε = I(R + r)'];
+    if(u==='E'){L.push('ε = '+n(g.I)+' × ('+n(g.R)+' + '+n(g.r)+')','ε = '+n(g.I)+' × '+n(g.R+g.r));return {ans:g.I*(g.R+g.r),lines:L};}
+    if(u==='I'){L.push(n(g.E)+' = I × ('+n(g.R)+' + '+n(g.r)+')',n(g.E)+' = I × '+n(g.R+g.r),'I = [['+n(g.E)+'|'+n(g.R+g.r)+']]');return {ans:g.E/(g.R+g.r),lines:L};}
+    const o=u==='r'?'R':'r';
+    L.push(n(g.E)+' = '+n(g.I)+' × ('+(u==='r'?n(g.R)+' + r':'R + '+n(g.r))+')',(u==='r'?n(g.R)+' + r':'R + '+n(g.r))+' = [['+n(g.E)+'|'+n(g.I)+']] = '+n(g.E/g.I),u+' = '+n(g.E/g.I)+' − '+n(g[o]));
+    return {ans:g.E/g.I-g[o],lines:L};}};
+// V = V₀e^(−t/RC)
+SP.capdis={vars:{V:{f:'pd',name:'p.d. across the capacitor at that time'},V0:{f:'pd',name:'starting p.d.',sym:'V₀'},t:{f:'Atime',name:'time'},R:{f:'res',name:'resistance'},C:{f:'Acap',name:'capacitance'}},
+  subject:'V',tip:'e<sup>x</sup> and ln undo each other: take ln of both sides to get t out of the power.',
+  ctx:[{t:'A charged capacitor discharges through a resistor.',V0:[6,9,12],R:[1e4,4.7e4,6.8e4,1e5],C:[1e-4,2.2e-4,4.7e-4],tt:[2,3.5,5,10]},
+       {t:'A defibrillator capacitor discharges through a patient’s chest.',V0:[2000,3000],R:[50,75],C:[1e-4,2e-4],tt:[2e-3,5e-3,0.01]},
+       {t:'A capacitor in a night light discharges through an LED circuit.',V0:[5],R:[1000,2200],C:[0.5,1],tt:[300,600,900]}],
+  unknownsFor(){return ['V','t','C'];},
+  vals(c,rnd){for(let i=0;i<60;i++){const V0=calcPick(rnd,c.V0),R=calcPick(rnd,c.R),C=calcPick(rnd,c.C),t=calcPick(rnd,c.tt),x=Math.exp(-t/(R*C));if(x>0.05&&x<0.95)return {V0,R,C,t,V:V0*x};}
+    const V0=c.V0[0],R=c.R[0],C=c.C[0],t=R*C;return {V0,R,C,t,V:V0*Math.exp(-1)};},
+  work(g,u){const n=fmt,RC=g.R*g.C,L=['V = V₀e<sup>−t/RC</sup>'];
+    if(u==='V'){const x=g.t/RC;L.push('V = '+n(g.V0)+' × e<sup>−'+n(g.t)+'/('+n(g.R)+' × '+n(g.C)+')</sup>','V = '+n(g.V0)+' × e<sup>−'+r4(x)+'</sup>','V = '+n(g.V0)+' × '+r4(Math.exp(-x)));return {ans:g.V0*Math.exp(-x),lines:L};}
+    const q=g.V/g.V0;
+    if(u==='t'){L.push(n(g.V)+' = '+n(g.V0)+' × e<sup>−t/('+n(g.R)+' × '+n(g.C)+')</sup>','[['+n(g.V)+'|'+n(g.V0)+']] = e<sup>−t/'+n(RC)+'</sup>','ln '+r4(q)+' = −[[t|'+n(RC)+']]','t = −'+n(RC)+' × ln '+r4(q),'t = −'+n(RC)+' × ('+r4(Math.log(q))+')');return {ans:-RC*Math.log(q),lines:L};}
+    L.push(n(g.V)+' = '+n(g.V0)+' × e<sup>−'+n(g.t)+'/('+n(g.R)+' × C)</sup>','ln [['+n(g.V)+'|'+n(g.V0)+']] = −[['+n(g.t)+'|'+n(g.R)+'C]]',r4(Math.log(q))+' = −[['+n(g.t)+'|'+n(g.R)+'C]]','C = [['+n(g.t)+'|'+n(g.R)+' × '+r4(-Math.log(q))+']]');
+    return {ans:-g.t/(g.R*Math.log(q)),lines:L};}};
+// N = N₀e^(−λt)
+SP.decay={vars:{N:{f:'Anum',name:'number of undecayed nuclei left'},N0:{f:'Anum',name:'starting number of undecayed nuclei',sym:'N₀'},l:{f:'Adc',name:'decay constant',sym:'λ'},t:{f:'Ahl',name:'time'}},
+  subject:'N',tip:'e<sup>x</sup> and ln undo each other: take ln of both sides to get t or λ out of the power.',
+  ctx:[{t:'A sample of caesium-137 decays.',l:[7.3e-10],N0:[2e14,5e14,8e14],tt:[5*YR,10*YR,20*YR,30*YR],units:{t:['years',3.15e7]}},
+       {t:'Tritium in a glowing watch face decays.',l:[1.78e-9],N0:[3e15,6e15],tt:[4*YR,8*YR,12*YR],units:{t:['years',3.15e7]}},
+       {t:'A sample of iodine-131 prepared for a hospital decays.',l:[1e-6],N0:[4e12,8e12],tt:[2*DAY,5*DAY,8*DAY],units:{t:['days',86400]}},
+       {t:'Carbon-14 in a piece of ancient wood decays.',l:[3.85e-12],N0:[6e13,8e13],tt:[2000*YR,4200*YR,7500*YR],units:{t:['years',3.15e7]}}],
+  unknownsFor(){return ['N','t','l','N0'];},
+  vals(c,rnd){const l=calcPick(rnd,c.l),N0=calcPick(rnd,c.N0),t=calcPick(rnd,c.tt);return {l,N0,t,N:N0*Math.exp(-l*t)};},
+  work(g,u){const n=fmt,L=['N = N₀e<sup>−λt</sup>'];
+    if(u==='N'||u==='N0'){const x=g.l*g.t;
+      if(u==='N'){L.push('N = '+n(g.N0)+' × e<sup>−'+n(g.l)+' × '+n(g.t)+'</sup>','N = '+n(g.N0)+' × e<sup>−'+r4(x)+'</sup>','N = '+n(g.N0)+' × '+r4(Math.exp(-x)));return {ans:g.N0*Math.exp(-x),lines:L};}
+      L.push(n(g.N)+' = N₀ × e<sup>−'+n(g.l)+' × '+n(g.t)+'</sup>',n(g.N)+' = N₀ × '+r4(Math.exp(-x)),'N₀ = [['+n(g.N)+'|'+r4(Math.exp(-x))+']]');return {ans:g.N/Math.exp(-x),lines:L};}
+    const q=g.N/g.N0;
+    if(u==='t'){L.push(n(g.N)+' = '+n(g.N0)+' × e<sup>−'+n(g.l)+'t</sup>','[['+n(g.N)+'|'+n(g.N0)+']] = e<sup>−'+n(g.l)+'t</sup>','ln '+r4(q)+' = −'+n(g.l)+'t','t = [['+r4(-Math.log(q))+'|'+n(g.l)+']]');return {ans:-Math.log(q)/g.l,lines:L};}
+    L.push(n(g.N)+' = '+n(g.N0)+' × e<sup>−λ × '+n(g.t)+'</sup>','ln '+r4(q)+' = −λ × '+n(g.t),'λ = [['+r4(-Math.log(q))+'|'+n(g.t)+']]');return {ans:-Math.log(q)/g.t,lines:L};}};
+// a = −ω²x
+SP.shma={vars:{a:{f:'Aacc',name:'acceleration'},w:{f:'Aomega',name:'angular frequency',sym:'ω'},x:{f:'Asmall',name:'displacement from the equilibrium position'}},
+  subject:'a',
+  ctx:[{t:'A prong of a tuning fork vibrates with simple harmonic motion.',w:[2765,2513],x:[5e-4,1e-3,1.5e-3]},
+       {t:'A floating cylinder bobs up and down with simple harmonic motion.',w:[4.4,5.2],x:[0.02,0.03,0.04]},
+       {t:'A baby bouncer oscillates with simple harmonic motion.',w:[3.9,4.2],x:[0.08,0.1,0.15]},
+       {t:'A building sways with simple harmonic motion in an earthquake.',w:[3.1,4.7],x:[0.05,0.12]}],
+  vals(c,rnd){const w=calcPick(rnd,c.w),x=calcPick(rnd,c.x);return {w,x,a:-w*w*x};},
+  work(g,u){const n=fmt,L=['a = −ω²x'];
+    if(u==='a'){L.push('a = −'+n(g.w)+'² × '+n(g.x),'a = −'+n(g.w*g.w)+' × '+n(g.x));return {ans:-g.w*g.w*g.x,lines:L};}
+    if(u==='x'){L.push(n(g.a)+' = −'+n(g.w)+'² × x',n(g.a)+' = −'+n(g.w*g.w)+'x','x = [['+n(-g.a)+'|'+n(g.w*g.w)+']]');return {ans:-g.a/(g.w*g.w),lines:L};}
+    L.push(n(g.a)+' = −ω² × '+n(g.x),'ω² = [['+n(-g.a)+'|'+n(g.x)+']]','ω² = '+n(-g.a/g.x),'ω = √'+n(-g.a/g.x));return {ans:Math.sqrt(-g.a/g.x),lines:L};}};
+// x = A cos ωt (IAL) or x = x₀ sin ωt (IB)
+function mkShmx(ib){const A=ib?'x₀':'A',F=ib?'sin':'cos',fn=ib?Math.sin:Math.cos,inv=ib?Math.asin:Math.acos;
+  return {vars:{x:{f:'Asmall',name:'displacement'},A:{f:'Asmall',name:'amplitude',sym:A},w:{f:'Aomega',name:'angular frequency',sym:'ω'},t:{f:'Atime',name:'time'}},
+  subject:'x',tip:'Set your calculator to radians: ωt is an angle in radians.',
+  ctx:ib?[{t:'A mass on a spring passes through its equilibrium position, moving upwards, at t = 0.',A:[0.04,0.06,0.08],w:[5,6.3,8]},
+          {t:'A buoy bobs on the sea. At t = 0 it passes its equilibrium position, moving up.',A:[0.4,0.6,0.9],w:[0.8,1.05,1.3]}]
+        :[{t:'A barrier on a game show moves up and down with simple harmonic motion. At t = 0 it is at its highest point.',A:[1.1,1.15,1.2],w:[1.4,1.57]},
+          {t:'A mass on a spring is pulled down and let go at t = 0, then oscillates with simple harmonic motion.',A:[0.03,0.05,0.08],w:[5,6.3,8]},
+          {t:'The tip of a ruler clamped to a bench is pulled aside and let go at t = 0.',A:[0.025,0.04],w:[14,20]}],
+  unknownsFor(){return ['x','t'];},
+  vals(c,rnd){const Am=calcPick(rnd,c.A),w=calcPick(rnd,c.w),p=0.2+rnd()*(ib?1.25:2.7),t=r3(p/w);return {A:Am,w,t,x:Am*fn(w*t)};},
+  given(k,c,g){return !(k==='x'&&false);},
+  work(g,u){const n=fmt,L=['x = '+A+' '+F+' ωt'];
+    if(u==='x'){const p=g.w*g.t;L.push('x = '+n(g.A)+' × '+F+'('+n(g.w)+' × '+n(g.t)+')','x = '+n(g.A)+' × '+F+' '+r4(p)+' rad','x = '+n(g.A)+' × '+r4(fn(p)));return {ans:g.A*fn(p),lines:L};}
+    const q=g.x/g.A;L.push(n(g.x)+' = '+n(g.A)+' × '+F+'('+n(g.w)+'t)',F+'('+n(g.w)+'t) = [['+n(g.x)+'|'+n(g.A)+']] = '+r4(q),n(g.w)+'t = '+F+'⁻¹ '+r4(q)+' = '+r4(inv(q))+' rad','t = [['+r4(inv(q))+'|'+n(g.w)+']]');
+    return {ans:inv(q)/g.w,lines:L};}};}
+SP.shmx=mkShmx(false);SP.shmxB=mkShmx(true);
+// T = 2π√(m/k)
+SP.spring={vars:{T:{f:'period',name:'time period'},m:{f:'mass',name:'mass'},k:{f:'Astiff',name:'stiffness of the spring',sym:'k'}},
+  subject:'T',
+  ctx:[{t:'The pan of a spring balance bounces up and down with a potato on it.',m:[0.3,0.45,0.6,1.2],k:[80,120,200]},
+       {t:'A car bounces up and down on its suspension.',m:[800,1000,1200],k:[3e4,4.5e4,6e4]},
+       {t:'A child bounces on a trampoline.',m:[25,32,40],k:[1200,1800,2500]},
+       {t:'A crib with a baby in it bounces on a spring.',m:[8,10,12],k:[250,400]}],
+  vals(c,rnd){const m=calcPick(rnd,c.m),k=calcPick(rnd,c.k);return {m,k,T:2*Math.PI*Math.sqrt(m/k)};},
+  work(g,u){const n=fmt,L=['T = 2π√[[m|k]]'];
+    if(u==='T'){L.push('T = 2π√[['+n(g.m)+'|'+n(g.k)+']]','T = 2π × √'+r4(g.m/g.k),'T = 2π × '+r4(Math.sqrt(g.m/g.k)));return {ans:2*Math.PI*Math.sqrt(g.m/g.k),lines:L};}
+    const q=g.T/(2*Math.PI),s=q*q;
+    if(u==='m'){L.push(n(g.T)+' = 2π√[[m|'+n(g.k)+']]','√[[m|'+n(g.k)+']] = [['+n(g.T)+'|2π]] = '+r4(q),'[[m|'+n(g.k)+']] = '+r4(s),'m = '+r4(s)+' × '+n(g.k));return {ans:s*g.k,lines:L};}
+    L.push(n(g.T)+' = 2π√[['+n(g.m)+'|k]]','√[['+n(g.m)+'|k]] = [['+n(g.T)+'|2π]] = '+r4(q),'[['+n(g.m)+'|k]] = '+r4(s),'k = [['+n(g.m)+'|'+r4(s)+']]');return {ans:g.m/s,lines:L};}};
+// T = 2π√(l/g)
+function mkPend(gv){return {vars:{T:{f:'period',name:'time period'},l:{f:'dist',name:'length of the pendulum'},g:{f:'Agfs',name:'gravitational field strength',take:true}},
+  subject:'T',
+  ctx:[{t:'A simple pendulum swings with a small amplitude.',l:[0.25,0.5,0.8,1.2],g:[gv]},
+       {t:'A child swings on a playground swing with a small amplitude.',l:[1.8,2.2,2.5],g:[gv]},
+       {t:'The pendulum of a clock swings with a small amplitude.',l:[0.25,0.994],g:[gv]}],
+  unknownsFor(){return ['T','l'];},
+  vals(c,rnd){const l=calcPick(rnd,c.l);return {l,g:gv,T:2*Math.PI*Math.sqrt(l/gv)};},
+  work(g,u){const n=fmt,L=['T = 2π√[[l|g]]'];
+    if(u==='T'){L.push('T = 2π√[['+n(g.l)+'|'+n(g.g)+']]','T = 2π × √'+r4(g.l/g.g),'T = 2π × '+r4(Math.sqrt(g.l/g.g)));return {ans:2*Math.PI*Math.sqrt(g.l/g.g),lines:L};}
+    const q=g.T/(2*Math.PI),s=q*q;L.push(n(g.T)+' = 2π√[[l|'+n(g.g)+']]','√[[l|'+n(g.g)+']] = [['+n(g.T)+'|2π]] = '+r4(q),'[[l|'+n(g.g)+']] = '+r4(s),'l = '+r4(s)+' × '+n(g.g));return {ans:s*g.g,lines:L};}};}
+SP.pend=mkPend(9.81);SP.pendB=mkPend(9.8);
+// Vgrav = −Gm/r
+SP.vgrav={vars:{V:{f:'Agpot',name:'gravitational potential',sym:'V<sub>grav</sub>'},G:TK.G,m:{f:'mass',name:'mass of the planet'},r:{f:'dist',name:'distance from the centre of the planet'}},
+  subject:'V',
+  ctx:[{t:'A satellite orbits the Earth.',m:[6e24],r:[6.9e6,7.25e6,2.66e7,4.22e7]},
+       {t:'A lander descends towards Mars.',m:[6.4e23],r:[3.4e6,3.52e6,9.4e6]},
+       {t:'A probe orbits the Moon.',m:[7.35e22],r:[1.84e6,1.94e6,2.2e6]}],
+  vals(c,rnd){const m=calcPick(rnd,c.m),r=calcPick(rnd,c.r),G=6.67e-11;return {m,r,G,V:-G*m/r};},
+  work(g,u){const n=fmt,L=['V<sub>grav</sub> = −[[Gm|r]]'];
+    if(u==='V'){L.push('V<sub>grav</sub> = −[['+n(g.G)+' × '+n(g.m)+'|'+n(g.r)+']]');return {ans:-g.G*g.m/g.r,lines:L};}
+    if(u==='r'){L.push(n(g.V)+' = −[['+n(g.G)+' × '+n(g.m)+'|r]]','r = [['+n(g.G*g.m)+'|'+n(-g.V)+']]');return {ans:-g.G*g.m/g.V,lines:L};}
+    L.push(n(g.V)+' = −[['+n(g.G)+' × m|'+n(g.r)+']]','m = [['+n(-g.V)+' × '+n(g.r)+'|'+n(g.G)+']]');return {ans:-g.V*g.r/g.G,lines:L};}};
+// IB A.5: u′ = u − v
+SP.galilean={vars:{up:{f:'Avel',name:'velocity measured by the moving observer',sym:'u′'},u:{f:'Avel',name:'velocity measured from the ground'},v:{f:'Avel',name:'velocity of the moving observer'}},
+  subject:'up',
+  ctx:[{t:'A car overtakes a lorry. Both move in the same direction along a straight road; an observer sits in the lorry.',u:[28,31,33],v:[22,24,26]},
+       {t:'A ball is thrown forwards inside a moving train; an observer stands by the track.',up:[8,12,15],v:[25,30,40]},
+       {t:'A spaceship moves past a space station, and an observer on the ship watches a probe launched in the same direction.',u:[1.2e4,1.8e4],v:[8e3,1e4]}],
+  vals(c,rnd){const v=calcPick(rnd,c.v);if(c.up){const up=calcPick(rnd,c.up);return {up,v,u:up+v};}const u=calcPick(rnd,c.u);return {u,v,up:u-v};},
+  work(g,u){const n=fmt,L=['u′ = u − v'];
+    if(u==='up'){L.push('u′ = '+n(g.u)+' − '+n(g.v));return {ans:g.u-g.v,lines:L};}
+    if(u==='u'){L.push(n(g.up)+' = u − '+n(g.v),'u = '+n(g.up)+' + '+n(g.v));return {ans:g.up+g.v,lines:L};}
+    L.push(n(g.up)+' = '+n(g.u)+' − v','v = '+n(g.u)+' − '+n(g.up));return {ans:g.u-g.up,lines:L};}};
+// IB HL: γ = 1/√(1 − v²/c²)
+SP.gamma={vars:{g:{f:'ratio',name:'Lorentz factor',sym:'γ'},v:{f:'Afc',name:'speed'}},
+  subject:'g',
+  ctx:[{t:'A muon moves through the atmosphere.',v:[0.95,0.975,0.99]},{t:'A spaceship travels away from the Earth.',v:[0.6,0.8,0.87]},{t:'A probe flies past a spaceship.',v:[0.5,0.78]}],
+  vals(c,rnd){const v=calcPick(rnd,c.v);return {v,g:1/Math.sqrt(1-v*v)};},
+  work(g,u){const n=fmt;
+    if(u==='g'){const s=1-g.v*g.v;return {ans:1/Math.sqrt(s),lines:['γ = [[1|√(1 − v²/c²)]]','γ = [[1|√(1 − '+n(g.v)+'²)]]','γ = [[1|√'+r4(s)+']]','γ = [[1|'+r4(Math.sqrt(s))+']]']};}
+    const s=1-1/(g.g*g.g);return {ans:Math.sqrt(s),lines:['γ = [[1|√(1 − v²/c²)]]','√(1 − v²/c²) = [[1|'+n(g.g)+']] = '+r4(1/g.g),'1 − v²/c² = '+r4(1/(g.g*g.g)),'v²/c² = '+r4(s),'v = √'+r4(s)+' c']};}};
+// IB HL: u′ = (u − v)/(1 − uv/c²), speeds in c
+SP.veladd={vars:{up:{f:'Afc',name:'velocity measured by the moving observer',sym:'u′'},u:{f:'Afc',name:'velocity measured in the ground frame'},v:{f:'Afc',name:'velocity of the moving observer'}},
+  subject:'up',
+  ctx:[{t:'Two particles move in opposite directions from a target in the lab. Velocities to the right are positive; the observer moves with the second particle.',u:[-0.75,-0.6],v:[0.6,0.8]},
+       {t:'A spaceship moving away from the Earth launches a probe forwards. Velocities away from the Earth are positive; the observer is on the ship.',up:[0.4,0.5,0.6],v:[0.6,0.8]},
+       {t:'A radio signal is sent forwards from a spaceship. The observer is on a second spaceship moving the same way.',u:[0.9,0.95],v:[0.5,0.7]}],
+  unknownsFor(c){return c.up?['u','up']:['up','u'];},
+  vals(c,rnd){const v=calcPick(rnd,c.v);if(c.up){const up=calcPick(rnd,c.up);return {up,v,u:(up+v)/(1+up*v)};}const u=calcPick(rnd,c.u);return {u,v,up:(u-v)/(1-u*v)};},
+  work(g,u){const n=fmt,L=['u′ = [[u − v|1 − uv/c²]]'];
+    if(u==='up'){L.push('u′ = [['+n(g.u)+'c − '+n(g.v)+'c|1 − ('+n(g.u)+' × '+n(g.v)+')]]','u′ = [['+n(g.u-g.v)+'c|'+n(1-g.u*g.v)+']]');return {ans:(g.u-g.v)/(1-g.u*g.v),lines:L};}
+    L.push(n(g.up)+'c = [[u − '+n(g.v)+'c|1 − '+n(g.v)+'u/c]]',n(g.up)+pm(-g.up*g.v)+'u/c = u/c − '+n(g.v),n(g.up+g.v)+' = '+n(1+g.up*g.v)+'u/c','u = [['+n(g.up+g.v)+'|'+n(1+g.up*g.v)+']]c');return {ans:(g.up+g.v)/(1+g.up*g.v),lines:L};}};
+// IB HL: v = ±ω√(x₀² − x²)
+SP.vshm={vars:{v:{f:'Avel',name:'speed'},w:{f:'Aomega',name:'angular frequency',sym:'ω'},x0:{f:'Asmall',name:'amplitude',sym:'x₀'},x:{f:'Asmall',name:'displacement'}},
+  subject:'v',
+  ctx:[{t:'A block on a spring oscillates with simple harmonic motion.',w:[5,8.5,12],x0:[0.04,0.06,0.1],f:[0.3,0.5,0.75]},
+       {t:'The prong of a tuning fork vibrates with simple harmonic motion.',w:[2765],x0:[1e-3,1.5e-3],f:[0.4,0.6]}],
+  unknownsFor(){return ['v','x'];},
+  vals(c,rnd){const w=calcPick(rnd,c.w),x0=calcPick(rnd,c.x0),x=r3(x0*calcPick(rnd,c.f));return {w,x0,x,v:w*Math.sqrt(x0*x0-x*x)};},
+  work(g,u){const n=fmt,L=['v = ω√(x₀² − x²)'];
+    if(u==='v'){const d=g.x0*g.x0-g.x*g.x;L.push('v = '+n(g.w)+' × √('+n(g.x0)+'² − '+n(g.x)+'²)','v = '+n(g.w)+' × √'+n(d));return {ans:g.w*Math.sqrt(d),lines:L};}
+    const q=g.v/g.w,d=g.x0*g.x0-q*q;L.push(n(g.v)+' = '+n(g.w)+' × √('+n(g.x0)+'² − x²)','√('+n(g.x0)+'² − x²) = [['+n(g.v)+'|'+n(g.w)+']] = '+n(q),n(g.x0)+'² − x² = '+n(q*q),'x² = '+n(g.x0*g.x0)+' − '+n(q*q),'x = √'+n(d));
+    return {ans:Math.sqrt(d),lines:L};}};
+// IB HL: f′ = f v/(v ± us), a moving source
+SP.dsound={vars:{fp:{f:'freq',name:'frequency heard by the observer',sym:'f′'},f:{f:'freq',name:'frequency of the source'},v:{f:'Avel',name:'speed of sound',noconv:true},us:{f:'Avel',name:'speed of the source',sym:'u<sub>s</sub>'}},
+  subject:'fp',
+  ctx:[{t:'An ambulance with its siren on drives towards a person standing at the roadside.',dir:-1,f:[700,850,960],us:[15,20,25]},
+       {t:'A train sounds its horn as it moves away from a person on a platform.',dir:1,f:[410,490,520],us:[20,30,40]},
+       {t:'A drone with a buzzer flies straight towards a microphone.',dir:-1,f:[1200,2000],us:[12,18]}],
+  vals(c,rnd){const f=calcPick(rnd,c.f),us=calcPick(rnd,c.us),v=340;return {f,us,v,fp:f*v/(v+c.dir*us),_d:c.dir};},
+  given(){return true;},
+  work(g,u){const n=fmt,sg=g._d<0?' − ':' + ',L=['f′ = f × [[v|v'+sg+'u<sub>s</sub>]]'];
+    if(u==='fp'){L.push('f′ = '+n(g.f)+' × [['+n(g.v)+'|'+n(g.v)+sg+n(g.us)+']]','f′ = '+n(g.f)+' × [['+n(g.v)+'|'+n(g.v+g._d*g.us)+']]');return {ans:g.f*g.v/(g.v+g._d*g.us),lines:L};}
+    if(u==='f'){L.push(n(g.fp)+' = f × [['+n(g.v)+'|'+n(g.v+g._d*g.us)+']]','f = '+n(g.fp)+' × [['+n(g.v+g._d*g.us)+'|'+n(g.v)+']]');return {ans:g.fp*(g.v+g._d*g.us)/g.v,lines:L};}
+    if(u==='us'){const q=g.f*g.v/g.fp;L.push(n(g.fp)+' = '+n(g.f)+' × [['+n(g.v)+'|'+n(g.v)+sg+'u<sub>s</sub>]]',n(g.v)+sg+'u<sub>s</sub> = [['+n(g.f)+' × '+n(g.v)+'|'+n(g.fp)+']] = '+n(q),'u<sub>s</sub> = '+(g._d<0?n(g.v)+' − '+n(q):n(q)+' − '+n(g.v)));return {ans:g._d<0?g.v-q:q-g.v,lines:L};}
+    return null;},
+  unknownsFor(){return ['fp','us','f'];}};
+// IB SL: whole numbers of half-lives
+SP.halves={vars:{A:{f:'Aact',name:'activity at the end',exact:true},A0:{f:'Aact',name:'starting activity',sym:'A₀',exact:true},t:{f:'Ahl',name:'time',exact:true},T:{f:'Ahl',name:'half-life',sym:'T<sub>½</sub>',exact:true}},
+  subject:'A',
+  ctx:[{t:'A sample of xenon-133 is used in a hospital.',T:[5.3*DAY],A0:[8e8,1.6e9,4.8e9],n:[1,2,3],units:{T:['days',86400],t:['days',86400]}},
+       {t:'Tritium in a watch face decays.',T:[12.3*YR],A0:[2.4e8,4e8],n:[1,2,3],units:{T:['years',3.15e7],t:['years',3.15e7]}},
+       {t:'A sample of strontium-94 decays.',T:[75],A0:[6.4e6,1.28e7],n:[2,3,4,5]}],
+  unknownsFor(){return ['A','T','t'];},
+  vals(c,rnd){const T=calcPick(rnd,c.T),A0=calcPick(rnd,c.A0),k=calcPick(rnd,c.n);return {T,A0,t:k*T,A:A0/Math.pow(2,k),_k:k};},
+  work(g,u){const n=fmt,k=Math.round(u==='t'?Math.log2(g.A0/g.A):u==='T'?Math.log2(g.A0/g.A):g.t/g.T),p=Math.pow(2,k);
+    if(u==='A')return {ans:g.A0/p,lines:['n = [[t|T<sub>½</sub>]] = [['+n(g.t)+'|'+n(g.T)+']] = '+k,'A = A₀ × (½)<sup>n</sup>','A = '+n(g.A0)+' × (½)<sup>'+k+'</sup>','A = [['+n(g.A0)+'|'+p+']]']};
+    const L=['[[A|A₀]] = [['+n(g.A)+'|'+n(g.A0)+']] = [[1|'+p+']] = (½)<sup>'+k+'</sup>','n = '+k];
+    if(u==='T'){L.push('T<sub>½</sub> = [[t|n]] = [['+n(g.t)+'|'+k+']]');return {ans:g.t/k,lines:L};}
+    L.push('t = n × T<sub>½</sub> = '+k+' × '+n(g.T));return {ans:k*g.T,lines:L};}};
 EQS.forEach(e=>{if(e.kind!=='m')Object.assign(e,SP[e.kind]);});
 
 /* ---- Exam style (Alex, 8 Dec 2026): set out like the 4PH1 papers (IGCSE Question Index, 1104 calculation parts, and the
@@ -1234,12 +2247,14 @@ function makeOne(e,opt,rnd){
   let u=calcPick(rnd,unknowns.concat(unknowns.filter(k=>k!==subject)));
   if(unknowns.indexOf(u)<0||g[u]===0)u=unknowns.find(k=>g[k]!==0)||unknowns[0];
   // keys: every known value (all go in the working); spoken: the ones the question states (not 'from rest' ones)
-  const keys=Object.keys(e.vars).filter(k=>k!==u);
-  const spoken=keys.filter(k=>!e.given||e.given(k,c,g));
+  const keys=Object.keys(e.vars).filter(k=>k!==u&&!(e.skip&&e.skip(k,u)));
+  // a fixed value the context's sentence already gives (the mass of an electron) is not said again
+  const quiet=k=>(c.fix||[]).indexOf(k)>-1&&(e.quietFix||(e.quiet||[]).indexOf(k)>-1);
+  const spoken=keys.filter(k=>(!e.given||e.given(k,c,g,u))&&!quiet(k));
   // Significant figures (Alex, 12 Nov 2026): the measured values become awkward numbers written to 2 or 3 s.f.,
   // and the answer goes to the fewest s.f. in the data (never 1). Constants stay as they are: Take g = 10 N/kg,
   // whole numbers of turns, and a context's one fixed value (230 V mains, 4200 J/kg °C, 3 × 10⁸ m/s).
-  const measured=k=>{const V=e.vars[k];return sfOn&&spoken.indexOf(k)>-1&&g[k]!==0&&!V.take&&!V.int&&(c.fix||[]).indexOf(k)<0&&!(isM&&k!==c.d&&c.v[k]&&c.v[k].length===1);};
+  const measured=k=>{const V=e.vars[k];return sfOn&&spoken.indexOf(k)>-1&&g[k]!==0&&!V.take&&!V.int&&!V.exact&&(c.fix||[]).indexOf(k)<0&&!(isM&&k!==c.d&&c.v[k]&&c.v[k].length===1);};
   const tempC=opt.conv&&rnd()<0.6;
   const shown={},G=Object.assign({},g);
   let nConv=0,nMult=0;
@@ -1249,6 +2264,8 @@ function makeOne(e,opt,rnd){
     let want=null;
     if(opt.conv&&!nConv)want='conv';else if(opt.mult&&!nMult)want='mult';
     const place=x=>{
+      // a context can fix the unit a value is given in (a half-life in years, a work function in eV), as the papers do
+      if(c.units&&c.units[k]){const a=c.units[k];return {u:a[0],f:a[1],x:x/a[1]};}
       if(V.take||V.noconv)return {u:FAM[V.f].u,f:1,x:x};
       if(V.f==='temp')return tempC?{u:'°C',f:'C',x:x-273,k:'conv'}:{u:'K',f:1,x:x};
       let s=want?showAs(V.f,x,opt,rnd,want):{u:FAM[V.f].u,f:1,x:x};
@@ -1285,8 +2302,9 @@ function makeOne(e,opt,rnd){
   // the unit asked for: SI, or converted or prefixed when the options are on
   const V=e.vars[u],F=FAM[V.f];
   let ask={u:F.u,f:1};
-  if(F.always)ask={u:F.conv[0][0],f:F.conv[0][1]};
-  else if(V.f==='temp'&&tempC)ask={u:'°C',f:'C'};
+  if(c.units&&c.units[u])ask={u:c.units[u][0],f:c.units[u][1]};
+  else if(F.always)ask={u:F.conv[0][0],f:F.conv[0][1]};
+  else if(V.f==='temp'&&tempC&&!V.noconv)ask={u:'°C',f:'C'};
   else{
     const opts=[];
     if(opt.conv&&F.conv&&!w.sym&&V.f!=='temp')F.conv.forEach(a=>{const y=fromSI(ans,a[1]);if(Math.abs(y)>=0.1&&Math.abs(y)<1e5)opts.push(a);});
@@ -1320,11 +2338,13 @@ function makeOne(e,opt,rnd){
   if(sfN)q+=sfSaid?' Give your answer to '+sfN+' significant figures.':' Give your answer to an appropriate number of significant figures.';
   // Exam style (Alex, 8 Dec 2026): the data in a table with a value the calculation does not need, "State the formula linking"
   // first for an equation students must recall, the equation sheet for the others, "Give the unit", "Show that … is about …"
-  const X=opt.exam?EXAM[e.id]:null,ex={};
+  // IAL and IB: every equation is on the formulae sheet or in the data booklet, and the papers use no data tables, so their
+  // Exam style is awkward data, s.f. sometimes and "Show that" (about one IAL calculation part in six)
+  const X=opt.exam?(EXAM[e.id]||(LV!=='igcse'?{ks5:true}:null)):null,ex={};
   if(X){
     const pick=a=>calcPick(rnd,a),uTxt=un=>un==='°'?'degrees':un;
     const facts=spoken.filter(k=>!e.vars[k].take);
-    if(facts.length>=2&&rnd()<0.6){
+    if(!X.ks5&&facts.length>=2&&rnd()<0.6){
       const rows=facts.map(k=>{const s=shown[k],p=e.phrase&&e.phrase(k,G,c),m=p&&/^the (.+?) is /.exec(p);
         return [(m?m[1]:e.vars[k].name)+(s.u?' in '+uTxt(s.u):''),s.txt.replace(MINUS,'')];});
       const d=X.x&&X.x(G,c,pick);
@@ -1338,15 +2358,15 @@ function makeOne(e,opt,rnd){
     if(X.r&&rnd()<0.45){ex.recall={stem:'State the formula linking '+X.link+'.',ans:X.w,opts:shuffle([X.w].concat(X.bad))};
       // the context goes above part (a), as in the papers
       if(!ex.table&&q.indexOf(c.t+' ')===0){ex.lead=c.t;q=q.slice(c.t.length+1);}}
-    if(!X.r)ex.sheet=X.w;
+    if(!X.r&&!X.ks5)ex.sheet=X.w;
     const Y=+(+ansAsk).toPrecision(1);
-    if(!sfN&&!w.dp&&rnd()<0.15&&Math.abs(ansAsk-Y)>Math.abs(Y)*0.03){
+    if(!sfN&&!w.dp&&rnd()<(X.ks5?0.3:0.15)&&Math.abs(ansAsk-Y)>Math.abs(Y)*0.03){
       ex.showThat=Y;q=q.replace(/Calculate the [^.]*\.$/,'Show that the '+nm(u)+' is about '+vu(Y,ask.u)+'.');}
-    else if(!sfN&&ask.u&&ask.u!=='%'&&ask.u!=='°'&&rnd()<0.3){
+    else if(!X.ks5&&!sfN&&ask.u&&ask.u!=='%'&&ask.u!=='°'&&rnd()<0.3){
       ex.unitOpts=shuffle([ask.u].concat(shuffle(UNIT_POOL.filter(x=>x!==ask.u)).slice(0,3)));q+=' Give the unit.';}
   }
   // the working: givens || equation, steps, answer
-  const S=k=>symOf(e,k);
+  const S=k=>(e.symFor&&e.symFor(k,G))||symOf(e,k);
   const given=keys.map(k=>{const s=shown[k],si=FAM[e.vars[k].f].u;
     let t=S(k)+' = '+vuT(s.txt,s.u);if(s.f!==1)t+=' = '+vu(G[k],si);return t;});
   given.push((w.sym||S(u))+' = ?');
@@ -1356,10 +2376,12 @@ function makeOne(e,opt,rnd){
   steps.push(ansSym+' = '+(dp&&!sfN?ans.toFixed(dp).replace('-',MINUS)+(unitSI==='°'?'°':' '+unitSI):vu(ans,unitSI)));
   if(ask.f!==1)steps.push(ansSym+' = '+vu(ansAsk,ask.u));
   if(sfN)steps.push(ansSym+' = '+vuT(dispSF(ansAsk,sfLo||sfN),ask.u)+' ('+(sfLo||sfN)+' s.f.)');
-  const hints=[];
+  // No equation on screen until Hint is pressed (Alex, 10 Dec 2026): the first hint gives it
+  const hints=[ex.sheet?'The equation sheet gives '+FR(ex.sheet)+'.':'Use '+FR(e.show)+'.'];
   const conv=keys.filter(k=>shown[k].f!==1&&!FAM[e.vars[k].f].always);
   if(conv.length)hints.push('Change '+conv.map(k=>vuT(shown[k].txt,shown[k].u)).join(' and ')+' into '+conv.map(k=>FAM[e.vars[k].f].u).filter((x,i,a)=>a.indexOf(x)===i).join(' and ')+' first.');
-  if(u!==subject)hints.push('Write down '+FR(e.show)+', put the numbers in, then rearrange for '+(e.vars[u].sym||u)+'.');
+  if(u!==subject)hints.push('Put the numbers in, then rearrange for '+(w.sym||e.vars[u].sym||u)+'.');
+  if(e.tip)hints.push(e.tip);
   if(ask.f!==1)hints.push('Your answer comes out in '+unitSI+'. Change it into '+ask.u+' at the end.');
   if(sfN&&!sfSaid)hints.push('Count the significant figures in each value you are given. The fewest is '+(sfLo||sfN)+', so give your answer to '+(sfLo||sfN)+' s.f.');
   return {eq:e,q:q,exam:X?ex:null,conv:nConv+nMult+(ask.f!==1?1:0),unit:ask.u==='%'?'%':ask.u,answer:ansAsk,sf:sfN,sfLo:sfLo||sfN,dp:dp&&!sfN?dp:0,ansSI:ans,unitSI:unitSI,working:given.join('<br>')+'||'+steps.join('<br>'),hints:hints};
@@ -1370,11 +2392,11 @@ function makeOne(e,opt,rnd){
    with a simpler chooser (#chooser has data-quick): tick whole units and choose Easy (substitute and rearrange) or Hard
    (also unit conversions and multipliers), then the same one-question-at-a-time practice. Saved apart, under calc-quick-v1. */
 const QUICK=document.getElementById('chooser').hasAttribute('data-quick');
-const LEVELS={easy:{conv:false,mult:false,sf:false,show:true,exam:false},hard:{conv:true,mult:true,sf:false,show:false,exam:false},
+const LEVELS={easy:{conv:false,mult:false,sf:false,show:false,exam:false},hard:{conv:true,mult:true,sf:false,show:false,exam:false},
   exam:{conv:true,mult:true,sf:true,show:false,exam:true}};
-const STORE=QUICK?'calc-quick-v1':'calc-generator-v1';
-let st={on:[],da:false,opt:{conv:false,mult:false,sf:false,show:true,exam:false},level:'easy',units:[],view:'choose',stats:{},tot:{n:0,ok:0}};
-try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&typeof s==='object'){st=Object.assign(st,s);st.opt=Object.assign({conv:false,mult:false,sf:false,show:true,exam:false},s.opt||{});delete st.opt.rearr;}}catch(e){}
+const STORE=(QUICK?'calc-quick':'calc-generator')+(LV==='igcse'?'':'-'+LV)+'-v1';
+let st={on:[],da:false,opt:{conv:false,mult:false,sf:false,show:false,exam:false},level:'easy',units:[],view:'choose',stats:{},tot:{n:0,ok:0}};
+try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&typeof s==='object'){st=Object.assign(st,s);st.opt=Object.assign({conv:false,mult:false,sf:false,exam:false},s.opt||{});delete st.opt.rearr;st.opt.show=false;}}catch(e){}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(st));}catch(e){}}
 // Every equation is ticked each time the page opens, on the chooser (Alex, 12 Nov 2026); ticks are not remembered between visits.
 // Quick mode: no unit is ticked when the page opens; the level is remembered.
@@ -1391,7 +2413,7 @@ const UNITS=[];
 EQS.forEach(e=>{let u=UNITS.find(x=>x.name===e.unit);if(!u){u={name:e.unit,eqs:[]};UNITS.push(u);}u.eqs.push(e);});
 if(QUICK)UNITS.forEach(u=>{
   // one tile per unit: "Unit 1" over its name, the equations it covers, and right-first-time so far
-  const tile=mk('label','q-unit'),cb=mk('input'),m=/^(Unit \d+) (.*)$/.exec(u.name)||['',u.name,''];
+  const tile=mk('label','q-unit'),cb=mk('input'),m=/^(Unit \d+|[A-E]\.\d) (.*)$/.exec(u.name)||['',u.name,''];
   cb.type='checkbox';cb.value=u.name;
   const txt=mk('span','q-unit-text','<span class="q-unit-num">'+m[1]+'</span><span class="q-unit-name">'+m[2]+'</span><span class="q-unit-eqs"></span>');
   const sc=mk('span','ch-score');
@@ -1409,9 +2431,9 @@ else UNITS.forEach(u=>{
   u.eqs.forEach(e=>{
     const row=mk('label','ch-row'),cb=mk('input'),txt=mk('span','ch-text');
     cb.type='checkbox';cb.value=e.id;
-    txt.innerHTML='<span class="ch-eqs"><span class="ch-eq">'+FR(e.show)+'</span></span><span class="ch-label">'+e.label+'</span>';
+    txt.classList.add('no-eq');txt.innerHTML='<span class="ch-label">'+e.label+'</span>';
     row.append(cb,txt);
-    if(e.ta){const t=mk('span','ch-ta','TA');t.title='Triple Award only';row.appendChild(t);}
+    if(e.ta){const t=mk('span','ch-ta',TAG);t.title=TAGNAME+' only';row.appendChild(t);}
     const sc=mk('span','ch-score');row.appendChild(sc);
     e.row=row;e.cb=cb;e.sc=sc;
     cb.addEventListener('change',()=>{setOn(e.id,cb.checked);save();refresh();});
@@ -1420,7 +2442,7 @@ else UNITS.forEach(u=>{
   ub.addEventListener('change',()=>{u.eqs.filter(visible).forEach(e=>setOn(e.id,ub.checked));save();refresh();});
   byId('ch-units').appendChild(box);
 });
-const OPTS=['conv','mult','sf','show','exam'];
+const OPTS=['conv','mult','sf','exam'];
 if(!QUICK)OPTS.forEach(k=>{const b=byId('opt-'+k);b.checked=!!st.opt[k];b.addEventListener('change',()=>{st.opt[k]=b.checked;save();});});
 // Quick mode: Easy / Hard, at the top of the chooser and of the practice view (the two stay in step).
 // A change during practice replaces the question on screen if it is not answered yet.
@@ -1456,7 +2478,7 @@ function refresh(){
     ticked?ticked+(ticked===1?' equation':' equations')+' ticked':'Nothing ticked yet';
   byId('ch-start').disabled=!ticked;
   const da=byId('ch-da');da.setAttribute('aria-pressed',st.da?'true':'false');
-  da.title=st.da?'Triple Award (TA) equations are left out. Click to show them.':'Click to leave out the Triple Award (TA) equations.';
+  da.title=st.da?TAGNAME+' equations are left out. Click to show them.':'Click to leave out the '+TAGNAME+' equations.';
   let pill=byId('tabs-done');
   if(!pill){pill=mk('span','tabs-done');pill.id='tabs-done';pill.setAttribute('aria-live','polite');$('.page-head').appendChild(pill);}
   pill.textContent=st.tot.n?st.tot.ok+' of '+st.tot.n+' right first time':'No questions yet';
@@ -1488,8 +2510,7 @@ function render(){
   host.innerHTML='';
   const a=mk('article','act');
   a.innerHTML='<h3 class="act-title"><span class="kind">Question '+qn+'</span><span>'+q.eq.label+'</span></h3>'+
-    (st.opt.show?'<p class="act-intro gen-eq">Use '+FR(q.eq.show)+(q.eq.ta?' <span class="ch-ta" title="Triple Award only">TA</span>':'')+'</p>':
-     X&&X.sheet?'<p class="act-intro gen-eq gen-sheet"><span>Equation sheet</span> '+FR(X.sheet)+'</p>':'');
+    (q.eq.ta?'<p class="act-intro gen-eq"><span class="ch-ta" title="'+TAGNAME+' only">'+TAG+'</span></p>':'');
   const body=mk('div','act-body');a.appendChild(body);
   // Exam style: the context and the data table, then part (a) "State the formula linking …" before the calculation
   if(X&&X.lead)body.appendChild(mk('p','gen-lead',FR(X.lead)));
