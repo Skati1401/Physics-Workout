@@ -61,14 +61,15 @@
 .mk-x{stroke:var(--accent);stroke-width:3;fill:none;pointer-events:none}
 .dt-shown .mk-x{stroke-dasharray:4 3}
 .mk-lab{font-size:15px;font-weight:700;fill:var(--accent);pointer-events:none}
-.hr-bg{fill:#0f1626}
-.hr-band{fill:rgba(255,224,140,.28);stroke:rgba(255,224,140,.6);stroke-width:1}
+.hr-bg{fill:var(--panel)}
+.hr-band{fill:none;stroke:var(--ink-faint);stroke-opacity:.55;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.hr-blob{fill:var(--ink-faint);fill-opacity:.55}
 .hr-axis{stroke:var(--ink);stroke-width:1.6}
 .hr-tick{stroke:var(--ink);stroke-width:1.2}
 .hr-num{font-size:12.5px;fill:var(--ink-soft)}
 .hr-ax{font-size:13.5px;fill:var(--ink)}
-.hr-sun{fill:#ffd84a;stroke:#fff;stroke-width:1.5}
-.hr-in{font-size:12.5px;fill:#e8ecf5}
+.hr-sun{fill:var(--ink)}
+.hr-in{font-size:12.5px;fill:var(--ink)}
 </style><style>
 .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px 'IBM Plex Mono',ui-monospace,monospace;color:var(--ink-soft);text-decoration:none}
 .home-link:hover{color:var(--accent)}
@@ -2078,37 +2079,63 @@ const MARK_KIND={
     return {ok:ok,notes:[ok?[1,t.ok]:[0,t.why]]};
   }
 };
-/* Mark it on the HR diagram (TODO 4f, 14 Nov 2026): the 4PH1 Paper 2 "mark / circle on the HR diagram" questions from the
-   IGCSE Question Index. Absolute magnitude from −10 (top) to +15 (bottom); colour from blue (hottest, left) to red. */
+/* Mark it on the HR diagram (TODO 4f, 14 Nov 2026; redrawn 10 Dec 2026 to match the papers): the 4PH1 Paper 2
+   "mark / circle on the HR diagram" questions from the IGCSE Question Index. Both diagrams run from −5 (top) to +15
+   (bottom) like the papers. hrColour: Jan 2021 Q6, a "Colour" axis (blue, white, yellow, red at ticks), the Sun as a dot
+   and no main sequence drawn. hrTemp: Nov 2024 Q4, a "Temperature" axis with no labels, a curved grey main sequence band
+   and the red giant and white dwarf areas. */
 const HRD={x0:70,x1:520,yTop:30,yBot:300,
-  y:M=>30+(M+10)*10.8,                 // absolute magnitude → y
-  ms:x=>75+0.6*(x-100),                // the middle of the main sequence band at x
-  sun:[295,192]};
-function hrBase(sun){
+  y:M=>30+(M+5)*13.5,                  // absolute magnitude → y
+  tick:66,                             // colour axis: a tick every 66, labels on every other one
+  sunC:[334,165],                      // the Sun on the colour diagram (yellow, +5)
+  ms:[[122,30],[167,86],[214,130],[262,147],[321,162],[380,181],[428,202],[463,231],[484,268]],  // band centre line
+  rg:[439,97,69,19,-4],wd:[214,232,85,17,14],  // red giant / white dwarf areas: cx, cy, rx, ry, tilt (deg)
+  sunT:[315,158]};
+function hrAxes(xLab){
   const H=HRD;let s='<rect x="'+H.x0+'" y="'+H.yTop+'" width="'+(H.x1-H.x0)+'" height="'+(H.yBot-H.yTop)+'" class="hr-bg"/>';
-  s+='<path d="M100,'+(H.ms(100)-20)+' L'+H.x1+','+(H.ms(H.x1)-20)+' L'+H.x1+','+H.yBot+' L'+(H.x1-40)+','+H.yBot+' L100,'+(H.ms(100)+20)+'Z" class="hr-band"/>';
-  [-10,-5,0,5,10,15].forEach(M=>{const y=H.y(M);s+='<line x1="'+(H.x0-5)+'" y1="'+y+'" x2="'+H.x0+'" y2="'+y+'" class="hr-tick"/><text x="'+(H.x0-9)+'" y="'+(y+4)+'" class="hr-num" text-anchor="end">'+(M>0?'+':M<0?'−':'')+Math.abs(M)+'</text>';});
-  ['blue','white','yellow','orange','red'].forEach((c,i)=>{s+='<text x="'+(115+90*i)+'" y="'+(H.yBot+18)+'" class="hr-num" text-anchor="middle">'+c+'</text>';});
+  [-5,0,5,10,15].forEach(M=>{const y=H.y(M);s+='<line x1="'+(H.x0-5)+'" y1="'+y+'" x2="'+H.x0+'" y2="'+y+'" class="hr-tick"/><text x="'+(H.x0-9)+'" y="'+(y+4)+'" class="hr-num" text-anchor="end">'+(M>0?'+':M<0?'−':'')+Math.abs(M)+'</text>';});
   s+='<line x1="'+H.x0+'" y1="'+H.yTop+'" x2="'+H.x0+'" y2="'+H.yBot+'" class="hr-axis"/><line x1="'+H.x0+'" y1="'+H.yBot+'" x2="'+H.x1+'" y2="'+H.yBot+'" class="hr-axis"/>';
-  s+='<text transform="translate(18 165) rotate(-90)" class="hr-ax" text-anchor="middle">absolute magnitude</text><text x="295" y="'+(H.yBot+36)+'" class="hr-ax" text-anchor="middle">colour</text>';
-  if(sun)s+='<circle cx="'+H.sun[0]+'" cy="'+H.sun[1]+'" r="6" class="hr-sun"/><text x="'+(H.sun[0]+10)+'" y="'+(H.sun[1]+16)+'" class="hr-in">the Sun</text>';
+  s+='<text transform="translate(18 165) rotate(-90)" class="hr-ax" text-anchor="middle">Absolute magnitude</text><text x="295" y="'+(H.yBot+36)+'" class="hr-ax" text-anchor="middle">'+xLab+'</text>';
   return s;
 }
-const hrOnMS=(x,y)=>Math.abs(y-HRD.ms(x))<=24;
+function hrColour(){
+  const H=HRD;let s=hrAxes('Colour');
+  for(let i=0;i<=6;i++){const x=H.x0+H.tick*i;s+='<line x1="'+x+'" y1="'+H.yBot+'" x2="'+x+'" y2="'+(H.yBot+5)+'" class="hr-tick"/>';
+    if(i%2===0)s+='<text x="'+x+'" y="'+(H.yBot+18)+'" class="hr-num" text-anchor="middle">'+['blue','white','yellow','red'][i/2]+'</text>';}
+  s+='<circle cx="'+H.sunC[0]+'" cy="'+H.sunC[1]+'" r="4.5" class="hr-sun"/><text x="'+(H.sunC[0]+10)+'" y="'+(H.sunC[1]+5)+'" class="hr-in">Sun</text>';
+  return s;
+}
+function hrSmooth(P){ // Catmull-Rom through the points, as cubic Béziers
+  let d='M'+P[0][0]+','+P[0][1];
+  for(let i=0;i<P.length-1;i++){const p0=P[Math.max(i-1,0)],p1=P[i],p2=P[i+1],p3=P[Math.min(i+2,P.length-1)];
+    d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0]+','+p2[1];}
+  return d;
+}
+function hrTemp(sun){
+  const H=HRD;let s=hrAxes('Temperature');
+  for(let i=1;i<=6;i++){const x=H.x0+75*i;s+='<line x1="'+x+'" y1="'+H.yBot+'" x2="'+x+'" y2="'+(H.yBot+5)+'" class="hr-tick"/>';}
+  s+='<path d="'+hrSmooth(H.ms)+'" class="hr-band"/>';
+  [H.rg,H.wd].forEach(e=>{s+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="'+e[2]+'" ry="'+e[3]+'" transform="rotate('+e[4]+' '+e[0]+' '+e[1]+')" class="hr-blob"/>';});
+  if(sun)s+='<circle cx="'+H.sunT[0]+'" cy="'+H.sunT[1]+'" r="4.5" class="hr-sun"/><text x="'+(H.sunT[0]+8)+'" y="'+(H.sunT[1]+18)+'" class="hr-in">Sun</text>';
+  return s;
+}
+const hrOnMS=(x,y)=>{const P=HRD.ms;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));
+  if(Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)<=16)return true;}return false;};
+const hrIn=(e,x,y,k)=>{const c=Math.cos(e[4]*Math.PI/180),sn=Math.sin(e[4]*Math.PI/180),u=(x-e[0])*c+(y-e[1])*sn,v=-(x-e[0])*sn+(y-e[1])*c;return (u/e[2])**2+(v/e[3])**2<=k*k;};
 const HR_AREA=[HRD.x0+2,HRD.yTop+2,HRD.x1-2,HRD.yBot-2];
 const HR_TASKS=[
-  {q:'The shaded band is the main sequence. Mark the position of the Sun with a cross.',src:'4PH1/2P Nov 2024 Q4(a)(i)',base:hrBase(false),area:HR_AREA,lab:'',
-   test:(x,y)=>x>=250&&x<=340&&hrOnMS(x,y),ans:[295,192],ok:'The Sun is a yellow main sequence star, absolute magnitude about +5.',why:'The Sun is a main sequence star with a yellow colour: on the band, in the middle of the diagram.'},
-  {q:'Put a cross where the Sun will be at the next stage of its life cycle.',src:'4PH1/2P Nov 2024 Q4(a)(ii)',base:hrBase(true),area:HR_AREA,lab:'',
-   test:(x,y)=>x>=330&&y<=HRD.y(1)&&y<HRD.ms(x)-30,ans:[440,110],ok:'Next the Sun becomes a red giant: cooler (redder) but much brighter, top right.',why:'After the main sequence the Sun becomes a red giant: cooler, so further right, and much brighter, so near the top. Top right.'},
-  {q:'Mark the position of a white dwarf with a cross and the letter W.',src:'4PH1/2P Jan 2021 Q6(a) and May 2021 Q1(a)(ii)',base:hrBase(true),area:HR_AREA,lab:'W',
-   test:(x,y)=>x<=310&&y>=HRD.y(8)&&y>HRD.ms(x)+30,ans:[150,265],ok:'A white dwarf is hot (white or blue-white) but very dim: bottom left.',why:'A white dwarf is hot, so towards the left, but very dim because it is so small: below the main sequence, bottom left (about +10 to +15).'},
-  {q:'Mark the position of a red giant with a cross and the letter X.',src:'4PH1/2P Jan 2021 Q6(b) and May 2021 Q1(a)(iii)',base:hrBase(true),area:HR_AREA,lab:'X',
-   test:(x,y)=>x>=330&&y<=HRD.y(1)&&y<HRD.ms(x)-30,ans:[440,110],ok:'A red giant is cool (orange to red) but very bright: top right.',why:'A red giant is cool, so on the right (orange to red), but very bright because it is so large: above the main sequence, top right (about 0 to −5).'},
-  {q:'Mark Y: a main sequence star much more massive than the Sun.',src:'4PH1/2P Jan 2021 Q6(c)',base:hrBase(true),area:HR_AREA,lab:'Y',
-   test:(x,y)=>hrOnMS(x,y)&&x<=HRD.sun[0]-40,ans:[160,111],ok:'A more massive main sequence star is hotter and brighter: on the band, up and to the left of the Sun.',why:'A more massive main sequence star is still on the main sequence, but hotter and brighter than the Sun: on the band, up and to the left of it.'},
-  {q:'Mark Z: a star with the same surface temperature as the Sun, but dimmer.',src:'4PH1/2P Jan 2021 Q6(d)',base:hrBase(true),area:HR_AREA,lab:'Z',
-   test:(x,y)=>Math.abs(x-HRD.sun[0])<=22&&y>=HRD.sun[1]+25,ans:[295,255],ok:'Same temperature means the same colour, so straight below the Sun.',why:'The same surface temperature means the same colour, so the same position across. Dimmer means a larger absolute magnitude: straight below the Sun.'}
+  {q:'The long shaded band is the main sequence. Mark the position of the Sun with a cross.',src:'4PH1/2P Nov 2024 Q4(a)(i)',base:hrTemp(false),area:HR_AREA,lab:'',
+   test:(x,y)=>x>=200&&x<=370&&hrOnMS(x,y),ans:HRD.sunT,ok:'The Sun is a yellow main sequence star, absolute magnitude about +5.',why:'The Sun is a main sequence star with a yellow colour: on the band, in the middle of the diagram, left of the red giants.'},
+  {q:'Put a cross where the Sun will be at the next stage of its life cycle.',src:'4PH1/2P Nov 2024 Q4(a)(ii)',base:hrTemp(true),area:HR_AREA,lab:'',
+   test:(x,y)=>hrIn(HRD.rg,x,y,1.4),ans:[HRD.rg[0],HRD.rg[1]],ok:'Next the Sun becomes a red giant: cooler (redder) but much brighter, in the area at the top right.',why:'After the main sequence the Sun becomes a red giant: cooler, so further right, and much brighter, so near the top: the area at the top right.'},
+  {q:'Mark the position of a white dwarf with a cross and the letter W.',src:'4PH1/2P Jan 2021 Q6(a) and May 2021 Q1(a)(ii)',base:hrColour(),area:HR_AREA,lab:'W',
+   test:(x,y)=>x<=HRD.sunC[0]&&y>=HRD.y(10),ans:[170,265],ok:'A white dwarf is hot (white or blue-white) but very dim: bottom left.',why:'A white dwarf is hot, so towards the left, but very dim because it is so small: below the main sequence, bottom left (about +10 to +15).'},
+  {q:'Mark the position of a red giant with a cross and the letter X.',src:'4PH1/2P Jan 2021 Q6(b) and May 2021 Q1(a)(iii)',base:hrColour(),area:HR_AREA,lab:'X',
+   test:(x,y)=>x>=HRD.sunC[0]+HRD.tick&&y<=HRD.y(0),ans:[470,70],ok:'A red giant is cool (orange to red) but very bright: top right.',why:'A red giant is cool, so on the right (orange to red), but very bright because it is so large: above the main sequence, top right (about 0 to −5).'},
+  {q:'Mark Y: a main sequence star much more massive than the Sun.',src:'4PH1/2P Jan 2021 Q6(c)',base:hrColour(),area:HR_AREA,lab:'Y',
+   test:(x,y)=>x<=HRD.sunC[0]-15&&y<=HRD.sunC[1]-15,ans:[220,80],ok:'A more massive main sequence star is hotter and brighter: up and to the left of the Sun.',why:'A more massive main sequence star is still on the main sequence, but hotter and brighter than the Sun: up and to the left of it.'},
+  {q:'Mark Z: a star with the same surface temperature as the Sun, but dimmer.',src:'4PH1/2P Jan 2021 Q6(d)',base:hrColour(),area:HR_AREA,lab:'Z',
+   test:(x,y)=>Math.abs(x-HRD.sunC[0])<=20&&y>=HRD.sunC[1]+20,ans:[334,250],ok:'Same temperature means the same colour, so straight below the Sun.',why:'The same surface temperature means the same colour, so the same position across. Dimmer means a larger absolute magnitude: straight below the Sun.'}
 ];
 
 /* ================= 7. HR DIAGRAM ================= */
