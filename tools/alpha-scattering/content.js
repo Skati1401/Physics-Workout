@@ -173,7 +173,7 @@ const pl_b=rnd=>{
 // IB HL: the Bohr model. Q1: a hydrogen transition from E = −13.6/n² eV. Q2: the speed of the electron from mvr = nh/2π.
 const bo_a=rnd=>{
   const pr=calcPick(rnd,[[5,2],[6,2],[3,1],[4,3],[5,3],[2,1]]),Eu=R4(-13.6/(pr[0]*pr[0])),El=R4(-13.6/(pr[1]*pr[1])),dE=R4(Eu-El),J=R4(dE*EC),lam=R4(HP*CL/J),nm=R3(lam*1e9);
-  return {q:FR('In the Bohr model of hydrogen, the energy of level n is E = −[[13.6|n²]] eV. Calculate the wavelength of the photon emitted when the electron moves from n = '+pr[0]+' to n = '+pr[1]+', in nm.'),unit:'nm',answer:nm,
+  return {q:FR('In the Bohr model of hydrogen, calculate the wavelength of the photon emitted when the electron moves from n = '+pr[0]+' to n = '+pr[1]+', in nm.'),unit:'nm',answer:nm,
     hints:['Find the energy of each level, then the difference.','E = hf and c = fλ give λ = [[hc|E]] with E in joules.'],
     working:wk(['n = '+pr[0]+' to n = '+pr[1],'λ = ?'],['E<sub>'+pr[0]+'</sub> = −[[13.6|'+pr[0]+'²]]','E<sub>'+pr[0]+'</sub> = '+eV(Eu)+' eV','E<sub>'+pr[1]+'</sub> = −[[13.6|'+pr[1]+'²]]','E<sub>'+pr[1]+'</sub> = '+eV(El)+' eV','E = '+eV(Eu)+' − ('+eV(El)+')','E = '+dE.toFixed(3)+' eV','E = '+dE.toFixed(3)+' × '+ES,'E = '+s4(J)+' J','λ = [[hc|E]]','λ = [['+HS+' × '+CS+'|'+s4(J)+']]','λ = '+s4(lam)+' m','λ = '+nm+' nm'])};
 };
@@ -190,7 +190,7 @@ const nr_q1=rnd=>{
     return {q:'A nucleus has a radius of '+R+' × 10⁻¹⁵ m. Determine its nucleon number.',unit:'',answer:A,hints:['R = R₀A'+THIRD+', with R₀ = 1.20 × 10⁻¹⁵ m. Find A'+THIRD+' first, then cube it.'],
       working:wk(['R = '+R+' × 10⁻¹⁵ m','A = ?'],['R = R₀A'+THIRD,R+' × 10⁻¹⁵ = 1.20 × 10⁻¹⁵ × A'+THIRD,'A'+THIRD+' = [['+R+' × 10⁻¹⁵|1.20 × 10⁻¹⁵]]','A'+THIRD+' = '+c.toFixed(3),'A = '+c.toFixed(3)+'³','A = '+A])};}
   const n=calcPick(rnd,[['zinc-64',64],['tin-120',120],['barium-138',138],['lead-208',208]]),q=R4(Math.cbrt(n[1]/16)),R=R3(3.02*q);
-  return {q:'The radius of an oxygen-16 nucleus is 3.02 fm. Use R = R₀A'+THIRD+' to find the radius of a '+n[0]+' nucleus, without using the value of R₀.',unit:'fm',answer:R,hints:['Divide R = R₀A'+THIRD+' for one nucleus by the same equation for the other: R₀ cancels.'],
+  return {q:'The radius of an oxygen-16 nucleus is 3.02 fm. Find the radius of a '+n[0]+' nucleus, without using the value of R₀.',unit:'fm',answer:R,hints:['Divide R = R₀A'+THIRD+' for one nucleus by the same equation for the other: R₀ cancels.'],
     working:wk(['R₁ = 3.02 fm','A₁ = 16','A₂ = '+n[1],'R₂ = ?'],['[[R₂|R₁]] = ([[A₂|A₁]])'+THIRD,'[[R₂|3.02]] = ([['+n[1]+'|16]])'+THIRD,'[[R₂|3.02]] = '+q.toFixed(3),'R₂ = 3.02 × '+q.toFixed(3),'R₂ = '+R+' fm'])};};
 const nr_q2=rnd=>{
   if(rnd()<0.5){
@@ -206,11 +206,11 @@ const nr_q2=rnd=>{
   const NP=' Type powers of ten as 3.4e-14 or 3.4×10^-14. Give answers to 3 significant figures. Next question gives the other kind.';
   if(IB){
     calcAct('calc','Photons from energy levels','h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C. The photon energy equals the difference in energy between the levels.'+NP,Object.assign([calcFix(pl_a,41)],{cycle:[pl_a,pl_b]}));
-    calcAct('calc',HLB+' The Bohr model of hydrogen','HL only. E = −[[13.6|n²]] eV and mvr = [[nh|2π]].'+NP,Object.assign([calcFix(bo_a,43)],{cycle:[bo_a,bo_b]}));
+    calcAct('calc',HLB+' The Bohr model of hydrogen','HL only.'+NP,Object.assign([calcFix(bo_a,43)],{cycle:[bo_a,bo_b]}),null,'E = −[[13.6|n²]] eV and mvr = [[nh|2π]]');
   }
   calcAct('calc',HLT+'Distance of closest approach',(IB?'HL only. ':'')+'k = 8.99 × 10⁹ N m² C⁻², '+(IB?'':'ε₀ = 8.85 × 10⁻¹² F m⁻¹, ')+'e = 1.60 × 10⁻¹⁹ C.'+NP,Object.assign([calcFix(ca_q1,21)],{cycle:[ca_q1,ca_q2]}));
   if(IB){
-    calcAct('calc',HLB+' R = R₀A'+THIRD+' and nuclear density','HL only. R₀ = 1.20 × 10⁻¹⁵ m, k = 8.99 × 10⁹ N m² C⁻², e = 1.60 × 10⁻¹⁹ C. 1 fm = 10⁻¹⁵ m.'+NP,Object.assign([calcFix(nr_q1,31)],{cycle:[nr_q1,nr_q2]}));
+    calcAct('calc',HLB+' Nuclear radius and density','HL only. R₀ = 1.20 × 10⁻¹⁵ m, k = 8.99 × 10⁹ N m² C⁻², e = 1.60 × 10⁻¹⁹ C. 1 fm = 10⁻¹⁵ m.'+NP,Object.assign([calcFix(nr_q1,31)],{cycle:[nr_q1,nr_q2]}));
     pairActs('calc',0,1);   // the two energy-level cards
     pairActs('calc',0,1);   // closest approach and nuclear size (the first two cards are now one pair, so these are 0 and 1)
   }

@@ -149,11 +149,11 @@ const mw_a=rnd=>mw_q2(rnd,true),mw_b=rnd=>mw_q2(rnd,false);
 {
   const NX=' Give answers to 3 significant figures. Next question gives the other kind.';
   calcAct('calc','Photon energy and photon rate',CONST+NX,Object.assign([calcFix(ph_q1,1)],{cycle:[ph_q1,ph_q2]}));
-  calcAct('calc',EM+' = hf − Φ',CONST+NX,Object.assign([calcFix(pe_q1,3)],{cycle:[pe_q1,pe_q2]}));
-  calcAct('calc','eV<sub>s</sub> = '+EM,CONST+NX,Object.assign([calcFix(st_q1,5)],{cycle:[st_q1,st_q2]}));
-  calcAct('calc','The Compton shift',CONST+' Δλ = [[h|mₑc]](1 − cos θ).'+NX,Object.assign([calcFix(cm_q1,7)],{cycle:[cm_q1,cm_q2]}));
-  calcAct('calc','de Broglie wavelength, λ = [[h|p]]',CONST+' m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.'+NX,Object.assign([calcFix(mw_q1,9)],{cycle:[mw_q1,mw_k]}));
-  calcAct('calc','Electrons through a potential difference',CONST+' The kinetic energy gained is E<sub>k</sub> = eV.'+NX,Object.assign([calcFix(mw_a,11)],{cycle:[mw_a,mw_b]}));
+  calcAct('calc','The photoelectric equation',CONST+NX,Object.assign([calcFix(pe_q1,3)],{cycle:[pe_q1,pe_q2]}),null,EM+' = hf − Φ');
+  calcAct('calc','Stopping potential',CONST+NX,Object.assign([calcFix(st_q1,5)],{cycle:[st_q1,st_q2]}),null,'eV<sub>s</sub> = '+EM);
+  calcAct('calc','The Compton shift',CONST+NX,Object.assign([calcFix(cm_q1,7)],{cycle:[cm_q1,cm_q2]}),null,'Δλ = [[h|mₑc]](1 − cos θ)');
+  calcAct('calc','de Broglie wavelength',CONST+' m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.'+NX,Object.assign([calcFix(mw_q1,9)],{cycle:[mw_q1,mw_k]}),null,'λ = [[h|p]]');
+  calcAct('calc','Electrons through a potential difference',CONST+NX,Object.assign([calcFix(mw_a,11)],{cycle:[mw_a,mw_b]}),null,'E<sub>k</sub> = eV and λ = [[h|p]]');
   pairActs('calc',0,1);pairActs('calc',0,1);pairActs('calc',0,1);   // each pair leaves the next two cards first
 }
 // Readings: Emax = 0.42 f − 2.1 (f in 10¹⁴ Hz, Emax in eV), rounded to 0.1 eV as a student would record them.
@@ -166,13 +166,13 @@ const EF_PTS=[{x:6,y:0.4},{x:7,y:0.8},{x:8,y:1.3},{x:9,y:1.7},{x:10,y:2.1}];
   ex+='<polyline class="g-dash" points="'+g0.gx(0)+','+g0.gy(-2.1)+' '+g0.gx(5)+','+g0.gy(0)+'"/>';
   EF_PTS.forEach(p=>{const cx=g0.gx(p.x),cy=g0.gy(p.y);ex+='<path d="M'+(cx-5)+','+(cy-5)+' L'+(cx+5)+','+(cy+5)+' M'+(cx+5)+','+(cy-5)+' L'+(cx-5)+','+(cy+5)+'" stroke="var(--ink)" stroke-width="2"/>';});
   const fig=lineGraph(Object.assign({},G,{points:[[5,0],[12,2.94]],extra:ex})).svg;
-  calcAct('calc','Read the E<sub>max</sub>–f graph','A student shines light of five frequencies on a metal and finds E<sub>max</sub> each time from the stopping potential. The line of best fit is drawn through the readings, and extended back (dashed) to the vertical axis. E<sub>max</sub> = hf − Φ is a straight line: y = mx + c with gradient h and intercept −Φ. '+CONST,[
+  calcAct('calc','Read the E<sub>max</sub>–f graph','A student shines light of five frequencies on a metal and finds E<sub>max</sub> each time from the stopping potential. The line of best fit is drawn through the readings, and extended back (dashed) to the vertical axis. '+CONST,[
     {q:'The threshold frequency is',unit:'Hz',answer:5.0e14,working:'the line crosses the f axis at 5.0 × 10¹⁴ Hz<br>f₀ = ?||E<sub>max</sub> = 0 at f = f₀<br>f₀ = 5.00 × 10¹⁴ Hz'},
     {q:'The work function of the metal is',unit:'eV',answer:2.1,working:'the line meets the vertical axis at −2.1 eV<br>Φ = ?||E<sub>max</sub> = hf − Φ<br>at f = 0, E<sub>max</sub> = −Φ<br>−Φ = −2.1 eV<br>Φ = 2.1 eV'},
     {q:'The value of h from the gradient of the line is',unit:'J s',answer:6.72e-34,
      working:'ΔE<sub>max</sub> = 2.1 − 0 = 2.1 eV<br>Δf = (10 − 5.0) × 10¹⁴ = 5.0 × 10¹⁴ Hz<br>h = ?||gradient = [[ΔE<sub>max</sub>|Δf]]<br>gradient = [[2.1|5.0 × 10¹⁴]]<br>gradient = 4.2 × 10⁻¹⁵ eV s<br>h = 4.2 × 10⁻¹⁵ × 1.60 × 10⁻¹⁹<br>h = 6.72 × 10⁻³⁴ J s (close to the accepted 6.63 × 10⁻³⁴ J s)'},
     {q:'The threshold wavelength for this metal is',unit:'nm',answer:600,working:'f₀ = 5.0 × 10¹⁴ Hz (from the graph)<br>λ₀ = ?||c = f₀λ₀<br>3.00 × 10⁸ = 5.0 × 10¹⁴ × λ₀<br>λ₀ = [[3.00 × 10⁸|5.0 × 10¹⁴]]<br>λ₀ = 6.0 × 10⁻⁷ m = 600 nm'}
-  ],fig);
+  ],fig,'E<sub>max</sub> = hf − Φ. This is a straight line, y = mx + c, with gradient h and intercept −Φ');
 }
 
 /* ================= 4. EXPLAIN (MC: definitions and statements) ================= */
