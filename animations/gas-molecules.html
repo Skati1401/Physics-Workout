@@ -759,7 +759,8 @@ function expKey(x, y, upLabel, downLabel){
      prediction on the gauge (or types the new temperature in °C, or chooses the two assumptions), and Go makes the change.
      IGCSE is the default view; IAL and IB add the gas, N, pV = NkT, the mean kinetic energy, internal energy and absolute zero.
      N molecules (36 at IGCSE; IAL/IB can change N and the gas). Each molecule keeps its share of the speed (g, rms 1),
-     so at temperature T its kinetic energy is g² × the mean, and the mean is proportional to T. */
+     so at temperature T its kinetic energy is g² × the mean, and the mean is proportional to T.
+     Molecules collide with each other elastically, which shares the energy out afresh (g changes; the rms of g stays 1). */
   let LEVEL=PW_LEVEL||'igcse';
   const ks5=()=>LEVEL!=='igcse';
   const byId=id=>document.getElementById(id);
@@ -786,36 +787,65 @@ function expKey(x, y, upLabel, downLabel){
     for(let i=N;i<n;i++){const p=P[i];p.x=R+Math.random()*(boxW-2*R);p.y=R+Math.random()*(H-2*R);}
     N=n;norm();speeds();
   }
+  // Molecules bounce off the walls and off each other (elastic: equal masses swap their velocity components
+  // along the line between their centres, so the total kinetic energy and momentum stay the same).
+  // Fast molecules are moved in small sub-steps so they cannot pass through each other.
+  let wh=[];
   function step(){
     const target=BW*vol,settled=Math.abs(boxW-target)<0.6;
     boxW+=(target-boxW)*0.1;if(settled)boxW=target;
-    imp=0;hits=0;
-    for(let i=0;i<N;i++){
-      const p=P[i];
-      p.x+=p.vx;p.y+=p.vy;
-      if(p.x<R){p.x=R;if(settled)imp+=2*Math.abs(p.vx);hits++;p.vx=Math.abs(p.vx);}
-      if(p.x>boxW-R){p.x=boxW-R;if(settled)imp+=2*Math.abs(p.vx);hits++;p.vx=-Math.abs(p.vx);}
-      if(p.y<R){p.y=R;if(settled)imp+=2*Math.abs(p.vy);hits++;p.vy=Math.abs(p.vy);}
-      if(p.y>H-R){p.y=H-R;if(settled)imp+=2*Math.abs(p.vy);hits++;p.vy=-Math.abs(p.vy);}
+    imp=0;hits=0;wh=[];
+    let vmax=0;for(let i=0;i<N;i++){const v=Math.hypot(P[i].vx,P[i].vy);if(v>vmax)vmax=v;}
+    const ns=Math.max(1,Math.ceil(vmax/(0.8*R))),f=1/ns;
+    for(let k=0;k<ns;k++){
+      for(let i=0;i<N;i++){
+        const p=P[i];
+        p.x+=p.vx*f;p.y+=p.vy*f;
+        if(p.x<R){p.x=R;if(settled)imp+=2*Math.abs(p.vx);hits++;p.vx=Math.abs(p.vx);wh.push([0,p.y]);}
+        if(p.x>boxW-R){p.x=boxW-R;if(settled)imp+=2*Math.abs(p.vx);hits++;p.vx=-Math.abs(p.vx);wh.push([1,p.y]);}
+        if(p.y<R){p.y=R;if(settled)imp+=2*Math.abs(p.vy);hits++;p.vy=Math.abs(p.vy);wh.push([2,p.x]);}
+        if(p.y>H-R){p.y=H-R;if(settled)imp+=2*Math.abs(p.vy);hits++;p.vy=-Math.abs(p.vy);wh.push([3,p.x]);}
+      }
+      collide();
     }
     if(settled){ema+=(imp/(2*(boxW+H))-ema)*0.02;}
     hitsEma+=(hits-hitsEma)*0.02;
   }
+  // Molecules that take up space and bounce off each other push a little harder on the walls than an ideal gas
+  // (by Z, the hard-disc factor). The gauge divides by Z so its reading follows the ideal gas laws the page teaches.
+  function zf(){const e=N*Math.PI*R*R/((boxW-2*R)*(H-2*R));return (1+e*e/8)/((1-e)*(1-e));}
+  function collide(){
+    const D=2*R,D2=D*D;let hit=false;
+    for(let i=0;i<N;i++){
+      const a=P[i];
+      for(let j=i+1;j<N;j++){
+        const b=P[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+        if(d2>=D2)continue;
+        let d=Math.sqrt(d2),nx,ny;
+        if(d<1e-6){const t=Math.random()*6.283;nx=Math.cos(t);ny=Math.sin(t);d=0;}else{nx=dx/d;ny=dy/d;}
+        const ov=(D-d)/2;
+        a.x-=nx*ov;a.y-=ny*ov;b.x+=nx*ov;b.y+=ny*ov;
+        const va=a.vx*nx+a.vy*ny,vb=b.vx*nx+b.vy*ny;
+        if(va-vb>0){a.vx+=(vb-va)*nx;a.vy+=(vb-va)*ny;b.vx+=(va-vb)*nx;b.vy+=(va-vb)*ny;hit=true;}
+      }
+    }
+    // pushing two molecules apart can leave one just outside a wall: put it back (not a wall hit)
+    for(let i=0;i<N;i++){const p=P[i];p.x=Math.min(Math.max(p.x,R),boxW-R);p.y=Math.min(Math.max(p.y,R),H-R);}
+    // a collision shares the energy out differently: keep each molecule's share (g) in step with its new speed
+    if(hit){const u=spd({g:1});if(u>1e-9)for(let i=0;i<N;i++){const p=P[i],v=Math.hypot(p.vx,p.vy);p.g=v/u;if(v>1e-9){p.ux=p.vx/v;p.uy=p.vy/v;}}}
+  }
     // every hit on a wall is kept for a few frames, so the picture can show it: [wall, place along it, age]
     var flashes=[];
-    function stepF(){ var i, p, pv=[];
-      for(i=0;i<N;i++) pv.push(P[i].vx, P[i].vy);
+    function stepF(){
       step();
       flashes.forEach(function(f){ f[2]++; }); while(flashes.length && flashes[0][2]>12) flashes.shift();
-      for(i=0;i<N;i++){ p=P[i];
-        if(pv[2*i]<0 && p.vx>0) flashes.push([0,p.y,0]); else if(pv[2*i]>0 && p.vx<0) flashes.push([1,p.y,0]);
-        if(pv[2*i+1]<0 && p.vy>0) flashes.push([2,p.x,0]); else if(pv[2*i+1]>0 && p.vy<0) flashes.push([3,p.x,0]); }
+      wh.forEach(function(w){ flashes.push([w[0],w[1],0]); });
       if(flashes.length>90) flashes.splice(0,flashes.length-90);
     }
     return { setT:setT, setV:function(v){ vol=v; if(paused){ boxW=BW*vol; P.forEach(function(p){ if(p.x>boxW-R) p.x=boxW-R; }); } }, getT:function(){ return T; }, getV:function(){ return vol; },
       pistonX:function(){ return boxW; }, W:W, H:H, BW:BW, R:R, setN:setN, getN:function(){ return N; }, setSpeedFactor:function(v){ sf=v; speeds(); },
       shares:function(){ return P.slice(0,N).map(function(p){ return p.g*p.g; }); },       // each molecule's kinetic energy as a multiple of the mean
-      pressure:function(){ return ema*1e4; }, hitRate:function(){ return hitsEma*60; }, setPaused:function(v){ paused=v; }, isPaused:function(){ return paused; },
+      pressure:function(){ return ema*1e4/zf(); }, hitRate:function(){ return hitsEma*60; }, setPaused:function(v){ paused=v; }, isPaused:function(){ return paused; },
       step:stepF, P:P, flashes:flashes, redraw:function(){ dirty=true; } };
   })();
 
