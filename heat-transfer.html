@@ -459,6 +459,13 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
+/* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
+.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.calc-hint-row:not([hidden]){display:contents}
+.calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
+.calc-hints:empty{display:none}
+@media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
 .calc-working{grid-column:1/-1;font-size:13px}
@@ -1292,8 +1299,15 @@ const calcNum=x=>{const v=+(+x).toPrecision(10),q=String(Math.abs(v)).split('.')
 const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true});
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
+  // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
+  // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it.
+  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;return e&&!h.some(x=>x.indexOf(e)>=0)?['Use '+e+'.'].concat(h):h;};
+  // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
+  // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
+  const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
+  if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=q.hints||[],r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
     r.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
@@ -1310,7 +1324,7 @@ function createCalc(cfg){
     wrap.appendChild(row);
     // Hints on demand (6 Nov 2026): a question with hints:[...] gets a Hint button that shows one more hint per press
     row.querySelector('.calc-hint-btn').addEventListener('click',()=>{
-      const h=qs[i].hints||[],ol=row.querySelector('.calc-hints'),n=ol.children.length;
+      const h=H(qs[i]),ol=row.querySelector('.calc-hints'),n=ol.children.length;
       if(n<h.length){const li=mk('li','',FR(h[n]));ol.appendChild(li);}
       hintLabel(row,qs[i]);
     });
@@ -1324,35 +1338,46 @@ function createCalc(cfg){
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
-  const b=bar(host,[{label:'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
   // shows the same problems.
-  const makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
+  let makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
   // Cycle (Alex, 8 Dec 2026): a one-question card given cfg.cycle (or questions.cycle), a list of generators, shows one
   // question at a time; Next question steps through the generators in turn (seed % length picks one), with new numbers.
   const cyc=cfg.cycle||qs.cycle;
   // Saved answers carry a signature of the card's questions and generators, so answers saved before a card was changed
   // are not loaded into its new questions (no STORE_KEY bump needed for a Calculate change). A card built with calcFix
   // ignores answers saved before signatures existed.
-  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
+  const sig=(()=>{const t=(LV||fixed).map((q,i)=>q.q+'|'+q.answer+'|'+((LV?q.make:makers[i])||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
   const apply=s=>{
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
       const m=cyc?cyc[s%cyc.length]:makers[i];
-      Object.assign(q,{hint:undefined,hints:undefined},s&&m?m(rnd):fixed[i]);
+      Object.assign(q,{hint:undefined,hints:undefined,eq:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
       row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';
     });
   };
   if(makers.some(Boolean)){
-    const nb=mk('button','btn',cyc?'Next question':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
+    const nb=mk('button','btn',cyc?'Next question':qs.length===1?'New problem':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
     nb.addEventListener('click',()=>{
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
-      reset();b.say(cyc?'':'New problems: same skills, new questions.','');});
+      reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
+  if(LV){
+    if(!document.getElementById('calc-level-css')){const st=document.createElement('style');st.id='calc-level-css';
+      st.textContent='.calc-level{display:inline-flex}.calc-level .btn+.btn{margin-left:-1px}.calc-level .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700;position:relative}';
+      document.head.appendChild(st);}
+    const sw=mk('span','calc-level');sw.setAttribute('role','group');sw.setAttribute('aria-label','Level');
+    ['Easy','Hard'].forEach((t,k)=>{const x=mk('button','btn',t);x.type='button';x.setAttribute('aria-pressed',String(k===0));
+      x.addEventListener('click',()=>{if(k!==lvl){setLv(k);apply(0);reset();}});sw.appendChild(x);});
+    b.el.insertBefore(sw,b.msg);
+  }
+  function setLv(k){lvl=k;makers=[LV[k].make];fixed=[Object.assign({},LV[k])];
+    b.el.querySelectorAll('.calc-level .btn').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===k)));}
   function check(){
     let ok=0,blank=0,bad=0;
     qs.forEach((q,i)=>{
@@ -1365,7 +1390,7 @@ function createCalc(cfg){
       if(isFinite(v)&&numClose(v,q.answer)){inp.disabled=true;inp.classList.add('pop');inp.classList.remove('is-wrong');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
       else{bad++;inp.classList.add('is-wrong');inp.closest('.calc-input-row').querySelector('.calc-show').hidden=false;fb.textContent=q.hint||'Not quite. Check the rearrangement and the units, then try again.';fb.className='calc-fb bad';}
     });
-    if(ok===qs.length){b.say('All '+qs.length+' correct.','good');celebrate(b.msg);}
+    if(ok===qs.length){b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');celebrate(b.msg);}
     else b.say(ok+' of '+qs.length+' correct'+(blank?', '+blank+' left blank':'')+'.',bad?'bad':'');
   }
   function reset(){
@@ -1374,9 +1399,10 @@ function createCalc(cfg){
   }
   const inp=i=>document.getElementById(id+'-'+i);
   return track(host,{reset:reset,
-    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig}),
+    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig,lv:lvl}),
     setState:s=>{
       if(!s||(s.sig===undefined?fixed.some(q=>q.fresh):s.sig!==sig))return;
+      if(LV)setLv(s.lv===1?1:0);
       if(makers.some(Boolean))apply((s&&s.seed)||0);
       reset();
       qs.forEach((q,i)=>{
@@ -1384,7 +1410,7 @@ function createCalc(cfg){
         e.value=v;
         if(s.ok&&s.ok[i]){e.disabled=true;const fb=e.closest('.calc-input-row').querySelector('.calc-fb');fb.textContent='Correct.';fb.className='calc-fb good';}
       });
-      if(qs.every((q,i)=>inp(i).disabled))b.say('All '+qs.length+' correct.','good');
+      if(qs.every((q,i)=>inp(i).disabled))b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');
     },
     isDone:()=>qs.every((q,i)=>inp(i).disabled)});
 }
@@ -1798,7 +1824,7 @@ function unitsAct(panel,intro,rows,extras){
   return g;
 }
 // A Calculate card. fig (optional HTML: a graph, table or diagram) sits beside the questions on wide screens.
-function calcAct(panel,title,intro,questions,fig){
+function calcAct(panel,title,intro,questions,fig,eq){
   const body=act(panel,'Calculate',title,intro);
   let host=body;
   if(fig){
@@ -1806,7 +1832,7 @@ function calcAct(panel,title,intro,questions,fig){
     split.appendChild(mk('div','graph-fig',fig));
     host=mk('div','');split.appendChild(host);
   }
-  return createCalc({host:host,questions:questions});
+  return createCalc({host:host,questions:questions,eq:eq});
 }
 // Spot the error: several worked examples side by side in one card.
 function spotAct(panel,title,examples){

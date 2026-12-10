@@ -471,6 +471,13 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
+/* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
+.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.calc-hint-row:not([hidden]){display:contents}
+.calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
+.calc-hints:empty{display:none}
+@media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
 .calc-working{grid-column:1/-1;font-size:13px}
@@ -1239,8 +1246,15 @@ const calcNum=x=>{const v=+(+x).toPrecision(10),q=String(Math.abs(v)).split('.')
 const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true});
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
+  // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
+  // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it.
+  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;return e&&!h.some(x=>x.indexOf(e)>=0)?['Use '+e+'.'].concat(h):h;};
+  // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
+  // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
+  const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
+  if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=q.hints||[],r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
     r.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
@@ -1257,7 +1271,7 @@ function createCalc(cfg){
     wrap.appendChild(row);
     // Hints on demand (6 Nov 2026): a question with hints:[...] gets a Hint button that shows one more hint per press
     row.querySelector('.calc-hint-btn').addEventListener('click',()=>{
-      const h=qs[i].hints||[],ol=row.querySelector('.calc-hints'),n=ol.children.length;
+      const h=H(qs[i]),ol=row.querySelector('.calc-hints'),n=ol.children.length;
       if(n<h.length){const li=mk('li','',FR(h[n]));ol.appendChild(li);}
       hintLabel(row,qs[i]);
     });
@@ -1271,35 +1285,46 @@ function createCalc(cfg){
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
-  const b=bar(host,[{label:'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
   // shows the same problems.
-  const makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
+  let makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
   // Cycle (Alex, 8 Dec 2026): a one-question card given cfg.cycle (or questions.cycle), a list of generators, shows one
   // question at a time; Next question steps through the generators in turn (seed % length picks one), with new numbers.
   const cyc=cfg.cycle||qs.cycle;
   // Saved answers carry a signature of the card's questions and generators, so answers saved before a card was changed
   // are not loaded into its new questions (no STORE_KEY bump needed for a Calculate change). A card built with calcFix
   // ignores answers saved before signatures existed.
-  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
+  const sig=(()=>{const t=(LV||fixed).map((q,i)=>q.q+'|'+q.answer+'|'+((LV?q.make:makers[i])||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
   const apply=s=>{
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
       const m=cyc?cyc[s%cyc.length]:makers[i];
-      Object.assign(q,{hint:undefined,hints:undefined},s&&m?m(rnd):fixed[i]);
+      Object.assign(q,{hint:undefined,hints:undefined,eq:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
       row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';
     });
   };
   if(makers.some(Boolean)){
-    const nb=mk('button','btn',cyc?'Next question':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
+    const nb=mk('button','btn',cyc?'Next question':qs.length===1?'New problem':'New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
     nb.addEventListener('click',()=>{
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
-      reset();b.say(cyc?'':'New problems: same skills, new questions.','');});
+      reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
+  if(LV){
+    if(!document.getElementById('calc-level-css')){const st=document.createElement('style');st.id='calc-level-css';
+      st.textContent='.calc-level{display:inline-flex}.calc-level .btn+.btn{margin-left:-1px}.calc-level .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700;position:relative}';
+      document.head.appendChild(st);}
+    const sw=mk('span','calc-level');sw.setAttribute('role','group');sw.setAttribute('aria-label','Level');
+    ['Easy','Hard'].forEach((t,k)=>{const x=mk('button','btn',t);x.type='button';x.setAttribute('aria-pressed',String(k===0));
+      x.addEventListener('click',()=>{if(k!==lvl){setLv(k);apply(0);reset();}});sw.appendChild(x);});
+    b.el.insertBefore(sw,b.msg);
+  }
+  function setLv(k){lvl=k;makers=[LV[k].make];fixed=[Object.assign({},LV[k])];
+    b.el.querySelectorAll('.calc-level .btn').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===k)));}
   function check(){
     let ok=0,blank=0,bad=0;
     qs.forEach((q,i)=>{
@@ -1312,7 +1337,7 @@ function createCalc(cfg){
       if(isFinite(v)&&numClose(v,q.answer)){inp.disabled=true;inp.classList.add('pop');inp.classList.remove('is-wrong');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
       else{bad++;inp.classList.add('is-wrong');inp.closest('.calc-input-row').querySelector('.calc-show').hidden=false;fb.textContent=q.hint||'Not quite. Check the rearrangement and the units, then try again.';fb.className='calc-fb bad';}
     });
-    if(ok===qs.length){b.say('All '+qs.length+' correct.','good');celebrate(b.msg);}
+    if(ok===qs.length){b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');celebrate(b.msg);}
     else b.say(ok+' of '+qs.length+' correct'+(blank?', '+blank+' left blank':'')+'.',bad?'bad':'');
   }
   function reset(){
@@ -1321,9 +1346,10 @@ function createCalc(cfg){
   }
   const inp=i=>document.getElementById(id+'-'+i);
   return track(host,{reset:reset,
-    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig}),
+    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig,lv:lvl}),
     setState:s=>{
       if(!s||(s.sig===undefined?fixed.some(q=>q.fresh):s.sig!==sig))return;
+      if(LV)setLv(s.lv===1?1:0);
       if(makers.some(Boolean))apply((s&&s.seed)||0);
       reset();
       qs.forEach((q,i)=>{
@@ -1331,7 +1357,7 @@ function createCalc(cfg){
         e.value=v;
         if(s.ok&&s.ok[i]){e.disabled=true;const fb=e.closest('.calc-input-row').querySelector('.calc-fb');fb.textContent='Correct.';fb.className='calc-fb good';}
       });
-      if(qs.every((q,i)=>inp(i).disabled))b.say('All '+qs.length+' correct.','good');
+      if(qs.every((q,i)=>inp(i).disabled))b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');
     },
     isDone:()=>qs.every((q,i)=>inp(i).disabled)});
 }
@@ -1756,7 +1782,7 @@ function unitsAct(panel,intro,rows,extras){
   return g;
 }
 // A Calculate card. fig (optional HTML: a graph, table or diagram) sits beside the questions on wide screens.
-function calcAct(panel,title,intro,questions,fig){
+function calcAct(panel,title,intro,questions,fig,eq){
   const body=act(panel,'Calculate',title,intro);
   let host=body;
   if(fig){
@@ -1764,7 +1790,7 @@ function calcAct(panel,title,intro,questions,fig){
     split.appendChild(mk('div','graph-fig',fig));
     host=mk('div','');split.appendChild(host);
   }
-  return createCalc({host:host,questions:questions});
+  return createCalc({host:host,questions:questions,eq:eq});
 }
 // Spot the error: several worked examples side by side in one card.
 function spotAct(panel,title,examples){
@@ -1965,7 +1991,7 @@ const td_q2=rnd=>{
   return {q:'A crewed spaceship flies at '+bs+'c to '+star+' '+D.toFixed(1)+' light-years from the Earth (distance measured from the Earth). The journey time measured by the crew is',unit:'years',answer:a,
     hints:['In the Earth’s frame, light travels 1 light-year in 1 year, so the ship takes [[distance|speed]] years.','The crew’s clock measures the proper time: use Δt = γΔt₀.'],
     working:wk(['d = '+D.toFixed(1)+' ly','v = '+bs+'c','Δt₀ = ?'],['Δt = [[d|v]]','Δt = [['+D.toFixed(1)+'|'+bs+']]','Δt = '+f4(T)+' years'].concat(gamLines(b),['Δt = γΔt₀',f4(T)+' = '+g+'Δt₀','Δt₀ = [['+f4(T)+'|'+g+']]','Δt₀ = '+f3(a)+' years']))};};
-calcAct('dilation','Δt = γΔt₀','γ = '+fr('1','√(1 − '+VC+')')+'. Give speeds as a multiple of c (0.80c is typed as 0.80). Press New problems for another pair.',[calcFix(td_q1,3),calcFix(td_q2,4)]);
+calcAct('dilation','Time dilation','Give speeds as a multiple of c (0.80c is typed as 0.80).',[calcFix(td_q1,3),calcFix(td_q2,4)],null,'Δt = γΔt₀, where γ = '+fr('1','√(1 − '+VC+')'));
 
 /* ================= 4. LENGTH CONTRACTION ================= */
 quickCheck('contraction','Which length is the proper length?',[
@@ -2012,7 +2038,7 @@ const lc_q2=rnd=>{
   return {q:'Two stars are '+D.toFixed(1)+' light-years apart, measured from the Earth, where both are at rest. A probe flies from one to the other at '+bs+'c. In the probe’s frame, the trip takes',unit:'years',answer:a,
     hints:['In the probe’s frame the distance between the stars is contracted: L = [[L₀|γ]].','The stars move past the probe at '+bs+'c, and light travels 1 light-year in 1 year: time = [[distance|speed]].'],
     working:wk(['L₀ = '+D.toFixed(1)+' ly','v = '+bs+'c','t = ?'],gamLines(b).concat(['L = [[L₀|γ]]','L = [['+D.toFixed(1)+'|'+g+']]','L = '+f4(L)+' ly','t = [[L|v]]','t = [['+f4(L)+'|'+bs+']]','t = '+f3(a)+' years']))};};
-calcAct('contraction','L = [[L₀|γ]]','γ = '+fr('1','√(1 − '+VC+')')+'. Give speeds as a multiple of c. Press New problems for another pair.',[calcFix(lc_q1,5),calcFix(lc_q2,6)]);
+calcAct('contraction','Length contraction','Give speeds as a multiple of c.',[calcFix(lc_q1,5),calcFix(lc_q2,6)],null,'L = [[L₀|γ]], where γ = '+fr('1','√(1 − '+VC+')'));
 
 /* ================= 5. THE MUON EXPERIMENT ================= */
 exploreFrameQ('muons','Muons from a mountain top to sea level','Muons pass detector 1 on a mountain top and fall to detector 2 at sea level. Compare the Earth’s frame (left) with the muons’ frame (right), and switch Relativity to Galilean to see what would happen without it. Then press <b>Experiment</b> to count the muons at both detectors.',
@@ -2060,7 +2086,7 @@ const mu_q2=rnd=>{
   return {q:'Muons travel at '+b+'c. Their half-life at rest is 1.5 µs. In the Earth’s frame, the distance they travel while half of them decay is',unit:'km',answer:d,
     hints:['Find γ, then the muons’ half-life in the Earth’s frame: γ × 1.5 µs.','Distance = speed × time, with the time in seconds.'],
     working:wk(['v = '+sci(v,4)+' m s⁻¹','T½ at rest = 1.5 µs','d = ?'],gamLines(b).concat(['T½ = γ × 1.5 µs','T½ = '+g+' × 1.5','T½ = '+f4(T)+' µs = '+sci(T*1e-6,4)+' s','d = vT½','d = '+sci(v,4)+' × '+sci(T*1e-6,4),'d = '+calcNum(R3(v*T*1e-6))+' m = '+f3(d)+' km']))};};
-calcAct('muonnums','Muons in the Earth’s frame','The muons’ half-life at rest is 1.5 µs. '+CC+' Press New problems for another pair.',[calcFix(mu_q1,7),calcFix(mu_q2,8)]);
+calcAct('muonnums','Muons in the Earth’s frame','The muons’ half-life at rest is 1.5 µs. '+CC+'',[calcFix(mu_q1,7),calcFix(mu_q2,8)]);
 // Q1: the height in the Earth's frame from the contracted height (a rearrangement of L = L₀/γ)
 const mm_q1=rnd=>{
   const b=calcPick(rnd,MV),g=f4(gam(b)),L=calcPick(rnd,[300,400,500,600,750,900]),a=R3(L*g/1000);
@@ -2072,7 +2098,7 @@ const mm_q2=rnd=>{
   return {q:'Muons are made '+h.toFixed(1)+' km above sea level (measured from the Earth) and travel down at '+b+'c. Their half-life at rest is 1.5 µs. Working in the muons’ frame, the percentage of them that reach sea level is',unit:'%',answer:p,
     hints:['In the muons’ frame the atmosphere is contracted: L = [[L₀|γ]].','Sea level moves up to the muons at '+b+'c: t = [[L|v]].','The muons are at rest in their own frame, so use the half-life at rest: n = [[t|1.5 µs]], and the fraction left is (½)ⁿ.'],
     working:wk(['L₀ = '+calcNum(h*1000)+' m','v = '+sci(v,4)+' m s⁻¹','T½ = 1.5 µs','percentage = ?'],gamLines(b).concat(['L = [[L₀|γ]]','L = [['+calcNum(h*1000)+'|'+g+']]','L = '+calcNum(L)+' m','t = [[L|v]]','t = [['+calcNum(L)+'|'+sci(v,4)+']]','t = '+f4(t)+' µs','n = [['+f4(t)+'|1.5]]','n = '+f4(n),'fraction = (½)<sup>'+f4(n)+'</sup>','fraction = '+R3(Math.pow(0.5,n)),'percentage = '+f3(p)+' %']))};};
-calcAct('muonnums','Muons in the muons’ frame','Work in the muons’ frame: they are at rest, and the Earth moves up to meet them. Try the second question with the same numbers as the Earth’s frame one above: both frames must give the same percentage. '+CC+' Press New problems for another pair.',[calcFix(mm_q1,9),calcFix(mm_q2,10)]);
+calcAct('muonnums','Muons in the muons’ frame','Work in the muons’ frame: they are at rest, and the Earth moves up to meet them. Try the second question with the same numbers as the Earth’s frame one above: both frames must give the same percentage. '+CC+'',[calcFix(mm_q1,9),calcFix(mm_q2,10)]);
 
 /* ================= 6b–6d. SPACE–TIME DIAGRAMS (TODO 5ae, 21 Nov 2026) =================
    Frames animations/spacetime-diagram.html (Explore views and its Questions mode, which holds the drawing kinds).
@@ -2113,7 +2139,7 @@ const st_q2=rnd=>{
   return {q:'A spaceship passes the Earth at ct = 0, when its clock and the Earth’s clocks all read zero, and moves away at '+bs+'c. Event E happens on the ship when the ship’s clock reads '+n1(n)+' years. In the Earth’s frame, the distance of event E from the Earth is',unit:'ly',answer:x,
     hints:['The ship’s clock is at the start and at E, so '+n1(n)+' years is the proper time. In the Earth’s frame the time is longer: Δt = γΔt₀.','Distance = speed × time: at '+bs+'c for t years the ship goes '+bs+' × t light-years.'],
     working:wk(['v = '+bs+'c','Δt₀ = '+n1(n)+' years','x = ?'],gamLines(b).concat(['Δt = γΔt₀','Δt = '+g+' × '+n1(n),'Δt = '+f4(t)+' years','x = vt','x = '+bs+' × '+f4(t),'x = '+f3(x)+' ly']))};};
-calcAct('spacetime','Reading the diagram','x and ct are in light-years (ly), so a speed is a multiple of c (0.80c is typed as 0.80). γ = '+fr('1','√(1 − '+VC+')')+'. Press New problems for another pair.',[calcFix(st_q1,11),calcFix(st_q2,12)]);
+calcAct('spacetime','Reading the diagram','x and ct are in light-years (ly), so a speed is a multiple of c (0.80c is typed as 0.80).',[calcFix(st_q1,11),calcFix(st_q2,12)],null,'γ = '+fr('1','√(1 − '+VC+')'));
 
 /* ---- 6c. Simultaneity and the Interval ---- */
 exploreFrameQ('simul','When is “at the same time”?','Drag events A and B. The dashed lines through them, parallel to each frame’s x axis, are that frame’s lines of “now”: two events are simultaneous in a frame when one such line passes through both. Use the buttons to put B at the same time as A in S, then in S′, and change v. The <a href="animations/spacetime-diagram.html?part=interval">Interval view</a> shows (cΔt)² − (Δx)² in both frames.',
@@ -2160,7 +2186,7 @@ const sm_q2=rnd=>{
   return {q:'In the Earth’s frame S, events P and Q are Δx = '+n1(dx)+' ly apart, with cΔt = '+n1(cdt)+' ly between them. In the frame of a spaceship moving along the x axis, Δx′ = '+m3(dxp)+' ly. Using the space–time interval, cΔt′ in the ship’s frame is',unit:'ly',answer:a,
     hints:['The interval is the same in both frames: (cΔt′)² − (Δx′)² = (cΔt)² − (Δx)².','Work out the right-hand side first, then add (Δx′)² and take the square root.'],
     working:wk(['Δx = '+n1(dx)+' ly','cΔt = '+n1(cdt)+' ly','Δx′ = '+m3(dxp)+' ly','cΔt′ = ?'],['(cΔt′)² − (Δx′)² = (cΔt)² − (Δx)²','(cΔt′)² − '+(dxp<0?'('+m3(dxp)+')':m3(dxp))+'² = '+n1(cdt)+'² − '+n1(dx)+'²','(cΔt′)² − '+f4(d2)+' = '+f4(s2),'(cΔt′)² = '+f4(s2)+' + '+f4(d2),'(cΔt′)² = '+f4(R4(s2+d2)),'cΔt′ = √'+f4(R4(s2+d2)),'cΔt′ = '+f3(a)+' ly'])};};
-calcAct('simul','Δt′ = γ(Δt − [[vΔx|c²]]) and the interval','x and ct are in light-years (ly). γ = '+fr('1','√(1 − '+VC+')')+'; the interval (Δs)² = (cΔt)² − (Δx)² is the same in every inertial frame. Press New problems for another pair.',[calcFix(sm_q1,13),calcFix(sm_q2,14)]);
+calcAct('simul','Simultaneity and the spacetime interval','x and ct are in light-years (ly).',[calcFix(sm_q1,13),calcFix(sm_q2,14)],null,'Δt′ = γ(Δt − [[vΔx|c²]]), where γ = '+fr('1','√(1 − '+VC+')')+'. The interval (Δs)² = (cΔt)² − (Δx)² is the same in every inertial frame');
 
 /* ---- 6d. Transformations ---- */
 exploreFrameQ('transform','Adding velocities','A probe (or a light signal) is sent from the Earth at u. The ship moves at v. Compare the probe’s speed u′ in the ship’s frame by the relativistic equation and by Galilean relativity, at slow and at fast speeds, and watch it in each frame’s strip.',
@@ -2202,7 +2228,7 @@ const tr_q1=rnd=>{
 const tr_q2=rnd=>{
   const b=calcPick(rnd,STV),g=f4(gam(b)),bs=bS(b),x=calcPick(rnd,[2.0,3.0,4.0,5.0]),ct=calcPick(rnd,[1.0,2.0,3.0,4.0,6.0]);
   const head='Frame S′ moves at '+bs+'c in the +x direction of frame S, and the origins meet at ct = ct′ = 0. Event E is at x = '+n1(x)+' ly, ct = '+n1(ct)+' ly in S. ';
-  const hints=['Find γ first.','Write the transformation with every term in light-years: vt = [[v|c]] × ct.','A negative answer is possible: type the minus sign.'];
+  const hints=['Find γ = '+fr('1','√(1 − '+VC+')')+' first.','Write the transformation with every term in light-years: vt = [[v|c]] × ct.','A negative answer is possible: type the minus sign.'];
   if(rnd()<0.5){
     const vt=R4(b*ct),inner=R4(x-vt),a=R3(+g*inner);
     return {q:head+'The x′ coordinate of E is',unit:'ly',answer:a,hints:hints,
@@ -2210,7 +2236,7 @@ const tr_q2=rnd=>{
   const vx=R4(b*x),inner=R4(ct-vx),a=R3(+g*inner);
   return {q:head+'The ct′ coordinate of E is',unit:'ly',answer:a,hints:[hints[0],'Multiply t′ = γ(t − [[vx|c²]]) through by c: ct′ = γ(ct − [[v|c]]x).',hints[2]],
     working:wk(['v = '+bs+'c','x = '+n1(x)+' ly','ct = '+n1(ct)+' ly','ct′ = ?'],gamLines(b).concat(['t′ = γ(t − [[vx|c²]])','ct′ = γ(ct − [[v|c]]x)','ct′ = '+g+' × ('+n1(ct)+' − '+bs+' × '+n1(x)+')','ct′ = '+g+' × '+pq(inner),'ct′ = '+m3(a)+' ly']))};};
-calcAct('transform','Velocity addition and the Lorentz transformation','Speeds are multiples of c (0.80c is typed as 0.80); x and ct are in light-years. γ = '+fr('1','√(1 − '+VC+')')+'. Press New problems for another pair.',[calcFix(tr_q1,15),calcFix(tr_q2,16)]);
+calcAct('transform','Velocity addition and the Lorentz transformation','Speeds are multiples of c (0.80c is typed as 0.80); x and ct are in light-years.',[calcFix(tr_q1,15),calcFix(tr_q2,16)]);
 
 /* ================= 7. EXAM ================= */
 // One original structured question (not from a paper). Model answers checked against the IB mark schemes (TODO 5af, 21 Nov 2026).

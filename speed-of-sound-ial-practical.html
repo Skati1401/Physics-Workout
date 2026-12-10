@@ -423,6 +423,13 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
+/* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
+.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.calc-hint-row:not([hidden]){display:contents}
+.calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
+.calc-hints:empty{display:none}
+@media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
 .calc-working{grid-column:1/-1;font-size:13px}
@@ -1176,8 +1183,15 @@ const calcNum=x=>{const v=+(+x).toPrecision(10),q=String(Math.abs(v)).split('.')
 const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true});
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
+  // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
+  // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it.
+  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;return e&&!h.some(x=>x.indexOf(e)>=0)?['Use '+e+'.'].concat(h):h;};
+  // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
+  // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
+  const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
+  if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=q.hints||[],r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
     r.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
@@ -1194,7 +1208,7 @@ function createCalc(cfg){
     wrap.appendChild(row);
     // Hints on demand (6 Nov 2026): a question with hints:[...] gets a Hint button that shows one more hint per press
     row.querySelector('.calc-hint-btn').addEventListener('click',()=>{
-      const h=qs[i].hints||[],ol=row.querySelector('.calc-hints'),n=ol.children.length;
+      const h=H(qs[i]),ol=row.querySelector('.calc-hints'),n=ol.children.length;
       if(n<h.length){const li=mk('li','',FR(h[n]));ol.appendChild(li);}
       hintLabel(row,qs[i]);
     });
@@ -1213,19 +1227,19 @@ function createCalc(cfg){
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
   // shows the same problems.
-  const makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
+  let makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
   // Cycle (Alex, 8 Dec 2026): a one-question card given cfg.cycle (or questions.cycle), a list of generators, shows one
   // question at a time; Next question steps through the generators in turn (seed % length picks one), with new numbers.
   const cyc=cfg.cycle||qs.cycle;
   // Saved answers carry a signature of the card's questions and generators, so answers saved before a card was changed
   // are not loaded into its new questions (no STORE_KEY bump needed for a Calculate change). A card built with calcFix
   // ignores answers saved before signatures existed.
-  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
+  const sig=(()=>{const t=(LV||fixed).map((q,i)=>q.q+'|'+q.answer+'|'+((LV?q.make:makers[i])||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
   const apply=s=>{
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
       const m=cyc?cyc[s%cyc.length]:makers[i];
-      Object.assign(q,{hint:undefined,hints:undefined},s&&m?m(rnd):fixed[i]);
+      Object.assign(q,{hint:undefined,hints:undefined,eq:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
       row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';
@@ -1237,6 +1251,17 @@ function createCalc(cfg){
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
       reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
+  if(LV){
+    if(!document.getElementById('calc-level-css')){const st=document.createElement('style');st.id='calc-level-css';
+      st.textContent='.calc-level{display:inline-flex}.calc-level .btn+.btn{margin-left:-1px}.calc-level .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700;position:relative}';
+      document.head.appendChild(st);}
+    const sw=mk('span','calc-level');sw.setAttribute('role','group');sw.setAttribute('aria-label','Level');
+    ['Easy','Hard'].forEach((t,k)=>{const x=mk('button','btn',t);x.type='button';x.setAttribute('aria-pressed',String(k===0));
+      x.addEventListener('click',()=>{if(k!==lvl){setLv(k);apply(0);reset();}});sw.appendChild(x);});
+    b.el.insertBefore(sw,b.msg);
+  }
+  function setLv(k){lvl=k;makers=[LV[k].make];fixed=[Object.assign({},LV[k])];
+    b.el.querySelectorAll('.calc-level .btn').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===k)));}
   function check(){
     let ok=0,blank=0,bad=0;
     qs.forEach((q,i)=>{
@@ -1258,9 +1283,10 @@ function createCalc(cfg){
   }
   const inp=i=>document.getElementById(id+'-'+i);
   return track(host,{reset:reset,
-    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig}),
+    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig,lv:lvl}),
     setState:s=>{
       if(!s||(s.sig===undefined?fixed.some(q=>q.fresh):s.sig!==sig))return;
+      if(LV)setLv(s.lv===1?1:0);
       if(makers.some(Boolean))apply((s&&s.seed)||0);
       reset();
       qs.forEach((q,i)=>{
@@ -1275,7 +1301,7 @@ function createCalc(cfg){
 
 // One question per card (Alex, 10 Dec 2026): an IAL or IB practical's Calculate tab shows one question on each card, with hints,
 // paired two to a row. New problem (or Next question, on a card given cycle) gives another version. cards: [{title, intro, and one of
-// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none)}].
+// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none); eq (hint 1, never shown on the card)}].
 function calcCards(panel,cards){
   const made=cards.map((c,i)=>{
     const body=act(panel,'Calculate',c.title,c.intro||'');
@@ -1284,7 +1310,7 @@ function calcCards(panel,cards){
     if(c.cycle){const cy=c.cycle.map(add);qs=Object.assign([calcFix(cy[0],c.seed||i+1)],{cycle:cy});}
     else if(c.gen)qs=[calcFix(add(c.gen),c.seed||i+1)];
     else{const q=Object.assign({},c.q);if(c.hints&&!q.hints)q.hints=c.hints;if(q.make)q.make=add(q.make);qs=[q];}
-    createCalc({host:body,questions:qs});
+    createCalc({host:body,questions:qs,eq:c.eq});
     return body.closest('.act');
   });
   for(let i=0;i+1<made.length;i+=2){const pr=mk('div','act-pair');made[i].parentNode.insertBefore(pr,made[i]);pr.appendChild(made[i]);pr.appendChild(made[i+1]);}
@@ -1928,24 +1954,24 @@ function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13
 /* ================= 6. CALCULATE ================= */
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Wavelength from the frequency',intro:'Use v = fλ and f = 1/T. For a phase difference, the fraction of a whole cycle (2π radians) is the same as the fraction of a wavelength.',q:{q:'A loudspeaker gives a note of frequency 2.75 kHz. The speed of sound in air is 340 m s⁻¹. What is the wavelength of the sound, in centimetres?',unit:'cm',answer:12.4,
+  {title:'Wavelength from the frequency',eq:'v = fλ and f = 1/T',intro:'For a phase difference, the fraction of a whole cycle (2π radians) is the same as the fraction of a wavelength.',q:{q:'A loudspeaker gives a note of frequency 2.75 kHz. The speed of sound in air is 340 m s⁻¹. What is the wavelength of the sound, in centimetres?',unit:'cm',answer:12.4,
      working:'f = 2.75 kHz = 2750 Hz<br>v = 340 m s⁻¹<br>λ = ?||v = fλ<br>340 = 2750λ<br>λ = [[340|2750]]<br>λ = 0.1236 m<br>λ = 12.4 cm',
      hints:['Change kHz to Hz first.','v = fλ gives λ in metres: multiply by 100 for centimetres.'],
      make:rnd=>{const f=calcPick(rnd,[1.25,1.60,3.40,4.25,6.80]),lam=340/(f*1000);
        return {q:`A loudspeaker gives a note of frequency ${f.toFixed(2)} kHz. The speed of sound in air is 340 m s⁻¹. What is the wavelength of the sound, in centimetres?`,unit:'cm',answer:+(lam*100).toPrecision(3),
          hints:['Change kHz to Hz first.','v = fλ gives λ in metres: multiply by 100 for centimetres.'],
          working:`f = ${f.toFixed(2)} kHz = ${Math.round(f*1000)} Hz<br>v = 340 m s⁻¹<br>λ = ?||v = fλ<br>340 = ${Math.round(f*1000)}λ<br>λ = [[340|${Math.round(f*1000)}]]<br>λ = ${(+lam.toPrecision(4))} m<br>λ = ${g3(lam*100)} cm`};}}},
-  {title:'Phase difference',intro:'Use v = fλ and f = 1/T. For a phase difference, the fraction of a whole cycle (2π radians) is the same as the fraction of a wavelength.',q:{q:'Sound of wavelength 0.160 m travels from a loudspeaker to a microphone. The microphone is moved 0.060 m further away. By how much does the phase difference between the two traces change, in radians?',unit:'rad',answer:2.36,
+  {title:'Phase difference',eq:'v = fλ and f = 1/T',intro:'For a phase difference, the fraction of a whole cycle (2π radians) is the same as the fraction of a wavelength.',q:{q:'Sound of wavelength 0.160 m travels from a loudspeaker to a microphone. The microphone is moved 0.060 m further away. By how much does the phase difference between the two traces change, in radians?',unit:'rad',answer:2.36,
      working:'λ = 0.160 m<br>path difference = 0.060 m<br>Δφ = ?||[[Δφ|2π]] = [[path difference|λ]]<br>[[Δφ|2π]] = [[0.060|0.160]]<br>[[Δφ|2π]] = 0.375<br>Δφ = 0.375 × 2π<br>Δφ = 2.36 rad',
      hints:['Find what fraction of a wavelength the microphone moved.','A whole wavelength is a phase difference of 2π radians.'],
      make:rnd=>{const lam=calcPick(rnd,[0.080,0.120,0.200,0.240]),k=calcPick(rnd,[0.125,0.25,0.625,0.75]),dx=lam*k;
        return {q:`Sound of wavelength ${lam.toFixed(3)} m travels from a loudspeaker to a microphone. The microphone is moved ${dx.toFixed(3)} m further away. By how much does the phase difference between the two traces change, in radians?`,unit:'rad',answer:+(2*Math.PI*k).toPrecision(3),
          hints:['Find what fraction of a wavelength the microphone moved.','A whole wavelength is a phase difference of 2π radians.'],
          working:`λ = ${lam.toFixed(3)} m<br>path difference = ${dx.toFixed(3)} m<br>Δφ = ?||[[Δφ|2π]] = [[path difference|λ]]<br>[[Δφ|2π]] = [[${dx.toFixed(3)}|${lam.toFixed(3)}]]<br>[[Δφ|2π]] = ${k}<br>Δφ = ${k} × 2π<br>Δφ = ${g3(2*Math.PI*k)} rad`};}}},
-  {title:'Choosing a time base',intro:'Use v = fλ and f = 1/T. For a phase difference, the fraction of a whole cycle (2π radians) is the same as the fraction of a wavelength.',q:{q:'An oscilloscope screen is 10 divisions wide. A student wants exactly 2 whole cycles of a 400 Hz note to fill the screen. What time base should she choose, in milliseconds per division?',unit:'ms per division',answer:0.5,
+  {title:'Choosing a time base',eq:'v = fλ and f = 1/T',intro:'For a phase difference, the fraction of a whole cycle (2π radians) is the same as the fraction of a wavelength.',q:{q:'An oscilloscope screen is 10 divisions wide. A student wants exactly 2 whole cycles of a 400 Hz note to fill the screen. What time base should she choose, in milliseconds per division?',unit:'ms per division',answer:0.5,
      working:'f = 400 Hz<br>2 cycles in 10 divisions<br>time base = ?||T = [[1|f]]<br>T = [[1|400]]<br>T = 2.5 × 10⁻³ s<br>T = 2.5 ms<br>time for 2 cycles = 2 × 2.5<br>time for 2 cycles = 5.0 ms<br>time base = [[5.0|10]]<br>time base = 0.50 ms per division',
      hints:['Find the period first, then the time for 2 cycles.','That time is spread over 10 divisions.']}},
-  {title:'Percentage uncertainty',intro:'Use v = fλ and f = 1/T. For a phase difference, the fraction of a whole cycle (2π radians) is the same as the fraction of a wavelength.',q:{q:'A student moves the microphone through 10 wavelengths. The distance moved is 23.0 cm, with an uncertainty of 0.2 cm. What is the percentage uncertainty in the wavelength?',unit:'%',answer:0.87,
+  {title:'Percentage uncertainty',eq:'v = fλ and f = 1/T',intro:'For a phase difference, the fraction of a whole cycle (2π radians) is the same as the fraction of a wavelength.',q:{q:'A student moves the microphone through 10 wavelengths. The distance moved is 23.0 cm, with an uncertainty of 0.2 cm. What is the percentage uncertainty in the wavelength?',unit:'%',answer:0.87,
      working:'distance = 23.0 cm<br>uncertainty = 0.2 cm<br>percentage uncertainty = ?||percentage uncertainty = [[uncertainty|distance]] × 100<br>percentage uncertainty = [[0.2|23.0]] × 100<br>percentage uncertainty = 0.87%',
      hints:['The wavelength is the distance divided by 10, and so is its uncertainty: the percentage uncertainty is the same as for the distance.','Over one wavelength (2.3 cm) the same 0.2 cm would be 8.7%.']}}
 ]);

@@ -173,7 +173,7 @@ frameAct('do','animations/refraction.html','measure&block=semi&entry=curved','Re
   const body=act('do','Calculate','The critical angle','Use your readings, and the animation.');
   createCalc({host:body,questions:[
     {q:'Go up 1° at a time from 41°. At what angle in the glass does no ray leave the flat face?',unit:'°',answer:42,working:'At 41° the ray leaves at 80° to the normal, close to the flat face.<br>At 42° no ray leaves: all the light is reflected inside.'},
-    {q:FR('The critical angle is between 41° and 42°. Take c = 41.5° and use sin c = [[1|n]] to find the refractive index of the glass.'),unit:'',answer:1.51,working:'sin c = [[1|n]]<br>sin 41.5° = [[1|n]]<br>0.6626 = [[1|n]]<br>n = [[1|0.6626]]<br>n = 1.51'}
+    {q:'The critical angle is between 41° and 42°. Take c = 41.5° and find the refractive index of the glass.',eq:'sin c = [[1|n]]',unit:'',answer:1.51,working:'sin c = [[1|n]]<br>sin 41.5° = [[1|n]]<br>0.6626 = [[1|n]]<br>n = [[1|0.6626]]<br>n = 1.51'}
   ]});
 }
 {

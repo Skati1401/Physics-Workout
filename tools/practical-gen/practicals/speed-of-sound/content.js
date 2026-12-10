@@ -278,7 +278,7 @@ function henryGraph(label){
   createCalc({host:side,questions:[
     {q:'Use the gradient of the line to find the speed of sound.',unit:'m/s',answer:333,working:'Two points on the line: (0.35 s, 100 m) and (1.25 s, 400 m)<br>gradient = [[change in distance|change in time]]<br>gradient = [[400 − 100|1.25 − 0.35]]<br>gradient = [[300|0.90]]<br>speed = 333 m/s'},
     {q:'At what time does the line cross the time axis?',unit:'s',answer:0.05,working:'Read along the time axis where the line starts: t = 0.05 s'},
-    {q:FR('Work out the speed from the 400 m point alone, using speed = [[distance|time]].'),unit:'m/s',answer:320,working:'speed = [[distance|time]]<br>speed = [[400|1.25]]<br>speed = 320 m/s'}
+    {q:'Work out the speed from the 400 m point alone.',eq:'speed = [[distance|time]]',unit:'m/s',answer:320,working:'speed = [[distance|time]]<br>speed = [[400|1.25]]<br>speed = 320 m/s'}
   ]});
 }
 {

@@ -376,13 +376,13 @@ frameAct('experiment','animations/iv-characteristics.html','','Current–voltage
 
 /* ================= 3. RESULTS ================= */
 {
-  const body=act('results','Calculate','Complete the results table','Arjun tests a filament lamp. Work out its resistance at each voltage, using V = I × R.');
+  const body=act('results','Calculate','Complete the results table','Arjun tests a filament lamp. Work out its resistance at each voltage.');
   const tbl=mk('div','table-scroll');
   tbl.innerHTML='<table class="units res-tbl"><thead><tr><th>Voltage (V)</th><th>Current (A)</th><th>Resistance (Ω)</th></tr></thead><tbody>'+
     [['1.0','0.10','10'],['2.0','0.16','?'],['3.0','0.21','14.3'],['4.0','0.25','?'],['5.0','0.28','17.9'],['6.0','0.30','?']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table>';
   body.appendChild(tbl);
   const w=(V,I,R)=>'V = I × R<br>'+V+' = '+I+' × R<br>R = [['+V+'|'+I+']]<br>R = '+R+' Ω';
-  createCalc({host:body,questions:[
+  createCalc({host:body,eq:'V = I × R',questions:[
     {q:'Resistance at 2.0 V',unit:'Ω',answer:12.5,working:w('2.0','0.16','12.5')},
     {q:'Resistance at 4.0 V',unit:'Ω',answer:16,working:w('4.0','0.25','16')},
     {q:'Resistance at 6.0 V',unit:'Ω',answer:20,working:w('6.0','0.30','20')}
@@ -438,11 +438,11 @@ function ivGraph(label){
     extra:(gx,gy)=>{const g0={gx:gx,gy:gy};return lab(g0,'A',4.6,0.52)+lab(g0,'B',5.5,0.15)+lab(g0,'C',5.5,0.36);}},GR)).svg;
 }
 {
-  const body=act('graphs','Calculate','Read the graph','The graph shows current against voltage for two resistors and a filament lamp, with the connections forwards (positive) and reversed (negative). Read values off the graph, then use V = I × R.');
+  const body=act('graphs','Calculate','Read the graph','The graph shows current against voltage for two resistors and a filament lamp, with the connections forwards (positive) and reversed (negative). Read values off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);
   split.appendChild(mk('div','graph-box',ivGraph('Current against voltage from −6 V to +6 V for lines A, B and C. A and B are straight lines through the origin. C is a curve through the origin, with the same shape in the negative quadrant as in the positive one')));
   const side=mk('div','graph-side');split.appendChild(side);
-  createCalc({host:side,questions:[
+  createCalc({host:side,eq:'V = I × R',questions:[
     {q:'Resistor A: what is its resistance?',unit:'Ω',answer:10,working:'At 5.0 V, I = 0.50 A<br>V = I × R<br>5.0 = 0.50 × R<br>R = [[5.0|0.50]]<br>R = 10 Ω'},
     {q:'Resistor B: what is its resistance?',unit:'Ω',answer:25,working:'At 5.0 V, I = 0.20 A<br>V = I × R<br>5.0 = 0.20 × R<br>R = [[5.0|0.20]]<br>R = 25 Ω'},
     {q:'Lamp C: what is the current at 4.0 V?',unit:'A',answer:0.25,working:'Read up from 4.0 V to line C, then across.<br>I = 0.25 A'},

@@ -264,10 +264,10 @@ const vq4=rnd=>{
 };
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Stokes’ law',intro:'Use F = 6πηrv. Type a power of ten as e.g. 6.0e-4.',gen:vq1,seed:3},
-  {title:'Upthrust',intro:'Upthrust = weight of liquid displaced, with V = [[4|3]]πr³; g = 9.81 N kg⁻¹.',gen:vq2,seed:2},
-  {title:'Terminal velocity',intro:'At terminal velocity weight = upthrust + viscous drag; g = 9.81 N kg⁻¹.',gen:vq3,seed:5},
-  {title:'Viscosity from a timed fall',intro:'v = [[distance|time]] at terminal velocity, and weight = upthrust + viscous drag; g = 9.81 N kg⁻¹.',gen:vq4,seed:1}
+  {title:'Stokes’ law',eq:'F = 6πηrv',intro:'Type a power of ten as e.g. 6.0e-4.',gen:vq1,seed:3},
+  {title:'Upthrust',eq:'upthrust = weight of liquid displaced, with V = [[4|3]]πr³',intro:'g = 9.81 N kg⁻¹.',gen:vq2,seed:2},
+  {title:'Terminal velocity',eq:'weight = upthrust + viscous drag at terminal velocity, with F = 6πηrv',intro:'g = 9.81 N kg⁻¹.',gen:vq3,seed:5},
+  {title:'Viscosity from a timed fall',eq:'v = [[distance|time]] at terminal velocity, and weight = upthrust + viscous drag',intro:'g = 9.81 N kg⁻¹.',gen:vq4,seed:1}
 ]);
 
 /* ================= 7. ACCURACY AND SAFETY ================= */

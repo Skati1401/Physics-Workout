@@ -423,6 +423,13 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
+/* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
+.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.calc-hint-row:not([hidden]){display:contents}
+.calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
+.calc-hints:empty{display:none}
+@media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
 .calc-working{grid-column:1/-1;font-size:13px}
@@ -1176,8 +1183,15 @@ const calcNum=x=>{const v=+(+x).toPrecision(10),q=String(Math.abs(v)).split('.')
 const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true});
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
+  // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
+  // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it.
+  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;return e&&!h.some(x=>x.indexOf(e)>=0)?['Use '+e+'.'].concat(h):h;};
+  // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
+  // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
+  const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
+  if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=q.hints||[],r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
     r.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
@@ -1194,7 +1208,7 @@ function createCalc(cfg){
     wrap.appendChild(row);
     // Hints on demand (6 Nov 2026): a question with hints:[...] gets a Hint button that shows one more hint per press
     row.querySelector('.calc-hint-btn').addEventListener('click',()=>{
-      const h=qs[i].hints||[],ol=row.querySelector('.calc-hints'),n=ol.children.length;
+      const h=H(qs[i]),ol=row.querySelector('.calc-hints'),n=ol.children.length;
       if(n<h.length){const li=mk('li','',FR(h[n]));ol.appendChild(li);}
       hintLabel(row,qs[i]);
     });
@@ -1213,19 +1227,19 @@ function createCalc(cfg){
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
   // shows the same problems.
-  const makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
+  let makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
   // Cycle (Alex, 8 Dec 2026): a one-question card given cfg.cycle (or questions.cycle), a list of generators, shows one
   // question at a time; Next question steps through the generators in turn (seed % length picks one), with new numbers.
   const cyc=cfg.cycle||qs.cycle;
   // Saved answers carry a signature of the card's questions and generators, so answers saved before a card was changed
   // are not loaded into its new questions (no STORE_KEY bump needed for a Calculate change). A card built with calcFix
   // ignores answers saved before signatures existed.
-  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
+  const sig=(()=>{const t=(LV||fixed).map((q,i)=>q.q+'|'+q.answer+'|'+((LV?q.make:makers[i])||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
   const apply=s=>{
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
       const m=cyc?cyc[s%cyc.length]:makers[i];
-      Object.assign(q,{hint:undefined,hints:undefined},s&&m?m(rnd):fixed[i]);
+      Object.assign(q,{hint:undefined,hints:undefined,eq:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
       row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';
@@ -1237,6 +1251,17 @@ function createCalc(cfg){
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
       reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
+  if(LV){
+    if(!document.getElementById('calc-level-css')){const st=document.createElement('style');st.id='calc-level-css';
+      st.textContent='.calc-level{display:inline-flex}.calc-level .btn+.btn{margin-left:-1px}.calc-level .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700;position:relative}';
+      document.head.appendChild(st);}
+    const sw=mk('span','calc-level');sw.setAttribute('role','group');sw.setAttribute('aria-label','Level');
+    ['Easy','Hard'].forEach((t,k)=>{const x=mk('button','btn',t);x.type='button';x.setAttribute('aria-pressed',String(k===0));
+      x.addEventListener('click',()=>{if(k!==lvl){setLv(k);apply(0);reset();}});sw.appendChild(x);});
+    b.el.insertBefore(sw,b.msg);
+  }
+  function setLv(k){lvl=k;makers=[LV[k].make];fixed=[Object.assign({},LV[k])];
+    b.el.querySelectorAll('.calc-level .btn').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===k)));}
   function check(){
     let ok=0,blank=0,bad=0;
     qs.forEach((q,i)=>{
@@ -1258,9 +1283,10 @@ function createCalc(cfg){
   }
   const inp=i=>document.getElementById(id+'-'+i);
   return track(host,{reset:reset,
-    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig}),
+    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig,lv:lvl}),
     setState:s=>{
       if(!s||(s.sig===undefined?fixed.some(q=>q.fresh):s.sig!==sig))return;
+      if(LV)setLv(s.lv===1?1:0);
       if(makers.some(Boolean))apply((s&&s.seed)||0);
       reset();
       qs.forEach((q,i)=>{
@@ -1275,7 +1301,7 @@ function createCalc(cfg){
 
 // One question per card (Alex, 10 Dec 2026): an IAL or IB practical's Calculate tab shows one question on each card, with hints,
 // paired two to a row. New problem (or Next question, on a card given cycle) gives another version. cards: [{title, intro, and one of
-// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none)}].
+// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none); eq (hint 1, never shown on the card)}].
 function calcCards(panel,cards){
   const made=cards.map((c,i)=>{
     const body=act(panel,'Calculate',c.title,c.intro||'');
@@ -1284,7 +1310,7 @@ function calcCards(panel,cards){
     if(c.cycle){const cy=c.cycle.map(add);qs=Object.assign([calcFix(cy[0],c.seed||i+1)],{cycle:cy});}
     else if(c.gen)qs=[calcFix(add(c.gen),c.seed||i+1)];
     else{const q=Object.assign({},c.q);if(c.hints&&!q.hints)q.hints=c.hints;if(q.make)q.make=add(q.make);qs=[q];}
-    createCalc({host:body,questions:qs});
+    createCalc({host:body,questions:qs,eq:c.eq});
     return body.closest('.act');
   });
   for(let i=0;i+1<made.length;i+=2){const pr=mk('div','act-pair');made[i].parentNode.insertBefore(pr,made[i]);pr.appendChild(made[i]);pr.appendChild(made[i+1]);}
@@ -1898,15 +1924,15 @@ calcCards('calculate',[
      make:rnd=>{const B=calcPick(rnd,[5,10,15,20]),C=calcPick(rnd,[80,120,160,200]),r1=C+B,r2=C/2+B;
        return {q:`A counter near a sample reads ${r1} s⁻¹. One half-life later it reads ${r2} s⁻¹. What is the background count rate?`,unit:'s⁻¹',answer:B,
          working:`first reading = ${r1} s⁻¹<br>reading one half-life later = ${r2} s⁻¹<br>background count rate = B||The corrected count rate halves in one half-life.<br>${r2} − B = [[${r1} − B|2]]<br>${2*r2} − 2B = ${r1} − B<br>${2*r2} − ${r1} = 2B − B<br>B = ${B} s⁻¹`};}}},
-  {title:'HL: λ from the half-life',intro:'Use T<sub>½</sub> = [[ln 2|λ]]. The count rate is proportional to N, and N = N<sub>0</sub>e<sup>−λt</sup>, so C = C<sub>0</sub>e<sup>−λt</sup>, where C is the corrected count rate.',hints:['T<sub>½</sub> = [[ln 2|λ]], so λ = [[ln 2|T<sub>½</sub>]].','ln 2 = 0.693, and λ is in s⁻¹.'],q:{q:'A nuclide has a half-life of 36 s. What is its decay constant?',unit:'s⁻¹',answer:0.0193,working:'T<sub>½</sub> = 36 s<br>λ = ?||T<sub>½</sub> = [[ln 2|λ]]<br>36 = [[0.6931|λ]]<br>λ = [[0.6931|36]]<br>λ = 0.0193 s⁻¹',
+  {title:'HL: λ from the half-life',eq:'T<sub>½</sub> = [[ln 2|λ]] and C = C<sub>0</sub>e<sup>−λt</sup> (the count rate is proportional to N, and N = N<sub>0</sub>e<sup>−λt</sup>)',intro:'C is the corrected count rate.',hints:['T<sub>½</sub> = [[ln 2|λ]], so λ = [[ln 2|T<sub>½</sub>]].','ln 2 = 0.693, and λ is in s⁻¹.'],q:{q:'A nuclide has a half-life of 36 s. What is its decay constant?',unit:'s⁻¹',answer:0.0193,working:'T<sub>½</sub> = 36 s<br>λ = ?||T<sub>½</sub> = [[ln 2|λ]]<br>36 = [[0.6931|λ]]<br>λ = [[0.6931|36]]<br>λ = 0.0193 s⁻¹',
      make:rnd=>{const h=calcPick(rnd,[24,36,42,55,62,72,85,98]),lam=Math.LN2/h;
        return {q:`A nuclide has a half-life of ${h} s. What is its decay constant?`,unit:'s⁻¹',answer:+lam.toPrecision(3),
          working:`T<sub>½</sub> = ${h} s<br>λ = ?||T<sub>½</sub> = [[ln 2|λ]]<br>${h} = [[0.6931|λ]]<br>λ = [[0.6931|${h}]]<br>λ = ${g3(lam)} s⁻¹`};}}},
-  {title:'HL: count rate after a time',intro:'Use T<sub>½</sub> = [[ln 2|λ]]. The count rate is proportional to N, and N = N<sub>0</sub>e<sup>−λt</sup>, so C = C<sub>0</sub>e<sup>−λt</sup>, where C is the corrected count rate.',hints:['Work out λt first.','C = C<sub>0</sub>e<sup>−λt</sup>: use the eˣ key with −λt.'],q:{q:'C₀ = 120 s⁻¹ and λ = 0.015 s⁻¹. What is C after 50 s?',unit:'s⁻¹',answer:56.7,working:'C<sub>0</sub> = 120 s⁻¹<br>λ = 0.015 s⁻¹<br>t = 50 s<br>C = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>C = 120 × e<sup>−0.015 × 50</sup><br>C = 120 × e<sup>−0.75</sup><br>C = 120 × 0.4724<br>C = 56.7 s⁻¹',
+  {title:'HL: count rate after a time',eq:'T<sub>½</sub> = [[ln 2|λ]] and C = C<sub>0</sub>e<sup>−λt</sup> (the count rate is proportional to N, and N = N<sub>0</sub>e<sup>−λt</sup>)',intro:'C is the corrected count rate.',hints:['Work out λt first.','C = C<sub>0</sub>e<sup>−λt</sup>: use the eˣ key with −λt.'],q:{q:'C₀ = 120 s⁻¹ and λ = 0.015 s⁻¹. What is C after 50 s?',unit:'s⁻¹',answer:56.7,working:'C<sub>0</sub> = 120 s⁻¹<br>λ = 0.015 s⁻¹<br>t = 50 s<br>C = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>C = 120 × e<sup>−0.015 × 50</sup><br>C = 120 × e<sup>−0.75</sup><br>C = 120 × 0.4724<br>C = 56.7 s⁻¹',
      make:rnd=>{const C0=calcPick(rnd,[60,75,90,120,140,160]),lam=calcPick(rnd,[0.008,0.01,0.012,0.015,0.02]),t=calcPick(rnd,[30,50,70,100,130]),p=g4(lam*t),f=Math.exp(-lam*t),C=C0*f;
        return {q:`C₀ = ${C0} s⁻¹ and λ = ${lam} s⁻¹. What is C after ${t} s?`,unit:'s⁻¹',answer:+C.toPrecision(3),
          working:`C<sub>0</sub> = ${C0} s⁻¹<br>λ = ${lam} s⁻¹<br>t = ${t} s<br>C = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>C = ${C0} × e<sup>−${lam} × ${t}</sup><br>C = ${C0} × e<sup>−${p}</sup><br>C = ${C0} × ${g4(f)}<br>C = ${g3(C)} s⁻¹`};}}},
-  {title:'HL: λ from two count rates',intro:'Use T<sub>½</sub> = [[ln 2|λ]]. The count rate is proportional to N, and N = N<sub>0</sub>e<sup>−λt</sup>, so C = C<sub>0</sub>e<sup>−λt</sup>, where C is the corrected count rate.',hints:['Divide by C<sub>0</sub>: [[C|C<sub>0</sub>]] = e<sup>−λt</sup>.','Take ln of both sides, then divide by −t.'],q:{q:'C falls from 150 s⁻¹ to 30 s⁻¹ in 200 s. What is λ?',unit:'s⁻¹',answer:0.00805,working:'C<sub>0</sub> = 150 s⁻¹<br>C = 30 s⁻¹<br>t = 200 s<br>λ = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>30 = 150 × e<sup>−200λ</sup><br>[[30|150]] = e<sup>−200λ</sup><br>ln 0.2 = −200λ<br>−1.609 = −200λ<br>λ = [[1.609|200]]<br>λ = 0.00805 s⁻¹',
+  {title:'HL: λ from two count rates',eq:'T<sub>½</sub> = [[ln 2|λ]] and C = C<sub>0</sub>e<sup>−λt</sup> (the count rate is proportional to N, and N = N<sub>0</sub>e<sup>−λt</sup>)',intro:'C is the corrected count rate.',hints:['Divide by C<sub>0</sub>: [[C|C<sub>0</sub>]] = e<sup>−λt</sup>.','Take ln of both sides, then divide by −t.'],q:{q:'C falls from 150 s⁻¹ to 30 s⁻¹ in 200 s. What is λ?',unit:'s⁻¹',answer:0.00805,working:'C<sub>0</sub> = 150 s⁻¹<br>C = 30 s⁻¹<br>t = 200 s<br>λ = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>30 = 150 × e<sup>−200λ</sup><br>[[30|150]] = e<sup>−200λ</sup><br>ln 0.2 = −200λ<br>−1.609 = −200λ<br>λ = [[1.609|200]]<br>λ = 0.00805 s⁻¹',
      make:rnd=>{const C0=calcPick(rnd,[60,120,180,240,300]),r=calcPick(rnd,[3,4,5,6]),t=calcPick(rnd,[60,90,120,150,200]),C=C0/r,ln=Math.log(r),lam=ln/t;
        return {q:`C falls from ${C0} s⁻¹ to ${C} s⁻¹ in ${t} s. What is λ?`,unit:'s⁻¹',answer:+lam.toPrecision(3),
          working:`C<sub>0</sub> = ${C0} s⁻¹<br>C = ${C} s⁻¹<br>t = ${t} s<br>λ = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>${C} = ${C0} × e<sup>−${t}λ</sup><br>[[${C}|${C0}]] = e<sup>−${t}λ</sup><br>ln ${g4(1/r)} = −${t}λ<br>−${g4(ln)} = −${t}λ<br>λ = [[${g4(ln)}|${t}]]<br>λ = ${g3(lam)} s⁻¹`};}}}

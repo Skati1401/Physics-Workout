@@ -423,6 +423,13 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
+/* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
+.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.calc-hint-row:not([hidden]){display:contents}
+.calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
+.calc-hints:empty{display:none}
+@media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
 .calc-working{grid-column:1/-1;font-size:13px}
@@ -1176,8 +1183,15 @@ const calcNum=x=>{const v=+(+x).toPrecision(10),q=String(Math.abs(v)).split('.')
 const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true});
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
+  // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
+  // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it.
+  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;return e&&!h.some(x=>x.indexOf(e)>=0)?['Use '+e+'.'].concat(h):h;};
+  // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
+  // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
+  const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
+  if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=q.hints||[],r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
     r.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
@@ -1194,7 +1208,7 @@ function createCalc(cfg){
     wrap.appendChild(row);
     // Hints on demand (6 Nov 2026): a question with hints:[...] gets a Hint button that shows one more hint per press
     row.querySelector('.calc-hint-btn').addEventListener('click',()=>{
-      const h=qs[i].hints||[],ol=row.querySelector('.calc-hints'),n=ol.children.length;
+      const h=H(qs[i]),ol=row.querySelector('.calc-hints'),n=ol.children.length;
       if(n<h.length){const li=mk('li','',FR(h[n]));ol.appendChild(li);}
       hintLabel(row,qs[i]);
     });
@@ -1213,19 +1227,19 @@ function createCalc(cfg){
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
   // shows the same problems.
-  const makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
+  let makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
   // Cycle (Alex, 8 Dec 2026): a one-question card given cfg.cycle (or questions.cycle), a list of generators, shows one
   // question at a time; Next question steps through the generators in turn (seed % length picks one), with new numbers.
   const cyc=cfg.cycle||qs.cycle;
   // Saved answers carry a signature of the card's questions and generators, so answers saved before a card was changed
   // are not loaded into its new questions (no STORE_KEY bump needed for a Calculate change). A card built with calcFix
   // ignores answers saved before signatures existed.
-  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
+  const sig=(()=>{const t=(LV||fixed).map((q,i)=>q.q+'|'+q.answer+'|'+((LV?q.make:makers[i])||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
   const apply=s=>{
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
       const m=cyc?cyc[s%cyc.length]:makers[i];
-      Object.assign(q,{hint:undefined,hints:undefined},s&&m?m(rnd):fixed[i]);
+      Object.assign(q,{hint:undefined,hints:undefined,eq:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
       row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';
@@ -1237,6 +1251,17 @@ function createCalc(cfg){
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
       reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
+  if(LV){
+    if(!document.getElementById('calc-level-css')){const st=document.createElement('style');st.id='calc-level-css';
+      st.textContent='.calc-level{display:inline-flex}.calc-level .btn+.btn{margin-left:-1px}.calc-level .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700;position:relative}';
+      document.head.appendChild(st);}
+    const sw=mk('span','calc-level');sw.setAttribute('role','group');sw.setAttribute('aria-label','Level');
+    ['Easy','Hard'].forEach((t,k)=>{const x=mk('button','btn',t);x.type='button';x.setAttribute('aria-pressed',String(k===0));
+      x.addEventListener('click',()=>{if(k!==lvl){setLv(k);apply(0);reset();}});sw.appendChild(x);});
+    b.el.insertBefore(sw,b.msg);
+  }
+  function setLv(k){lvl=k;makers=[LV[k].make];fixed=[Object.assign({},LV[k])];
+    b.el.querySelectorAll('.calc-level .btn').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===k)));}
   function check(){
     let ok=0,blank=0,bad=0;
     qs.forEach((q,i)=>{
@@ -1258,9 +1283,10 @@ function createCalc(cfg){
   }
   const inp=i=>document.getElementById(id+'-'+i);
   return track(host,{reset:reset,
-    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig}),
+    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig,lv:lvl}),
     setState:s=>{
       if(!s||(s.sig===undefined?fixed.some(q=>q.fresh):s.sig!==sig))return;
+      if(LV)setLv(s.lv===1?1:0);
       if(makers.some(Boolean))apply((s&&s.seed)||0);
       reset();
       qs.forEach((q,i)=>{
@@ -1275,7 +1301,7 @@ function createCalc(cfg){
 
 // One question per card (Alex, 10 Dec 2026): an IAL or IB practical's Calculate tab shows one question on each card, with hints,
 // paired two to a row. New problem (or Next question, on a card given cycle) gives another version. cards: [{title, intro, and one of
-// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none)}].
+// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none); eq (hint 1, never shown on the card)}].
 function calcCards(panel,cards){
   const made=cards.map((c,i)=>{
     const body=act(panel,'Calculate',c.title,c.intro||'');
@@ -1284,7 +1310,7 @@ function calcCards(panel,cards){
     if(c.cycle){const cy=c.cycle.map(add);qs=Object.assign([calcFix(cy[0],c.seed||i+1)],{cycle:cy});}
     else if(c.gen)qs=[calcFix(add(c.gen),c.seed||i+1)];
     else{const q=Object.assign({},c.q);if(c.hints&&!q.hints)q.hints=c.hints;if(q.make)q.make=add(q.make);qs=[q];}
-    createCalc({host:body,questions:qs});
+    createCalc({host:body,questions:qs,eq:c.eq});
     return body.closest('.act');
   });
   for(let i=0;i+1<made.length;i+=2){const pr=mk('div','act-pair');made[i].parentNode.insertBefore(pr,made[i]);pr.appendChild(made[i]);pr.appendChild(made[i+1]);}
@@ -1907,13 +1933,13 @@ const GV={xMin:0,xMax:2,yMin:0,yMax:10,xTicks:[0,0.5,1,1.5,2],yTicks:[0,2,4,6,8,
 /* ================= 6. CALCULATE ================= */
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Terminal p.d.',intro:'Use ε = I(R + r) and ε = V + Ir.',q:{q:'A cell of e.m.f. 1.50 V and internal resistance 0.60 Ω is connected to a 4.4 Ω resistor. What is the terminal p.d.?',unit:'V',answer:1.32,working:'ε = 1.50 V<br>r = 0.60 Ω<br>R = 4.4 Ω<br>V = ?||ε = I(R + r)<br>1.50 = I × (4.4 + 0.60)<br>1.50 = 5.0 × I<br>I = [[1.50|5.0]]<br>I = 0.30 A<br>V = IR<br>V = 0.30 × 4.4<br>V = 1.32 V',
+  {title:'Terminal p.d.',eq:'ε = I(R + r) and ε = V + Ir',intro:'',q:{q:'A cell of e.m.f. 1.50 V and internal resistance 0.60 Ω is connected to a 4.4 Ω resistor. What is the terminal p.d.?',unit:'V',answer:1.32,working:'ε = 1.50 V<br>r = 0.60 Ω<br>R = 4.4 Ω<br>V = ?||ε = I(R + r)<br>1.50 = I × (4.4 + 0.60)<br>1.50 = 5.0 × I<br>I = [[1.50|5.0]]<br>I = 0.30 A<br>V = IR<br>V = 0.30 × 4.4<br>V = 1.32 V',
      hints:['First find the current from ε = I(R + r).','Then V = IR across the 4.4 Ω resistor.'],
      make:rnd=>{const e=calcPick(rnd,[1.50,1.60,3.00,4.50,6.00,9.00]),r=calcPick(rnd,[0.40,0.50,0.60,0.80,1.0,1.5]),R=calcPick(rnd,[2.0,3.5,4.4,5.0,7.5,10]),T=R+r,I=e/T,V=I*R;
        return {q:`A cell of e.m.f. ${e.toFixed(2)} V and internal resistance ${r.toFixed(2)} Ω is connected to a ${R} Ω resistor. What is the terminal p.d.?`,unit:'V',answer:+V.toPrecision(3),
          hints:['First find the current from ε = I(R + r).',`Then V = IR across the ${R} Ω resistor.`],
          working:`ε = ${e.toFixed(2)} V<br>r = ${r.toFixed(2)} Ω<br>R = ${R} Ω<br>V = ?||ε = I(R + r)<br>${e.toFixed(2)} = I × (${R} + ${r.toFixed(2)})<br>${e.toFixed(2)} = ${g3(T)} × I<br>I = [[${e.toFixed(2)}|${g3(T)}]]<br>I = ${g3(I)} A<br>V = IR<br>V = ${g3(I)} × ${R}<br>V = ${g3(V)} V`};}}},
-  {title:'Internal resistance from two readings',intro:'Use ε = I(R + r) and ε = V + Ir.',q:{q:'The terminal p.d. of a battery is 8.2 V when the current is 0.40 A, and 7.0 V when the current is 1.0 A. What is its internal resistance?',unit:'Ω',answer:2,working:'V₁ = 8.2 V, I₁ = 0.40 A<br>V₂ = 7.0 V, I₂ = 1.0 A<br>r = ?||ε = V₁ + I₁r = V₂ + I₂r<br>8.2 + 0.40r = 7.0 + 1.0r<br>8.2 − 7.0 = 1.0r − 0.40r<br>1.2 = 0.60r<br>r = [[1.2|0.60]]<br>r = 2.0 Ω',
+  {title:'Internal resistance from two readings',eq:'ε = I(R + r) and ε = V + Ir',intro:'',q:{q:'The terminal p.d. of a battery is 8.2 V when the current is 0.40 A, and 7.0 V when the current is 1.0 A. What is its internal resistance?',unit:'Ω',answer:2,working:'V₁ = 8.2 V, I₁ = 0.40 A<br>V₂ = 7.0 V, I₂ = 1.0 A<br>r = ?||ε = V₁ + I₁r = V₂ + I₂r<br>8.2 + 0.40r = 7.0 + 1.0r<br>8.2 − 7.0 = 1.0r − 0.40r<br>1.2 = 0.60r<br>r = [[1.2|0.60]]<br>r = 2.0 Ω',
      hints:['ε is the same both times, so V₁ + I₁r = V₂ + I₂r.','Collect the r terms on one side.'],
      make:rnd=>{const e=calcPick(rnd,[4.5,6.0,9.0,12.0]),r=calcPick(rnd,[0.5,1.0,1.5,2.0,2.5]),I1=calcPick(rnd,[0.20,0.40,0.50]),I2=calcPick(rnd,[1.0,1.2,1.5,2.0]),V1=+(e-I1*r).toFixed(2),V2=+(e-I2*r).toFixed(2),dV=+(V1-V2).toFixed(2),dI=+(I2-I1).toFixed(2);
        return {q:`The terminal p.d. of a battery is ${V1} V when the current is ${I1.toFixed(2)} A, and ${V2} V when the current is ${I2.toFixed(1)} A. What is its internal resistance?`,unit:'Ω',answer:r,

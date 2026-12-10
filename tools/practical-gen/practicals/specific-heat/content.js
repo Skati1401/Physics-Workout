@@ -197,7 +197,7 @@ frameAct('do','animations/specific-heat.html','measure&mat=al&lag=on','Specific 
   const body=act('do','Calculate','Work out c','The block’s mass is 1.0 kg. The joulemeter read 28 800 J when the heater switched off, and did not change after that.');
   createCalc({host:body,questions:[
     {q:'What is the temperature change, from the start to the maximum reading?',unit:'°C',answer:30.5,working:'ΔT = maximum temperature − starting temperature<br>ΔT = 50.5 − 20.0<br>ΔT = 30.5 °C'},
-    {q:'Use ΔQ = m × c × ΔT to find the specific heat capacity of aluminium.',unit:'J/kg °C',answer:944,working:'ΔQ = m × c × ΔT<br>28 800 = 1.0 × c × 30.5<br>28 800 = 30.5 × c<br>c = [[28 800|30.5]]<br>c = 944 J/kg °C'}
+    {q:'Find the specific heat capacity of aluminium.',eq:'ΔQ = m × c × ΔT',unit:'J/kg °C',answer:944,working:'ΔQ = m × c × ΔT<br>28 800 = 1.0 × c × 30.5<br>28 800 = 30.5 × c<br>c = [[28 800|30.5]]<br>c = 944 J/kg °C'}
   ]});
 }
 {

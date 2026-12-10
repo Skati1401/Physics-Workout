@@ -423,6 +423,13 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
+/* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
+.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}
+.calc-hint-row:not([hidden]){display:contents}
+.calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
+.calc-hints:empty{display:none}
+@media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
 .calc-working{grid-column:1/-1;font-size:13px}
@@ -1176,8 +1183,15 @@ const calcNum=x=>{const v=+(+x).toPrecision(10),q=String(Math.abs(v)).split('.')
 const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true});
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
+  // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
+  // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it.
+  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;return e&&!h.some(x=>x.indexOf(e)>=0)?['Use '+e+'.'].concat(h):h;};
+  // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
+  // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
+  const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
+  if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=q.hints||[],r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
     r.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
@@ -1194,7 +1208,7 @@ function createCalc(cfg){
     wrap.appendChild(row);
     // Hints on demand (6 Nov 2026): a question with hints:[...] gets a Hint button that shows one more hint per press
     row.querySelector('.calc-hint-btn').addEventListener('click',()=>{
-      const h=qs[i].hints||[],ol=row.querySelector('.calc-hints'),n=ol.children.length;
+      const h=H(qs[i]),ol=row.querySelector('.calc-hints'),n=ol.children.length;
       if(n<h.length){const li=mk('li','',FR(h[n]));ol.appendChild(li);}
       hintLabel(row,qs[i]);
     });
@@ -1213,19 +1227,19 @@ function createCalc(cfg){
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
   // shows the same problems.
-  const makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
+  let makers=cfg.makers||qs.map(q=>q.make),fixed=qs.map(q=>Object.assign({},q));let seed=0;
   // Cycle (Alex, 8 Dec 2026): a one-question card given cfg.cycle (or questions.cycle), a list of generators, shows one
   // question at a time; Next question steps through the generators in turn (seed % length picks one), with new numbers.
   const cyc=cfg.cycle||qs.cycle;
   // Saved answers carry a signature of the card's questions and generators, so answers saved before a card was changed
   // are not loaded into its new questions (no STORE_KEY bump needed for a Calculate change). A card built with calcFix
   // ignores answers saved before signatures existed.
-  const sig=(()=>{const t=fixed.map((q,i)=>q.q+'|'+q.answer+'|'+(makers[i]||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
+  const sig=(()=>{const t=(LV||fixed).map((q,i)=>q.q+'|'+q.answer+'|'+((LV?q.make:makers[i])||'')).join('#')+(cyc?'#'+cyc.join('#'):'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;})();
   const apply=s=>{
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
       const m=cyc?cyc[s%cyc.length]:makers[i];
-      Object.assign(q,{hint:undefined,hints:undefined},s&&m?m(rnd):fixed[i]);
+      Object.assign(q,{hint:undefined,hints:undefined,eq:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
       row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';
@@ -1237,6 +1251,17 @@ function createCalc(cfg){
       if(cyc)apply(seed?seed+1:cyc.length*(1+Math.floor(Math.random()*1e8))+1);else apply(1+Math.floor(Math.random()*2147483646));
       reset();b.say(cyc?'':qs.length===1?'New problem: same skill, new numbers.':'New problems: same skills, new questions.','');});
   }
+  if(LV){
+    if(!document.getElementById('calc-level-css')){const st=document.createElement('style');st.id='calc-level-css';
+      st.textContent='.calc-level{display:inline-flex}.calc-level .btn+.btn{margin-left:-1px}.calc-level .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700;position:relative}';
+      document.head.appendChild(st);}
+    const sw=mk('span','calc-level');sw.setAttribute('role','group');sw.setAttribute('aria-label','Level');
+    ['Easy','Hard'].forEach((t,k)=>{const x=mk('button','btn',t);x.type='button';x.setAttribute('aria-pressed',String(k===0));
+      x.addEventListener('click',()=>{if(k!==lvl){setLv(k);apply(0);reset();}});sw.appendChild(x);});
+    b.el.insertBefore(sw,b.msg);
+  }
+  function setLv(k){lvl=k;makers=[LV[k].make];fixed=[Object.assign({},LV[k])];
+    b.el.querySelectorAll('.calc-level .btn').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===k)));}
   function check(){
     let ok=0,blank=0,bad=0;
     qs.forEach((q,i)=>{
@@ -1258,9 +1283,10 @@ function createCalc(cfg){
   }
   const inp=i=>document.getElementById(id+'-'+i);
   return track(host,{reset:reset,
-    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig}),
+    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig,lv:lvl}),
     setState:s=>{
       if(!s||(s.sig===undefined?fixed.some(q=>q.fresh):s.sig!==sig))return;
+      if(LV)setLv(s.lv===1?1:0);
       if(makers.some(Boolean))apply((s&&s.seed)||0);
       reset();
       qs.forEach((q,i)=>{
@@ -1275,7 +1301,7 @@ function createCalc(cfg){
 
 // One question per card (Alex, 10 Dec 2026): an IAL or IB practical's Calculate tab shows one question on each card, with hints,
 // paired two to a row. New problem (or Next question, on a card given cycle) gives another version. cards: [{title, intro, and one of
-// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none)}].
+// q (a question, with make), gen (a generator) or cycle (generators, taken in turn); seed; hints (used where a version has none); eq (hint 1, never shown on the card)}].
 function calcCards(panel,cards){
   const made=cards.map((c,i)=>{
     const body=act(panel,'Calculate',c.title,c.intro||'');
@@ -1284,7 +1310,7 @@ function calcCards(panel,cards){
     if(c.cycle){const cy=c.cycle.map(add);qs=Object.assign([calcFix(cy[0],c.seed||i+1)],{cycle:cy});}
     else if(c.gen)qs=[calcFix(add(c.gen),c.seed||i+1)];
     else{const q=Object.assign({},c.q);if(c.hints&&!q.hints)q.hints=c.hints;if(q.make)q.make=add(q.make);qs=[q];}
-    createCalc({host:body,questions:qs});
+    createCalc({host:body,questions:qs,eq:c.eq});
     return body.closest('.act');
   });
   for(let i=0;i+1<made.length;i+=2){const pr=mk('div','act-pair');made[i].parentNode.insertBefore(pr,made[i]);pr.appendChild(made[i]);pr.appendChild(made[i+1]);}
@@ -1919,7 +1945,7 @@ const GV={xMin:0,xMax:5,yMin:0,yMax:1,xTicks:[0,1,2,3,4,5],yTicks:[0,0.2,0.4,0.6
   const pos=(lam,N,n,D)=>{const s=n*lam*1e-9*N*1e3;return s<1?D*s/Math.sqrt(1-s*s):null;};
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Wavelength from the screen',intro:'Use nλ = d sin θ, with d = 1 m divided by the number of lines per metre.',q:{q:'Laser light passes through a grating with 300 lines per mm. On a screen 2.00 m away, the second-order maximum is 0.890 m from the central maximum. What is the wavelength of the light?',unit:'nm',answer:678,
+  {title:'Wavelength from the screen',eq:'nλ = d sin θ, with d = 1 m divided by the number of lines per metre',intro:'',q:{q:'Laser light passes through a grating with 300 lines per mm. On a screen 2.00 m away, the second-order maximum is 0.890 m from the central maximum. What is the wavelength of the light?',unit:'nm',answer:678,
      working:'300 lines per mm = 3.00 × 10⁵ lines per metre<br>n = 2<br>x = 0.890 m<br>D = 2.00 m<br>λ = ?||tan θ = [[x|D]]<br>tan θ = [[0.890|2.00]]<br>θ = 23.99°<br>d = [[1|3.00 × 10⁵]]<br>d = 3.333 × 10⁻⁶ m<br>nλ = d sin θ<br>2 × λ = 3.333 × 10⁻⁶ × sin 23.99°<br>λ = [[3.333 × 10⁻⁶ × 0.4066|2]]<br>λ = 6.78 × 10⁻⁷ m<br>λ = 678 nm',
      hints:['Find θ first, from tan θ = x/D. The angle is too large to treat sin θ and tan θ as equal.','Then nλ = d sin θ, with d in metres.'],
      make:rnd=>{let lam,N,n,D,x;do{lam=calcPick(rnd,[450,520,532,589,633,650]);N=calcPick(rnd,[200,300,400,500]);n=calcPick(rnd,[1,2,3]);D=calcPick(rnd,[1.50,2.00,2.50,3.00]);x=pos(lam,N,n,D);}while(x==null||x<0.2||x>2.5);
@@ -1927,7 +1953,7 @@ calcCards('calculate',[
        return {q:`Laser light passes through a grating with ${N} lines per mm. On a screen ${D.toFixed(2)} m away, the ${ord}-order maximum is ${g3(x)} m from the central maximum. What is the wavelength of the light?`,unit:'nm',answer:+lw.toPrecision(3),
          hints:['Find θ first, from tan θ = x/D. The angle is too large to treat sin θ and tan θ as equal.','Then nλ = d sin θ, with d in metres.'],
          working:`${N} lines per mm = ${(N/100).toFixed(2)} × 10⁵ lines per metre<br>n = ${n}<br>x = ${g3(x)} m<br>D = ${D.toFixed(2)} m<br>λ = ?||tan θ = [[x|D]]<br>tan θ = [[${g3(x)}|${D.toFixed(2)}]]<br>θ = ${g4(th*180/Math.PI)}°<br>d = [[1|${(N/100).toFixed(2)} × 10⁵]]<br>d = ${g4(d*1e6)} × 10⁻⁶ m<br>nλ = d sin θ<br>${n} × λ = ${g4(d*1e6)} × 10⁻⁶ × sin ${g4(th*180/Math.PI)}°<br>λ = [[${g4(d*1e6)} × 10⁻⁶ × ${g4(Math.sin(th))}|${n}]]<br>λ = ${g3(lw/100)} × 10⁻⁷ m<br>λ = ${g3(lw)} nm`};}}},
-  {title:'Angle of a maximum',intro:'Use nλ = d sin θ, with d = 1 m divided by the number of lines per metre.',q:{q:'Light of wavelength 610 nm passes through a grating with 600 lines per mm. What is the angle between the central maximum and the first-order maximum?',unit:'°',answer:21.5,
+  {title:'Angle of a maximum',eq:'nλ = d sin θ, with d = 1 m divided by the number of lines per metre',intro:'',q:{q:'Light of wavelength 610 nm passes through a grating with 600 lines per mm. What is the angle between the central maximum and the first-order maximum?',unit:'°',answer:21.5,
      working:'λ = 610 nm = 6.10 × 10⁻⁷ m<br>600 lines per mm = 6.00 × 10⁵ lines per metre<br>n = 1<br>θ = ?||d = [[1|6.00 × 10⁵]]<br>d = 1.667 × 10⁻⁶ m<br>nλ = d sin θ<br>sin θ = [[1 × 6.10 × 10⁻⁷|1.667 × 10⁻⁶]]<br>sin θ = 0.3660<br>θ = 21.5°',
      hints:['d is 1 m divided by the number of lines per metre.','Rearrange nλ = d sin θ for sin θ, then use sin⁻¹.'],
      make:rnd=>{let lam,N,n,s;do{lam=calcPick(rnd,[450,480,532,589,610,650]);N=calcPick(rnd,[300,400,500,600]);n=calcPick(rnd,[1,2]);s=n*lam*1e-9*N*1e3;}while(s>0.95);
@@ -1935,10 +1961,10 @@ calcCards('calculate',[
        return {q:`Light of wavelength ${lam} nm passes through a grating with ${N} lines per mm. What is the angle between the central maximum and the ${ord}-order maximum?`,unit:'°',answer:+th.toPrecision(3),
          hints:['d is 1 m divided by the number of lines per metre.','Rearrange nλ = d sin θ for sin θ, then use sin⁻¹.'],
          working:`λ = ${lam} nm = ${(lam/100).toFixed(2)} × 10⁻⁷ m<br>${N} lines per mm = ${(N/100).toFixed(2)} × 10⁵ lines per metre<br>n = ${n}<br>θ = ?||d = [[1|${(N/100).toFixed(2)} × 10⁵]]<br>d = ${g4(d*1e6)} × 10⁻⁶ m<br>nλ = d sin θ<br>sin θ = [[${n} × ${(lam/100).toFixed(2)} × 10⁻⁷|${g4(d*1e6)} × 10⁻⁶]]<br>sin θ = ${g4(s)}<br>θ = ${g3(th)}°`};}}},
-  {title:'Number of maxima',intro:'Use nλ = d sin θ, with d = 1 m divided by the number of lines per metre.',q:{q:'Light of wavelength 580 nm passes through a grating with 400 lines per mm. How many maxima are produced in total, counting the central maximum and both sides?',unit:'maxima',answer:9,
+  {title:'Number of maxima',eq:'nλ = d sin θ, with d = 1 m divided by the number of lines per metre',intro:'',q:{q:'Light of wavelength 580 nm passes through a grating with 400 lines per mm. How many maxima are produced in total, counting the central maximum and both sides?',unit:'maxima',answer:9,
      working:'λ = 5.80 × 10⁻⁷ m<br>400 lines per mm = 4.00 × 10⁵ lines per metre<br>number of maxima = ?||d = [[1|4.00 × 10⁵]]<br>d = 2.50 × 10⁻⁶ m<br>nλ = d sin θ<br>largest sin θ = 1<br>largest n = [[d|λ]]<br>[[d|λ]] = [[2.50 × 10⁻⁶|5.80 × 10⁻⁷]]<br>[[d|λ]] = 4.31<br>highest order = 4<br>number of maxima = 2 × 4 + 1<br>number of maxima = 9',
      hints:['sin θ cannot be more than 1, so n cannot be more than d/λ.','Round down to a whole number, then count both sides and the centre.']}},
-  {title:'Lines per mm',intro:'Use nλ = d sin θ, with d = 1 m divided by the number of lines per metre.',q:{q:'The angle between the two first-order maxima is 21.9° for laser light of wavelength 633 nm. How many lines per mm does the grating have?',unit:'lines per mm',answer:300,
+  {title:'Lines per mm',eq:'nλ = d sin θ, with d = 1 m divided by the number of lines per metre',intro:'',q:{q:'The angle between the two first-order maxima is 21.9° for laser light of wavelength 633 nm. How many lines per mm does the grating have?',unit:'lines per mm',answer:300,
      working:'angle between the two first orders = 21.9°<br>λ = 6.33 × 10⁻⁷ m<br>n = 1<br>lines per mm = ?||θ = [[21.9°|2]]<br>θ = 10.95°<br>nλ = d sin θ<br>d = [[1 × 6.33 × 10⁻⁷|sin 10.95°]]<br>d = [[6.33 × 10⁻⁷|0.1899]]<br>d = 3.333 × 10⁻⁶ m<br>lines per metre = [[1|d]]<br>lines per metre = 3.00 × 10⁵<br>lines per mm = 300',
      hints:['θ in nλ = d sin θ is measured from the central maximum, so halve the angle.','The number of lines per metre is 1 divided by d.']}}
 ]);
