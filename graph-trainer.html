@@ -1136,7 +1136,7 @@ function gradTri(gx,gy,p,q,dxl,dyl){
   return '<polyline class="g-guide" points="'+gx(p[0])+','+gy(p[1])+' '+gx(q[0])+','+gy(p[1])+' '+gx(q[0])+','+gy(q[1])+'"/>'+dot(gx,gy,p[0],p[1])+dot(gx,gy,q[0],q[1])+
     '<text class="g-shlab" x="'+((gx(p[0])+gx(q[0]))/2)+'" y="'+(gy(p[1])+(q[1]>=p[1]?20:-8))+'" text-anchor="middle">'+dxl+'</text>'+
     // the label for the rise goes outside the triangle, or inside it when the triangle reaches the right-hand edge
-    (gx(q[0])>380?'<text class="g-shlab" x="'+(gx(q[0])-8)+'" y="'+((gy(p[1])+gy(q[1]))/2+5)+'" text-anchor="end">'+dyl+'</text>':'<text class="g-shlab" x="'+(gx(q[0])+8)+'" y="'+((gy(p[1])+gy(q[1]))/2+5)+'">'+dyl+'</text>');
+    (gx(q[0])+8+String(dyl).length*8.5>555?'<text class="g-shlab" x="'+(gx(q[0])-8)+'" y="'+((gy(p[1])+gy(q[1]))/2+5)+'" text-anchor="end">'+dyl+'</text>':'<text class="g-shlab" x="'+(gx(q[0])+8)+'" y="'+((gy(p[1])+gy(q[1]))/2+5)+'">'+dyl+'</text>');
 }
 const shade=(gx,gy,poly,lab)=>{const cx=poly.reduce((a,p)=>a+p[0],0)/poly.length,cy=poly.reduce((a,p)=>a+p[1],0)/poly.length;
   return '<polygon class="g-shade" points="'+poly.map(p=>gx(p[0])+','+gy(p[1])).join(' ')+'"/><text class="g-shlab" x="'+gx(cx)+'" y="'+(gy(cy)+5)+'" text-anchor="middle">'+lab+'</text>';};
@@ -1911,7 +1911,7 @@ const GRAD=[
   {id:'heat',lv:'mh',x:['Time','min'],y:['Temperature','°C'],means:'how fast the temperature rises (°C each minute)',unit:'°C/min',dq:['Δt','ΔT'],src:'1PH0/1H November 2020 Q8(a); 4PH0/2P January 2014 Q4(c)',
    who:'A block is heated by an electric heater. The graph shows its temperature.',icpt:true,
    uOpts:['°C/min','min/°C','°C','°C × min'],mOpts:['how fast the temperature rises (°C each minute)','the starting temperature','the energy supplied','the time taken'],sx:[1,2],sy:[5,10]},
-  {id:'sin',lv:'h',x:['sin r',''],y:['sin i',''],means:'the refractive index of the glass',unit:'no unit',dq:['Δ(sin r)','Δ(sin i)'],src:'4PH0/1PR May 2016 TZ2 Q7(c); 4PH1/1PR January 2020 Q10(b)',
+  {id:'sin',lv:'m',x:['sin r',''],y:['sin i',''],means:'the refractive index of the glass',unit:'no unit',dq:['Δ(sin r)','Δ(sin i)'],src:'4PH0/1PR May 2016 TZ2 Q7(c); 4PH1/1PR January 2020 Q10(b)',
    who:'A student measured angles of incidence i and refraction r for light going into a glass block.',
    uOpts:['no unit','°','m/s','m'],mOpts:['the refractive index of the glass','the critical angle','the speed of light in glass','the angle of incidence'],sx:[0.1],sy:[0.1]}
 ];
@@ -2010,13 +2010,14 @@ const GCURVE=[
 // ex null: Easy | Medium | Hard, a random context at that level (Hard can be a curve)
 function genGradient(d,ex){
   const g=id=>GRAD.find(x=>x.id===id),c=id=>GCURVE.find(x=>x.id===id);
-  if(ex==null){if(d==='h'&&R()<0.4)return genTangentGrad(d,pk(R,GCURVE));const G=pk(R,GRAD.filter(x=>x.lv.indexOf(d)>=0));return genStraightGrad(d,G,!!G.neg&&d==='h'&&R()<0.5);}
+  if(ex==null){if(d==='h'){const r=R();if(r<0.35)return genSectionGrad(d);if(r<0.65)return genTangentGrad(d,pk(R,GCURVE));}const G=pk(R,GRAD.filter(x=>x.lv.indexOf(d)>=0));return genStraightGrad(d,G,!!G.neg&&d==='h'&&R()<0.5);}
   return [()=>genStraightGrad(d,g('heat'),false),()=>genStraightGrad(d,g('vt'),true),()=>genTangentGrad(d,c('dtc')),()=>genTangentGrad(d,c('cool'))][ex||0]();
 }
 function genTangentGrad(d,G){
   const K=8,M=10;
   for(let t=0;t<200;t++){
-    const C=G.make(),ymax=Math.max(...curvePts(C.f,0,C.X,60).map(p=>p[1]));
+    const C0=G.make(),lift=d==='h'&&G.id!=='cool'?Math.max(...curvePts(C0.f,0,C0.X,60).map(p=>p[1]))*rr(0.15,0.3):0;   // Hard: not from the origin
+    const C=Object.assign({},C0,{f:x=>C0.f(x)+lift}),ymax=Math.max(...curvePts(C.f,0,C.X,60).map(p=>p[1]));
     const sy=[1,2,5,10,20,50,100].find(s=>K*s>=ymax*1.04);if(!sy||ymax<0.55*K*sy)continue;
     const xs=ticks(C.sx/2,C.X,C.sx/2).filter(x=>x>=C.lo&&x<=C.hi);if(!xs.length)continue;
     const xA=pk(R,xs),o=axes([0,C.X,C.sx,C.sx/5],[0,K*sy,sy,sy/5],lab(G.x),lab(G.y),{H:400}),curve=curvePts(C.f,0,C.X,120);
@@ -2034,11 +2035,35 @@ function genTangentGrad(d,G){
   }
   return null;
 }
+// Hard (Alex, 10 Dec 2026): a graph in 3 or 4 straight sections; find the gradient of one that touches neither axis
+function genSectionGrad(d){
+  const G=pk(R,['dt','vt','heat'].map(id=>GRAD.find(x=>x.id===id))),K=8,M=10,LET='ABCDE';
+  for(let t=0;t<300;t++){
+    const sx=pk(R,G.sx),sy=pk(R,G.sy),n=pk(R,[3,4]),ws=[];let left=M;
+    for(let i=0;i<n;i++){const w=i===n-1?Math.min(left,ri(2,4)):ri(2,Math.min(4,left-2*(n-1-i)));if(w<2)break;ws.push(w);left-=w;}
+    if(ws.length!==n)continue;
+    const xs=[0];ws.forEach(w=>xs.push(xs[xs.length-1]+w*sx));
+    const res=sy/5,ys=[snapTo(K*sy*rr(0.1,0.3),res)];
+    for(let i=0;i<n;i++){const p=ys[i];let y;
+      if(R()<0.25)y=p;else if(G.id==='vt')y=snapTo(K*sy*rr(0.1,0.95),res);else y=snapTo(p+K*sy*rr(0.15,0.4),res);
+      ys.push(y);}
+    if(ys.some(y=>y<=0||y>K*sy*0.96))continue;
+    const ok=[];for(let i=1;i<n;i++)if(ys[i]!==ys[i+1])ok.push(i);
+    if(!ok.length)continue;
+    const i=pk(R,ok),m=(ys[i+1]-ys[i])/(xs[i+1]-xs[i]),c=ys[i]-m*xs[i],name=LET[i]+LET[i+1];
+    const o=axes([0,M*sx,sx,sx/5],[0,K*sy,sy,sy/5],lab(G.x),lab(G.y),{H:400}),pts=xs.map((x,j)=>[x,ys[j]]);
+    const under=(gx,gy)=>polyl(gx,gy,pts,'g-cv')+pts.map((p,j)=>'<circle class="g-pt" cx="'+gx(p[0])+'" cy="'+gy(p[1])+'" r="4"/><text class="g-ptlab" x="'+(gx(p[0])+(j?0:10))+'" y="'+(gy(p[1])-10)+'" text-anchor="'+(j?'middle':'start')+'">'+LET[j]+'</text>').join('');
+    const steps=gradSteps(G,d,o,{m:m,c:c,x0:xs[i],x1:xs[i+1]},under,false,name);
+    return {stem:'<p>'+G.who+' The graph has '+n+' straight sections. <b>Find the gradient of section '+name+'.</b></p>',steps:steps,
+      end:()=>'<p class="gt-end">For one section of a graph, draw the triangle on that section only: [[rise|run]] = [['+G.dq[1]+'|'+G.dq[0]+']]. For section '+name+' it is '+N(sig(m,3))+(G.unit==='no unit'?'':' '+G.unit)+'.</p>'};
+  }
+  return null;
+}
 function genStraightGrad(d,G,neg){
   const K=8,M=10;let sx,sy,m,c=0,x0=0,x1,found=false;
   for(let t=0;t<200&&!found;t++){
     sx=pk(R,G.sx);sy=pk(R,G.sy);x1=r6(M*sx*pk(R,[0.8,0.9,1]));
-    c=G.icpt||(G.id!=='sin'&&R()<0.75)?snapTo(K*sy*rr(0.1,0.35),sy/5):0;
+    c=G.icpt||d==='h'||(G.id!=='sin'&&R()<0.75)?snapTo(K*sy*rr(0.1,0.35),sy/5):0;
     if(neg)c=snapTo(K*sy*rr(0.7,0.95),sy/5);
     const top=K*sy*rr(0.7,0.95);
     // a gradient that reads well: rounded to 2 significant figures
@@ -2054,10 +2079,11 @@ function genStraightGrad(d,G,neg){
   return {stem:'<p>'+G.who+'</p>',steps:steps,end:()=>'<p class="gt-end">Gradient = [[rise|run]] = [['+G.dq[1]+'|'+G.dq[0]+']], from a <b>large</b> triangle, with its unit ([[unit of the rise|unit of the run]]). For this line it is '+N(m)+(G.unit==='no unit'?'':' '+G.unit)+'.</p>'};
 }
 // the triangle, rise, run, gradient, unit and meaning; L is the line (m, c, x0, x1: on a curve, the student's tangent, read when each step opens)
-function gradSteps(G,d,o,L,under,tan){
-  const yU=G.y[1],xU=G.x[1],[DX,DY]=G.dq,steps=[],on=tan?'tangent':'line';
+function gradSteps(G,d,o,L,under,tan,sec){
+  const yU=G.y[1],xU=G.x[1],[DX,DY]=G.dq,steps=[],on=tan?'tangent':sec?'line, on section '+sec:'line';
   const dyv=Q=>Q.tri[1][1]-Q.tri[0][1],dxv=Q=>Q.tri[1][0]-Q.tri[0][0];
   const fig=(P,dxl,dyl)=>tan?lineGraph(Object.assign({},o,{segments:[],label:'The curve with your tangent and triangle',extra:(gx,gy)=>under(gx,gy)+rulerSVG(gx,gy,o,L.m,L.c,'g-ruler g-tan')+gradTri(gx,gy,P[0],P[1],dxl,dyl)})).svg
+    :under?lineGraph(Object.assign({},o,{segments:[{pts:[[L.x0,L.m*L.x0+L.c],[L.x1,L.m*L.x1+L.c]]}],label:'The graph with your triangle',extra:(gx,gy)=>under(gx,gy)+gradTri(gx,gy,P[0],P[1],dxl,dyl)})).svg
     :triFig(o,L.m,L.c,L.x0,L.x1,P,dxl,dyl);
   steps.push(triStep({q:'Draw a large gradient triangle: click <b>two points on the '+on+'</b>, far apart.',o:o,get m(){return L.m;},get c(){return L.c;},get x0(){return L.x0;},get x1(){return L.x1;},under:under,
     info:d==='e'?'Tip: choose points where the line crosses a grid line, so they are easy to read.':'',
@@ -2070,7 +2096,7 @@ function gradSteps(G,d,o,L,under,tan){
   steps.push(num({q:'Read the <b>run</b> of your triangle, '+DX+' (the change in '+G.x[0].toLowerCase()+').',lead:DX+' =',unit:xU,
     prep:Q=>({fig:fig(Q.tri,DX+' = ?',DY),answer:dxv(Q),working:DX+' = '+N(sig(Q.tri[1][0],4))+' − '+N(sig(Q.tri[0][0],4))+' = '+N(sig(dxv(Q),4))+uS(xU)}),
     ok:(v,Q)=>Math.abs(v-dxv(Q))<=o.minor[0]/2+1e-9,store:(Q,v)=>{Q.dx=v;},hints:['Read '+G.x[0].toLowerCase()+' at each end of the triangle, then take one from the other.'],sum:v=>DX+' = '+N(v)+uS(xU)}));
-  steps.push(num({q:'Work out the gradient'+(tan?' at A':'')+': <b>[[rise|run]] = [['+DY+'|'+DX+']]</b>.',lead:'gradient =',unit:'',
+  steps.push(num({q:'Work out the gradient'+(tan?' at A':sec?' of section '+sec:'')+': <b>[[rise|run]] = [['+DY+'|'+DX+']]</b>.',lead:'gradient =',unit:'',
     prep:Q=>{const dy=Q.dy!=null?Q.dy:dyv(Q),dx=Q.dx!=null?Q.dx:dxv(Q);return {fig:fig(Q.tri,N(sig(dxv(Q),3))+uS(xU),N(sig(dyv(Q),3))+uS(yU)),answer:L.m,
       working:'gradient = [[rise|run]] = [['+DY+'|'+DX+']] = [['+N(sig(dy,4))+'|'+N(sig(dx,4))+']] = '+N(sig(dy/dx,3))};},
     ok:(v,Q)=>{const dy=Q.dy!=null?Q.dy:dyv(Q),dx=Q.dx!=null?Q.dx:dxv(Q),e=dy/dx;return Math.abs(v-L.m)<=Math.abs(L.m)*0.04+1e-9||Math.abs(v-e)<=Math.abs(e)*0.02+1e-9;},
@@ -2078,7 +2104,7 @@ function gradSteps(G,d,o,L,under,tan){
     hints:['gradient = [[rise|run]] = [['+DY+'|'+DX+']]'],store:(Q,v)=>{Q.g=v;},sum:v=>'gradient = '+N(v)}));
   steps.push(choice({q:'What is the <b>unit</b> of this gradient?',options:G.uOpts.map(u=>({t:u,ok:u===G.unit,why:'The unit is [[unit of the rise|unit of the run]]: [['+(yU||'no unit')+'|'+(xU||'no unit')+']].'})),
     explain:G.unit==='no unit'?'sin i and sin r have no unit, so the gradient has no unit either.':'The unit is [[unit of the rise|unit of the run]] = [['+yU+'|'+xU+']], written '+G.unit+'.',sum:'Unit: '+G.unit}));
-  steps.push(choice({q:'What does the gradient '+(tan?'at A':'of this graph')+' tell you?',options:G.mOpts.map(t=>({t:t,ok:t===G.means,why:'The gradient is [[change in '+G.y[0].toLowerCase()+'|change in '+G.x[0].toLowerCase()+']].'})),
+  steps.push(choice({q:'What does the gradient '+(tan?'at A':sec?'of section '+sec:'of this graph')+' tell you?',options:G.mOpts.map(t=>({t:t,ok:t===G.means,why:'The gradient is [[change in '+G.y[0].toLowerCase()+'|change in '+G.x[0].toLowerCase()+']].'})),
     explain:'The gradient is [[change in '+G.y[0].toLowerCase()+'|change in '+G.x[0].toLowerCase()+']], which is '+(/^(the|how)/.test(G.means)?'':'the ')+G.means+'.'+(L.m<0&&G.id==='vt'?' A negative gradient here is a deceleration: the car is slowing down.':'')+(G.id==='cool'?' The gradient is negative because the temperature falls: the rate of cooling is its size.':''),sum:'The gradient is '+(/^(the|how)/.test(G.means)?'':'the ')+G.means}));
   return steps;
 }
@@ -2154,8 +2180,11 @@ function genAreaOne(d,force){
     else if(ns===2){const up=R()<0.5;
       if(up){pts=[[0,0],[X[1],v],[X[2],v]];shapes=[{n:'A',poly:[[0,0],[X[1],0],[X[1],v]],t:'triangle',a:0.5*X[1]*v,w:'½ × '+N(X[1])+' × '+N(v)},{n:'B',poly:[[X[1],0],[X[2],0],[X[2],v],[X[1],v]],t:'rectangle',a:(X[2]-X[1])*v,w:N(r6(X[2]-X[1]))+' × '+N(v)}];}
       else{pts=[[0,v],[X[1],v],[X[2],0]];shapes=[{n:'A',poly:[[0,0],[X[1],0],[X[1],v],[0,v]],t:'rectangle',a:X[1]*v,w:N(X[1])+' × '+N(v)},{n:'B',poly:[[X[1],0],[X[2],0],[X[1],v]],t:'triangle',a:0.5*(X[2]-X[1])*v,w:'½ × '+N(r6(X[2]-X[1]))+' × '+N(v)}];}}
-    else{pts=[[0,0],[X[1],v],[X[2],v],[X[3],0]];shapes=[{n:'A',poly:[[0,0],[X[1],0],[X[1],v]],t:'triangle',a:0.5*X[1]*v,w:'½ × '+N(X[1])+' × '+N(v)},
-      {n:'B',poly:[[X[1],0],[X[2],0],[X[2],v],[X[1],v]],t:'rectangle',a:(X[2]-X[1])*v,w:N(r6(X[2]-X[1]))+' × '+N(v)},{n:'C',poly:[[X[2],0],[X[3],0],[X[2],v]],t:'triangle',a:0.5*(X[3]-X[2])*v,w:'½ × '+N(r6(X[3]-X[2]))+' × '+N(v)}];}
+    else{// Hard never starts at the origin (Alex, 10 Dec 2026): it starts at a speed u
+      const u=snapTo(v*rr(0.25,0.55),res);if(u<=0||u>=v)continue;
+      pts=[[0,u],[X[1],v],[X[2],v],[X[3],0]];shapes=[{n:'A',poly:[[0,0],[X[1],0],[X[1],u],[0,u]],t:'rectangle',a:X[1]*u,w:N(X[1])+' × '+N(u)},
+      {n:'B',poly:[[0,u],[X[1],u],[X[1],v]],t:'triangle',a:0.5*X[1]*(v-u),w:'½ × '+N(X[1])+' × '+N(r6(v-u))},
+      {n:'C',poly:[[X[1],0],[X[2],0],[X[2],v],[X[1],v]],t:'rectangle',a:(X[2]-X[1])*v,w:N(r6(X[2]-X[1]))+' × '+N(v)},{n:'D',poly:[[X[2],0],[X[3],0],[X[2],v]],t:'triangle',a:0.5*(X[3]-X[2])*v,w:'½ × '+N(r6(X[3]-X[2]))+' × '+N(v)}];}
     const total=shapes.reduce((s,x)=>s+x.a,0);if(!tidy(total))continue;
     const o=axes([0,M*sx,sx,sx/5],[0,K*sy,sy,sy/5],'Time / s','Velocity / m/s',{H:400});
     const shaded=lineGraph(Object.assign({},o,{segments:[{pts:pts}],label:'Velocity–time graph with the area split into shapes',under:(gx,gy)=>shapes.map(s=>shade(gx,gy,s.poly,s.n)).join('')})).svg;
