@@ -451,7 +451,7 @@ function ivGraph(label){
 }
 {
   const body=act('graphs','Multiple choice','Which line is the lamp?','');
-  createPredict({host:body,q:'Look at the graph above. Which line is the filament lamp?',options:[
+  createPredict({host:body,q:'Look at the graph. Which line is the filament lamp?',options:[
     {text:'Line C: it is not a straight line',correct:true},
     {text:'Line A: it carries the biggest current',why:'Line A is a straight line through the origin, so its resistance is constant: a fixed resistor.'},
     {text:'Line B: it carries the smallest current',why:'Line B is straight, so its resistance does not change. A lamp’s resistance rises as it heats.'},

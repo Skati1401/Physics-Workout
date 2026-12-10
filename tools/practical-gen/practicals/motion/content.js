@@ -385,7 +385,7 @@ function rampGraph(){
 }
 {
   const body=act('graphs','Multiple choice','Which is the highest ramp?','');
-  createPredict({host:body,q:'Look at the graph above. Which line is the car on the highest ramp?',options:[
+  createPredict({host:body,q:'Look at the graph. Which line is the car on the highest ramp?',options:[
     {text:'A: its gradient is steepest',correct:true},
     {text:'C: its line runs the longest',why:'C runs for the longest time because the car is slowest to reach the bottom, so its ramp is the lowest.'},
     {text:'B: it lies between the two',why:'B has the middle gradient, so it is the middle ramp.'},

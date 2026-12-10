@@ -248,7 +248,7 @@ function hookeGraph(label){
 }
 {
   const body=act('graphs','Multiple choice','Which line?','');
-  createPredict({host:body,q:'Look at the graph above. Which line is the rubber band?',options:[
+  createPredict({host:body,q:'Look at the graph. Which line is the rubber band?',options:[
     {text:'Line B: it is never a straight line',correct:true},
     {text:'Line A: it is the steepest line',why:'Line A is straight up to 8 N, so it obeys Hooke’s law at first. A rubber band never does.'},
     {text:'Line C: it reaches the largest extension',why:'Line C is straight up to 5 N, so it is a spring that obeys Hooke’s law at first.'},

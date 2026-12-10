@@ -278,7 +278,6 @@ function riseGraph(){
   return lineGraph(Object.assign({label:'Rise in temperature against energy supplied for samples A, B and C',segments:[{pts:[[0,0],[18,40]]},{pts:[[0,0],[36,40]],cls:'g-line-b'},{pts:[[0,0],[48,48/42*10]],cls:'g-line-c'}],
     extra:lab(g0,'A',18,40)+lab(g0,'B',36,40)+lab(g0,'C',46,48/42*10+3.2)},GT)).svg;
 }
-window.GRAPH_ROWS=true; // each graph's Calculate card beside its questions (tail.js)
 {
   const body=act('graphs','Calculate','Read the graph','Three 1.0 kg samples (water, aluminium and iron) are heated in turn. The graph shows each sample’s rise in temperature against the energy supplied. Read your answers off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);

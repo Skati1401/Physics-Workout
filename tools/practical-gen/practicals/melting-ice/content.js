@@ -260,7 +260,6 @@ function waxGraph(){
     next:' The ice line rises at 5 °C per minute. Water needs twice the energy for each 1 °C, so it rises at half that rate, 2.5 °C per minute, and takes 8 minutes to warm by 20 °C. In an exam sketch, the marks are for: the start and end temperatures marked on the axis; one flat section at 0 °C; and the ice section steeper than the water section.',
     graph:{xMin:0,xMax:20,yMin:-10,yMax:25,xTicks:[0,2,4,6,8,10,12,14,16,18,20],yTicks:[-10,-5,0,5,10,15,20,25],minor:[1,5],snap:[1,5],xLabel:'time (min)',yLabel:'temperature (°C)',W:560,H:340}});
 }
-window.GRAPH_ROWS=true; // each graph's Calculate card beside its questions (tail.js)
 {
   const body=act('graphs','Calculate','Read the graph','Tanvi heats a solid wax gently and records its temperature. Read your answers off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);

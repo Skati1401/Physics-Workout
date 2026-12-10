@@ -60,15 +60,15 @@ function pairPredicts(){
       else if(small(p)){const pair=mk('div','act-pair');list.insertBefore(pair,p);pair.appendChild(p);pair.appendChild(a);}
     });
   });
-  // Pages that set window.GRAPH_ROWS (Alex, 10 Dec 2026): a Calculate card with a graph sits beside the
-  // multiple-choice cards after it (stacked in the right column), or beside the next graph Calculate card,
-  // with its questions under the graph.
-  if(window.GRAPH_ROWS){
+  // IGCSE pages (Alex, 10 Dec 2026): a Calculate card with a graph sits beside the multiple-choice cards
+  // after it (stacked in the right column), or beside the next graph Calculate card, with its questions
+  // under the graph.
+  {
     const graphCalc=a=>a&&a.classList.contains('act')&&(($('.kind',a)||{}).textContent)==='Calculate'&&a.querySelector('.graph-split');
     const predGroup=n=>n&&(isPred(n)||n.classList.contains('act-pair')&&Array.from(n.children).every(isPred));
     $$('.acts').forEach(list=>{
       Array.from(list.children).forEach(a=>{
-        if(!graphCalc(a)||a.parentNode!==list)return;
+        if(!graphCalc(a)||a.parentNode!==list||!a.closest('#panel-graphs'))return;
         const n=a.nextElementSibling;if(!graphCalc(n)&&!predGroup(n))return;
         const row=mk('div','graph-row');list.insertBefore(row,a);row.appendChild(a);
         if(graphCalc(n)){row.appendChild(n);return;}
