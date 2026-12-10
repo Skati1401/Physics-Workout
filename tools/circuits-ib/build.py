@@ -4,7 +4,7 @@ Calculations and three multiple-choice tabs on each page.
     python3 tools/circuits-ib/build.py
 
 B.5 has seven animations, too many for one page in the new format (Alex, 9 Dec 2026: two pages from one source):
-  electric-current-ib.html   B.5 Current and Resistance Workout (charge carriers, I-V characteristics, resistivity)
+  electric-current-ib.html   B.5 Current and Resistance Workout (I-V characteristics, resistivity; the Charge Carriers tab went on 10 Dec 2026)
   electric-circuits-ib.html  B.5 Circuits Workout (series and parallel, circuit builder, potential dividers, emf)
 page.html holds the shell and engine (copied from tools/quantum-physics/page.html, plus the .cir circuit-diagram CSS);
 content.js holds the content of both pages and branches on PG ('current' or 'circuits').
@@ -25,12 +25,11 @@ PAGES = {
         'file': 'electric-current-ib.html',
         'title': 'B.5 Current and Resistance Workout',
         'store': 'ib-b5-resistance-v1',
-        'desc': 'IB Diploma Physics B.5 revision, part 1, with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
+        'desc': 'IB Diploma Physics B.5 revision, part 1, with animations, calculations on every equation and exam-style multiple-choice questions: '
                 'current as a flow of charge carriers, I = &Delta;q/&Delta;t, V = W/q, conductors and insulators, the origin of resistance, R = V/I and Ohm&rsquo;s law, '
                 'ohmic and non-ohmic I&ndash;V characteristics, resistivity &rho; = RA/L, and power P = IV = I&sup2;R = V&sup2;/R.',
         'note': '<span class="head-note">Part 1 of 2 &middot; <a href="electric-circuits-ib.html">Part 2: Circuits &rarr;</a></span>',
         'tabs': [
-            ('carriers', 'Charge Carriers', 'Charge Carriers in a Wire', B5, False),
             ('iv', 'I&ndash;V Characteristics', 'Current&ndash;Voltage Characteristics', B5, False),
             ('resistivity', 'Resistivity', 'Resistivity', B5, False),
             ('calc', 'Calculations', 'Calculations', B5, False),
