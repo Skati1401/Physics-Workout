@@ -130,7 +130,22 @@ const P = [
  ['ial-WPH15-jan-2021_q20~a(ii)','Low-mass stars stay on the main sequence longest, while massive stars leave first.',['IP2'],[],false],
  ['ial-WPH15-jan-2021_q20~a(ii)','Red giants are very bright and cool.',[],['IP3'],false],
  ['ial-WPH15-jan-2021_q20~a(ii)','In contrast, white dwarfs are hot but small.',['IP6'],[],false],
- ['ial-WPH15-jan-2021_q20~a(ii)','Red giants are cooler than main-sequence stars and appear to the right.',['IP3'],[],false]
+ ['ial-WPH15-jan-2021_q20~a(ii)','Red giants are cooler than main-sequence stars and appear to the right.',['IP3'],[],false],
+ ['a2-9PH0-03-jun-2018_q12~a','The atoms collide with each other more often.',[],['IP3'],true],
+ ['a2-9PH0-03-jun-2018_q12~a','They hit the container walls more frequently.',['IP3'],[],false],
+ ['a2-9PH0-03-jun-2018_q12~a','The rate of change of momentum equals the force.',['IP5'],['IP4'],false],
+ ['a2-9PH0-03-jun-2025_q6','The force on the walls decreases, so the pressure decreases.',['IP5'],['IP6'],false],
+ ['a2-9PH0-03-jun-2025_q6','Each molecule has a smaller change of momentum when it collides with the wall.',['IP3'],[],false],
+ ['a2-9PH0-03-oct-2020_q4','The speed of light is very large, so a small mass change gives a lot of energy.',['IP5'],[],false],
+ ['a2-9PH0-03-oct-2020_q4','Radium is radioactive.',[],['IP1','IP2','IP3'],false],
+ ['a2-9PH0-03-nov-2021_q4~b','The rate of decay depends on the number of undecayed nuclei.',['IP4'],['IP6'],false],
+ ['a2-9PH0-03-nov-2021_q4~b','Decay is random and spontaneous.',[],['IP1','IP2'],false],
+ ['a2-9PH0-02-nov-2021_q13','The nuclei need a high kinetic energy to overcome the electrostatic repulsion.',['IP3'],['IP2'],false],
+ ['a2-9PH0-02-nov-2021_q13','The core is very dense.',['IP5'],['IP6'],false],
+ ['a2-9PH0-03-oct-2020_q9~a','The box is forced to vibrate by the loudspeaker.',['IP4'],[],false],
+ ['a2-9PH0-03-oct-2020_q9~a','The driving frequency is not equal to the natural frequency.',[],['IP5'],false],
+ ['a2-9PH0-03-jun-2017_q11~d','The two magnets have the same natural frequency.',['IP5'],[],false],
+ ['a2-9PH0-03-jun-2017_q11~d','The magnets do not have the same frequency.',[],['IP5'],false]
 ];
 for (const [id, text, must, mustNot, wrong] of P){
   const b = breakdown(Q[id], text), f = Object.keys(b.ipSents);

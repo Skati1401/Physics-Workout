@@ -17,10 +17,17 @@ const INDEX = [
  {"id":"as-8PH0-02-jun-2024_q13~b","ref":"8PH0/02 Jun 2024 Q13(b)","unit":1,"topic":"1.4","cw":"Explain"},
  {"id":"ial-WPH15-oct-2020_q17~b","ref":"WPH15 Oct 2020 Q17(b)","unit":5,"topic":"5.3","cw":"Explain"},
  {"id":"a2-9PH0-02-jun-2025_q14","ref":"9PH0/02 Jun 2025 Q14","unit":5,"topic":"5.3","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2018_q12~a","ref":"9PH0/03 Jun 2018 Q12(a)","unit":5,"topic":"5.3","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2025_q6","ref":"9PH0/03 Jun 2025 Q6","unit":5,"topic":"5.3","cw":"Explain"},
  {"id":"ial-WPH15-jun-2021_q18~e","ref":"WPH15 Jun 2021 Q18(e)","unit":5,"topic":"5.4","cw":"Explain"},
  {"id":"ial-WPH15-oct-2021_q15","ref":"WPH15 Oct 2021 Q15","unit":5,"topic":"5.4","cw":"Explain"},
+ {"id":"a2-9PH0-03-oct-2020_q4","ref":"9PH0/03 Oct 2020 Q4","unit":5,"topic":"5.4","cw":"Explain"},
+ {"id":"a2-9PH0-03-nov-2021_q4~b","ref":"9PH0/03 Nov 2021 Q4(b)","unit":5,"topic":"5.4","cw":"Explain"},
+ {"id":"a2-9PH0-02-nov-2021_q13","ref":"9PH0/02 Nov 2021 Q13","unit":5,"topic":"5.4","cw":"Explain"},
  {"id":"a2-9PH0-02-jun-2018_q16~a","ref":"9PH0/02 Jun 2018 Q16(a)","unit":5,"topic":"5.5","cw":"Explain"},
  {"id":"a2-9PH0-02-jun-2019_q13","ref":"9PH0/02 Jun 2019 Q13","unit":5,"topic":"5.5","cw":"Explain"},
+ {"id":"a2-9PH0-03-oct-2020_q9~a","ref":"9PH0/03 Oct 2020 Q9(a)","unit":5,"topic":"5.5","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2017_q11~d","ref":"9PH0/03 Jun 2017 Q11(d)","unit":5,"topic":"5.5","cw":"Explain"},
  {"id":"ial-WPH15-jan-2021_q20~a(ii)","ref":"WPH15 Jan 2021 Q20(a)(ii)","unit":5,"topic":"5.6","cw":"Explain"}
 ];
 
@@ -1511,4 +1518,431 @@ Explain the changes in the appearance of the HR diagram as the star cluster gets
     rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
   },
   prompts: [['Leaving the main sequence','Which stars leave the main sequence first, and what happens when hydrogen fusion in the core ends?'],['Red giants','Where do red giants appear on the diagram, and how do their size and temperature compare?'],['White dwarfs','What happens when helium fusion ends, and where do white dwarfs appear?']]
+});
+// ---------- Unit 5 home papers (added 10 Dec 2026) ----------
+const MOLW = ['molecule','atom','particle'];
+const RATECOLL = ['rate of collision','collision rate','frequency of collision','collision frequency','number of collisions','collisions per second','collisions per unit time','rate at which molecules','rate at which atoms','rate at which they'];
+
+defQ('a2-9PH0-03-jun-2018_q12~a', {
+  shape: 'One chain: temperature → speed → momentum → collisions with the walls → rate of change of momentum = force → pressure',
+  text: `The model of atoms as hard incompressible spheres, moving rapidly and randomly, can be used to explain why gases exert a pressure.
+Explain, using ideas of momentum, why the pressure exerted by a gas increases as the temperature of the gas increases.`,
+  decode: [
+    [1,'What happens to the speed of the atoms as the temperature rises','A higher temperature means a higher mean kinetic energy, so the atoms move faster.'],
+    [1,'What happens to the momentum of each atom','Faster atoms have more momentum: the question asks you to use momentum.'],
+    [1,'How often the atoms hit the walls','Faster atoms hit the container walls more often. You must say “walls”.'],
+    [1,'The link between rate of change of momentum and force','The force on the walls is the rate of change of momentum there (Newton’s second law).'],
+    [1,'How the force links to the pressure','p = F/A: a bigger force on the same area is a bigger pressure.'],
+    [0,'Collisions between the atoms','Pressure comes from atoms hitting the walls. Collisions between atoms are not part of the explanation.'],
+    [0,'Calculating the new pressure with pV = NkT','No numbers are given, and the question asks you to use ideas of momentum.'],
+    [0,'Why the atoms are hard incompressible spheres','The model is given to you. Use it; don’t explain it.']
+  ],
+  ok: [
+    ['p1','As the temperature increases, the mean kinetic energy of the atoms increases, so they move faster.','IP1'],
+    ['p2','So the momentum of each atom increases.','IP2'],
+    ['p3','The faster atoms also collide with the walls of the container more often.','IP3'],
+    ['p4','So the rate of change of momentum at the walls increases.','IP4'],
+    ['p5','The rate of change of momentum is equal to the force on the walls, so the force on the walls increases.','IP5'],
+    ['p6','Since p = F/A and the area of the walls is unchanged, the pressure increases.','IP6']
+  ],
+  wrong: [
+    ['x1','The atoms collide with each other more often, so the pressure increases.','Wrong: the pressure comes from atoms colliding with the walls, not with each other.',INTERMOL],
+    ['x2','The atoms expand as they get hotter, so they push harder on the walls.','Wrong: in this model the atoms are hard incompressible spheres. Heating changes their speed, not their size.',['(atoms?|molecules?|particles?|spheres?)[^.;]*(expand|get bigger|gets bigger|grow|become bigger|get larger|gets larger)']],
+    ['x3','The atoms gain mass as they heat up, so they have more momentum.','Wrong: the mass of each atom stays the same. The momentum increases because the speed increases.',['(gain|gains|gaining) mass','mass[^.;]*(increase|goes up|rises|gets bigger|gets larger)']]
+  ],
+  irr: [
+    ['i1','pV = NkT, so at constant volume the pressure is proportional to the kelvin temperature.','True, but the question asks you to explain using ideas of momentum. A gas law on its own earns nothing.'],
+    ['i2','Heating the gas transfers energy to it from the surroundings.','True, but it doesn’t explain why the pressure rises. It earns nothing.']
+  ],
+  chains: [['Temperature to pressure','p1|p2 p3|p4|p5|p6']],
+  concl: null,
+  gaps: [
+    ['p4','Missing link: what do faster, more frequent collisions do to the momentum at the walls?', [['rate of change of momentum',RATEMOM.concat(['change of momentum each second','change in momentum each second'])],['says it increases',['increase','greater','more','larger','bigger','higher']]]],
+    ['p5','Missing link: how is the rate of change of momentum linked to the force?', [['names the force',['force']],['says they are equal',['equal','equals','is the force','= force','second law']]]]
+  ],
+  ms: [
+    ['IP1','as the temperature of the gas increases the (average) speed / Eₖ of the atoms increases', [[SPEEDW.concat(['kinetic','move','moving']),UPW]]],
+    ['IP2','greater speed / Eₖ so the momentum of the atoms increases', [[['momentum of the','momentum of each','momentum of an','momentum of a ','their momentum','more momentum','greater momentum','larger momentum','higher momentum','bigger momentum'],UPW]]],
+    ['IP3','the rate / frequency of collision of atoms with the container walls increases, or the time between collisions with the walls decreases (must mention the walls / container)', [[COLLW,['wall','container','sides'],['more often','more frequent','more frequently']],[RATECOLL.concat(['more collisions','more frequent collisions']),['wall','container','sides'],UPW],[['time between collisions'],['wall','container','sides'],DOWNW.concat(['shorter'])]]],
+    ['IP4','the rate of change of momentum at the walls increases (must mention the walls / container)', [[RATEMOM,UPW,['wall','container','sides']]]],
+    ['IP5','rate of change of momentum is equal to the force', [[RATEMOM,['equal','equals','is the force','= force','= f','f = ','f=','second law','2nd law','n2','is force']]]],
+    ['IP6','pressure = F/A and the force (on the walls) is greater, so the pressure increases', [[['pressure'],UPW,AREAW.concat(['per unit area'])]]]
+  ],
+  ex: {
+    s: ['When the temperature rises, the atoms move faster.',
+        'So each atom has more momentum.',
+        'The atoms collide with each other more often, which increases the pressure.',
+        'They also hit the walls of the container more often.',
+        'So the force on the walls goes up and the pressure increases.'],
+    credit: {IP1:[0], IP2:[1], IP3:[3]},
+    missing: {IP4:'Never says that the rate of change of momentum at the walls increases, which is where the momentum ideas the question asks for come in.', IP5:'Never links the rate of change of momentum to the force (they are equal).', IP6:'Says the force and the pressure go up, but not why the pressure follows the force: p = F/A, and the area of the walls is unchanged.'},
+    wrong: {2:'The pressure comes from atoms colliding with the walls, not with each other, so this is incorrect physics.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It never uses momentum at the walls, which the question asked for.'
+  },
+  prompts: [['Speed and momentum','What happens to the speed and the momentum of the atoms as the temperature rises?'],['At the walls','How does this change how often the atoms hit the walls, and the rate of change of momentum there?'],['Force and pressure','How is the rate of change of momentum linked to the force, and the force to the pressure?']]
+});
+
+defQ('a2-9PH0-03-jun-2025_q6', {
+  shape: 'One chain: cooling → kinetic energy → speed and momentum → collisions with the walls → force → pressure',
+  text: `Air at room temperature was sealed in a closed container. The container was placed in an ice bath and the temperature of the air decreased. The volume of the container remained constant.
+Explain what happened to the pressure exerted by the air. In your response you should refer to the momentum of the air molecules.`,
+  decode: [
+    [1,'What happens to the kinetic energy of the molecules as the air cools','The mean kinetic energy falls with the temperature: the start of the chain.'],
+    [1,'How the speed or momentum of each molecule changes','Slower molecules have less momentum. The question asks you to refer to momentum.'],
+    [1,'What happens at the walls of the container','The molecules hit the walls less often, and each collision gives a smaller change of momentum.'],
+    [1,'The rate of change of momentum, and so the force on the walls','A smaller rate of change of momentum at the walls means a smaller force.'],
+    [1,'How the force links to the pressure','p = F/A with the same area, so the pressure decreases.'],
+    [0,'Whether the volume of the air changes','The question tells you the volume stays constant.'],
+    [0,'Collisions between the air molecules','Pressure comes from molecules hitting the walls, not each other.'],
+    [0,'How the ice bath cools the air','The question tells you the air cools. How it cools earns nothing.']
+  ],
+  ok: [
+    ['a1','As the air cools, the average kinetic energy of the molecules decreases.','IP1'],
+    ['a2','So the molecules move more slowly, and the momentum of each molecule decreases.','IP2'],
+    ['a3','The molecules collide with the container walls less often.','IP3'],
+    ['a4','So the rate of change of momentum at the walls decreases.','IP4'],
+    ['a5','So the force on the container walls decreases.','IP5'],
+    ['a6','Since p = F/A and the area of the walls is the same, the pressure decreases.','IP6']
+  ],
+  wrong: [
+    ['x1','As the air cools, the molecules get smaller, so they hit the walls less.','Wrong: the molecules themselves don’t shrink. Cooling changes how fast they move, not their size.',['molecules?[^.;]*(get|become|are|grow) smaller','molecules?[^.;]*(shrink|contract)']],
+    ['x2','The molecules collide with each other less often, so the pressure decreases.','Wrong: the pressure comes from molecules colliding with the walls, not with each other.',INTERMOL],
+    ['x3','As the air cools its volume decreases, so the pressure decreases.','Wrong: the container is sealed and rigid, so the volume stays constant. The pressure falls because of what happens at the walls.',['volume[^.;]*(decrease|falls|reduc|smaller|contract|shrink|goes down)']]
+  ],
+  irr: [
+    ['i1','For a fixed mass of gas at constant volume, p/T is constant.','True, but the question asks you to explain in terms of the momentum of the molecules. A gas law on its own earns nothing.'],
+    ['i2','The ice bath is at about 0 °C.','True, but it doesn’t explain what happens to the pressure.']
+  ],
+  chains: [['Cooling to pressure','a1|a2|a3|a4|a5|a6']],
+  concl: null,
+  gaps: [
+    ['a3','Missing link: what do slower molecules do differently at the walls?', [['the walls',['wall','container']],['less often',['less often','less frequent','fewer','rate','less']]]],
+    ['a5','Missing link: what does a smaller rate of change of momentum do?', [['names the force',['force']],['says it decreases',['decrease','smaller','less','reduc','lower']]]]
+  ],
+  ms: [
+    ['IP1','average kinetic energy of the (air) molecules decreases', [[['kinetic'],DOWNW]]],
+    ['IP2','so the (mean square) speed / velocity decreases, or the momentum (of the air molecules) decreases', [[SLOWW],[SPEEDW,DOWNW],[['momentum of the','momentum of each','momentum of a ','their momentum','less momentum','smaller momentum','lower momentum'],DOWNW]]],
+    ['IP3','rate of collision with the container walls decreases, or momentum change in each collision with the container walls decreases', [[COLLW,['less often','less frequent','less frequently','fewer']],[RATECOLL,DOWNW],[['momentum'],['change'],['smaller','less','decrease','reduce','lower'],PER_COLL]]],
+    ['IP4','rate of change of momentum (with the container walls) decreases', [[RATEMOM,DOWNW]]],
+    ['IP5','so the force (on the container walls) decreases', [[['force on','force exerted','force they exert','force the molecules','smaller force','less force','force decreases','force is smaller','force is less','force is reduced','force falls','force drops','force also'],DOWNW]]],
+    ['IP6','P = F/A so the pressure (exerted by the air molecules) decreases', [[['pressure'],DOWNW,AREAW.concat(['per unit area'])]]]
+  ],
+  ex: {
+    s: ['In the ice bath the air molecules lose kinetic energy.',
+        'So their momentum decreases.',
+        'The molecules get smaller as they cool, so they hit the walls less.',
+        'The rate of change of momentum at the walls decreases.',
+        'So the pressure exerted by the air decreases.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3]},
+    missing: {IP3:'Never says that the molecules hit the walls less often (or that each collision gives a smaller change of momentum). The only sentence about the walls is the wrong one.', IP5:'Jumps from the rate of change of momentum to the pressure without saying that the force on the walls decreases.', IP6:'Says the pressure decreases but not why: p = F/A, and the area of the walls is unchanged.'},
+    wrong: {2:'The molecules don’t get smaller when they cool: they move more slowly. A wrong reason earns nothing, even with a correct effect.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Cooling','What happens to the kinetic energy, speed and momentum of the molecules as the air cools?'],['At the walls','How do the collisions with the walls change, and so the rate of change of momentum?'],['Force and pressure','What happens to the force on the walls, and so to the pressure?']]
+});
+
+// Topic 5.4 – Nuclear decay (home papers)
+
+defQ('a2-9PH0-03-oct-2020_q4', {
+  shape: 'Two chains: why it lasts so long (half-life, A = λN) and where the energy comes from (Δm → ΔE = c²Δm → kinetic energy of the atoms)',
+  text: `Radium is a radioactive element. The most common isotope of radium has a half-life of almost two thousand years. A sample of radium can remain at a higher temperature than its surroundings for a long period of time.
+Explain how a sample of radium is able to release significant amounts of energy over a long period of time.`,
+  decode: [
+    [1,'Why the sample keeps decaying for so long','A long half-life means unstable nuclei are still present in the sample for a long time.'],
+    [1,'What the rate of decay depends on','A = λN: the activity depends on the number of unstable nuclei, so it stays high for a long time.'],
+    [1,'What happens to the mass when a nucleus decays','There is a small decrease in mass in each decay.'],
+    [1,'How that mass is linked to the energy released','ΔE = c²Δm: c² is very large, so even a small Δm gives a significant energy.'],
+    [1,'Where the released energy goes','It becomes kinetic energy of the atoms, so the sample stays warmer than its surroundings.'],
+    [0,'The type of radiation radium emits','The question is about the energy and the time, not which radiation is emitted.'],
+    [0,'Calculating the decay constant from the half-life','No calculation is asked for.'],
+    [0,'How radioactivity was discovered','Not asked.']
+  ],
+  ok: [
+    ['t1','Radium has a very long half-life, so unstable nuclei are present in the sample for a long time.','IP2'],
+    ['t2','The activity depends on the number of unstable nuclei (A = λN), so decays keep happening throughout this time.','IP1'],
+    ['e1','When a nucleus decays there is a small decrease in mass, Δm.','IP3'],
+    ['e2','This mass is released as energy according to ΔE = c²Δm.','IP4'],
+    ['e3','Δm is small, but c² is very large, so a significant amount of energy is released in each decay.','IP5'],
+    ['e4','The energy released becomes kinetic energy of the atoms in the sample, so it stays hotter than its surroundings.','IP6']
+  ],
+  wrong: [
+    ['x1','All the radium nuclei decay at the same time, after one half-life.','Wrong: decay is random. In each half-life only half of the remaining nuclei decay.',['(all|every)[^.;]*nuclei[^.;]*(decay|decays) (at the same time|together|at once)','decay at the same time']],
+    ['x2','Energy is released because mass is created when a nucleus decays.','Wrong: the mass of the products is less than the mass of the radium nucleus. A loss of mass is what releases the energy.',['mass is (created|gained|increased|made)','(gains?|gain of|increase in) mass']],
+    ['x3','The energy comes from the radium reacting chemically with the air.','Wrong: the energy comes from nuclear decay, not a chemical reaction.',['react(s|ing)?( chemically)? with (the )?(air|oxygen)','chemical reaction','(burn|burns|burning)']]
+  ],
+  irr: [
+    ['i1','The decay of a single nucleus is random and spontaneous.','True, but it doesn’t explain why the energy is released over such a long time, or where it comes from.'],
+    ['i2','Radium emits alpha particles, which have a short range in air.','True, but which radiation is emitted is not what the question asks.']
+  ],
+  chains: [['A long time','t1|t2'],['Significant energy','e1|e2|e3|e4']],
+  concl: null,
+  gaps: [
+    ['t2','Missing link: why do decays keep happening over this long time?', [['activity or rate of decay',['activity','rate of decay','decay rate','decays per second','λn']],['depends on the number of nuclei',['number','λn','depends']]]],
+    ['e3','Missing link: why is the energy released significant when Δm is so small?', [['names c or c²',['c2','speed of light','c squared']],['says it is very large',['large','big','huge','high','enormous']]]]
+  ],
+  ms: [
+    ['IP1','the rate of decay depends upon the number of unstable nuclei in the sample (A = −λN)', [[['activity','rate of decay','decay rate','decays per second','number of decays'],['number of unstable','number of undecayed','number of nuclei','number of radium','unstable nuclei','undecayed nuclei','proportional','λn']],[['a = λn','a=λn','a = -λn','a=-λn','dn/dt']]]],
+    ['IP2','radium has a large half-life, so unstable nuclei are present in the sample for a long time', [[['half-life','half life','halflife'],['long','large','2000','thousand','high','very']],[['unstable nuclei','undecayed nuclei','radium nuclei','nuclei'],['long time','long period','many years','thousands of years','very slowly','a long while']]]],
+    ['IP3','when a nucleus decays there is a (small) decrease in mass Δm (accept binding energy increasing)', [[['mass'],['decrease','lost','loss','less','smaller','reduc','defect','converted','released']],[['binding energy'],UPW]]],
+    ['IP4','energy is released according to ΔE = c²Δm', [[['c2','c^2','c squared','e = mc','e=mc','speed of light squared']]]],
+    ['IP5','Δm is small but c is large, so a significant amount of energy is released', [[['speed of light','c2','c squared','c^2','value of c'],['large','big','huge','high','enormous','very fast']],[['small','tiny'],['mass','δm'],['large','lot','significant','big','huge'],['energy']]]],
+    ['IP6','energy released by the decay becomes kinetic energy of the atoms in the sample (hence it is above the temperature of the surroundings)', [[['kinetic energy of the atoms','kinetic energy of atoms','kinetic energy of the particles','kinetic energy of the sample','thermal energy of the sample','internal energy','heats the sample','heats up the sample','warms the sample','heating the sample','sample is heated','sample warms','above the temperature','hotter than','higher temperature than','warmer than']]]]
+  ],
+  ex: {
+    s: ['Radium has a very long half-life.',
+        'All the radium nuclei decay at the same time, after one half-life.',
+        'Each time a nucleus decays, there is a small decrease in mass.',
+        'This mass is converted to energy using ΔE = c²Δm.',
+        'The energy makes the sample hotter than its surroundings.'],
+    credit: {IP2:[0], IP3:[2], IP4:[3], IP6:[4]},
+    missing: {IP1:'Never says why the decays keep going: the activity depends on the number of unstable nuclei (A = λN), and they are present for a long time.', IP5:'Never says why the energy is significant even though Δm is small: c² is very large.'},
+    wrong: {1:'Decay is random: in each half-life only half of the remaining nuclei decay. If they all decayed at once, the energy would not be released over a long time.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['A long time','What does the long half-life mean for the number of unstable nuclei, and so for the rate of decay?'],['Where the energy comes from','What happens to the mass in each decay, and which equation links it to the energy?'],['Significant energy','Why is the energy significant even though Δm is small, and where does it go in the sample?']]
+});
+
+defQ('a2-9PH0-03-nov-2021_q4~b', {
+  shape: 'One chain: fixed probability → predictable for many nuclei → fraction λ each second → A = λN → N falls exponentially → so does the rate',
+  text: `Radioactive decay is often described in textbooks as a spontaneous, random process.
+Explain why there is an exponential decrease in the rate of decay for a sample containing a large number of unstable nuclei.`,
+  decode: [
+    [1,'The chance that one nucleus decays in the next second','Each nucleus has a fixed probability of decaying, λ.'],
+    [1,'Why a large number of nuclei matters','For a large sample, the random decays give a predictable pattern.'],
+    [1,'What fraction of the nuclei decay each second','The fraction decaying each second equals the decay constant λ.'],
+    [1,'How the number decaying depends on the number left','A = λN: the activity is proportional to the number of unstable nuclei.'],
+    [1,'What happens to N, and so to the rate of decay','N decreases exponentially (N = N₀e^−λt), so the rate of decay does too.'],
+    [0,'Which type of radiation is emitted','Not relevant to why the decrease is exponential.'],
+    [0,'How to measure the count rate with a Geiger–Müller tube','The question asks for an explanation, not a method.'],
+    [0,'What “spontaneous” means','That was part (a). Here you explain the exponential decrease.']
+  ],
+  ok: [
+    ['p1','Each nucleus has a fixed probability, λ, of decaying in the next second.','IP1'],
+    ['p2','With a large number of nuclei, the random decays give a predictable pattern.','IP2'],
+    ['p3','So the fraction of the nuclei decaying each second is equal to the decay constant λ.','IP3'],
+    ['p4','So the number of nuclei decaying each second depends on the number of unstable nuclei left: A = λN.','IP4'],
+    ['p5','So the number of undecayed nuclei decreases exponentially with time, N = N₀e^−λt.','IP5'],
+    ['p6','So the rate of decay also decreases exponentially, A = A₀e^−λt.','IP6']
+  ],
+  wrong: [
+    ['x1','Each nucleus is more likely to decay as it gets older.','Wrong: the probability of a nucleus decaying is fixed. It doesn’t depend on how long the nucleus has existed.',['more likely to decay[^.;]*(older|time|longer|age)','probability[^.;]*(increase|grow|rise|goes up)']],
+    ['x2','The rate of decay decreases because the nuclei run out of energy.','Wrong: the rate falls because there are fewer unstable nuclei left to decay, not because each nucleus is weaker.',['run(s)? out of energy','(nuclei|nucleus)[^.;]*(tired|weaker|lose energy)']],
+    ['x3','After two half-lives, all the nuclei have decayed.','Wrong: after each half-life, half of the remaining nuclei are left. After two half-lives a quarter are still undecayed.',['two half.lives[^.;]*(all|every)','all (of )?the nuclei (have )?decayed']]
+  ],
+  irr: [
+    ['i1','Alpha, beta and gamma radiation have different penetrating powers.','True, but which radiation is emitted doesn’t explain the exponential decrease.'],
+    ['i2','A Geiger–Müller tube can be used to measure the count rate.','True, but the question asks why the decrease is exponential, not how to measure it.']
+  ],
+  chains: [['Probability to exponential','p1 p2|p3|p4|p5|p6']],
+  concl: null,
+  gaps: [
+    ['p3','Missing link: what does a fixed probability mean for a large sample, each second?', [['fraction or proportion',['fraction','proportion','percentage']],['equal to λ / constant',['λ','decay constant','lambda','constant','same']]]],
+    ['p5','Missing link: what happens to the number of unstable nuclei over time?', [['the number of nuclei',['number of','nuclei']],['decreases exponentially',['exponential']]]]
+  ],
+  ms: [
+    ['IP1','there is a fixed probability (λ) of an individual nucleus undergoing decay (in the next second)', [[['probability','chance','likelihood'],['fixed','constant','same','λ','decay constant','lambda']]]],
+    ['IP2','for a sample with a large number of unstable nuclei there is a predictable pattern', [[['large number','many nuclei','lots of nuclei','large sample','large numbers','many unstable','lot of nuclei','lots of unstable'],['predictable','pattern','statistic','average','predict']]]],
+    ['IP3','the fraction of nuclei decaying in the next second is equal to the decay constant (λ)', [[['fraction','proportion','percentage'],['λ','decay constant','lambda','constant','same']]]],
+    ['IP4','hence the number of nuclei decaying (in the next second) depends on the number of (unstable) nuclei, or activity = λN', [[['number decaying','number of nuclei decaying','number of decays','activity','rate of decay','decay rate','decays per second','decaying each second','decaying per second'],['proportional','depends','number of unstable','number of undecayed','λn','remaining','left']],[['a = λn','a=λn','a = -λn','dn/dt = -λn']]]],
+    ['IP5','the number of unstable nuclei decreases exponentially (with time), or N = N₀e^−λt', [[['number of unstable','number of undecayed','number of nuclei','number of radioactive','unstable nuclei','undecayed nuclei','nuclei remaining','remaining nuclei','n0','n = n'],['exponential','e-λt','e^-λt','e^−λt']]]],
+    ['IP6','so the rate of decay decreases exponentially (with time), or rate of decay = A₀e^−λt', [[['rate of decay','decay rate','activity','number decaying','number of decays','decays per second','a = a','a0'],['exponential','e-λt','e^-λt']]]]
+  ],
+  ex: {
+    s: ['Each nucleus has a fixed probability of decaying in the next second.',
+        'With a large number of nuclei, the decay follows a predictable pattern.',
+        'Each nucleus is more likely to decay as it gets older.',
+        'The activity depends on how many nuclei are left.',
+        'So the activity decreases exponentially.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP6:[4]},
+    missing: {IP3:'Never says that the fraction of nuclei decaying each second is equal to λ.', IP5:'Never says that the number of unstable nuclei decreases exponentially, which is why the activity does.'},
+    wrong: {2:'The probability of decay is fixed: a nucleus is no more likely to decay because it is older. This contradicts the first sentence.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Probability','What is fixed for each nucleus, and what does a large number of nuclei give you?'],['Each second','What fraction of the nuclei decay each second, and how does the activity depend on N?'],['Exponential','What happens to N over time, and so to the rate of decay?']]
+});
+
+defQ('a2-9PH0-02-nov-2021_q13', {
+  shape: 'Two chains: getting nuclei close enough (charge, temperature, kinetic energy) and keeping it going (density, collision rate)',
+  text: `The energy radiated by stars is released by nuclear fusion.
+Explain the conditions required to bring about and maintain nuclear fusion in stars.`,
+  decode: [
+    [1,'Why nuclei don’t fuse easily','Nuclei are all positively charged, so there is a large repulsive force between them.'],
+    [1,'The temperature needed','A very high temperature is the first condition.'],
+    [1,'What the high temperature gives the nuclei','A high kinetic energy, enough to overcome the repulsion.'],
+    [1,'How close nuclei must get to fuse','Close enough for the strong force to act.'],
+    [1,'The density needed, and why','A very high density makes the collision rate high enough to sustain fusion.'],
+    [0,'The energy released, using ΔE = c²Δm','The question asks for the conditions, not the energy released.'],
+    [0,'How fusion reactors on Earth hold the plasma','The question is about stars.'],
+    [0,'The life cycle of a star after the main sequence','Not asked.']
+  ],
+  ok: [
+    ['r1','Nuclei are all positively charged, so there is a large electrostatic repulsion between them.','IP2'],
+    ['t1','So fusion needs a very high temperature.','IP1'],
+    ['t2','At such a high temperature the nuclei have a high kinetic energy, enough to overcome the repulsion.','IP3'],
+    ['t3','The nuclei can then get close enough for the strong force to act, and they fuse.','IP4'],
+    ['d1','Fusion also needs a very high density of nuclei in the core.','IP5'],
+    ['d2','So the collision rate is high enough to keep fusion going.','IP6']
+  ],
+  wrong: [
+    ['x1','The high temperature removes the charge on the nuclei, so they no longer repel.','Wrong: nuclei keep their positive charge at any temperature. The high temperature gives them enough kinetic energy to overcome the repulsion.',['(remov|lose|loses|losing|neutralis|neutraliz|cancel)[^.;]*charge','no longer (repel|repul)'],{neg:false}],
+    ['x2','Gravity pulls the nuclei together and overcomes the repulsion between them.','Wrong: gravity acts on the star as a whole and makes the core dense. It is the high kinetic energy of the nuclei that overcomes the repulsion between two nuclei.',['gravit[^.;,]*overcom']],
+    ['x3','The nuclei attract each other electrostatically, so they fuse when they meet.','Wrong: nuclei are all positively charged, so the electrostatic force between them is a repulsion.',['(nuclei|protons)[^.;]*attract each other','electrostatic(ally)? attract']]
+  ],
+  irr: [
+    ['i1','Each fusion reaction releases energy because the mass of the products is less than the mass of the nuclei that fuse.','True, but it is where the energy comes from, not a condition for fusion.'],
+    ['i2','Most of a star’s life is spent on the main sequence.','True, but not relevant to the conditions for fusion.']
+  ],
+  chains: [['Getting close enough','r1 t1|t2|t3'],['Keeping it going','d1|d2']],
+  concl: null,
+  gaps: [
+    ['t2','Missing link: what does the high temperature give the nuclei, and why do they need it?', [['high kinetic energy',['kinetic','fast','speed','energy']],['overcome the repulsion',['overcome','overcom']]]],
+    ['d2','Missing link: why does a high density keep fusion going?', [['nuclei collide often',['collision','collide']],['enough to keep it going',['sustain','maintain','keep','continu','enough']]]]
+  ],
+  ms: [
+    ['IP1','requires a (very) high temperature', [[['temperature'],['high','very','extreme','huge','million','10^7']],[['very hot','extremely hot','so hot','really hot']]]],
+    ['IP2','nuclei all have positive charge, leading to a large repulsive force between nuclei', [[['positive','like charge','same charge','both charged'],['repul','repel']]]],
+    ['IP3','at high temperature nuclei have high kinetic energy, sufficient to overcome the repulsion', [[['kinetic','fast','speed','velocit','energy'],['overcome','overcom','get past','greater than the repulsion']]]],
+    ['IP4','nuclei must get close enough to fuse (accept close enough for the strong force)', [[['close','near','within range','short range','small separation','10^-15','10-15'],['fuse','fusion','strong force','strong nuclear','combine','join']]]],
+    ['IP5','requires a (very) high density', [[['density','dense','densely'],['high','very','extreme','huge','great','large']],[['densely packed','very dense','extremely dense']]]],
+    ['IP6','collision rate must be high enough to sustain fusion', [[['collision rate','rate of collision','collision frequency','frequency of collision','number of collisions','collisions per second','frequent','often','many collisions','more collisions','lots of collisions','regularly'],COLLW]]]
+  ],
+  ex: {
+    s: ['The core of the star must be at a very high temperature.',
+        'Nuclei are positively charged, so they repel each other.',
+        'The high temperature removes the charge on the nuclei, so they no longer repel.',
+        'The nuclei can then get close enough to fuse.',
+        'There must be lots of nuclei in the core so that fusion keeps going.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3]},
+    missing: {IP3:'Never gives the real reason the nuclei can get close: their high kinetic energy is enough to overcome the repulsion.', IP5:'“Lots of nuclei” is not the same as a very high density.', IP6:'Never says that the collision rate must be high enough to sustain fusion.'},
+    wrong: {2:'Nuclei keep their charge at any temperature. The high temperature gives them a high kinetic energy, which is what overcomes the repulsion.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark: it just leaves a gap where the kinetic energy point should be.'
+  },
+  prompts: [['The problem','Why don’t nuclei fuse easily? Think about their charge.'],['Temperature','What does a very high temperature give the nuclei, and what does that let them do?'],['Keeping it going','What else must be high in the core, and why does that keep fusion going?']]
+});
+
+// Topic 5.5 – Oscillations (home papers)
+
+defQ('a2-9PH0-03-oct-2020_q9~a', {
+  shape: 'Two chains: the cone (a.c. → force on the coil → force reverses at the same frequency) and the box (forced oscillation → resonance)',
+  text: `A simple loudspeaker consists of a cone, a coil of wire and a magnet. The cone and coil are attached to each other and are free to move. An alternating current in the coil causes the cone to oscillate. The loudspeaker is mounted in a wooden box. A cross-section through the loudspeaker is shown.
+[img:speaker]
+A student made the following observations:
+- when an alternating potential difference (p.d.) is applied to the coil, the cone oscillates
+- the frequency of oscillation is the same as the frequency of the p.d.
+- at particular frequencies, the box vibrates with a large amplitude.
+Explain these observations.`,
+  decode: [
+    [1,'What the alternating p.d. does in the coil','It causes an alternating current in the coil.'],
+    [1,'Why the coil feels a force','It is a current-carrying conductor in the field of the magnet.'],
+    [1,'Why the cone oscillates at the frequency of the p.d.','The current alternates, so the force reverses direction at the same frequency.'],
+    [1,'How the loudspeaker affects the box','It forces the box to oscillate: a forced oscillation.'],
+    [1,'What is special about the particular frequencies','There the driving frequency equals the natural frequency, so resonance gives maximum energy transfer and a large amplitude.'],
+    [0,'How the cone produces sound waves in the air','The observations are about the cone and the box moving, not the sound.'],
+    [0,'Why the magnet is made in this shape','Not one of the observations.'],
+    [0,'Calculating the wavelength of the sound','No numbers are given.']
+  ],
+  ok: [
+    ['c1','The alternating p.d. causes an alternating current in the coil.','IP1'],
+    ['c2','The coil is a current-carrying conductor in the magnetic field of the magnet, so it experiences a force.','IP2'],
+    ['c3','The current alternates, so the force changes direction at the same frequency as the p.d. and drives the cone back and forth.','IP3'],
+    ['b1','The loudspeaker forces the box into oscillation.','IP4'],
+    ['b2','At particular frequencies, the driving frequency is equal to the natural frequency of the box.','IP5'],
+    ['b3','So resonance occurs: there is a maximum transfer of energy and the box vibrates with maximum amplitude.','IP6']
+  ],
+  wrong: [
+    ['x1','The force on the coil is always in the same direction.','Wrong: the current alternates, so the force on the coil reverses direction every half cycle. That is why the cone moves back and forth.',['always (in|acts in) the same direction','force[^.;]*(constant|always) (in )?(one|the same) direction']],
+    ['x2','The magnet attracts the cone because the cone is made of iron.','Wrong: the force acts on the current-carrying coil in the magnetic field, not on the cone itself.',['(cone|it) is (made of )?(iron|steel|magnetic)','magnet attracts the cone']],
+    ['x3','A direct current would make the cone oscillate in the same way.','Wrong: a direct current gives a force in one direction only, so the cone would move once and stay there.',['direct current[^.;]*(oscillat|vibrat|same way)']]
+  ],
+  irr: [
+    ['i1','A loudspeaker transfers energy electrically to the surroundings as sound.','True, but it doesn’t explain any of the observations.'],
+    ['i2','Sound is a longitudinal wave.','True, but the observations are about how the cone and the box move.']
+  ],
+  chains: [['The cone','c1|c2|c3'],['The box','b1|b2|b3']],
+  concl: null,
+  gaps: [
+    ['c3','Missing link: why does the cone oscillate at the frequency of the p.d.?', [['the force reverses',['changes direction','reverses','back and forth','alternat','opposite direction']],['same frequency',['same frequency','frequency of the p.d','frequency of the current']]]],
+    ['b2','Missing link: what is special about the particular frequencies?', [['natural frequency',['natural frequency']],['equal to the driving frequency',['equal','same','match']]]]
+  ],
+  ms: [
+    ['IP1','alternating p.d. causes an alternating current in the coil (or: current in the coil causes a magnetic field)', [[['alternating current','a.c. in','current alternates','current changes direction','current reverses','alternating current in'],['coil','p.d','pd','potential difference','voltage']],[['current'],['magnetic field'],['produce','create','cause','sets up','generate']]]],
+    ['IP2','a current-carrying conductor in a magnetic field experiences a force (or: the coil’s field interacts with the permanent magnet’s field)', [[['current','conductor','coil','wire'],['magnetic field','field of the magnet','field of a magnet'],['force']],[['field'],['interact','combine'],['magnet']]]],
+    ['IP3','the current is alternating, so the force changes direction with the current (same frequency), or the alternating current drives the cone at the frequency of the p.d.', [[['force'],['changes direction','reverses','back and forth','opposite direction','switches direction','force alternates','alternating force','force also alternates']],[['cone','coil'],['frequency of the p.d','frequency of the pd','same frequency','frequency of the current','frequency of the supply','frequency of the a.c']]]],
+    ['IP4','the loudspeaker forces the box into oscillation', [[['box'],['forced','driven','drives','forces','makes the box','causes the box','force the box'],['oscillat','vibrat']]]],
+    ['IP5','(at certain frequencies) the frequency of oscillation equals the natural frequency (of the box / the air in the box)', [[['natural frequency'],['equal','same','match','close']]], {neg:true}],
+    ['IP6','maximum energy is transferred and the amplitude of vibration of the box increases (or: resonance occurs and the amplitude increases)', [[['energy'],['maximum','max','most','greatest'],['amplitude','vibrat','oscillat']],[['resonan'],['amplitude'],UPW.concat(['large','maximum','big'])]]]
+  ],
+  ex: {
+    s: ['The alternating potential difference makes an alternating current in the coil.',
+        'The coil is in the magnetic field of the magnet, so it feels a force.',
+        'The force on the coil is always in the same direction.',
+        'The cone makes the box vibrate.',
+        'At some frequencies the box resonates, so it vibrates with a large amplitude.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP6:[4]},
+    missing: {IP3:'Never explains why the cone oscillates at the frequency of the p.d.: the current alternates, so the force changes direction at the same frequency.', IP5:'Uses the word resonance but never says when it happens: when the driving frequency equals the natural frequency of the box.'},
+    wrong: {2:'The current alternates, so the force reverses every half cycle. A force always in the same direction could not make the cone oscillate.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It does break the first chain: the answer never explains the first two observations.'
+  },
+  prompts: [['The coil','What does the alternating p.d. do in the coil, and why does the coil feel a force?'],['The frequency','Why does the cone oscillate at the same frequency as the p.d.?'],['The box','What does the loudspeaker do to the box, and what happens at the particular frequencies?']]
+});
+
+defQ('a2-9PH0-03-jun-2017_q11~d', {
+  shape: 'Two chains: induction (flux change → e.m.f. → current → force on B) and resonance (same natural frequency → resonance)',
+  text: `Identical bar magnets are suspended from identical springs, with the North pole of each magnet inside a coil of wire as shown. The two coils are connected together with conducting leads.
+[img:magcoils]
+Magnet A is displaced so that it oscillates vertically. The North pole of magnet A moves into and out of the coil of wire with simple harmonic motion. As this motion continues, magnet B starts to oscillate. The amplitude of oscillation of magnet B increases over time.
+Explain why magnet B starts to oscillate with an increasing amplitude.`,
+  decode: [
+    [1,'What happens in the first coil as magnet A moves','The magnetic flux linkage of the coil changes.'],
+    [1,'What a changing flux linkage does','It induces an e.m.f. in the coil.'],
+    [1,'Why there is a current in the second coil','The coils are connected, so the induced e.m.f. drives a current through both.'],
+    [1,'How magnet B is made to move','The current in its coil exerts a force on magnet B, driving it into oscillation.'],
+    [1,'Why the amplitude of B keeps growing','Both mass–spring systems have the same natural frequency, so resonance occurs.'],
+    [0,'Calculating the frequency of the oscillations','That was part (c). Here you explain.'],
+    [0,'Why the springs are joined in series','Not part of this set-up.'],
+    [0,'The direction of the current using Fleming’s right-hand rule','You don’t need the direction to explain the oscillation.']
+  ],
+  ok: [
+    ['m1','As magnet A moves into and out of its coil, the magnetic flux linkage of the coil changes.','IP1'],
+    ['m2','The changing flux linkage induces an e.m.f. in the coil.','IP2'],
+    ['m3','The coils are connected, so the induced e.m.f. causes a current in both coils.','IP3'],
+    ['m4','The current in the second coil exerts a force on magnet B, driving it into oscillation.','IP4'],
+    ['r1','Both mass–spring systems are identical, so they have the same natural frequency.','IP5'],
+    ['r2','So resonance occurs, and the amplitude of magnet B increases.','IP6']
+  ],
+  wrong: [
+    ['x1','Magnet A attracts magnet B through the conducting leads.','Wrong: magnetism doesn’t travel along the leads. A current does, and that current in the second coil exerts a force on magnet B.',['magnet a (attracts|pulls|repels|pushes) magnet b','(magnetism|magnetic field)[^.;]*(through|along) the (leads|wires)']],
+    ['x2','The induced current in the coils is a direct current.','Wrong: magnet A moves in and out, so the flux linkage increases and decreases and the induced current keeps reversing.',['direct current','induced current[^.;]*(one|the same) direction']],
+    ['x3','Magnet B oscillates at a higher frequency than magnet A.','Wrong: B is driven at A’s frequency, which equals its own natural frequency. That is why the amplitude grows.',['b[^.;]*(higher|greater|faster|lower|smaller) frequency']]
+  ],
+  irr: [
+    ['i1','The springs obey Hooke’s law.','True, but it doesn’t explain why magnet B starts to oscillate.'],
+    ['i2','The coils are made of insulated copper wire.','True, but not relevant to the explanation.']
+  ],
+  chains: [['Induction','m1|m2|m3|m4'],['Resonance','r1|r2']],
+  concl: null,
+  gaps: [
+    ['m3','Missing link: how does the e.m.f. in the first coil affect the second coil?', [['a current',['current']],['in both coils / the second coil',['both coils','second coil','other coil','connected','circuit']]]],
+    ['r1','Missing link: why does the amplitude of B keep increasing?', [['natural frequency, period or frequency',['frequency','period']],['the same for both',['same','equal','identical','match']]]]
+  ],
+  ms: [
+    ['IP1','as magnet A moves, its coil experiences a change of magnetic flux (linkage)', [[['flux'],['change','changing','cut','vary','varies','varying']]]],
+    ['IP2','the change in magnetic flux linkage induces an e.m.f. in the coil', [[['induce','induction'],['e.m.f','emf','voltage','p.d','potential difference']]]],
+    ['IP3','the (induced) e.m.f. causes a current in both coils', [[['current'],['both coils','second coil','other coil','coil b','b\'s coil','coil of b','coil around b','circuit','leads','connected','coils']]]],
+    ['IP4','the current in the second coil causes a force to act on magnet B, driving magnet B into oscillation', [[['force','pushes','pulls','repels','attracts'],['magnet b','on b','b to','b into','second magnet','other magnet']]]],
+    ['IP5','both mass–spring systems have the same period / frequency', [[['same','equal','identical'],['period','frequency']]], {neg:true}],
+    ['IP6','resonance occurs (and magnet B oscillates with increasing amplitude)', [[['resonan']]]]
+  ],
+  ex: {
+    s: ['As magnet A moves into and out of its coil, the flux linkage of the coil changes.',
+        'This induces an emf in the coil.',
+        'Magnet A attracts magnet B through the conducting leads.',
+        'Both magnets have the same mass on the same kind of spring, so they have the same frequency.',
+        'So resonance occurs and the amplitude of B increases.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never says that the induced e.m.f. drives a current through both coils.', IP4:'Never says how B is pushed: the current in the second coil exerts a force on magnet B.'},
+    wrong: {2:'Magnetism doesn’t travel along the leads. A current does, and the current in the second coil is what exerts a force on magnet B.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It is where the current and the force should be.'
+  },
+  prompts: [['The first coil','What happens to the flux linkage of the first coil as A moves, and what does that induce?'],['The second coil','How does that affect the second coil and magnet B?'],['Growing amplitude','Why does the amplitude of B keep increasing?']]
 });
