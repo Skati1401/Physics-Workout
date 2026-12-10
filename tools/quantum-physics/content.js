@@ -21,6 +21,13 @@
    Ratios: P1 HL May 2011 TZ1 Q29, May 2013 TZ1 Q29, May 2015 TZ2 Q29 (λ when the p.d. changes); May 2012 TZ2 Q29 (electron
    and proton, same kinetic energy); Nov 2007 Q37, Nov 2010 Q32 (two particles, same λ); May 2025 TZ2 Q35 R, Nov 2019 Q38
    (photon rate and momentum); Nov 2022 Q37 R (E_max at a multiple of the threshold frequency).
+   Pattern questions (10 Dec 2026, from the index check: the workout had none on the pattern itself): Which Row? "Raise the
+   voltage" replaced "Double the frequency" (Ratios "Above the threshold" covers E_max scaling), modelled on P1 HL Nov 2024 Q38 R
+   (maxima closer together) and IAL WPH12 Oct 2023 Q15(b)(iii) R; Explain "Why graphite?" replaced "A range of energies",
+   modelled on P2 HL Nov 2008 QB3 Part 2(g) and IAL WPH12 Oct 2023 Q15(a) R. Wording from their mark schemes ("atoms are
+   regularly arranged ... with a small separation between them"; "increase the momentum of the electrons", "(de Broglie)
+   wavelength of the electrons decreases", "the diameter of the circles would decrease", "graphite acts as a diffraction
+   grating", "similar to the spacing of gaps between atoms").
    Calculations: the 11 Nov 2026 generators, kept, with a new kind for λ from a particle's kinetic energy (P1A HL May 2025
    TZ3 Q34 R, Nov 2011 Q28) and the accelerated-electron kinds split into their own card. Read the graph: P2 HL May 2013
    TZ1 QB2 Part 1(c), May 2017 TZ1 Q9(b).
@@ -42,7 +49,7 @@ exploreFrameQ('photoelectric','The photoelectric effect','Press <b>Switch on</b>
   'animations/photoelectric.html','level=ib','Photoelectric effect animation: light on a metal plate in a vacuum tube, with the current against collector voltage graph','photoelectric effect');
 
 /* ================= 2. MATTER WAVES (frame) ================= */
-exploreFrameQ('matter','Electron diffraction','Electrons are accelerated through a voltage and pass through thin graphite. Raise the <b>Accelerating voltage</b> and watch the rings on the screen and the wavelength λ = [[h|p]]: faster electrons have more momentum, a shorter wavelength, and diffract through smaller angles. Use <b>Try these</b> for 2.0, 3.5 and 5.0 kV.',
+exploreFrameQ('matter','Electron diffraction','Electrons are accelerated through a voltage and pass through thin graphite. Raise the <b>Accelerating voltage</b> and watch the rings on the screen and the wavelength λ = [[h|p]]: faster electrons have more momentum, a shorter wavelength, and diffract through smaller angles. Then send them through a <b>Double slit</b> or a <b>Grating</b> and compare their pattern with a red, a green and a blue laser: a shorter wavelength gives a narrower pattern, for electrons and for light.',
   'animations/electron-diffraction.html','level=ib','Electron diffraction animation: electrons through graphite make rings on a screen, with the electron count against angle','electron diffraction');
 
 /* ================= 3. CALCULATIONS: every equation, one question on screen, Next question cycles its kinds ================= */
@@ -189,12 +196,13 @@ quickCheck('explain','Which statement?',[
       {text:'II and III only',why:'II is the force on a moving charge in a magnetic field: particle behaviour. I, the diffraction rings, does show wave behaviour.'},
       {text:'I, II and III',why:'A deflection in a magnetic field is the force on a moving charged particle. It shows nothing of a wavelength.'}],
     explain:'Diffraction and interference are wave properties. The rings and fringes fit the de Broglie wavelength λ = [[h|p]]: there is a wave associated with all particles.'},
-  {title:'A range of energies',q:'Light of one frequency releases photoelectrons from a metal. Why do the photoelectrons have a range of kinetic energies, from zero up to '+EM+'?',
-    options:[{text:'Many electrons need more energy than the work function to leave the metal',correct:true},
-      {text:'The photons in the light have a range of energies',why:'Light of one frequency is made of photons that all have the same energy, hf.'},
-      {text:'Some electrons absorb more than one photon',why:'A single electron absorbs the energy of a single photon. That is why there is a threshold frequency.'},
-      {text:'The intensity of the light is not the same all over the plate',why:'The intensity sets how many photons arrive, not the energy of each one, so it cannot change an electron’s kinetic energy.'}],
-    explain:'Every electron gets the same energy, hf. The work function is the minimum energy needed to remove an electron, so only the least tightly bound electrons leave with '+EM+' = hf − Φ. Electrons from deeper in the metal use more energy getting out and leave more slowly.'},
+  {title:'Why graphite?',ctx:'I. The carbon atoms are regularly arranged.<br>II. The gap between the carbon atoms is similar to the de Broglie wavelength of the electrons.<br>III. The electrons are attracted by the carbon nuclei.',
+    q:'Electrons accelerated through a few thousand volts make diffraction rings when they pass through a thin layer of graphite. Which properties of the graphite make the rings possible?',
+    options:[{text:'I and II only',correct:true},
+      {text:'II only',why:'I matters too: the structure of graphite must be regular, so that the same angle gives the same path difference at every gap. Atoms at random places would give no clear rings.'},
+      {text:'I, II and III',why:'Attraction by the nuclei does not make rings: the rings come from diffraction, and their size depends on the wavelength λ = [[h|p]].'},
+      {text:'I and III only',why:'Diffraction is only noticeable when the gap is similar to the wavelength. The gap between the carbon atoms, about 10⁻¹⁰ m, is close to λ for these electrons.'}],
+    explain:'Graphite acts as a diffraction grating: the atoms are regularly arranged, with a small separation between them, similar to the de Broglie wavelength of the electrons. Light, with a wavelength thousands of times larger, is not diffracted by graphite.'},
   {title:'Compton scattering',q:'X-rays scattered by the electrons in a block of graphite have a longer wavelength than the X-rays that went in, and the increase is larger at larger angles. What does this show?',
     options:[{text:'Photons carry momentum and collide with electrons like particles',correct:true},
       {text:'X-rays are diffracted by the atoms in the graphite',why:'Diffraction spreads a wave out but does not change its wavelength. The change of wavelength needs a collision.'},
@@ -217,12 +225,12 @@ quickCheck('whichrow','Which row is correct?',[
       {c:['the same','larger'],why:'The same intensity is not the same number of photons: each blue photon has more energy, so fewer arrive each second.'},
       {c:['smaller','the same'],why:EM+' = hf − Φ rises with the frequency, so the blue light gives faster electrons.'}],
     explain:'A blue photon has a higher frequency, so more energy hf: '+EM+' is larger. The same energy per second then means fewer photons per second, so fewer electrons and a smaller current.'}),
-  rowQ({title:'Double the frequency',q:'Light of frequency f releases photoelectrons with maximum kinetic energy E from a metal. The frequency is doubled. Which row is correct?',cols:[EM,'Work function'],
-    rows:[{c:['more than 2E','unchanged'],ok:true},
-      {c:['2E','unchanged'],why:EM+' is not proportional to f: 2hf − Φ = 2(hf − Φ) + Φ = 2E + Φ.'},
-      {c:['2E','doubles'],why:'The work function is a property of the metal surface: the light does not change it.'},
-      {c:['more than 2E','doubles'],why:'The work function belongs to the metal, not to the light, so it stays the same.'}],
-    explain:'Φ is the minimum energy to remove an electron from this metal, so it is unchanged. '+EM+' = 2hf − Φ = 2E + Φ: more than twice as much.'}),
+  rowQ({title:'Raise the voltage',q:'Electrons are accelerated through a potential difference and pass through a thin layer of graphite, making rings on a screen. The potential difference is increased. Which row is correct?',cols:['de Broglie wavelength','Diameter of the rings'],
+    rows:[{c:['decreases','decreases'],ok:true},
+      {c:['increases','increases'],why:'A larger p.d. increases the momentum of the electrons, so λ = [[h|p]] decreases.'},
+      {c:['decreases','increases'],why:'A shorter wavelength is diffracted through smaller angles (sin θ ∝ λ), so the rings get smaller, not larger.'},
+      {c:['increases','decreases'],why:'The rings do get smaller, but because λ = [[h|p]] decreases: the faster electrons have more momentum.'}],
+    explain:'Increasing the accelerating p.d. increases the momentum of the electrons, so their de Broglie wavelength λ = [[h|p]] decreases. They are diffracted through smaller angles, so the diameter of the rings decreases: the maxima are closer together.'}),
   rowQ({title:'Compton scattering',q:'An X-ray photon is scattered by a free electron. Which row describes the scattered photon, compared with the photon before?',cols:['Energy','Wavelength'],
     rows:[{c:['smaller','longer'],ok:true},
       {c:['larger','shorter'],why:'The electron recoils, so it gains energy from the photon. The photon can only lose energy.'},

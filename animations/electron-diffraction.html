@@ -86,7 +86,7 @@
     -webkit-font-smoothing:antialiased;
   }
   [hidden]{display:none!important;}
-  .meas-off{display:none !important;}
+  .meas-off,.tgt-off{display:none !important;}
   button{font:inherit;color:inherit;}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 
@@ -416,10 +416,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           </div>
         </div>
         <ul class="kept-list" id="ed-kept"></ul>
-        <p class="model">Model: rings at &theta; &asymp; &lambda;/d for graphite spacings d = 0.213 nm and 0.123 nm; flat screen L = 13.5 cm from the graphite, ring radius r = L tan &theta;.</p>
+        <p class="model" id="ed-model">Model: rings at &theta; &asymp; &lambda;/d for graphite spacings d = 0.213 nm and 0.123 nm; flat screen L = 13.5 cm from the graphite, ring radius r = L tan &theta;.</p>
       </div>
     </div>
     <div class="side">
+      <div id="ed-tk-target">
+        <div class="lab" id="ed-target-lab">What the electrons pass through</div>
+        <div class="seg" id="ed-target" role="group" aria-labelledby="ed-target-lab"><button type="button" data-t="g" aria-pressed="true">Graphite</button><button type="button" data-t="d" aria-pressed="false">Double slit</button><button type="button" data-t="n" aria-pressed="false">Grating</button></div>
+      </div>
+      <div id="ed-tk-cmp">
+        <div class="lab" id="ed-cmp-lab">Beside the screen</div>
+        <div class="seg" id="ed-cmp" role="group" aria-labelledby="ed-cmp-lab"><button type="button" data-c="light" aria-pressed="true">Red, green, blue lasers</button><button type="button" data-c="graph" aria-pressed="false">Graph</button></div>
+      </div>
       <div>
         <div class="lab">Try these</div>
         <div class="seg" id="ed-presets"><button type="button" data-v="2" aria-pressed="false">2.0 kV (slowest)</button><button type="button" data-v="3.5" aria-pressed="false">3.5 kV</button><button type="button" data-v="5" aria-pressed="false">5.0 kV (fastest)</button></div>
@@ -630,6 +638,38 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function ringD(V, d){ return 2*L*Math.tan(theta(V,d)); }     // ring diameter on the screen (m)
   var DEG = 180/Math.PI;
 
+  // ---- what the electrons pass through (Alex, 10 Dec 2026): graphite (the real tube, rings), a double slit or a diffraction
+  // grating (fringes or spots), with the same kind of pattern from a red, a green and a blue laser beside the screen.
+  // Double slit: IB s = λD/d (C.3); IAL w = λD/s, given in IAL questions (spec 39–40 have only path difference = nλ).
+  // Grating: nλ = d sin θ on both (IAL 51, IB C.3 HL). The electron slits and grating are imagined, with spacings close to the
+  // gaps between atoms so the pattern fills the tube's screen; real electron slits are about 1 µm apart and the fringes are
+  // magnified with electron lenses (the model line says so). The light set-ups are real classroom ones.
+  var TGT='g', CMP='light', LVL = PW_LEVEL==='ial' ? 'ial' : 'ib', hits=[];
+  var DS=5.0e-10, BS=1.0e-10, DG=2.13e-10;            // electron double slit: separation and slit width; grating spacing
+  var LIGHT=[{n:'red',l:650e-9,c:'#ff4b3e'},{n:'green',l:532e-9,c:'#3fe05a'},{n:'blue',l:405e-9,c:'#5a78ff'}];
+  var LDS={d:0.25e-3, b:0.05e-3, D:2.0, half:20};     // laser double slit: d, slit width, slits to screen (m); strip ±20 mm
+  var LGR={d:1.0e-5, D:1.0, half:200};                // laser grating: 100 lines per mm, 1.0 m to the screen; strip ±200 mm
+  function sinc2(u){ return Math.abs(u)<1e-9 ? 1 : Math.pow(Math.sin(u)/u,2); }
+  function patt(s, l, kind, d, b){   // relative intensity at sin θ = s for wavelength l
+    if(kind==='d') return sinc2(Math.PI*b*s/l)*Math.pow(Math.cos(Math.PI*d*s/l),2);
+    var I=0, w=0.05*l/d;
+    for(var n=-12; n<=12; n++){ var s0=n*l/d; if(Math.abs(s0)>=1) continue; I+=Math.exp(-Math.pow((s-s0)/w,2))/(1+0.45*Math.abs(n)); }
+    return I;
+  }
+  function slitI(s, V){ return TGT==='d' ? patt(s, lam(V), 'd', DS, BS) : patt(s, lam(V), 'n', DG); }
+  function firstTh(V){ return TGT==='g' ? theta(V,D1) : Math.asin(Math.min(1, lam(V)/(TGT==='d'?DS:DG))); }
+  function sampleTh(V){   // the angle one electron goes off at: picked at random, weighted by the pattern
+    var tm=Math.atan(FR_CM/(L*100));
+    for(var i=0; i<80; i++){ var th=(Math.random()*2-1)*tm; if(Math.random()*1.05<slitI(Math.sin(th),V)) return th; }
+    return 0;
+  }
+  function eScreen(x, V){   // brightness at x cm from the centre of the tube's screen, along a diameter
+    var th=Math.atan(x/(L*100));
+    if(TGT!=='g') return slitI(Math.sin(th), V);
+    var r1=ringD(V,D1)*50, r2=ringD(V,D2)*50, a=Math.abs(x);
+    return Math.exp(-Math.pow(a/0.18,2)) + 0.8*Math.exp(-Math.pow((a-r1)/0.07,2)) + 0.55*Math.exp(-Math.pow((a-r2)/0.07,2));
+  }
+
   // ---- the picture: the diffraction tube on its stand, the screen seen from the front, and the graph (stacked on a phone)
   // Side view of the tube: axis y = AY; cathode, anode, the graphite target at GXT on the wall of a glass bulb of radius BR centred at (BCX, AY).
   var AY=120, CATH=40, ANODE=96, GXT=150, BR=92, BCX=242, NR=19;
@@ -648,6 +688,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function ax(a){ return GX+a/AMAX*GW; }
   function ay(c){ return GY+GH-Math.min(c,1.08)/1.1*GH; }
   function count(a, V){   // relative electron count at angle a (degrees) from the beam
+    if(TGT!=='g') return slitI(Math.sin(a/DEG), V);
     var t1=theta(V,D1)*DEG, t2=theta(V,D2)*DEG, w=0.42;
     return 1.8*Math.exp(-Math.pow(a/0.7,2)) + 0.55*Math.exp(-Math.pow((a-t1)/w,2)) + 0.34*Math.exp(-Math.pow((a-t2)/w,2)) + 0.10*Math.exp(-a/5);
   }
@@ -718,6 +759,54 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function bulbPoint(th){ // where a ray from the graphite at angle th meets the far side of the bulb
     var s=2*BR*Math.cos(th); return {x:GXT+s*Math.cos(th), y:AY-s*Math.sin(th), s:s};
   }
+  // the tube's screen from the front for a double slit or a grating: each electron lands as a dot, and the fringes (or spots)
+  // brighten as the dots build up
+  function slitFace(V, on, fr){
+    var g='<clipPath id="ed-fclip"><circle cx="'+FACE.x+'" cy="'+FACE.y+'" r="'+fr+'"/></clipPath><g clip-path="url(#ed-fclip)">';
+    if(on){
+      var al=Math.min(1, hits.length/300)*(running?1:0.8), hh=TGT==='d'?0.45:0.3, st=0.03;
+      if(al>0.02) for(var x=-FR_CM; x<FR_CM; x+=st){
+        var I=Math.min(1, eScreen(x+st/2, V)); if(I<0.03) continue;
+        g+='<rect x="'+(FACE.x+x*PXCM).toFixed(1)+'" y="'+(FACE.y-hh*PXCM).toFixed(1)+'" width="'+(st*PXCM+0.5).toFixed(2)+'" height="'+(2*hh*PXCM).toFixed(1)+'" fill="var(--glow)" opacity="'+(I*al*0.8).toFixed(2)+'"/>';
+      }
+      hits.forEach(function(h){ g+='<circle cx="'+(FACE.x+h.x*PXCM).toFixed(1)+'" cy="'+(FACE.y+h.y*PXCM).toFixed(1)+'" r="1.3" fill="#eafff0" opacity=".85"/>'; });
+    }
+    return g+'</g>';
+  }
+  // beside the screen: the same kind of pattern from a red, a green and a blue laser, under the electrons' own pattern
+  var lightCache={};
+  function strip(x0, y, w, h, half, fI, col, N){
+    var g='<rect x="'+x0+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="#07090c"/>', st=w/N;
+    for(var i=0; i<N; i++){ var I=Math.min(1, fI(-half+(i+0.5)*2*half/N)); if(I<0.02) continue;
+      g+='<rect x="'+(x0+i*st).toFixed(1)+'" y="'+(y+2)+'" width="'+(st+0.4).toFixed(2)+'" height="'+(h-4)+'" fill="'+col+'" opacity="'+I.toFixed(2)+'"/>'; }
+    return g+'<line x1="'+(x0+w/2)+'" x2="'+(x0+w/2)+'" y1="'+(y+h)+'" y2="'+(y+h+4)+'" stroke="var(--ink-faint)"/>';
+  }
+  function lightPanel(V, on){
+    var P = NARROW ? {x:34, y:GY-14, w:362} : {x:546, y:16, w:300}, pitch=52, sh=22, g='';
+    g+=txt(P.x, P.y+10, 'electrons, '+kV().toFixed(1)+' kV: λ = '+sci(lam(V),2)+' m', {fs:12, c:'var(--ink)'});
+    if(on) g+=strip(P.x, P.y+16, P.w, sh, FR_CM, function(x){ return eScreen(x,V); }, 'var(--glow)', 220);
+    else g+='<rect x="'+P.x+'" y="'+(P.y+16)+'" width="'+P.w+'" height="'+sh+'" rx="4" fill="#07090c"/>'+txt(P.x+P.w/2, P.y+31, 'switch on', {a:'middle', fs:11.5, c:'#cfe9d6'});
+    var key=TGT+(NARROW?'t':'w');
+    if(!lightCache[key]){
+      var s='';
+      LIGHT.forEach(function(Lz, i){
+        var y=P.y+pitch*(i+1), f;
+        if(TGT==='g') f=function(x){ return Math.exp(-Math.pow(x/0.5,2)); };
+        else if(TGT==='d') f=function(x){ return patt(x/1000/LDS.D, Lz.l, 'd', LDS.d, LDS.b); };
+        else f=function(x){ return patt(Math.sin(Math.atan(x/1000/LGR.D)), Lz.l, 'n', LGR.d); };
+        s+=txt(P.x, y+10, Lz.n+' laser: λ = '+Math.round(Lz.l*1e9)+' nm', {fs:12, c:'var(--ink)'});
+        s+=strip(P.x, y+16, P.w, sh, TGT==='d'?LDS.half:(TGT==='n'?LGR.half:20), f, Lz.c, TGT==='n'?300:220);
+      });
+      var cy=P.y+pitch*4+8, cap;
+      var sd=LVL==='ial'?'s':'d';
+      if(TGT==='g') cap=['Light through graphite: λ is thousands','of times the gap between the atoms, so','it is not diffracted. No rings.'];
+      else if(TGT==='d') cap=['Lasers: '+sd+' = 0.25 mm, D = 2.0 m, strips ±20 mm.','Electrons: '+sd+' = 5.0 × 10⁻¹⁰ m, screen ±3.8 cm.'];
+      else cap=['Lasers: 100 lines per mm, D = 1.0 m, strips','±200 mm. Electrons: d = 2.13 × 10⁻¹⁰ m,','screen ±3.8 cm.'];
+      cap.forEach(function(c, j){ s+=txt(P.x, cy+j*15, c, {fs:11.5, c:'var(--ink-faint)'}); });
+      lightCache[key]=s;
+    }
+    return g+lightCache[key];
+  }
   function draw(){
     layout();
     var V=kV()*1000, on=started, g='', k;
@@ -735,11 +824,15 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(on) g+=ell(CATH-13,AY,9,12,'var(--accent)',' opacity=".18"');
     g+=rect(CATH-5,AY-11,9,22,'var(--metal)',' rx="2"')+rect(CATH-4,AY-10,2.4,20,'#fff',' rx="1" opacity=".45"');
     g+=rect(ANODE-5,AY-15,10,11,'var(--metal)',' rx="2"')+rect(ANODE-5,AY+4,10,11,'var(--metal)',' rx="2"')+rect(ANODE-4,AY-14,2.4,9,'#fff',' rx="1" opacity=".45"')+rect(ANODE-4,AY+5,2.4,9,'#fff',' rx="1" opacity=".45"');
-    g+=rect(GXT-3,AY-13,6,26,'var(--metal)',' rx="2"')+rect(GXT-1.6,AY-8,3.2,16,'var(--ink)',' rx="1"');
+    if(TGT==='g') g+=rect(GXT-3,AY-13,6,26,'var(--metal)',' rx="2"')+rect(GXT-1.6,AY-8,3.2,16,'var(--ink)',' rx="1"');
+    else {   // a plate with two slits, or with many fine slits
+      g+=rect(GXT-2.5,AY-16,5,32,'var(--metal)',' rx="1.5"');
+      (TGT==='d' ? [-2.2,2.2] : [-7.5,-5,-2.5,0,2.5,5,7.5]).forEach(function(o){ g+=rect(GXT-2.5,AY+o-0.6,5,1.2,'var(--glass-in)'); });
+    }
     g+=ln(CATH,AY+11,CATH,AY+NR+4,'var(--steel)',2.6)+ln(ANODE,AY+15,ANODE,AY+NR+4,'var(--steel)',2.6);
     // faint paths of the beam and the two ring cones
     if(on){
-      [0, theta(V,D1), theta(V,D2)].forEach(function(th, i){
+      (TGT==='g' ? [0, theta(V,D1), theta(V,D2)] : TGT==='d' ? [0, firstTh(V)] : [0, firstTh(V), Math.asin(Math.min(0.99,2*lam(V)/DG))]).forEach(function(th, i){
         [1,-1].forEach(function(sg){ if(i===0 && sg<0) return;
           var p=bulbPoint(th), py=AY+sg*(p.y-AY); g+='<line x1="'+GXT+'" y1="'+AY+'" x2="'+p.x.toFixed(1)+'" y2="'+py.toFixed(1)+'" stroke="var(--electron)" stroke-width="1.2" opacity="0.25"/>';
           g+='<circle cx="'+(p.x-2.5).toFixed(1)+'" cy="'+py.toFixed(1)+'" r="'+(i?3:4.2)+'" fill="#eafff0" opacity="'+(i?0.85:1)+'"/>';
@@ -758,7 +851,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     g+=ell(CATH,AY+NR,4.6,2.2,'var(--glass)')+ell(ANODE,AY+NR,4.6,2.2,'var(--glass)');
     // labels in the clear space round the tube
     g+=txt(4,AY-36,'cathode',{fs:12.5})+ln(30,AY-32,CATH-2,AY-13,'var(--ink-faint)',1)+txt(70,AY-52,'anode',{fs:12.5})+ln(90,AY-48,ANODE,AY-17,'var(--ink-faint)',1);
-    g+=txt(160,AY-68,'graphite',{a:'end',fs:12.5})+ln(146,AY-64,GXT,AY-15,'var(--ink-faint)',1);
+    g+=txt(160,AY-68,{g:'graphite',d:'double slit',n:'grating'}[TGT],{a:'end',fs:12.5})+ln(146,AY-64,GXT,AY-15,'var(--ink-faint)',1);
     g+=txt(BCX+100,20,'screen',{a:'end',fs:12.5})+ln(BCX+84,24,BCX+(BR-1)*Math.cos(0.62),AY-(BR-1)*Math.sin(0.62),'var(--ink-faint)',1);
     g+=txt(BCX,AY+BR-14,'vacuum',{a:'middle',fs:11.5,c:'var(--ink-faint)'});
     // the high-voltage supply: cathode −, anode +
@@ -770,12 +863,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var fr=FR_CM*PXCM;
     g+='<circle cx="'+FACE.x+'" cy="'+FACE.y+'" r="'+(fr+3)+'" fill="var(--glass)"/><circle cx="'+FACE.x+'" cy="'+FACE.y+'" r="'+fr+'" fill="var(--screen)"/>';
     g+='<text x="'+FACE.x+'" y="'+(FACE.y+fr+20)+'" text-anchor="middle" font-size="12" fill="var(--ink-soft)">the screen, seen from the front</text>';
-    if(!exp) kept.forEach(function(k, n){
+    if(TGT!=='g') g+=slitFace(V, on, fr);
+    if(!exp && TGT==='g') kept.forEach(function(k, n){
       [D1,D2].forEach(function(d){ g+='<circle cx="'+FACE.x+'" cy="'+FACE.y+'" r="'+(ringD(k.V,d)/2*100*PXCM).toFixed(1)+'" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6"/>'; });
       var rr=ringD(k.V,D2)/2*100*PXCM, tx=FACE.x+rr*0.7071, ty=FACE.y-rr*0.7071;
       g+='<circle cx="'+tx.toFixed(1)+'" cy="'+ty.toFixed(1)+'" r="8" fill="var(--panel)" stroke="var(--ink-faint)"/><text x="'+tx.toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+(n+1)+'</text>';
     });
-    if(on){
+    if(on && TGT==='g'){
       var bright = running ? 1 : 0.75;
       [[D1,0.95,3.4],[D2,0.7,3.4]].forEach(function(c){
         var r=(ringD(V,c[0])/2*100*PXCM).toFixed(1);
@@ -796,23 +890,24 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     g+='<text x="'+(FACE.x+fr+8)+'" y="'+(sy+4)+'" font-size="11.5" fill="var(--ink-soft)">cm</text>';
     if(!on) g+='<text x="'+FACE.x+'" y="'+(FACE.y-22)+'" text-anchor="middle" font-size="12" fill="#cfe9d6">dark</text>';
 
-    // --- the graph
-    if(!exp){
+    // --- beside the screen: the three lasers, or the graph
+    if(!exp && CMP==='light') g+=lightPanel(V, on);
+    else if(!exp){
       for(var a=0; a<=AMAX; a+=2) g+='<line x1="'+ax(a)+'" x2="'+ax(a)+'" y1="'+GY+'" y2="'+(GY+GH)+'" stroke="var(--panel-border)"/><text x="'+ax(a)+'" y="'+(GY+GH+16)+'" text-anchor="middle" font-size="11.5" fill="var(--ink-faint)">'+a+'</text>';
       g+='<line x1="'+GX+'" x2="'+GX+'" y1="'+GY+'" y2="'+(GY+GH)+'" stroke="var(--ink-soft)" stroke-width="2"/><line x1="'+GX+'" x2="'+(GX+GW)+'" y1="'+(GY+GH)+'" y2="'+(GY+GH)+'" stroke="var(--ink-soft)" stroke-width="2"/>';
       g+='<text x="'+(GX+GW/2)+'" y="'+(GY+GH+34)+'" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">angle from the beam, θ (°)</text>';
       g+='<text transform="translate('+(GX-11)+','+(GY+GH/2)+') rotate(-90)" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">electron count</text>';
-      kept.forEach(function(k, n){
+      if(TGT==='g') kept.forEach(function(k, n){
         g+='<polyline points="'+countPath(k.V)+'" fill="none" stroke="var(--ink-faint)" stroke-width="1.8" stroke-dasharray="5 4"/>';
         var t1=theta(k.V,D1)*DEG;
         g+='<circle cx="'+ax(t1).toFixed(1)+'" cy="'+(ay(count(t1,k.V))-13).toFixed(1)+'" r="9" fill="var(--panel)" stroke="var(--ink-faint)" stroke-width="1.5"/><text x="'+ax(t1).toFixed(1)+'" y="'+(ay(count(t1,k.V))-9).toFixed(1)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+(n+1)+'</text>';
       });
       if(on){
         g+='<polyline points="'+countPath(V)+'" fill="none" stroke="var(--quantum)" stroke-width="2.6" stroke-linejoin="round"/>';
-        var t1n=theta(V,D1)*DEG, ly2=GY+28;
+        var t1n=firstTh(V)*DEG, ly2=GY+28;
         g+='<line x1="'+ax(t1n).toFixed(1)+'" x2="'+ax(t1n).toFixed(1)+'" y1="'+ly2+'" y2="'+(GY+GH)+'" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>';
-        g+='<text x="'+(ax(t1n)+5).toFixed(1)+'" y="'+(ly2+9)+'" font-size="11.5" fill="var(--accent)">first ring</text><text x="'+(ax(t1n)+5).toFixed(1)+'" y="'+(ly2+23)+'" font-size="11.5" fill="var(--accent)">θ = '+t1n.toFixed(1)+'°</text>';
-        g+='<text x="'+(ax(0)+12)+'" y="'+(GY+11)+'" font-size="11" fill="var(--ink-faint)">central spot (off the scale)</text>';
+        g+='<text x="'+(ax(t1n)+5).toFixed(1)+'" y="'+(ly2+9)+'" font-size="11.5" fill="var(--accent)">'+{g:'first ring',d:'first bright fringe',n:'first order'}[TGT]+'</text><text x="'+(ax(t1n)+5).toFixed(1)+'" y="'+(ly2+23)+'" font-size="11.5" fill="var(--accent)">θ = '+t1n.toFixed(1)+'°</text>';
+        if(TGT==='g') g+='<text x="'+(ax(0)+12)+'" y="'+(GY+11)+'" font-size="11" fill="var(--ink-faint)">central spot (off the scale)</text>';
       } else g+='<text x="'+(GX+GW/2)+'" y="'+(GY+GH/2)+'" text-anchor="middle" font-size="12.5" fill="var(--ink-faint)">switch on to see the pattern</text>';
     } else {
       for(var x=0; x<=XMAX+1e-9; x+=0.5) g+='<line x1="'+ex(x)+'" x2="'+ex(x)+'" y1="'+GY+'" y2="'+(GY+GH)+'" stroke="var(--panel-border)"/><text x="'+ex(x)+'" y="'+(GY+GH+16)+'" text-anchor="middle" font-size="11.5" fill="var(--ink-faint)">'+x.toFixed(1)+'</text>';
@@ -840,6 +935,20 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
 
   var lastNote='', lastRes='';
+  function slitWorking(V){   // the second working box for a double slit or a grating, then the same equation for the green laser
+    var l=lam(V), ls=sci(l,3), w;
+    if(TGT==='d'){
+      var S=LVL==='ial'?'w':'s', dd=LVL==='ial'?'s':'d', fs=l*L/DS, lg=532e-9*2.0/0.25e-3;
+      w=(LVL==='ial'?'Fringe spacing (the equation is given in IAL questions):<br>':'')
+        +S+' = [[λD|'+dd+']]<br>'+S+' = [['+ls+' × 0.135|5.0 × 10⁻¹⁰]]<br>'+S+' = '+sci(fs,3)+' m<br>'+S+' = <b>'+(fs*100).toFixed(2)+' cm</b>'
+        +'<br>The green laser, same equation:<br>'+S+' = [[532 × 10⁻⁹ × 2.0|0.25 × 10⁻³]]<br>'+S+' = '+sci(lg,3)+' m<br>'+S+' = <b>'+(lg*1000).toFixed(2)+' mm</b>';
+    } else {
+      var sn=l/DG, sg=532e-9/1e-5;
+      w='nλ = d sin θ<br>1 × '+ls+' = 2.13 × 10⁻¹⁰ × sin θ<br>sin θ = [['+ls+'|2.13 × 10⁻¹⁰]]<br>sin θ = '+sf(sn,4)+'<br>θ = <b>'+(Math.asin(sn)*DEG).toFixed(2)+'°</b>'
+        +'<br>The green laser, 100 lines per mm, same equation:<br>d = [[1.00 × 10⁻³|100]]<br>d = 1.00 × 10⁻⁵ m<br>1 × 532 × 10⁻⁹ = 1.00 × 10⁻⁵ × sin θ<br>sin θ = [[532 × 10⁻⁹|1.00 × 10⁻⁵]]<br>sin θ = '+sf(sg,4)+'<br>θ = <b>'+(Math.asin(sg)*DEG).toFixed(2)+'°</b>';
+    }
+    return w;
+  }
   function readout(V, on){
     var v=speed(V), p=mom(V), l=lam(V), th1=theta(V,D1), dd=ringD(V,D1)*100, Ek=E*V;
     $('#ed-vo').textContent='V = '+kV().toFixed(1)+' kV = '+Math.round(V)+' V';
@@ -850,6 +959,15 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       $('#ed-s3l').textContent='Spacing d (inner)'; $('#ed-s4l').textContent='Spacing d (outer)';
       $('#ed-s3').textContent = swept ? sci(spacing(fit(list,'d1')),2)+' m' : '?';
       $('#ed-s4').textContent = swept ? sci(spacing(fit(list,'d2')),2)+' m' : '?';
+    } else if(TGT==='d'){
+      var fs=lam(V)*L/DS*100;
+      $('#ed-s3l').textContent='Fringe spacing '+(LVL==='ial'?'w':'s'); $('#ed-s4l').textContent='First bright fringe θ';
+      $('#ed-s3').textContent=fs.toFixed(2)+' cm';
+      $('#ed-s4').textContent=(firstTh(V)*DEG).toFixed(2)+'°';
+    } else if(TGT==='n'){
+      $('#ed-s3l').textContent='First order θ'; $('#ed-s4l').textContent='First order x';
+      $('#ed-s3').textContent=(firstTh(V)*DEG).toFixed(2)+'°';
+      $('#ed-s4').textContent=(L*100*Math.tan(firstTh(V))).toFixed(2)+' cm';
     } else {
       $('#ed-s3l').textContent='First ring θ'; $('#ed-s4l').textContent='First ring D';
       $('#ed-s3').textContent=(th1*DEG).toFixed(2)+'°';
@@ -863,7 +981,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     $('#ed-eq1').innerHTML=FR(w);
     // working 2: the first ring, or (experiment) the spacing from the gradient
     var w2;
-    if(!exp){
+    if(!exp && TGT!=='g'){ $('#ed-eq2').innerHTML=FR(slitWorking(V)); }
+    else if(!exp){
       var r=L*100*Math.tan(th1);
       w2='θ ≈ [[λ|d]]<br>θ = [['+sci(l,3)+'|2.13 × 10⁻¹⁰]]<br>θ = '+sf(th1,4)+' rad = '+(th1*DEG).toFixed(2)+'°'
         +'<br>r = L tan θ<br>r = 13.5 × tan '+(th1*DEG).toFixed(2)+'°<br>r = '+sf(r,4)+' cm<br>D = 2r<br>D = 2 × '+sf(r,4)+'<br>D = <b>'+(2*r).toFixed(2)+' cm</b>';
@@ -891,7 +1010,12 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(res!==lastRes){ $('#ed-results').innerHTML=res; lastRes=res; }
     // what is happening now
     var note;
-    if(!started) note='Press Switch on. The hot cathode gives off electrons, the anode at '+kV().toFixed(1)+' kV accelerates them, and they pass through a very thin layer of graphite onto the fluorescent screen.';
+    if(!started) note='Press Switch on. The hot cathode gives off electrons, the anode at '+kV().toFixed(1)+' kV accelerates them, and they pass through '+{g:'a very thin layer of graphite',d:'a double slit',n:'a diffraction grating'}[TGT]+' onto the fluorescent screen.';
+    else if(TGT!=='g'){
+      note = TGT==='d' ? 'Each electron lands as one dot, but the dots build up bright and dark fringes: the electrons pass through both slits as a wave and interfere. '
+                       : 'Each electron lands as one dot, but the dots build up sharp bright spots where nλ = d sin θ: the electrons diffract as waves. ';
+      note+='Raise the voltage: more momentum, so a shorter de Broglie wavelength and the '+(TGT==='d'?'fringes':'spots')+' get closer together, like changing the laser from red to blue.';
+    }
     else {
       note='λ = h/p = '+sci(l,2)+' m, close to the spacing of the carbon atoms, so the electrons diffract and land in rings, not one spot. ';
       var ref=kept.length ? kept[kept.length-1].V : null;
@@ -926,7 +1050,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       }
     }
     var V=kV()*1000, vmax=195*Math.sqrt(V/3000);
-    t+=dt; spawn+=dt*26;
+    t+=dt; spawn+=dt*(TGT==='g'?26:55);
     while(spawn>=1){ spawn--;
       if(electrons.length<160) electrons.push({x:CATH+1, jy:(Math.random()-0.5)*6, s:0, th:0, sg:1, path:-1});
     }
@@ -935,14 +1059,18 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(q.x<GXT){
         var sp = q.x<ANODE ? vmax*Math.sqrt(Math.max(0.03,(q.x-CATH)/(ANODE-CATH))) : vmax;
         q.x+=sp*dt;
-        if(q.x>=GXT){   // through the graphite: most go straight on, some are diffracted into one of the two rings
+        if(q.x>=GXT && TGT!=='g'){   // through the slits: each electron goes off at an angle picked from the pattern
+          var th=sampleTh(V); q.path=3; q.th=Math.abs(th); q.sg = th<0 ? -1 : 1; q.s=q.x-GXT;
+        } else if(q.x>=GXT){   // through the graphite: most go straight on, some are diffracted into one of the two rings
           var r=Math.random(); q.path = r<0.5 ? 0 : (r<0.8 ? 1 : 2); q.sg = Math.random()<0.5 ? 1 : -1; q.s=q.x-GXT;
         }
         return true;
       }
-      q.th = q.path===0 ? 0 : (q.path===1 ? t1 : t2);
+      if(q.path!==3) q.th = q.path===0 ? 0 : (q.path===1 ? t1 : t2);
       q.s+=vmax*dt;
-      return q.s < 2*BR*Math.cos(q.th);
+      if(q.s < 2*BR*Math.cos(q.th)) return true;
+      if(q.path===3){ hits.push({x:q.sg*L*100*Math.tan(q.th), y:(Math.random()*2-1)*(TGT==='d'?0.4:0.26)}); if(hits.length>700) hits.shift(); }
+      return false;
     });
   }
   function stop(){ running=false; cancelAnimationFrame(raf); }
@@ -958,25 +1086,41 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(exp && !swept){ if(!Object.keys(readings).length) vIn.value='2.0'; sweeping=true; dwell=0; }
     raf=requestAnimationFrame(frame); draw();
   }
-  function reset(){ stop(); started=false; t=0; idle=0; electrons=[]; spawn=0; clearExp(); if(exp||MEAS) vIn.value='2.0'; if(MEAS) setRing(1); markPreset(); draw(); }
+  function reset(){ stop(); started=false; t=0; idle=0; electrons=[]; hits=[]; spawn=0; clearExp(); if(exp||MEAS) vIn.value='2.0'; if(MEAS) setRing(1); markPreset(); draw(); }
   function touched(){ idle=0; }
 
   // ---- controls
   var presetsEl=$('#ed-presets');
   function markPreset(){ Array.prototype.forEach.call(presetsEl.children,function(b){ b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.v-kV())<1e-6)); }); }
-  vIn.addEventListener('input',function(){ markPreset(); touched();
+  vIn.addEventListener('input',function(){ markPreset(); touched(); hits=[];
     if(exp){ sweeping=false; dwell=0; if(started && !swept) record(kV()); }
     draw(); });
   presetsEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
-    vIn.value=(+b.dataset.v).toFixed(1); markPreset(); touched();
+    vIn.value=(+b.dataset.v).toFixed(1); markPreset(); touched(); hits=[];
     if(exp){ sweeping=false; if(started && !swept) record(kV()); }
     if(!running && !exp) run(); else draw(); });
   var expBtn=$('#ed-exp');
   expBtn.addEventListener('click',function(){
     exp=!exp; expBtn.setAttribute('aria-pressed', String(exp)); clearExp();
     if(exp){ vIn.value='2.0'; if(running){ sweeping=true; } }
-    $('#ed-keep').hidden=exp; $('#ed-clear').hidden=exp; $('#ed-kept').hidden=exp;
+    $('#ed-keep').hidden=exp; $('#ed-clear').hidden=exp; $('#ed-kept').hidden=exp; $('#ed-tk-cmp').hidden=exp;
     markPreset(); touched(); draw(); });
+  var MODEL0=$('#ed-model').innerHTML;
+  function setTarget(t){
+    TGT=t; hits=[]; electrons=electrons.filter(function(q){ return q.x<GXT; });
+    Array.prototype.forEach.call($('#ed-target').children,function(b){ b.setAttribute('aria-pressed', String(b.dataset.t===t)); });
+    if(t!=='g' && exp) expBtn.click();
+    if(t!=='g'){ kept=[]; listKept(); }
+    [expBtn, $('#ed-keep'), $('#ed-clear'), $('#ed-kept')].forEach(function(e){ e.classList.toggle('tgt-off', t!=='g'); });
+    $('#ed-model').innerHTML = t==='g' ? MODEL0 : 'Model: the electron '+(t==='d'?'double slit ('+(LVL==='ial'?'s':'d')+' = 5.0 × 10⁻¹⁰ m, slit width 1.0 × 10⁻¹⁰ m)':'grating (d = 2.13 × 10⁻¹⁰ m, the gap between the atoms in graphite)')
+      +' is imagined, so that the pattern fills the tube’s screen, 13.5 cm away. Real slits for electrons are about 1 µm apart, and the fringes are magnified with electron lenses.';
+    svgEl.setAttribute('aria-label','An electron diffraction tube with '+{g:'thin graphite',d:'a double slit',n:'a diffraction grating'}[t]+' in it, and the screen seen from the front.'+(CMP==='light'?' Beside it, the pattern made by the electrons and by a red, a green and a blue laser through the same kind of target.':''));
+    touched(); draw();
+  }
+  $('#ed-target').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setTarget(b.dataset.t); });
+  $('#ed-cmp').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; CMP=b.dataset.c;
+    Array.prototype.forEach.call(this.children,function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+    setTarget(TGT); });
   playBtn.addEventListener('click',function(){ if(running){ stop(); draw(); } else run(); });
   slowBtn.addEventListener('click',function(){ slowBtn.setAttribute('aria-pressed', String(!slowOn())); touched(); draw(); });
   $('#ed-reset').addEventListener('click',reset);
@@ -991,7 +1135,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function setRing(n){ measRing=n; var s=$('#ed-ring'); if(s) Array.prototype.forEach.call(s.children,function(b){ b.setAttribute('aria-pressed', String(+b.dataset.r===n)); }); }
   if(MEAS){
     ['#ed-slow','#ed-exp','#ed-keep','#ed-clear','#ed-kept','.model','#ed-vo','.stats','#ed-results','#ed-working'].forEach(function(q){ var e=$(q); if(e) e.classList.add('meas-off'); });
-    presetsEl.parentNode.classList.add('meas-off');
+    presetsEl.parentNode.classList.add('meas-off'); $('#ed-tk-target').classList.add('meas-off'); $('#ed-tk-cmp').classList.add('meas-off');
     vIn.step='0.5'; vIn.setAttribute('aria-label','Accelerating voltage, 2.0 to 5.0 kilovolts in steps of 0.5');
     var rw=document.createElement('div');
     rw.innerHTML='<div class="lab">Ruler on</div><div class="seg" id="ed-ring"><button type="button" data-r="1" aria-pressed="true">Inner ring</button><button type="button" data-r="2" aria-pressed="false">Outer ring</button></div>';
@@ -1132,7 +1276,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- end of teach kit ----
   if(!MEAS && !EMBED && window.self===window.top){
     presetsEl.parentNode.id='ed-tk-try';
-    teachPage({svg:svgEl, strip:['ed-tk-try'],
+    teachPage({svg:svgEl, strip:['ed-tk-target','ed-tk-cmp','ed-tk-try'],
       q:PW_LEVEL==='ial'?{href:'../electron-diffraction-ial-practical.html#experiment', label:'Student version: electron diffraction practical &rarr;'}
                         :{href:'../quantum-physics.html#matter'}});
   }
