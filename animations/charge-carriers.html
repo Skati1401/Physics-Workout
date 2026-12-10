@@ -870,6 +870,12 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     gHalo.innerHTML=hh; gIon.innerHTML=h; gEl.innerHTML=e+'<circle r="5.5" fill="none" stroke="'+FOL+'" stroke-width="1.6" style="display:none"/>';
     nodes.halo=gHalo.childNodes; nodes.ion=gIon.childNodes; nodes.el=gEl.childNodes; haloA=-1;
     nodes.state=[]; nodes.fl=[]; nodes.shown=[]; }
+  // the followed electron starts near the − end (Alex, 10 Dec 2026), so students see it drift the whole length of the wire:
+  // the one nearest 12 % in from that end (not at the edge, where its random motion wraps it straight round to the + end),
+  // in the middle half of the height, so it is not stuck against the top or bottom wall
+  function pickFol(E){ var B=sim.box, best=null, sc=-1e9;
+    E.forEach(function(q){ if(q.y<B.y+B.h*0.25 || q.y>B.y+B.h*0.75) return; var v=-Math.abs(q.x-(B.x+B.w*(plusLeft?0.88:0.12))); if(v>sc){ sc=v; best=q; } });
+    return best||E[0]; }
   function drawWin(){ var I=sim.ions, E=sim.els, n=I.length, i, q, nd, st, A=sim.A, fo=null, ring=nodes.el[n];
     if(Math.abs(A-haloA)>0.03){ haloA=A; for(i=0;i<n;i++) nodes.halo[i].setAttribute('r',f1(R_ION+A)); }
     for(i=0;i<n;i++){ q=I[i]; nd=nodes.ion[i]; nd.setAttribute('transform','translate('+f1(q.x)+','+f1(q.y)+')'); st=q.ion?1:0;
@@ -881,7 +887,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       else if(nodes.shown[i]!==0){ nodes.shown[i]=0; nd.style.display='none'; } }
     // one electron is followed: its path shows the random motion and the slow drift
     if(pressed(folBtn) && !hide.follow){
-      if(!fo && E.length){ fo=E[0]; folId=fo.id; trail=[]; }
+      if(!fo && E.length){ fo=pickFol(E); folId=fo.id; trail=[]; }
       if(fo){ var lp=trail[trail.length-1];
         if(!lp || fo.jump || Math.abs(fo.x-lp[0])>L.w/2) trail.push([fo.x,fo.y,1]); else if(Math.hypot(fo.x-lp[0],fo.y-lp[1])>2.5) trail.push([fo.x,fo.y,0]);
         fo.jump=0; if(trail.length>230) trail.shift();
@@ -1002,7 +1008,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   goBtn.addEventListener('click', function(){ if(running){ stop(); readings(); } else play(); });
   $('#cc-reset').addEventListener('click', reset);
   slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!slow())); });
-  revBtn.addEventListener('click', function(){ plusLeft=!plusLeft; showControls(); changed(); });
+  revBtn.addEventListener('click', function(){ plusLeft=!plusLeft; folId=0; trail=[]; showControls(); changed(); });   // follow a new electron from the new − end
   folBtn.addEventListener('click', function(){ folBtn.setAttribute('aria-pressed', String(!pressed(folBtn))); draw(); });
   var rz=0; window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(function(){ var c=L.cols; layout(); if(c!==L.cols) seed(); redrawStatic(); draw(); qpDraw(); }, 80); });
 
