@@ -15,6 +15,18 @@ const INDEX = [
  {"id":"ial-WPH11-jan-2020_q14","ref":"WPH11 Jan 2020 Q14","unit":1,"topic":"1.4","cw":"Explain"},
  {"id":"as-8PH0-01-nov-2021_q15~b","ref":"8PH0/01 Nov 2021 Q15(b)","unit":1,"topic":"1.4","cw":"Explain"},
  {"id":"as-8PH0-02-jun-2024_q13~b","ref":"8PH0/02 Jun 2024 Q13(b)","unit":1,"topic":"1.4","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2024_q8~a","ref":"9PH0/03 Jun 2024 Q8(a)","unit":4,"topic":"4.3","cw":"Describe"},
+ {"id":"a2-9PH0-03-jun-2019_q8~b","ref":"9PH0/03 Jun 2019 Q8(b)","unit":4,"topic":"4.3","cw":"Discuss"},
+ {"id":"a2-9PH0-03-nov-2021_q6~a","ref":"9PH0/03 Nov 2021 Q6(a)","unit":4,"topic":"4.3","cw":"Explain"},
+ {"id":"ial-WPH14-oct-2020_q15~b(i)","ref":"WPH14 Oct 2020 Q15(b)(i)","unit":4,"topic":"4.4","cw":"Explain"},
+ {"id":"ial-WPH14-jun-2021_q14","ref":"WPH14 Jun 2021 Q14","unit":4,"topic":"4.4","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2018_q10~c","ref":"9PH0/03 Jun 2018 Q10(c)","unit":4,"topic":"4.4","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2022_q5","ref":"9PH0/03 Jun 2022 Q5","unit":4,"topic":"4.4","cw":"Explain"},
+ {"id":"ial-WPH14-jan-2020_q15~b","ref":"WPH14 Jan 2020 Q15(b)","unit":4,"topic":"4.5","cw":"Discuss"},
+ {"id":"ial-WPH14-jan-2021_q15~a","ref":"WPH14 Jan 2021 Q15(a)","unit":4,"topic":"4.5","cw":"Explain"},
+ {"id":"ial-WPH14-oct-2021_q13~a","ref":"WPH14 Oct 2021 Q13(a)","unit":4,"topic":"4.5","cw":"Explain"},
+ {"id":"a2-9PH0-03-jun-2023_q4","ref":"9PH0/03 Jun 2023 Q4","unit":4,"topic":"4.5","cw":"Describe"},
+ {"id":"a2-9PH0-03-jun-2025_q11~b","ref":"9PH0/03 Jun 2025 Q11(b)","unit":4,"topic":"4.5","cw":"Explain"},
  {"id":"ial-WPH15-oct-2020_q17~b","ref":"WPH15 Oct 2020 Q17(b)","unit":5,"topic":"5.3","cw":"Explain"},
  {"id":"a2-9PH0-02-jun-2025_q14","ref":"9PH0/02 Jun 2025 Q14","unit":5,"topic":"5.3","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2018_q12~a","ref":"9PH0/03 Jun 2018 Q12(a)","unit":5,"topic":"5.3","cw":"Explain"},
@@ -86,7 +98,7 @@ const UNITS = [
  {n:4, name:'Further mechanics, fields and particles'},
  {n:5, name:'Thermodynamics, radiation, oscillations and cosmology'}
 ];
-const TOPICS = {'1.3':'Mechanics','1.4':'Materials','5.3':'Thermodynamics','5.4':'Nuclear decay','5.5':'Oscillations','5.6':'Astrophysics and cosmology'};
+const TOPICS = {'1.3':'Mechanics','1.4':'Materials','2.3':'Waves and the particle nature of light','2.4':'DC electricity','4.3':'Further mechanics','4.4':'Electric and magnetic fields','4.5':'Nuclear and particle physics','5.3':'Thermodynamics','5.4':'Nuclear decay','5.5':'Oscillations','5.6':'Astrophysics and cosmology'};
 const tname = k => `${k} – ${TOPICS[k] || ''}`;
 
 const Q = {};
@@ -1945,4 +1957,742 @@ Explain why magnet B starts to oscillate with an increasing amplitude.`,
     rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It is where the current and the force should be.'
   },
   prompts: [['The first coil','What happens to the flux linkage of the first coil as A moves, and what does that induce?'],['The second coil','How does that affect the second coil and magnet B?'],['Growing amplitude','Why does the amplitude of B keep increasing?']]
+});
+// ---------- Unit 4 (added 10 Dec 2026) ----------
+
+// Topic 4.3 – Further mechanics
+
+defQ('a2-9PH0-03-jun-2024_q8~a', {
+  shape: 'Two chains: energy (elastic → kinetic → some lost in the collision → gravitational) and momentum (clay has momentum → conserved in the collision)',
+  text: `A student investigated the behaviour of a pendulum. The student used a ‘spring gun’ to fire a small sphere of modelling clay at the wooden pendulum bob, as shown in Figure 1. The clay stuck to the pendulum bob, which swung to one side, as shown in Figure 2.
+[img:springgun]
+Describe how the principle of energy conservation and the principle of momentum conservation apply to this situation.
+Consider the situation from the instant the spring gun is released to the instant the bob reaches its maximum height.`,
+  decode: [
+    [1,'Where the clay’s kinetic energy comes from','Elastic potential energy in the spring is transferred to kinetic energy of the clay.'],
+    [1,'What the clay has before it hits the bob','It is moving, so it has momentum.'],
+    [1,'What happens to the momentum in the collision','Momentum is conserved when the clay hits the bob.'],
+    [1,'What happens to the kinetic energy in the collision','Kinetic energy is transferred to the bob, but the collision is inelastic, so some becomes thermal energy.'],
+    [1,'What happens as the bob swings up','At the maximum height all the kinetic energy has become gravitational potential energy.'],
+    [0,'Calculating the time period of the pendulum','That is part (b). Here you describe the conservation laws.'],
+    [0,'Why the clay sticks to the bob','The question tells you it sticks. Why it sticks isn’t part of the conservation laws.'],
+    [0,'The forces on the bob at its maximum height','The question asks about energy and momentum, not forces.']
+  ],
+  ok: [
+    ['e1','When the spring gun is released, elastic potential energy in the spring is transferred to kinetic energy of the clay.','IP1'],
+    ['m1','The moving clay has momentum before it hits the bob.','IP2'],
+    ['m2','Momentum is conserved when the clay hits the bob, so the bob and clay move off together.','IP3'],
+    ['e2','In the collision, kinetic energy is transferred from the clay to the bob.','IP4'],
+    ['e3','The collision is inelastic: some kinetic energy is transferred to thermal energy as the clay deforms.','IP5'],
+    ['e4','At the maximum height of the bob, all the kinetic energy after the collision has been transferred to gravitational potential energy.','IP6']
+  ],
+  wrong: [
+    ['x1','Momentum is not conserved because the clay sticks to the bob.','Wrong: momentum is conserved in every collision when there is no external force, whether the objects stick together or not. It is kinetic energy that is not conserved.',['momentum (is not|isn.t) conserved'],{neg:false}],
+    ['x2','The collision is elastic, so no kinetic energy is lost.','Wrong: the clay sticks to the bob, so the collision is inelastic. Some kinetic energy is transferred to thermal energy.',['(collision|it) is elastic','(?<!in)elastic collision'],{neg:false}],
+    ['x3','Kinetic energy is conserved when the clay hits the bob.','Wrong: kinetic energy is not conserved in an inelastic collision. Total energy is, but some of it becomes thermal energy.',['kinetic energy is conserved','k\\.?e\\.? is conserved']]
+  ],
+  irr: [
+    ['i1','The time period of a pendulum depends on its length.','True, but it has nothing to do with energy and momentum conservation here.'],
+    ['i2','Modelling clay is soft and sticky.','True, but describing the clay doesn’t apply either conservation law.']
+  ],
+  chains: [['Energy','e1|e2 e3|e4'],['Momentum','m1|m2']],
+  concl: null,
+  gaps: [
+    ['m2','Missing link: what happens to the momentum when the clay hits the bob?', [['momentum',['momentum']],['is conserved',['conserved','the same','equal']]]],
+    ['e3','Missing link: is all the kinetic energy passed on in the collision?', [['inelastic / not conserved',['inelastic','not conserved','not all']],['thermal energy',['thermal','heat','internal','sound']]]]
+  ],
+  ms: [
+    ['IP1','elastic P.E. (of the spring) is transferred to K.E. of the modelling clay', [[['elastic potential','elastic strain','elastic energy','energy stored in the spring','energy in the spring','elastic store','elastic p.e','strain energy','spring\'s energy'],['kinetic','k.e']]]],
+    ['IP2','clay has momentum before hitting the bob', [[['clay'],['momentum'],['before','has momentum','carries momentum','initial','moving']]]],
+    ['IP3','momentum is conserved when the clay hits the bob', [[['momentum'],['conserved','is the same','stays the same','total momentum','equal']]], {neg:true}],
+    ['IP4','K.E. is transferred from the clay to the bob', [[['kinetic','k.e'],['to the bob','to the pendulum','from the clay','clay to','bob gains','gives the bob']]]],
+    ['IP5','collision is inelastic, or K.E. is not conserved, or in the collision (some) energy is transferred to thermal energy', [[['inelastic']],[['kinetic','k.e'],['not conserved','lost','is not','some']],[['thermal','heat','internal','sound'],['collision','clay','sticks','impact','deform']]]],
+    ['IP6','at the maximum height / displacement of the bob all the K.E. (after the collision) has been transferred to gravitational P.E.', [[['gravitational','g.p.e','gpe'],['maximum height','highest','top','maximum displacement','stops','at rest','all the kinetic','all of the kinetic','all its kinetic']]]]
+  ],
+  ex: {
+    s: ['When the spring gun is released, the elastic potential energy of the spring is transferred to kinetic energy of the clay.',
+        'The clay has momentum before it hits the bob.',
+        'Momentum is not conserved because the clay sticks to the bob.',
+        'The collision is inelastic.',
+        'The bob and clay swing up until all the kinetic energy has become gravitational potential energy.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never says that momentum is conserved in the collision. The only sentence about it says the opposite.', IP4:'Never says that kinetic energy is transferred from the clay to the bob in the collision.'},
+    wrong: {2:'Momentum is conserved in the collision, even though the clay sticks. It is kinetic energy that is not conserved.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The spring gun','What energy transfer happens when the spring gun is released? What does the moving clay have?'],['The collision','What happens to the momentum and to the kinetic energy when the clay hits the bob?'],['The swing','What has happened to the kinetic energy when the bob reaches its maximum height?']]
+});
+
+defQ('a2-9PH0-03-jun-2019_q8~b', {
+  shape: 'Two chains: momentum (no external force → conserved → A’s momentum passes to B → A stops) and energy (elastic → kinetic energy conserved → all of A’s kinetic energy goes to B)',
+  text: `In the sport of curling, two teams of ‘curlers’ take turns sliding polished granite stones across an ice surface towards a circular target marked on the ice.
+Stone B is stationary. Stone A travels towards the target and makes a direct hit on stone B. Both stones have mass m.
+The collision is elastic. Just before the collision stone A has a velocity v. After the collision stone B moves off with velocity v.
+Discuss how the relevant conservation laws apply to this collision.`,
+  decode: [
+    [1,'Why the conservation of momentum applies here','On ice there is minimal friction, so the external forces are negligible.'],
+    [1,'What happens to the momentum','Momentum is conserved: A’s momentum before equals B’s (and A’s) momentum after.'],
+    [1,'What this means for stone A','B moves off with velocity v, so A must be at rest after the collision.'],
+    [1,'What “elastic” tells you','Kinetic energy is conserved in an elastic collision.'],
+    [1,'Where stone A’s kinetic energy goes','All of A’s kinetic energy is transferred to stone B.'],
+    [0,'Calculating the power of the curler','That is part (a). Here you discuss the conservation laws.'],
+    [0,'Why sweeping the ice makes the stone travel further','That is part (c).'],
+    [0,'What granite is made of','Not relevant to the conservation laws.']
+  ],
+  ok: [
+    ['c1','The collision is on ice, so there is minimal friction and the external forces are negligible.','IP1'],
+    ['c2','So momentum is conserved in the collision.','IP2'],
+    ['c3','The momentum of stone A before the collision equals the momentum of stone B after the collision.','IP3'],
+    ['c4','So stone A must be at rest after the collision.','IP4'],
+    ['k1','The collision is elastic, so kinetic energy is conserved.','IP6'],
+    ['k2','So all of the kinetic energy of stone A is transferred to stone B.','IP5']
+  ],
+  wrong: [
+    ['x1','After the collision both stones move off together with velocity v/2.','Wrong: the question tells you B moves off with velocity v. With equal masses that means A stops. Moving off together would be an inelastic collision.',['(both|the two) stones?[^.;]*(together|v ?/ ?2|half)','v ?/ ?2']],
+    ['x2','Momentum is not conserved because stone A stops.','Wrong: A stops because all its momentum has passed to B. The total momentum is the same before and after.',['momentum (is not|isn.t) conserved'],{neg:false}],
+    ['x3','Some kinetic energy is transferred to heat in an elastic collision.','Wrong: in an elastic collision kinetic energy is conserved. None is transferred to heat.',['(heat|thermal|sound)[^.;]*(?<!in)elastic collision','(?<!in)elastic collision[^.;]*(heat|thermal|sound)']]
+  ],
+  irr: [
+    ['i1','The curlers sweep the ice in front of the stone.','True, but sweeping happens before the collision. It isn’t a conservation law.'],
+    ['i2','Granite is a very hard rock.','True, but not relevant to how the conservation laws apply.']
+  ],
+  chains: [['Momentum','c1|c2|c3|c4'],['Kinetic energy','k1|k2']],
+  concl: null,
+  gaps: [
+    ['c4','Missing link: B moves off with velocity v, so what must stone A do?', [['stone A',['stone a','a must','a is','a stops','a comes']],['at rest / stops',['rest','stop','stationary','zero velocity']]]],
+    ['k2','Missing link: kinetic energy is conserved, so where does all of A’s kinetic energy go?', [['all of the kinetic energy',['all']],['to stone B',['to stone b','to b']]]]
+  ],
+  ms: [
+    ['IP1','(collision takes place on an ice surface so) there is minimal friction, or external forces are negligible', [[['friction','external force','external forces'],['minimal','negligible','no ','little','small','zero','none','very low']]]],
+    ['IP2','momentum is conserved in the collision', [[['momentum'],['conserved']]], {neg:true}],
+    ['IP3','the momentum of stone A before the collision equals the momentum of (A and) B after the collision', [[['momentum'],['before'],['after']]]],
+    ['IP4','stone A must be at rest after the collision', [[['stone a','a is','a must','a comes','a stops','a will'],['rest','stationary','stops','stop','zero velocity','not moving']]]],
+    ['IP5','all of the kinetic energy of stone A must have been transferred to stone B', [[['kinetic','k.e'],['all'],['to b','to stone b','b gains','b has all','b now has']]]],
+    ['IP6','kinetic energy is conserved in an elastic collision', [[['kinetic','k.e'],['conserved']]], {neg:true}]
+  ],
+  ex: {
+    s: ['Momentum is conserved in the collision.',
+        'Stone A has momentum mv before the collision, and stone B has momentum mv after it.',
+        'After the collision both stones move off together with velocity v/2.',
+        'Kinetic energy is conserved because the collision is elastic.',
+        'So stone A stops.'],
+    credit: {IP2:[0], IP3:[1], IP6:[3], IP4:[4]},
+    missing: {IP1:'Never says why momentum is conserved here: the ice gives minimal friction, so the external forces are negligible.', IP5:'Never says that all of A’s kinetic energy is transferred to B.'},
+    wrong: {2:'B moves off with velocity v (the question says so). With equal masses, A must stop. Moving off together at v/2 would be an inelastic collision, and it contradicts sentence 5.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Momentum','Why can you use conservation of momentum here, and what does it tell you about stone A?'],['Elastic','What does “elastic” tell you about the kinetic energy?'],['Where it goes','Where does stone A’s kinetic energy go?']]
+});
+
+defQ('a2-9PH0-03-nov-2021_q6~a', {
+  shape: 'One chain: resultant force towards the centre, constant → bottom (P > W) and top (P smaller) → P is the apparent weight → heavier at the bottom, lighter at the top',
+  text: `The Enterprise is an amusement park ride. Riders sit in cars that are made to rotate in a vertical circle. The riders are in contact with their seats at all times during the ride.
+The diagram shows the weight W of a rider and the push P from the seat on the rider at the top and bottom of the circular path.
+[img:enterprise]
+The rider moves from the bottom to the top of the circular path.
+Explain how the apparent weight experienced by the rider would change.`,
+  decode: [
+    [1,'What resultant force a rider in a circle needs','A resultant (centripetal) force towards the centre of the circle.'],
+    [1,'Whether that resultant force changes','The speed is constant, so the resultant force is constant; W is constant too.'],
+    [1,'The forces at the bottom of the circle','P and W act in opposite directions, so P must be greater than W.'],
+    [1,'The forces at the top of the circle','P and W act in the same direction, so P is smaller than at the bottom.'],
+    [1,'What the apparent weight is','The push P from the seat is the weight the rider feels.'],
+    [0,'Centrifugal force','There is no outward force on the rider. The resultant force points to the centre.'],
+    [0,'Calculating the speed of the ride','No numbers are given.'],
+    [0,'Whether the ride is safe without harnesses','That is part (b).']
+  ],
+  ok: [
+    ['f1','The rider moves in a circle, so there is a resultant force on the rider towards the centre of the circle.','IP1'],
+    ['f2','The rider moves at constant speed, so this resultant force is constant, and W is constant too.','IP2'],
+    ['b1','At the bottom of the circle, P and W act in opposite directions, so P must be greater than W.','IP3'],
+    ['t1','At the top of the circle, P and W act in the same direction, so P is less than at the bottom.','IP4'],
+    ['a1','The push P from the seat is the apparent weight of the rider.','IP5'],
+    ['a2','So the rider feels heavier at the bottom of the circle and lighter at the top.','IP6']
+  ],
+  wrong: [
+    ['x1','Centrifugal force pushes the rider outwards, into the seat.','Wrong: there is no outward force. The seat pushes the rider towards the centre, giving the resultant force needed for circular motion.',['centrifugal','outward force','pushe?s?[^.;]*outwards']],
+    ['x2','The rider’s weight is smaller at the top of the circle.','Wrong: the rider’s weight W = mg is the same everywhere. It is the apparent weight, P, that is smaller at the top.',['(?<!apparent )weight (w )?(is |gets |becomes )?(smaller|less|lower|decreases)[^.;]*top']],
+    ['x3','At the top of the circle, P is greater than W.','Wrong: at the top P and W both act towards the centre, so P = resultant force − W. P is smaller at the top.',['top[^.;]*p (is|must be) (greater|larger|bigger|more)']]
+  ],
+  irr: [
+    ['i1','The ride starts by moving in a horizontal circle.','True (the question says so), but it doesn’t explain how the apparent weight changes in the vertical circle.'],
+    ['i2','The riders are in contact with their seats at all times.','True, but given in the question. It doesn’t explain the change.']
+  ],
+  chains: [['Bottom to top','f1 f2|b1 t1|a1|a2']],
+  concl: null,
+  gaps: [
+    ['b1','Missing link: at the bottom, how does P compare with W, and why?', [['opposite directions',['opposite']],['P greater than W',['greater','larger','bigger','more']]]],
+    ['a1','Missing link: what is the apparent weight?', [['the push P / contact force',['p ','push','seat','contact','reaction']],['is the apparent weight',['apparent weight','weight the rider feels','feels']]]]
+  ],
+  ms: [
+    ['IP1','the rider experiences a resultant force acting towards the centre (of the circular path) (accept centripetal force)', [[['resultant','centripetal','net force'],['centre','center','centripetal']]]],
+    ['IP2','this (resultant) force is constant, as the rider has a constant (angular) velocity, or the weight W is constant', [[['resultant','centripetal','net force'],['constant','same','does not change','doesn\'t change','unchanged']],[['weight'],['constant','same','does not change','unchanged']]]],
+    ['IP3','at the bottom of the circle P and W act in opposite directions, so P must be greater than W', [[['bottom'],['greater','larger','bigger','more','exceed'],['p ','p>','push','seat','contact','reaction','normal']]]],
+    ['IP4','at the top of the circle P and W act in the same direction, and so P must be less (than at the bottom of the circle)', [[['top'],['less','smaller','lower','reduced','decrease'],['p ','push','seat','contact','reaction','normal']]]],
+    ['IP5','P is the weight the rider appears to have', [[['apparent weight','weight they feel','weight the rider feels','weight you feel','feels like'],['p ','push','seat','contact','reaction','normal','equal']]]],
+    ['IP6','the rider would feel heavier at the bottom of the circle, or the rider would feel lighter at the top of the circle', [[['heavier','lighter'],['bottom','top']]]]
+  ],
+  ex: {
+    s: ['The rider moves in a circle, so there is a centripetal force towards the centre.',
+        'Centrifugal force pushes the rider outwards, into the seat.',
+        'At the bottom, P and W act in opposite directions, so P must be greater than W.',
+        'At the top, P and W act in the same direction, so P is smaller.',
+        'So the rider feels heavier at the bottom.'],
+    credit: {IP1:[0], IP3:[2], IP4:[3], IP6:[4]},
+    missing: {IP2:'Never says that the resultant force (or the weight W) stays constant, which is why P has to change.', IP5:'Never says that P is the apparent weight, so the link from P to “feels heavier” is missing.'},
+    wrong: {1:'There is no centrifugal (outward) force on the rider. The resultant force points to the centre of the circle.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The resultant force','Which way does the resultant force on the rider act, and does it change?'],['Bottom and top','At the bottom and at the top, how do P and W combine, so how big must P be?'],['Apparent weight','What is the apparent weight, and how does it change from bottom to top?']]
+});
+
+// Topic 4.4 – Electric and magnetic fields
+
+defQ('ial-WPH14-jun-2021_q14', {
+  shape: 'One chain: flux change → e.m.f. → current in the tube → its magnetic field → force opposing the magnet (Lenz) → equal and opposite force down on the tube',
+  text: `A student carried out an investigation of Lenz’s law. A copper tube was suspended from a force meter, as shown.
+[img:coppertube]
+A magnet was released at the top of the tube. When the magnet was falling through the tube, there was an increased reading on the force meter.
+Explain why there was an increased reading on the force meter.`,
+  decode: [
+    [1,'What the falling magnet does to the copper tube','The flux linked with the tube changes.'],
+    [1,'What a changing flux linkage causes','An e.m.f. is induced.'],
+    [1,'Why there is a current','The copper tube is a complete conducting path, so there is a current in the metal.'],
+    [1,'What the current produces, and what that does to the magnet','The current produces a magnetic field, giving a force that opposes the motion of the magnet (Lenz’s law).'],
+    [1,'Why the force meter reading goes up','The force on the magnet is upwards, so there is an equal and opposite downward force on the tube.'],
+    [0,'Whether copper is magnetic','Copper is not magnetic. The effect comes from induced currents.'],
+    [0,'The acceleration of the magnet without the tube','Not what the question asks.'],
+    [0,'How a force meter works','You need to explain why the force on the tube increases, not how the meter measures it.']
+  ],
+  ok: [
+    ['l1','As the magnet falls, the magnetic flux linked with the copper tube changes.','IP1'],
+    ['l2','This induces an e.m.f. in the tube.','IP2'],
+    ['l3','The tube is a complete conducting path, so there is a current in the copper.','IP3'],
+    ['l4','The induced current produces its own magnetic field.','IP4'],
+    ['l5','By Lenz’s law, this field exerts a force on the magnet that opposes its motion.','IP5'],
+    ['l6','There is an upward force on the magnet, so there is an equal downward force on the tube, and the force meter reading increases.','IP6']
+  ],
+  wrong: [
+    ['x1','The magnet is attracted to the copper because copper is magnetic.','Wrong: copper is not magnetic. The force comes from the current induced in the copper.',['copper is (a )?(magnetic|ferromagnetic)','copper[^.;]*(magnetised|magnetized)']],
+    ['x2','The magnet falls faster through the tube, so the reading increases.','Wrong: the induced current opposes the motion, so the magnet falls more slowly through the tube.',['magnet[^.;]*falls? faster','magnet[^.;]*speeds? up']],
+    ['x3','The induced current makes the tube heavier.','Wrong: the mass and weight of the tube don’t change. There is an extra downward force on the tube from the magnet.',['tube[^.;]*(heavier|gains? (mass|weight))','(mass|weight) of the tube (increases|goes up)']]
+  ],
+  irr: [
+    ['i1','The force meter measures force in newtons.','True, but it doesn’t explain why the reading increases.'],
+    ['i2','Without the tube, the magnet would fall with an acceleration of g.','True, but it doesn’t explain the extra force on the tube.']
+  ],
+  chains: [['Magnet to force meter','l1|l2|l3|l4|l5|l6']],
+  concl: null,
+  gaps: [
+    ['l3','Missing link: why is there a current in the tube?', [['a current',['current']],['in the copper / tube',['tube','copper','metal']]]],
+    ['l6','Missing link: how does a force on the magnet change the force on the tube?', [['force on the tube',['tube']],['downward / equal and opposite',['down','equal','opposite','third law']]]]
+  ],
+  ms: [
+    ['IP1','change of flux linked to the copper tube (or surrounding metal)', [[['flux'],['change','changing','cut','varies','varying']]]],
+    ['IP2','e.m.f. induced', [[['induce','induction'],['e.m.f','emf','voltage','p.d','potential difference']]]],
+    ['IP3','full conducting path available, so current in the metal', [[['current'],['tube','copper','metal','eddy','conduct']]]],
+    ['IP4','current produces a magnetic field', [[['current'],['magnetic field','field'],['produce','create','cause','sets up','generate','own']]]],
+    ['IP5','(by Lenz’s law the) magnetic field (due to the induced current) produces a force (on the magnet) that opposes the motion of the magnet', [[['oppos','lenz','resist','slows'],['force','motion','fall','magnet']]]],
+    ['IP6','upward force on the magnet, so (increased) downward force on the tube', [[['down','downward'],['tube','copper'],['force','pull','push']],[['third law','n3','3rd law'],['tube','force meter']]]]
+  ],
+  ex: {
+    s: ['As the magnet falls, the flux linked with the copper tube changes.',
+        'This induces an emf in the tube.',
+        'The magnet falls faster through the tube, so the reading increases.',
+        'By Lenz’s law, there is a force on the magnet that opposes its motion.',
+        'So the force meter reading increases.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3]},
+    missing: {IP3:'Never says there is a current in the copper (it is a complete conducting path).', IP4:'Never says that the current produces a magnetic field, which is what exerts the force on the magnet.', IP6:'Jumps from the force on the magnet to the reading. The link is an equal and opposite downward force on the tube.'},
+    wrong: {2:'The induced current opposes the motion, so the magnet falls more slowly, not faster.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Induction','What does the falling magnet do to the flux linked with the tube, and what does that induce?'],['The current','Why is there a current, and what does it produce?'],['The forces','Which way is the force on the magnet, and how does that change the force on the tube?']]
+});
+
+defQ('ial-WPH14-oct-2020_q15~b(i)', {
+  shape: 'One chain: alternating current → changing field in the core → changing flux linkage with the output coil → e.m.f. → current in the capacitor circuit → diode makes it one way',
+  text: `The electronic mouse trap works by applying a large potential difference (p.d.) across two metal plates. The diagram shows part of the circuit for the electronic mouse trap.
+[img:transformer]
+The transformer T consists of two coils wound around a single iron core. An alternating p.d. is applied to the input coil and the output coil is connected, through a diode, to a capacitor.
+Explain how applying a p.d. across the input coil causes the capacitor to charge.`,
+  decode: [
+    [1,'What the alternating p.d. does in the input coil','It causes an alternating current in the input coil.'],
+    [1,'What the alternating current does in the iron core','It produces a varying magnetic field in the core.'],
+    [1,'What happens at the output coil','There is a changing magnetic flux linkage with the output coil.'],
+    [1,'What a changing flux linkage causes','An e.m.f. is induced, so there is a current in the complete capacitor circuit.'],
+    [1,'Why the diode is needed','The diode only lets current through one way, so the capacitor charges.'],
+    [0,'How the DC to AC converter works','You are told the p.d. is alternating. How it is made earns nothing.'],
+    [0,'The turns ratio of the transformer','Not needed to explain why the capacitor charges.'],
+    [0,'The energy stored in the capacitor','That is a later part.']
+  ],
+  ok: [
+    ['t1','The alternating p.d. causes an alternating current in the input coil.','IP1'],
+    ['t2','The alternating current produces a varying magnetic field in the iron core.','IP2'],
+    ['t3','So there is a changing magnetic flux linkage with the output coil.','IP3'],
+    ['t4','This induces an e.m.f. in the output coil.','IP4'],
+    ['t5','The output coil, diode and capacitor form a complete circuit, so there is a current in the capacitor circuit.','IP5'],
+    ['t6','The diode only allows current in one direction, so there is a direct current and the capacitor charges.','IP6']
+  ],
+  wrong: [
+    ['x1','The current passes through the iron core from the input coil to the output coil.','Wrong: the two coils are not connected. Energy passes through the core as a changing magnetic field, which induces an e.m.f. in the output coil.',['current[^.;]*(through|via|along) the (iron )?core','core[^.;]*conducts?']],
+    ['x2','A steady potential difference across the input coil would charge the capacitor in the same way.','Wrong: a steady p.d. gives a steady field, so the flux linkage with the output coil doesn’t change and no e.m.f. is induced (after it is switched on).',['(steady|constant|direct) (p\\.?d|current|voltage|potential difference)[^.;]*(would|also|same way)']],
+    ['x3','The diode lets current flow in both directions.','Wrong: a diode only lets current through in one direction. That is why the capacitor charges instead of charging and discharging each cycle.',['diode[^.;]*both directions']]
+  ],
+  irr: [
+    ['i1','A transformer with more turns on the output coil steps up the voltage.','True, but the number of turns doesn’t explain why the capacitor charges.'],
+    ['i2','Iron is used for the core because it is easily magnetised.','True, but it is not one of the steps in the explanation.']
+  ],
+  chains: [['Input coil to capacitor','t1|t2|t3|t4|t5|t6']],
+  concl: null,
+  gaps: [
+    ['t3','Missing link: what does the varying field in the core do at the output coil?', [['flux linkage',['flux']],['changes',['change','changing','varies','varying']]]],
+    ['t6','Missing link: why does the capacitor charge, not charge and discharge each cycle?', [['the diode',['diode']],['one direction only',['one direction','one way','direct current','only allows']]]]
+  ],
+  ms: [
+    ['IP1','(alternating p.d. produces an) alternating current in the input coil', [[['alternating current','current alternates','current changes direction','varying current','changing current'],['input','primary','first coil','coil']]]],
+    ['IP2','(alternating / varying current produces) a varying magnetic field in the core (or in the second coil)', [[['magnetic field','field'],['varying','changing','alternating','varies','changes','alternates'],['core','iron','second coil','output coil']]]],
+    ['IP3','there is a change in magnetic flux linkage with the (second) coil', [[['flux linkage','flux linked','flux linking'],['change','changing','varies','varying']],[['flux'],['output coil','second coil','secondary'],['change','changing','vary','cut']]]],
+    ['IP4','e.m.f. induced', [[['induce','induction'],['e.m.f','emf','voltage','p.d','potential difference']]]],
+    ['IP5','complete circuit, so current in the capacitor circuit', [[['current'],['capacitor','complete circuit','circuit']]]],
+    ['IP6','diode produces direct current', [[['diode'],['direct current','d.c','one direction','one way','rectif','only allows','only lets']]]]
+  ],
+  ex: {
+    s: ['The alternating potential difference causes an alternating current in the input coil.',
+        'This makes a changing magnetic field in the iron core.',
+        'The current passes through the iron core to the output coil.',
+        'An emf is induced in the output coil.',
+        'The diode only allows charge to flow one way, so the capacitor charges.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP6:[4]},
+    missing: {IP3:'Never says that the changing field gives a changing flux linkage with the output coil, which is why the e.m.f. is induced.', IP5:'Never says there is a current in the capacitor circuit (it is a complete circuit).'},
+    wrong: {2:'No current passes through the core: the coils are not connected. The core carries a changing magnetic field.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It sits where the flux linkage step should be.'
+  },
+  prompts: [['Input coil','What does the alternating p.d. do in the input coil and in the core?'],['Output coil','What changes at the output coil, and what is induced?'],['The capacitor','Why is there a current in the capacitor circuit, and what does the diode do?']]
+});
+
+defQ('a2-9PH0-03-jun-2018_q10~c', {
+  shape: 'One chain: flux change → e.m.f. → current in the ring → magnetic field / force → opposes the change, so the ring is attracted',
+  text: `A linear induction motor provides the force to accelerate a maglev train forwards. The train is dragged along as the magnetic field progresses along coils of wire in the track. This is similar to moving a permanent magnetic field away from a conductor.
+A teacher demonstrates this effect by quickly removing one end of a bar magnet from a suspended aluminium ring.
+[img:alring]
+When the magnet is removed from the ring, the ring moves in the same direction as the magnet.
+Explain, using the laws of electromagnetic induction, why the ring moves in the direction of the magnet.`,
+  decode: [
+    [1,'What removing the magnet does to the ring','The magnetic flux linked with the ring changes.'],
+    [1,'What a changing flux linkage causes','An e.m.f. is induced in the ring (Faraday’s law).'],
+    [1,'Why there is a current','The ring is a complete loop, so the e.m.f. causes a current.'],
+    [1,'How the current leads to a force','The current produces its own magnetic field, which interacts with the magnet’s field.'],
+    [1,'Which way the force acts','By Lenz’s law it opposes the change (the flux falling), so the ring is attracted after the magnet.'],
+    [0,'Whether aluminium is magnetic','It isn’t. The force comes from the induced current.'],
+    [0,'The average speed of the train','That is part (a).'],
+    [0,'Why levitation reduces friction','That is part (b).']
+  ],
+  ok: [
+    ['r1','Removing the magnet changes the magnetic flux linked with the ring.','IP1'],
+    ['r2','This induces an e.m.f. in the ring.','IP2'],
+    ['r3','The ring is a complete loop, so the e.m.f. causes a current in the ring.','IP3'],
+    ['r4','The current produces its own magnetic field.','IP4'],
+    ['r5','The field of the ring interacts with the field of the magnet, so there is a force on the ring.','IP5'],
+    ['r6','By Lenz’s law the force opposes the change, so it is an attractive force that pulls the ring after the magnet.','IP6']
+  ],
+  wrong: [
+    ['x1','Aluminium is magnetic, so the magnet attracts the ring.','Wrong: aluminium is not magnetic. The force comes from the current induced in the ring.',['aluminium is (a )?(magnetic|ferromagnetic)','ring is (made of )?(a )?magnetic']],
+    ['x2','The induced current makes the ring repel the magnet.','Wrong: the change is the flux falling as the magnet leaves, so Lenz’s law gives a force that pulls the ring after the magnet, not away from it.',['ring repels? the magnet','(ring|magnet)[^.;]*repel']]
+  ],
+  irr: [
+    ['i1','Aluminium has a low density, so the ring is light.','True, but it doesn’t use the laws of electromagnetic induction.'],
+    ['i2','The maglev train levitates above a steel rail.','True, but not part of explaining the ring’s movement.']
+  ],
+  chains: [['Magnet to ring','r1|r2|r3|r4|r5|r6']],
+  concl: null,
+  gaps: [
+    ['r3','Missing link: what does the induced e.m.f. cause in the ring?', [['a current',['current']],['in the ring',['ring','loop']]]],
+    ['r5','Missing link: how does the current in the ring lead to a force?', [['field or current in a field',['field']],['interact / force',['interact','combine','force']]]]
+  ],
+  ms: [
+    ['IP1','removing the magnet from the ring changes the magnetic flux (linked with the ring) (accept flux cutting)', [[['flux'],['change','changing','cut','decrease','falls','varies']]]],
+    ['IP2','this induces an e.m.f. (in the ring)', [[['induce','induction'],['e.m.f','emf','voltage','p.d','potential difference']]]],
+    ['IP3','the e.m.f. causes a current in the ring', [[['current'],['ring','aluminium','loop']]]],
+    ['IP4','which produces a magnetic field (or: the current is in the magnetic field produced by the magnet)', [[['current'],['magnetic field','field'],['produce','create','cause','sets up','generate','own','is in the']]]],
+    ['IP5','the magnetic fields interact / combine (or: the current experiences a magnetic force)', [[['field'],['interact','combine']],[['current'],['force'],['magnetic','field']]]],
+    ['IP6','this opposes the change, causing an attractive force to act', [[['oppos','lenz','resist'],['attract','pull','same direction','follow','after the magnet']]]]
+  ],
+  ex: {
+    s: ['Pulling the magnet out changes the magnetic flux linked with the ring.',
+        'This induces an emf, so there is a current in the ring.',
+        'Aluminium is magnetic, so the magnet attracts the ring.',
+        'By Lenz’s law the current opposes the change, so the ring is pulled after the magnet.',
+        'So the ring moves in the same direction as the magnet.'],
+    credit: {IP1:[0], IP2:[1], IP3:[1], IP6:[3]},
+    missing: {IP4:'Never says that the current in the ring produces a magnetic field.', IP5:'Never says how the current leads to a force: its field interacts with the magnet’s field.'},
+    wrong: {2:'Aluminium is not magnetic. The ring is pulled because of the induced current, which this sentence leaves out.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Induction','What happens to the flux linked with the ring, and what does that induce?'],['The current','What does the e.m.f. cause in the ring, and what does that current produce?'],['The force','How does that give a force, and which way does Lenz’s law say it acts?']]
+});
+
+defQ('a2-9PH0-03-jun-2022_q5', {
+  shape: 'One chain: magnet moves → flux linkage changes → e.m.f. → current → diode → capacitor charges → discharges through the LED',
+  text: `The diagram shows a ‘shaker torch’. When the torch is shaken, a strong magnet moves forwards and backwards through a copper coil, powering a light-emitting diode (LED).
+[img:torch]
+Each time the magnet moves through the coil a current pulse is generated. The coil is connected to a capacitor via a diode, as shown.
+[img:torchcct]
+Once the torch has been shaken for a few minutes the switch is closed and the LED lights for a short while.
+Explain how the shaker torch is able to light the LED.`,
+  decode: [
+    [1,'What the moving magnet does to the coil','The magnetic flux linkage with the coil changes (the coil cuts the field lines).'],
+    [1,'What a changing flux linkage causes','An e.m.f. is induced across the coil.'],
+    [1,'Why there is a current','The e.m.f. drives a current in the capacitor circuit.'],
+    [1,'Why the diode is there','It only allows current in one direction, so the capacitor isn’t discharged back through the coil.'],
+    [1,'What happens to the capacitor, and when the switch is closed','It charges up with each pulse, then discharges through the LED.'],
+    [0,'Why LEDs are efficient','Not part of how the torch works.'],
+    [0,'What the rubber stoppers are for','They protect the magnet. Not part of the explanation.'],
+    [0,'Calculating the energy stored in the capacitor','No values are given.']
+  ],
+  ok: [
+    ['s1','As the magnet moves through the coil, there is a change in the magnetic flux linkage with the coil.','IP1'],
+    ['s2','This induces an e.m.f. across the coil.','IP2'],
+    ['s3','The e.m.f. generates a current in the capacitor circuit.','IP3'],
+    ['s4','The diode only allows current in one direction.','IP4'],
+    ['s5','So the capacitor is charged up a little more by each pulse.','IP5'],
+    ['s6','When the switch is closed, the capacitor discharges through the LED, so it lights.','IP6']
+  ],
+  wrong: [
+    ['x1','The capacitor discharges back through the coil when the torch stops being shaken.','Wrong: the diode only allows current one way, so the capacitor can’t discharge back through the coil. It can only discharge through the LED.',['discharg[^.;]*(back )?through the coil']],
+    ['x2','The current from the coil is direct current, so no diode is needed.','Wrong: the magnet moves forwards and backwards, so the induced current reverses. The diode makes it one way so that the capacitor charges.',['no diode','current from the coil is (a )?direct','coil[^.;]*(produces|gives|generates) (a )?direct current'],{neg:false}],
+    ['x3','The faster the magnet moves, the smaller the induced e.m.f.','Wrong: moving the magnet faster changes the flux linkage more quickly, so the induced e.m.f. is larger.',['faster[^.;]*(smaller|less|lower)[^.;]*(e\\.?m\\.?f|emf|voltage)']]
+  ],
+  irr: [
+    ['i1','LEDs are more efficient than filament lamps.','True, but it doesn’t explain how the torch lights the LED.'],
+    ['i2','The rubber stoppers stop the magnet hitting the ends of the tube.','True, but not part of the explanation.']
+  ],
+  chains: [['Shake to light','s1|s2|s3|s4|s5|s6']],
+  concl: null,
+  gaps: [
+    ['s4','Missing link: why is the diode needed?', [['names the diode',['diode']],['one direction only',['one direction','one way','only allows','only lets','direct']]]],
+    ['s5','Missing link: what happens to the capacitor while the torch is shaken?', [['the capacitor',['capacitor']],['charges',['charge']]]]
+  ],
+  ms: [
+    ['IP1','as the magnet moves through the coil there is a change in magnetic flux linkage (with the coil), or the coil cuts (lines of) magnetic flux / field lines', [[['flux'],['change','changing','cut','varies','varying']],[['cut','cuts','cutting'],['field lines','field','flux']]]],
+    ['IP2','an e.m.f. is induced across the coil', [[['induce','induction'],['e.m.f','emf','voltage','p.d','potential difference']]]],
+    ['IP3','this generates a current in the (capacitor) circuit', [[['current'],['circuit','capacitor']]]],
+    ['IP4','the diode only allows current in one direction', [[['diode'],['one direction','one way','only allows','only lets','direct current','prevents','stops','reverse']]]],
+    ['IP5','so the capacitor is charged (repeatedly)', [[['capacitor'],['is charged','gets charged','charges up','charged up','becomes charged','charging','stores charge','gains charge','charge builds','capacitor charges','charges the capacitor','charge the capacitor','been charged']]]],
+    ['IP6','when the switch is closed the capacitor discharges through the LED', [[['discharg'],['led','diode','lamp','light']]]]
+  ],
+  ex: {
+    s: ['As the magnet moves through the coil, the coil cuts magnetic field lines.',
+        'An emf is induced across the coil.',
+        'The current from the coil is direct current, so no diode is needed.',
+        'Each pulse charges up the capacitor, so it stores more and more charge.',
+        'When the switch is closed, the capacitor discharges through the LED.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never says that the e.m.f. drives a current in the capacitor circuit.', IP4:'Never gives the diode’s job: it only allows current in one direction, so the capacitor stays charged.'},
+    wrong: {2:'The magnet moves both ways, so the induced current reverses. The diode is needed to make it one way.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Shaking','What does the moving magnet do to the coil, and what is induced?'],['The diode','Where does the current go, and why is the diode needed?'],['The LED','What happens to the capacitor while you shake, and when the switch is closed?']]
+});
+
+// Topic 4.5 – Nuclear and particle physics
+
+defQ('ial-WPH14-jan-2020_q15~b', {
+  shape: 'Two chains: results both models explain (most straight through, small deflections) and the result only the nuclear model explains (> 90°, so concentrated charge and mass)',
+  text: `In 1908 Rutherford, Geiger and Marsden investigated the interaction of alpha particles with matter. In one set of experiments they directed alpha particles towards a thin gold foil.
+At that time, one model for the structure of atoms was the plum pudding model proposed by J J Thomson. In this model, the positive charge and mass were spread evenly throughout the atom. Negatively charged electrons were distributed within the atom.
+Discuss the extent to which the results of the alpha particle scattering experiments justified replacing the plum pudding model with a nuclear model of the atom.`,
+  decode: [
+    [1,'What happened to most of the alpha particles','Most passed straight through the foil.'],
+    [1,'What happened to some of them','Some were deflected through small angles.'],
+    [1,'Whether these two results could tell the models apart','No: both models predict small or zero deflections, so these results alone don’t justify the change.'],
+    [1,'The result the plum pudding model can’t explain','A very few alpha particles were deflected by more than 90°.'],
+    [1,'What that large deflection needs','A high concentration of charge (for a large force) and of mass, which only the nuclear model has.'],
+    [0,'Why the experiment was done in a vacuum','That was part (a).'],
+    [0,'The size of a gold nucleus','No calculation is asked for.'],
+    [0,'The discovery of the neutron','Not part of these results.']
+  ],
+  ok: [
+    ['a1','Most alpha particles passed straight through the gold foil.','IP1'],
+    ['a2','Some alpha particles were deflected through small angles.','IP2'],
+    ['a3','Either model predicts small or zero deflections: in the nuclear model the atom is mostly empty space, and in the plum pudding model the charge is too spread out.','IP3'],
+    ['b1','But a very few alpha particles were deflected by more than 90°.','IP4'],
+    ['b2','Only the nuclear model explains this, because such a large deflection needs a high concentration of charge to give a large force.','IP5'],
+    ['b3','It also needs a high concentration of mass, so that the alpha particle is deflected rather than the gold nucleus.','IP6']
+  ],
+  wrong: [
+    ['x1','Most alpha particles bounced back from the foil.','Wrong: most passed straight through. Only a very few came back.',['most[^.;]*(bounced|came|reflected|deflected|bounce) back','most[^.;]*(more than|over) 90']],
+    ['x2','The alpha particles were deflected by collisions with electrons.','Wrong: electrons are far too light to deflect an alpha particle through a large angle. The deflections are caused by the positive charge concentrated in the nucleus.',['(collid|collision|hit|bounc)[^.;]*electrons','electrons[^.;]*(deflect|bounce|scatter)']],
+    ['x3','The large deflections show that the nucleus is negatively charged.','Wrong: alpha particles are positive and were repelled back, so the nucleus is positively charged.',['nucleus[^.;]*negative','negatively charged nucleus']]
+  ],
+  irr: [
+    ['i1','The experiment was done in a vacuum so that air didn’t absorb the alpha particles.','True, but that was part (a). It doesn’t help to judge the two models.'],
+    ['i2','Gold can be hammered into very thin foil.','True, but it doesn’t help to judge the two models.']
+  ],
+  chains: [['Both models','a1 a2|a3'],['Only the nuclear model','b1|b2 b3']],
+  concl: null,
+  gaps: [
+    ['a3','Missing link: do these results show the plum pudding model is wrong?', [['both / either model',['both','either','plum pudding','pudding']],['predict small deflections',['small','zero','straight','little']]]],
+    ['b2','Missing link: why can’t the plum pudding model explain a deflection of more than 90°?', [['charge',['charge']],['concentrated',['concentrat','small','tiny','nucleus','centre']]]]
+  ],
+  ms: [
+    ['IP1','most alpha particles passed straight through the gold foil', [[['most'],['straight through','pass through','passed through','undeflected','not deflected','went through','go through']]]],
+    ['IP2','some alpha particles were deflected by small angles', [[['some','a few','small number'],['small angle','small deflection','deflected slightly','slightly deflected','small angles','by a little']]]],
+    ['IP3','either model would predict small or zero deflections, because in the nuclear model the atom is mostly empty space and in the plum pudding model matter is too spread out', [[['both','either'],['model'],['small','zero','straight','little','slight']],[['empty space'],['spread out','spread','evenly']]]],
+    ['IP4','a few (a small proportion) of alpha particles were deflected by more than 90°', [[['few','small number','small proportion','very small','tiny fraction','1 in'],['90','back','rebound','large angle','big angle','bounced']]]],
+    ['IP5','this did not fit the plum pudding model / could only be explained by the nuclear model, as this deflection requires a high concentration of charge (to provide a large force)', [[['charge'],['concentrat','small volume','small region','tiny','dense','nucleus','centre','center','one place','point']]]],
+    ['IP6','this did not fit the plum pudding model / could only be explained by the nuclear model, as this deflection requires a high concentration of mass', [[['mass'],['concentrat','small volume','small region','tiny','dense','nucleus','centre','center','one place','massive']]]]
+  ],
+  ex: {
+    s: ['Most alpha particles passed straight through the foil.',
+        'Some were deflected through small angles.',
+        'A few were deflected by more than 90°.',
+        'The alpha particles were deflected by collisions with electrons.',
+        'This means the positive charge must be concentrated in a tiny nucleus.'],
+    credit: {IP1:[0], IP2:[1], IP4:[2], IP5:[4]},
+    missing: {IP3:'Never discusses the extent: the first two results fit both models, so only the large deflections justify the change.', IP6:'Never says that the mass must also be concentrated, so that the alpha particle bounces back rather than the nucleus moving.'},
+    wrong: {3:'Electrons are far too light to deflect alpha particles through large angles. This contradicts the last sentence.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark. A “discuss” answer also needs the extent: which results fit both models and which only one.'
+  },
+  prompts: [['The results','What happened to most alpha particles, to some, and to a very few?'],['Both models','Which results could both models explain?'],['Only the nuclear model','Why does a deflection of more than 90° need a concentrated charge and mass?']]
+});
+
+defQ('ial-WPH14-oct-2021_q13~a', {
+  shape: 'Two chains: why he was surprised (plum pudding → expected small deflections → some came back) and the new model (tiny nucleus with the mass and the charge)',
+  text: `The alpha particle scattering experiments using gold foil were first carried out by a team of scientists led by Rutherford.
+Following these experiments Rutherford said, “It was almost as incredible as if you fired a 15‑inch shell (large missile) at a piece of tissue paper and it came back and hit you.”
+Explain why Rutherford was surprised at the results of the experiment and how this led to the nuclear model for the atom.`,
+  decode: [
+    [1,'The model of the atom before the experiment','The plum pudding model: mass and charge spread evenly through the atom.'],
+    [1,'What Rutherford expected to see','Alpha particles going straight through, or only slightly deflected.'],
+    [1,'What surprised him','A small number of alpha particles were deflected through very large angles, some straight back.'],
+    [1,'What the new model looks like','A very small nucleus, with the atom mostly empty space.'],
+    [1,'What the nucleus contains','Almost all the mass, and it is charged.'],
+    [0,'Why the gold foil had to be thin','That is part (b).'],
+    [0,'The speed of the alpha particles','Not needed for the explanation.'],
+    [0,'How the alpha particles were detected','The question is about the results and the model, not the detector.']
+  ],
+  ok: [
+    ['s1','Before the experiment, the plum pudding model said the mass and charge were spread evenly throughout the atom.','IP1'],
+    ['s2','So Rutherford expected the alpha particles to go straight through, or be deflected only slightly.','IP2'],
+    ['s3','But a small number of alpha particles were deflected through very large angles, and some came straight back.','IP3'],
+    ['n1','This led to a model of the atom with a very small nucleus, so most of the atom is empty space.','IP4'],
+    ['n2','The nucleus contains almost all the mass of the atom.','IP5'],
+    ['n3','The nucleus is positively charged.','IP6']
+  ],
+  wrong: [
+    ['x1','Rutherford expected most of the alpha particles to bounce back.','Wrong: with the plum pudding model, he expected them to go straight through or be deflected slightly. That is why the few that came back surprised him.',['expect[^.;]*(bounce|come|reflect|deflected)[^.;]*back']],
+    ['x2','The results showed that the nucleus is negatively charged.','Wrong: positive alpha particles were repelled back, so the nucleus is positively charged.',['nucleus[^.;]*negative','negatively charged nucleus']],
+    ['x3','The large deflections were caused by the alpha particles hitting electrons.','Wrong: electrons are far too light to turn an alpha particle back. The large deflections need a massive, charged nucleus.',['(collid|collision|hit|bounc)[^.;]*electrons','electrons[^.;]*(deflect|bounce|scatter)']]
+  ],
+  irr: [
+    ['i1','The gold foil had to be very thin.','True, but that is part (b). It doesn’t explain the surprise or the new model.'],
+    ['i2','Alpha particles are helium nuclei.','True, but it doesn’t explain the surprise or the new model.']
+  ],
+  chains: [['The surprise','s1|s2|s3'],['The nuclear model','n1 n2 n3']],
+  concl: null,
+  gaps: [
+    ['s2','Missing link: what did Rutherford expect, using the plum pudding model?', [['expected',['expect','predict','thought','would']],['straight through / small deflection',['straight through','slight','small','through']]]],
+    ['n2','Missing link: what must the nucleus contain to turn the alpha particles back?', [['mass',['mass']],['most / almost all',['most','all','almost']]]]
+  ],
+  ms: [
+    ['IP1','plum pudding (J J Thomson) model of the atom prior to the experiment, or atom believed to have an equally distributed mass / charge throughout', [[['plum pudding','pudding','thomson'],['model','atom','before','believed','thought']],[['spread','evenly','uniform','distributed'],['charge','mass']]]],
+    ['IP2','alpha particles expected to go straight through, or to have only a small deflection', [[['expect','predict','thought','should','would'],['straight through','small deflection','slightly','small angle','pass through','undeflected','not be deflected','go through']]]],
+    ['IP3','a small number of alphas deflected through very large angles, or a small proportion came straight back', [[['few','small number','small proportion','some','tiny fraction'],['large angle','very large','90','back','rebound','bounced']]]],
+    ['IP4','(changed to) a model of the atom with a very small nucleus, or where most of the atom is empty space', [[['nucleus'],['small','tiny']],[['empty space','mostly empty','mainly empty']]]],
+    ['IP5','the nucleus contains (almost) all the mass', [[['mass'],['nucleus','centre','concentrat'],['most','all','almost','majority']]]],
+    ['IP6','the nucleus is charged', [[['nucleus'],['charge','charged','positive']]]]
+  ],
+  ex: {
+    s: ['Before the experiment, scientists used the plum pudding model of the atom.',
+        'So Rutherford expected the alpha particles to bounce back.',
+        'But a small number were deflected through very large angles.',
+        'This led to the nuclear model, with a very small nucleus.',
+        'The nucleus is positively charged.'],
+    credit: {IP1:[0], IP3:[2], IP4:[3], IP6:[4]},
+    missing: {IP2:'Never says what Rutherford actually expected: the alpha particles to go straight through or be only slightly deflected. That expectation is the surprise.', IP5:'Never says that the nucleus contains almost all the mass.'},
+    wrong: {1:'With the plum pudding model, nothing should bounce back. Rutherford expected the alpha particles to go straight through, which is why the results surprised him.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark. It does break the first chain: the surprise is never explained.'
+  },
+  prompts: [['Before','What was the model of the atom, and so what did Rutherford expect?'],['The surprise','What did he actually see?'],['The new model','What does the nuclear model say about the size of the nucleus, its mass and its charge?']]
+});
+
+defQ('a2-9PH0-03-jun-2023_q4', {
+  shape: 'Three short chains: each observation, then what it shows (straight through → empty space; small angles → charged centre; > 90° → mass in the nucleus)',
+  text: `Alpha particle scattering experiments led Rutherford to propose the nuclear model of the atom. Alpha particles were directed towards a thin gold foil.
+Describe how evidence from these experiments supports the nuclear model of the atom.`,
+  decode: [
+    [1,'What happened to most of the alpha particles','Most were not deflected as they passed through the foil.'],
+    [1,'What that shows','The atom is mostly empty space.'],
+    [1,'What happened to some of them','Some were deflected through small angles.'],
+    [1,'What that shows','There is a charged centre that deflects the alpha particles.'],
+    [1,'The rare large deflections, and what they show','A very small proportion were deflected by more than 90°, so most of the mass is concentrated in the nucleus.'],
+    [0,'Why the foil had to be thin','Not what the question asks.'],
+    [0,'How alpha particles are detected','The question asks about the evidence, not the detector.'],
+    [0,'The plum pudding model in detail','The question asks how the evidence supports the nuclear model.']
+  ],
+  ok: [
+    ['o1','Most of the alpha particles were not deflected as they passed through the gold foil.','IP1'],
+    ['o2','This shows that the atom is mostly empty space.','IP2'],
+    ['o3','Some alpha particles were deflected through small angles.','IP3'],
+    ['o4','This shows that there is a charged centre that deflects the alpha particles.','IP4'],
+    ['o5','A very small proportion of the alpha particles were deflected through more than 90°.','IP5'],
+    ['o6','This shows that most of the mass of the atom is concentrated in the nucleus.','IP6']
+  ],
+  wrong: [
+    ['x1','Most of the alpha particles bounced back from the foil.','Wrong: most passed straight through. Only a very small proportion came back.',['most[^.;]*(bounced|came|reflected|deflected|bounce) back','most[^.;]*(more than|over) 90']],
+    ['x2','The alpha particles that bounced back had hit electrons.','Wrong: electrons are far too light to turn an alpha particle back. Only a massive nucleus can.',['(collid|collision|hit|bounc)[^.;]*electrons','electrons[^.;]*(deflect|bounce|scatter)']],
+    ['x3','The deflections show that the nucleus attracts the alpha particles.','Wrong: both are positive, so the nucleus repels the alpha particles.',['nucleus[^.;]*attract','alpha particles? (are|were|is|was) attracted']]
+  ],
+  irr: [
+    ['i1','The experiment was carried out in a vacuum.','True, but it isn’t evidence for the nuclear model.'],
+    ['i2','Alpha particles are helium nuclei.','True, but it isn’t evidence for the nuclear model.']
+  ],
+  chains: [['Straight through','o1|o2'],['Small angles','o3|o4'],['More than 90°','o5|o6']],
+  concl: null,
+  gaps: [
+    ['o2','Missing link: what does it show that most alpha particles go straight through?', [['empty space',['empty']],['most of the atom',['most','mostly','mainly']]]],
+    ['o4','Missing link: what deflects the alpha particles through small angles?', [['a charge',['charge']],['at the centre',['centre','center','nucleus','middle']]]]
+  ],
+  ms: [
+    ['IP1','most of the particles are not deflected as they pass through the gold foil', [[['most'],['straight through','pass through','passed through','undeflected','not deflected','went through','go through','not affected']]]],
+    ['IP2','this indicates that there is mostly empty space inside the gold atom', [[['empty space','mostly empty','mainly empty']]]],
+    ['IP3','some particles were deflected from their path by small angles', [[['some','a few','small number'],['small angle','small deflection','slightly','small angles','by a little']]]],
+    ['IP4','this indicates a charged centre (was deflecting alpha particles)', [[['charge','charged'],['centre','center','nucleus','core','middle']]]],
+    ['IP5','a very small proportion of particles were deflected through more than 90°', [[['few','small number','small proportion','very small','tiny fraction','1 in'],['90','back','rebound','large angle','bounced']]]],
+    ['IP6','this indicates that most of the mass of the atom is concentrated in the nucleus', [[['mass'],['nucleus','centre','center','concentrat'],['most','all','almost','majority','concentrat']]]]
+  ],
+  ex: {
+    s: ['Most alpha particles passed straight through the foil.',
+        'So the atom is mostly empty space.',
+        'The alpha particles that bounced back had hit electrons.',
+        'A very small proportion were deflected through more than 90°.',
+        'So most of the mass of the atom is in a tiny nucleus.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never mentions the alpha particles deflected through small angles.', IP4:'Never says that the deflections show a charged centre.'},
+    wrong: {2:'Electrons are far too light to turn an alpha particle back. Only a massive nucleus can, as the last sentence says.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Straight through','What happened to most alpha particles, and what does that show?'],['Small angles','What happened to some, and what does that show?'],['Large angles','What happened to a very few, and what does that show?']]
+});
+
+defQ('ial-WPH14-jan-2021_q15~a', {
+  shape: 'Two chains: the magnetic field (perpendicular → force perpendicular to velocity → circular path) and the electric field (accelerates in the gap → p.d. alternates → speeds it up each time)',
+  text: `In 1937 scientists at the University of California used high-speed particles from a cyclotron to produce an isotope of phosphorus. This isotope can be used in a treatment for cancer.
+[img:cyclotron]
+Explain the role of electric and magnetic fields in the production of high-speed charged particles by a cyclotron.`,
+  decode: [
+    [1,'The direction of the magnetic field','It is perpendicular to the velocity of the particles.'],
+    [1,'The magnetic force, and what it does','It is perpendicular to the velocity, so it is a centripetal force: the particles move in circles.'],
+    [1,'Where the particles speed up','In the electric field between the dees.'],
+    [1,'Why the p.d. between the dees alternates','It reverses while the particle is inside a dee.'],
+    [1,'Why the particle speeds up at every gap','The electric field is always in the right direction when it arrives, so its speed increases again.'],
+    [0,'How the isotope of phosphorus treats cancer','Not about the fields.'],
+    [0,'Calculating the magnetic flux density','That is part (b).'],
+    [0,'Why the dees are hollow','You need the roles of the two fields.']
+  ],
+  ok: [
+    ['m1','The magnetic field is perpendicular to the velocity of the particles.','IP1'],
+    ['m2','So the magnetic force on the particles is perpendicular to their velocity.','IP2'],
+    ['m3','This force provides a centripetal force, so the particles move in a circular path inside the dees.','IP3'],
+    ['e1','The particles are accelerated by the electric field in the gap between the dees.','IP5'],
+    ['e2','The alternating potential difference between the dees changes direction while a particle is inside a dee.','IP4'],
+    ['e3','So the electric field is in the correct direction each time the particle crosses the gap, and its speed increases further.','IP6']
+  ],
+  wrong: [
+    ['x1','The magnetic field speeds up the particles each time they go round.','Wrong: the magnetic force is perpendicular to the velocity, so it changes the direction of motion but never the speed. The electric field does the speeding up.',['magnetic (field|force)[^.;]*(speeds? up|increases? (the |their |its )?(speed|kinetic))']],
+    ['x2','The electric field makes the particles move in a circle.','Wrong: the circular path comes from the magnetic force. The electric field in the gap speeds the particles up.',['electric (field|force)[^.;]*(circle|circular)']],
+    ['x3','The potential difference between the dees stays constant.','Wrong: it must alternate, so that the field in the gap has reversed by the time the particle comes back round to cross it the other way.',['potential difference[^.;]*(constant|steady|stays the same)']]
+  ],
+  irr: [
+    ['i1','Cyclotrons are used to make radioactive isotopes for medicine.','True, but it doesn’t explain the roles of the fields.'],
+    ['i2','An alpha particle has a charge of +2e.','True, but it doesn’t explain the roles of the fields.']
+  ],
+  chains: [['Magnetic field','m1|m2|m3'],['Electric field','e1|e2|e3']],
+  concl: null,
+  gaps: [
+    ['m3','Missing link: what does a force perpendicular to the velocity do?', [['centripetal / circular',['centripetal','circle','circular']],['path or motion',['path','motion','move','force']]]],
+    ['e2','Missing link: why must the p.d. between the dees alternate?', [['alternates / changes direction',['alternat','changes direction','reverses']],['while the particle is in a dee',['dee','inside','half a turn','semicircle']]]]
+  ],
+  ms: [
+    ['IP1','magnetic field perpendicular to the velocity of the particles', [[['magnetic field','b-field','b field'],['perpendicular','right angles','90']]]],
+    ['IP2','magnetic force on the particles perpendicular to the velocity', [[['force'],['perpendicular','right angles','90']]]],
+    ['IP3','particles experience centripetal acceleration / force, so they undergo circular motion', [[['centripetal','circular','circle'],['force','acceleration','motion','path']]]],
+    ['IP4','alternating potential difference between the dees changes direction while the particle is in the dees', [[['alternat','changes direction','reverses','switches'],['p.d','pd','potential difference','voltage','polarity']]]],
+    ['IP5','particle accelerated by the electric field between the dees', [[['accelerat','speed up','speeds up','gains energy','gains kinetic'],['electric field','e-field','gap','between the dees']]]],
+    ['IP6','(electric) field in the correct direction so that the force on the particle further increases its speed', [[['correct direction','right direction','in the direction of','direction of motion','same direction'],['speed','accelerat','kinetic','faster']]]]
+  ],
+  ex: {
+    s: ['The magnetic field is perpendicular to the velocity of the particles.',
+        'So the particles move in a circular path.',
+        'The magnetic field speeds up the particles each time they go round.',
+        'The particles are accelerated by the electric field in the gap between the dees.',
+        'The potential difference alternates, so it has changed direction by the time the particle reaches the next gap.'],
+    credit: {IP1:[0], IP3:[1], IP5:[3], IP4:[4]},
+    missing: {IP2:'Never says that the magnetic force is perpendicular to the velocity, which is why the path is circular.', IP6:'Never finishes the second chain: the field is then in the correct direction, so the particle speeds up again at every gap.'},
+    wrong: {2:'The magnetic force is perpendicular to the velocity, so it can’t change the speed. Only the electric field speeds the particles up.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Magnetic field','Which way is the magnetic field and the force it gives, and what does that force do?'],['Electric field','Where do the particles speed up?'],['Alternating p.d.','Why must the p.d. between the dees alternate?']]
+});
+
+defQ('a2-9PH0-03-jun-2025_q11~b', {
+  shape: 'Two chains: fixed target (momentum before → momentum after → products must have kinetic energy → not all converted) and colliding beams (zero momentum before → zero after → almost all converted)',
+  text: `Particle accelerators produce beams of high speed charged particles which are used to investigate particle collisions. New particles are created during the collisions.
+Fifty years ago, fixed‑target collision experiments were carried out at the Stanford Linear Accelerator Centre (SLAC). In these experiments, high speed particles were made to collide with a stationary target.
+Currently, colliding beam experiments are carried out at SLAC. In these experiments, high speed particles travelling in opposite directions are made to collide head‑on.
+For a given total energy in the collision, colliding beam experiments allow particles to be created with a larger mass than could be created in a fixed‑target experiment.
+Explain why colliding beam experiments allow a new particle with the larger mass to be created. You should consider how the conservation of energy and the conservation of momentum apply to each type of collision.`,
+  decode: [
+    [1,'The momentum before and after a fixed-target collision','There is momentum before, so there must be momentum after.'],
+    [1,'What that means for the particles created','They must be moving, so they have some kinetic energy.'],
+    [1,'How much energy is left to make mass','Not all of the kinetic energy can be converted to mass.'],
+    [1,'The momentum in a colliding-beam collision','Equal and opposite momenta: the total is zero before, so it is zero after.'],
+    [1,'What that means for the energy','Almost all the kinetic energy can be converted to mass.'],
+    [0,'How the LHC keeps protons in a circle','That is part (a).'],
+    [0,'Calculating the mass of a new particle','No calculation is asked for here.'],
+    [0,'Which particles are made in the collisions','The question is about the conservation laws, not the particles.']
+  ],
+  ok: [
+    ['f1','In a fixed-target experiment there is momentum before the collision, so there must be momentum after it.','IP1'],
+    ['f2','So the particles created must be moving: they have some kinetic energy.','IP2'],
+    ['f3','So not all of the kinetic energy can be converted to mass.','IP3'],
+    ['c1','In a colliding-beam experiment the particles have equal and opposite momentum, so the total momentum before the collision is zero.','IP4'],
+    ['c2','So the total momentum after the collision is also zero.','IP5'],
+    ['c3','So almost all of the kinetic energy can be converted to mass.','IP6',[[['almost all','most of the','nearly all'],['kinetic','energy'],['mass','converted']]]]
+  ],
+  wrong: [
+    ['x1','In a fixed-target experiment, momentum is not conserved because the target is stationary.','Wrong: momentum is conserved in every collision. The moving particle brings momentum, so the products must carry it away.',['momentum (is not|isn.t) conserved'],{neg:false}],
+    ['x2','In a colliding-beam experiment, energy is not conserved because the particles stop.','Wrong: energy is always conserved. In a colliding-beam experiment the kinetic energy becomes the mass (and energy) of the new particles.',['energy (is not|isn.t) conserved'],{neg:false}],
+    ['x3','In a fixed-target experiment, the new particle is at rest after the collision.','Wrong: there is momentum before the collision, so the products must be moving afterwards.',['fixed.target[^.;]*(at rest|stationary) after']]
+  ],
+  irr: [
+    ['i1','The LHC uses magnetic fields to keep the protons in a circular path.','True, but it doesn’t explain why colliding beams can make heavier particles.'],
+    ['i2','Particle accelerators need very large amounts of electrical energy.','True, but not relevant to the conservation laws.']
+  ],
+  chains: [['Fixed target','f1|f2|f3'],['Colliding beams','c1|c2|c3']],
+  concl: null,
+  gaps: [
+    ['f2','Missing link: the products must have momentum, so what else must they have?', [['kinetic energy / moving',['kinetic','moving','move']],['the particles created',['particle','product','created']]]],
+    ['c2','Missing link: the total momentum before is zero, so what about after?', [['after the collision',['after']],['zero',['zero','0','no momentum']]]]
+  ],
+  ms: [
+    ['IP1','in a fixed-target collision there is momentum before the collision, so there is momentum after the collision', [[['fixed','target'],['momentum'],['before','after','initial','conserved']]]],
+    ['IP2','so the particle(s) created must have some kinetic energy', [[['kinetic','k.e','must move','be moving','still moving','must be moving'],['created','new particle','product','produced','formed']]]],
+    ['IP3','so not all the kinetic energy is converted to mass', [[['not all','only some','only part','some of'],['kinetic','energy'],['mass','converted','create']]]],
+    ['IP4','in a colliding-beam experiment the total initial momentum is zero (if the colliding particles have the same mass and speed)', [[['colliding','opposite','head-on','head on','beam'],['momentum'],['zero','0','cancel']]]],
+    ['IP5','momentum after the collision will be zero', [[['after'],['momentum'],['zero','0','none','no momentum']]]],
+    ['IP6','so (almost) all of the kinetic energy is converted to mass', [[['all','most','almost'],['kinetic','energy'],['mass','converted']]], {neg:true}]
+  ],
+  ex: {
+    s: ['In a fixed-target experiment, there is momentum before the collision, so there must be momentum after it.',
+        'So the particles created must still have kinetic energy.',
+        'In a fixed-target experiment, momentum is not conserved because the target is stationary.',
+        'In a colliding-beam experiment, the total momentum before the collision is zero.',
+        'So almost all of the kinetic energy can be converted to mass.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP6:[4]},
+    missing: {IP3:'Never finishes the fixed-target chain: because the products must keep some kinetic energy, not all of it can become mass.', IP5:'Never says that the total momentum after the collision is also zero, which is why the products can be (almost) at rest.'},
+    wrong: {2:'Momentum is conserved in every collision. This contradicts sentence 1.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Fixed target','What momentum is there before a fixed-target collision, so what must the products have?'],['Colliding beams','What is the total momentum before and after a head-on collision?'],['Energy to mass','In each case, how much of the kinetic energy can become mass?']]
 });

@@ -145,7 +145,23 @@ const P = [
  ['a2-9PH0-03-oct-2020_q9~a','The box is forced to vibrate by the loudspeaker.',['IP4'],[],false],
  ['a2-9PH0-03-oct-2020_q9~a','The driving frequency is not equal to the natural frequency.',[],['IP5'],false],
  ['a2-9PH0-03-jun-2017_q11~d','The two magnets have the same natural frequency.',['IP5'],[],false],
- ['a2-9PH0-03-jun-2017_q11~d','The magnets do not have the same frequency.',[],['IP5'],false]
+ ['a2-9PH0-03-jun-2017_q11~d','The magnets do not have the same frequency.',[],['IP5'],false],
+ ['a2-9PH0-03-jun-2024_q8~a','Momentum is conserved in the collision.',['IP3'],[],false],
+ ['a2-9PH0-03-jun-2024_q8~a','Some energy is lost as heat when the clay hits the bob.',['IP5'],[],false],
+ ['a2-9PH0-03-jun-2019_q8~b','There is no friction on the ice.',['IP1'],[],false],
+ ['a2-9PH0-03-jun-2019_q8~b','Momentum is not conserved.',[],['IP2'],true],
+ ['a2-9PH0-03-nov-2021_q6~a','The rider\'s apparent weight is smaller at the top.',[],[],false],
+ ['a2-9PH0-03-nov-2021_q6~a','At the top P is smaller than at the bottom.',['IP4'],[],false],
+ ['ial-WPH14-jun-2021_q14','Eddy currents are induced in the copper tube.',['IP3'],[],false],
+ ['ial-WPH14-jun-2021_q14','Copper is not magnetic.',[],[],false],
+ ['ial-WPH14-oct-2020_q15~b(i)','The diode rectifies the current.',['IP6'],[],false],
+ ['a2-9PH0-03-jun-2018_q10~c','The ring is attracted to the magnet to oppose the change in flux.',['IP6'],[],false],
+ ['a2-9PH0-03-jun-2022_q5','The capacitor discharges through the LED.',['IP6'],['IP5'],false],
+ ['ial-WPH14-jan-2020_q15~b','Both models predict that most alpha particles go straight through.',['IP3'],[],false],
+ ['ial-WPH14-oct-2021_q13~a','Rutherford expected them to pass straight through.',['IP2'],[],false],
+ ['a2-9PH0-03-jun-2023_q4','The nucleus is charged.',['IP4'],[],false],
+ ['ial-WPH14-jan-2021_q15~a','The magnetic force does not change the speed of the particles.',[],[],false],
+ ['a2-9PH0-03-jun-2025_q11~b','Not all of the kinetic energy can become mass.',['IP3'],['IP6'],false]
 ];
 for (const [id, text, must, mustNot, wrong] of P){
   const b = breakdown(Q[id], text), f = Object.keys(b.ipSents);
