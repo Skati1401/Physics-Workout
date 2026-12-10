@@ -21,6 +21,7 @@
     --steel:#66748c; --steel-hi:#c3ccda; --steel-sh:#3f4a5e; --wood-f:#c99e6a; --wood-t:#e3c08f; --wood-s:#9c7444; --brass:#c9a13b; --brass-hi:#f0d78a; --copper:#b8651b; --copper-hi:#e6a25c;
     --glass:#9fb4c8; --glass-in:#f4f8fb; --rule-t:#f3e2ab; --rule-f:#d9c27e; --rule-ink:#5b4a1f; --ceramic:#e4e1d3; --thermo:#f3f6fa; --thread:#d7261e; --case:#3f4a5e;
     --topic:#b45309;   --topic-soft:#fdecc8;
+    --rline:#2563eb;   /* the R = V/I line from the origin: not the curve's colour */
     --hot:#dc2626;
     --water:#d6e9fb;   --ice:#ffffff;
     --font-display:'Big Shoulders',system-ui,sans-serif;
@@ -40,7 +41,7 @@
       /* instrument kit colours */ --cur:#c4a1ff; --lead:#566072; --lead-hi:#8e99ab; --lead-v:#8791a3; --case-f:#667083; --case-t:#8a94a6; --case-s:#4a5364; --lcd:#c6d0b8; --lcd-ink:#172018; --plug-r:#d95252; --plug-k:#0c1017; --insul:#0c1017;
       --steel:#8f9db3; --steel-hi:#dfe5ee; --steel-sh:#566179; --wood-f:#8a6a43; --wood-t:#a8855a; --wood-s:#644b2d; --brass:#b8943a; --brass-hi:#e8cf86; --copper:#f0a35e; --copper-hi:#ffd0a0;
       --glass:#7f97ad; --glass-in:#202938; --rule-t:#d9c88f; --rule-f:#b39f63; --rule-ink:#3d3214; --ceramic:#b9b6a6; --thermo:#dfe6ee; --thread:#e5392f; --case:#56617a;
-      --topic:#fbbf24; --topic-soft:#3a2a0c;
+      --topic:#fbbf24; --topic-soft:#3a2a0c; --rline:#7aa7ff;
       --hot:#f87171;
       --water:#1c3a5a; --ice:#c9d6e6;
       color-scheme:dark;
@@ -57,7 +58,7 @@
     /* instrument kit colours */ --cur:#c4a1ff; --lead:#566072; --lead-hi:#8e99ab; --lead-v:#8791a3; --case-f:#667083; --case-t:#8a94a6; --case-s:#4a5364; --lcd:#c6d0b8; --lcd-ink:#172018; --plug-r:#d95252; --plug-k:#0c1017; --insul:#0c1017;
       --steel:#8f9db3; --steel-hi:#dfe5ee; --steel-sh:#566179; --wood-f:#8a6a43; --wood-t:#a8855a; --wood-s:#644b2d; --brass:#b8943a; --brass-hi:#e8cf86; --copper:#f0a35e; --copper-hi:#ffd0a0;
       --glass:#7f97ad; --glass-in:#202938; --rule-t:#d9c88f; --rule-f:#b39f63; --rule-ink:#3d3214; --ceramic:#b9b6a6; --thermo:#dfe6ee; --thread:#e5392f; --case:#56617a;
-    --topic:#fbbf24; --topic-soft:#3a2a0c;
+    --topic:#fbbf24; --topic-soft:#3a2a0c; --rline:#7aa7ff;
       --hot:#f87171;
       --water:#1c3a5a; --ice:#c9d6e6;
     color-scheme:dark;
@@ -130,6 +131,7 @@
   .stat small{display:block;font:10.5px var(--font-mono);color:var(--ink-faint);}
   .stat strong{font:600 15px var(--font-mono);color:var(--ink);white-space:nowrap;}
   .stat.hi strong{color:var(--topic);}
+  .stat.rl strong{color:var(--rline);}
   .note{font-size:15px;line-height:1.5;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--bg);min-height:4.6em;}
   .note b{color:var(--topic);}
 
@@ -852,7 +854,7 @@ function expKey(x, y, upLabel, downLabel){
     var st=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;
     return {max:Math.ceil(v/st-1e-9)*st, step:st, dp:Math.max(0,-Math.floor(Math.log10(st)+1e-9)+(st/p===2.5?1:0))};
   }
-  function stat(lab, val, hi){ return '<div class="stat'+(hi?' hi':'')+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'; }
+  function stat(lab, val, hi){ return '<div class="stat'+(hi?' '+(hi===true?'hi':hi):'')+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'; }
   // The level switch (IGCSE | IAL | IB): opens on the level of the list the page came from
   function levelGroup(el, onPick){
     var sg=segGroup(el, onPick);
@@ -1130,7 +1132,7 @@ function expKey(x, y, upLabel, downLabel){
     if(vs<=0) return vs;
     var lo=0, hi=vs; for(var k=0;k<60;k++){ var m=(lo+hi)/2; if(m+diodeI(m)*RP>vs) hi=m; else lo=m; } return (lo+hi)/2;
   }
-  var BXU=264;                                            // where the battery is along the bottom wire, in the circuit's units
+  var BXU=180, BYU=40, PYU=100;                           // the battery (centre of the top wire) and the variable resistor's track, in the circuit's units
   var ITRACK=0.25;                                        // the current the battery drives through the variable resistor's own track (taken as 24 Ω)
   var revBtn=$('#iv-rev'), svg=$('#iv-svg'), playBtn=$('#iv-play'), slowBtn=$('#iv-slow'), expBtn=$('#iv-exp'), newBtn=$('#iv-new'), vIn=$('#iv-v');
   svg.innerHTML='<g id="iv-live"></g><g id="iv-slots"></g>';
@@ -1140,7 +1142,7 @@ function expKey(x, y, upLabel, downLabel){
   var placed={}, B={on:false, task:null, i:-1, n:0, res:null, tried:0, right:0, counted:false};
   var levelSeg=levelGroup($('#iv-level'), function(){ setRows(); lastNote=''; draw(); });
   var tabSeg=segGroup($('#iv-tab'), function(){ setTab(); });
-  var compSeg=segGroup($('#iv-comp'), function(){ stop(); trace=[]; X={rd:[], reading:0, just:null}; setJumps(); jumpSeg.pick(null); addTrace(); lastNote=''; draw(); });
+  var compSeg=segGroup($('#iv-comp'), function(){ setRows(); stop(); trace=[]; X={rd:[], reading:0, just:null}; setJumps(); jumpSeg.pick(null); addTrace(); lastNote=''; draw(); });
   var gradSeg=segGroup($('#iv-grad'), function(){ draw(); });
   var jumpEl=$('#iv-jump'), jumpSeg=segGroup(jumpEl, function(v){ jumpTo(+v); });
   // Measure mode (?show=measure, 13 Nov 2026): the 2.9 practical page's Do Experiment tab (TODO 8f). The slider of the
@@ -1172,6 +1174,8 @@ function expKey(x, y, upLabel, downLabel){
   function vw(t){ return ks5() ? String(t).replace(/voltage/g,'p.d.') : t; }
   function build(){ return tabSeg.value()==='build'; }
   function comp(){ return compSeg.value(); }
+  // the gradient (tangent) is offered only for the fixed resistor: on a lamp's or a diode's curve it is not 1/R, and showing it invites that mistake (Alex, 10 Dec 2026)
+  function gradOn(){ return comp()==='res' && gradSeg.value()==='g'; }
   function exp(){ return pressed(expBtn); }
   function slowOn(){ return pressed(slowBtn); }
   // p.d. across the component and the current through it, for a supply (slider) p.d. vs
@@ -1188,7 +1192,7 @@ function expKey(x, y, upLabel, downLabel){
   function potName(){ return ks5() ? 'potentiometer' : 'variable resistor'; }   // 4PH1 calls it a variable resistor
   function xwU(){ return 60+240*Math.abs(VS)/6; }   // where the slider is, in the circuit's units
   function potBench(st,T){
-    var a=kMap(T,[60,50]), b=kMap(T,[300,50]), k=kMap(T,[st.xw,50]), q=kMap(T,[st.xw,96]), y=a[1], g='', x;
+    var a=kMap(T,[60,PYU]), b=kMap(T,[300,PYU]), k=kMap(T,[st.xw,PYU]), q=kMap(T,[st.xw,PYU+46]), y=a[1], g='', x;
     g+=kPlate(a[0]-13,y-18,b[0]-a[0]+26,36,{top:'var(--wood-t)',side:'var(--wood-s)'});
     g+=rect(a[0],y-4,b[0]-a[0],14,'var(--ceramic)',' rx="5" stroke="var(--steel-sh)" stroke-width="0.8"');
     for(x=a[0]+4; x<b[0]-3; x+=3.2) g+=ln(x,y-3.2,x,y+9.2,'var(--copper)',1.2);
@@ -1200,27 +1204,29 @@ function expKey(x, y, upLabel, downLabel){
     return g;
   }
   function potDiag(st,T){
-    var a=kMap(T,[60,50]), b=kMap(T,[300,50]), k=kMap(T,[st.xw,50]), q=kMap(T,[st.xw,96]);
+    var a=kMap(T,[60,PYU]), b=kMap(T,[300,PYU]), k=kMap(T,[st.xw,PYU]), q=kMap(T,[st.xw,PYU+46]);
     return rect(a[0],a[1]-8,b[0]-a[0],16,'var(--panel)',' stroke="var(--ink)" stroke-width="1.8"')+
       '<path d="M'+f1(q[0])+','+f1(q[1])+' V'+f1(a[1]+11)+'" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ah-ink)"/>'+
       '<rect class="grab" x="'+f1(k[0]-8)+'" y="'+f1((a[1]+q[1])/2+1)+'" width="16" height="16" rx="4" fill="var(--topic)" opacity="0.9"/>';
   }
-  function wlPath(st){ return [[st.xw,96],[st.xw,100],[180,100],[180,112]]; }
+  // laid out as the exam draws it: the battery along the top, the potentiometer's track across it, and the component's loop below,
+  // fed from the slider: the ammeter in series on the right, the component along the bottom with the voltmeter across it
+  function wlPath(st){ return [[st.xw,PYU+46],[st.xw,PYU+60],[310,PYU+60],[310,276],[232,276]]; }
   function ivPreset(c){
-    var dio=c==='diode', yb=dio?212:156;
-    var P={cell:{x:BXU,y:276,h:true,kind:'batt'}, nodes:{P:[BXU+12,276], N:[BXU-12,276]}, dots:['bj'],
+    var dio=c==='diode';
+    var P={cell:{x:BXU,y:BYU,h:true,kind:'batt'}, nodes:{P:[BXU+12,BYU], N:[BXU-12,BYU]}, dots:['bj'],
       edges:[
-        {id:'b2', a:'P', b:'tr', kind:'wire', path:[[BXU+12,276],[330,276],[330,50],[300,50]]},
-        {id:'pot', a:'tr', b:'tl', kind:'custom', path:[[300,50],[60,50]], bench:potBench, diag:potDiag},
-        {id:'b1a', a:'tl', b:'bj', kind:'wire', path:[[60,50],[30,50],[30,276],[180,276]]},
-        {id:'b1b', a:'bj', b:'N', kind:'wire', path:[[180,276],[BXU-12,276]]},
-        {id:'wl', a:'w', b:'c1', kind:'wire', path:wlPath},
-        {id:'C', a:'c1', b:'c2', kind:c, path:[[180,112],[180,156]], at:[180,134], dir:1, lab:[-30,4,'end']},
-        {id:'wa', a:dio?'p2':'c2', b:'bj', kind:'wire', path:[[180,yb],[180,276]], slot:[180,240]}
+        {id:'b2', a:'P', b:'tr', kind:'wire', path:[[BXU+12,BYU],[330,BYU],[330,PYU],[300,PYU]]},
+        {id:'pot', a:'tr', b:'tl', kind:'custom', path:[[300,PYU],[60,PYU]], bench:potBench, diag:potDiag},
+        {id:'b1a', a:'tl', b:'bj', kind:'wire', path:[[60,PYU],[30,PYU]]},
+        {id:'b1b', a:'bj', b:'N', kind:'wire', path:[[30,PYU],[30,BYU],[BXU-12,BYU]]},
+        {id:'wl', a:'w', b:'c1', kind:'wire', path:wlPath, slot:[310,218]},
+        {id:'C', a:'c1', b:'c2', kind:c, path:[[232,276],[188,276]], at:[210,276], h:true, dir:-1, lab:[0,27,'middle']},
+        {id:'wa', a:dio?'p2':'c2', b:'bj', kind:'wire', path:[[dio?108:188,276],[30,276],[30,PYU]]}
       ],
-      vslots:[{id:'vC', a:'c1', b:'c2', at:[254,134], leads:[[[180,106],[254,106],[254,121]],[[180,162],[254,162],[254,147]]], of:'C'}]};
-    P.nodes.bj=[180,276];
-    if(dio) P.edges.push({id:'wp', a:'c2', b:'p1', kind:'wire', path:[[180,156],[180,168]]}, {id:'RP', a:'p1', b:'p2', kind:'res', path:[[180,168],[180,212]], at:[180,190]});
+      vslots:[{id:'vC', a:'c1', b:'c2', at:[210,PYU+118], leads:[[[262,276],[262,PYU+118],[227,PYU+118]],[[158,276],[158,PYU+118],[193,PYU+118]]], of:'C'}]};
+    P.nodes.bj=[30,PYU];
+    if(dio) P.edges.push({id:'wp', a:'c2', b:'p1', kind:'wire', path:[[188,276],[152,276]]}, {id:'RP', a:'p1', b:'p2', kind:'res', path:[[152,276],[108,276]], at:[130,276], h:true, lab:[0,41,'middle']});
     return P;
   }
   // the currents in every wire: the battery always drives a current through the variable resistor's track, and the component's current joins it
@@ -1291,10 +1297,10 @@ function expKey(x, y, upLabel, downLabel){
     // R = V/I (line from the origin) or the gradient (tangent) at this point
     if(K && Math.abs(o.v)>0.05 && Math.abs(o.i)>1e-4){
       var X0=gx(G,a,0), Y0=gy(G,a,0), px=gx(G,a,o.v), py=gy(G,a,o.i);
-      if(gradSeg.value()==='r') g+=ln(X0,Y0,px,py,'var(--accent)',1.6,' stroke-dasharray="5 4"');
+      if(!gradOn()) g+=ln(X0,Y0,px,py,'var(--rline)',1.8,' stroke-dasharray="5 4"');
       else {
         var h=1e-4, s=(curI(o.v+h)-curI(o.v-h))/(2*h), dv=1.2;
-        var x1=o.v-dv, x2=o.v+dv; g+=ln(gx(G,a,x1),gy(G,a,o.i-s*dv),gx(G,a,x2),gy(G,a,o.i+s*dv),'var(--accent)',1.6,' stroke-dasharray="5 4"');
+        var x1=o.v-dv, x2=o.v+dv; g+=ln(gx(G,a,x1),gy(G,a,o.i-s*dv),gx(G,a,x2),gy(G,a,o.i+s*dv),'var(--rline)',1.8,' stroke-dasharray="5 4"');
       }
     }
     g+=pdot(G,a,o.v,o.i);
@@ -1305,17 +1311,17 @@ function expKey(x, y, upLabel, downLabel){
     var rv = ex ? (X.just ? X.just.v : null) : o.v, ri = ex ? (X.just ? X.just.i : null) : o.i;
     if(ex && X.reading){ rv=null; ri=null; }
     if(MEAS){ var mr=measRead(); rv=mr.v; ri=mr.i; }
-    var st={placed:{wa:'A', vC:'V'}, slots:false, noflip:true, rev:REV, mw:78, xw:xwU(), dist:dist, cur:curs(),
-      text:{wa: ri===null ? '– – –' : sn(ri,3)+' A', vC: rv===null ? '– – –' : sn(rv,2)+' V'}, glow:{C:Math.min(1,Math.abs(o.v*o.i)/1.8)},
+    var st={placed:{wl:'A', vC:'V'}, slots:false, noflip:true, rev:REV, mw:78, xw:xwU(), dist:dist, cur:curs(),
+      text:{wl: ri===null ? '– – –' : sn(ri,3)+' A', vC: rv===null ? '– – –' : sn(rv,2)+' V'}, glow:{C:Math.min(1,Math.abs(o.v*o.i)/1.8)},
       name:function(e){ return e.id==='RP' ? ['protective','22 Ω'] : e.id==='C' ? (c==='res' ? '20 Ω' : c) : ''; }};
     var D=kDiagram(P,st,TD), g=arrowDefs()+kBench(P,st,TB)+D.g+D.slots+(MEAS?measMeters():graph());
     // labels, all in clear space
-    var kb=kMap(TB,[st.xw,50]), bb=kMap(TB,[BXU,276]), bd=kMap(TD,[BXU,276]), pt=kMap(TD,[180,50]), right=st.xw>220;
+    var kb=kMap(TB,[st.xw,PYU]), bb=kMap(TB,[BXU,BYU]), bd=kMap(TD,[BXU,BYU]), pt=kMap(TD,[180,PYU]), right=st.xw>220;
     g+=txt(TB.x,12,'Built on the bench',{fs:12})+txt(tall?TD.x-40:TD.x+12,TD.y-(tall?-14:28),'Circuit diagram',{fs:12});
     if(!X.reading) g+=txt(kb[0]+(right?-14:14), kb[1]+33, '← drag →', {a:right?'end':'start', fs:12, c:'var(--topic)'});
     g+=txt(pt[0], pt[1]-14, potName(), {a:'middle', fs:11.5});
     g+=txt(bd[0]-26,bd[1]-10,REV?'+':'−',{a:'middle',fs:14,w:600,c:'var(--ink)'})+txt(bd[0]+26,bd[1]-10,REV?'−':'+',{a:'middle',fs:14,w:600,c:'var(--ink)'});
-    g+=txt(bd[0],bd[1]+29,REV?'battery reversed':'6 V battery',{a:'middle',fs:11.5,c:REV?'var(--topic)':'var(--ink-soft)'});
+    g+=txt(bd[0],bd[1]-26,REV?'battery reversed':'6 V battery',{a:'middle',fs:11.5,c:REV?'var(--topic)':'var(--ink-soft)'});
     g+='<rect class="grab" x="'+f1(bb[0]-40)+'" y="'+f1(bb[1]-16)+'" width="80" height="36" fill="transparent"/><rect class="grab" x="'+f1(bd[0]-26)+'" y="'+f1(bd[1]-20)+'" width="52" height="40" fill="transparent"/>';
     if(running && slowOn()) g+=txt(TB.x+150, 12, 'slow motion', {fs:12, c:'var(--accent)'});
     live.innerHTML=g;
@@ -1375,7 +1381,7 @@ function expKey(x, y, upLabel, downLabel){
     var s='';
     if(bd) s=stat('Task', String(B.n))+stat('Right first time', B.right+' of '+B.tried, true);
     else if(ex) s=stat('Readings', X.rd.length+(done()?'':' (8+)'))+stat('V', X.just ? sn(X.just.v,2)+' V' : '–')+stat('I', X.just ? sn(X.just.i,3)+' A' : '–', true);
-    else s=stat('V', sn(o.v,2)+' V')+stat('I', sn(o.i,3)+' A')+stat('R = V/I', rTxt(o.v,o.i), true);
+    else s=stat('V', sn(o.v,2)+' V')+stat('I', sn(o.i,3)+' A')+stat('R = V/I', rTxt(o.v,o.i), 'rl');
     $('#iv-stats').innerHTML=s;
     if(bd){
       var note=msg;
@@ -1395,8 +1401,8 @@ function expKey(x, y, upLabel, downLabel){
     else if(Math.abs(o.i)<1e-5){ w1='I = 0, so R = [[V|I]] has no value: no current flows.'; }
     else if(K){
       w1='R = [[V|I]]<br>R = [['+sn(o.v,2)+'|'+sn(o.i,4)+']]<br>R = <b>'+sig(o.v/o.i,3)+' Ω</b>';
-      if(gradSeg.value()==='g'){ var h=1e-4, sl=(curI(o.v+h)-curI(o.v-h))/(2*h); w3='Gradient of the tangent here = '+sig(sl,3)+' A/V, so [[1|gradient]] = '+sig(1/sl,3)+' Ω. '+(Math.abs(1/sl-o.v/o.i)/(o.v/o.i)<0.02 ? 'For an ohmic resistor this equals R.' : 'That is <b>not</b> R: resistance is V/I at the point, not 1/gradient, unless the graph is a straight line through the origin.'); }
-      else w3='The dashed line from the origin to the point has gradient [[I|V]] = [[1|R]].';
+      if(gradOn()){ var h=1e-4, sl=(curI(o.v+h)-curI(o.v-h))/(2*h); w3='Gradient of the tangent here = '+sig(sl,3)+' A/V, so [[1|gradient]] = '+sig(1/sl,3)+' Ω. '+(Math.abs(1/sl-o.v/o.i)/(o.v/o.i)<0.02 ? 'For an ohmic resistor this equals R.' : 'That is <b>not</b> R: resistance is V/I at the point, not 1/gradient, unless the graph is a straight line through the origin.'); }
+      else w3='The blue dashed line joins the origin to this point: R = [[V|I]] uses this point\'s own V and I'+(comp()==='res'?'.':', not the gradient of the curve.');
     } else {
       w1='V = I × R<br>'+sn(o.v,2)+' = '+sn(o.i,3)+' × R<br>R = [['+sn(o.v,2)+'|'+sn(o.i,3)+']]<br>R = <b>'+sig(o.v/o.i,3)+' Ω</b>';
     }
@@ -1451,7 +1457,7 @@ function expKey(x, y, upLabel, downLabel){
 
   // drag the slider of the variable resistor, on the bench or on the diagram
   var grabT=null;
-  function knob(T){ return kMap(T,[xwU(),50]); }
+  function knob(T){ return kMap(T,[xwU(),PYU]); }
   svgDrag(svg, {
     ok:function(){ return !build() && !X.reading; },
     hit:function(q){ var kb=knob(LAY.TB), kd=knob(LAY.TD);
@@ -1469,7 +1475,7 @@ function expKey(x, y, upLabel, downLabel){
   var grabbing=false;
   function reverse(){ if(X.reading || build()) return; stop(); sweep=false; REV=!REV; setMag(Math.abs(VS)); }
   revBtn.addEventListener('click', reverse);
-  svg.addEventListener('click', function(e){ if(build()) return; var q=svgPoint(svg,e), bb=kMap(LAY.TB,[BXU,276]), bd=kMap(LAY.TD,[BXU,276]);
+  svg.addEventListener('click', function(e){ if(build()) return; var q=svgPoint(svg,e), bb=kMap(LAY.TB,[BXU,BYU]), bd=kMap(LAY.TD,[BXU,BYU]);
     if((Math.abs(q.x-bb[0])<40 && q.y>bb[1]-16 && q.y<bb[1]+20) || (Math.abs(q.x-bd[0])<26 && Math.abs(q.y-bd[1])<20)) reverse(); });
 
   // ---- Build: deal a task, the student puts the meters in, Go switches on and marks it
@@ -1501,7 +1507,7 @@ function expKey(x, y, upLabel, downLabel){
     var K=ks5(), ex=exp(), lv=levelSeg.value(), bd=build();
     $('#iv-clab').hidden=$('#iv-comp').hidden=bd;
     $('#iv-mlab').hidden=$('#iv-chips').hidden=!bd;
-    $('#iv-glab').hidden=$('#iv-grad').hidden=!K || ex || bd;
+    $('#iv-glab').hidden=$('#iv-grad').hidden=!K || ex || bd || comp()!=='res';
     $('#iv-jlab').hidden=jumpEl.hidden=ex || bd;
     $('#iv-clear').hidden=!ex || bd; $('#iv-tablewrap').hidden=!ex || bd;
     $('#iv-sliders').hidden=bd; $('#iv-working').hidden=bd; expBtn.hidden=bd; newBtn.hidden=!bd;
