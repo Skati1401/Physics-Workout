@@ -809,7 +809,7 @@ table.data.facts th.facts-cap{background:none;color:var(--ink);font-weight:600;b
 .gt-seg button:first-of-type{border-left:0}
 .gt-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .gt-seg button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-.gt-exs{display:flex;flex-wrap:wrap;width:fit-content;margin-bottom:12px}
+.gt-exs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .gt-seglab{font:500 12px var(--f-mono);color:var(--ink-faint);padding:0 10px}
 .gt-slapu{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
 .gt-l{display:inline-flex;align-items:baseline;gap:1px;padding:6px 12px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);font:500 15px var(--f-body);color:var(--ink-soft)}
@@ -2007,8 +2007,10 @@ const GCURVE=[
 ];
 // Examples 1 to 4 (Alex, 10 Dec 2026), getting harder: a straight line that misses the origin, a straight line with a negative gradient,
 // then the gradient at A on a curve, sloping up and then down; two motion graphs and two others
+// ex null: Easy | Medium | Hard, a random context at that level (Hard can be a curve)
 function genGradient(d,ex){
   const g=id=>GRAD.find(x=>x.id===id),c=id=>GCURVE.find(x=>x.id===id);
+  if(ex==null){if(d==='h'&&R()<0.4)return genTangentGrad(d,pk(R,GCURVE));const G=pk(R,GRAD.filter(x=>x.lv.indexOf(d)>=0));return genStraightGrad(d,G,!!G.neg&&d==='h'&&R()<0.5);}
   return [()=>genStraightGrad(d,g('heat'),false),()=>genStraightGrad(d,g('vt'),true),()=>genTangentGrad(d,c('dtc')),()=>genTangentGrad(d,c('cool'))][ex||0]();
 }
 function genTangentGrad(d,G){
@@ -2086,7 +2088,9 @@ function triFig(o,m,c,x0,x1,P,dxl,dyl,pts){
 
 /* ---------- area under a velocity–time graph (IGCSE) ---------- */
 // Examples 1 to 4 (Alex, 10 Dec 2026): a rectangle, a triangle, a trapezium that does not start at the origin, then a curve (count the squares)
+// ex null: Easy | Medium | Hard, one, two or three shapes
 function genArea(d,ex){
+  if(ex==null)return genAreaOne(d,null);
   return [()=>genAreaOne(d,'rect'),()=>genAreaOne(d,'tri'),()=>genAreaTrap(d),()=>genAreaCurve(d)][ex||0]();
 }
 function genAreaTrap(d){
@@ -2135,7 +2139,7 @@ function genAreaCurve(d){
   return null;
 }
 function genAreaOne(d,force){
-  const ns=1;
+  const ns=force?1:d==='e'?1:d==='m'?2:3;
   for(let t=0;t<200;t++){
     const sx=pk(R,[1,2,5,10]),sy=pk(R,[1,2,5]),M=10,K=8,res=d==='e'?sy:sy/5;
     // stage ends on large squares; speeds on the grid
@@ -2145,7 +2149,7 @@ function genAreaOne(d,force){
     const v=snapTo(K*sy*rr(0.5,0.9),res);if(v<=0)continue;
     let pts,kind,shapes=[];
     const X=cuts.map(c=>c*sx);
-    if(ns===1){kind=force;pts=kind==='tri'?[[0,0],[X[1],v]]:[[0,v],[X[1],v]];
+    if(ns===1){kind=force||(R()<0.5?'tri':'rect');pts=kind==='tri'?[[0,0],[X[1],v]]:[[0,v],[X[1],v]];
       shapes=[kind==='tri'?{n:'A',poly:[[0,0],[X[1],0],[X[1],v]],t:'triangle',a:0.5*X[1]*v,w:'½ × '+N(X[1])+' × '+N(v)}:{n:'A',poly:[[0,0],[X[1],0],[X[1],v],[0,v]],t:'rectangle',a:X[1]*v,w:N(X[1])+' × '+N(v)}];}
     else if(ns===2){const up=R()<0.5;
       if(up){pts=[[0,0],[X[1],v],[X[2],v]];shapes=[{n:'A',poly:[[0,0],[X[1],0],[X[1],v]],t:'triangle',a:0.5*X[1]*v,w:'½ × '+N(X[1])+' × '+N(v)},{n:'B',poly:[[X[1],0],[X[2],0],[X[2],v],[X[1],v]],t:'rectangle',a:(X[2]-X[1])*v,w:N(r6(X[2]-X[1]))+' × '+N(v)}];}
@@ -2601,8 +2605,8 @@ const TABS={
     {id:'line',label:'Line',letters:'L',title:'L: Line of Best Fit',intro:'One straight line (with a ruler) or one smooth curve, through the middle of the points. Leave out anomalies. Never dot to dot.',gen:genLine},
     {id:'whole',label:'Whole Graph',letters:'SLAPU',title:'The Whole Graph',intro:'All five steps on one graph, as the exam asks: scale, axes and units, points, then the line.',gen:genWhole},
     {id:'spot',label:'Spot the Mistake',letters:'SLAPU',title:'Spot the Mistake',intro:'Check each graph with SLAPU. Which rule has been broken?',gen:genSpot},
-    {id:'gradient',label:'Gradient',letters:'',title:'Gradient',intro:'Do all 4 examples, each a little harder. Gradient = <b>[[rise|run]]</b>, from a large triangle on the line (on a curve, on the tangent), with a unit.',gen:genGradient,examples:4},
-    {id:'area',label:'Area Under',letters:'',title:'Area Under a Graph',intro:'Do all 4 examples, each a little harder. The area under a velocity–time graph is the <b>distance travelled</b>: rectangles, triangles and trapeziums, or count the squares under a curve.',gen:genArea,examples:4}],
+    {id:'gradient',label:'Gradient',letters:'',title:'Gradient',intro:'Do all 4 examples, each a little harder, then choose Easy, Medium or Hard for more. Gradient = <b>[[rise|run]]</b>, from a large triangle on the line (on a curve, on the tangent), with a unit.',gen:genGradient,examples:4},
+    {id:'area',label:'Area Under',letters:'',title:'Area Under a Graph',intro:'Do all 4 examples, each a little harder, then choose Easy, Medium or Hard for more. The area under a velocity–time graph is the <b>distance travelled</b>: rectangles, triangles and trapeziums, or count the squares under a curve.',gen:genArea,examples:4}],
   ial:[
     {id:'linearise',label:'Linearise',title:'Linearise',intro:'Rearrange the equation into <b>y = mx + c</b>: what you plot on each axis, and what the gradient and intercept are.',gen:genLinearise},
     {id:'process',label:'Process and Plot',title:'Process and Plot',intro:'Process the readings, choose the scale, plot the points and draw the line of best fit.',gen:genProcess},
@@ -2636,18 +2640,19 @@ function openTab(id,user){
 }
 function newQ(){
   const T=tabsNow().find(t=>t.id===CUR),card=byId('panel-'+CUR).querySelector('.gt-card');card.dataset.on='1';card.innerHTML='';
-  const ex=T.examples?(EXN[T.id]||0):undefined;
+  const ex=T.examples&&(EXN[T.id]||0)>=0?(EXN[T.id]||0):undefined;
   let Q=null;for(let i=0;i<80&&!Q;i++){try{Q=T.gen(DIF,ex);}catch(e){if(i===79)console.error(e);Q=null;}}
   if(!Q){card.innerHTML='<p>Something went wrong making this graph. Press New graph.</p>';footer(card,T);return;}
   Q.log=[];window.__gtQ=Q;
   // the choice sits in each tab (Alex, 10 Dec 2026): Examples 1 to 4 on a tab that has them, otherwise Easy | Medium | Hard (one setting for every tab)
-  {const opts=T.examples?Array.from({length:T.examples},(_,i)=>['Example '+(i+1),i===ex,()=>{EXN[T.id]=i;}]):
-      [['e','Easy'],['m','Medium'],['h','Hard']].map(v=>[v[1],v[0]===DIF,()=>{DIF=v[0];store();$$('.gt-card').forEach(c=>{delete c.dataset.on;});}]);
-    const row=mk('div','gt-seg gt-exs');row.setAttribute('role','group');row.setAttribute('aria-label',T.examples?'Examples':'Difficulty');
-    if(!T.examples)row.appendChild(mk('span','gt-seglab','Difficulty'));
-    opts.forEach(o=>{const b=mk('button','',o[0]);b.type='button';b.setAttribute('aria-pressed',o[1]);b.addEventListener('click',()=>{if(o[1])return;o[2]();newQ();});row.appendChild(b);});
-    card.appendChild(row);}
-  const top=mk('div','gt-stem');top.innerHTML=(T.examples?'<p class="gt-exn"><b>Example '+(ex+1)+' of '+T.examples+'</b></p>':'')+FR(Q.stem||'');card.appendChild(top);
+  // Gradient and Area Under (Alex, 10 Dec 2026): Examples 1 to 4, and Easy | Medium | Hard for more random graphs at that level
+  {const seg=(label,opts)=>{const row=mk('div','gt-seg');row.setAttribute('role','group');row.setAttribute('aria-label',label);row.appendChild(mk('span','gt-seglab',label));
+      opts.forEach(o=>{const b=mk('button','',o[0]);b.type='button';b.setAttribute('aria-pressed',o[1]);b.addEventListener('click',()=>{if(o[1])return;o[2]();newQ();});row.appendChild(b);});return row;};
+    const top=mk('div','gt-exs');
+    if(T.examples)top.appendChild(seg('Examples',Array.from({length:T.examples},(_,i)=>[String(i+1),i===ex,()=>{EXN[T.id]=i;}])));
+    top.appendChild(seg('Difficulty',[['e','Easy'],['m','Medium'],['h','Hard']].map(v=>[v[1],(!T.examples||ex==null)&&v[0]===DIF,()=>{DIF=v[0];store();if(T.examples)EXN[T.id]=-1;$$('.gt-card').forEach(c=>{if(c!==card)delete c.dataset.on;});}])));
+    card.appendChild(top);}
+  const top=mk('div','gt-stem');top.innerHTML=(ex!=null?'<p class="gt-exn"><b>Example '+(ex+1)+' of '+T.examples+'</b></p>':'')+FR(Q.stem||'');card.appendChild(top);
   if(Q.fig)top.appendChild(mk('div','gt-fig gt-stemfig',Q.fig));
   if(REVIEWER&&T.gen)top.appendChild(mk('p','gq-src','Level '+LV+' · '+DIF));
   const log=mk('ol','gt-done');card.appendChild(log);
@@ -2671,8 +2676,8 @@ function newQ(){
   footer(card,T);open();
 }
 function footer(card,T){
-  const f=mk('div','bar gt-foot'),ex=EXN[T.id]||0,more=T.examples&&ex<T.examples-1;
-  const b=mk('button','btn gt-new',T.examples?(more?'Next: Example '+(ex+2):'Start again at Example 1'):'New graph');b.type='button';b.addEventListener('click',()=>{if(T.examples)EXN[T.id]=more?ex+1:0;newQ();const c=byId('panel-'+CUR);c.scrollIntoView({block:'start',behavior:'smooth'});});
+  const f=mk('div','bar gt-foot'),ex=EXN[T.id]||0,exm=T.examples&&ex>=0,more=exm&&ex<T.examples-1;
+  const b=mk('button','btn gt-new',exm?(more?'Next: Example '+(ex+2):'Start again at Example 1'):'New graph');b.type='button';b.addEventListener('click',()=>{if(exm)EXN[T.id]=more?ex+1:0;newQ();const c=byId('panel-'+CUR);c.scrollIntoView({block:'start',behavior:'smooth'});});
   f.appendChild(b);const r=RF[LV+':'+T.id];const s=mk('span','fb',r?'Right first time: '+r[0]+' of '+r[1]:'');f.appendChild(s);card.appendChild(f);
 }
 function setSwitch(group,val){$$('#'+group+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===val));}
