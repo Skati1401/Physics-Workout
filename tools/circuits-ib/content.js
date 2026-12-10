@@ -498,7 +498,13 @@ calcAct('calc','Currents in a network','In series the current is the same in eac
 calcAct('calc','Emf and internal resistance, ε = I(R + r)','The terminal pd is V = IR = ε − Ir.'+NX,Object.assign([calcFix(em_q1,5)],{cycle:[em_q1,em_q2]}));
 calcAct('calc','Potential dividers','The supply pd is shared in the ratio of the resistances.'+NX,Object.assign([calcFix(dv_q1,11)],{cycle:[dv_q1,dv_q2]}));
 calcAct('calc','Power in a circuit','P = IV = I²R = [[V²|R]], for the load or for the internal resistance.'+NX,Object.assign([calcFix(po_q1,13)],{cycle:[po_q1,po_q2]}));
-pairActs('calc',0,1);pairActs('calc',0,1);
+// Layout (Alex, 10 Dec 2026): network and divider side by side; then power with emf straight under it on the left
+// (neither changes height) beside series and parallel on the right (its questions vary in length).
+// Built in the order above so saved answers keep their keys; only the cards are moved.
+(()=>{const L=$('#panel-calc .acts'),[sp,nw,em,dv,po]=$$(':scope > .act',L);
+  const top=mk('div','act-pair');top.append(nw,dv);
+  const stack=mk('div','act-stack');stack.append(po,em);
+  const low=mk('div','act-pair');low.append(stack,sp);L.append(top,low);})();
 
 /* ================= 6. WHICH ROW? (what happens when…) ================= */
 {
