@@ -136,6 +136,13 @@ Question packs and other teaching resources that are not site pages. Built in a 
 - [ ] **11c** Year 13 IB structured question pack, HL and SL versions: sections on B.5, C.1, C.2, C.3, C.4, C.5, E.1, E.2, E.3. SL leaves out the HL-only content. Papers before 2022 only (added 24 Nov 2026).
 - [ ] **11d** Year 13 IB Paper 1, undecided: a self-marking multiple-choice workout on the site (new questions in IB style, since a public site can't reproduce IB's), or a printed pack in the same sections from pre-2022 papers, or both. Paper 1B (data-based) fits the printed pack better (added 24 Nov 2026).
 
+## 12. Escape Rooms and Group Work (moved from the Escape Rooms and Group Work project, 11 Dec 2026)
+
+Escape rooms, revision chains and other group tasks for lessons. Built with the `escape-room-design` and `group-task-design` skills; the master maps, question packs and review notes stay in the Escape Rooms and Group Work project, and the Word packs and Google Form scripts (`.gs`, the master copies) stay on Alex's PC under `D:\Claude\Group Work\`. Never copy a pack, an answer key or a form script into this repo: answers on a public site spoil the game.
+
+- [ ] **12a** Reactor Meltdown (IAL thermal and gas physics), v10: rebuild the 4-player Google Form from the v10 script if it has not been rebuilt since 3 Oct 2026 (paste the whole `.gs` into Apps Script, run `buildForm()`, share the new LIVE link), then retire the old 3- and 4-player forms. The 3-player form was rebuilt and played through on 3 Oct 2026. When the Teacher Help Sheet is edited again, compare it with the baseline in the Master Map v10 change log and log the differences there (added 11 Dec 2026).
+- [ ] **12b** Riverside Bank Job (IGCSE Unit 1 forces and motion), v3: finish the v3 redesign, a draft since 21 Sep 2026 (Master Map v3 Draft and Door Redesign Drafts in the project): write the v3 student Question Pack (not in the project), draw the new graphs (`segment2.png` curved, `segment4.png` with its moved end point, `groupA.png` with fragments A, D, E and `groupB.png` with B, C, F), then the Google Form script and the Word pack. No "would you like a hint?" branches; if a hint is wanted, unlock it only after 8 to 10 minutes on a question (added 11 Dec 2026).
+
 ## 7. Fable visuals (ideas, added 10 Nov 2026)
 
 Drawing and animation jobs worth running on Claude Fable, which draws SVG scenes better than the other models; keep page logic on the usual model, as Fable costs more. Fable can still draw convincing pictures with wrong physics, so drive every motion from the page's equations, not drawn keyframes, and check directions (field lines, current, rotation) before publishing. Build with the `teaching-animations` or `interactive-revision-lab` skill as usual.
