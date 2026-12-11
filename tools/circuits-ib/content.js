@@ -122,7 +122,7 @@ function net_(emf){
 }
 const NAMES=['Kenji','Priya','Sofia','Arif','Leon','Mei','Rohan','Linh','Erik','Yuki'];
 const G=s=>'<span class="qc-graph">'+s+'</span>';
-const NX=' Give answers to 3 significant figures. Next question gives the other kind.';
+const NX=' Give answers to 3 s.f.';
 
 if(CUR){
 /* =====================================================================================================================
@@ -241,9 +241,9 @@ const pw_q2=rnd=>{
 };
 calcAct('calc','Current',CONST1+NX,Object.assign([calcFix(cu_q1,1)],{cycle:[cu_q1,cu_q2]}),null,'I = [[Δq|Δt]]');
 calcAct('calc','Potential difference',CONST1+NX,Object.assign([calcFix(pd_q1,3)],{cycle:[pd_q1,pd_q2]}),null,'V = [[W|q]]');
-calcAct('calc','Resistance','Ohm’s law: R is constant for an ohmic conductor at constant temperature.'+NX,Object.assign([calcFix(r_q1,5)],{cycle:[r_q1,r_q2]}),null,'R = [[V|I]]');
+calcAct('calc','Resistance',NX.trim(),Object.assign([calcFix(r_q1,5)],{cycle:[r_q1,r_q2]}),null,'R = [[V|I]]',['Ohm’s law: R is constant for an ohmic conductor at constant temperature.']);
 calcAct('calc','Resistivity','Type powers of ten as 4.9e-7 or 4.9×10^-7.'+NX,Object.assign([calcFix(rho_q1,7)],{cycle:[rho_q1,rho_q2]}),null,'ρ = [[RA|L]]');
-calcAct('calc','Power','Pick the form of the equation that uses the quantities you know.'+NX,Object.assign([calcFix(pw_q1,9)],{cycle:[pw_q1,pw_q2]}),null,'P = IV = I²R = [[V²|R]]');
+calcAct('calc','Power',NX.trim(),Object.assign([calcFix(pw_q1,9)],{cycle:[pw_q1,pw_q2]}),null,'P = IV = I²R = [[V²|R]]',['Pick the form of the equation that uses the quantities you know.']);
 pairActs('calc',0,1);pairActs('calc',0,1);   // each pair leaves the next two cards first
 
 /* ================= 5. EXPLAIN (MC: definitions and statements) ================= */
@@ -494,10 +494,10 @@ const po_q2=rnd=>{
     working:wk(['ε = '+vf(e)+' V','r = '+rs+' Ω','R = 0','P = ?'],['ε = I(R + r) = Ir','I = [['+vf(e)+'|'+rs+']] = '+calcNum(I)+' A','P = I²r','P = '+calcNum(I)+'² × '+rs,'P = '+c3(P)+' W'])};
 };
 calcAct('calc','Resistors in series and parallel',NX.trim(),Object.assign([calcFix(sp_q1,1)],{cycle:[sp_q1,sp_q2]}),null,'R<sub>s</sub> = R₁ + R₂ + … and [[1|R<sub>p</sub>]] = [[1|R₁]] + [[1|R₂]] + …');
-calcAct('calc','Currents in a network','In series the current is the same in each resistor; parallel branches have the same pd, and the currents add at a junction.'+NX,Object.assign([calcFix(nw_q1,3)],{cycle:[nw_q1,nw_q2]}));
+calcAct('calc','Currents in a network',NX.trim(),Object.assign([calcFix(nw_q1,3)],{cycle:[nw_q1,nw_q2]}),null,null,['In series the current is the same in each resistor; parallel branches have the same pd, and the currents add at a junction.']);
 calcAct('calc','Emf and internal resistance',NX.trim(),Object.assign([calcFix(em_q1,5)],{cycle:[em_q1,em_q2]}),null,'ε = I(R + r). The terminal pd is V = IR = ε − Ir');
-calcAct('calc','Potential dividers','The supply pd is shared in the ratio of the resistances.'+NX,Object.assign([calcFix(dv_q1,11)],{cycle:[dv_q1,dv_q2]}));
-calcAct('calc','Power in a circuit','The power can be for the load or for the internal resistance.'+NX,Object.assign([calcFix(po_q1,13)],{cycle:[po_q1,po_q2]}),null,'P = IV = I²R = [[V²|R]]');
+calcAct('calc','Potential dividers',NX.trim(),Object.assign([calcFix(dv_q1,11)],{cycle:[dv_q1,dv_q2]}),null,null,['The supply pd is shared in the ratio of the resistances.']);
+calcAct('calc','Power in a circuit',NX.trim(),Object.assign([calcFix(po_q1,13)],{cycle:[po_q1,po_q2]}),null,'P = IV = I²R = [[V²|R]]',['The power can be for the load or for the internal resistance.']);
 // Layout (Alex, 10 Dec 2026): network and divider side by side; then power with emf straight under it on the left
 // (neither changes height) beside series and parallel on the right (its questions vary in length).
 // Built in the order above so saved answers keep their keys; only the cards are moved.
