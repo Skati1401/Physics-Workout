@@ -1844,6 +1844,27 @@ function graphRows(){
     });
   });
 }
+// Balance (Alex, 11 Dec 2026): when the graph card is much taller than the cards stacked beside it, move the pair of cards
+// just above the graph row into the side stack (keeping reading order) while that brings the two columns closer to level.
+// Runs once per graph row, the first time its tab is shown at a width where the row has two columns.
+function balanceGraphRows(){
+  $$('.graph-row').forEach(row=>{
+    if(row.dataset.balanced||!row.offsetHeight)return;
+    if(getComputedStyle(row).gridTemplateColumns.split(' ').length<2)return;
+    row.dataset.balanced='1';
+    const g=row.children[0];let side=row.children[1];
+    if(!side.classList.contains('graph-row-side')){const s=mk('div','graph-row-side');row.insertBefore(s,side);s.appendChild(side);side=s;}
+    const gap=parseFloat(getComputedStyle(side).rowGap)||18;
+    for(;;){
+      const pr=row.previousElementSibling;
+      if(!pr||!pr.classList.contains('act-pair')||!Array.from(pr.children).every(c=>c.classList.contains('act')))break;
+      pr.style.alignItems='start';const hs=Array.from(pr.children).map(c=>c.offsetHeight);pr.style.alignItems='';
+      const G=g.offsetHeight,S=side.offsetHeight,N=S+hs.reduce((a,h)=>a+h+gap,0);
+      if(Math.abs(G-N)>=Math.abs(G-S))break;
+      Array.from(pr.children).reverse().forEach(c=>side.prepend(c));pr.remove();
+    }
+  });
+}
 function pairPredicts(){
   const isPred=a=>a&&a.classList.contains('act')&&(($('.kind',a)||{}).textContent==='Predict');
   $$('.acts').forEach(list=>{
@@ -1912,7 +1933,7 @@ function watchEquals(sel){
     new MutationObserver(function(){ alignEquals(el); }).observe(el, {childList:true});
   });
 }
-pairPredicts();graphRows();
+pairPredicts();graphRows();reflowers.push(()=>requestAnimationFrame(balanceGraphRows));
 stackSliders('.sim','sim-view','.ctl-row','.seg');
 watchEquals('.eq');
 watchEquals('.cw');
