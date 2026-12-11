@@ -154,6 +154,13 @@ Work on Alex's IB Physics Question Index workbook (`D:\Claude\IB Spec Analysis\`
 - [ ] **13e** Update the `ib-past-paper-index` skill: method step 11 (put calls to Alex) is replaced by the Judgement calls rule (Claude decides, cuts when unsure, lists the calls in the Batch log), and "2025 guide" becomes the 2028 guide in the folder (added 11 Dec 2026).
 - [ ] **13f** Housekeeping: delete the older workbook backups in the IB Spec Analysis folder, keeping only the two newest, once no chat is mid-batch (needs delete permission) (added 11 Dec 2026).
 
+## 14. IAL Question Index (from the IAL Spec Analysis project, 11 Dec 2026)
+
+To-dos from the IAL Spec Analysis project (claude.ai): the IAL Past Paper Index workbook, its Usage sheet, and the topic tests and mocks built from it. Question packs stay in section 11 (11b). The index and its scripts are on Alex's PC (`D:\Claude\IAL Spec Analysis`), so jobs that write to them run at home; the project docs keep the how-to and the current state, this section keeps the to-do. Never copy the index or the papers into this repo.
+
+- [ ] **14a** Usage sheet: rename the Y13 Mock Jan 2027 outputs to the files' current names (the papers were renumbered 9 Nov 2026: the 6 Nov "Paper 4" is now Paper 3 and the "Practical" is now Paper 4), in the Usage sheet and in the Index's Used in column, with `usage_record.py` or an in-place fix and a dated backup (added 11 Dec 2026).
+- [ ] **14b** Merge `_scripts\_as2b_progress_update.md` and `_scripts\_p4c_history_add.txt` into `_scripts\README.txt` and `IAL Index History.md` where they are not there yet, then delete the two files (added 11 Dec 2026).
+
 ## 7. Fable visuals (ideas, added 10 Nov 2026)
 
 Drawing and animation jobs worth running on Claude Fable, which draws SVG scenes better than the other models; keep page logic on the usual model, as Fable costs more. Fable can still draw convincing pictures with wrong physics, so drive every motion from the page's equations, not drawn keyframes, and check directions (field lines, current, rotation) before publishing. Build with the `teaching-animations` or `interactive-revision-lab` skill as usual.
