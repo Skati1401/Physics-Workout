@@ -24,6 +24,10 @@ What Alex has checked, and what still needs checking. One row per published page
 
 Students can report a page that looks wrong; add it here with the setting.
 
+## Choice kit styles back on every animation page (11 Dec 2026, `TODO.md` 8ad)
+
+From 10 to 11 Dec 2026 every animation page had lost the Choice kit’s styles (the bot’s display sync deleted the block): the pick-one choices showed as separate buttons with no track round them, and Explore | Questions was a small pair of buttons instead of the wide switch. The block is back as it was, and the copy script can no longer put it where a sync would delete it. Nothing else on the pages changed, so no row below was set back to 🔍. If a page you checked on 10 or 11 Dec looked different from how you remember, this is why; `tools/anim-check.py` on all 107 pages and the layout check on the 18 pages from 3p found nothing new.
+
 ## Workouts
 
 | Page | Status | What to check |

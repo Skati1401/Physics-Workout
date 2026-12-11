@@ -52,7 +52,7 @@ Every shared drawing kit has one master copy, and pages carry a copy written by 
 - **A new page:** copy the two marker lines from a page that has the kit, put them where the kit's functions go, and run the script.
 - **Options in the start marker:** `parts: tri flowMarks scene3` copies only those parts (a master is cut into parts by `//@part` lines); `renames: arrow=solidArrow txt=ktxt` renames the kit's functions where the page already had its own of that name (`newtons-laws.html`, `inclined-plane.html`, `free-body-diagrams.html`).
 - **Old copies not kept in step** (they differ from the master, so the script leaves them alone; bring one onto the master only with a check of the page): the cut-down solid kits in `electromagnets.html`, `electromagnet-field-patterns.html` and `magnetic-field-patterns.html`; the circuit helpers in `viscosity.html`, `wiens-law.html` (larger axis text) and `thermistor.html` (a short copy); the Experiment kit in `magnetic-field-patterns.html` (only `expErr`); the Experiment kit's CSS in every page (many small variants). `poleRect` and `wireEnd` stay in each 3D-kit page.
-- The space kit, the planet kit and the Choice kit keep their own scripts, `tools/space-kit.py`, `tools/planet-kit.py` and `tools/choice-kit.py`.
+- The space kit, the planet kit and the Choice kit keep their own scripts, `tools/space-kit.py`, `tools/planet-kit.py` and `tools/choice-kit.py`. The Choice kit's masters are `tools/choice-kit/kit.css` and `kit.js`.
 
 ## The 3D kit
 
@@ -200,7 +200,7 @@ The planets other than the Earth, as lit and shaded balls with their own marking
 
 ## Choices: the Choice kit (Alex, 12 Nov 2026)
 
-Students did not see that "Explore | Practise" was a choice, or that the rows of options were pick-one. So every animation page carries the same two blocks, marked `Choice kit`: `<style id="choice-kit">` after the page's own styles and `<script id="choice-kit-js">` after its script. Edit the kit in `motor-effect.html`, then run `python3 tools/choice-kit.py` to copy it into every page (or name a new page to add it there).
+Students did not see that "Explore | Practise" was a choice, or that the rows of options were pick-one. So every animation page carries the same two blocks, marked `Choice kit`: `<style id="choice-kit">` straight after the page's own `</style>` and `<script id="choice-kit-js">` after its script. The master copies are `tools/choice-kit/kit.css` and `tools/choice-kit/kit.js` (11 Dec 2026, TODO 8ad; before that the kit was edited in `motor-effect.html`): edit them, then run `python3 tools/choice-kit.py` to copy them into every page (or name a new page to add it there; `--check` lists pages out of step). The style block must never sit between the `<!-- pw-review -->` or `<!-- pw-display -->` markers, because the sync scripts rewrite everything between them: that is how every page lost it from 10 to 11 Dec 2026.
 
 - **A group of choices is one track.** Any `.seg` whose buttons have exactly one chosen (`aria-pressed="true"`) gets class `pick` from the script: a tinted track with a thin outline, the chosen button filled, the others plain text. Nothing moves, so the one-screen fit is unchanged. Rows of buttons that do something ("Jump to", "Try these") have none chosen, so they stay as separate buttons. A group where several can be on at once (`.apps`) is left alone too.
 - **Every group has a visible label** (`.lab` or `.rowlab`), not only an `aria-label`.
