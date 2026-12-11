@@ -49,7 +49,7 @@ The labs below are the reference implementation. Before writing a new lab, read 
 | Animation pages | repo only, in the `animations/` folder: `skydiver.html` (the model), `motion-graphs.html`, `force-mass-acceleration.html`, `stopping-distance.html`, `momentum-collision.html`, `hookes-law.html`, `seesaw-moments.html`, `heating-curve.html`, `gas-molecules.html`, `liquid-pressure.html` | the lesson layout, fixed points, Slow motion, `?embed` + height reporting (see the `teaching-animations` skill). These pages are now the only copy of each sim; the workouts show them in frames |
 | Friction animation | repo only: `friction.html` | lesson-only animation: control card, compared cases stacked, live meters |
 
-Memory match, predict-then-reveal, spot-the-error and slider explores now all have working code in the workouts' `act()` engine; copy them from `density-pressure-state.html`. A pattern with no factory in any lab yet is built fresh the first time; once it works, add its lab and function name to this table.
+Predict-then-reveal, spot-the-error and slider explores now all have working code in the workouts' `act()` engine; copy them from `density-pressure-state.html`. A pattern with no factory in any lab yet is built fresh the first time; once it works, add its lab and function name to this table.
 
 **Alex's physics-workout website** (GitHub Pages, repo `Skati1401/Physics-Workout`) holds the live versions of these labs as standalone HTML pages. When the work is on that site, follow the repo's CLAUDE.md (commit to `main`, page shell, course lists) instead of publishing an artifact.
 
@@ -71,7 +71,7 @@ This skill's folder holds the activity types as separate files. Read a file with
 | 5. Reveal Example | worked example or model answer in a `<details>`, not graded | `references/activities/05-reveal-example.md` |
 | 6. Predict-then-Reveal | commit to a prediction, then see what happens (`createPredict`) | `references/activities/06-predict-then-reveal.md` |
 | 7. Spot the Error | find the wrong step in a worked solution (`createSpot`) | `references/activities/07-spot-the-error.md` |
-| 8. Flip-Card Memory Match | flip-card term/definition pairs (`createMemoryGame`) | `references/activities/08-flip-card-memory-match.md` |
+| 8. Flip-Card Memory Match | **Do not use (Alex, 11 Dec 2026).** Removed from every workout, KS3 included; use a crossword or a match instead. Kept only so old code can be recognised (`createMemoryGame`) | `references/activities/08-flip-card-memory-match.md` |
 | 9. Slider Simulation | slider explore of one relationship (lower priority; best for IAL/IB) | `references/activities/09-slider-simulation.md` |
 | 10. Type-the-Number Calculation | type a number: calculations, graph reads, rearrangements (`createCalc`, `numClose`) | `references/activities/10-type-the-number-calculation.md` |
 | 11. Label the Graph Line | drop caption chips onto parts of a line graph | `references/activities/11-label-the-graph-line.md` |
