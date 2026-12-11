@@ -159,9 +159,9 @@ To-dos from the IAL Spec Analysis project (claude.ai): the IAL Past Paper Index 
 - [ ] **14a** Usage sheet: rename the Y13 Mock Jan 2027 outputs to the files' current names (the papers were renumbered 9 Nov 2026: the 6 Nov "Paper 4" is now Paper 3 and the "Practical" is now Paper 4), in the Usage sheet and in the Index's Used in column, with `usage_record.py` or an in-place fix and a dated backup (added 11 Dec 2026).
 - [ ] **14b** Merge `_scripts\_as2b_progress_update.md` and `_scripts\_p4c_history_add.txt` into `_scripts\README.txt` and `IAL Index History.md` where they are not there yet, then delete the two files (added 11 Dec 2026).
 
-## 15. Ced revision cards (moved from the Cedric project, 11 Dec 2026)
+## 15. Revision Cards (moved from the Cedric project, 11 Dec 2026)
 
-Ced's IGCSE revision cards. Run in the Cedric project on the personal account (it has the link to Alex's PC, the card drafts and the `ced-revision-cards` skill). How each step works, the set tables with every set's stage, the check docs with the flags, and the finished sets are in the project's `To-Do List.md` and its check docs; never copy the cards, drafts or anything else about Ced into this repo. When a set moves on, update its row in `To-Do List.md` and tick or edit its item here. Steps: **1 Build** (Opus high, with the ChatGPT check), **1b Corrections** (Alex's corrections, then Opus medium), **2 Rebuild** (ChatGPT restyles, proofread, Word file; Opus medium). Chinese and History are up to date (next History set when Alex knows the topic).
+IGCSE revision cards. Run in the Cedric project on the personal account (it has the link to Alex's PC, the card drafts and the `ced-revision-cards` skill). How each step works, the set tables with every set's stage, the check docs with the flags, and the finished sets are in the project's `To-Do List.md` and its check docs; never copy the cards, drafts or anything else about the student into this repo. When a set moves on, update its row in `To-Do List.md` and tick or edit its item here. Steps: **1 Build** (Opus high, with the ChatGPT check), **1b Corrections** (Alex's corrections, then Opus medium), **2 Rebuild** (ChatGPT restyles, proofread, Word file; Opus medium). Chinese and History are up to date (next History set when Alex knows the topic).
 
 - [ ] **15a** **P3** Electricity (12 cards): step 2 Rebuild from Draft v2 (corrections done 14 Nov) (added 11 Dec 2026)
 - [ ] **15b** **D5** Smart, modern and alternative materials (4 cards): step 2 Rebuild once the school 2.1.5 PPT check is done (added 11 Dec 2026)
@@ -206,7 +206,7 @@ Ced's IGCSE revision cards. Run in the Cedric project on the personal account (i
 - [ ] **15ao** Maths (Edexcel 4MA1 Higher): plan the first cards from the school's Algebra 1–4 lessons (map them to spec points; a card plan for Alex to agree) (added 11 Dec 2026)
 - [ ] **15ap** English Literature (Edexcel 4ET1): plan the *Klara and the Sun* cards (Paper 1 Modern Prose) (added 11 Dec 2026)
 - [ ] **15aq** English Language: Alex to say which spec (4EA1 or 4EB1) (added 11 Dec 2026)
-- [ ] **15ar** Computer Science: Alex to check the later units' school slides are in `Teach PowerPoints` (download any missing as .pptx) and say which units Ced has been taught beyond 2A (added 11 Dec 2026)
+- [ ] **15ar** Computer Science: Alex to check the later units' school slides are in `Teach PowerPoints` (download any missing as .pptx) and say which units have been taught beyond 2A (added 11 Dec 2026)
 
 ## 16. MCQ Practice App (moved from the App Builder project, 11 Dec 2026)
 
