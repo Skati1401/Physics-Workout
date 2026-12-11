@@ -54,7 +54,6 @@ exploreFrameQ('matter','Electron diffraction','Electrons are accelerated through
   'animations/electron-diffraction.html','level=ib','Electron diffraction animation: electrons through graphite make rings on a screen, with the electron count against angle','electron diffraction');
 
 /* ================= 3. CALCULATIONS: every equation, one question on screen, Next question cycles its kinds ================= */
-const CONST='Use h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C and mₑ = 9.11 × 10⁻³¹ kg. Type powers of ten as 4.4e-19 or 4.4×10^-19.';
 // New problems: round to s significant figures, and write a number as "4.42 × 10⁻¹⁹" (no float noise)
 const ph_r=(x,s)=>+(x*(1+1e-12)).toPrecision(s||3);
 const ph_s=(x,s)=>{const t=(x*(1+1e-12)).toExponential((s||3)-1).split('e');return t[0]+' × 10'+String(+t[1]).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);};
@@ -147,13 +146,15 @@ const mw_k=rnd=>{const P=calcPick(rnd,MP),E=calcPick(rnd,P[4]),Es=String(E),J=mw
     working:'E<sub>k</sub> = '+Es+' eV<br>m = '+P[3]+' kg<br>λ = ?||E<sub>k</sub> = '+Es+' × 1.60 × 10⁻¹⁹<br>E<sub>k</sub> = '+mw_s(J,4)+' J<br>E<sub>k</sub> = [[p²|2m]]<br>p² = 2 × '+P[3]+' × '+mw_s(J,4)+'<br>p² = '+mw_s(p2,4)+'<br>p = √('+mw_s(p2,4)+')<br>p = '+mw_s(p,4)+' kg m s⁻¹<br>λ = [[h|p]]<br>λ = [[6.63 × 10⁻³⁴|'+mw_s(p,4)+']]<br>λ = '+mw_s(l)+' m'};};
 const mw_a=rnd=>mw_q2(rnd,true),mw_b=rnd=>mw_q2(rnd,false);
 {
-  const NX=' Give answers to 3 significant figures. Next question gives the other kind.';
-  calcAct('calc','Photon energy and photon rate',CONST+NX,Object.assign([calcFix(ph_q1,1)],{cycle:[ph_q1,ph_q2]}));
-  calcAct('calc','The photoelectric equation',CONST+NX,Object.assign([calcFix(pe_q1,3)],{cycle:[pe_q1,pe_q2]}),null,EM+' = hf − Φ');
-  calcAct('calc','Stopping potential',CONST+NX,Object.assign([calcFix(st_q1,5)],{cycle:[st_q1,st_q2]}),null,'eV<sub>s</sub> = '+EM);
-  calcAct('calc','The Compton shift',CONST+NX,Object.assign([calcFix(cm_q1,7)],{cycle:[cm_q1,cm_q2]}),null,'Δλ = [[h|mₑc]](1 − cos θ)');
-  calcAct('calc','de Broglie wavelength',CONST+' m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.'+NX,Object.assign([calcFix(mw_q1,9)],{cycle:[mw_q1,mw_k]}),null,'λ = [[h|p]]');
-  calcAct('calc','Electrons through a potential difference',CONST+NX,Object.assign([calcFix(mw_a,11)],{cycle:[mw_a,mw_b]}),null,'E<sub>k</sub> = eV and λ = [[h|p]]');
+  const NX='Next question gives the other kind.';
+  // Constants once, at the top of the tab (Alex, 11 Dec 2026), not in every card.
+  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, mₑ = 9.11 × 10⁻³¹ kg, m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.<br>Type powers of ten as 4.4e-19 or 4.4×10^-19. Give answers to 3 significant figures.</p>');
+  calcAct('calc','Photon energy and photon rate',NX,Object.assign([calcFix(ph_q1,1)],{cycle:[ph_q1,ph_q2]}));
+  calcAct('calc','The photoelectric equation',NX,Object.assign([calcFix(pe_q1,3)],{cycle:[pe_q1,pe_q2]}),null,EM+' = hf − Φ');
+  calcAct('calc','Stopping potential',NX,Object.assign([calcFix(st_q1,5)],{cycle:[st_q1,st_q2]}),null,'eV<sub>s</sub> = '+EM);
+  calcAct('calc','The Compton shift',NX,Object.assign([calcFix(cm_q1,7)],{cycle:[cm_q1,cm_q2]}),null,'Δλ = [[h|mₑc]](1 − cos θ)');
+  calcAct('calc','de Broglie wavelength',NX,Object.assign([calcFix(mw_q1,9)],{cycle:[mw_q1,mw_k]}),null,'λ = [[h|p]]');
+  calcAct('calc','Electrons through a potential difference',NX,Object.assign([calcFix(mw_a,11)],{cycle:[mw_a,mw_b]}),null,'E<sub>k</sub> = eV and λ = [[h|p]]');
   pairActs('calc',0,1);pairActs('calc',0,1);pairActs('calc',0,1);   // each pair leaves the next two cards first
 }
 // Readings: Emax = 0.42 f − 2.1 (f in 10¹⁴ Hz, Emax in eV), rounded to 0.1 eV as a student would record them.
@@ -166,7 +167,7 @@ const EF_PTS=[{x:6,y:0.4},{x:7,y:0.8},{x:8,y:1.3},{x:9,y:1.7},{x:10,y:2.1}];
   ex+='<polyline class="g-dash" points="'+g0.gx(0)+','+g0.gy(-2.1)+' '+g0.gx(5)+','+g0.gy(0)+'"/>';
   EF_PTS.forEach(p=>{const cx=g0.gx(p.x),cy=g0.gy(p.y);ex+='<path d="M'+(cx-5)+','+(cy-5)+' L'+(cx+5)+','+(cy+5)+' M'+(cx+5)+','+(cy-5)+' L'+(cx-5)+','+(cy+5)+'" stroke="var(--ink)" stroke-width="2"/>';});
   const fig=lineGraph(Object.assign({},G,{points:[[5,0],[12,2.94]],extra:ex})).svg;
-  calcAct('calc','Read the E<sub>max</sub>–f graph','A student shines light of five frequencies on a metal and finds E<sub>max</sub> each time from the stopping potential. The line of best fit is drawn through the readings, and extended back (dashed) to the vertical axis. '+CONST,[
+  calcAct('calc','Read the E<sub>max</sub>–f graph','A student shines light of five frequencies on a metal and finds E<sub>max</sub> each time from the stopping potential. The line of best fit is drawn through the readings, and extended back (dashed) to the vertical axis.',[
     {q:'The threshold frequency is',unit:'Hz',answer:5.0e14,working:'the line crosses the f axis at 5.0 × 10¹⁴ Hz<br>f₀ = ?||E<sub>max</sub> = 0 at f = f₀<br>f₀ = 5.00 × 10¹⁴ Hz'},
     {q:'The work function of the metal is',unit:'eV',answer:2.1,working:'the line meets the vertical axis at −2.1 eV<br>Φ = ?||E<sub>max</sub> = hf − Φ<br>at f = 0, E<sub>max</sub> = −Φ<br>−Φ = −2.1 eV<br>Φ = 2.1 eV'},
     {q:'The value of h from the gradient of the line is',unit:'J s',answer:6.72e-34,
