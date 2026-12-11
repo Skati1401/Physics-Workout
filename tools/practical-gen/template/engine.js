@@ -524,9 +524,9 @@ function createCalc(cfg){
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
   if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=row._hb||r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
-    r.hidden=!h.length;const n=ol.children.length;
+    r.hidden=!h.length;if(row._hb)bt.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
   }
   const wrap=mk('div','calc-inputs');host.appendChild(wrap);
@@ -551,13 +551,15 @@ function createCalc(cfg){
     sb.addEventListener('click',()=>{
       const inp=row.querySelector('.calc-num-input'),fb=row.querySelector('.calc-fb');
       const a=qs[i].answer,pi=pw(i);
-      if(needPow(a)){const t=(+a).toPrecision(3).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
+      if(needPow(a)){const t=(+a).toExponential(2).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
       [inp,pi].forEach(e=>{e.disabled=true;e.classList.remove('is-wrong');e.classList.add('is-shown');});
       row.querySelector('.cw').innerHTML=calcWork(qs[i].working);row.querySelector('.calc-working').hidden=false;sb.hidden=true;
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
   const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  // Hint beside Check (Alex, 11 Dec 2026): a one-question card moves its Hint button into the bar, after Check
+  if(qs.length===1){const row=wrap.querySelector('.calc-input-row'),hb=row.querySelector('.calc-hint-btn');row._hb=hb;row.classList.add('hint-in-bar');b.el.insertBefore(hb,b.el.children[1]);hintLabel(row,qs[0]);}
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload

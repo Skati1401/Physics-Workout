@@ -173,13 +173,13 @@ frameAct('experiment','animations/force-and-momentum.html','exp','Force and chan
   ]});
 }
 {
-  const body=act('graphs','Calculate','A force that changes','A racket hits a tennis ball of mass 0.060 kg that is at rest. The graph shows the force on the ball against time. The area under a force–time graph is the impulse.');
+  const body=act('graphs','Calculate','A force that changes','A racket hits a tennis ball of mass 0.060 kg that is at rest. The graph shows the force on the ball against time.');
   const split=mk('div','graph-split');body.appendChild(split);
   split.appendChild(mk('div','graph-box',lineGraph({label:'Force against time: the force rises steadily from zero to 60 newtons at 0.02 seconds, then falls steadily to zero at 0.05 seconds',segments:[{pts:[[0,0],[0.02,60],[0.05,0]]}],
     xMin:0,xMax:0.06,yMin:0,yMax:80,xTicks:[0,0.01,0.02,0.03,0.04,0.05,0.06],yTicks:[0,20,40,60,80],xLabel:'t (s)',yLabel:'F (N)',W:560,H:340}).svg));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'What impulse does the racket give the ball?',unit:'N s',answer:1.5,working:'base = 0.05 s<br>height = 60 N<br>impulse = ?||impulse = area under the graph<br>impulse = [[1|2]] × base × height<br>impulse = [[1|2]] × 0.05 × 60<br>impulse = 1.5 N s'},
+    {q:'What impulse does the racket give the ball?',unit:'N s',answer:1.5,hints:['The impulse is the area under the force–time graph.'],working:'base = 0.05 s<br>height = 60 N<br>impulse = ?||impulse = area under the graph<br>impulse = [[1|2]] × base × height<br>impulse = [[1|2]] × 0.05 × 60<br>impulse = 1.5 N s'},
     {q:'How fast does the ball leave the racket?',unit:'m s⁻¹',answer:25,working:'impulse = 1.5 N s<br>m = 0.060 kg<br>u = 0<br>v = ?||impulse = Δp<br>impulse = mv − mu<br>1.5 = 0.060v − 0.060 × 0<br>v = [[1.5|0.060]]<br>v = 25 m s⁻¹'},
     {q:'What is the mean force on the ball during the hit?',unit:'N',answer:30,working:'impulse = 1.5 N s<br>Δt = 0.05 s<br>F = ?||impulse = FΔt<br>1.5 = F × 0.05<br>F = [[1.5|0.05]]<br>F = 30 N'}
   ]});

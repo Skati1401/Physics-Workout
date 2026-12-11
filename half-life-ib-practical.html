@@ -422,9 +422,9 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input:disabled{border-color:var(--good);background:var(--good-soft);color:var(--good)}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 /* × 10 box (Alex, 11 Dec 2026): an answer that needs a power of ten gets a second box for the power, as written on paper */
-.calc-x10{display:inline-flex;align-items:flex-start;gap:3px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
-.calc-x10>span{padding-top:9px}
-.calc-num-input.calc-pow{width:58px;padding:4px 6px;font-size:13px;margin-top:-6px}
+.calc-x10{display:inline-flex;align-items:center;gap:2px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
+/* power box: small and raised a little, like a superscript, so the row stays level (Alex, 11 Dec 2026) */
+.calc-num-input.calc-pow{width:46px;padding:3px 5px;font-size:12.5px;position:relative;top:-8px}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
 /* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
@@ -433,6 +433,14 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
 .calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
 .calc-hints:empty{display:none}
+/* One-question cards: Hint sits beside Check in the button bar; the hints still open under the question (Alex, 11 Dec 2026) */
+@media (min-width:561px){.calc-input-row.hint-in-bar{grid-template-columns:minmax(0,1fr) auto}}
+.bar>.calc-hint-btn{min-height:0;padding:7px 14px;font-size:13px}
+/* Two Calculate cards side by side end at the same height, buttons at the bottom (Alex, 11 Dec 2026) */
+.act-pair:has(>.act .calc-inputs){align-items:stretch}
+.act-pair>.act:has(.calc-inputs){display:flex;flex-direction:column}
+.act-pair>.act:has(.calc-inputs)>.act-body{flex:1;display:flex;flex-direction:column}
+.act-pair>.act:has(.calc-inputs)>.act-body>.bar{margin-top:auto;padding-top:12px}
 @media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
@@ -1200,9 +1208,9 @@ function createCalc(cfg){
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
   if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=row._hb||r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
-    r.hidden=!h.length;const n=ol.children.length;
+    r.hidden=!h.length;if(row._hb)bt.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
   }
   const wrap=mk('div','calc-inputs');host.appendChild(wrap);
@@ -1227,13 +1235,15 @@ function createCalc(cfg){
     sb.addEventListener('click',()=>{
       const inp=row.querySelector('.calc-num-input'),fb=row.querySelector('.calc-fb');
       const a=qs[i].answer,pi=pw(i);
-      if(needPow(a)){const t=(+a).toPrecision(3).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
+      if(needPow(a)){const t=(+a).toExponential(2).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
       [inp,pi].forEach(e=>{e.disabled=true;e.classList.remove('is-wrong');e.classList.add('is-shown');});
       row.querySelector('.cw').innerHTML=calcWork(qs[i].working);row.querySelector('.calc-working').hidden=false;sb.hidden=true;
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
   const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  // Hint beside Check (Alex, 11 Dec 2026): a one-question card moves its Hint button into the bar, after Check
+  if(qs.length===1){const row=wrap.querySelector('.calc-input-row'),hb=row.querySelector('.calc-hint-btn');row._hb=hb;row.classList.add('hint-in-bar');b.el.insertBefore(hb,b.el.children[1]);hintLabel(row,qs[0]);}
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
@@ -1925,15 +1935,15 @@ const GL={xMin:0,xMax:240,yMin:1,yMax:5,xTicks:[0,40,80,120,160,200,240],yTicks:
 /* ================= 6. CALCULATE ================= */
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Count rate after whole half-lives',intro:'After each half-life the corrected count rate halves. Subtract the background first, and add it back when the question asks what the counter reads.',hints:['Number of half-lives = [[time|half-life]].','Halve the corrected count rate that many times.'],q:{q:'A nuclide has a half-life of 80 s. The corrected count rate from a sample of it is 320 s⁻¹. What is it 240 s later?',unit:'s⁻¹',answer:40,working:'T<sub>½</sub> = 80 s<br>time = 240 s<br>count rate = ?||number of half-lives = [[240|80]]<br>number of half-lives = 3<br>320 → 160 → 80 → 40<br>count rate = 40 s⁻¹',
+  {title:'Count rate after whole half-lives',hints:['Number of half-lives = [[time|half-life]].','Halve the corrected count rate that many times.'],q:{q:'A nuclide has a half-life of 80 s. The corrected count rate from a sample of it is 320 s⁻¹. What is it 240 s later?',unit:'s⁻¹',answer:40,working:'T<sub>½</sub> = 80 s<br>time = 240 s<br>count rate = ?||number of half-lives = [[240|80]]<br>number of half-lives = 3<br>320 → 160 → 80 → 40<br>count rate = 40 s⁻¹',
      make:rnd=>{const T=calcPick(rnd,[20,30,40,60,80]),n=calcPick(rnd,[2,3,4]),C0=calcPick(rnd,[160,240,320,400,480]),ch=[C0];for(let i=0;i<n;i++)ch.push(ch[i]/2);
        return {q:`A nuclide has a half-life of ${T} s. The corrected count rate from a sample of it is ${C0} s⁻¹. What is it ${T*n} s later?`,unit:'s⁻¹',answer:ch[n],
          working:`T<sub>½</sub> = ${T} s<br>time = ${T*n} s<br>count rate = ?||number of half-lives = [[${T*n}|${T}]]<br>number of half-lives = ${n}<br>${ch.join(' → ')}<br>count rate = ${ch[n]} s⁻¹`};}}},
-  {title:'What the counter reads',intro:'After each half-life the corrected count rate halves. Subtract the background first, and add it back when the question asks what the counter reads.',hints:['Take the background off first.','Halve the corrected count rate 3 times.','Add the background back on: that is what the counter reads.'],q:{q:'A counter near a sample reads 250 s⁻¹. The background count rate is 10 s⁻¹. What does the counter read after 3 half-lives?',unit:'s⁻¹',answer:40,working:'reading = 250 s⁻¹<br>background = 10 s⁻¹<br>reading after 3 half-lives = ?||corrected count rate = 250 − 10<br>corrected count rate = 240 s⁻¹<br>240 → 120 → 60 → 30<br>reading = 30 + 10<br>reading = 40 s⁻¹',
+  {title:'What the counter reads',hints:['Take the background off first.','Halve the corrected count rate 3 times.','Add the background back on: that is what the counter reads.'],q:{q:'A counter near a sample reads 250 s⁻¹. The background count rate is 10 s⁻¹. What does the counter read after 3 half-lives?',unit:'s⁻¹',answer:40,working:'reading = 250 s⁻¹<br>background = 10 s⁻¹<br>reading after 3 half-lives = ?||corrected count rate = 250 − 10<br>corrected count rate = 240 s⁻¹<br>240 → 120 → 60 → 30<br>reading = 30 + 10<br>reading = 40 s⁻¹',
      make:rnd=>{const B=calcPick(rnd,[5,10,20]),n=calcPick(rnd,[2,3]),C0=calcPick(rnd,[160,240,320,400,480]),ch=[C0];for(let i=0;i<n;i++)ch.push(ch[i]/2);
        return {q:`A counter near a sample reads ${C0+B} s⁻¹. The background count rate is ${B} s⁻¹. What does the counter read after ${n} half-lives?`,unit:'s⁻¹',answer:ch[n]+B,
          working:`reading = ${C0+B} s⁻¹<br>background = ${B} s⁻¹<br>reading after ${n} half-lives = ?||corrected count rate = ${C0+B} − ${B}<br>corrected count rate = ${C0} s⁻¹<br>${ch.join(' → ')}<br>reading = ${ch[n]} + ${B}<br>reading = ${ch[n]+B} s⁻¹`};}}},
-  {title:'Finding the background',intro:'After each half-life the corrected count rate halves. Subtract the background first, and add it back when the question asks what the counter reads.',hints:['Call the background B. The corrected count rates are (first reading − B) and (second reading − B).','One half-life halves the corrected count rate: (second − B) = [[first − B|2]]. Solve for B.'],q:{q:'A counter near a sample reads 130 s⁻¹. One half-life later it reads 70 s⁻¹. What is the background count rate?',unit:'s⁻¹',answer:10,working:'first reading = 130 s⁻¹<br>reading one half-life later = 70 s⁻¹<br>background count rate = B||The corrected count rate halves in one half-life.<br>70 − B = [[130 − B|2]]<br>140 − 2B = 130 − B<br>140 − 130 = 2B − B<br>B = 10 s⁻¹',
+  {title:'Finding the background',hints:['Call the background B. The corrected count rates are (first reading − B) and (second reading − B).','One half-life halves the corrected count rate: (second − B) = [[first − B|2]]. Solve for B.'],q:{q:'A counter near a sample reads 130 s⁻¹. One half-life later it reads 70 s⁻¹. What is the background count rate?',unit:'s⁻¹',answer:10,working:'first reading = 130 s⁻¹<br>reading one half-life later = 70 s⁻¹<br>background count rate = B||The corrected count rate halves in one half-life.<br>70 − B = [[130 − B|2]]<br>140 − 2B = 130 − B<br>140 − 130 = 2B − B<br>B = 10 s⁻¹',
      make:rnd=>{const B=calcPick(rnd,[5,10,15,20]),C=calcPick(rnd,[80,120,160,200]),r1=C+B,r2=C/2+B;
        return {q:`A counter near a sample reads ${r1} s⁻¹. One half-life later it reads ${r2} s⁻¹. What is the background count rate?`,unit:'s⁻¹',answer:B,
          working:`first reading = ${r1} s⁻¹<br>reading one half-life later = ${r2} s⁻¹<br>background count rate = B||The corrected count rate halves in one half-life.<br>${r2} − B = [[${r1} − B|2]]<br>${2*r2} − 2B = ${r1} − B<br>${2*r2} − ${r1} = 2B − B<br>B = ${B} s⁻¹`};}}},

@@ -422,9 +422,9 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input:disabled{border-color:var(--good);background:var(--good-soft);color:var(--good)}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 /* × 10 box (Alex, 11 Dec 2026): an answer that needs a power of ten gets a second box for the power, as written on paper */
-.calc-x10{display:inline-flex;align-items:flex-start;gap:3px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
-.calc-x10>span{padding-top:9px}
-.calc-num-input.calc-pow{width:58px;padding:4px 6px;font-size:13px;margin-top:-6px}
+.calc-x10{display:inline-flex;align-items:center;gap:2px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
+/* power box: small and raised a little, like a superscript, so the row stays level (Alex, 11 Dec 2026) */
+.calc-num-input.calc-pow{width:46px;padding:3px 5px;font-size:12.5px;position:relative;top:-8px}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
 /* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
@@ -433,6 +433,14 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
 .calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
 .calc-hints:empty{display:none}
+/* One-question cards: Hint sits beside Check in the button bar; the hints still open under the question (Alex, 11 Dec 2026) */
+@media (min-width:561px){.calc-input-row.hint-in-bar{grid-template-columns:minmax(0,1fr) auto}}
+.bar>.calc-hint-btn{min-height:0;padding:7px 14px;font-size:13px}
+/* Two Calculate cards side by side end at the same height, buttons at the bottom (Alex, 11 Dec 2026) */
+.act-pair:has(>.act .calc-inputs){align-items:stretch}
+.act-pair>.act:has(.calc-inputs){display:flex;flex-direction:column}
+.act-pair>.act:has(.calc-inputs)>.act-body{flex:1;display:flex;flex-direction:column}
+.act-pair>.act:has(.calc-inputs)>.act-body>.bar{margin-top:auto;padding-top:12px}
 @media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
@@ -1200,9 +1208,9 @@ function createCalc(cfg){
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
   if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=row._hb||r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
-    r.hidden=!h.length;const n=ol.children.length;
+    r.hidden=!h.length;if(row._hb)bt.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
   }
   const wrap=mk('div','calc-inputs');host.appendChild(wrap);
@@ -1227,13 +1235,15 @@ function createCalc(cfg){
     sb.addEventListener('click',()=>{
       const inp=row.querySelector('.calc-num-input'),fb=row.querySelector('.calc-fb');
       const a=qs[i].answer,pi=pw(i);
-      if(needPow(a)){const t=(+a).toPrecision(3).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
+      if(needPow(a)){const t=(+a).toExponential(2).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
       [inp,pi].forEach(e=>{e.disabled=true;e.classList.remove('is-wrong');e.classList.add('is-shown');});
       row.querySelector('.cw').innerHTML=calcWork(qs[i].working);row.querySelector('.calc-working').hidden=false;sb.hidden=true;
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
   const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  // Hint beside Check (Alex, 11 Dec 2026): a one-question card moves its Hint button into the bar, after Check
+  if(qs.length===1){const row=wrap.querySelector('.calc-input-row'),hb=row.querySelector('.calc-hint-btn');row._hb=hb;row.classList.add('hint-in-bar');b.el.insertBefore(hb,b.el.children[1]);hintLabel(row,qs[0]);}
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
@@ -1903,7 +1913,7 @@ frameAct('do','animations/boyles-law.html','measure','Boyle’s law experiment: 
   blPlotRows();
 }
 {
-  const body=act('do','Calculate','N from your line','A good line of best fit through your points passes through (0.030, 89.1) and (0.080, 240.4). The room, and so the air, is at 20 °C. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e.g. 7.48e20.');
+  const body=act('do','Calculate','N from your line','A good line of best fit through your points passes through (0.030, 89.1) and (0.080, 240.4). The room, and so the air, is at 20 °C. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.');
   createCalc({host:body,questions:[
     {q:'What is the gradient of the line?',unit:'kPa cm³',answer:3026,working:'first point = (0.030, 89.1)<br>second point = (0.080, 240.4)<br>gradient = ?||gradient = [[change in p|change in 1/V]]<br>gradient = [[240.4 − 89.1|0.080 − 0.030]]<br>gradient = [[151.3|0.050]]<br>gradient = 3026 kPa cm³'},
     {q:'Write the gradient, pV, in joules.',unit:'J',answer:3.026,working:'gradient = 3026 kPa cm³<br>1 kPa = 10³ Pa<br>1 cm³ = 10⁻⁶ m³<br>pV = ?||pV = 3026 × 10³ × 10⁻⁶<br>pV = 3.026 J'},
@@ -1973,10 +1983,10 @@ function vGraph(label){
 /* ================= CALCULATE ================= */
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Boyle’s law: the new pressure',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.',hints:['p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>, so p<sub>2</sub> = [[p<sub>1</sub>V<sub>1</sub>|V<sub>2</sub>]].','The units of volume cancel, so p<sub>2</sub> comes out in kPa.'],q:{q:'Air at 120 kPa has a volume of 25.0 cm³. It is squashed to 15.0 cm³. What is its new pressure?',unit:'kPa',answer:200,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>120 × 25.0 = p<sub>2</sub> × 15.0<br>3000 = p<sub>2</sub> × 15.0<br>p<sub>2</sub> = [[3000|15.0]]<br>p<sub>2</sub> = 200 kPa'}},
-  {title:'Boyle’s law: the new volume',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.',hints:['p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>, so V<sub>2</sub> = [[p<sub>1</sub>V<sub>1</sub>|p<sub>2</sub>]].','The units of pressure cancel, so V<sub>2</sub> comes out in cm³.'],q:{q:'Air at 180 kPa has a volume of 20.0 cm³. The pressure is let down to 100 kPa. What is its new volume?',unit:'cm³',answer:36,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>180 × 20.0 = 100 × V<sub>2</sub><br>3600 = 100 × V<sub>2</sub><br>V<sub>2</sub> = [[3600|100]]<br>V<sub>2</sub> = 36.0 cm³'}},
-  {title:'The number of molecules',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.',hints:['Change cm³ to m³: 1 cm³ = 10⁻⁶ m³.','pV = NkT, so N = [[pV|kT]].'],q:{q:'Trapped air at 1.00 × 10⁵ Pa has a volume of 30.0 cm³ at 293 K. How many molecules are there?',unit:'molecules',answer:7.42e20,working:'30.0 cm³ = 3.00 × 10⁻⁵ m³<br>pV = NkT<br>(1.00 × 10⁵) × (3.00 × 10⁻⁵) = N × 1.38 × 10⁻²³ × 293<br>3.00 = N × 4.043 × 10⁻²¹<br>N = [[3.00|4.043 × 10⁻²¹]]<br>N = 7.42 × 10²⁰'}},
-  {title:'The temperature from pV',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Type a power of ten as e, so 7.4 × 10²⁰ is 7.4e20.',hints:['Work out pV, then Nk.','pV = NkT, so T = [[pV|Nk]].'],q:{q:'9.00 × 10²⁰ molecules of a gas are at 1.20 × 10⁵ Pa in a volume of 3.00 × 10⁻⁵ m³. What is their temperature?',unit:'K',answer:290,working:'pV = NkT<br>(1.20 × 10⁵) × (3.00 × 10⁻⁵) = 9.00 × 10²⁰ × 1.38 × 10⁻²³ × T<br>3.60 = 1.242 × 10⁻² × T<br>T = [[3.60|1.242 × 10⁻²]]<br>T = 290 K'}}
+  {title:'Boyle’s law: the new pressure',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>, so p<sub>2</sub> = [[p<sub>1</sub>V<sub>1</sub>|V<sub>2</sub>]].','The units of volume cancel, so p<sub>2</sub> comes out in kPa.'],q:{q:'Air at 120 kPa has a volume of 25.0 cm³. It is squashed to 15.0 cm³. What is its new pressure?',unit:'kPa',answer:200,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>120 × 25.0 = p<sub>2</sub> × 15.0<br>3000 = p<sub>2</sub> × 15.0<br>p<sub>2</sub> = [[3000|15.0]]<br>p<sub>2</sub> = 200 kPa'}},
+  {title:'Boyle’s law: the new volume',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>, so V<sub>2</sub> = [[p<sub>1</sub>V<sub>1</sub>|p<sub>2</sub>]].','The units of pressure cancel, so V<sub>2</sub> comes out in cm³.'],q:{q:'Air at 180 kPa has a volume of 20.0 cm³. The pressure is let down to 100 kPa. What is its new volume?',unit:'cm³',answer:36,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>180 × 20.0 = 100 × V<sub>2</sub><br>3600 = 100 × V<sub>2</sub><br>V<sub>2</sub> = [[3600|100]]<br>V<sub>2</sub> = 36.0 cm³'}},
+  {title:'The number of molecules',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['Change cm³ to m³: 1 cm³ = 10⁻⁶ m³.','pV = NkT, so N = [[pV|kT]].'],q:{q:'Trapped air at 1.00 × 10⁵ Pa has a volume of 30.0 cm³ at 293 K. How many molecules are there?',unit:'molecules',answer:7.42e20,working:'30.0 cm³ = 3.00 × 10⁻⁵ m³<br>pV = NkT<br>(1.00 × 10⁵) × (3.00 × 10⁻⁵) = N × 1.38 × 10⁻²³ × 293<br>3.00 = N × 4.043 × 10⁻²¹<br>N = [[3.00|4.043 × 10⁻²¹]]<br>N = 7.42 × 10²⁰'}},
+  {title:'The temperature from pV',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['Work out pV, then Nk.','pV = NkT, so T = [[pV|Nk]].'],q:{q:'9.00 × 10²⁰ molecules of a gas are at 1.20 × 10⁵ Pa in a volume of 3.00 × 10⁻⁵ m³. What is their temperature?',unit:'K',answer:290,working:'pV = NkT<br>(1.20 × 10⁵) × (3.00 × 10⁻⁵) = 9.00 × 10²⁰ × 1.38 × 10⁻²³ × T<br>3.60 = 1.242 × 10⁻² × T<br>T = [[3.60|1.242 × 10⁻²]]<br>T = 290 K'}}
 ]);
 /* ================= ACCURACY AND SAFETY ================= */
 {

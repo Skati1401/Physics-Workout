@@ -422,9 +422,9 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input:disabled{border-color:var(--good);background:var(--good-soft);color:var(--good)}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 /* × 10 box (Alex, 11 Dec 2026): an answer that needs a power of ten gets a second box for the power, as written on paper */
-.calc-x10{display:inline-flex;align-items:flex-start;gap:3px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
-.calc-x10>span{padding-top:9px}
-.calc-num-input.calc-pow{width:58px;padding:4px 6px;font-size:13px;margin-top:-6px}
+.calc-x10{display:inline-flex;align-items:center;gap:2px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
+/* power box: small and raised a little, like a superscript, so the row stays level (Alex, 11 Dec 2026) */
+.calc-num-input.calc-pow{width:46px;padding:3px 5px;font-size:12.5px;position:relative;top:-8px}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
 /* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
@@ -433,6 +433,14 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
 .calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
 .calc-hints:empty{display:none}
+/* One-question cards: Hint sits beside Check in the button bar; the hints still open under the question (Alex, 11 Dec 2026) */
+@media (min-width:561px){.calc-input-row.hint-in-bar{grid-template-columns:minmax(0,1fr) auto}}
+.bar>.calc-hint-btn{min-height:0;padding:7px 14px;font-size:13px}
+/* Two Calculate cards side by side end at the same height, buttons at the bottom (Alex, 11 Dec 2026) */
+.act-pair:has(>.act .calc-inputs){align-items:stretch}
+.act-pair>.act:has(.calc-inputs){display:flex;flex-direction:column}
+.act-pair>.act:has(.calc-inputs)>.act-body{flex:1;display:flex;flex-direction:column}
+.act-pair>.act:has(.calc-inputs)>.act-body>.bar{margin-top:auto;padding-top:12px}
 @media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
@@ -1200,9 +1208,9 @@ function createCalc(cfg){
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
   if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=row._hb||r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
-    r.hidden=!h.length;const n=ol.children.length;
+    r.hidden=!h.length;if(row._hb)bt.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
   }
   const wrap=mk('div','calc-inputs');host.appendChild(wrap);
@@ -1227,13 +1235,15 @@ function createCalc(cfg){
     sb.addEventListener('click',()=>{
       const inp=row.querySelector('.calc-num-input'),fb=row.querySelector('.calc-fb');
       const a=qs[i].answer,pi=pw(i);
-      if(needPow(a)){const t=(+a).toPrecision(3).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
+      if(needPow(a)){const t=(+a).toExponential(2).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
       [inp,pi].forEach(e=>{e.disabled=true;e.classList.remove('is-wrong');e.classList.add('is-shown');});
       row.querySelector('.cw').innerHTML=calcWork(qs[i].working);row.querySelector('.calc-working').hidden=false;sb.hidden=true;
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
   });
   const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  // Hint beside Check (Alex, 11 Dec 2026): a one-question card moves its Hint button into the bar, after Check
+  if(qs.length===1){const row=wrap.querySelector('.calc-input-row'),hb=row.querySelector('.calc-hint-btn');row._hb=hb;row.classList.add('hint-in-bar');b.el.insertBefore(hb,b.el.children[1]);hintLabel(row,qs[0]);}
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
@@ -1957,24 +1967,24 @@ const GV={xMin:0,xMax:2.5,yMin:0,yMax:100,xTicks:[0,0.5,1,1.5,2,2.5],yTicks:[0,2
 /* ================= 6. CALCULATE ================= */
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Wave speed from the tension',eq:'v = √(T/μ) and v = fλ',intro:'With n loops on a string of length L, each loop is half a wavelength.',q:{q:'A string has a mass per unit length of 2.50 × 10⁻³ kg m⁻¹ and is under a tension of 40.0 N. What is the speed of waves on the string?',unit:'m s⁻¹',answer:126,
+  {title:'Wave speed from the tension',eq:'v = √(T/μ) and v = fλ',q:{q:'A string has a mass per unit length of 2.50 × 10⁻³ kg m⁻¹ and is under a tension of 40.0 N. What is the speed of waves on the string?',unit:'m s⁻¹',answer:126,
      working:'T = 40.0 N<br>μ = 2.50 × 10⁻³ kg m⁻¹<br>v = ?||v = √(T/μ)<br>v² = [[T|μ]]<br>v² = [[40.0|2.50 × 10⁻³]]<br>v² = 16 000<br>v = 126 m s⁻¹',
      hints:['Divide T by μ first, then take the square root.'],
      make:rnd=>{const T=calcPick(rnd,[10,20,30,60,90]),mu=calcPick(rnd,[1.5,2,4,5,6]),v2=T/(mu/1000);
        return {q:`A string has a mass per unit length of ${mu.toFixed(2)} × 10⁻³ kg m⁻¹ and is under a tension of ${T.toFixed(1)} N. What is the speed of waves on the string?`,unit:'m s⁻¹',answer:+Math.sqrt(v2).toPrecision(3),
          hints:['Divide T by μ first, then take the square root.'],
          working:`T = ${T.toFixed(1)} N<br>μ = ${mu.toFixed(2)} × 10⁻³ kg m⁻¹<br>v = ?||v = √(T/μ)<br>v² = [[T|μ]]<br>v² = [[${T.toFixed(1)}|${mu.toFixed(2)} × 10⁻³]]<br>v² = ${g4(v2)}<br>v = ${g3(Math.sqrt(v2))} m s⁻¹`};}}},
-  {title:'Lowest frequency',eq:'v = √(T/μ) and v = fλ',intro:'With n loops on a string of length L, each loop is half a wavelength.',q:{q:'A string 0.650 m long is under a tension of 72.0 N. Its mass per unit length is 1.80 × 10⁻³ kg m⁻¹. What is the lowest frequency that gives a standing wave on it?',unit:'Hz',answer:154,
+  {title:'Lowest frequency',eq:'v = √(T/μ) and v = fλ',q:{q:'A string 0.650 m long is under a tension of 72.0 N. Its mass per unit length is 1.80 × 10⁻³ kg m⁻¹. What is the lowest frequency that gives a standing wave on it?',unit:'Hz',answer:154,
      working:'L = 0.650 m<br>T = 72.0 N<br>μ = 1.80 × 10⁻³ kg m⁻¹<br>f = ?||v² = [[T|μ]]<br>v² = [[72.0|1.80 × 10⁻³]]<br>v = 200.0 m s⁻¹<br>λ = 2L<br>λ = 2 × 0.650<br>λ = 1.300 m<br>v = fλ<br>f = [[v|λ]]<br>f = [[200.0|1.300]]<br>f = 154 Hz',
      hints:['The lowest frequency gives one loop, so the wavelength is twice the length of the string.','Find v from the tension first, then f.'],
      make:rnd=>{const L=calcPick(rnd,[0.45,0.55,0.65,0.75,0.85]),T=calcPick(rnd,[50,60,80,100]),mu=calcPick(rnd,[1.2,2,2.5,4]),v=Math.sqrt(T/(mu/1000)),f=v/(2*L);
        return {q:`A string ${L.toFixed(3)} m long is under a tension of ${T.toFixed(1)} N. Its mass per unit length is ${mu.toFixed(2)} × 10⁻³ kg m⁻¹. What is the lowest frequency that gives a standing wave on it?`,unit:'Hz',answer:+f.toPrecision(3),
          hints:['The lowest frequency gives one loop, so the wavelength is twice the length of the string.','Find v from the tension first, then f.'],
          working:`L = ${L.toFixed(3)} m<br>T = ${T.toFixed(1)} N<br>μ = ${mu.toFixed(2)} × 10⁻³ kg m⁻¹<br>f = ?||v² = [[T|μ]]<br>v² = [[${T.toFixed(1)}|${mu.toFixed(2)} × 10⁻³]]<br>v = ${g4(v)} m s⁻¹<br>λ = 2L<br>λ = 2 × ${L.toFixed(3)}<br>λ = ${g4(2*L)} m<br>v = fλ<br>f = [[v|λ]]<br>f = [[${g4(v)}|${g4(2*L)}]]<br>f = ${g3(f)} Hz`};}}},
-  {title:'Wave speed from the loops',eq:'v = √(T/μ) and v = fλ',intro:'With n loops on a string of length L, each loop is half a wavelength.',q:{q:'A string 1.20 m long vibrates with three loops when the frequency is 60.0 Hz. What is the speed of the waves on the string?',unit:'m s⁻¹',answer:48,
+  {title:'Wave speed from the loops',eq:'v = √(T/μ) and v = fλ',q:{q:'A string 1.20 m long vibrates with three loops when the frequency is 60.0 Hz. What is the speed of the waves on the string?',unit:'m s⁻¹',answer:48,
      working:'L = 1.20 m<br>three loops<br>f = 60.0 Hz<br>v = ?||L = 3 × [[λ|2]]<br>λ = [[2 × 1.20|3]]<br>λ = 0.800 m<br>v = fλ<br>v = 60.0 × 0.800<br>v = 48.0 m s⁻¹',
      hints:['Each loop is half a wavelength, so three loops are one and a half wavelengths.']}},
-  {title:'Mass per unit length',eq:'v = √(T/μ) and v = fλ',intro:'With n loops on a string of length L, each loop is half a wavelength.',q:{q:'A 0.500 kg mass hangs from a string that passes over a pulley. The string vibrates in one loop, 0.800 m long, at 35.0 Hz. What is the mass per unit length of the string, in g m⁻¹?',unit:'g m⁻¹',answer:1.56,
+  {title:'Mass per unit length',eq:'v = √(T/μ) and v = fλ',q:{q:'A 0.500 kg mass hangs from a string that passes over a pulley. The string vibrates in one loop, 0.800 m long, at 35.0 Hz. What is the mass per unit length of the string, in g m⁻¹?',unit:'g m⁻¹',answer:1.56,
      working:'m = 0.500 kg<br>L = 0.800 m<br>f = 35.0 Hz<br>μ = ?||λ = 2L<br>λ = 1.600 m<br>v = fλ<br>v = 35.0 × 1.600<br>v = 56.00 m s⁻¹<br>T = mg<br>T = 0.500 × 9.81<br>T = 4.905 N<br>v² = [[T|μ]]<br>μ = [[T|v²]]<br>μ = [[4.905|56.00²]]<br>μ = 1.564 × 10⁻³ kg m⁻¹<br>μ = 1.56 g m⁻¹',
      hints:['Find the speed first, with λ = 2L for one loop.','The tension is the weight of the hanging mass. Then rearrange v² = T/μ.']}}
 ]);

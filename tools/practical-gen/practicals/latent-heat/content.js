@@ -193,7 +193,7 @@ frameAct('do','animations/latent-heat.html',LH_FRAME(lhPart).slice(5),'Latent he
   lhPlotRows();
 }
 {
-  const body=act('do','Calculate','L<sub>f</sub> from your line','A good line of best fit through your points passes through (10, 3.42) and (70, 23.82), with Δm in g and ΔE in kJ. Type a power of ten as e.g. 3.40e5.');forPart(body,'fus');
+  const body=act('do','Calculate','L<sub>f</sub> from your line','A good line of best fit through your points passes through (10, 3.42) and (70, 23.82), with Δm in g and ΔE in kJ. Where an answer has a × 10 box, type the power of ten in it.');forPart(body,'fus');
   createCalc({host:body,questions:[
     {q:'What is the gradient of the line?',unit:'kJ g⁻¹',answer:0.34,working:'first point = (10, 3.42)<br>second point = (70, 23.82)<br>gradient = ?||gradient = [[change in ΔE|change in Δm]]<br>gradient = [[23.82 − 3.42|70 − 10]]<br>gradient = [[20.40|60]]<br>gradient = 0.340 kJ g⁻¹'},
     {q:'What is the specific latent heat of fusion of ice, in J kg⁻¹?',unit:'J kg⁻¹',answer:3.4e5,working:'gradient = 0.340 kJ g⁻¹<br>1 kJ = 1000 J<br>1 g = 0.001 kg<br>L<sub>f</sub> = ?||L<sub>f</sub> = [[0.340 × 1000|0.001]]<br>L<sub>f</sub> = 340 000 J kg⁻¹<br>L<sub>f</sub> = 3.40 × 10⁵ J kg⁻¹'},
@@ -236,7 +236,7 @@ frameAct('do','animations/latent-heat.html',LH_FRAME(lhPart).slice(5),'Latent he
   lvPlotRows();
 }
 {
-  const body=act('do','Calculate','L<sub>v</sub> from your line','A good line of best fit through your points passes through (2.0, 4.86) and (24.0, 57.44), with Δm in g and ΔE in kJ. Type a power of ten as e.g. 2.39e6.');forPart(body,'vap');
+  const body=act('do','Calculate','L<sub>v</sub> from your line','A good line of best fit through your points passes through (2.0, 4.86) and (24.0, 57.44), with Δm in g and ΔE in kJ. Where an answer has a × 10 box, type the power of ten in it.');forPart(body,'vap');
   createCalc({host:body,questions:[
     {q:'What is the gradient of the line?',unit:'kJ g⁻¹',answer:2.39,working:'first point = (2.0, 4.86)<br>second point = (24.0, 57.44)<br>gradient = ?||gradient = [[change in ΔE|change in Δm]]<br>gradient = [[57.44 − 4.86|24.0 − 2.0]]<br>gradient = [[52.58|22.0]]<br>gradient = 2.39 kJ g⁻¹'},
     {q:'What is the specific latent heat of vaporisation of water, in J kg⁻¹?',unit:'J kg⁻¹',answer:2.39e6,working:'gradient = 2.39 kJ g⁻¹<br>1 kJ = 1000 J<br>1 g = 0.001 kg<br>L<sub>v</sub> = ?||L<sub>v</sub> = [[2.39 × 1000|0.001]]<br>L<sub>v</sub> = 2 390 000 J kg⁻¹<br>L<sub>v</sub> = 2.39 × 10⁶ J kg⁻¹'},

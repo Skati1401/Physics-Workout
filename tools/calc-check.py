@@ -1,5 +1,5 @@
 """Check every Calculate card on workout pages: no page errors; for the fixed set and 15 New problems sets, each
-question's Show answer value is accepted as correct, the working has no NaN/undefined, and its last line contains the
+question's Show answer value (with its × 10 power box) is accepted as correct, the working has no NaN/undefined, and its last line contains the
 answer. Also checks 380px has no sideways scroll with every working open, and flags a Calculate intro that says "Next question gives the
 other kind" (Alex, 11 Dec 2026: hints go behind Hint, see "No hints in the intro" in WORKOUT-RULES.md); --intros prints every
 Calculate intro for a read-through. Usage: calccheck.py [--intros] page.html [page.html ...]
@@ -20,10 +20,12 @@ def run(pg,page):
               [...w.children].forEach(row=>{const inp=row.querySelector('input');inp.value='999999.123';});
               (btn('Check answers')||btn('Check')).click();
               [...w.children].forEach((row,i)=>{const sb=row.querySelector('.calc-show');if(!sb.hidden)sb.click();
-                const ans=row.querySelector('input').value,cw=row.querySelector('.cw'),txt=cw.innerText,lab=row.querySelector('label').innerText;
-                const lines=txt.trim().split(/\\n/);out.push({i,ans,lab,txt,split:!!cw.querySelector('.cw-split'),last:lines.slice(-3).join(' ')});});
+                const pi=row.querySelector('.calc-pow'),pow=pi&&!pi.closest('.calc-x10').hidden?pi.value.replace('\u2212','-'):'';
+                const man=row.querySelector('input').value,ans=pow?man+'×10^'+pow:man,cw=row.querySelector('.cw'),txt=cw.innerText,lab=row.querySelector('label').innerText;
+                const lines=txt.trim().split(/\\n/);out.push({i,ans,man,pow,lab,txt,split:!!cw.querySelector('.cw-split'),last:lines.slice(-3).join(' ')});});
               btn('Clear').click();
-              [...w.children].forEach((row,i)=>{row.querySelector('input').value=out[i].ans.replace('×10^','e');});
+              // × 10 box (11 Dec 2026): the mantissa in the first box, the power in the second, as a student types it
+              [...w.children].forEach((row,i)=>{if(out[i].pow){row.querySelector('input').value=out[i].man;row.querySelector('.calc-pow').value=out[i].pow;}else row.querySelector('input').value=out[i].ans.replace('×10^','e');});
               (btn('Check answers')||btn('Check')).click();
               [...w.children].forEach((row,i)=>{out[i].ok=row.querySelector('input').disabled;});
               btn('Clear').click();

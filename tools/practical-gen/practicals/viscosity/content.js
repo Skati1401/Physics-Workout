@@ -173,7 +173,7 @@ frameAct('do','animations/viscosity.html','measure','Viscosity experiment: read 
   vsPlotRows();
 }
 {
-  const body=act('do','Calculate','η from your line','A good line of best fit through your points passes through (1.00, 1.01) and (11.00, 11.12). The steel has a density of 7800 kg m⁻³ and the glycerol 1260 kg m⁻³; g = 9.81 N kg⁻¹. Type a power of ten as e.g. 1.0e4.');
+  const body=act('do','Calculate','η from your line','A good line of best fit through your points passes through (1.00, 1.01) and (11.00, 11.12). The steel has a density of 7800 kg m⁻³ and the glycerol 1260 kg m⁻³; g = 9.81 N kg⁻¹. Where an answer has a × 10 box, type the power of ten in it.');
   createCalc({host:body,questions:[
     {q:'What is the gradient of the line, in cm s⁻¹ mm⁻²?',unit:'cm s⁻¹ mm⁻²',answer:1.011,working:'first point = (1.00, 1.01)<br>second point = (11.00, 11.12)<br>gradient = ?||gradient = [[change in v|change in r²]]<br>gradient = [[11.12 − 1.01|11.00 − 1.00]]<br>gradient = [[10.11|10.00]]<br>gradient = 1.011 cm s⁻¹ mm⁻²'},
     {q:'What is the gradient in SI units?',unit:'m⁻¹ s⁻¹',answer:1.011e4,working:'gradient = 1.011 cm s⁻¹ mm⁻²<br>1 cm s⁻¹ = 10⁻² m s⁻¹<br>1 mm² = 10⁻⁶ m²<br>gradient = ?||gradient = [[1.011 × 10⁻² m s⁻¹|10⁻⁶ m²]]<br>gradient = 1.011 × 10⁴ m⁻¹ s⁻¹'},
@@ -264,7 +264,7 @@ const vq4=rnd=>{
 };
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Stokes’ law',eq:'F = 6πηrv',intro:'Type a power of ten as e.g. 6.0e-4.',gen:vq1,seed:3},
+  {title:'Stokes’ law',eq:'F = 6πηrv',intro:'Where an answer has a × 10 box, type the power of ten in it.',gen:vq1,seed:3},
   {title:'Upthrust',eq:'upthrust = weight of liquid displaced, with V = [[4|3]]πr³',intro:'g = 9.81 N kg⁻¹.',gen:vq2,seed:2},
   {title:'Terminal velocity',eq:'weight = upthrust + viscous drag at terminal velocity, with F = 6πηrv',intro:'g = 9.81 N kg⁻¹.',gen:vq3,seed:5},
   {title:'Viscosity from a timed fall',eq:'v = [[distance|time]] at terminal velocity, and weight = upthrust + viscous drag',intro:'g = 9.81 N kg⁻¹.',gen:vq4,seed:1}
@@ -300,7 +300,7 @@ calcCards('calculate',[
 
 /* ================= EXAM PRACTICE ================= */
 {
-  const body=act('exam','Exam style','The viscosity of an oil','Rizal drops steel balls of different radius r through an oil. He times each one over 0.150 m between two bands, after it has reached terminal velocity. Steel has a density of 7800 kg m⁻³ and the oil 920 kg m⁻³; g = 9.81 N kg⁻¹. Type a power of ten as e.g. 1.88e4.');
+  const body=act('exam','Exam style','The viscosity of an oil','Rizal drops steel balls of different radius r through an oil. He times each one over 0.150 m between two bands, after it has reached terminal velocity. Steel has a density of 7800 kg m⁻³ and the oil 920 kg m⁻³; g = 9.81 N kg⁻¹. Where an answer has a × 10 box, type the power of ten in it.');
   body.appendChild(resTable(['r (mm)','1.0','1.5','2.0','2.5','3.0'],[['t (s)','8.02','3.57','2.01','1.29','0.89'],['v (m s⁻¹)','0.0187','0.0420','0.0746',null,'0.169'],['r² (× 10⁻⁶ m²)','1.00','2.25','4.00','6.25','9.00']]));
   body.appendChild(mk('p','sub','(a) 1 mark'));
   createCalc({host:body,questions:[

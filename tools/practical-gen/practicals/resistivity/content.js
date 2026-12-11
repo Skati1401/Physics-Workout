@@ -149,7 +149,7 @@ frameAct('do','animations/resistivity.html','measure','Resistivity experiment: r
   rsPlotRows();
 }
 {
-  const body=act('do','Calculate','ρ from your line','A good line of best fit through your points passes through (0.10, 0.68) and (0.90, 5.61). The mean diameter is 0.32 mm. Type a power of ten as e.g. 8.04e-8.');
+  const body=act('do','Calculate','ρ from your line','A good line of best fit through your points passes through (0.10, 0.68) and (0.90, 5.61). The mean diameter is 0.32 mm. Where an answer has a × 10 box, type the power of ten in it.');
   createCalc({host:body,questions:[
     {q:'What is the gradient of the line?',unit:'Ω m⁻¹',answer:6.16,working:'first point = (0.10, 0.68)<br>second point = (0.90, 5.61)<br>gradient = ?||gradient = [[change in R|change in L]]<br>gradient = [[5.61 − 0.68|0.90 − 0.10]]<br>gradient = [[4.93|0.80]]<br>gradient = 6.16 Ω m⁻¹'},
     {q:'What is the cross-sectional area of the wire?',unit:'m²',answer:8.04e-8,working:'d = 0.32 mm<br>d = 0.32 × 10⁻³ m<br>A = ?||A = [[πd²|4]]<br>A = [[π × (0.32 × 10⁻³)²|4]]<br>A = 8.04 × 10⁻⁸ m²'},
@@ -193,12 +193,12 @@ const GR={xMin:0,xMax:1,yMin:0,yMax:12,xTicks:[0,0.2,0.4,0.6,0.8,1],yTicks:[0,2,
   const MET=[['constantan',4.9e-7],['nichrome',1.1e-6],['manganin',4.4e-7],['copper',1.7e-8]];
 // One question per card, with hints (Alex, 10 Dec 2026); New problem gives another version
 calcCards('calculate',[
-  {title:'Length of a wire',eq:'R = [[ρL|A]] and A = [[πd²|4]]',intro:'Type a power of ten as e.g. 4.9e-7.',hints:['Find A first, with d in metres.','Rearrange for L: L = [[RA|ρ]].'],q:{q:'A constantan wire has a diameter of 0.40 mm and a resistance of 3.9 Ω. Its resistivity is 4.9 × 10⁻⁷ Ω m. How long is it?',unit:'m',answer:1.0,working:'d = 0.40 mm = 0.40 × 10⁻³ m<br>R = 3.9 Ω<br>ρ = 4.9 × 10⁻⁷ Ω m<br>L = ?||A = [[πd²|4]]<br>A = [[π × (0.40 × 10⁻³)²|4]]<br>A = 1.257 × 10⁻⁷ m²<br>R = [[ρL|A]]<br>3.9 = [[4.9 × 10⁻⁷ × L|1.257 × 10⁻⁷]]<br>L = [[3.9 × 1.257 × 10⁻⁷|4.9 × 10⁻⁷]]<br>L = 1.0 m',
+  {title:'Length of a wire',eq:'R = [[ρL|A]] and A = [[πd²|4]]',intro:'Where an answer has a × 10 box, type the power of ten in it.',hints:['Find A first, with d in metres.','Rearrange for L: L = [[RA|ρ]].'],q:{q:'A constantan wire has a diameter of 0.40 mm and a resistance of 3.9 Ω. Its resistivity is 4.9 × 10⁻⁷ Ω m. How long is it?',unit:'m',answer:1.0,working:'d = 0.40 mm = 0.40 × 10⁻³ m<br>R = 3.9 Ω<br>ρ = 4.9 × 10⁻⁷ Ω m<br>L = ?||A = [[πd²|4]]<br>A = [[π × (0.40 × 10⁻³)²|4]]<br>A = 1.257 × 10⁻⁷ m²<br>R = [[ρL|A]]<br>3.9 = [[4.9 × 10⁻⁷ × L|1.257 × 10⁻⁷]]<br>L = [[3.9 × 1.257 × 10⁻⁷|4.9 × 10⁻⁷]]<br>L = 1.0 m',
      make:rnd=>{const m=calcPick(rnd,MET.slice(0,3)),d=calcPick(rnd,[0.20,0.25,0.30,0.32,0.40,0.50]),L=calcPick(rnd,[0.50,0.75,1.20,1.50,2.00]),A=Math.PI*Math.pow(d*1e-3,2)/4,R=+(m[1]*L/A).toPrecision(2),Lc=R*A/m[1];
        const ex=(v)=>{const e=Math.floor(Math.log10(v)),mm=v/Math.pow(10,e);return g4(mm)+' × 10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);};
        return {q:`A ${m[0]} wire has a diameter of ${d.toFixed(2)} mm and a resistance of ${R} Ω. Its resistivity is ${ex(m[1])} Ω m. How long is it?`,unit:'m',answer:+Lc.toPrecision(2),
          working:`d = ${d.toFixed(2)} mm = ${d.toFixed(2)} × 10⁻³ m<br>R = ${R} Ω<br>ρ = ${ex(m[1])} Ω m<br>L = ?||A = [[πd²|4]]<br>A = [[π × (${d.toFixed(2)} × 10⁻³)²|4]]<br>A = ${ex(A)} m²<br>R = [[ρL|A]]<br>${R} = [[${ex(m[1])} × L|${ex(A)}]]<br>L = [[${R} × ${ex(A)}|${ex(m[1])}]]<br>L = ${g3(Lc)} m`};}}},
-  {title:'Resistivity of the metal',eq:'R = [[ρL|A]] and A = [[πd²|4]]',intro:'Type a power of ten as e.g. 4.9e-7.',q:{q:'A wire 1.50 m long with a diameter of 0.25 mm has a resistance of 33.6 Ω. What is the resistivity of the metal?',unit:'Ω m',answer:1.1e-6,working:'L = 1.50 m<br>d = 0.25 mm = 0.25 × 10⁻³ m<br>R = 33.6 Ω<br>ρ = ?||A = [[πd²|4]]<br>A = [[π × (0.25 × 10⁻³)²|4]]<br>A = 4.909 × 10⁻⁸ m²<br>R = [[ρL|A]]<br>ρ = [[RA|L]]<br>ρ = [[33.6 × 4.909 × 10⁻⁸|1.50]]<br>ρ = 1.10 × 10⁻⁶ Ω m',
+  {title:'Resistivity of the metal',eq:'R = [[ρL|A]] and A = [[πd²|4]]',intro:'Where an answer has a × 10 box, type the power of ten in it.',q:{q:'A wire 1.50 m long with a diameter of 0.25 mm has a resistance of 33.6 Ω. What is the resistivity of the metal?',unit:'Ω m',answer:1.1e-6,working:'L = 1.50 m<br>d = 0.25 mm = 0.25 × 10⁻³ m<br>R = 33.6 Ω<br>ρ = ?||A = [[πd²|4]]<br>A = [[π × (0.25 × 10⁻³)²|4]]<br>A = 4.909 × 10⁻⁸ m²<br>R = [[ρL|A]]<br>ρ = [[RA|L]]<br>ρ = [[33.6 × 4.909 × 10⁻⁸|1.50]]<br>ρ = 1.10 × 10⁻⁶ Ω m',
      hints:['Change d to metres and work out A = πd²/4 first.','Rearrange R = ρL/A to ρ = RA/L.'],
      make:rnd=>{const m=calcPick(rnd,MET),d=calcPick(rnd,[0.20,0.25,0.30,0.40,0.50]),L=calcPick(rnd,[0.80,1.00,1.20,1.50,2.00]),A=Math.PI*Math.pow(d*1e-3,2)/4,R=+(m[1]*L/A).toPrecision(3),rho=R*A/L;
        const ex=(v)=>{const e=Math.floor(Math.log10(v)),mm=v/Math.pow(10,e);return g3(mm)+' × 10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);};
@@ -235,7 +235,7 @@ calcCards('calculate',[
 
 /* ================= EXAM PRACTICE ================= */
 {
-  const body=act('exam','Exam style','The resistivity of nichrome','Astrid measures the resistance of different lengths of nichrome wire (type a power of ten as e.g. 6.16e-8). She measures the diameter of the wire at three places: 0.27 mm, 0.28 mm and 0.29 mm.');
+  const body=act('exam','Exam style','The resistivity of nichrome','Astrid measures the resistance of different lengths of nichrome wire. She measures the diameter of the wire at three places: 0.27 mm, 0.28 mm and 0.29 mm.');
   body.appendChild(resTable(['L (m)','0.200','0.400','0.600','0.800'],[['V (V)','0.84','1.38','1.71','1.92'],['I (A)','0.240','0.200','0.165','0.140'],['R (Ω)','3.50','6.90',null,'13.71']]));
   body.appendChild(mk('p','sub','(a) 1 mark'));
   createCalc({host:body,questions:[
