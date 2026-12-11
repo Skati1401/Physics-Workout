@@ -472,9 +472,9 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input:disabled{border-color:var(--good);background:var(--good-soft);color:var(--good)}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
 /* × 10 box (Alex, 11 Dec 2026): an answer that needs a power of ten gets a second box for the power, as written on paper */
-.calc-x10{display:inline-flex;align-items:flex-start;gap:3px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
-.calc-x10>span{padding-top:9px}
-.calc-num-input.calc-pow{width:58px;padding:4px 6px;font-size:13px;margin-top:-6px}
+.calc-x10{display:inline-flex;align-items:center;gap:2px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
+/* power box: small and raised a little, like a superscript, so the row stays level (Alex, 11 Dec 2026) */
+.calc-num-input.calc-pow{width:46px;padding:3px 5px;font-size:12.5px;position:relative;top:-8px}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
 /* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
@@ -483,6 +483,14 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-hint-btn{grid-column:3;grid-row:1;min-height:36px;padding:4px 12px;font-size:13px;white-space:nowrap}
 .calc-hints{grid-column:1/-1;margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
 .calc-hints:empty{display:none}
+/* One-question cards: Hint sits beside Check in the button bar; the hints still open under the question (Alex, 11 Dec 2026) */
+@media (min-width:561px){.calc-input-row.hint-in-bar{grid-template-columns:minmax(0,1fr) auto}}
+.bar>.calc-hint-btn{min-height:0;padding:7px 14px;font-size:13px}
+/* Two Calculate cards side by side end at the same height, buttons at the bottom (Alex, 11 Dec 2026) */
+.act-pair:has(>.act .calc-inputs){align-items:stretch}
+.act-pair>.act:has(.calc-inputs){display:flex;flex-direction:column}
+.act-pair>.act:has(.calc-inputs)>.act-body{flex:1;display:flex;flex-direction:column}
+.act-pair>.act:has(.calc-inputs)>.act-body>.bar{margin-top:auto;padding-top:12px}
 @media (max-width:560px){.calc-input-row:has(.calc-hint-row:not([hidden])){grid-template-columns:minmax(0,1fr)}.calc-hint-btn{grid-column:auto;grid-row:auto;justify-self:start}}
 .calc-fb:empty{display:none}
 .calc-fb.good{color:var(--good);font-weight:600} .calc-fb.bad{color:var(--bad)}
@@ -1319,9 +1327,9 @@ function createCalc(cfg){
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
   if(LV)qs.push(Object.assign({},LV[0]));
   function hintLabel(row,q,clear){
-    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=r.querySelector('.calc-hint-btn');
+    const h=H(q),r=row.querySelector('.calc-hint-row'),ol=r.querySelector('.calc-hints'),bt=row._hb||r.querySelector('.calc-hint-btn');
     if(clear)ol.innerHTML='';
-    r.hidden=!h.length;const n=ol.children.length;
+    r.hidden=!h.length;if(row._hb)bt.hidden=!h.length;const n=ol.children.length;
     bt.textContent=n>=h.length?'No more hints':(n?'Next hint':'Hint')+' ('+(n+1)+' of '+h.length+')';bt.disabled=n>=h.length;
   }
   const wrap=mk('div','calc-inputs');host.appendChild(wrap);
@@ -1353,6 +1361,8 @@ function createCalc(cfg){
     });
   });
   const b=bar(host,[{label:qs.length===1?'Check':'Check answers',primary:true,fn:check},{label:'Clear',fn:reset}]);
+  // Hint beside Check (Alex, 11 Dec 2026): a one-question card moves its Hint button into the bar, after Check
+  if(qs.length===1){const row=wrap.querySelector('.calc-input-row'),hb=row.querySelector('.calc-hint-btn');row._hb=hb;row.classList.add('hint-in-bar');b.el.insertBefore(hb,b.el.children[1]);hintLabel(row,qs[0]);}
   // New problems (Alex, 5 Nov 2026): a question with make: rnd=>{q,unit,answer,working} (or cfg.makers, one per question)
   // gets new versions from the "New problems" button. The first
   // set is always the fixed questions; the button makes a new set from a seed saved with the answers, so a reload
@@ -2108,7 +2118,7 @@ const mw_a=rnd=>mw_q2(rnd,true),mw_b=rnd=>mw_q2(rnd,false);
 {
   const NX='';
   // Constants once, at the top of the tab (Alex, 11 Dec 2026), not in every card.
-  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, mₑ = 9.11 × 10⁻³¹ kg, m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.<br>Where an answer has a × 10 box, type the power of ten in it.4×10^-19. Give answers to 3 s.f.</p>');
+  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, mₑ = 9.11 × 10⁻³¹ kg, m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.<br>Where an answer has a × 10 box, type the power of ten in it. Give answers to 3 s.f.</p>');
   calcAct('calc','Photon energy and photon rate',NX,Object.assign([calcFix(ph_q1,1)],{cycle:[ph_q1,ph_q2]}));
   calcAct('calc','The photoelectric equation',NX,Object.assign([calcFix(pe_q1,3)],{cycle:[pe_q1,pe_q2]}),null,EM+' = hf − Φ');
   calcAct('calc','Stopping potential',NX,Object.assign([calcFix(st_q1,5)],{cycle:[st_q1,st_q2]}),null,'eV<sub>s</sub> = '+EM);
