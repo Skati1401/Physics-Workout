@@ -1,6 +1,8 @@
 """Check every Calculate card on workout pages: no page errors; for the fixed set and 15 New problems sets, each
 question's Show answer value is accepted as correct, the working has no NaN/undefined, and its last line contains the
-answer. Also checks 380px has no sideways scroll with every working open. Usage: calccheck.py page.html [page.html ...]
+answer. Also checks 380px has no sideways scroll with every working open, and flags a Calculate intro that says "Next question gives the
+other kind" (Alex, 11 Dec 2026: hints go behind Hint, see "No hints in the intro" in WORKOUT-RULES.md); --intros prints every
+Calculate intro for a read-through. Usage: calccheck.py [--intros] page.html [page.html ...]
 (server on localhost:8765, repo root)."""
 import sys,re
 from playwright.sync_api import sync_playwright
@@ -44,12 +46,17 @@ def run(pg,page):
     return cards,probs
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for page in sys.argv[1:]:
+    SHOW='--intros' in sys.argv
+    for page in [a for a in sys.argv[1:] if a!='--intros']:
         pg=b.new_page(viewport={'width':1366,'height':800});errs=[]
         pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.goto('http://localhost:8765/'+page);pg.wait_for_timeout(800)
         pg.evaluate("try{localStorage.clear()}catch(e){}");pg.reload();pg.wait_for_timeout(800)
+        intros=pg.evaluate("[...document.querySelectorAll('.act')].filter(a=>/^Calculate/.test((a.querySelector('.act-title .kind')||{}).textContent||'')).map(a=>[a.querySelector('.act-title span:last-child').innerText,(a.querySelector('.act-intro')||{}).innerText||''])")
         cards,probs=run(pg,page)
+        for t,i in intros:
+            if re.search(r'other kind',i,re.I): probs.append((t,'intro',0,'','intro says "Next question gives the other kind"'))
+            if SHOW: print('   intro |',t,'|',i)
         pg.set_viewport_size({'width':380,'height':800});pg.wait_for_timeout(300)
         pg.evaluate("document.querySelectorAll('.panel').forEach(p=>p.hidden=false);document.querySelectorAll('.calc-working').forEach(w=>w.hidden=false)")
         sw=pg.evaluate('document.documentElement.scrollWidth')

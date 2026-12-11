@@ -1177,7 +1177,7 @@ function createCalc(cfg){
   // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
   // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it. A hint that is only
   // one of those equations again ("T = 2π/ω." after "Use T = 1/f = 2π/ω.") is then left out.
-  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
+  const H=q=>{const h=(cfg.hints||[]).filter(x=>!(q.hints||[]).includes(x)).concat(q.hints||[]),e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
   // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
   // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
@@ -1704,7 +1704,8 @@ function unitsAct(panel,intro,rows,extras){
   return g;
 }
 // A Calculate card. fig (optional HTML: a graph, table or diagram) sits beside the questions on wide screens.
-function calcAct(panel,title,intro,questions,fig,eq){
+// hints (Alex, 11 Dec 2026): card-level hints, shown only behind the Hint button, after the equation and before the question's own hints.
+function calcAct(panel,title,intro,questions,fig,eq,hints){
   const body=act(panel,'Calculate',title,intro);
   let host=body;
   if(fig){
@@ -1712,7 +1713,7 @@ function calcAct(panel,title,intro,questions,fig,eq){
     split.appendChild(mk('div','graph-fig',fig));
     host=mk('div','');split.appendChild(host);
   }
-  return createCalc({host:host,questions:questions,eq:eq});
+  return createCalc({host:host,questions:questions,eq:eq,hints:hints});
 }
 // Spot the error: several worked examples side by side in one card.
 function spotAct(panel,title,examples){
@@ -1860,7 +1861,7 @@ const SUVAT_MAKERS=[
 ];
 // Two questions (11 Nov 2026): the first rearranges for a or s; the second needs a square root (v or u).
 const suvat_q1=rnd=>calcPick(rnd,SUVAT_MAKERS[0])(rnd),suvat_q2=rnd=>calcPick(rnd,SUVAT_MAKERS[1])(rnd);
-calcAct('suvat','Speed, acceleration and distance','Write down s, u, v and a first, then the equation. Take g = 10 m/s².',[calcFix(suvat_q1,1),calcFix(suvat_q2,2)],null,'v² = u² + 2 × a × s');
+calcAct('suvat','Speed, acceleration and distance','Take g = 10 m/s².',[calcFix(suvat_q1,1),calcFix(suvat_q2,2)],null,'v² = u² + 2 × a × s',['Write down s, u, v and a first, then the equation.']);
 
 /* ================= 2. FALLING ================= */
 exploreFrame('falling','A skydiver falling','Press Jump and watch the forces on Freya, the skydiver, and her velocity–time graph. Open the parachute whenever you like: the opening plays in slow motion. Or pick a point on the journey to freeze it there, then press Play to carry on. Then press Questions: choose the arrow that shows the air resistance at a point on her graph, and press Go.',
@@ -1909,13 +1910,13 @@ createSortGame({host:act('stopping','Sort','What does it change?','Stopping dist
     {id:'s5',cat:'brake',text:'Icy road'},{id:'s6',cat:'brake',text:'Worn tyres'},{id:'s8',cat:'brake',text:'Car carrying a heavy load'},
     {id:'s11',cat:'both',text:'Car travelling at a higher speed'}
   ]});
-calcAct('stopping','Faisal’s stopping distance','Faisal is driving at 24 m/s when he sees a hazard. The graph shows his velocity from that moment. The rectangle (steady speed during the reaction time) is the thinking distance; the triangle (braking) is the braking distance.',[
+calcAct('stopping','Faisal’s stopping distance','Faisal is driving at 24 m/s when he sees a hazard. The graph shows his velocity from that moment.',[
   {q:'Thinking distance =',unit:'m',answer:12,working:'v = 24 m/s (steady)<br>reaction time = 0.5 s (0 to 0.5 s)<br>thinking distance = ?||thinking distance = area of the rectangle<br>thinking distance = 24 × 0.5<br>thinking distance = 12 m'},
   {q:'Braking distance =',unit:'m',answer:36,working:'base = 3.5 − 0.5 = 3 s<br>height = 24 m/s<br>braking distance = ?||braking distance = area of the triangle<br>braking distance = ½ × base × height<br>braking distance = ½ × 3 × 24<br>braking distance = 36 m'},
   {q:'Stopping distance =',unit:'m',answer:48,working:'thinking distance = 12 m<br>braking distance = 36 m<br>stopping distance = ?||stopping distance = thinking distance + braking distance<br>stopping distance = 12 + 36<br>stopping distance = 48 m'}
 
   ],mgraph({xMax:4,yMax:28,xTicks:[0,0.5,1,2,3,3.5,4],yTicks:[0,8,16,24],dividers:[0.5],xLabel:'time (s)',yLabel:'velocity (m/s)',
-  label:'Velocity–time graph: 24 m/s from 0 to 0.5 s, then a straight line down to 0 at 3.5 s',pts:[[0,24],[0.5,24],[3.5,0],[4,0]]}).svg);
+  label:'Velocity–time graph: 24 m/s from 0 to 0.5 s, then a straight line down to 0 at 3.5 s',pts:[[0,24],[0.5,24],[3.5,0],[4,0]]}).svg,null,['The rectangle (steady speed during the reaction time) is the thinking distance; the triangle (braking) is the braking distance.']);
 
 /* ================= 4. HOOKE'S LAW ================= */
 labelGraphAct('hooke','The spring’s graph','This is a force–extension graph for a helical spring. Drag each description onto its point on the line. Not every card is used.',

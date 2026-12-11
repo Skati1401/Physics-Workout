@@ -1159,7 +1159,7 @@ function createCalc(cfg){
   // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
   // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it. A hint that is only
   // one of those equations again ("T = 2π/ω." after "Use T = 1/f = 2π/ω.") is then left out.
-  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
+  const H=q=>{const h=(cfg.hints||[]).filter(x=>!(q.hints||[]).includes(x)).concat(q.hints||[]),e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
   // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
   // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
@@ -1686,7 +1686,8 @@ function unitsAct(panel,intro,rows,extras){
   return g;
 }
 // A Calculate card. fig (optional HTML: a graph, table or diagram) sits beside the questions on wide screens.
-function calcAct(panel,title,intro,questions,fig,eq){
+// hints (Alex, 11 Dec 2026): card-level hints, shown only behind the Hint button, after the equation and before the question's own hints.
+function calcAct(panel,title,intro,questions,fig,eq,hints){
   const body=act(panel,'Calculate',title,intro);
   let host=body;
   if(fig){
@@ -1694,7 +1695,7 @@ function calcAct(panel,title,intro,questions,fig,eq){
     split.appendChild(mk('div','graph-fig',fig));
     host=mk('div','');split.appendChild(host);
   }
-  return createCalc({host:host,questions:questions,eq:eq});
+  return createCalc({host:host,questions:questions,eq:eq,hints:hints});
 }
 // Spot the error: several worked examples side by side in one card.
 function spotAct(panel,title,examples){
@@ -1812,12 +1813,12 @@ labelGraphAct('stgraph','Label the line','Drag each description onto its point o
   {id:'C',x:9.5,text:'Stationary'},
   {id:'D',x:13,text:'Moving backwards at a steady speed'}
 ],['Moving forwards at a steady speed','Moving forwards and slowing down','Moving backwards and speeding up','Moving backwards and slowing down']);
-calcAct('stgraph','Work out the numbers','Use the graph above. Read the two points you need off the graph.',[
+calcAct('stgraph','Work out the numbers','Use the graph above.',[
   {q:'Speed during section B =',unit:'m/s',answer:4,working:'distance = 16 − 0 = 16 m<br>time = 8 − 4 = 4 s<br>speed = ?||speed = [[distance|time]]<br>speed = [[16|4]]<br>speed = 4 m/s'},
   {q:'Distance travelled during section C =',unit:'m',answer:0,working:'Section C: the displacement stays at 0 m<br>distance travelled = 0 m'},
   {q:'Distance travelled during section D (just the size, not the direction) =',unit:'m',answer:16,working:'displacement at 11 s = 0 m<br>displacement at 15 s = −16 m<br>distance travelled = ?||distance travelled = 0 − (−16)<br>distance travelled = 16 m'}
 
-  ]);
+  ],null,null,['Read the two points you need off the graph.']);
 
 /* ================= 3. VELOCITY–TIME GRAPHS ================= */
 const VT={xMax:15,yMin:-20,yMax:20,xTicks:[0,4,8,11,15],yTicks:[-20,-10,0,10,20],xLabel:'time (s)',yLabel:'velocity (m/s)',
@@ -1829,12 +1830,12 @@ labelGraphAct('vtgraph','Label the line','Drag each description onto its point o
   {id:'C',x:9.5,text:'Moving forwards at a steady speed'},
   {id:'D',x:13,text:'Slowing down, stopping, then speeding up backwards'}
 ],['Speeding up steadily','Stationary','Speeding up, but accelerating less and less','Moving backwards at a steady speed']);
-calcAct('vtgraph','Work out the numbers','Use the graph above. Acceleration is the gradient; distance is the area under the line.',[
+calcAct('vtgraph','Work out the numbers','Use the graph above.',[
   {q:'Acceleration during section B =',unit:'m/s²',answer:-2.5,working:'u = 20 m/s (at 4 s)<br>v = 10 m/s (at 8 s)<br>t = 8 − 4 = 4 s<br>a = ?||a = [[v − u|t]]<br>a = [[10 − 20|4]]<br>a = [[−10|4]]<br>a = −2.5 m/s²'},
   {q:'Distance travelled during section B =',unit:'m',answer:60,working:'velocity at 4 s = 20 m/s<br>velocity at 8 s = 10 m/s<br>time = 8 − 4 = 4 s<br>distance = ?||distance = area of the trapezium<br>distance = ½ × (20 + 10) × 4<br>distance = ½ × 30 × 4<br>distance = 60 m'},
   {q:'Distance travelled during section D =',unit:'m',answer:20,working:'forwards: 11 s to 13 s, up to 10 m/s<br>backwards: 13 s to 15 s, down to −10 m/s<br>distance travelled = ?||forwards = ½ × 2 × 10<br>forwards = 10 m<br>backwards = ½ × 2 × 10<br>backwards = 10 m<br>distance travelled = 10 + 10<br>distance travelled = 20 m'}
 
-  ]);
+  ],null,null,['Acceleration is the gradient; distance is the area under the line.']);
 
 /* ================= 4. SPEED AND ACCELERATION ================= */
 // numbers for the working: no float noise, real minus sign, a space in numbers of 10 000 and over

@@ -1263,7 +1263,7 @@ function createCalc(cfg){
   // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
   // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it. A hint that is only
   // one of those equations again ("T = 2π/ω." after "Use T = 1/f = 2π/ω.") is then left out.
-  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
+  const H=q=>{const h=(cfg.hints||[]).filter(x=>!(q.hints||[]).includes(x)).concat(q.hints||[]),e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
   // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
   // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
@@ -1790,7 +1790,8 @@ function unitsAct(panel,intro,rows,extras){
   return g;
 }
 // A Calculate card. fig (optional HTML: a graph, table or diagram) sits beside the questions on wide screens.
-function calcAct(panel,title,intro,questions,fig,eq){
+// hints (Alex, 11 Dec 2026): card-level hints, shown only behind the Hint button, after the equation and before the question's own hints.
+function calcAct(panel,title,intro,questions,fig,eq,hints){
   const body=act(panel,'Calculate',title,intro);
   let host=body;
   if(fig){
@@ -1798,7 +1799,7 @@ function calcAct(panel,title,intro,questions,fig,eq){
     split.appendChild(mk('div','graph-fig',fig));
     host=mk('div','');split.appendChild(host);
   }
-  return createCalc({host:host,questions:questions,eq:eq});
+  return createCalc({host:host,questions:questions,eq:eq,hints:hints});
 }
 // Spot the error: several worked examples side by side in one card.
 function spotAct(panel,title,examples){
@@ -2262,7 +2263,7 @@ const RD_PRISM=[
 
 /* ================= 2. REFLECTION ================= */
 rayDrawAct('reflection','Reflected rays','Six diagrams like the ones in the exam. Drag in the picture to turn your ray (or the normal) about P, or use the arrow keys (Shift for 5°), then press Check.',RD_REFLECT);
-calcAct('reflection','The law of reflection','The angle of incidence equals the angle of reflection. Both are measured from the normal.',[
+calcAct('reflection','The law of reflection','',[
   {q:'A ray hits a mirror at 25° to the mirror’s surface. The angle of reflection is',unit:'°',answer:65,working:'angle to the mirror = 25°<br>r = ?||i = 90° − 25°<br>i = 65°<br>r = i<br>r = 65°',
    make:rnd=>{const a=calcPick(rnd,[10,15,20,25,30,35,40,50,55,60,70]),i=90-a,
        who=calcPick(rnd,['A ray hits a mirror','A ray of light from a torch hits a plane mirror','Tanvi shines a laser at a mirror, and the ray hits it','A ray from a ray box hits a mirror']);
@@ -2272,7 +2273,7 @@ calcAct('reflection','The law of reflection','The angle of incidence equals the 
        who=calcPick(rnd,['The angle between an incident ray and its reflected ray is','Light reflects off a mirror. The angle between the incident ray and the reflected ray is','Pablo measures the angle between the incident ray and the reflected ray at a mirror. It is']);
      return {q:who+' '+t+'°. The angle of incidence is',unit:'°',answer:i,working:'i + r = '+t+'°<br>i = ?||r = i<br>i + i = '+t+'°<br>2 × i = '+t+'°<br>i = [['+t+'°|2]]<br>i = '+i+'°'};}}
 
-  ]);
+  ],null,null,['The angle of incidence equals the angle of reflection. Both are measured from the normal.']);
 
 /* ================= 3. REFRACTION ================= */
 // New problems helpers for this tab: rf_sin gives sin of an angle in degrees to 4 d.p.; rf_asin gives the angle to 1 d.p.;
@@ -2303,7 +2304,7 @@ const rf_q2=rnd=>{const m=calcPick(rnd,rf_M),who=calcPick(rnd,['Anjali','Lars','
   return {q:'In '+who+'’s experiment, the ray in the air makes '+(90-i)+'° with the surface of a block, and the ray inside the block makes '+(90-r)+'° with the surface. The refractive index of the block is',unit:'',answer:nn,
     hints:['Turn both angles into angles from the normal: subtract each from 90°.','Then n = [[sin i|sin r]].'],
     working:'angle to the surface in air = '+(90-i)+'°<br>angle to the surface in the block = '+(90-r)+'°<br>n = ?||i = 90° − '+(90-i)+'° = '+i+'°<br>r = 90° − '+(90-r)+'° = '+r+'°<br>n = [[sin i|sin r]]<br>n = [[sin '+i+'°|sin '+r+'°]]<br>n = [['+rf_f4(si)+'|'+rf_f4(sr)+']]<br>n = '+nn};};
-calcAct('refraction','Refractive index','Both angles are measured from the normal. Give angles in degrees.',[calcFix(rf_q1,1),calcFix(rf_q2,2)],null,'n = [[sin i|sin r]]');
+calcAct('refraction','Refractive index','Give angles in degrees.',[calcFix(rf_q1,1),calcFix(rf_q2,2)],null,'n = [[sin i|sin r]]',['Both angles are measured from the normal.']);
 
 /* ================= 4. TOTAL INTERNAL REFLECTION ================= */
 rayDrawAct('tir','Total internal reflection','Five diagrams like the ones in the exam. Is the angle of incidence bigger than, smaller than or equal to the critical angle? Turn your ray, then press Check.',RD_TIR);

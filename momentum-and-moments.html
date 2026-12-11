@@ -1272,7 +1272,7 @@ function createCalc(cfg){
   // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
   // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it. A hint that is only
   // one of those equations again ("T = 2π/ω." after "Use T = 1/f = 2π/ω.") is then left out.
-  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
+  const H=q=>{const h=(cfg.hints||[]).filter(x=>!(q.hints||[]).includes(x)).concat(q.hints||[]),e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
   // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
   // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
@@ -1799,7 +1799,8 @@ function unitsAct(panel,intro,rows,extras){
   return g;
 }
 // A Calculate card. fig (optional HTML: a graph, table or diagram) sits beside the questions on wide screens.
-function calcAct(panel,title,intro,questions,fig,eq){
+// hints (Alex, 11 Dec 2026): card-level hints, shown only behind the Hint button, after the equation and before the question's own hints.
+function calcAct(panel,title,intro,questions,fig,eq,hints){
   const body=act(panel,'Calculate',title,intro);
   let host=body;
   if(fig){
@@ -1807,7 +1808,7 @@ function calcAct(panel,title,intro,questions,fig,eq){
     split.appendChild(mk('div','graph-fig',fig));
     host=mk('div','');split.appendChild(host);
   }
-  return createCalc({host:host,questions:questions,eq:eq});
+  return createCalc({host:host,questions:questions,eq:eq,hints:hints});
 }
 // Spot the error: several worked examples side by side in one card.
 function spotAct(panel,title,examples){
@@ -1979,7 +1980,7 @@ const mom_q2=rnd=>{const n=calcNum,cf=k=>k===1?'':n(k);return calcPick(rnd,[
        hints:['Moving left means a negative velocity: u₂ = −'+n(u2)+' m/s.','Use m₁u₁ + m₂u₂ = (m₁ + m₂)v and rearrange for v.'],
        working:'m₁ = '+n(m1)+' kg<br>u₁ = '+n(u1)+' m/s<br>m₂ = '+n(m2)+' kg<br>u₂ = −'+n(u2)+' m/s (moving left)<br>v = ?||m₁u₁ + m₂u₂ = (m₁ + m₂)v<br>'+n(m1)+' × '+n(u1)+' + '+n(m2)+' × (−'+n(u2)+') = ('+n(m1)+' + '+n(m2)+')v<br>'+n(p1)+' − '+n(p2)+' = '+cf(M)+'v<br>'+n(P)+' = '+cf(M)+'v<br>'+(M===1?'':'v = [['+n(P)+'|'+n(M)+']]<br>')+'v = '+n(v)+' m/s ('+(v>0?'to the right':'to the left')+')'};}
 ])();};
-calcAct('momentum','Momentum','Momentum is in kg m/s. Check the units before you substitute.',[calcFix(mom_q1,4),calcFix(mom_q2,1)],null,'p = m × v. If no external forces act, total momentum before = total momentum after');
+calcAct('momentum','Momentum','',[calcFix(mom_q1,4),calcFix(mom_q2,1)],null,'p = m × v. If no external forces act, total momentum before = total momentum after',['Momentum is in kg m/s. Check the units before you substitute.']);
 
 /* ================= 3. SAFETY ================= */
 // Fixed explanation (Alex, 12 Nov 2026): crumple zones, airbags and padding, in mark-scheme order (replaced the Airbags Predict)
@@ -2015,7 +2016,7 @@ const safety_q2=rnd=>{const n=calcNum,c=calcPick(rnd,[
   return {q:'A '+n(m)+' kg '+c.what+' '+c.hit+' at '+n(u)+' m/s and bounces back at '+n(v)+' m/s in the opposite direction. The contact time is '+ms+' ms. The size of the average force on the ball is',unit:'N',answer:F,
     hints:['Take the rebound direction as positive, so u = −'+n(u)+' m/s.','Change '+ms+' ms into seconds: divide by 1000.','F = [[mv − mu|t]]: work out mv − mu first.'],
     working:'m = '+n(m)+' kg<br>u = −'+n(u)+' m/s ('+c.into+')<br>v = '+n(v)+' m/s (the rebound direction is positive)<br>t = '+ms+' ms = '+n(t)+' s<br>F = ?||F = [[mv − mu|t]]<br>F = [['+n(m)+' × '+n(v)+' − '+n(m)+' × (−'+n(u)+')|'+n(t)+']]<br>F = [['+n(a)+' + '+n(b)+'|'+n(t)+']]<br>F = [['+n(dp)+'|'+n(t)+']]<br>F = '+n(F)+' N'};};
-calcAct('safety','Calculate the force','Work out the change in momentum first, and watch the signs if something bounces back.',[calcFix(safety_q1,2),calcFix(safety_q2,3)],null,'F = [[mv − mu|t]]');
+calcAct('safety','Calculate the force','',[calcFix(safety_q1,2),calcFix(safety_q2,3)],null,'F = [[mv − mu|t]]',['Work out the change in momentum first, and watch the signs if something bounces back.']);
 
 /* ================= 4. THIRD LAW ================= */
 clozeAct('third','The law','Complete Newton’s third law. Some words are not needed.',[
@@ -2161,7 +2162,7 @@ const plank_q2=rnd=>{const n=calcNum,P=calcPick(rnd,plank_P),L=calcPick(rnd,[2,4
   return {q:plank_fig(L,x,W,Wp)+'A uniform plank '+n(L)+' m long weighs '+Wp+' N and rests on supports A and B at its ends. '+P[0]+', who weighs '+W+' N, stands '+n(x)+' m from A. The upward force at '+(askA?'A':'B')+' is',unit:'N',answer:askA?FA:FB,
     hints:['The plank’s weight acts at its centre, '+n(L/2)+' m from A.','Take moments about A: both weights have clockwise moments, F<sub>B</sub> has an anticlockwise moment.'].concat(askA?['Then total upward force = total downward force gives F<sub>A</sub>.']:[]),
     working:giv+'||'+steps+(askA?'<br>F<sub>A</sub> + '+n(FB)+' = '+W+' + '+Wp+'<br>F<sub>A</sub> = '+n(W+Wp)+' − '+n(FB)+'<br>F<sub>A</sub> = '+n(FA)+' N':'')};};
-calcAct('beams','Planks on two supports','Take moments about one support: the force there has no moment about it.',[calcFix(plank_q1,1),calcFix(plank_q2,2)]);
+calcAct('beams','Planks on two supports','',[calcFix(plank_q1,1),calcFix(plank_q2,2)],null,null,['Take moments about one support: the force there has no moment about it.']);
 
 /* ================= tabs, startup ================= */
 // Two Predict activities in a row sit side by side (they stack again on narrow screens).

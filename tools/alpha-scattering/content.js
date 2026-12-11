@@ -60,7 +60,25 @@ function N(A,Z,X){return '<span class="nuc" aria-label="'+X+', mass number '+A+'
 const rowQ=o=>{const n=o.cols.length,row=c=>'<span class="row-opt" style="--nc:'+n+'">'+c.map(x=>'<span>'+x+'</span>').join('')+'</span>';
   return {title:o.title,ctx:o.ctx,q:o.q,pre:(o.pre||'')+'<div class="row-head" style="--nc:'+n+'" aria-hidden="true">'+o.cols.map(x=>'<span>'+x+'</span>').join('')+'</div>',
     options:o.rows.map(r=>({text:row(r.c),correct:r.ok,why:r.why})),explain:o.explain};};
-const sketchQs=panel=>$$('#panel-'+panel+' .qc-item').forEach(b=>{if(b.querySelector('.pred-opt svg'))b.classList.add('qc-sketch');});
+// Pick the Graph sketches are drawn 150 wide; skTall() stretches each one taller (SK_TALL times) without stretching its text or lines
+const SK_TALL=1.7;
+function skTall(svg){
+  if(svg.dataset.tall)return;const vb=(svg.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);if(vb.length<4||vb[3]<80)return;
+  const k=SK_TALL,Y=v=>+(v*k).toFixed(1);svg.dataset.tall='1';svg.classList.add('sk-tall');
+  svg.setAttribute('viewBox',vb[0]+','+vb[1]+','+vb[2]+','+Y(vb[3]));
+  const ys={M:[1],L:[1],T:[1],V:[0],H:[],C:[1,3,5],S:[1,3],Q:[1,3],A:[1,6],Z:[]};
+  svg.querySelectorAll('path').forEach(p=>{let cmd='',i=0;
+    p.setAttribute('d',(p.getAttribute('d')||'').replace(/[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g,t=>{
+      if(/[A-Za-z]/.test(t)){cmd=t.toUpperCase();i=0;return t;}
+      const ix=ys[cmd]||[],n=({M:2,L:2,T:2,V:1,H:1,C:6,S:4,Q:4,A:7})[cmd]||2,j=i%n;i++;return ix.includes(j)?String(Y(+t)):t;}));});
+  svg.querySelectorAll('line').forEach(l=>['y1','y2'].forEach(a=>{if(l.hasAttribute(a))l.setAttribute(a,Y(+l.getAttribute(a)));}));
+  svg.querySelectorAll('circle,ellipse').forEach(c=>{if(c.hasAttribute('cy'))c.setAttribute('cy',Y(+c.getAttribute('cy')));if(c.hasAttribute('ry'))c.setAttribute('ry',Y(+c.getAttribute('ry')));});
+  svg.querySelectorAll('rect').forEach(r=>['y','height'].forEach(a=>{if(r.hasAttribute(a))r.setAttribute(a,Y(+r.getAttribute(a)));}));
+  svg.querySelectorAll('text').forEach(t=>{if(t.hasAttribute('y'))t.setAttribute('y',((+t.getAttribute('y')-8)*k+8).toFixed(1));});
+}
+const sketchQs=panel=>{const host=document.getElementById('panel-'+panel);if(!host)return;
+  const run=()=>$$('.qc-item',host).forEach(b=>{if(b.querySelector('.pred-opt svg')){b.classList.add('qc-sketch');$$('.pred-opt svg.sk',b).forEach(skTall);}});
+  run();new MutationObserver(run).observe(host,{childList:true,subtree:true});};
 
 // kinetic energy in MeV → J, two lines
 const ekLines=E=>{const j=R4(E*1e6*EC);return {j:j,lines:[EK+' = '+mev(E)+' × 10⁶ × '+ES,EK+' = '+s4(j)+' J']};};
@@ -203,14 +221,15 @@ const nr_q2=rnd=>{
     hints:['Deviations start when the distance of closest approach head-on is about the radius of the nucleus, as the strong force then acts.',KH],
     working:wk([EK+' = '+E+' MeV','Z = '+n[1],'R = ?'],j.lines.concat(c.lines))};};
 {
-  const NP=' Where an answer has a × 10 box, type the power of ten in it. Give answers to 3 significant figures. Next question gives the other kind.';
+  const NP='';
+  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> '+(IB?'h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, k = 8.99 × 10⁹ N m² C⁻², R₀ = 1.20 × 10⁻¹⁵ m. 1 fm = 10⁻¹⁵ m.':'k = 8.99 × 10⁹ N m² C⁻², ε₀ = 8.85 × 10⁻¹² F m⁻¹, e = 1.60 × 10⁻¹⁹ C.')+'<br>Where an answer has a × 10 box, type the power of ten in it.4×10^-14. Give answers to 3 s.f.</p>');
   if(IB){
-    calcAct('calc','Photons from energy levels','h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C. The photon energy equals the difference in energy between the levels.'+NP,Object.assign([calcFix(pl_a,41)],{cycle:[pl_a,pl_b]}));
-    calcAct('calc',HLB+' The Bohr model of hydrogen','HL only.'+NP,Object.assign([calcFix(bo_a,43)],{cycle:[bo_a,bo_b]}),null,'E = −[[13.6|n²]] eV and mvr = [[nh|2π]]');
+    calcAct('calc','Photons from energy levels','',Object.assign([calcFix(pl_a,41)],{cycle:[pl_a,pl_b]}),null,null,['The photon energy equals the difference in energy between the levels.']);
+    calcAct('calc',HLB+' The Bohr model of hydrogen','HL only.',Object.assign([calcFix(bo_a,43)],{cycle:[bo_a,bo_b]}),null,'E = −[[13.6|n²]] eV and mvr = [[nh|2π]]');
   }
-  calcAct('calc',HLT+'Distance of closest approach',(IB?'HL only. ':'')+'k = 8.99 × 10⁹ N m² C⁻², '+(IB?'':'ε₀ = 8.85 × 10⁻¹² F m⁻¹, ')+'e = 1.60 × 10⁻¹⁹ C.'+NP,Object.assign([calcFix(ca_q1,21)],{cycle:[ca_q1,ca_q2]}));
+  calcAct('calc',HLT+'Distance of closest approach',(IB?'HL only.':''),Object.assign([calcFix(ca_q1,21)],{cycle:[ca_q1,ca_q2]}));
   if(IB){
-    calcAct('calc',HLB+' Nuclear radius and density','HL only. R₀ = 1.20 × 10⁻¹⁵ m, k = 8.99 × 10⁹ N m² C⁻², e = 1.60 × 10⁻¹⁹ C. 1 fm = 10⁻¹⁵ m.'+NP,Object.assign([calcFix(nr_q1,31)],{cycle:[nr_q1,nr_q2]}));
+    calcAct('calc',HLB+' Nuclear radius and density','HL only.',Object.assign([calcFix(nr_q1,31)],{cycle:[nr_q1,nr_q2]}));
     pairActs('calc',0,1);   // the two energy-level cards
     pairActs('calc',0,1);   // closest approach and nuclear size (the first two cards are now one pair, so these are 0 and 1)
   }

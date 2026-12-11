@@ -146,9 +146,9 @@ const mw_k=rnd=>{const P=calcPick(rnd,MP),E=calcPick(rnd,P[4]),Es=String(E),J=mw
     working:'E<sub>k</sub> = '+Es+' eV<br>m = '+P[3]+' kg<br>λ = ?||E<sub>k</sub> = '+Es+' × 1.60 × 10⁻¹⁹<br>E<sub>k</sub> = '+mw_s(J,4)+' J<br>E<sub>k</sub> = [[p²|2m]]<br>p² = 2 × '+P[3]+' × '+mw_s(J,4)+'<br>p² = '+mw_s(p2,4)+'<br>p = √('+mw_s(p2,4)+')<br>p = '+mw_s(p,4)+' kg m s⁻¹<br>λ = [[h|p]]<br>λ = [[6.63 × 10⁻³⁴|'+mw_s(p,4)+']]<br>λ = '+mw_s(l)+' m'};};
 const mw_a=rnd=>mw_q2(rnd,true),mw_b=rnd=>mw_q2(rnd,false);
 {
-  const NX='Next question gives the other kind.';
+  const NX='';
   // Constants once, at the top of the tab (Alex, 11 Dec 2026), not in every card.
-  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, mₑ = 9.11 × 10⁻³¹ kg, m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.<br>Where an answer has a × 10 box, type the power of ten in it. Give answers to 3 significant figures.</p>');
+  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, mₑ = 9.11 × 10⁻³¹ kg, m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.<br>Where an answer has a × 10 box, type the power of ten in it.4×10^-19. Give answers to 3 s.f.</p>');
   calcAct('calc','Photon energy and photon rate',NX,Object.assign([calcFix(ph_q1,1)],{cycle:[ph_q1,ph_q2]}));
   calcAct('calc','The photoelectric equation',NX,Object.assign([calcFix(pe_q1,3)],{cycle:[pe_q1,pe_q2]}),null,EM+' = hf − Φ');
   calcAct('calc','Stopping potential',NX,Object.assign([calcFix(st_q1,5)],{cycle:[st_q1,st_q2]}),null,'eV<sub>s</sub> = '+EM);

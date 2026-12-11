@@ -90,7 +90,7 @@ function eqGen(rnd){
     {k:'x',name:'Identify particle X',xk:x[2],L:[pt(x[0][0],false,''),{A:x[0][1],Z:x[0][2],X:x[0][3]}],R:[{A:x[1][0],Z:x[1][1],X:x[1][2]},{A:PT[x[2]][0],Z:PT[x[2]][1],X:'X',ask:true,role:'particle X'}]}
   ];
 }
-function eqFillAct(panel,title,intro){
+function eqFillAct(panel,title,intro,hints){
   const host=act(panel,'Complete the equations',title,intro);
   const wrap=mk('div','eqf-grid');host.appendChild(wrap);
   let seed=0,eqs=eqGen(calcRnd(1)),boxes=[];
@@ -125,6 +125,8 @@ function eqFillAct(panel,title,intro){
   const badMsg={a:'Not quite. An alpha particle is a helium nucleus: mass number 4, atomic number 2.',bm:'Not quite. A β⁻ particle is an electron: atomic number −1. The antineutrino has 0 and 0.',bp:'Not quite. A β⁺ particle is a positron: atomic number +1, so the new nucleus has one proton fewer. The neutrino has 0 and 0.',x:'Not quite. Add up the top numbers on each side, then the bottom numbers: X makes up the difference.'};
   const b=bar(host,[{label:'Check answers',primary:true,fn:check},{label:'Clear',fn:clear}]);
   const nb=mk('button','btn','New problems');nb.type='button';b.el.insertBefore(nb,b.msg);
+  // Hint behind a button (Alex, 11 Dec 2026), not in the intro
+  if(hints){const hb=mk('button','btn','Hint');hb.type='button';b.el.insertBefore(hb,b.msg);hb.addEventListener('click',()=>b.say(hints.join(' '),''));}
   nb.addEventListener('click',()=>{seed=1+Math.floor(Math.random()*2147483646);eqs=eqGen(calcRnd(seed));draw();b.say('New problems: same skills, new nuclei.','');saveSoon();});
   function check(){
     let ok=0,bad=0,blank=0;
@@ -278,9 +280,10 @@ const hlPts=[];for(let t=0;t<=300;t+=3)hlPts.push([t,HL_B+HL_C0*Math.pow(2,-t/30
 const hlFig=lineGraph({xMin:0,xMax:300,yMin:0,yMax:200,W:520,H:330,points:hlPts,xTicks:[0,30,60,90,120,150,180,210,240,270,300],yTicks:[0,20,40,60,80,100,120,140,160,180,200],
   xLabel:'time / min',yLabel:'count rate / s⁻¹',label:'Graph of measured count rate against time: it starts at 180 per second and falls, levelling off at 20 per second'}).svg;
 {
-  const NP=' Give answers to 3 significant figures. Next question gives the other kind.';
-  calcAct('calc','Whole numbers of half-lives','Next question gives the other kind.',Object.assign([calcFix(hl_a,61)],{cycle:[hl_a,hl_b]}));
-  calcAct('calc','Background count rate','Only the count rate from the source halves each half-life; the background stays the same. Next question gives the other kind.',Object.assign([calcFix(bg_a,63)],{cycle:[bg_a,bg_b]}));
+  const NP='';
+  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts">'+(IB?'<b>Constants:</b> N<sub>A</sub> = 6.02 × 10²³ mol⁻¹.<br>':'<b>Constants:</b> 1 u = 1.66 × 10⁻²⁷ kg.<br>')+'Give answers to 3 s.f.</p>');
+  calcAct('calc','Whole numbers of half-lives','',Object.assign([calcFix(hl_a,61)],{cycle:[hl_a,hl_b]}));
+  calcAct('calc','Background count rate','',Object.assign([calcFix(bg_a,63)],{cycle:[bg_a,bg_b]}),null,null,['Only the count rate from the source halves each half-life; the background stays the same.']);
   calcAct('calc','Half-life from a graph','The graph shows the count rate measured near a sample of a radioactive isotope. It includes the background count rate.',[
     {q:'Use the graph to find the background count rate.',unit:'s⁻¹',answer:20,tol:2,
       hints:['After many half-lives almost none of the isotope is left. What is still counted?','Read where the curve levels off.'],
@@ -289,10 +292,10 @@ const hlFig=lineGraph({xMin:0,xMax:300,yMin:0,yMax:200,W:520,H:330,points:hlPts,
       hints:['Subtract the background first: at t = 0 the count rate from the isotope is 180 − 20.','Halve that, add the background back on, and read the time at that count rate.'],
       working:'at t = 0: count rate from the isotope = 180 − 20 = 160 s⁻¹<br>half of it = 80 s⁻¹<br>measured count rate then = 80 + 20 = 100 s⁻¹<br>read at 100 s⁻¹: t = 30 min<br>half-life = 30 min'}
   ],hlFig);
-  calcAct('calc',HLT+'Decay constant and activity',(IB?'HL only. N<sub>A</sub> = 6.02 × 10²³ mol⁻¹.':'1 u = 1.66 × 10⁻²⁷ kg.')+NP,Object.assign([calcFix(de_a,65)],{cycle:[de_a,de_b]}),null,'λ = [[ln 2|'+TH+']] and A = λN');
+  calcAct('calc',HLT+'Decay constant and activity',(IB?'HL only.':''),Object.assign([calcFix(de_a,65)],{cycle:[de_a,de_b]}),null,'λ = [[ln 2|'+TH+']] and A = λN');
   calcAct('calc',HLT+'Exponential decay',(IB?'HL only.':'')+NP,Object.assign([calcFix(ex_a,67)],{cycle:[ex_a,ex_b]}),null,IB?'N = N₀e<sup>−λt</sup>':'A = A₀e<sup>−λt</sup> and N = N₀e<sup>−λt</sup>');
   calcAct('calc',HLT+'Logs and the decay constant',(IB?'HL only.':'')+NP,Object.assign([calcFix(ln_a,69)],{cycle:[ln_a,ln_b]}),null,'ln A = ln A₀ − λt (take logs of A = A₀e<sup>−λt</sup>): a graph of ln A against t is a straight line of gradient −λ');
-  eqFillAct('calc',IB?'Complete the decay equations':'Complete the nuclear equations','Type the mass (nucleon) number on top and the atomic (proton) number underneath in each pair of boxes. The top numbers add up to the same on both sides, and so do the bottom numbers.');   // moved from under the decay chart (6 Dec 2026)
+  eqFillAct('calc',IB?'Complete the decay equations':'Complete the nuclear equations','Type the mass (nucleon) number on top and the atomic (proton) number underneath in each pair of boxes.',['The top numbers add up to the same on both sides, and so do the bottom numbers.']);   // moved from under the decay chart (6 Dec 2026)
   // Two columns (Alex, 11 Dec 2026): every calculation card on the left; the graph card and the equations on the right.
   {
     const L=$('#panel-calc .acts'),as=$$(':scope > .act',L),gr=as[2],eq=as[as.length-1];

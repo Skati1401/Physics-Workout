@@ -1290,7 +1290,7 @@ function createCalc(cfg){
   // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
   // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it. A hint that is only
   // one of those equations again ("T = 2π/ω." after "Use T = 1/f = 2π/ω.") is then left out.
-  const H=q=>{const h=q.hints||[],e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
+  const H=q=>{const h=(cfg.hints||[]).filter(x=>!(q.hints||[]).includes(x)).concat(q.hints||[]),e=q.eq||cfg.eq||qs.eq;if(!e||h.some(x=>x.indexOf(e)>=0))return h;const N=s=>s.replace(/<[^>]+>/g,'').replace(/[\s\u2009\u00a0]/g,'').replace(/\.$/,'').toLowerCase(),P=e.split(/,|;| and | or |where/).map(p=>N(p).split('='));return ['Use '+e+'.'].concat(h.filter(x=>{const s=N(x.replace(/^(then|use)\s+/i,'')).split('=');return !(s.length>1&&P.some(t=>s.every(v=>t.includes(v))));}));};
   // Easy | Hard (Alex, 10 Dec 2026): a card of two generated questions shows one question at a time. Easy is the first
   // (a rearrangement), Hard the second; New problem gives another of the chosen kind, and the choice is saved with the answers.
   const LV=!cfg.cycle&&!qs.cycle&&!cfg.makers&&qs.length===2&&qs.every(q=>q.make)?qs.splice(0).map(q=>Object.assign({},q)):null;let lvl=0;
@@ -1817,7 +1817,8 @@ function unitsAct(panel,intro,rows,extras){
   return g;
 }
 // A Calculate card. fig (optional HTML: a graph, table or diagram) sits beside the questions on wide screens.
-function calcAct(panel,title,intro,questions,fig,eq){
+// hints (Alex, 11 Dec 2026): card-level hints, shown only behind the Hint button, after the equation and before the question's own hints.
+function calcAct(panel,title,intro,questions,fig,eq,hints){
   const body=act(panel,'Calculate',title,intro);
   let host=body;
   if(fig){
@@ -1825,7 +1826,7 @@ function calcAct(panel,title,intro,questions,fig,eq){
     split.appendChild(mk('div','graph-fig',fig));
     host=mk('div','');split.appendChild(host);
   }
-  return createCalc({host:host,questions:questions,eq:eq});
+  return createCalc({host:host,questions:questions,eq:eq,hints:hints});
 }
 // Spot the error: several worked examples side by side in one card.
 function spotAct(panel,title,examples){
@@ -2009,7 +2010,7 @@ const at_q2=rnd=>{if(rnd()<0.5){const c=calcPick(rnd,EQ_ALPHA),A=c[0]-4,Z=c[1]-2
   return {q:N(c[0],c[1],c[2])+' gives out a beta particle. The number of neutrons in the new nucleus is',unit:'',answer:nn,
     hints:['In beta decay a neutron turns into a proton: A stays the same and Z goes up by 1.','Then neutrons = A − Z for the new nucleus.'],
     working:at_w(['A before = '+c[0],'Z before = '+c[1],'beta particle: A = 0, Z = −1','neutrons in the new nucleus = ?'],['new A = '+c[0],'new Z = '+c[1]+' + 1 = '+Z+' ('+c[3]+')','A = Z + N',c[0]+' = '+Z+' + N','N = '+c[0]+' − '+Z,'N = '+nn])};};
-calcAct('atoms','Counting particles','Use the mass number (top) and atomic number (bottom).',[calcFix(at_q1,1),calcFix(at_q2,2)],null,'A = Z + N');
+calcAct('atoms','Counting particles','',[calcFix(at_q1,1),calcFix(at_q2,2)],null,'A = Z + N',['Use the mass number (top) and atomic number (bottom).']);
 
 /* ================= 3. ALPHA, BETA AND GAMMA ================= */
 exploreFrameQ('radiation','Expose a film badge','Choose a source, click each patch of the film to predict whether it goes dark or stays clear, then expose the badge. The badge has an open window and patches behind thin plastic, aluminium and lead.',
@@ -2282,7 +2283,7 @@ const hl_q2=rnd=>{if(rnd()<0.5){const c=calcPick(rnd,[[10,1],[15,1],[20,1],[30,2
   return {q:'A medical tracer has a half-life of '+T+' hours. '+dw[0].toUpperCase()+dw.slice(1)+' after it is made, its activity is '+hl_n(A)+' MBq. Its activity when it was made was',unit:'MBq',answer:A0,
     hints:['Change '+dw+' into hours.','Number of half-lives = [[time|half-life]].','Work backwards: double the activity once for each half-life.'],
     working:hl_w(['half-life = '+T+' h','time = '+hl_n(d)+' × 24 = '+th+' h','activity now = '+hl_n(A)+' MBq','activity at the start = ?'],['number of half-lives = [['+th+'|'+T+']]','number of half-lives = '+n,'double '+n+' times: '+Array.from({length:n+1},(_,i)=>hl_n(A*Math.pow(2,i))).join(' → '),'activity at the start = '+hl_n(A0)+' MBq'])};};
-calcAct('halflife','Half-life calculations','Halve the activity once for each half-life.',[calcFix(hl_q1,1),calcFix(hl_q2,2)]);
+calcAct('halflife','Half-life calculations','',[calcFix(hl_q1,1),calcFix(hl_q2,2)],null,null,['Halve the activity once for each half-life.']);
 {
   const pts=[];for(let i=0;i<=120;i++){const t=i;pts.push([t,400*Math.pow(0.5,t/20)]);}
   calcAct('halflife','Read the half-life off the graph','The graph shows the activity of a source. Read the values off the curve.',[
