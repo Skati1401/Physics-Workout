@@ -143,6 +143,17 @@ Escape rooms, revision chains and other group tasks for lessons. Built with the 
 - [ ] **12a** Reactor Meltdown (IAL thermal and gas physics), v10: rebuild the 4-player Google Form from the v10 script if it has not been rebuilt since 3 Oct 2026 (paste the whole `.gs` into Apps Script, run `buildForm()`, share the new LIVE link), then retire the old 3- and 4-player forms. The 3-player form was rebuilt and played through on 3 Oct 2026. When the Teacher Help Sheet is edited again, compare it with the baseline in the Master Map v10 change log and log the differences there (added 11 Dec 2026).
 - [ ] **12b** Riverside Bank Job (IGCSE Unit 1 forces and motion), v3: finish the v3 redesign, a draft since 21 Sep 2026 (Master Map v3 Draft and Door Redesign Drafts in the project): write the v3 student Question Pack (not in the project), draw the new graphs (`segment2.png` curved, `segment4.png` with its moved end point, `groupA.png` with fragments A, D, E and `groupB.png` with B, C, F), then the Google Form script and the Word pack. No "would you like a hint?" branches; if a hint is wanted, unlock it only after 8 to 10 minutes on a question (added 11 Dec 2026).
 
+## 13. IB Question Index (moved from the IB Spec Analysis project, 11 Dec 2026)
+
+Work on Alex's IB Physics Question Index workbook (`D:\Claude\IB Spec Analysis\`, on his PC). The method is the `ib-past-paper-index` skill; the workbook's current state and the standing rules stay in the IB Spec Analysis project doc (`claude/ib-index-state.md`); per-batch detail goes in `_scripts\IB Spec Analysis History.md` on the PC. These jobs write the workbook, so they run on the personal account with the PC linked. Index batches run at high effort; Claude makes every judgement call itself and cuts when unsure. Never copy the papers or the index into this repo.
+
+- [ ] **13a** Recheck the kept 2009 to 2017 HL Paper 1 rows against the 2028 guide (on-spec rates still 73 to 80%), as the 2004 to 2008 P1 recheck did (`_scripts\recheck_0408_2026-11-26\`); mirror any change in the MCQ app's `questions.json` (added 11 Dec 2026).
+- [ ] **13b** Recheck the kept 2004 to 2008 Paper 2 rows against the 2028 guide (added 11 Dec 2026).
+- [ ] **13c** Index the November 2026 papers (P1A, P1B, P2, HL and SL) once they are released, with their Papers Tracker rows and reserve group (added 11 Dec 2026).
+- [ ] **13d** Find the missing papers (May 2008 TZ1 and TZ2 P1 and P2 HL, the only gap in 2004 to 2024; 2016 SL P1 and P2, twin value only) on the school Drive past-papers folder and index any found (added 11 Dec 2026).
+- [ ] **13e** Update the `ib-past-paper-index` skill: method step 11 (put calls to Alex) is replaced by the Judgement calls rule (Claude decides, cuts when unsure, lists the calls in the Batch log), and "2025 guide" becomes the 2028 guide in the folder (added 11 Dec 2026).
+- [ ] **13f** Housekeeping: delete the older workbook backups in the IB Spec Analysis folder, keeping only the two newest, once no chat is mid-batch (needs delete permission) (added 11 Dec 2026).
+
 ## 7. Fable visuals (ideas, added 10 Nov 2026)
 
 Drawing and animation jobs worth running on Claude Fable, which draws SVG scenes better than the other models; keep page logic on the usual model, as Fable costs more. Fable can still draw convincing pictures with wrong physics, so drive every motion from the page's equations, not drawn keyframes, and check directions (field lines, current, rotation) before publishing. Build with the `teaching-animations` or `interactive-revision-lab` skill as usual.
