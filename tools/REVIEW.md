@@ -20,6 +20,7 @@ What Alex has checked, and what still needs checking. One row per published page
 3. Switching while a page is open: a canvas picture should redraw in the new colours; if one keeps the old colours until reload, note the page.
 4. Real iPads and phones (Safari): Large and Extra large with dragging (chips, sliders, the GM tube), and whether the fonts load on the school network (if a filter blocks Google Fonts, the page falls back to IBM Plex Sans or the device font).
 5. Greek letters (ε, Φ, ϕ, η, ν, ζ, Σ, τ, ψ, λ, μ, ω) in each font: they should all look the same as in Standard.
+6. Extra large on a phone (TODO 3p, 11 Dec 2026): it now shows as Large, with a note in the panel; on a laptop it is unchanged. On standing waves, star clusters and shoot-the-monkey, check that the wrapped readout, buttons and slider values look right at Extra large.
 
 Students can report a page that looks wrong; add it here with the setting.
 
