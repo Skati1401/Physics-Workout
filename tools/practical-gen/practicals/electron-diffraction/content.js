@@ -30,7 +30,7 @@ function resTable(head,rows){
 const retry=g=>rnd=>{for(let i=0;i<80;i++){const r=g(rnd);if(r)return r;}return g(rnd);};
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const sf=(v,p)=>{const s=(+v).toExponential((p||3)-1).split('e');return s[0]+' × 10'+String(+s[1]).replace(/./g,c=>SUP[c]||c);};
-const CONSTS='Use h = 6.63 × 10⁻³⁴ J s, mₑ = 9.11 × 10⁻³¹ kg and e = 1.60 × 10⁻¹⁹ C. Type powers of ten as 2.1e-10 or 2.1×10^-10.';
+const CONSTS='Use h = 6.63 × 10⁻³⁴ J s, mₑ = 9.11 × 10⁻³¹ kg and e = 1.60 × 10⁻¹⁹ C. Where an answer has a × 10 box, type the power of ten in it.';
 const XS='<tspan dy="-6" font-size="75%">−½</tspan><tspan dy="6"></tspan>';   // V^−½ in an SVG axis label
 const H=6.63e-34,ME=9.11e-31,EC=1.60e-19,C=3.00e8,RT=Math.sqrt(2*ME*EC);   // √(2me) = 5.399 × 10⁻²⁵
 // The electron diffraction animation, framed at IB level (frameAct cannot add &level).

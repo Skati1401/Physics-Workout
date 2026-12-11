@@ -148,7 +148,7 @@ const mw_a=rnd=>mw_q2(rnd,true),mw_b=rnd=>mw_q2(rnd,false);
 {
   const NX='Next question gives the other kind.';
   // Constants once, at the top of the tab (Alex, 11 Dec 2026), not in every card.
-  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, mₑ = 9.11 × 10⁻³¹ kg, m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.<br>Type powers of ten as 4.4e-19 or 4.4×10^-19. Give answers to 3 significant figures.</p>');
+  $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, mₑ = 9.11 × 10⁻³¹ kg, m<sub>p</sub> = 1.673 × 10⁻²⁷ kg, m<sub>n</sub> = 1.675 × 10⁻²⁷ kg.<br>Where an answer has a × 10 box, type the power of ten in it. Give answers to 3 significant figures.</p>');
   calcAct('calc','Photon energy and photon rate',NX,Object.assign([calcFix(ph_q1,1)],{cycle:[ph_q1,ph_q2]}));
   calcAct('calc','The photoelectric equation',NX,Object.assign([calcFix(pe_q1,3)],{cycle:[pe_q1,pe_q2]}),null,EM+' = hf − Φ');
   calcAct('calc','Stopping potential',NX,Object.assign([calcFix(st_q1,5)],{cycle:[st_q1,st_q2]}),null,'eV<sub>s</sub> = '+EM);

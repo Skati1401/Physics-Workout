@@ -456,6 +456,10 @@ table.units .blank{width:100%;min-width:100px;margin:0}
 .calc-num-input{width:130px;padding:7px 9px;border:1px solid var(--panel-border);border-radius:6px;background:var(--panel);font:500 14px var(--f-mono);color:var(--ink)}
 .calc-num-input:disabled{border-color:var(--good);background:var(--good-soft);color:var(--good)}
 .calc-num-input.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+/* × 10 box (Alex, 11 Dec 2026): an answer that needs a power of ten gets a second box for the power, as written on paper */
+.calc-x10{display:inline-flex;align-items:flex-start;gap:3px;font:500 15px var(--f-mono);color:var(--ink);white-space:nowrap}
+.calc-x10>span{padding-top:9px}
+.calc-num-input.calc-pow{width:58px;padding:4px 6px;font-size:13px;margin-top:-6px}
 .calc-input-unit{font:500 13px var(--f-mono);color:var(--ink-soft);white-space:nowrap}
 .calc-fb{grid-column:1/-1;font-size:13px;min-height:0}
 /* Hint button on the answer line (Alex, 10 Dec 2026): beside the unit, so a hint never adds a row until it is pressed */
@@ -1298,6 +1302,10 @@ const calcNum=x=>{const v=+(+x).toPrecision(10),q=String(Math.abs(v)).split('.')
 const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true});
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
+  // × 10 box (Alex, 11 Dec 2026): shown when the answer needs a power of ten; marked on the value, so 44 × 10⁻²⁰ is as right
+  // as 4.4 × 10⁻¹⁹, and a whole answer typed in the first box (4.4e-19) with the power box left empty still counts.
+  const needPow=a=>{const v=Math.abs(+a);return v!==0&&(v>=1e5||v<1e-3);};
+  const pw=i=>document.getElementById(id+'-'+i+'-p');
   // Equation behind Hint (Alex, 10 Dec 2026): a card never shows its equation until Hint is pressed. cfg.eq (or questions.eq,
   // or a question's own eq) becomes hint 1, "Use …", unless one of the question's hints already gives it. A hint that is only
   // one of those equations again ("T = 2π/ω." after "Use T = 1/f = 2π/ω.") is then left out.
@@ -1316,7 +1324,7 @@ function createCalc(cfg){
   qs.forEach((q,i)=>{
     const row=mk('div','calc-input-row');
     row.innerHTML='<div class="calc-input-label"><label for="'+id+'-'+i+'">'+q.q+'</label></div>'+
-      '<div class="calc-input-wrap"><input class="calc-num-input" id="'+id+'-'+i+'" type="text" inputmode="'+(q.answer<0?'text':'decimal')+'" autocomplete="off" spellcheck="false"><span class="calc-input-unit">'+q.unit+'</span></div>'+
+      '<div class="calc-input-wrap"><input class="calc-num-input" id="'+id+'-'+i+'" type="text" inputmode="'+(q.answer<0?'text':'decimal')+'" autocomplete="off" spellcheck="false"><span class="calc-x10"'+(needPow(q.answer)?'':' hidden')+'><span>× 10</span><input class="calc-num-input calc-pow" id="'+id+'-'+i+'-p" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Power of ten"></span><span class="calc-input-unit">'+q.unit+'</span></div>'+
       '<div class="calc-fb" aria-live="polite"></div>'+
       '<div class="calc-hint-row" hidden><button type="button" class="btn calc-hint-btn"></button><ol class="calc-hints" aria-live="polite"></ol></div>'+
       '<div class="calc-show-row"><button type="button" class="btn btn-show calc-show" hidden>Show answer</button></div>'+
@@ -1333,7 +1341,9 @@ function createCalc(cfg){
     const sb=row.querySelector('.calc-show');
     sb.addEventListener('click',()=>{
       const inp=row.querySelector('.calc-num-input'),fb=row.querySelector('.calc-fb');
-      inp.value=shownVal(qs[i].answer);inp.disabled=true;inp.classList.remove('is-wrong');inp.classList.add('is-shown');
+      const a=qs[i].answer,pi=pw(i);
+      if(needPow(a)){const t=(+a).toPrecision(3).split('e');inp.value=t[0];pi.value=String(+t[1]).replace('-','\u2212');}else inp.value=shownVal(a);
+      [inp,pi].forEach(e=>{e.disabled=true;e.classList.remove('is-wrong');e.classList.add('is-shown');});
       row.querySelector('.cw').innerHTML=calcWork(qs[i].working);row.querySelector('.calc-working').hidden=false;sb.hidden=true;
       fb.textContent='Answer shown, with the working. Try the next one on your own.';fb.className='calc-fb';
     });
@@ -1358,7 +1368,7 @@ function createCalc(cfg){
       Object.assign(q,{hint:undefined,hints:undefined,eq:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
-      row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';
+      row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';row.querySelector('.calc-x10').hidden=!needPow(q.answer);
     });
   };
   if(makers.some(Boolean)){
@@ -1386,20 +1396,22 @@ function createCalc(cfg){
       const raw=inp.value.trim();
       if(raw===''){blank++;fb.textContent='';fb.className='calc-fb';return;}
       const clean=raw.replace(/[\u2212\u2013]/g,'-').replace(/[\s,\u2009]/g,'').replace(/[\u00D7x]10\^?(-?\d+)/i,'e$1');
-      const v=/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(clean)?parseFloat(clean):NaN;
-      if(isFinite(v)&&numClose(v,q.answer)){inp.disabled=true;inp.classList.add('pop');inp.classList.remove('is-wrong');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
-      else{bad++;inp.classList.add('is-wrong');inp.closest('.calc-input-row').querySelector('.calc-show').hidden=false;fb.textContent=q.hint||'Not quite. Check the rearrangement and the units, then try again.';fb.className='calc-fb bad';}
+      const pi=pw(i),pr=needPow(q.answer)?pi.value.trim().replace(/[\u2212\u2013]/g,'-').replace(/\s/g,''):'';
+      const p=pr===''?0:/^[-+]?\d+$/.test(pr)?parseInt(pr,10):NaN;
+      const v=/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(clean)?parseFloat(clean)*Math.pow(10,p):NaN;
+      if(isFinite(v)&&numClose(v,q.answer)){[inp,pi].forEach(e=>{e.disabled=true;e.classList.remove('is-wrong');});inp.classList.add('pop');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
+      else{bad++;inp.classList.add('is-wrong');if(pr!=='')pi.classList.add('is-wrong');inp.closest('.calc-input-row').querySelector('.calc-show').hidden=false;fb.textContent=q.hint||'Not quite. Check the rearrangement and the units, then try again.';fb.className='calc-fb bad';}
     });
     if(ok===qs.length){b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');celebrate(b.msg);}
     else b.say(ok+' of '+qs.length+' correct'+(blank?', '+blank+' left blank':'')+'.',bad?'bad':'');
   }
   function reset(){
-    qs.forEach((q,i)=>{const inp=$('#'+id+'-'+i);inp.value='';inp.disabled=false;inp.classList.remove('is-wrong','is-shown');const row=inp.closest('.calc-input-row'),fb=row.querySelector('.calc-fb');fb.textContent='';fb.className='calc-fb';row.querySelector('.calc-working').hidden=true;row.querySelector('.calc-show').hidden=true;hintLabel(row,q,true);});
+    qs.forEach((q,i)=>{const inp=$('#'+id+'-'+i);[inp,pw(i)].forEach(e=>{e.value='';e.disabled=false;e.classList.remove('is-wrong','is-shown');});const row=inp.closest('.calc-input-row'),fb=row.querySelector('.calc-fb');fb.textContent='';fb.className='calc-fb';row.querySelector('.calc-working').hidden=true;row.querySelector('.calc-show').hidden=true;hintLabel(row,q,true);});
     b.say('','');
   }
   const inp=i=>document.getElementById(id+'-'+i);
   return track(host,{reset:reset,
-    getState:()=>({v:qs.map((q,i)=>inp(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig,lv:lvl}),
+    getState:()=>({v:qs.map((q,i)=>inp(i).value),p:qs.map((q,i)=>pw(i).value),ok:qs.map((q,i)=>inp(i).disabled),seed:seed,sig:sig,lv:lvl}),
     setState:s=>{
       if(!s||(s.sig===undefined?fixed.some(q=>q.fresh):s.sig!==sig))return;
       if(LV)setLv(s.lv===1?1:0);
@@ -1407,8 +1419,8 @@ function createCalc(cfg){
       reset();
       qs.forEach((q,i)=>{
         const e=inp(i),v=s.v&&s.v[i];if(typeof v!=='string')return;
-        e.value=v;
-        if(s.ok&&s.ok[i]){e.disabled=true;const fb=e.closest('.calc-input-row').querySelector('.calc-fb');fb.textContent='Correct.';fb.className='calc-fb good';}
+        e.value=v;if(s.p&&typeof s.p[i]==='string')pw(i).value=s.p[i];
+        if(s.ok&&s.ok[i]){e.disabled=true;pw(i).disabled=true;const fb=e.closest('.calc-input-row').querySelector('.calc-fb');fb.textContent='Correct.';fb.className='calc-fb good';}
       });
       if(qs.every((q,i)=>inp(i).disabled))b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');
     },

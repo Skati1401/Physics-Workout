@@ -144,7 +144,7 @@ exploreFrameQ('resistivity','Length, area and material','Drag the crocodile clip
   'animations/resistivity.html','level=ib','Resistivity animation: a wire on a metre rule with a crocodile clip, with the resistance against length graph','resistivity');
 
 /* ================= 4. CALCULATIONS ================= */
-const CONST1='e = 1.60 × 10⁻¹⁹ C. Type powers of ten as 2.5e16 or 2.5×10^16.';
+const CONST1='e = 1.60 × 10⁻¹⁹ C. Where an answer has a × 10 box, type the power of ten in it.';
 // I = Δq/Δt. Q1: charge or time; Q2: electrons per second, or positive and negative ions moving opposite ways.
 const cu_q1=rnd=>{
   if(rnd()<0.5){const I=calcPick(rnd,[2.5,3.2,4.0,4.5,6.0]),m=calcPick(rnd,[5,8,12,15,20]),t=m*60,Q=R3(I*t),
@@ -242,7 +242,7 @@ const pw_q2=rnd=>{
 calcAct('calc','Current',CONST1+NX,Object.assign([calcFix(cu_q1,1)],{cycle:[cu_q1,cu_q2]}),null,'I = [[Δq|Δt]]');
 calcAct('calc','Potential difference',CONST1+NX,Object.assign([calcFix(pd_q1,3)],{cycle:[pd_q1,pd_q2]}),null,'V = [[W|q]]');
 calcAct('calc','Resistance',NX.trim(),Object.assign([calcFix(r_q1,5)],{cycle:[r_q1,r_q2]}),null,'R = [[V|I]]',['Ohm’s law: R is constant for an ohmic conductor at constant temperature.']);
-calcAct('calc','Resistivity','Type powers of ten as 4.9e-7 or 4.9×10^-7.'+NX,Object.assign([calcFix(rho_q1,7)],{cycle:[rho_q1,rho_q2]}),null,'ρ = [[RA|L]]');
+calcAct('calc','Resistivity','Where an answer has a × 10 box, type the power of ten in it.'+NX,Object.assign([calcFix(rho_q1,7)],{cycle:[rho_q1,rho_q2]}),null,'ρ = [[RA|L]]');
 calcAct('calc','Power',NX.trim(),Object.assign([calcFix(pw_q1,9)],{cycle:[pw_q1,pw_q2]}),null,'P = IV = I²R = [[V²|R]]',['Pick the form of the equation that uses the quantities you know.']);
 pairActs('calc',0,1);pairActs('calc',0,1);   // each pair leaves the next two cards first
 

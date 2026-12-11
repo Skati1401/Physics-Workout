@@ -28,7 +28,7 @@ const g3=v=>String(+(+v).toPrecision(3));
 // a number in standard form for the working, e.g. 6.63 × 10⁻³⁴
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const sf=(v,p)=>{const s=(+v).toExponential((p||3)-1).split('e');return s[0]+' × 10'+String(+s[1]).replace(/./g,c=>SUP[c]||c);};
-const CONSTS='Use h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹ and e = 1.60 × 10⁻¹⁹ C. Type powers of ten as 6.6e-34 or 6.6×10^-34.';
+const CONSTS='Use h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹ and e = 1.60 × 10⁻¹⁹ C. Where an answer has a × 10 box, type the power of ten in it.';
 // The photoelectric animation, framed at IB level (frameAct cannot add &level).
 function peFrame(panel,show,title){
   const w=mk('div','anim-wrap');

@@ -203,7 +203,7 @@ const nr_q2=rnd=>{
     hints:['Deviations start when the distance of closest approach head-on is about the radius of the nucleus, as the strong force then acts.',KH],
     working:wk([EK+' = '+E+' MeV','Z = '+n[1],'R = ?'],j.lines.concat(c.lines))};};
 {
-  const NP=' Type powers of ten as 3.4e-14 or 3.4×10^-14. Give answers to 3 significant figures. Next question gives the other kind.';
+  const NP=' Where an answer has a × 10 box, type the power of ten in it. Give answers to 3 significant figures. Next question gives the other kind.';
   if(IB){
     calcAct('calc','Photons from energy levels','h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C. The photon energy equals the difference in energy between the levels.'+NP,Object.assign([calcFix(pl_a,41)],{cycle:[pl_a,pl_b]}));
     calcAct('calc',HLB+' The Bohr model of hydrogen','HL only.'+NP,Object.assign([calcFix(bo_a,43)],{cycle:[bo_a,bo_b]}),null,'E = −[[13.6|n²]] eV and mvr = [[nh|2π]]');
