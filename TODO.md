@@ -216,6 +216,12 @@ The Physics MCQ Practice app (IB, IAL and IGCSE): a Google Apps Script web app o
 
 - [ ] **16a** Chemistry DA (Double Award) section, for Alex and his son only: CIE 0620 Paper 2 multiple-choice questions, tagged to the full Edexcel 4CH1 (Triple Award) spec with a Double Award flag, as a new course in `COURSES` with its own pictures folder and Results Sheet (Alex, 6 Dec 2026). Mapping: `D:\Claude\IGCSE Spec Analysis\CIE 0620 mapped to Edexcel 4CH1.pdf` (added 11 Dec 2026).
 
+## 17. IGCSE Question Index (from the IGCSE Spec Analysis project, 11 Dec 2026)
+
+Work on Alex's IGCSE Physics Question Index workbook (`D:\Claude\IGCSE Spec Analysis\`, on his PC) and the order form built from it. The method is the `igcse-question-index` skill; the workbook's current state and the standing rules stay in the IGCSE Spec Analysis project doc (`claude/question-index-progress.md`). These jobs write the workbook, so they run on the personal account with the PC linked. Never copy the papers or the index into this repo.
+
+No open items (checked 11 Dec 2026: the school order form copy is republished, the back-fill scratch folders are gone and no tagging flags are open). The whiteboard deck is parked and new Edexcel papers are not tracked until Alex asks (Alex, 5 Nov 2026).
+
 ## 7. Fable visuals (ideas, added 10 Nov 2026)
 
 Drawing and animation jobs worth running on Claude Fable, which draws SVG scenes better than the other models; keep page logic on the usual model, as Fable costs more. Fable can still draw convincing pictures with wrong physics, so drive every motion from the page's equations, not drawn keyframes, and check directions (field lines, current, rotation) before publishing. Build with the `teaching-animations` or `interactive-revision-lab` skill as usual.
