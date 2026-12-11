@@ -210,6 +210,12 @@ Ced's IGCSE revision cards. Run in the Cedric project on the personal account (i
 - [ ] **15aq** English Language: Alex to say which spec (4EA1 or 4EB1) (added 11 Dec 2026)
 - [ ] **15ar** Computer Science: Alex to check the later units' school slides are in `Teach PowerPoints` (download any missing as .pptx) and say which units Ced has been taught beyond 2A (added 11 Dec 2026)
 
+## 16. MCQ Practice App (moved from the App Builder project, 11 Dec 2026)
+
+The Physics MCQ Practice app (IB, IAL and IGCSE): a Google Apps Script web app on the school Drive, with only its launcher page in this repo (`mcq/`). Its code (`Code.gs`, `Index.html`, version 11.5) and build scripts are on Alex's PC in `D:\Claude\Tests\MCQ Practice App\`; the questions, pictures and Results Sheets are on the school Drive. Never copy questions, pictures, answers or student results into this repo. Per-year releases, hard locks and the admin panel are done (versions 5 to 10.6).
+
+- [ ] **16a** Chemistry DA (Double Award) section, for Alex and his son only: CIE 0620 Paper 2 multiple-choice questions, tagged to the full Edexcel 4CH1 (Triple Award) spec with a Double Award flag, as a new course in `COURSES` with its own pictures folder and Results Sheet (Alex, 6 Dec 2026). Mapping: `D:\Claude\IGCSE Spec Analysis\CIE 0620 mapped to Edexcel 4CH1.pdf` (added 11 Dec 2026).
+
 ## 7. Fable visuals (ideas, added 10 Nov 2026)
 
 Drawing and animation jobs worth running on Claude Fable, which draws SVG scenes better than the other models; keep page logic on the usual model, as Fable costs more. Fable can still draw convincing pictures with wrong physics, so drive every motion from the page's equations, not drawn keyframes, and check directions (field lines, current, rotation) before publishing. Build with the `teaching-animations` or `interactive-revision-lab` skill as usual.
