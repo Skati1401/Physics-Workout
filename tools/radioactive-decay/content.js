@@ -292,9 +292,15 @@ const hlFig=lineGraph({xMin:0,xMax:300,yMin:0,yMax:200,W:520,H:330,points:hlPts,
   calcAct('calc',HLT+'Decay constant and activity',(IB?'HL only. N<sub>A</sub> = 6.02 × 10²³ mol⁻¹.':'1 u = 1.66 × 10⁻²⁷ kg.')+NP,Object.assign([calcFix(de_a,65)],{cycle:[de_a,de_b]}),null,'λ = [[ln 2|'+TH+']] and A = λN');
   calcAct('calc',HLT+'Exponential decay',(IB?'HL only.':'')+NP,Object.assign([calcFix(ex_a,67)],{cycle:[ex_a,ex_b]}),null,IB?'N = N₀e<sup>−λt</sup>':'A = A₀e<sup>−λt</sup> and N = N₀e<sup>−λt</sup>');
   calcAct('calc',HLT+'Logs and the decay constant',(IB?'HL only.':'')+NP,Object.assign([calcFix(ln_a,69)],{cycle:[ln_a,ln_b]}),null,'ln A = ln A₀ − λt (take logs of A = A₀e<sup>−λt</sup>): a graph of ln A against t is a straight line of gradient −λ');
-  pairActs('calc',0,1);   // the two whole-half-life cards
-  pairActs('calc',1,2);   // λ and the exponential (the graph card is now 0)
   eqFillAct('calc',IB?'Complete the decay equations':'Complete the nuclear equations','Type the mass (nucleon) number on top and the atomic (proton) number underneath in each pair of boxes. The top numbers add up to the same on both sides, and so do the bottom numbers.');   // moved from under the decay chart (6 Dec 2026)
+  // Two columns (Alex, 11 Dec 2026): every calculation card on the left; the graph card and the equations on the right.
+  {
+    const L=$('#panel-calc .acts'),as=$$(':scope > .act',L),gr=as[2],eq=as[as.length-1];
+    const row=mk('div','graph-row calc-cols'),lc=mk('div','graph-row-side'),rc=mk('div','graph-row-side');
+    L.insertBefore(row,as[0]);row.appendChild(lc);row.appendChild(rc);
+    as.forEach(a=>{if(a!==gr&&a!==eq)lc.appendChild(a);});
+    gr.classList.add('graph-card');rc.appendChild(gr);rc.appendChild(eq);
+  }
 }
 
 /* ================= 6. EXPLAIN (MC: definitions and statements) ================= */
