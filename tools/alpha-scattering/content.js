@@ -5,7 +5,7 @@
    Format (tools/handoffs/ial-workouts.md, Alex 6 Dec 2026): a tab per animation (nothing under the frame), Calculations
    (one question on screen per equation, Next question cycles through its kinds), then three multiple-choice tabs.
    Frames: animations/rutherford-scattering.html (part=foil, show=exp, part=nucleus; its Questions mode holds path, draw,
-   where and, at IB, change) and, at IB only, animations/energy-levels.html (no Questions mode yet: TODO 9m).
+   where and, at IB, change) and, at IB only, animations/energy-levels.html (its Questions mode, TODO 9m, added 13 Dec 2026).
    Which three MC kinds: counted in the indexes (8 Dec 2026). IB Physics Question Index, E.1 MCs (118): recall and definitions
    25 + which statement 10 + statement combinations 10 (Explain); choose the diagram 16 and energy-level rows (Read the
    Diagram); calculate 14 (Calculations); choose the expression 13; ratio and scaling 7 + more in the calculate and row kinds
@@ -129,7 +129,7 @@ exploreFrameQ('nucleus','One alpha particle, one nucleus','Aim an alpha particle
 
 /* ================= 4. ENERGY LEVELS AND SPECTRA (IB only: frame energy-levels.html) ================= */
 if(IB){
-  exploreFrameQ('spectra','Energy levels and line spectra','Click a level to move the electron up, then press <b>Play</b>: each photon it gives out on the way down makes one line in the emission spectrum, with E = hf equal to the difference in energy between the levels. Switch <b>Spectrum</b> to Absorption to see the dark lines at the same wavelengths. Then switch <b>Picture</b> to Three spectra and press <b>Play</b>: one lamp gives a continuous, an absorption and an emission spectrum. Switch the lamp off or take the gas away and predict what changes.'+(IB?' At HL, switch <b>Picture</b> to the Bohr atom.':''),
+  exploreFrameQ('spectra','Energy levels and line spectra','Click a level to move the electron up, then press <b>Play</b>: each photon it gives out on the way down makes one line in the emission spectrum, with E = hf equal to the difference in energy between the levels. Switch <b>Spectrum</b> to Absorption to see the dark lines at the same wavelengths. Then switch <b>Picture</b> to Three spectra and press <b>Play</b>: one lamp gives a continuous, an absorption and an emission spectrum. Switch the lamp off or take the gas away and predict what changes.'+(IB?' At HL, switch <b>Picture</b> to the Bohr atom.':'')+' Then press <b>Questions</b>.',
     'animations/energy-levels.html',LQ,'Energy levels animation: an atom’s energy levels beside a gas, prism and screen, with the emission and absorption spectra','energy levels');
   // Star Spectra (Alex, 10 Dec 2026): the animation's second part, which elements are in a star (it replaced the Star spectrum button)
   exploreFrameQ('star','Which elements are in this star?','Light from a star has dark lines where atoms in its outer layers absorbed photons. Move the ruler across to compare the dark lines with each element’s emission spectrum, tick the elements in the star and press <b>Check</b>. An element is there only if <b>every</b> one of its lines is dark. Then press <b>New star</b>.',
@@ -340,7 +340,7 @@ if(IB){
 
 /* ================= 8. RATIOS (IB) ================= */
   quickCheck('ratio','Ratios',[
-    {title:'Two photons',ctx:lvAx,pre:DX,q:'What is [[frequency of the photon from n = 3 to n = 1|frequency of the photon from n = 2 to n = 1]]?',
+    {title:'Two photons',ctx:lvAx,pre:DX,q:'What is [[frequency of the photon from n\u00a0=\u00a03 to n\u00a0=\u00a01|frequency of the photon from n\u00a0=\u00a02 to n\u00a0=\u00a01]]?',
       options:[{text:FR('[[4|3]]'),correct:true},
         {text:FR('[[3|4]]'),why:'That is upside down: n = 3 to n = 1 is the bigger gap, so its photon has the higher frequency.'},
         {text:FR('[[1.6|3.0]]'),why:'Those are the levels’ energies. f = [[E|h]] uses the difference in energy: 5.6 eV and 4.2 eV.'},
