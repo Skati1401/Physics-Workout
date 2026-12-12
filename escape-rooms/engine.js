@@ -174,8 +174,8 @@
       return '<label class="pick-player"><input type="radio" name="player" value="' + (i + 1) + '"><span>' + t('playerOption', { p: i + 1, system: sys }) + '</span></label>';
     }).join('');
     app.innerHTML =
-      '<section class="screen welcome">' + scene('welcome') + alarm(W.alarm) +
-      '<div class="cols"><div class="briefing">' + rich(W.text) +
+      '<section class="screen welcome">' + alarm(W.alarm) +
+      '<div class="cols"><div class="briefing">' + scene('welcome') + rich(W.text) +
       '<ul class="notes">' + W.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></div>' +
       '<form class="console signin" novalidate>' +
       '<label class="field"><span>' + esc(t('teamName')) + '</span><input name="team" autocomplete="off" maxlength="40" value="' + esc(st.draftTeam || '') + '"></label>' +
@@ -240,11 +240,11 @@
     if (review) next = '<button type="button" class="btn btn-go" data-back>' + esc(t('backTo', { n: QS[Math.min(st.at, QS.length - 1)].n })) + '</button>';
     else if (done) next = '<button type="button" class="btn btn-go" data-next>' + esc(i === QS.length - 1 ? t('finish') : t('next')) + '</button>';
     app.innerHTML =
-      '<section class="screen question" aria-labelledby="q-title">' + resume + scene('q' + q.n) +
+      '<section class="screen question" aria-labelledby="q-title">' + resume +
       alarm(q.alarm && q.alarm[size]) +
       '<h2 id="q-title" class="q-title" tabindex="-1">' + q.title + '</h2>' +
       (review ? '<p class="viewing">' + esc(t('viewing')) + '</p>' : '') +
-      '<div class="cols"><div class="briefing">' + rich(q.intro[size], q.tables) + figure(q.figure) + '</div>' +
+      '<div class="cols"><div class="briefing">' + scene('q' + q.n) + rich(q.intro[size], q.tables) + figure(q.figure) + '</div>' +
       '<div class="console"><h3 class="console-head">' + esc(t('yourStation')) + '</h3>' +
       '<div class="station">' + rich(card.body, card.tables) + figure(card.figure) + '</div>' +
       card.locks.map(function (L, li) { return lockHTML(q, L, li); }).join('') +
@@ -346,9 +346,9 @@
     var teach = st.teacher.length ? st.teacher.slice().sort().map(function (n) { return 'Q' + n; }).join(', ') : t('none');
     var row = function (k, v, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(t(k)) + '</th><td>' + v + '</td></tr>'; };
     app.innerHTML =
-      '<section class="screen report" aria-labelledby="q-title">' + scene('finale') +
+      '<section class="screen report" aria-labelledby="q-title">' +
       '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(R.finale.title) + '</h2>' +
-      '<div class="cols"><div class="briefing finale">' + rich(R.finale.body) + '</div>' +
+      '<div class="cols"><div class="briefing finale">' + scene('finale') + rich(R.finale.body) + '</div>' +
       '<div class="console"><h3 class="console-head">' + esc(t('reportTitle')) + '</h3><p class="report-show">' + esc(t('reportShow')) + '</p>' +
       '<table class="report-table">' +
       row('reportTeam', esc(st.team)) +
