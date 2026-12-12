@@ -153,7 +153,8 @@
   .note{min-height:128px;}
   #em-jump button{min-height:34px;padding-block:4px;}
   #em-eq{font-size:12.5px;}
-  .qmode #em-btns>button:not(.to-q), .qmode #em-sliders{display:none;}
+  .qmode #em-btns>button:not(.to-q), .qmode #em-sliders, .qmode #em-cgrid, .qmode #em-jump-wrap, .qmode #em-note, .qmode #em-work, .qmode #em-stats{display:none;}
+  .view .cand .hit{fill:none;stroke:transparent;stroke-width:14;}
   @media (max-width:560px){ .sliders{grid-template-columns:1fr;} .stats .stat.hi{grid-column:auto;} }
   @media (max-height:700px) and (min-width:861px){ .note{min-height:104px;} .stat{padding:3px 8px;} .btn{min-height:40px;padding-block:6px;} }
   .note .slowed{color:var(--ink-soft);font-size:.92em;}
@@ -454,7 +455,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <button class="btn btn-primary" id="em-play" type="button">&#9654; Follow an electron</button>
           <button class="btn" id="em-reset" type="button">&#8634; Reset</button>
           <button class="btn" id="em-slow" type="button" aria-pressed="false">Slow motion</button>
-          <button class="btn to-q" type="button" data-mode="em-mode" hidden>Try the questions &rarr;</button>
+          <button class="btn to-q" type="button" data-mode="em-mode">Try the questions &rarr;</button>
         </div>
         <div class="sliders" id="em-sliders">
           <div class="sl">
@@ -469,7 +470,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </div>
     <div class="side">
-      <div class="seg tabs mode" id="em-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="seg tabs mode" id="em-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qcard" id="em-q" hidden>
+        <div class="qhead"><span id="em-q-round"></span><span class="score" id="em-q-score" aria-live="polite"></span></div>
+        <div id="em-q-body"></div>
+        <div class="qbtns"><button class="btn btn-primary" id="em-q-check" type="button">Check</button><button class="btn" id="em-q-next" type="button">Next &rarr;</button></div>
+      </div>
       <div class="cgrid" id="em-cgrid">
         <span class="rowlab">Field</span>
         <div class="seg" id="em-field" role="group" aria-label="Magnetic field"><button type="button" data-v="out" aria-pressed="true">Out of the page</button><button type="button" data-v="in" aria-pressed="false">Into the page</button></div>
@@ -513,7 +519,20 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // comes out within about 1% of the true value, as a measurement would.
   // The followed electron is shown SLOW times slower than real, so a lap takes 2πm/eB × 10⁸ s (3.0 s at 1.20 mT).
   //
-  // Questions (?show=predict) are still to be built (the Opus step of 5t), with kinds from the IB and IAL question indexes.
+  // Questions (?show=predict, 12 Dec 2026, the Opus step of 5t). Kinds from the IB Physics Question Index (D.3) and the IAL
+  // Past Paper Index (106, 113, 115); feedback in the mark schemes' words. Reserved papers: wording and kind only.
+  //   therm  - (IAL) name the process at the heated cathode: WPH14 Jan 2020 Q10, Oct 2022 Q3, Jan 2025 Q14(a) (its MS
+  //            wording), Jun 2025 Q6 and many more
+  //   field  - direction of the field from the beam's path: IB P2 May 2018 TZ1 Q5(a) ("out of the page", not "up" or
+  //            "outwards"), IB P2 May 2026 TZ1 Q7(a)(i); WPH14 Oct 2021 Q18(c), Jun 2026 Q14(a); 9PH0/03 2020 Q7(b)(i)
+  //   why    - why the path is a circle: IB P2 Nov 2019 Q4(a) MS (force perpendicular to velocity or constant in size; force
+  //            centripetal), 9PH0/03 2020 Q7(b)(ii) and June 2017 Q13(d)(i) MS; why the kinetic energy stays constant:
+  //            IB P2 Nov 2019 Q4(c), May 2018 TZ1 Q5(c)(i), May 2007 TZ1 A3(b)(ii), May 2026 TZ1 Q7(a)(ii) MS
+  //   radius - what happens to the radius when the coil current or the p.d. changes, picked from paths drawn on the diagram:
+  //            IB P1 HL May 2015 TZ1 Q32, May 2021 TZ2 Q16, May 2024 TZ1 Q17; IB P2 May 2007 TZ1 A3(c) (draw the new
+  //            path); WPH14 Oct 2025 A Q17(d)(ii) (draw the path for a smaller p.d.), Jun 2026 A Q10
+  //   calc   - read the diameter off the scale, then IB q/m = 2V/B²r² (IB P2 May 2026 TZ1 Q7(b)); IAL v from eV = ½mv² and
+  //            e/m = v/rB compared with 1.76 × 10¹¹ C kg⁻¹ (WPH14 Oct 2023 Q22(b)(i) and (iii), Jan 2023 Q17(a)(iii) MS)
   // With ?embed the page drops its heading so a workout tab can show it in a frame, and tells that page its height.
   var QS=location.search, EMBED=/[?&]embed\b/.test(QS);
   if(EMBED){
@@ -642,7 +661,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function vel(){ return Math.sqrt(2*QE*S.V/ME); }                 // m s^-1
   function rad(){ var b=Bf(); return b>0?ME*vel()/(QE*b)*100:Infinity; }   // cm
   function rShown(){ return +rad().toPrecision(3); }               // as read from the scale, cm
-  function qmFound(){ var r=rShown()/100, b=Bf(); return 2*S.V/(b*b*r*r); }   // from the readings, C kg^-1
+  function qmFound(){ var r=rShown()/100, b=Bf(); return ib()?2*S.V/(b*b*r*r):vel()/(r*b); }   // from the readings, C kg^-1 (IB 2V/B²r², IAL v/rB as in the mark schemes)
   function fire(ev){ listeners.forEach(function(f){ try{ f(ev); }catch(e){} }); }
 
   // The path, in centimetres from the centre of the bulb (y upwards). It ends on the glass or on the back of the gun.
@@ -818,7 +837,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     s+=stat('Speed, v', h.v?'?':sci(vel(),3)+' m s⁻¹');
     if(!ib()) s+=stat('Momentum, p', h.p?'?':sci(ME*vel(),3)+' kg m s⁻¹');
     s+=stat('Radius of the path, r', h.r?'?':isFinite(r)?sig(rShown(),3)+' cm':'no circle');
-    if(ib()) s+=stat('Charge-to-mass ratio, [[q|m]]', h.qm?'?':isFinite(r)?sci(qmFound(),3)+' C kg⁻¹':'–', true);
+    s+=stat('Charge-to-mass ratio, [['+(ib()?'q':'e')+'|m]]', h.qm?'?':isFinite(r)?sci(qmFound(),3)+' C kg⁻¹':'–', true);
     if(s!==lastStats){ statsEl.innerHTML=FR(s); lastStats=s; }
     $('#em-vo').textContent=S.V+' V'; $('#em-io').textContent=S.I.toFixed(2)+' A'; }
   function working(){ var b=Bf(), r=rad(), v=vel(), p=ME*v, s, bT=sig(b*1e3,3)+' × 10⁻³', rT=sig(rShown(),3)+' × 10⁻²';
@@ -826,7 +845,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     else if(ib()) s='qV = ½mv²<br>v² = [[2qV|m]]<br>qvB = [[mv²|r]]<br>v = [[qBr|m]]<br>v² = [[q²B²r²|m²]]<br>[[2qV|m]] = [[q²B²r²|m²]]<br>2V = [[qB²r²|m]]<br>[[q|m]] = [[2V|B²r²]]<br>'+
       '[[q|m]] = [[2 × '+S.V+'|('+bT+')² × ('+rT+')²]]<br>[[q|m]] = '+sci(qmFound(),3)+' C kg⁻¹';
     else s='BQv = [[mv²|r]]<br>BQ = [[mv|r]]<br>r = [[mv|BQ]]<br>r = [[p|BQ]]<br>eV = ½mv²<br>v² = [[2eV|m]]<br>v² = [[2 × 1.60 × 10⁻¹⁹ × '+S.V+'|9.11 × 10⁻³¹]]<br>v² = '+sci(v*v,4)+' m² s⁻²<br>v = '+sci(v,4)+' m s⁻¹<br>'+
-      'p = mv<br>p = 9.11 × 10⁻³¹ × '+sci(v,4)+'<br>p = '+sci(p,4)+' kg m s⁻¹<br>r = [['+sci(p,4)+'|'+bT+' × 1.60 × 10⁻¹⁹]]<br>r = '+sig(r/100,3)+' m';
+      'p = mv<br>p = 9.11 × 10⁻³¹ × '+sci(v,4)+'<br>p = '+sci(p,4)+' kg m s⁻¹<br>r = [['+sci(p,4)+'|'+bT+' × 1.60 × 10⁻¹⁹]]<br>r = '+sig(r/100,3)+' m<br>'+
+      'r = [[mv|Be]]<br>[[e|m]] = [[v|rB]]<br>[[e|m]] = [['+sci(v,4)+'|'+rT+' × '+bT+']]<br>[[e|m]] = '+sci(qmFound(),3)+' C kg⁻¹';
     if(s!==lastEq){ eqEl.innerHTML=FR(s); lastEq=s; } }
   function note(){ var P=PATH, b=Bf(), s, d=(2*rShown()).toFixed(1);
     var gun='The hot cathode in the gun gives out electrons (<b>thermionic emission</b>) and the '+S.V+' V between the cathode and the anode accelerates them. ';
@@ -865,9 +885,133 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   window.addEventListener('resize', function(){ lastNote=lastStats=''; artKey=''; draw(); });
   watchEquals(eqEl);
 
-  // ================= Questions (?show=predict): still to be built (TODO.md 5t, the Opus step) =================
-  // The switch #em-mode is in the markup, hidden. A Questions mode sets Q.hide (see EM.set) and draws its picks through EM.overlay.
-  function setMode(m){ var on=m==='predict'; if(on===Q.on) return; Q.on=on; stage.classList.toggle('qmode',on); if(!on){ Q.hide={}; } lastNote=lastStats=lastEq=''; draw(); }
+  // ================= Questions (?show=predict) =================
+  var qBody=$('#em-q-body'), qChk=$('#em-q-check'), qNx=$('#em-q-next'), qCard=$('#em-q');
+  function studentHref(){ return 'charge-to-mass.html?show=predict&level='+(ib()?'ib':'ial'); }
+  function kinds(){ return ib()?['field','why','radius','calc']:['therm','field','radius','why','calc']; }
+  function score(){ var s=$('#em-q-score'); s.textContent=Q.right+' / '+Q.tried; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); }
+  function verdict(ok, html){ return '<div class="qverdict '+(ok===null?'wait':ok?'ok':'no')+'">'+(ok===null?'':ok?'<b>✓ Correct.</b> ':'<b>✗ Not quite.</b> ')+html+'</div>'; }
+  function body(prompt, extra){ qBody.innerHTML='<p class="qprompt">'+prompt+'</p>'+(extra||'')+'<div id="em-q-v" aria-live="polite"></div>'; }
+  function say(html){ $('#em-q-v').innerHTML=html; }
+  function opts(list,two){ return '<div class="qopts'+(two?' two':'')+'" id="em-q-opts">'+list.map(function(o,i){ return '<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+(two?'':'<b>'+'ABCD'[i]+'</b>&nbsp; ')+o[1]+'</button>'; }).join('')+'</div>'; }
+  function markOpts(right){ each(qBody.querySelectorAll('#em-q-opts button'), function(b){ b.disabled=true; if(b.dataset.v===right) b.classList.add('is-right'); else if(pressed(b)) b.classList.add('is-wrong'); }); }
+  function chips(list){ return '<div class="qchips" id="em-q-chips">'+list.map(function(o){ return '<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'; }).join('')+'</div>'; }
+  function numIn(id,label,unit){ return '<label class="qnum"><span>'+label+'</span><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off"><span>'+unit+'</span></label>'; }
+  function val(id){ var s=$('#'+id).value.trim().replace(',','.').replace('−','-'); return s===''||isNaN(+s)?null:+s; }
+  function tick(ok,s){ return '<span class="v '+(ok?'ok':'no')+'"><i>'+(ok?'✓':'✗')+'</i>'+s+'</span>'; }
+  function eqBox(s){ var d=document.createElement('div'); d.className='eq'; d.innerHTML=FR(s); alignEquals(d); return '<details class="working"><summary>Show working</summary>'+d.outerHTML+'</details>'; }
+  function near(a,b,f){ return Math.abs(a-b)<=f*Math.abs(b); }
+  qBody.addEventListener('click', function(e){ var b=e.target.closest('#em-q-opts button, #em-q-chips button'); if(!b||b.disabled) return;
+    if(b.closest('#em-q-chips')){ toggle(b); return; }
+    each(qBody.querySelectorAll('#em-q-opts button'), function(x){ x.setAttribute('aria-pressed',String(x===b)); }); Q.sel=b.dataset.v; });
+  onPick(svg, function(p){ if(Q.on&&Q.kind==='radius'&&!Q.done){ Q.sel=p; drawDyn(); } });
+  // the radius of the circle for a p.d. and a coil current, cm
+  function rOf(V,I){ return ME*Math.sqrt(2*QE*V/ME)/(QE*KB*I)*100; }
+  // a set-up whose beam is a whole circle of radius between lo and hi cm
+  function circleSet(lo,hi){ var V, I, r, k=0; do{ V=pickOne([120,140,160,180,200,220,240,260,280,300]); I=Math.round((0.6+Math.random()*1.9)*20)/20; r=rOf(V,I); k++; }while((r<lo||r>hi)&&k<400); return {V:V, I:I}; }
+  function scene(o){ play(false); overlay=null; Q.sel=null; Q.c=null; set(Object.assign({rev:false, hide:{}}, o||{})); }
+  var WHY={
+    perp:'The magnetic force is perpendicular to the velocity (the direction of motion)',
+    centre:'So there is a centripetal acceleration, towards the centre of the circle',
+    size:'The force has a constant size, because B, q and v do not change',
+    nowork:'So the magnetic force does no work on the electrons',
+    along:'The magnetic force acts along the direction of motion',
+    coils:'The electrons are attracted towards the coils',
+    anode:'The magnetic force is balanced by the electric force from the anode',
+    vac:'There is no air in the bulb, so nothing can slow the electrons down'
+  };
+  var CH=[   // the radius question: what changes, and the factor it changes r by
+    {k:'I', f:2,   t:'The current in the coils is <b>doubled</b>.'},
+    {k:'I', f:0.5, t:'The current in the coils is <b>halved</b>.'},
+    {k:'V', f:2,   t:'The accelerating p.d. is <b>doubled</b>.'},
+    {k:'V', f:0.5, t:'The accelerating p.d. is <b>halved</b>.'}];
+  var KIND={
+    therm:{title:'The electron gun', deal:function(){ scene({V:200, I:1.5});
+        body('The cathode in the electron gun is heated by a current in it. What is the name of the process by which it releases electrons?',
+          opts(shuffle([['th','thermionic emission'],['pe','photoelectric emission'],['io','ionisation'],['bd','beta decay']]))); },
+      check:function(){ if(!Q.sel){ say(verdict(null,'Choose an answer first.')); return null; }
+        var ok=Q.sel==='th'; markOpts('th');
+        say(verdict(ok,'The (metal in the) cathode is heated by the current, and the electrons are released by <b>thermionic emission</b>. The p.d. between the cathode and the anode then accelerates them: the electric field does work on each electron, eV = ½mv².'));
+        return ok; }},
+    field:{title:'Which way is the field?', deal:function(){ var rev=Math.random()<0.5, c=circleSet(2.6,6.4);
+        scene({V:c.V, I:c.I, rev:rev, hide:{field:true, vectors:true}}); Q.c={rev:rev};
+        body('The diagram shows the path of the electron beam in the magnetic field'+(rev?' (it curves and hits the glass)':'')+'. The arrows on the path show the direction the electrons travel. What is the direction of the magnetic field?',
+          opts([['out','Out of the page'],['in','Into the page']],true)); },
+      check:function(){ if(!Q.sel){ say(verdict(null,'Choose an answer first.')); return null; }
+        var rev=Q.c.rev, want=rev?'in':'out', ok=Q.sel===want; markOpts(want); Q.hide={}; lastStats=''; draw();
+        say(verdict(ok,'At the gun the electrons move to the right and the beam curves '+(rev?'down':'up')+', so the magnetic force on them is <b>'+(rev?'downwards':'upwards')+'</b>, towards the centre of the curve. Electrons are negative, so the (conventional) current is to the <b>left</b>, opposite to their velocity. '+
+          (ib()?'The rule for the force on a moving charge, with the current to the left and the force '+(rev?'downwards':'upwards')+', gives':'Fleming&rsquo;s left-hand rule, with the current to the left and the force '+(rev?'downwards':'upwards')+', gives')+' the field <b>'+(rev?'into':'out of')+' the page</b>.'));
+        return ok; }},
+    why:{title:'Explain', deal:function(){ var c=circleSet(3.2,6.4), w=(Q.wn=(Q.wn||0)+1)%2?'circle':'ke';
+        scene({V:c.V, I:c.I}); Q.c={w:w, need:w==='circle'?['perp','centre']:['perp','nowork'], also:w==='circle'?['size']:[]};
+        var pool=w==='circle'?['perp','centre','size','along','coils','anode']:['perp','nowork','along','anode','vac'];
+        body(w==='circle'?'Explain why the electrons move in a <b>circle</b> in the magnetic field.':'Explain why the <b>kinetic energy</b> of the electrons stays constant in the magnetic field.',
+          '<p class="qsub">Choose the statements that make the explanation (2 marks), then Check.</p>'+chips(shuffle(pool.map(function(k){ return [k,WHY[k]]; })))); },
+      check:function(){ var c=Q.c, on=[], ok;
+        each(qBody.querySelectorAll('#em-q-chips button'), function(b){ if(pressed(b)) on.push(b.dataset.v); });
+        if(!on.length){ say(verdict(null,'Choose at least one statement first.')); return null; }
+        ok=c.need.every(function(k){ return on.indexOf(k)>=0; }) && on.every(function(k){ return c.need.indexOf(k)>=0||c.also.indexOf(k)>=0; });
+        each(qBody.querySelectorAll('#em-q-chips button'), function(b){ var k=b.dataset.v, good=c.need.indexOf(k)>=0||c.also.indexOf(k)>=0; b.disabled=true;
+          if(pressed(b)) b.classList.add(good?'is-right':'is-wrong'); else if(c.need.indexOf(k)>=0) b.classList.add('is-missed'); });
+        say(verdict(ok,c.w==='circle'?'The magnetic force on each electron is always <b>perpendicular to its velocity</b> (and constant in size), so it gives a <b>centripetal acceleration, towards the centre</b>: the path is a circle. (Watch the F arrow as the electron goes round.)'
+          :'The magnetic force is always <b>perpendicular to the velocity</b>, so it <b>does no work</b> on the electrons: their kinetic energy, and so their speed, does not change. Only their direction changes.'));
+        return ok; }},
+    radius:{title:'What happens to the circle?', deal:function(){ var ch=pickOne(CH), fr=ch.k==='I'?1/ch.f:Math.sqrt(ch.f), V, I, r, k=0, ok;
+        do{ V=ch.k==='V'?(ch.f>1?pickOne([100,120,140,150]):pickOne([200,240,260,280,300])):pickOne([120,140,160,180,200,220,240,260,280,300]);
+          I=ch.k==='I'?(ch.f>1?pickOne([0.6,0.7,0.8,0.9,1.0,1.1,1.2]):pickOne([1.2,1.4,1.6,1.8,2.0,2.2,2.4])):Math.round((0.6+Math.random()*1.9)*20)/20;
+          r=rOf(V,I); ok=Math.min(r*fr,r/fr)>=1.3 && Math.max(r*fr,r/fr)<=6.9; k++; }while(!ok&&k<500);
+        scene({V:V, I:I, hide:{vectors:true}});
+        var rs=[r*Math.min(fr,1/fr), r, r*Math.max(fr,1/fr)], want='ABC'[fr<1?0:2];
+        Q.c={ch:ch, fr:fr, V:V, I:I, r:r, rs:rs, want:want};
+        overlay=candidates;
+        body(ch.t+' Which path, A, B or C, will the beam follow?','<p class="qsub">Click a path on the diagram (or Tab to it and press Enter), then Check to see the beam.</p>'); },
+      check:function(){ if(!Q.sel){ say(verdict(null,'Click a path on the diagram first.')); return null; }
+        var c=Q.c, ok=Q.sel===c.want, ch=c.ch, up=c.fr>1, sq=ch.k==='V', fT=sq?'√2 = 1.41':'2';
+        if(ch.k==='I') setI(c.I*ch.f); else setV(c.V*ch.f);
+        Q.hide={}; changed();
+        var why=ch.k==='I'?'B is proportional to the current in the coils, so B is '+(ch.f>1?'doubled':'halved')+'. The speed of the electrons has not changed.'
+          :'The electrons gain kinetic energy eV = ½mv², so v is proportional to √V: '+(ch.f>1?'doubling':'halving')+' V makes v '+fT+' times '+(ch.f>1?'larger':'smaller')+'. B has not changed.';
+        say(verdict(ok,why+' '+(ib()?'qvB = [[mv²|r]], so r = [[mv|qB]]':'r = [[p|BQ]], with p = mv')+': the radius is <b>'+fT+' times '+(up?'larger':'smaller')+'</b>, path <b>'+c.want+'</b>.'));
+        $('#em-q-v').innerHTML=FR($('#em-q-v').innerHTML);
+        return ok; }},
+    calc:{title:'Find the charge-to-mass ratio', deal:function(){ var c=circleSet(2.6,6.6);
+        scene({V:c.V, I:c.I, hide:{v:true, p:true, r:true, qm:true}}); Q.c={V:c.V, B:Bf(), d:2*rShown()};
+        var bT=sig(Q.c.B*1e3,3)+' × 10⁻³ T', s=ib()?'q':'e';
+        body('The accelerating p.d. is '+c.V+' V and the magnetic flux density is '+bT+'. The top of the circle on the scale gives its <b>diameter</b>.'+(ib()?'':'<br>e = 1.60 × 10⁻¹⁹ C &nbsp; m = 9.11 × 10⁻³¹ kg'),
+          '<p class="qsub">'+(ib()?'(a) Read the diameter. (b) Determine [['+s+'|m]], using '+s+'V = ½mv² and '+s+'vB = [[mv²|r]].':'(a) Read the diameter. (b) Show that v is about '+sci(vel(),1)+' m s⁻¹ (3 s.f.). (c) Calculate [[e|m]].')+'</p>'+
+          numIn('em-a1','(a) d =','cm')+(ib()?numIn('em-a2','(b) [['+s+'|m]] =','× 10¹¹ C kg⁻¹'):numIn('em-a2','(b) v =','× 10⁶ m s⁻¹')+numIn('em-a3','(c) [[e|m]] =','× 10¹¹ C kg⁻¹')));
+        qBody.innerHTML=FR(qBody.innerHTML); },
+      check:function(){ var c=Q.c, d=val('em-a1'), b=val('em-a2'), x=ib()?0:val('em-a3'), s=ib()?'q':'e';
+        if(d===null||b===null||x===null){ say(verdict(null,'Type '+(ib()?'both answers':'all three answers')+' first.')); return null; }
+        var v=vel(), okD=Math.abs(d-c.d)<=0.3, r=d/200, rT=sig(c.d/2/100,3), bT=sig(c.B*1e3,3)+' × 10⁻³', ok, tks, w;
+        each(qBody.querySelectorAll('input'), function(i){ i.disabled=true; });
+        if(ib()){ var qm=2*c.V/(c.B*c.B*r*r), qm0=2*c.V/(c.B*c.B*(c.d/200)*(c.d/200)), okQ=near(b*1e11,qm,0.03)||near(b*1e11,qm0,0.03); ok=okD&&okQ;
+          tks=tick(okD,'(a) d = '+c.d.toFixed(1)+' cm (allow ± 0.3 cm), so r = '+rT+' m')+tick(okQ,'(b) [[q|m]] = '+sci(qm0,3)+' C kg⁻¹'+(okD?'':' (from your diameter: '+sci(qm,3)+')'));
+          w='qV = ½mv²<br>v² = [[2qV|m]]<br>qvB = [[mv²|r]]<br>v = [[qBr|m]]<br>v² = [[q²B²r²|m²]]<br>[[2qV|m]] = [[q²B²r²|m²]]<br>[[q|m]] = [[2V|B²r²]]<br>[[q|m]] = [[2 × '+c.V+'|('+bT+')² × ('+rT+')²]]<br>[[q|m]] = '+sci(qm0,3)+' C kg⁻¹'; }
+        else { var okV=near(b*1e6,v,0.01), em=(okV?v:b*1e6)/(r*c.B), em0=v/(c.d/200*c.B), okE=near(x*1e11,em,0.03)||near(x*1e11,em0,0.03); ok=okD&&okV&&okE;
+          tks=tick(okD,'(a) d = '+c.d.toFixed(1)+' cm (allow ± 0.3 cm), so r = '+rT+' m')+tick(okV,'(b) v = '+sci(v,3)+' m s⁻¹')+tick(okE,'(c) [[e|m]] = '+sci(em0,3)+' C kg⁻¹'+(okD&&okV?'':' (from your answers: '+sci(em,3)+')'));
+          w='eV = ½mv²<br>v² = [[2eV|m]]<br>v² = [[2 × 1.60 × 10⁻¹⁹ × '+c.V+'|9.11 × 10⁻³¹]]<br>v = '+sci(v,3)+' m s⁻¹<br>r = [[p|BQ]]<br>r = [[mv|Be]]<br>[[e|m]] = [[v|rB]]<br>[[e|m]] = [['+sci(v,3)+'|'+rT+' × '+bT+']]<br>[[e|m]] = '+sci(em0,3)+' C kg⁻¹'; }
+        Q.hide={}; lastStats=''; draw();
+        say(verdict(ok,FR(tks)+eqBox(w)+'<span class="model">Accepted value 1.76 × 10¹¹ C kg⁻¹: within a few per cent agrees, given the uncertainty in the diameter.</span>'));
+        return ok; }}
+  };
+  // the three paths offered in the radius question, on the exam diagram: circles through the gun, smallest A
+  function candidates(L){ var c=Q.c, D=L.D, g='<g class="cands">';
+    if(!c||!c.rs) return '';
+    c.rs.forEach(function(r,i){ var k='ABC'[i], cx=D.x, cy=D.y-(-GUN+r)*SD, R=r*SD, th=-Math.PI*(0.62+0.12*i), lx=cx+Math.sin(th)*(R+10), ly=cy+Math.cos(th)*(R+10)+4,
+        col=Q.done?(k===c.want?'var(--good)':k===Q.sel?'var(--bad)':'var(--ink-faint)'):k===Q.sel?'var(--topic)':'var(--ink-soft)', wd=k===Q.sel||(Q.done&&k===c.want)?2.6:1.6;
+      g+='<g class="pick cand" data-pick="'+k+'" role="button" tabindex="'+(Q.done?-1:0)+'" aria-label="Path '+k+'"'+(k===Q.sel?' aria-pressed="true"':'')+'>'+
+        '<circle class="hit" cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(R)+'"/>'+hoop(cx,cy,R,col,wd,' class="ring" stroke-dasharray="6 4"')+
+        lab(lx,ly,k,{a:'middle',fs:14,w:700,c:col})+'</g>'; });
+    return g+'</g>'; }
+  function qDeal(){ var K=kinds(); Q.kind=K[Q.n%K.length]; Q.done=false; KIND[Q.kind].deal();
+    $('#em-q-round').textContent='Question '+(Q.n+1)+' · '+KIND[Q.kind].title; qChk.hidden=false; qNx.hidden=true; lastStats=''; draw(); }
+  qChk.addEventListener('click', function(){ if(Q.done) return; var r=KIND[Q.kind].check(); if(r===null) return;
+    Q.done=true; Q.tried++; if(r) Q.right++; score(); qChk.hidden=true; qNx.hidden=false; drawDyn(); qNx.focus(); });
+  qNx.addEventListener('click', function(){ Q.n++; qDeal(); });
+  function setMode(m){ var on=m==='predict'; if(on===Q.on) return; Q.on=on; stage.classList.toggle('qmode',on); qCard.hidden=!on; play(false);
+    if(on){ Q.n=0; Q.right=Q.tried=0; $('#em-q-score').textContent='0 / 0'; qDeal(); }
+    else { overlay=null; Q.hide={}; Q.sel=null; Q.c=null; reset(); lastNote=lastStats=lastEq=''; draw(); } }
 
   // For a page that frames this one, and for the Questions: set it up, and read what happened.
   //   EM.set({V, I, rev, level:'ial'|'ib', play, u, hide:{field, path, vectors, radius, scale, V, I, B, v, p, r, qm}})
@@ -1022,8 +1166,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // start-up: ?level=ial or ib
   if(PW_LEVEL==='ial') levelSeg.pick('ial');
   PATH=pathOf(); EL.u=startU();
-  if(!EMBED && window.self===window.top) teachPage({svg:svg, mode:'em-mode', strip:['em-cgrid','em-jump-wrap'], q:null});
-  draw();
+  if(!EMBED && window.self===window.top && !/[?&]show=predict\b/.test(QS)) teachPage({svg:svg, mode:'em-mode', strip:['em-cgrid','em-jump-wrap'], q:{href:studentHref()}});
+  if(/[?&]show=predict\b/.test(QS)){ modeSeg.pick('predict'); setMode('predict'); }
+  else draw();
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
