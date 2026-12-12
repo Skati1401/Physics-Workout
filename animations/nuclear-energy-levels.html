@@ -472,7 +472,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <section class="card stage">
     <div>
-      <svg class="view" id="nl-svg" viewBox="0 0 860 350" role="group" aria-label="A nuclear energy level diagram: the parent nucleus at the top, the energy levels of the daughter nucleus below, slanting arrows for the alpha or beta decays and wavy arrows for the gamma photons, with the decaying nucleus drawn beside it. On the right, the energy spectra of the particles and of the gamma photons build up as the nuclei decay. Click an arrow to choose a route, and hover over a line of a spectrum to light up its arrow."></svg>
+      <svg class="view" id="nl-svg" viewBox="0 0 860 350" role="group" aria-label="A nuclear energy level diagram: the parent nucleus at the top, the energy levels of the daughter nucleus below, slanting arrows for the alpha or beta decays and wavy arrows for the gamma photons. Beside it the decaying nucleus is drawn as a ball of protons and neutrons, with the particles that leave it and the detectors that count them. On the right, the energy spectra of the particles and of the gamma photons build up as the nuclei decay. Click an arrow to choose a route, and hover over a line of a spectrum to light up its arrow."></svg>
       <div class="under">
         <div class="btn-group">
           <button class="btn btn-primary" id="nl-one" type="button">&#9654; One decay</button>
@@ -671,11 +671,14 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function fresh(){ return {n:0, cP:{}, cG:{}, hist:[], two:0}; }
   function gEdges(s){ var out=[]; Object.keys(s.g).forEach(function(f){ s.g[f].forEach(function(b){ out.push({from:+f, to:b[0], E:s.L[f]-s.L[b[0]], quiet:!!b[2], key:f+'-'+b[0]}); }); }); return out.sort(function(a,b){ return b.from-a.from || a.to-b.to; }); }
 
-  // ---- layout: the level diagram on the left, the two spectra on the right; on a phone the spectra go under the diagram
+  // ---- layout: the level diagram on the left, the nucleus and its detectors in the middle, the two spectra on the right;
+  //      on a phone the nucleus goes in the clear corner of the diagram and the spectra go under it
   var LY, D, S1, S2;
   function layout(){
     LY=sizeView(svg, {VW:860, VH:350}, {VW:430, VH:712});
-    if(LY.VW===860){ D={x:6, y:6, w:440, h:338}; S1={x:510, y:24, w:330, h:112}; S2={x:510, y:194, w:330, h:112}; }
+    if(LY.VW===860){ D={x:6, y:6, w:440, h:338};
+      if(Q.on){ S1={x:510, y:24, w:330, h:112}; S2={x:510, y:194, w:330, h:112}; }   // a question keeps the whole right-hand side for its text or its spectra
+      else { S1={x:648, y:24, w:196, h:104}; S2={x:648, y:198, w:196, h:104}; } }      // Explore: the nucleus and its detectors stand between the diagram and the spectra
     else { D={x:2, y:4, w:426, h:330}; S1={x:62, y:376, w:340, h:112}; S2={x:62, y:556, w:340, h:112}; }
   }
 
@@ -694,13 +697,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     out+=arrow(ax, Y.G+14, ax, D.y+8, 'var(--ink-faint)', 1.4)+'<text transform="translate('+f1(ax-7)+' '+f1(D.y+70)+') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--ink-soft)">energy</text>';
     if(Y.brk){ var by=Y.P+30; out+=ln(ax-6,by+3,ax+6,by-3,'var(--ink-faint)',1.4)+ln(ax-6,by+9,ax+6,by+3,'var(--ink-faint)',1.4)+rect(ax-2,by+1,4,4.5,'var(--panel)'); }
     // the parent's level
-    out+=ln(px0, Y.P, px1, Y.P, 'var(--ink)', 2.4);
+    out+=ln(px0, Y.P, px1, Y.P, 'var(--ink)', 2.6, ' stroke-linecap="round"');
     out+=txt(px0+4, Y.P-9, nucS(s.A, s.p)+(o.parentLab||''), {fs:15, w:600, c:'var(--ink)'});
     if(!o.hideVals && !(o.values && o.values.P==='')) out+=txt(px1+6, Y.P+4, (o.values&&o.values.P!=null?o.values.P:fE(s.Q))+' MeV', {fs:12});
     // the daughter's levels
     for(i=0;i<nP;i++){
       var y=Y.ys[i], on=o.qpick==='L:'+i;
-      out+=ln(lx0, y, lx1, y, on?'var(--topic)':'var(--ink)', on?3.4:2, s.meta===i?' stroke-dasharray="7 4"':'');
+      out+=ln(lx0, y, lx1, y, on?'var(--topic)':'var(--ink)', on?3.4:2.2, s.meta===i?' stroke-dasharray="7 4"':' stroke-linecap="round"');
       out+=rect(lx0, y-6, lx1-lx0, 12, 'transparent', ' data-q="L:'+i+'" style="cursor:pointer"');
       var lab = o.hideVals ? '' : (o.values&&o.values.L ? o.values.L[i] : s.lab ? s.lab[i] : fE(s.L[i])+' MeV');
       if(o.qmark && o.qmark.L===i) lab='?';
@@ -715,7 +718,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(o.routes) ks=o.routes.slice();
     ks.forEach(function(lv, j){
       var x1=px0+18+j*(ks.length>3?24:30), x2=lx0+14+j*(ks.length>3?18:22), y2=Y.ys[lv]-1, k2='p:'+lv;
-      var on = o.lit===k2 || o.hl===k2 || o.qpick===('a:'+lv) || (o.prog && o.prog.d.lv===lv);
+      var on = o.lit===k2 || o.hl===k2 || o.qpick===('a:'+lv) || (o.prog && !o.prog.fast && o.prog.d.lv===lv);
       out+='<g'+dim(on)+'>'+arrow(x1, Y.P+2, x2, y2, o.qpick===('a:'+lv)?'var(--topic)':col, on?3:1.8)+'</g>';
       out+=ln(x1, Y.P+2, x2, y2, 'transparent', 14, ' data-q="a:'+lv+'" data-route="'+lv+'" style="cursor:pointer"');
       routes.push({lv:lv, x1:x1, y1:Y.P+2, x2:x2, y2:y2});
@@ -740,57 +743,120 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     // the decay in progress: a particle along its arrow, then a photon down each γ step
     if(o.prog){
       var p=o.prog, R=routes.filter(function(r){ return r.lv===p.d.lv; })[0];
-      if(p.ph==='p' && R) out+=circ(R.x1+(R.x2-R.x1)*p.f, R.y1+(R.y2-R.y1)*p.f, s.kind==='a'?5.5:3.8, col, ' stroke="var(--panel)" stroke-width="1.5"');
+      if(p.ph==='p' && R) out+=circ(R.x1+(R.x2-R.x1)*p.f, R.y1+(R.y2-R.y1)*p.f, (s.kind==='a'?5.5:3.8)+1.2, 'var(--panel)')+ball(R.x1+(R.x2-R.x1)*p.f, R.y1+(R.y2-R.y1)*p.f, s.kind==='a'?5.5:3.8, col);
       if(p.ph==='g'){ var e=p.d.g[p.i], j=ge.map(function(x){ return x.key; }).indexOf(e.from+'-'+e.to);
         if(j>=0){ var x=gX(j), ya=Y.ys[e.from], yb=Y.ys[e.to], yy=ya+(yb-ya)*p.f; out+=e.quiet?circ(x,yy,3,'var(--ink-faint)'):wavy(x, Math.max(ya,yy-16), x, yy, 'var(--gamma)', 2.6); } }
     }
     return out;
   }
 
-  // ---- the decaying nucleus, drawn small beside the diagram
+  // ---- the decaying nucleus (redrawn on Fable, 12 Dec 2026): a ball of protons and neutrons, with the particles that leave it and,
+  //      in the wide picture, the detectors that count them, each beside its own spectrum. On a phone it goes in the clear corner
+  //      of the diagram, with no detectors. One drawing serves both: sceneLay() gives the places.
+  function defs(){
+    return '<defs>'
+      +'<radialGradient id="nl-g-shine" cx="0.34" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></radialGradient>'
+      +'<radialGradient id="nl-g-dome" cx="0.36" cy="0.32" r="0.8"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></radialGradient>'
+      +'<radialGradient id="nl-g-glow"><stop offset=".5" style="stop-color:var(--gamma)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--gamma)" stop-opacity="0"/></radialGradient>'
+      +'<linearGradient id="nl-g-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--case-t)"/><stop offset=".22" style="stop-color:var(--steel-hi)"/><stop offset=".5" style="stop-color:var(--case-f)"/><stop offset="1" style="stop-color:var(--case-s)"/></linearGradient>'
+      +'</defs>';
+  }
+  function ball(x, y, r, col){ return circ(x, y, r, col)+circ(x, y, r, 'url(#nl-g-shine)'); }
+  // the nucleons of the nucleus: fixed places on a spiral, the middle ones drawn last so that they stand in front
+  var NPTS=(function(){ var a=[], n=40, rim=13, i, h;   // the last 13 stand on the rim, so the ball has an even edge
+    for(i=0;i<n;i++){ h=Math.sin(i*12.9898+4.1)*43758.5453; a.push({rho:i>=n-rim ? 1 : Math.sqrt((i+0.5)/(n-(rim+1)/2)), th:i*2.39996, p:(h-Math.floor(h))<0.42}); } return a; })();
+  function edgeNeutron(ang){   // the neutron on the rim that is nearest the direction ang: the one that turns into a proton in a β⁻ decay
+    var best=-1, bv=-9; NPTS.forEach(function(q, i){ var v=Math.cos(q.th-ang)+q.rho; if(!q.p && q.rho>0.6 && v>bv){ bv=v; best=i; } }); return best;
+  }
+  function nucBall(cx, cy, R, o){
+    o=o||{}; var rb=R*0.2, out='', i, q;
+    if(o.glow) out+=circ(cx, cy, R+o.glow, 'url(#nl-g-glow)');
+    out+=circ(cx, cy, R-0.5, 'var(--steel-sh)');
+    for(i=NPTS.length-1;i>=0;i--){ q=NPTS[i];
+      out+=ball(cx+Math.cos(q.th)*q.rho*(R-rb*0.9), cy+Math.sin(q.th)*q.rho*(R-rb*0.9), rb, (q.p || o.flip===i) ? 'var(--prot)' : 'var(--neut)'); }
+    return out+circ(cx, cy, R+0.3, 'url(#nl-g-dome)');
+  }
+  function alphaBall(x, y, rb){ var k=rb*0.66;   // two protons and two neutrons
+    return ball(x-k, y-k*0.85, rb, 'var(--neut)')+ball(x+k, y-k*0.85, rb, 'var(--prot)')+ball(x-k*0.75, y+k*0.8, rb, 'var(--prot)')+ball(x+k*1.05, y+k*0.75, rb, 'var(--neut)');
+  }
+  // a detector: a probe lying on its side, its window (at x, y) facing the nucleus, with a band in the colour of what it counts
+  function detector(x, y, col, lit, label, above){
+    var L=44, r=14, out='', e=function(rx, ry, fill, extra){ return '<ellipse cx="'+f1(x)+'" cy="'+f1(y)+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'"'+(extra||'')+'/>'; };
+    out+=rect(x, y-r, L, 2*r, 'url(#nl-g-tube)', ' rx="3"')+rect(x+L-13, y-r, 6, 2*r, col)+rect(x+L-13, y-r, 6, 2*r, 'url(#nl-g-tube)', ' opacity=".35"');
+    out+=e(5, r, 'var(--plug-k)', ' stroke="var(--steel-hi)" stroke-width="1.4"')+e(2.6, r-3.6, 'var(--steel-hi)', ' opacity=".16"');
+    if(lit>0) out+=e(3.4, r-2.6, col, ' opacity="'+Math.min(1,lit).toFixed(2)+'"');
+    return out+txt(x+L, above ? y-r-9 : y+r+17, label, {fs:11.5, a:'end', halo:1});
+  }
+  function sceneLay(){
+    if(LY.VW===860) return {cx:492, cy:172, R:34, pTo:[560,76], gTo:[560,250], nTo:[485,296], det:1, name:[478,124], tag:[478,108], rec:[-0.58,0.81], recLab:[444,238,'start'], bar:{x:446, y:24, w:100, lx:446, ly:18, la:'start'}};
+    return {cx:326, cy:50, R:17, pTo:[412,20], gTo:[412,82], nTo:[276,74], det:0, name:[326,82], tag:null, rec:[-0.92,0.4], recLab:[280,72,'end'], bar:{x:300, y:6, w:76, lx:294, ly:15, la:'end'}};
+  }
   function nucleus(s, o){
-    var cx=D.x+D.w-46, cy=D.y+40, out='', p=o.prog, lv=0, r=15, i;
-    if(LY.VW!==860){ cx=D.x+D.w-62; }
-    function ball(x,y,rr,col){ var b=circ(x,y,rr,col,' stroke="var(--panel)" stroke-width="1.2"'); return b+circ(x-rr*0.3,y-rr*0.35,rr*0.3,'#fff',' opacity=".45"'); }
-    function cluster(x,y,rr){ var g=circ(x,y,rr,'var(--nuc)',' stroke="var(--ink-faint)" stroke-width="1"'), k;
-      for(k=0;k<7;k++){ var a=k*2.4, d=rr*0.5*((k%3)/2+0.4); g+=circ(x+Math.cos(a)*d, y+Math.sin(a)*d, rr*0.26, k%2?'var(--prot)':'var(--neut)'); } return g; }
-    var shift=0, excited=false, lab=nucS(s.A, s.p);
-    if(p){
-      var f=p.ph==='p'?p.f:1;
-      lab=nucS(s.A, s.d); lv = p.ph==='p' ? p.d.lv : p.d.g[p.i].from;
+    var B=sceneLay(), p=o.prog, fast=!!(p && p.fast), cx=B.cx, cy=B.cy, R=B.R, rb=R*0.2, out='', parts='', i;
+    var col = s.kind==='a' ? 'var(--alpha)' : 'var(--beta)', hasG = s.part!=='b';
+    function along(to, f, r0){ var a=Math.atan2(to[1]-cy, to[0]-cx), L=Math.hypot(to[0]-cx, to[1]-cy), d=r0+(L-r0)*f; return [cx+Math.cos(a)*d, cy+Math.sin(a)*d]; }
+    function fade(f, body){ return f>0.86 ? '<g opacity="'+Math.max(0,(1-f)/0.14).toFixed(2)+'">'+body+'</g>' : body; }
+    function photon(f, w){   // a short wave train that comes out of the nucleus and travels to the γ detector
+      var a=Math.atan2(B.gTo[1]-cy, B.gTo[0]-cx), L=Math.hypot(B.gTo[0]-cx, B.gTo[1]-cy), dh=R+4+(L-R-4)*f, dt=Math.max(R+2, dh-30);
+      return dh-dt<13 ? '' : wavy(cx+Math.cos(a)*dt, cy+Math.sin(a)*dt, cx+Math.cos(a)*dh, cy+Math.sin(a)*dh, 'var(--gamma)', w); }
+    var litP=0, litG=0, lab=nucS(s.A, s.p), excited=false, sh=0, flip=null, glow=0, q;
+    if(fast){
+      // one of a run of 100: the nucleus stays as the parent and only the particles are drawn, as a stream into the detectors
+      litP=0.85; litG = hasG ? 0.85 : 0; q=along(B.pTo, p.f, R);
+      parts += s.kind==='a' ? alphaBall(q[0], q[1], rb) : ball(q[0], q[1], 3.6, col);
+      if(s.kind==='b'){ var n0=along(B.nTo, Math.max(0,p.f-0.25), R+3), n1=along(B.nTo, p.f, R+3); parts+=ln(n0[0], n0[1], n1[0], n1[1], 'var(--nu)', 1.5, ' stroke-dasharray="3 2"'); }
+      if(p.d.g.some(function(g){ return !g.quiet; })) parts+=photon(p.f, 1.8);
+    } else if(p){
+      var f = p.ph==='p' ? p.f : 1, lv = p.ph==='p' ? p.d.lv : p.d.g[p.i].from;
+      lab=nucS(s.A, s.d);
       excited = lv>0 && !(p.ph==='g' && p.f>0.5 && p.d.g[p.i].to===0);
+      if(excited) glow=9+1.6*Math.sin(p.f*Math.PI*4);
       if(s.kind==='a'){
-        shift=6*f;   // the recoil, drawn much larger than it is
-        out+=ball(cx-20-62*f, cy-10-14*f, 5.5, 'var(--alpha)')+txt(cx-20-62*f, cy-22-14*f, 'α', {fs:12, w:700, c:'var(--alpha)', a:'middle', halo:1});
-        if(f>0.3) out+=arrow(cx+r+shift+3, cy, cx+r+shift+5+10*f, cy, 'var(--ink-faint)', 1.2)+txt(cx+r+6, cy+17, 'recoil', {fs:10.5, halo:1});
+        sh=7*f;   // the recoil, drawn much larger than it is
+        if(p.ph==='p'){ q=along(B.pTo, f, R*0.6); parts+=fade(f, alphaBall(q[0], q[1], rb)+(f<0.74 ? txt(q[0]+rb*2+7, q[1]+rb+6, 'α', {fs:13, w:700, c:col, halo:1}) : '')); litP=(f-0.86)/0.14; }
+        if(f>0.3){ var r0=[cx+B.rec[0]*(R+4+sh), cy+B.rec[1]*(R+4+sh)];
+          out+=arrow(r0[0], r0[1], r0[0]+B.rec[0]*(8+8*f), r0[1]+B.rec[1]*(8+8*f), 'var(--ink-soft)', 1.6)+txt(B.recLab[0], B.recLab[1], 'recoil', {fs:11, a:B.recLab[2], halo:1}); }
       } else {
-        var se=p.d.ep/p.d.E, sv=1-se;
-        out+=arrow(cx-17, cy-4, cx-17-62*se*f-4, cy-4-10*se*f-1, 'var(--beta)', 1.6)+ball(cx-17-62*se*f, cy-4-10*se*f, 3.6, 'var(--beta)')+txt(cx-24-62*se*f, cy-10-10*se*f, 'e⁻', {fs:12, w:700, c:'var(--beta)', a:'end', halo:1});
-        out+=arrow(cx-14, cy+8, cx-14-62*sv*f-4, cy+8+12*sv*f+1, 'var(--nu)', 1.4, ' stroke-dasharray="3 2"')+txt(cx-22-62*sv*f, cy+22+12*sv*f, 'ν̄', {fs:13, w:700, c:'var(--nu)', a:'end', halo:1});
-        // the energy shared: a bar above the nucleus
-        var bw=76, bx=cx-bw/2, byy=D.y+4;
-        if(f>0.2){ out+=rect(bx, byy, bw*se, 9, 'var(--beta)', ' rx="2"')+rect(bx+bw*se, byy, bw*sv, 9, 'var(--nu)', ' rx="2"')+txt(bx-6, byy+9, 'Q shared: e⁻ | ν̄', {fs:10.5, a:'end'}); }
+        var se=p.d.ep/p.d.E, sv=1-se, aP=Math.atan2(B.pTo[1]-cy, B.pTo[0]-cx), bx=B.bar;
+        flip=edgeNeutron(aP);   // a neutron has become a proton
+        if(p.ph==='p'){ var e0=along(B.pTo, 0, R*0.8); q=along(B.pTo, f, R*0.8);
+          parts+=fade(f, ln(e0[0], e0[1], q[0], q[1], col, 1.4, ' opacity=".45" stroke-linecap="round"')+ball(q[0], q[1], 3.8, col)+(f>0.24 && f<0.74 ? txt(q[0]+9, q[1]+13, 'e⁻', {fs:13, w:700, c:col, halo:1}) : '')); litP=(f-0.86)/0.14; }
+        // the antineutrino leaves too, and no detector counts it
+        var v0=along(B.nTo, 0, R+3), v1=along(B.nTo, f, R+3);
+        if(f>0.04) parts+=arrow(v0[0], v0[1], v1[0], v1[1], 'var(--nu)', 1.5, ' stroke-dasharray="3 2"')+(f>0.2 ? txt(v1[0]-9, v1[1]-2, 'ν̄', {fs:13, w:700, c:'var(--nu)', a:'end', halo:1}) : '');
+        if(B.det && f>0.7) parts+=txt(B.nTo[0], B.nTo[1]+18, 'not detected', {fs:11, a:'middle', c:'var(--nu)', halo:1});
+        // the energy shared: a bar
+        if(f>0.2) out+=rect(bx.x, bx.y, bx.w*se, 9, 'var(--beta)', ' rx="2"')+rect(bx.x+bx.w*se, bx.y, bx.w*sv, 9, 'var(--nu)', ' rx="2"')+txt(bx.lx, bx.ly, 'Q shared: e⁻ | ν̄', {fs:11, a:bx.la});
       }
-      if(p.ph==='g' && !p.d.g[p.i].quiet) out+=wavy(cx+12, cy-8, cx+12+48*p.f, cy-8-26*p.f, 'var(--gamma)', 1.8)+(p.f>0.4?txt(cx+18+48*p.f, cy-20-26*p.f, 'γ', {fs:13, w:700, c:'var(--gamma)', a:'middle', halo:1}):'');
+      if(p.ph==='g' && !p.d.g[p.i].quiet){ q=along(B.gTo, p.f, R+4);
+        parts+=fade(p.f, photon(p.f, 2.2)+(p.f>0.2 && p.f<0.74 ? txt(q[0]+7, q[1]-9, 'γ', {fs:13, w:700, c:'var(--gamma)', halo:1}) : '')); litG=(p.f-0.86)/0.14; }
     }
-    if(excited) out+=circ(cx+shift, cy, r+6, 'none', ' stroke="var(--gamma)" stroke-width="2" stroke-dasharray="3 3"');
-    out+=cluster(cx+shift, cy, r);
-    out+=txt(cx+shift, cy+r+16, lab+(excited?'*':''), {fs:13, w:600, c:'var(--ink)', a:'middle'});
-    return out;
+    if(B.det){
+      out+=detector(B.pTo[0], B.pTo[1], col, litP, (s.kind==='a' ? 'α' : 'β⁻')+' detector', true);
+      if(hasG) out+=detector(B.gTo[0], B.gTo[1], 'var(--gamma)', litG, 'γ detector', false);
+    }
+    out+=nucBall(cx+B.rec[0]*sh, cy+B.rec[1]*sh, R, {glow:glow, flip:flip});
+    out+=txt(B.name[0], B.name[1], lab+(excited?'*':''), {fs:13.5, w:600, c:'var(--ink)', a:'middle'});
+    if(B.tag && excited) out+=txt(B.tag[0], B.tag[1], 'excited', {fs:11.5, w:600, c:'var(--gamma)', a:'middle', halo:1});
+    return '<g pointer-events="none">'+out+parts+'</g>';
   }
 
   // ---- a spectrum: lines (discrete) or a histogram (continuous), number against energy
   function niceStep(span, n){ var raw=span/n, e=Math.pow(10,Math.floor(Math.log10(raw))), m=raw/e; return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e; }
   function dpOf(step){ var d=0; while(Math.abs(step*Math.pow(10,d)-Math.round(step*Math.pow(10,d)))>1e-6 && d<5) d++; return d; }
   function xAxis(lo, hi){ var st=niceStep(hi-lo, 4); return {lo:Math.floor(lo/st+1e-9)*st, hi:Math.ceil(hi/st-1e-9)*st, st:st, dp:dpOf(st)}; }
+  function fold2(t){ var m=t.length/2, best=-1, i; for(i=0;i<t.length;i++) if(t.charAt(i)===' ' && (best<0 || Math.abs(i-m)<Math.abs(best-m))) best=i; return best<0 ? [t] : [t.slice(0,best), t.slice(best+1)]; }   // one line into two, at the space nearest the middle
+  function foldN(t, n){ var out=[], cur=''; t.split(' ').forEach(function(w){ if(cur && (cur+' '+w).length>n){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); return out; }
   function spectrum(B, title, col, ax, items, hist, o){
     o=o||{}; var out='', mx=4, i, X=function(E){ return B.x+(E-ax.lo)/(ax.hi-ax.lo)*B.w; };
     items.forEach(function(it){ mx=Math.max(mx, it.n); }); if(hist) hist.forEach(function(v){ mx=Math.max(mx, v||0); });
-    var yst=Math.max(1, niceStep(mx, 3)), top=Math.ceil(mx*1.12/yst)*yst, Y=function(n){ return B.y+B.h-n/top*B.h; };
-    out+=txt(B.x-2, B.y-10, title, {fs:12.5, w:700, c:col});
+    var yst=Math.max(1, niceStep(mx, 3)); if(yst===2.5) yst=2;   // counts are whole numbers
+    var top=Math.ceil(mx*1.12/yst)*yst, Y=function(n){ return B.y+B.h-n/top*B.h; };
+    var nar=B.w<260, tl=nar && title.length>26 ? fold2(title) : [title];
+    tl.forEach(function(t, k){ out+=txt(B.x-2, B.y-10-(tl.length-1-k)*14, t, {fs:12.5, w:700, c:col}); });
     out+=ln(B.x, B.y, B.x, B.y+B.h, 'var(--ink-faint)', 1.2)+ln(B.x, B.y+B.h, B.x+B.w, B.y+B.h, 'var(--ink-faint)', 1.2);
-    for(var t=0;t<=top+1e-9;t+=yst){ out+=ln(B.x-4, Y(t), B.x, Y(t), 'var(--ink-faint)', 1)+txt(B.x-7, Y(t)+4, String(Math.round(t)), {fs:10.5, a:'end'}); }
-    for(var e=ax.lo;e<=ax.hi+1e-9;e+=ax.st){ out+=ln(X(e), B.y+B.h, X(e), B.y+B.h+4, 'var(--ink-faint)', 1)+txt(X(e), B.y+B.h+18, e.toFixed(ax.dp), {fs:10.5, a:'middle'}); }
+    for(var t=0;t<=top+1e-9;t+=yst){ out+=ln(B.x-4, Y(t), B.x, Y(t), 'var(--ink-faint)', 1)+txt(B.x-7, Y(t)+4, String(Math.round(t)), {fs:11, a:'end'}); }
+    for(var e=ax.lo;e<=ax.hi+1e-9;e+=ax.st){ out+=ln(X(e), B.y+B.h, X(e), B.y+B.h+4, 'var(--ink-faint)', 1)+txt(X(e), B.y+B.h+18, e.toFixed(ax.dp), {fs:11, a:'middle'}); }
     out+=txt(B.x+B.w, B.y+B.h+30, 'energy / MeV', {fs:11, a:'end'});
     out+='<text transform="translate('+f1(B.x-34)+' '+f1(B.y+B.h/2)+') rotate(-90)" text-anchor="middle" font-size="11" fill="var(--ink-soft)">number</text>';
     if(hist){
@@ -798,19 +864,23 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       for(i=0;i<hist.length;i++) if(hist[i]) out+=rect(X(0)+i*bw+0.5, Y(hist[i]), bw-1, B.y+B.h-Y(hist[i]), col, ' opacity=".85"');
     }
     // label the lines, tallest first, wherever a label does not run into one already placed (the one lit up is always labelled)
-    var placed=[], lab={};
+    var placed=[], lab={}, infoL = o.info ? (nar ? foldN(o.info, Math.floor(B.w/7)) : [o.info]) : [], infoB = B.y+14+(infoL.length-1)*14;
     items.filter(function(it){ return it.n>0 && (o.hl ? o.hl===it.key : it.n>=mx*0.04); }).sort(function(a,b){ return b.n-a.n; }).forEach(function(it){
       var x=X(it.E), y=Y(it.n)-6;
-      if(placed.every(function(q){ return Math.abs(q[0]-x)>38 || Math.abs(q[1]-y)>13; })){ placed.push([x,y]); lab[it.key]=1; }
+      var clear = o.hl===it.key || items.every(function(u){ return u===it || !(u.n>0) || Math.abs(X(u.E)-x)>21 || Y(u.n)>y+3; });   // no taller line under the label
+      if(clear && placed.every(function(q){ return Math.abs(q[0]-x)>38 || Math.abs(q[1]-y)>13; })){ placed.push([x,y]); lab[it.key]=1; }
     });
     items.slice().sort(function(a,b){ return a.E-b.E; }).forEach(function(it){
       var x=X(it.E), on=o.hl===it.key;
       if(it.n>0) out+=ln(x, B.y+B.h, x, Y(it.n), col, on?6:4, ' stroke-linecap="butt"'+(o.hl&&!on?' opacity=".35"':''));
-      if(it.n>0 && lab[it.key]) out+=txt(x, Y(it.n)-6, fE(it.E), {fs:11, a:'middle', c:on?'var(--ink)':'var(--ink-soft)', w:on?700:null, halo:1});
+      if(it.n>0 && lab[it.key]){
+        if(on && infoL.length && Y(it.n)-16<infoB){ var rt=x>B.x+B.w/2; out+=txt(x+(rt?-7:7), Math.min(B.y+B.h-5, Math.max(Y(it.n)+11, infoB+14)), fE(it.E), {fs:11, a:rt?'end':'start', c:'var(--ink)', w:700, halo:1}); }   // beside its line, under the note
+        else out+=txt(x, Y(it.n)-6, fE(it.E), {fs:11, a:'middle', c:on?'var(--ink)':'var(--ink-soft)', w:on?700:null, halo:1});
+      }
       if(it.key) out+='<rect x="'+f1(x-8)+'" y="'+f1(B.y)+'" width="16" height="'+f1(B.h)+'" fill="transparent" data-hl="'+it.key+'" tabindex="0" role="button" aria-label="'+it.aria+'" style="cursor:pointer"/>';
     });
-    if(o.info) out+=txt(B.x+B.w, B.y+10, o.info, {fs:11.5, a:'end', c:'var(--ink)', halo:1});
-    if(o.empty) out+=txt(B.x+B.w/2, B.y+B.h/2, o.empty, {fs:12, a:'middle', c:'var(--ink-faint)'});
+    infoL.forEach(function(t, k){ out+=txt(B.x+B.w, B.y+10+k*14, t, {fs:11.5, a:'end', c:'var(--ink)', halo:1}); });
+    if(o.empty) (nar ? fold2(o.empty) : [o.empty]).forEach(function(t, k, all){ out+=txt(B.x+B.w/2, B.y+B.h/2+(k-(all.length-1)/2)*16, t, {fs:12, a:'middle', c:'var(--ink-faint)'}); });
     return out;
   }
   // the two spectra for scheme s with counts C
@@ -828,7 +898,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       out+=spectrum(S1, 'β⁻ electron energies', 'var(--beta)', axb, [], C.hist, {hmax:hm, info:o.info1, empty:empty});
       // the maximum energy of each route, marked on the axis
       var Xb=function(E){ return S1.x+(E-axb.lo)/(axb.hi-axb.lo)*S1.w; };
-      if(C.n>0) lines.forEach(function(L2, j){ var x=Xb(L2.E); out+=ln(x, S1.y+8, x, S1.y+S1.h, 'var(--beta)', 1.2, ' stroke-dasharray="4 3"')+txt(x+(j?-4:4), S1.y+8+j*14, 'max '+fE(L2.E), {fs:10.5, a:j?'end':'start', c:'var(--beta)', halo:1}); });
+      if(C.n>0) lines.forEach(function(L2, j){ var x=Xb(L2.E); var t2='max '+fE(L2.E), left=j || x+4+t2.length*6.7>LY.VW-4; out+=ln(x, S1.y+8, x, S1.y+S1.h, 'var(--beta)', 1.2, ' stroke-dasharray="4 3"')+txt(x+(left?-4:4), S1.y+8+j*14, t2, {fs:11, a:left?'end':'start', c:'var(--beta)', halo:1}); });
     }
     if(s.part==='b'){
       var ax2=xAxis(0, histMax(s));
@@ -847,7 +917,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function progress(){
     var c=S.cur; if(!c) return null;
     var t=c.t, segs=c.segs, k, acc=0;
-    for(k=0;k<segs.length;k++){ if(t<acc+segs[k]){ var f=(t-acc)/segs[k]; return k===0 ? {d:c.d, ph:'p', f:f, lit:[]} : {d:c.d, ph:'g', i:k-1, f:f, lit:c.d.g.slice(0,k).map(function(g){ return g.from+'-'+g.to; })}; } acc+=segs[k]; }
+    for(k=0;k<segs.length;k++){ if(t<acc+segs[k]){ var f=(t-acc)/segs[k]; return k===0 ? {d:c.d, ph:'p', f:f, lit:[], fast:segs[0]<0.5} : {d:c.d, ph:'g', i:k-1, f:f, lit:c.d.g.slice(0,k).map(function(g){ return g.from+'-'+g.to; })}; } acc+=segs[k]; }
     return {d:c.d, ph:'g', i:Math.max(0,c.d.g.length-1), f:1, lit:[]};
   }
   function infoFor(s, key){
@@ -859,11 +929,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   function draw(){
     layout();
-    if(Q.on && Q.view){ svg.innerHTML=NUS(Q.view()); return; }
+    if(Q.on && Q.view){ svg.innerHTML=NUS(defs()+Q.view()); return; }
     var s=sc(), p=progress(), hl=S.pin||S.hl;
     var o={prog:p, hl:hl}, info=infoFor(s, hl);
     var out=diagram(s, o)+nucleus(s, o)+spectra(s, S, {hl:hl, info1:hl&&(hl.charAt(0)==='p')?info:'', info2:hl&&(hl.charAt(0)!=='p')?info:''});
-    svg.innerHTML=NUS(out);
+    svg.innerHTML=NUS(defs()+out);
     readings();
   }
 
