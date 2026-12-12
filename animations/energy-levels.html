@@ -467,7 +467,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <section class="card stage">
     <div>
-      <svg class="view" id="el-svg" viewBox="0 0 860 372" role="group" aria-label="On the left, the apparatus: a gas, a slit, a prism and a screen. On the right, the energy level diagram of one atom of the gas, with the electron on one level. Underneath, the emission spectrum and the absorption spectrum on one wavelength scale. Choose a level to move the electron to it."></svg>
+      <svg class="view" id="el-svg" viewBox="0 0 860 372" role="group" aria-label="On the left, the apparatus: a gas, a slit, a diffraction grating and a screen. On the right, the energy level diagram of one atom of the gas, with the electron on one level. Underneath, the emission spectrum and the absorption spectrum on one wavelength scale. Choose a level to move the electron to it."></svg>
       <div class="under">
         <div class="btn-group">
           <button class="btn btn-primary q-hide" id="el-play" type="button">&#9654; Play</button>
@@ -702,7 +702,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- the picture: three panes. A: the apparatus (or, at IB HL, the Bohr atom). B: the energy level diagram of one atom.
   //      C: the emission and the absorption spectrum on one wavelength scale. Side by side and C underneath; one under the other on a phone.
   var svg=$('#el-svg'), LY=null, NARROW=false, PA, PB, PC, B={};
-  var AY=124, EXIT=[209.3,126], SCRX=267;   // pane A: the height of the beam, where it leaves the prism, the middle of the screen
+  var AY=124, EXIT=[201,124], SCRX=267;   // pane A: the height of the beam, where it leaves the diffraction grating (Alex, 13 Dec 2026: a grating, not a prism), the middle of the screen
   function layout(){
     LY=sizeView(svg,{VW:860,VH:372+(threeOn()?50:0)},{VW:430,VH:626+(threeOn()?64:0)});
     NARROW = LY.VW===430;
@@ -721,10 +721,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     B={x0:x0, x1:x1, yI:yI, y:y, ax:ax, home:x0+16, n:n, u:u};
   }
   // where a wavelength lands: on the screen in the apparatus, and along the two spectra
-  function scrY(l){
-    var a = l>750 ? 8-5*Math.min(1,Math.log(l/750)/Math.log(12)) : (l>=380 ? 32-24*(l-380)/370 : 32+6*Math.min(1,(380-l)/290));
-    return EXIT[1]+(SCRX-EXIT[0])*Math.tan(a*Math.PI/180);
+  function scrY(l,up){   // the first order below the beam (up: the first order above it). Angles chosen to fit the screen, longer wavelengths further out
+    var a = l>750 ? 34+6*Math.min(1,Math.log(l/750)/Math.log(12)) : (l>=380 ? 14+20*(l-380)/370 : 14-10*Math.min(1,(380-l)/290));
+    return EXIT[1]+(up?-1:1)*(SCRX-EXIT[0])*Math.tan(a*Math.PI/180);
   }
+  function scrEnd(l){ return [SCRX, scrY(l, Math.random()<0.5)]; }   // a photon goes into one of the two first orders
   var WLO=80, WHI=9000;
   function inScale(l){ return S.scale==='vis' ? vis(l) : (l>=WLO && l<=WHI); }
   function sx(l){ var u = S.scale==='vis' ? (l-380)/370 : Math.log(l/WLO)/Math.log(WHI/WLO); return PC.tx+u*PC.sw; }
@@ -759,7 +760,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function pathLen(P){ var a=0,i; for(i=1;i<P.length;i++) a+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]); return a; }
   function lab(x,y,s,tx,ty,o){ o=o||{}; return ln(o.lx==null?x:o.lx,o.ly==null?y+3:o.ly,tx,ty,'var(--ink-faint)',1)+txt(x,y,s,{a:o.a||'middle',fs:o.fs||11.5,halo:1}); }
 
-  // ---- pane A: the apparatus on a bench, seen from the side: gas, slit, prism, screen
+  // ---- pane A: the apparatus on a bench, seen from the side: gas, slit, diffraction grating, screen
   function apparatus(){
     var a=S.atom, em=S.mode==='em', on=started, gc=glow(a), g='', k, l, WHITE='#fff3c4';
     var title=txt(2,13,em?'Hot gas in a discharge tube':'White light through cool gas',{fs:12.5,c:'var(--ink)',w:600});
@@ -790,25 +791,29 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(em) g+=rect(69,118,7,12,'var(--steel)',' rx="2"')+rect(144,118,7,12,'var(--steel)',' rx="2"');
     g+=lab(110,99,em?'hot gas':'cool gas',110,110);
     // the slit: a plate with a narrow gap at the height of the beam
-    g+=box(164,94,3,27,3,-2,'var(--case-s)')+box(164,127,3,58,3,-2,'var(--case-s)')+lab(166,82,'slit',166,91);
-    // the prism on its table
-    g+=tube(200,147,200,184,4.4,'var(--steel)','var(--steel-hi)')+box(188,142,24,4,5,-3.5,'var(--steel)');
-    // the light after the prism: each colour is turned through its own angle
+    g+=box(164,94,3,27,3,-2,'var(--case-s)')+box(164,127,3,58,3,-2,'var(--case-s)')+lab(152,82,'slit',165,91,{lx:158,ly:85});
+    // the diffraction grating (Alex, 13 Dec 2026, in place of the prism): a glass slide ruled with fine lines, in a holder on a stand
+    g+=tube(201,147,201,184,4.4,'var(--steel)','var(--steel-hi)')+box(193,142,16,4,5,-3.5,'var(--steel)');
+    // the light after the grating: straight through (the zero order) and the first order on each side, each colour at its own angle
+    function both(fn){ fn(false); fn(true); }
     if(on){
+      g+=ln(EXIT[0],EXIT[1],SCRX,EXIT[1],em?gc:WHITE,em?1.6:2.4,' opacity="'+(em?(Object.keys(seen.em).length?0.8:0):0.9)+'"');
       if(em){
         Object.keys(seen.em).forEach(function(key){ var q=key.split('-'), l2=lamOf(gap(a,+q[0],+q[1])), v=vis(l2), op=Math.min(1,0.4+0.2*seen.em[key]);
-          g+=ln(EXIT[0],EXIT[1],SCRX,scrY(l2),lightColour(l2),v?2:1.4,' opacity="'+op.toFixed(2)+'"'+(v?'':' stroke-dasharray="3 3"'))+streak(l2,lightColour(l2),v?2.6:1.6,' opacity="'+op.toFixed(2)+'"'+(v?'':' stroke-dasharray="3 3"')); });
+          both(function(up){ var y=scrY(l2,up); g+=ln(EXIT[0],EXIT[1],SCRX,y,lightColour(l2),v?1.6:1.2,' opacity="'+op.toFixed(2)+'"'+(v?'':' stroke-dasharray="3 3"'))+ln(257.5,y+6.9,276.5,y-6.9,lightColour(l2),v?2.6:1.6,' opacity="'+op.toFixed(2)+'"'+(v?'':' stroke-dasharray="3 3"')); }); });
+        if(Object.keys(seen.em).length) g+=ln(257.5,EXIT[1]+6.9,276.5,EXIT[1]-6.9,gc,3);
       } else {
-        // a continuous spectrum: a fan of every colour, drawn as thin wedges from the prism, and as bands across the screen
-        for(l=750;l>380;l-=10){ var ya=scrY(l), yb=scrY(l-10)+0.3, c=lightColour(l-5);
-          g+=pg([EXIT,[SCRX,ya],[SCRX,yb]],c,' opacity=".82"')+pg([[257.5,ya+6.9],[276.5,ya-6.9],[276.5,yb-6.9],[257.5,yb+6.9]],c); }
+        // a continuous spectrum each side: thin wedges of every colour from the grating, and bands across the screen; white light straight through
+        both(function(up){ for(l=750;l>380;l-=10){ var ya=scrY(l,up), yb=scrY(l-10,up)+(up?-0.3:0.3), c=lightColour(l-5);
+          g+=pg([EXIT,[SCRX,ya],[SCRX,yb]],c,' opacity=".82"')+pg([[257.5,ya+6.9],[276.5,ya-6.9],[276.5,yb-6.9],[257.5,yb+6.9]],c); } });
+        g+=ln(257.5,EXIT[1]+6.9,276.5,EXIT[1]-6.9,WHITE,3.2);
         Object.keys(seen.ab).forEach(function(key){ var q=key.split('-'), l2=lamOf(gap(a,+q[0],+q[1])); if(!vis(l2)) return; var op=Math.min(1,0.8+0.2*seen.ab[key]);
-          g+=ln(EXIT[0],EXIT[1],SCRX,scrY(l2),'#0b0d12',1.8,' opacity="'+op.toFixed(2)+'"')+streak(l2,'#0b0d12',2.4,' opacity="'+op.toFixed(2)+'"'); });
+          both(function(up){ var y=scrY(l2,up); g+=ln(EXIT[0],EXIT[1],SCRX,y,'#0b0d12',1.6,' opacity="'+op.toFixed(2)+'"')+ln(257.5,y+6.9,276.5,y-6.9,'#0b0d12',2.4,' opacity="'+op.toFixed(2)+'"'); }); });
       }
     }
-    g+=pg([[184,142],[216,142],[200,104]],'var(--glass)',' opacity=".34"')+pg([[184,142],[216,142],[200,104]],'none',' stroke="var(--glass)" stroke-width="1.5" stroke-linejoin="round"')+
-      ln(188,137.5,199.6,110,'#fff',1.3,' stroke-linecap="round" opacity=".5"');
-    g+=lab(232,99,'prism',207,117,{lx:216,ly:101})+lab(268,54,'screen',268,64);
+    g+=rect(197,103,8,44,'var(--steel)',' rx="1.5"')+rect(199,105,4,40,'var(--glass-in)',' stroke="var(--glass)" stroke-width="1"');
+    for(k=0;k<9;k++) g+=ln(199.6,107+k*4.4,202.4,107+k*4.4,'var(--glass)',0.8);
+    g+=txt(224,74,'diffraction',{a:'middle',fs:11.5,halo:1})+lab(224,88,'grating',203,104,{lx:214,ly:91})+lab(268,54,'screen',268,64);
     // photons on their way, a flash where one is absorbed, a spark where a collision excites an atom
     var mv='';
     dots.forEach(function(d){ var p=along(d.p,d.s), tl={x:p.x-p.dx*15, y:p.y-p.dy*15};
@@ -935,17 +940,17 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
 
   // ---- pane A at IB higher level: the Bohr model of the hydrogen atom, with the orbits to scale (radius ∝ n²)
-  var BC=[168,134], A0=2.7;
-  function bohrR(k){ return A0*(k+1)*(k+1); }
+  var BC=[116,130];
+  function bohrR(k){ return 14+15*k; }   // not to scale (Alex, 13 Dec 2026: seeing every orbit matters more than scale; in the model r ∝ n²)
   function bohr(){
     var g='', n=S.atom.E.length, k, e=bohrE();
-    g+=txt(2,13,'Bohr model of the hydrogen atom',{fs:12.5,c:'var(--ink)',w:600})+txt(2,28,'orbits to scale: radius ∝ n²',{fs:11});
+    g+=txt(2,13,'Bohr model of the hydrogen atom',{fs:12.5,c:'var(--ink)',w:600})+txt(2,28,'not to scale: in the model, radius ∝ n²',{fs:11});
     for(k=0;k<n;k++) g+='<circle cx="'+BC[0]+'" cy="'+BC[1]+'" r="'+f1(bohrR(k))+'" fill="none" stroke="'+(k===S.lev&&!tr&&!gone?'var(--electron)':'var(--ink-faint)')+'" stroke-width="'+(k===S.lev&&!tr&&!gone?1.8:1)+'"/>';
     g+='<circle cx="'+BC[0]+'" cy="'+BC[1]+'" r="1.7" fill="#e5484d"/>';
-    // the orbits' names: n = 3 and 5 up to the right, n = 4 and 6 down to the right, so no two are close; n = 1 and 2 are too small, so theirs stand clear with a line
-    for(k=2;k<n;k++){ var r=bohrR(k), up=k%2===0; g+=txt(BC[0]+r*0.819+3,BC[1]+(up?-1:1)*r*0.574+(up?0:8),'n = '+(k+1),{fs:11.5,halo:1}); }
-    g+=lab(BC[0]-104,BC[1]+74,'n = 1',BC[0]-1.7,BC[1]+2.1,{lx:BC[0]-90,ly:BC[1]+62})+lab(BC[0]-122,BC[1]+44,'n = 2',BC[0]-9.6,BC[1]+4.8,{lx:BC[0]-103,ly:BC[1]+38});
-    g+=lab(BC[0]-112,BC[1]-66,'nucleus',BC[0]-1.5,BC[1]-1.2,{lx:BC[0]-90,ly:BC[1]-62});
+    // the orbits' names in a column on the right, each with a line to its orbit, so none lies across the rings
+    for(k=0;k<n;k++){ var r=bohrR(k), ly=BC[1]-58+24*k, lx=226, th=Math.atan2(ly-4-BC[1],lx-3-BC[0]);
+      g+=ln(BC[0]+r*Math.cos(th),BC[1]+r*Math.sin(th),lx-3,ly-4,'var(--ink-faint)',0.9)+txt(lx,ly,'n = '+(k+1),{fs:11.5,halo:1}); }
+    g+=lab(30,44,'nucleus',BC[0]-1.5,BC[1]-1.2,{lx:40,ly:48});
     var mv='';
     bph.forEach(function(p){ mv+=photon(p.x1,p.y1,p.x2,p.y2,p.t/p.d,p.l,{len:30,amp:3.6,w:2}); });
     if(!gone) mv+='<circle cx="'+f1(e[0])+'" cy="'+f1(e[1])+'" r="3.1" fill="var(--electron)" stroke="var(--panel)" stroke-width="1"/>';
@@ -1087,7 +1092,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(re){ var th=(Math.random()<0.5?1:-1)*(50+Math.random()*80)*Math.PI/180;
         addDot({p:[[absX,AY],[absX+85*Math.cos(th),AY-85*Math.sin(th)]],v:150,l:l,fade:true}); }
       else { var x0=96+Math.random()*30;
-        addDot({p:[[x0,AY-4+Math.random()*8],[150,AY],[165.5,AY],[191.6,AY],EXIT,[SCRX,scrY(l)]],v:230,l:l,end:function(){ seen.em[key]=(seen.em[key]||0)+1; tell('line',{key:key,l:l}); }}); }
+        addDot({p:[[x0,AY-4+Math.random()*8],[150,AY],[165.5,AY],[191.6,AY],EXIT,scrEnd(l)],v:230,l:l,end:function(){ seen.em[key]=(seen.em[key]||0)+1; tell('line',{key:key,l:l}); }}); }
       var p=bohrE(), t2=Math.random()*2*Math.PI;
       bph.push({x1:p[0],y1:p[1],x2:p[0]+200*Math.cos(t2),y2:p[1]+200*Math.sin(t2),t:0,d:1.3,l:l});
       say(); tell('done',last);
@@ -1123,7 +1128,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       } else {
         last={kind:'miss',j:i0,e:e,l:l}; cap='A photon of '+ev(e)+' is not absorbed';
         sq={x1:x2,y1:y,x2:B.x1-2,y2:y,l:l,t:0,d:0.5,fade:true};
-        addDot({p:[[absX,AY],[165.5,AY],[191.6,AY],EXIT,[SCRX,scrY(l)]],v:230,l:l});
+        addDot({p:[[absX,AY],[165.5,AY],[191.6,AY],EXIT,scrEnd(l)],v:230,l:l});
         var q=bohrE(); bph.push({x1:q[0]-5,y1:q[1]-1,x2:300,y2:q[1]+3,t:0,d:0.9,l:l});
         say(); tell('done',last);
       }
@@ -1600,7 +1605,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       var R=ab?['The electrons in the atoms can only be in discrete energy levels','A photon is only absorbed if its energy is equal to the difference between two energy levels','Absorbing a photon moves an electron up to a higher energy level: the atom is excited','The atoms re-emit photons in all directions, so less light of that wavelength reaches the observer: a dark line']
         :['Collisions with electrons in the tube give the atoms energy, and their electrons move up to higher energy levels','An excited electron falls back down to a lower energy level and gives out a photon','The photon energy is equal to the difference between the two energy levels, and E = hf','The energy levels are discrete, so only certain frequencies and wavelengths are emitted'];
       var W=ab?['The cool gas absorbs a little of every wavelength, so the whole spectrum is dimmer','A photon is absorbed if it has at least the energy of a gap, and the atom keeps the extra energy','The absorbed energy is never given out again, so those wavelengths are lost']
-        :['The electrons can have any energy, so every wavelength is given out at a different brightness','The photon energy is equal to the energy of the level the electron started in','The prism lets only certain colours through to the screen'];
+        :['The electrons can have any energy, so every wavelength is given out at a different brightness','The photon energy is equal to the energy of the level the electron started in','The diffraction grating lets only certain colours through to the screen'];
       var chips=qShuf(R.map(function(t){ return [t,1]; }).concat(W.map(function(t){ return [t,0]; })));
       deal({atom:'H', mode:ab?'ab':'em', start:ab?1:0, lev:ab?1:0, scale:'vis'});
       qBody(ab?'White light passes through cool hydrogen gas. The spectrum of the light that comes through has dark lines. Choose the <b>four</b> statements that explain how the dark lines form.'
