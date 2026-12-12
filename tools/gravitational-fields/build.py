@@ -28,6 +28,7 @@ LEVELS = {
         'note': '',
         'tabs': [
             ('field', 'Field Strength', 'Gravitational Field Strength', '<b>154</b><b>155</b><b>157</b>', False),
+            ('potential', 'Potential', 'Field Lines and Potential', '<b>154</b><b>157</b><b>158</b>', False),
             ('orbits', 'Orbits', 'Orbits', '<b>156</b><b>160</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>155</b><b>156</b><b>157</b><b>158</b><b>160</b>', False),
             ('ratios', 'Ratio MCQs', 'Ratios and Scaling', '<b>156</b><b>157</b>', False),

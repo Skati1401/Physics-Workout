@@ -6,9 +6,10 @@
    Questions mode, never under the frame), Calculations (two generated questions per equation, one on screen at a time),
    then three multiple-choice tabs. No Warm Up, Sum Up, Exam or small activities.
    Frames: animations/weight-on-planets.html (IAL: g = Gm/r² for each world, g = F/m) and animations/orbits.html
-   (IAL: F = Gm₁m₂/r² as the centripetal force, opened on the satellite with its Height choice). No animation shows
-   V = −Gm/r or field lines yet (gap noted in the handoff), so potential is covered by Calculations (with a V against r
-   graph card) and the MCQs.
+   (IAL: F = Gm₁m₂/r² as the centripetal force, opened on the satellite with its Height choice), and since 13 Dec 2026
+   (TODO 9ah) animations/gravitational-fields.html (IAL: radial field lines, equipotentials, the uniform field close to the
+   surface, V = −Gm/r and ΔE_grav = mΔV; its Questions draw the field, calculate ΔE_grav, read the V against r graph).
+   Calculations (with a V against r graph card) and the MCQs still cover potential too.
    Which three MC kinds: counted in the IAL Past Paper Index (read 12 Dec 2026 from the school Drive), 154 to 160 MCQs (50):
    ratio and scaling about 18 (g at a height, g from mass and radius or density ratios, force ratios, a satellite's weight),
    statements comparing electric and gravitational fields about 16, which row (force, potential energy and speed as a body
@@ -66,7 +67,11 @@ const W={
 exploreFrameQ('field','Weight on other worlds','Choose a world and read g and the astronaut&rsquo;s weight on the scales. Open <b>Show working</b> to see g = [[Gm|r²]] worked from the world&rsquo;s mass and radius, then g = [[F|m]]. Which matters more, the mass or the radius? Compare Jupiter with Saturn and Uranus. When you are ready, press <b>Questions</b> in the animation.',
   'animations/weight-on-planets.html','level=ial','Weight on other worlds animation: an astronaut on scales on the Earth, the Moon and the planets, with g = Gm/r² for each world','weight on other worlds');
 
-/* ================= 2. ORBITS (frame orbits.html, satellite) ================= */
+/* ================= 2. POTENTIAL (frame gravitational-fields.html, TODO 9ah) ================= */
+exploreFrameQ('potential','Field lines and potential','Drag A and B round the Earth. The field lines point to the centre and spread out: a radial field. The dashed circles are equipotentials at equal steps of V<sub>grav</sub>, further apart where the field is weaker. Press <b>Move the mass from A to B</b> and read the work done, W = mΔV<sub>grav</sub>. Choose <b>Close to the surface</b> to see the field become uniform. When you are ready, press <b>Questions</b> in the animation.',
+  'animations/gravitational-fields.html','level=ial','Gravitational fields animation: field lines and equipotentials round the Earth, Mars or the Moon, with graphs of V against r and g against r','gravitational fields');
+
+/* ================= 3. ORBITS (frame orbits.html, satellite) ================= */
 exploreFrameQ('orbits','Gravity as the centripetal force','Press <b>Play</b>. The pull of gravity is the only force on the satellite, and it acts towards the centre of the Earth. Change the <b>Height</b> and read the force, the speed and the period: a higher orbit is slower and takes longer. Open <b>Show working</b> for [[GMm|r²]] = [[mv²|r]]. Turn gravity off to see what the force does. Try the Moon and the planet too, then press <b>Questions</b> in the animation.',
   'animations/orbits.html','level=ial&scene=satellite','Orbits animation: a satellite, the Moon, a planet and a comet in orbit, with the gravitational force as the centripetal force and the speed and period worked out','orbits');
 
