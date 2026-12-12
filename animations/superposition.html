@@ -179,7 +179,7 @@
   :root[data-theme="dark"]{--p1:#8257e0;--p2:#17a08a;--grass:#22361a;--grass-line:#2c4522;--steel:#8f9db3;--steel-hi:#dfe5ee;--steel-sh:#566179;--wood-f:#8a6a43;--wood-t:#a8855a;--wood-s:#644b2d;--skin:#c29364;--hair:#7a563c;--jeans:#4a5b85;--jeans-hi:#8496bd;}
 
   /* superposition: the pulses keep their colours everywhere (1 blue, 2 magenta); the string and the grid */
-  :root{--p1:#2158d1;--p2:#b8267a;--cord:#374154;--cord-hi:#8f9bb0;--gridl:rgba(24,34,51,0.13);--vel:#d9720c;}
+  :root{--p1:#2158d1;--p2:#b8267a;--cord:#374154;--cord-hi:#8f9bb0;--gridl:rgba(24,34,51,0.13);--vel:#d9720c;--rule:#e9c46a;--rule-s:#b8923c;}
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--p1:#7da3ff;--p2:#ef83bd;--cord:#c9d1df;--cord-hi:#f4f6fa;--gridl:rgba(255,255,255,0.12);--vel:#ff9a3d;} }
   :root[data-theme="dark"]{--p1:#7da3ff;--p2:#ef83bd;--cord:#c9d1df;--cord-hi:#f4f6fa;--gridl:rgba(255,255,255,0.12);--vel:#ff9a3d;}
   .sliders{flex:1 1 440px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;}
@@ -661,7 +661,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       var lo, hi;
       if(pr){ lo=-2.5; hi=4.5; }   // the same grid for every question, so its size gives nothing away
       else { lo=c.sign<0 ? -c.h2-0.5 : -1; hi=(c.sign>0 ? 2+c.h2 : 2)+0.5; }
-      var o={n:n, W:W, X0:X0, X1:X1, u:u, lo:lo, hi:hi, pr:pr, sceneY:n?58:72, su:n?6:9};
+      var o={n:n, W:W, X0:X0, X1:X1, u:u, lo:lo, hi:hi, pr:pr, sceneY:n?47:57, su:n?7:12};
       o.gy0=pr ? 30 : (n?108:136);
       o.gy=o.gy0+hi*u; o.gy1=o.gy0+(hi-lo)*u;
       var H=o.gy1+(n?26:30);
@@ -710,23 +710,69 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       }
       return s;
     }
-    function sceneSVG(c, t){
-      var s='', sy=L.sceneY, k=L.n?0.7:1, bx0=L.X0-(L.n?18:46), bx1=L.X1+(L.n?18:46), by=sy+(L.n?26:32);
-      s+=txt(L.n?8:14, L.n?14:18, 'The string', {fs:L.n?11:12.5, w:600, c:'var(--ink-soft)'});
-      // bench: lit top and front
-      s+=pg([[bx0,by],[bx1,by],[bx1-10*k,by-8*k],[bx0+10*k,by-8*k]], 'var(--wood-t)')+rect(bx0, by, bx1-bx0, 9*k, 'var(--wood-f)');
-      // a clamp stand at each end, the string tied to its clamp
-      [[L.X0,-1],[L.X1,1]].forEach(function(e){ var x=e[0]+e[1]*(L.n?9:16);
-        s+=rect(x-3*k, sy-(L.n?30:42), 6*k, by-8*k-sy+(L.n?30:42), 'var(--steel)')+rect(x-1.2*k, sy-(L.n?30:42), 1.6*k, by-8*k-sy+(L.n?30:42), 'var(--steel-hi)');
-        s+=pg([[x-16*k,by-8*k],[x+16*k,by-8*k],[x+13*k,by-12*k],[x-13*k,by-12*k]], 'var(--steel-sh)');
-        var cx=e[1]<0 ? e[0]-(L.n?11:18) : e[0];
-        s+=box(cx, sy-6*k, L.n?11:18, 11*k, 4*k, -4*k, 'var(--steel)');
+    /* The apparatus (picture redrawn on Fable, 12 Dec 2026): a bench as a solid block, a clamp stand at each end (base, rod, boss
+       with its screw, clamp arm and jaw), a rule along the front of the bench in line with the grid below (1 cm on the rule is
+       1 square), and the string as a round cord. Nothing that moves is a drawn keyframe: every point of the cord is ysum(c, x, t)
+       from samples(), the function the grid, the readings and the questions use. Across, the picture and the grid share one scale
+       (X()); upwards the cord is drawn at L.su px for 1 cm, under half the grid's, so that the bench fits above the grid. */
+    function sceneGeo(){
+      var n=L.n, sy=L.sceneY, by=sy+(n?24:36);
+      return {sy:sy, by:by, k:n?0.55:1, rodL:L.X0-(n?10:30), rodR:L.X1+(n?10:30), bx0:n?1:10, bx1:n?424:838, bdx:n?5:14, bdy:n?-6:-8, bh:n?17:18, rh:n?13:14};
+    }
+    var sceneCache={};
+    // the parts that never move, built once for the wide picture and once for the phone: {back} goes behind the cord, {front} over its ends
+    function sceneStatic(){
+      var key=L.n?'n':'w'; if(sceneCache[key]) return sceneCache[key];
+      var G=sceneGeo(), n=L.n, k=G.k, sy=G.sy, by=G.by, back='', front='', i, x;
+      back+=txt(n?8:14, n?14:18, 'The string', {fs:n?11:12.5, w:600, c:'var(--ink-soft)'});
+      // bench: lit top, front and darker end
+      back+=box(G.bx0, by, G.bx1-G.bx0, G.bh, G.bdx, G.bdy, 'var(--wood-f)', {top:'var(--wood-t)', side:'var(--wood-s)'});
+      back+=ln(G.bx0, by, G.bx1, by, '#fff', 1, ' opacity=".3"');
+      // the string's shadow on the bench top (the string moves up and down, so its shadow stays a straight line)
+      back+=ln(L.X0-2*k, by+G.bdy*0.45, L.X1+4*k, by+G.bdy*0.45, '#000', n?1.4:2, ' opacity=".13" stroke-linecap="round"');
+      [[G.rodL,-1,L.X0],[G.rodR,1,L.X1]].forEach(function(e){
+        var r=e[0], sg=e[1], yb=by-2*k, hb=6*k, yf=yb-hb-2.2*k, bl=n?7.5:21, br=n?6:19;
+        // heavy base on the bench top, the rod standing at the back of it
+        back+=pg([[r-bl-1,yb+1.5*k],[r+br+1,yb+1.5*k],[r+br+8*k,yb-3*k],[r-bl+6*k,yb-3*k]], '#000', ' opacity=".14"');
+        back+=box(r-bl, yb-hb, bl+br, hb, 7*k, -4.4*k, 'var(--steel-sh)');
+        back+=ell(r+2*k, yf, 5.4*k, 2.2*k, 'var(--steel-sh)')+ell(r+2*k, yf, 5.4*k, 2.2*k, '#000', ' opacity=".25"');
+        back+=tube(r+2*k, yf, r+2*k, sy-(n?27:31), 6.4*k, 'var(--steel)', 'var(--steel-hi)');
+        // boss on the rod, with the screw that tightens it, and the clamp arm reaching in to the end of the string
+        var ax0=sg<0 ? r+8*k : e[2]+11*k, ax1=sg<0 ? e[2]-12*k : r-3*k;
+        if(ax1>ax0) back+=tube(ax0, sy, ax1, sy, 4.6*k, 'var(--steel)', 'var(--steel-hi)');
+        back+=tube(r+2*k+sg*6*k, sy-1.5*k, r+2*k+sg*13*k, sy-1.5*k, 3*k, 'var(--steel-sh)', 'var(--steel-hi)');
+        back+=rect(r+2*k+sg*13*k-1.8*k, sy-6.5*k, 3.6*k, 10*k, 'var(--steel-sh)', ' rx="'+f1(1.4*k)+'"');
+        back+=box(r-4.5*k, sy-8*k, 13*k, 15*k, 3.4*k, -2.8*k, 'var(--steel-sh)');
+        // the jaw grips the end of the string: drawn over the cord, so the cord comes out of it
+        var jx=sg<0 ? e[2]-13*k : e[2];
+        front+=box(jx, sy-5.5*k, 11*k, 11*k, 3*k, -2.5*k, 'var(--steel)');
+        front+=ln(jx+1.5*k, sy, jx+9.5*k, sy, 'var(--steel-sh)', 1.3*k)+'<circle cx="'+f1(jx+5.5*k)+'" cy="'+f1(sy-3.1*k)+'" r="'+f1(1.4*k)+'" fill="var(--steel-hi)"/>';
       });
+      // a rule along the front of the bench, its zero at the left end of the string: a mark every centimetre, in line with the grid
+      var rx0=L.X0-(n?5:9), rw=L.X1-L.X0+(n?10:18), ry=by+0.5, rh=G.rh, ink='#3b2f12';
+      back+=rect(rx0+1.5, ry+1.5, rw, rh, '#000', ' opacity=".16" rx="1.5"')+rect(rx0, ry, rw, rh, 'var(--rule)', ' rx="1.5"')+rect(rx0, ry, rw, 2.2, '#fff', ' opacity=".35" rx="1.5"')+rect(rx0, ry+rh-2, rw, 2, 'var(--rule-s)');
+      for(i=0;i<=NSQ*2;i++){ if(n && i%2) continue; x=X(i/2); back+=ln(x, ry, x, ry+(i%2?2:(n?2.6:3.4)), ink, i%2?0.8:1.1); }
+      for(i=0;i<=NSQ;i+=(n?4:2)) back+=txt(X(i), ry+rh-(n?2.4:2.5), String(i), {a:'middle', fs:11, c:ink});
+      back+=txt(X(n?22:23), ry+rh-(n?2.4:2.5), 'cm', {a:'middle', fs:11, c:ink});
+      return sceneCache[key]={back:back, front:front};
+    }
+    function sceneSVG(c, t){
+      var st=sceneStatic(), G=sceneGeo(), sy=G.sy, n=L.n, w=n?3.4:5, s=st.back;
+      // where P is along the string, read on the rule
+      var px=X(S.P), ry=G.by+0.5;
+      if(!L.pr) s+='<path d="M'+f1(px)+','+f1(ry+0.5)+' l'+(n?-3.6:-5)+','+(n?-5.5:-7.5)+' h'+(n?7.2:10)+' z" fill="var(--accent)" stroke="var(--panel)" stroke-width="1" stroke-linejoin="round"/>'+ln(px, ry, px, ry+(n?2.6:3.4), 'var(--accent)', 1.8);
+      // the cord: one line through the superposed displacement, with a darker underside and a streak of light along it
       var pts=samples(function(x){ return ysum(c,x,t); }, t).map(function(d){ return [X(d[0]), sy-d[1]*L.su]; });
-      s+=pl(pts, 'var(--cord)', L.n?3.6:5)+pl(pts.map(function(p){ return [p[0], p[1]-1.3]; }), 'var(--cord-hi)', L.n?1.1:1.6);
-      if(!L.pr){ var py=sy-ysum(c,S.P,t)*L.su;
-        s+='<circle cx="'+f1(X(S.P))+'" cy="'+f1(py)+'" r="'+(L.n?3.5:4.5)+'" fill="var(--accent)" stroke="var(--panel)" stroke-width="1.5"/>';
-        s+=txt(X(S.P), py-(L.n?8:10), 'P', {a:'middle', fs:L.n?11:13, w:700, c:'var(--accent)', halo:1}); }
+      s+=pl(pts, 'var(--cord)', w);
+      s+=pl(pts.map(function(p){ return [p[0]+w*0.1, p[1]+w*0.25]; }), '#000', w*0.3, ' opacity=".3"');
+      s+=pl(pts.map(function(p){ return [p[0]-w*0.1, p[1]-w*0.25]; }), 'var(--cord-hi)', w*0.3);
+      s+=st.front;
+      if(!L.pr){ var py=sy-ysum(c,S.P,t)*L.su, r=n?3.6:4.8, fs=n?11:13, up=py-(n?8:10)>=fs+1;
+        // a bead threaded on the string at P; its letter goes under the string when the string is too near the top of the picture
+        s+='<circle cx="'+f1(px)+'" cy="'+f1(py)+'" r="'+r+'" fill="var(--accent)" stroke="var(--panel)" stroke-width="1.5"/><circle cx="'+f1(px-r*0.3)+'" cy="'+f1(py-r*0.32)+'" r="'+f1(r*0.3)+'" fill="#fff" opacity=".55"/>';
+        // beside an upright edge (a square or ramp pulse) the letter moves to the level side, so the cord never runs through it
+        var y0=ysum(c,S.P,t), eL=Math.abs(ysum(c,S.P-0.3,t)-y0)>0.8, eR=Math.abs(ysum(c,S.P+0.3,t)-y0)>0.8, dx=eL===eR ? 0 : (eR ? -1 : 1)*(n?9:12);
+        s+=txt(Math.max(L.X0-2, Math.min(L.X1+2, px+dx)), up ? py-(n?8:10) : py+(n?16:19), 'P', {a:'middle', fs:fs, w:700, c:'var(--accent)', halo:1}); }
       return s;
     }
     function pSVG(c, t){
