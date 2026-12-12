@@ -477,7 +477,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <section class="card stage">
     <div>
-      <svg class="view" id="dm-svg" viewBox="0 0 860 350" tabindex="0" role="slider" aria-label="A mass on a spring hanging from a clamp stand, with no damper, a card disc, or a vane in a beaker of light oil or thick oil. Beside it is a graph of displacement against time, or of energy against time, drawn as the mass moves. Drag the mass down, or use the arrow keys, to set how far it is pulled down before it is let go." aria-valuemin="10" aria-valuemax="40" aria-valuenow="30" aria-valuetext="pulled down 30 millimetres"></svg>
+      <svg class="view" id="dm-svg" viewBox="0 0 860 350" tabindex="0" role="slider" aria-label="A mass on a spring hanging from a clamp stand, with a pointer on a rule, and no damper, a card disc, or a vane in a beaker of light oil or thick oil. Two arrows beside the mass show its velocity and the damping force on it. Beside it is a graph of displacement against time, or of energy against time, drawn as the mass moves. Drag the mass down, or use the arrow keys, to set how far it is pulled down before it is let go." aria-valuemin="10" aria-valuemax="40" aria-valuenow="30" aria-valuetext="pulled down 30 millimetres"></svg>
       <div class="under">
         <div class="btn-group">
           <button class="btn btn-primary" id="dm-play" type="button">&#9654; Let go</button>
@@ -714,8 +714,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var DNAME={none:'No damping', light:'Light damping', crit:'Critical damping', heavy:'Heavy damping'};
   var DCOL={none:'var(--d-none)', light:'var(--d-light)', crit:'var(--d-crit)', heavy:'var(--d-heavy)'};
   var DWHAT={none:'no damper', light:'card disc', crit:'light oil', heavy:'thick oil'};
-  // the apparatus, in its own units (300 across, 350 down)
-  var SPX=112, SPY=40, HANG=50, YE=170, SC=0.9, ROD=90, BY=326, BTOP=214, BBOT=312;
+  // the apparatus, in its own units (360 across, 350 down); SC is the picture's scale for the displacement, px for 1 mm
+  var SPX=156, SPY=39, HANG=52, YE=170, SC=1.2, ROD=88, BY=326, BTOP=228, BBOT=314;
 
   var svg=$('#dm-svg'), playBtn=$('#dm-play'), resetBtn=$('#dm-reset'), slowBtn=$('#dm-slow'), cmpBtn=$('#dm-cmp'), aIn=$('#dm-a');
   var EMB=EMBED;
@@ -756,102 +756,153 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var LY, TALL, AX, AYo, G;
   function layout(){
     LY=sizeView(svg,{VW:860,VH:350},{VW:430,VH:690}); TALL=LY.VW===430;
-    AX=TALL?60:0; AYo=0;
-    G = TALL ? {x:58,y:392,w:352,h:246} : {x:372,y:30,w:466,h:268};
+    AX=TALL?35:0; AYo=0;
+    G = TALL ? {x:58,y:392,w:352,h:246} : {x:392,y:30,w:446,h:268};
   }
   function at(s){ return '<g transform="translate('+AX+' '+AYo+')">'+s+'</g>'; }
 
-  // ---- drawing the apparatus
+  // ---- drawing the apparatus (redrawn on Fable, 12 Dec 2026). Solid parts on a bench: a clamp stand, a coil spring, a hanger with
+  //      slotted masses, a rule read by a pointer, and the damper. Nothing here is a drawn keyframe: the load, the coils of the spring,
+  //      the pointer, the vane and the two arrows are all placed from stt(), the page's exact solution, at the time shown.
+  var RX=62, RW=24, PO=2, RY0=YE-PO-100*SC;   // the rule: its zero is at RY0, so the pointer reads 10.0 cm at the equilibrium position
+  var VPX=158, FPX=50, VMAX=40;               // arrow lengths: px for 1 m s⁻¹ and for 1 N, and the longest arrow drawn
+  // a coil spring from y0 down to y1, seen from slightly above: the back half of every turn is drawn first and darker, so it reads as a coil
   function spring(xc,y0,y1){
-    var n=13, a=y0+4, b=y1-4, pv=[xc,a], back='M'+f1(xc)+','+f1(y0)+' L'+f1(xc)+','+f1(a)+' ', front='', i, pn, sg;
-    for(i=1;i<=n+1;i++){ pn=i>n?[xc,b]:[xc+(i%2?9:-9), a+(b-a)*i/(n+1)]; sg='M'+f1(pv[0])+','+f1(pv[1])+' L'+f1(pn[0])+','+f1(pn[1])+' '; if(i%2) back+=sg; else front+=sg; pv=pn; }
-    front+='M'+f1(xc)+','+f1(b)+' L'+f1(xc)+','+f1(y1)+' ';
-    return '<path d="'+back+'" fill="none" stroke="var(--steel-sh)" stroke-width="2.2" stroke-linecap="round"/><path d="'+front+'" fill="none" stroke="var(--steel)" stroke-width="3" stroke-linecap="round"/><path d="'+front+'" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round" opacity=".5" transform="translate(-0.6 -0.7)"/>';
+    var N=9, R=10, RY=3, a=y0+7, b=y1-7, n=N*20, tot=2*Math.PI*N, q=Math.PI/2, i, ph, r, x, y, px=xc, py=a, back='', front='', wasF=null, f, seg;
+    for(i=1;i<=n;i++){
+      ph=tot*i/n; r=R*Math.min(1, ph/q, (tot-ph)/q);   // the first and last quarter turns close in to the axis, where the end loops are
+      x=xc+r*Math.cos(ph); y=a+(b-a)*i/n+RY*Math.sin(ph)*r/R;
+      f=Math.sin(ph-tot/n/2)>=0; seg=(wasF===f?'':'M'+f1(px)+','+f1(py))+' L'+f1(x)+','+f1(y);
+      if(f) front+=seg; else back+=seg;
+      wasF=f; px=x; py=y;
+    }
+    return '<path d="'+back+'" fill="none" stroke="var(--steel-sh)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'+
+      ln(xc,y0+4,xc,a,'var(--steel)',2.6,' stroke-linecap="round"')+ln(xc,b,xc,y1-4,'var(--steel)',2.6,' stroke-linecap="round"')+
+      '<circle cx="'+f1(xc)+'" cy="'+f1(y0+2.5)+'" r="3" fill="none" stroke="var(--steel)" stroke-width="2.2"/><circle cx="'+f1(xc)+'" cy="'+f1(y1-2.5)+'" r="3" fill="none" stroke="var(--steel)" stroke-width="2.2"/>'+
+      '<path d="'+front+'" fill="none" stroke="var(--steel)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="'+front+'" fill="none" stroke="var(--steel-hi)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".85" transform="translate(-0.4 -0.9)"/>';
   }
-  function disc(yBot,th2,w){ return rect(SPX-w/2,yBot-th2,w,th2,'var(--steel)',' rx="1.5" stroke="var(--steel-sh)" stroke-width="0.8"')+rect(SPX-w/2+1.5,yBot-th2+1,w-3,1.3,'#fff',' rx=".6" opacity=".5"')+rect(SPX+w/2-6,yBot-th2+0.6,5.4,th2-1.2,'#000',' rx="1" opacity=".18"'); }
-  // the load: a 50 g hanger with four 100 g and one 50 g slotted masses (500 g); yb is its bottom
+  // one slotted mass, h tall, its front bottom edge at yf; the slot is the dark notch, slot px from the middle
+  function disc(yf,h,slot){
+    var RYD=3, rx=20, yt=yf-h-RYD;
+    return cyl(SPX,yt,yf-RYD,rx,RYD,'var(--steel)',{top:'var(--steel-hi)',shade:0.22,extra:' stroke="var(--steel-sh)" stroke-width="0.7"'})+
+      (slot==null?'':rect(SPX+slot-1.2,yt+2.8-Math.abs(slot)*0.03,2.4,h+0.2,'var(--steel-sh)'));
+  }
+  // the load: a 50 g hanger with four 100 g and one 50 g slotted masses (500 g); yb is the bottom of its base plate
   function load(yb){
-    var g='', ys=yb-HANG, yy, i;
-    g+='<path d="M'+f1(SPX)+','+f1(ys+1)+' a3.2,3.2 0 1 1 -3.2,4.4" stroke="var(--steel-sh)" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
-    g+=tube(SPX,ys+7,SPX,yb-4,3,'var(--steel-sh)','var(--steel-hi)')+rect(SPX-19,yb-4.5,38,4.5,'var(--steel-sh)',' rx="1.5"')+rect(SPX-18,yb-4,36,1.2,'#fff',' rx=".6" opacity=".4"');
-    yy=yb-4.5; for(i=0;i<4;i++){ g+=disc(yy,8,34); yy-=8.6; } g+=disc(yy,5,34);
+    var g='', ys=yb-HANG, yy=yb-3.5, i, slots=[8,null,-6,null,3];   // a slot that faces the back is not seen
+    g+=cyl(SPX,yb-6.5,yb-3,21.5,3,'var(--steel-sh)',{top:'var(--steel)',shade:0.2});
+    for(i=0;i<4;i++){ g+=disc(yy,7,slots[i]); yy-=7.5; }
+    g+=disc(yy,4.5,slots[4]); yy-=4.5+3;   // yy is now the centre of the top face
+    g+=rect(SPX-15,yy+3.6,4.4,yb-7.2-yy,'#fff',' rx="1.5" opacity=".36"');   // one streak of light down the stack
+    g+=ln(SPX,yy,SPX+slots[4],yy+2.8,'var(--steel-sh)',2.4,' stroke-linecap="round"');
+    g+=tube(SPX,ys+8,SPX,yy,3,'var(--steel-sh)','var(--steel-hi)');
+    g+='<path d="M'+f1(SPX)+','+f1(ys+8)+' L'+f1(SPX)+','+f1(ys+4.5)+' a3.3,3.3 0 1 0 -3.3,-3.3" stroke="var(--steel-sh)" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
     return g;
   }
+  // the bench and the clamp stand: a heavy base, a rod, a boss and a clamp arm with the spring hooked on its peg
   function stand(){
-    return box(4,BY,232,9,10,-7,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'})+box(16,BY-10,60,7,8,-6,'var(--steel-sh)')+
-      tube(30,BY-11,30,18,5,'var(--steel)','var(--steel-hi)')+tube(30,31,SPX-14,31,5,'var(--steel)','var(--steel-hi)')+box(23,24,14,14,3,-2,'var(--steel-sh)')+
-      box(SPX-15,25,30,12,4,-3,'var(--steel-sh)')+rect(SPX-2,37,4,5,'var(--steel-sh)');
+    return box(2,BY,326,10,18,-14,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'})+
+      ell(36,BY-5,34,4.5,'#000',' opacity=".12"')+box(8,BY-11,44,8,10,-8,'var(--steel-sh)')+
+      tube(33,BY-15,33,13,5.5,'var(--steel)','var(--steel-hi)')+
+      tube(33,28,SPX+11,28,5,'var(--steel)','var(--steel-hi)')+
+      box(25,20,16,16,4,-3,'var(--steel-sh)')+'<circle cx="33" cy="28" r="3.2" fill="var(--steel-hi)" stroke="var(--steel-sh)" stroke-width="1"/>'+ln(31,28,35,28,'var(--steel-sh)',1.2)+
+      box(SPX-13,22,26,12,5,-4,'var(--steel-sh)')+rect(SPX-1.7,34,3.4,6,'var(--steel-sh)',' rx="1"');
+  }
+  // the rule on its own block: a mark every 5 mm, numbered in cm every 2 cm; the scale is the picture's own (SC px for 1 mm)
+  function ruleStand(){
+    var g='', r, y, yT=RY0-6, yB=BY-9;
+    g+=box(RX-4,BY-7,RW+8,6,6,-5,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+    g+=pg([[RX+RW,yT],[RX+RW+3,yT-2.4],[RX+RW+3,yB-2.4],[RX+RW,yB]],'var(--rule-f)')+pg([[RX,yT],[RX+RW,yT],[RX+RW+3,yT-2.4],[RX+3,yT-2.4]],'var(--rule-t)');
+    g+=rect(RX,yT,RW,yB-yT,'var(--rule-t)',' stroke="var(--rule-ink)" stroke-width="0.8"');
+    for(r=0;(y=RY0+r*SC)<=yB-3;r+=5){ g+=ln(RX+RW,y,RX+RW-(r%10?4:7.5),y,'var(--rule-ink)',r%10?0.7:1.1);
+      if(r%20===0 && r>0) g+=txt(RX+2.5,y+3.9,String(r/10),{fs:11,c:'var(--rule-ink)'}); }
+    return g+txt(RX+2.5,RY0+3.9,'cm',{fs:11,c:'var(--rule-ink)'});
   }
   // the damper under the load: d = none, light (a card disc on a short rod), crit or heavy (a vane on a rod in a beaker of oil)
   function damper(d, yb, front){
-    var g='', yv, oil;
+    var g='', yv, oil, yo=BTOP+11, RB=44;
     if(d==='none') return '';
     if(d==='light'){
       if(!front) return '';
-      g+=tube(SPX,yb,SPX,yb+18,2.4,'var(--steel-sh)','var(--steel-hi)');
-      g+=ell(SPX,yb+20,62,9,'var(--card-s)')+ell(SPX,yb+18.5,62,9,'var(--card)')+ell(SPX-14,yb+16.5,26,3,'#fff',' opacity=".35"');
+      g+=tube(SPX,yb-1,SPX,yb+17,2.6,'var(--steel-sh)','var(--steel-hi)');
+      g+=ell(SPX,yb+23.4,50,8,'var(--card-s)')+ell(SPX,yb+21,50,8,'var(--card)',' stroke="var(--card-s)" stroke-width="0.8"')+ell(SPX-13,yb+18.6,24,2.8,'#fff',' opacity=".4"')+
+        ell(SPX,yb+20.6,4.2,1.5,'var(--steel-sh)');
       return g;
     }
     oil = d==='crit' ? 'var(--oil-l)' : 'var(--oil-h)'; yv=yb+ROD;
     if(!front){   // the beaker and its oil, behind the rod and the vane
-      g+=ell(SPX,BBOT+2,50,8,'#000',' opacity=".10"');
-      g+=cyl(SPX,BTOP,BBOT,46,8,'var(--glass-in)',{shade:0.06});
-      g+=cyl(SPX,BTOP+10,BBOT-1,44,7.5,oil,{top:oil,topx:' opacity=".9"',shade:0.12});
+      g+=ell(SPX+4,BBOT+5,RB+6,8,'#000',' opacity=".12"');
+      g+=cyl(SPX,BTOP,BBOT,RB,7,'var(--glass-in)',{shade:0.06});
+      g+=cyl(SPX,yo,BBOT-1.5,RB-2,6.6,oil,{top:oil,topx:' opacity=".9"',shade:0.12});
       return g;
     }
-    g+=tube(SPX,yb,SPX,yv,2.4,'var(--steel-sh)','var(--steel-hi)');
-    g+=ell(SPX,yv+1.5,30,5,'var(--steel-sh)')+ell(SPX,yv,30,5,'var(--steel)');
-    // the front of the glass over the vane, so the vane is seen through the oil
-    g+='<path d="M'+f1(SPX-46)+','+f1(BTOP+10)+' L'+f1(SPX-46)+','+f1(BBOT)+' A46,8 0 0 0 '+f1(SPX+46)+','+f1(BBOT)+' L'+f1(SPX+46)+','+f1(BTOP+10)+' A46,8 0 0 1 '+f1(SPX-46)+','+f1(BTOP+10)+' z" fill="'+oil+'" opacity="'+(d==='heavy'?0.55:0.32)+'"/>';
-    g+='<path d="M'+f1(SPX-46)+','+f1(BTOP)+' L'+f1(SPX-46)+','+f1(BBOT)+' A46,8 0 0 0 '+f1(SPX+46)+','+f1(BBOT)+' L'+f1(SPX+46)+','+f1(BTOP)+'" fill="none" stroke="var(--glass)" stroke-width="1.6"/>';
-    g+='<ellipse cx="'+SPX+'" cy="'+BTOP+'" rx="46" ry="8" fill="none" stroke="var(--glass)" stroke-width="1.4"/>'+ln(SPX-32,BTOP+16,SPX-32,BBOT-6,'#fff',2.4,' stroke-linecap="round" opacity=".45"');
+    g+=tube(SPX,yb-1,SPX,yv,2.6,'var(--steel-sh)','var(--steel-hi)');
+    g+=ell(SPX,yv+2.2,28,4.6,'var(--steel-sh)')+ell(SPX,yv,28,4.6,'var(--steel)')+ell(SPX-8,yv-1.2,12,1.5,'#fff',' opacity=".35"')+ell(SPX,yv-0.3,3.6,1.3,'var(--steel-sh)');
+    // the front of the oil over the vane, so the vane is seen through it, then the front of the glass
+    g+='<path d="M'+f1(SPX-RB+2)+','+f1(yo)+' L'+f1(SPX-RB+2)+','+f1(BBOT-1.5)+' A'+(RB-2)+',6.6 0 0 0 '+f1(SPX+RB-2)+','+f1(BBOT-1.5)+' L'+f1(SPX+RB-2)+','+f1(yo)+' A'+(RB-2)+',6.6 0 0 1 '+f1(SPX-RB+2)+','+f1(yo)+' z" fill="'+oil+'" opacity="'+(d==='heavy'?0.55:0.32)+'"/>';
+    g+='<path d="M'+f1(SPX-RB+2)+','+f1(yo)+' A'+(RB-2)+',6.6 0 0 0 '+f1(SPX+RB-2)+','+f1(yo)+'" fill="none" stroke="#fff" stroke-width="1.1" opacity=".5"/>';
+    g+='<path d="M'+f1(SPX-RB)+','+f1(BTOP)+' L'+f1(SPX-RB)+','+f1(BBOT)+' A'+RB+',7 0 0 0 '+f1(SPX+RB)+','+f1(BBOT)+' L'+f1(SPX+RB)+','+f1(BTOP)+'" fill="none" stroke="var(--glass)" stroke-width="1.7"/>';
+    g+='<ellipse cx="'+SPX+'" cy="'+BTOP+'" rx="'+(RB+1.5)+'" ry="7.4" fill="none" stroke="var(--glass)" stroke-width="1.8"/>'+ln(SPX-RB*0.7,BTOP+16,SPX-RB*0.7,BBOT-3,'#fff',2.6,' stroke-linecap="round" opacity=".5"');
+    [0,1,2].forEach(function(i){ var y=yo+14+i*18; g+=ln(SPX+RB-13,y+4.4,SPX+RB-4,y+2.6,'var(--glass)',1.1); });
     return g;
   }
+  // an arrow from (x, y) straight down by len (up when len is negative). Under 8 px it is drawn 8 px long, so its direction can still be
+  // seen (the velocity with heavy damping); a dot when it is zero
+  function vec(x,y,len,col){ var L=Math.abs(len)<8 ? (len<0?-8:8) : len; return Math.abs(len)<0.6 ? '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="3" fill="'+col+'"/>' : arrow(x,y,x,y+L,col,Math.max(1.7,Math.min(3,Math.abs(L)/4.2))); }
   // o.arrows: [velocity sign, chosen arrow] for the force question; o.picks: the dampers to choose from; o.nolab: no labels
+  // o.v: the velocity now (m/s), for the velocity and damping-force arrows beside the load (drawn with the labels)
   function apparatus(d, x, o){
     o=o||{};
-    var g='', yb=YE+SC*x*1000, ys=yb-HANG, lab=!o.nolab;
-    g+=stand();
+    var g='', yb=YE+SC*x*1000, ys=yb-HANG, lab=!o.nolab, ye=YE-PO, yp=yb-PO;
+    g+=stand()+ruleStand();
     g+=damper(d,yb,false);
-    g+=ln(54,YE,o.picks?150:206,YE,'var(--ink-faint)',1.2,' stroke-dasharray="5 4"');
+    g+=ln(RX+RW+5,ye,o.picks?210:o.arrows?SPX+52:lab?352:254,ye,'var(--ink-faint)',1.2,' stroke-dasharray="5 4"');
     g+=spring(SPX,SPY,ys+2)+'<g class="'+(o.grab?'grab':'')+'">'+load(yb)+'</g>';
+    g+=ln(RX+RW+7,yp,SPX-21,yp,'var(--accent)',2)+pg([[RX+RW,yp],[RX+RW+8,yp-4],[RX+RW+8,yp+4]],'var(--accent)');
     g+=damper(d,yb,true);
     if(lab){
-      g+=txt(SPX+24,22,'clamp',{fs:12})+txt(36,90,'stand',{fs:12});
-      g+=txt(SPX-18,70,'spring',{a:'end',fs:12})+ln(SPX-16,66,SPX-10,66,'var(--ink-faint)',1);
-      g+=txt(210,YE-4,'equilibrium',{fs:12,halo:1})+txt(210,YE+10,'position',{fs:12,halo:1});
-      g+=txt(SPX+26,yb-30,'500 g',{fs:12,c:'var(--ink)',w:600,halo:1});
-      if(d==='light') g+=ln(SPX+50,yb+24,SPX+72,252,'var(--ink-faint)',1)+txt(SPX+66,266,'card disc',{fs:12,c:'var(--ink)',w:600,halo:1});
-      if(d==='crit' || d==='heavy') g+=txt(SPX+52,BBOT-34,DWHAT[d],{fs:12,c:'var(--ink)',w:600,halo:1})+ln(SPX+50,BBOT-38,SPX+40,BBOT-38,'var(--ink-faint)',1);
-      if(d==='none') g+=txt(SPX+28,BBOT-16,'no damper',{fs:12,halo:1});
+      g+=txt(46,16,'clamp stand',{fs:12})+txt(RX+RW+5,62,'rule',{fs:12});
+      g+=txt(SPX+18,62,'spring',{fs:12})+ln(SPX+12,58,SPX+16,58,'var(--ink-faint)',1);
+      g+=txt(352,ye-20,'equilibrium',{a:'end',fs:12})+txt(352,ye-6,'position',{a:'end',fs:12});
+      g+=txt(SPX-25,yb-23,'500 g',{a:'end',fs:12,c:'var(--ink)',w:600,halo:1});   // the halo keeps the equilibrium line off its letters as it passes
+      if(d==='light') g+=ln(SPX+51,yb+22,248,262,'var(--ink-faint)',1)+txt(252,267,'card disc',{fs:12,c:'var(--ink)',w:600});
+      if(d==='crit' || d==='heavy') g+=ln(SPX+46,286,248,286,'var(--ink-faint)',1)+txt(252,290,DWHAT[d],{fs:12,c:'var(--ink)',w:600});
+      if(d==='none') g+=txt(252,290,'no damper',{fs:12});
+      if(o.v!=null){   // Explore: the velocity and the damping force F = −cv on the load, to one scale each
+        var v=o.v, my=yb-26, cl=function(u){ return Math.max(-VMAX,Math.min(VMAX,u)); };
+        g+=vec(SPX+36,my,cl(VPX*v),'var(--vel)')+vec(SPX+60,my,cl(-FPX*2*ZETA[d]*Math.sqrt(K/MASS)*MASS*v),'var(--force)');
+        g+=arrow(242,69,256,69,'var(--vel)',2)+txt(262,73,'velocity',{fs:12,c:'var(--vel)',w:600});
+        g+=arrow(242,88,256,88,'var(--force)',2)+txt(262,92,'damping force',{fs:12,c:'var(--force)',w:600});
+      }
       if(!o.picks && S.t===0 && !running && !Q.on){   // how far it is pulled down, before it is let go
-        g+=ln(SPX+40,YE,SPX+40,yb,'var(--accent)',1.6)+pg([[SPX+40,yb],[SPX+36,yb-6],[SPX+44,yb-6]],'var(--accent)')+txt(SPX+46,(YE+yb)/2+4,S.A+' mm',{fs:12,c:'var(--accent)',w:600,halo:1});
-        g+=txt(SPX-28,yb+4,'drag',{a:'end',fs:11.5,c:'var(--ink-faint)'})+txt(SPX-28,yb+20,'↕',{a:'end',fs:13,c:'var(--ink-faint)'});
+        g+=ln(SPX+86,ye,SPX+86,yp,'var(--accent)',1.6)+pg([[SPX+86,yp],[SPX+82,yp-6],[SPX+90,yp-6]],'var(--accent)')+txt(SPX+94,(ye+yp)/2+4,S.A+' mm',{fs:12,c:'var(--accent)',w:600});
+        g+=txt(SPX+94,(ye+yp)/2+19,'drag ↕',{fs:11.5,c:'var(--ink-faint)'});
       }
     }
     if(o.arrows){   // the force question: two arrows to choose from beside the load, then the velocity and the damping force
-      var cx=SPX+58, my=yb-24, u=o.arrows;
+      var cx=SPX+72, my2=yb-24, u=o.arrows;
       if(u.show){
-        var vx=SPX+48, fx=SPX+120, vu=u.v>0?1:-1;
-        g+=arrow(vx,my,vx,my+34*vu,'var(--vel)',2.4)+txt(vx,vu>0?my-8:my+18,'velocity',{a:'middle',fs:12,c:'var(--vel)',w:600,halo:1});
-        g+=arrow(fx,my,fx,my-34*vu,'var(--force)',2.8)+txt(fx,vu>0?my+18:my-22,'damping',{a:'middle',fs:12,c:'var(--force)',w:600,halo:1})+txt(fx,vu>0?my+32:my-8,'force',{a:'middle',fs:12,c:'var(--force)',w:600,halo:1});
+        var vx=SPX+90, fx=SPX+150, vu=u.v>0?1:-1;
+        g+=arrow(vx,my2,vx,my2+34*vu,'var(--vel)',2.4)+txt(vx,vu>0?my2-8:my2+18,'velocity',{a:'middle',fs:12,c:'var(--vel)',w:600,halo:1});
+        g+=arrow(fx,my2,fx,my2-34*vu,'var(--force)',2.8)+txt(fx,vu>0?my2+18:my2-22,'damping',{a:'middle',fs:12,c:'var(--force)',w:600,halo:1})+txt(fx,vu>0?my2+32:my2-8,'force',{a:'middle',fs:12,c:'var(--force)',w:600,halo:1});
       } else {
         ['up','down'].forEach(function(k){
-          var on=u.pick===k, yy=k==='up'?my-8:my+8, tip=k==='up'?my-44:my+44;
+          var on=u.pick===k, yy=k==='up'?my2-8:my2+8, tip=k==='up'?my2-44:my2+44;
           g+='<g class="pick" data-pick="'+k+'" role="button" tabindex="0" aria-label="Damping force '+(k==='up'?'upwards':'downwards')+'" aria-pressed="'+on+'" style="cursor:pointer">'+
             rect(cx-14,Math.min(yy,tip)-4,28,Math.abs(tip-yy)+8,on?'var(--topic-soft)':'var(--panel)',' rx="6" stroke="'+(on?'var(--topic)':'var(--panel-border)')+'" stroke-width="1.5"')+
             arrow(cx,yy,cx,tip,on?'var(--topic)':'var(--ink-soft)',2.6)+'</g>';
         });
-        g+=txt(cx+20,my+4,'?',{fs:15,c:'var(--ink)',w:700});
+        g+=txt(cx+20,my2+4,'?',{fs:15,c:'var(--ink)',w:700});
       }
     }
     if(o.picks){   // the choose question: four dampers drawn as chips on the picture
       o.picks.forEach(function(k,i){
         var on=o.pick===k, y=50+i*44, col=o.mark ? (k===o.mark.right ? 'var(--good)' : (on ? 'var(--bad)' : 'var(--panel-border)')) : (on?'var(--topic)':'var(--panel-border)');
         g+='<g class="pick" data-pick="'+k+'" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="'+DWHAT[k]+'" style="cursor:pointer">'+
-          rect(184,y,108,34,on?'var(--topic-soft)':'var(--panel)',' rx="8" stroke="'+col+'" stroke-width="'+(on||o.mark&&k===o.mark.right?2.2:1.4)+'"')+
-          (k==='light' ? ell(204,y+18,13,3.5,'var(--card)',' stroke="var(--card-s)"') : k==='none' ? ln(196,y+17,212,y+17,'var(--ink-faint)',1.5,' stroke-dasharray="3 3"') : cyl(204,y+9,y+26,10,2.5,k==='crit'?'var(--oil-l)':'var(--oil-h)',{shade:0.1}))+
-          txt(222,y+21.5,DWHAT[k],{fs:12.5,c:'var(--ink)',w:on?700:500})+'</g>';
+          rect(218,y,112,34,on?'var(--topic-soft)':'var(--panel)',' rx="8" stroke="'+col+'" stroke-width="'+(on||o.mark&&k===o.mark.right?2.2:1.4)+'"')+
+          (k==='light' ? ell(238,y+19.4,13,3.5,'var(--card-s)')+ell(238,y+18,13,3.5,'var(--card)',' stroke="var(--card-s)" stroke-width="0.8"') : k==='none' ? ln(230,y+17,246,y+17,'var(--ink-faint)',1.5,' stroke-dasharray="3 3"') : cyl(238,y+9,y+26,10,2.5,k==='crit'?'var(--oil-l)':'var(--oil-h)',{shade:0.1})+'<path d="M228,'+f1(y+6)+' L228,'+f1(y+26)+' A10,2.5 0 0 0 248,'+f1(y+26)+' L248,'+f1(y+6)+'" fill="none" stroke="var(--glass)" stroke-width="1.2"/>')+
+          txt(256,y+21.5,DWHAT[k],{fs:12.5,c:'var(--ink)',w:on?700:500})+'</g>';
       });
     }
     return at(g);
@@ -907,7 +958,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function draw(){
     layout();
     var d=damp(), o=sysOf(d), s=stt(o,S.t), g='';
-    if(Q.on && Q.scene) g+=Q.scene(); else g+=apparatus(d, s.x, {grab:!running});
+    if(Q.on && Q.scene) g+=Q.scene(); else g+=apparatus(d, s.x, {grab:!running, v:s.v});
     g+=graph();
     svg.innerHTML=g;
     svg.setAttribute('aria-valuenow', S.A); svg.setAttribute('aria-valuetext','pulled down '+S.A+' millimetres');
