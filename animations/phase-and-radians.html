@@ -778,27 +778,75 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   function dbl(x1,x2,y,col){ var d=x2>x1?1:-1; return ln(x1,y,x2,y,col,1.8)+pg([[x1,y],[x1+7*d,y-4.5],[x1+7*d,y+4.5]],col)+pg([[x2,y],[x2-7*d,y-4.5],[x2-7*d,y+4.5]],col); }
 
+  // ---- solid parts (the picture was redrawn on Fable, 12 Dec 2026). Nothing here is a drawn keyframe: every moving part is placed from
+  //      the page's equations at the time shown. A peg is at its angle on the wheel (ωt, or ωt + ϕ), and its mass hangs level with it,
+  //      at x = x₀ sin (that angle) on the graph's own scale, so the mass, the peg and the point on the graph are always in one line.
+  // a ball lit from the top left
+  function ball(x,y,r,col){
+    var s=[x+r*Math.cos(-0.7),y+r*Math.sin(-0.7)], e=[x+r*Math.cos(2.27),y+r*Math.sin(2.27)];
+    return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'" fill="'+col+'" stroke="var(--panel)" stroke-width="2"/>'+
+      '<path d="M'+f1(s[0])+','+f1(s[1])+' A'+f1(r)+','+f1(r)+' 0 0 1 '+f1(e[0])+','+f1(e[1])+' A'+f1(r*1.45)+','+f1(r*1.45)+' 0 0 0 '+f1(s[0])+','+f1(s[1])+' z" fill="#000" opacity=".2"/>'+
+      ell(x-r*0.32,y-r*0.36,r*0.34,r*0.22,'#fff',' opacity=".55" transform="rotate(-35 '+f1(x-r*0.32)+' '+f1(y-r*0.36)+')"');
+  }
+  // the reference circle as a wheel seen face on: a steel rim R from its axle, with its shadow. rot (an angle, when given) turns the
+  // marks on the rim with the wheel, one every π/6
+  function wheel(cx,cy,R,rot){
+    var c=' cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(R)+'" fill="none"', g, k, p;
+    g='<circle'+c+' stroke="#000" stroke-width="10" opacity=".1" transform="translate(2.5 3.5)"/><circle'+c+' stroke="var(--steel-sh)" stroke-width="10"/><circle'+c+' stroke="var(--steel)" stroke-width="7.4"/>';
+    g+=arcPath(cx,cy,R+1.4,PI*0.52,PI*0.98)+' stroke="var(--steel-hi)" stroke-width="2" stroke-linecap="round" opacity=".9"/>';
+    g+=arcPath(cx,cy,R-2,-PI*0.48,-PI*0.02)+' stroke="#000" stroke-width="2.2" stroke-linecap="round" opacity=".16"/>';
+    if(rot!=null) for(k=0;k<12;k++){ p=onCirc(cx,cy,R,rot+k*PI/6); g+='<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="1.5" fill="var(--steel-sh)"/>'; }
+    return g;
+  }
+  function hub(cx,cy){ return '<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="6.5" fill="var(--steel-sh)" stroke="var(--panel)" stroke-width="1.2"/><circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="3.8" fill="var(--steel)"/><circle cx="'+f1(cx-1.1)+'" cy="'+f1(cy-1.2)+'" r="1.4" fill="var(--steel-hi)"/>'; }
+  // a spoke from the axle to a peg, in the peg's colour
+  function spoke(cx,cy,p,col){ return tube(cx,cy,p[0],p[1],4.4,col,'rgba(255,255,255,.5)'); }
+  // the wooden beam the springs hang from
+  function beam(x1,x2){ return box(x1,5,x2-x1,7,6,-4,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'}); }
+  // a coil spring from y0 down to y1, seen from slightly above: the back half of every turn is drawn first and darker (as on damping.html)
+  function spring(xc,y0,y1){
+    var N=9, R=8, RY=2.6, a=y0+7, b=y1-7, n=N*20, tot=2*Math.PI*N, q=Math.PI/2, i, ph, r, x, y, px=xc, py=a, back='', front='', wasF=null, f, seg;
+    for(i=1;i<=n;i++){
+      ph=tot*i/n; r=R*Math.min(1, ph/q, (tot-ph)/q);
+      x=xc+r*Math.cos(ph); y=a+(b-a)*i/n+RY*Math.sin(ph)*r/R;
+      f=Math.sin(ph-tot/n/2)>=0; seg=(wasF===f?'':'M'+f1(px)+','+f1(py))+' L'+f1(x)+','+f1(y);
+      if(f) front+=seg; else back+=seg;
+      wasF=f; px=x; py=y;
+    }
+    return '<path d="'+back+'" fill="none" stroke="var(--steel-sh)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>'+
+      ln(xc,y0+4,xc,a,'var(--steel)',2.4,' stroke-linecap="round"')+ln(xc,b,xc,y1-4,'var(--steel)',2.4,' stroke-linecap="round"')+
+      '<circle cx="'+f1(xc)+'" cy="'+f1(y0+2.5)+'" r="3" fill="none" stroke="var(--steel)" stroke-width="2"/><circle cx="'+f1(xc)+'" cy="'+f1(y1-2.5)+'" r="3" fill="none" stroke="var(--steel)" stroke-width="2"/>'+
+      '<path d="'+front+'" fill="none" stroke="var(--steel)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="'+front+'" fill="none" stroke="var(--steel-hi)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity=".85" transform="translate(-0.4 -0.8)"/>';
+  }
+  // a mass on its spring, hanging from the beam: the middle of the mass is at (x, y). lab: its letter, under it
+  function bob(x,y,col,lab){
+    return spring(x,11,y-12)+ln(x,y-12,x,y-8,'var(--steel-sh)',2.2)+
+      cyl(x,y-8.5,y+7.5,14,3.4,col,{shade:0.24,extra:' stroke="var(--panel)" stroke-width="1.4"'})+
+      (lab ? txt(x,y+27,lab,{a:'middle',fs:13.5,c:col,w:700,halo:1}) : '');
+  }
+
   // ===== Explore: phase difference =====
   function xA(u){ return Math.sin(WP*u); }
   function xB(u){ return Math.sin(WP*u+PH*PI/180); }
   function dtOf(){ var d=((PH%360)+360)%360; return d/360*TP; }     // B reaches each peak Δt before A
   function drawPhase(){
-    var tall=LY.VW===430, g='', G, a, cx, cy, R, thA, thB, pA, pB, m, i, k, tB, tA, yArr, yt, s;
-    G = tall ? {x:52,y:320,w:350,h:210} : {x:350,y:40,w:480,h:236};
+    var tall=LY.VW===430, g='', G, a, cx, cy, R, thA, thB, pA, pB, m, i, k, tB, tA, yArr, yt, s, MX=tall?[34,80]:[40,92], dash=' stroke-dasharray="4 4" opacity=".7"';
+    G = tall ? {x:52,y:320,w:350,h:210} : {x:388,y:40,w:444,h:236};
     a={x0:0,x1:TW,xs:0.5,y0:-1.32,y1:1.32};
     R=(gy(G,a,0)-gy(G,a,1)); cy=gy(G,a,0);
-    cx = tall ? 215 : 168; if(tall) cy=158;
-    // the reference circle
-    g+='<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(R)+'" fill="none" stroke="var(--ink-soft)" stroke-width="1.4"/>';
-    g+=ln(cx-R-12,cy,cx+R+12,cy,'var(--ink-faint)',1)+ln(cx,cy-R-12,cx,cy+R+12,'var(--ink-faint)',1);
-    g+=txt(cx,cy+R+54,'reference circle',{a:'middle',fs:12,c:'var(--ink-soft)'});
+    cx = tall ? 215 : 232; if(tall) cy=158;
     thA=WP*t; thB=thA+PH*PI/180; pA=onCirc(cx,cy,R,thA); pB=onCirc(cx,cy,R,thB);
-    // the angle ϕ between them
+    // the beam the two masses hang from, and the reference circle: a wheel that turns at ω with a peg for each mass
+    g+=beam(MX[0]-22,MX[1]+22)+wheel(cx,cy,R,thA);
+    g+=ln(MX[0]-24,cy,cx+R+12,cy,'var(--ink-faint)',1)+ln(cx,cy-R-12,cx,cy+R+12,'var(--ink-faint)',1);
+    g+=txt(cx,cy+R+58,'reference circle',{a:'middle',fs:12,c:'var(--ink-soft)'});
+    // each mass is level with its peg: dashed across to the peg, and on to the graph (the wide picture)
+    g+=ln(MX[0]+16,pA[1],tall?pA[0]:gx(G,a,t),pA[1],'var(--pa)',1.2,dash)+ln(MX[1]+16,pB[1],tall?pB[0]:gx(G,a,t),pB[1],'var(--pb)',1.2,dash);
+    // the angle ϕ between the spokes
     if(PH%360!==0){ g+=arcPath(cx,cy,R*0.36,thA,thA+(((PH%360)+360)%360)*PI/180)+' stroke="var(--ph)" stroke-width="2.6" stroke-linecap="round"/>';
       m=onCirc(cx,cy,R*0.36+17,thA+(((PH%360)+360)%360)*PI/360); g+=txt(m[0],m[1]+4,'ϕ',{a:'middle',fs:14,c:'var(--ph)',w:700,halo:1}); }
-    g+=ln(cx,cy,pA[0],pA[1],'var(--pa)',2.2)+ln(cx,cy,pB[0],pB[1],'var(--pb)',2.2);
-    // each point's height is its displacement: dashed across to the graph (the wide picture) or to the side (the tall one)
-    if(!tall){ g+=ln(pA[0],pA[1],gx(G,a,t),pA[1],'var(--pa)',1.2,' stroke-dasharray="4 4" opacity=".7"')+ln(pB[0],pB[1],gx(G,a,t),pB[1],'var(--pb)',1.2,' stroke-dasharray="4 4" opacity=".7"'); }
+    g+=spoke(cx,cy,pA,'var(--pa)')+spoke(cx,cy,pB,'var(--pb)')+hub(cx,cy);
     // the graph: the whole of both traces faint, the part already run solid
     yt=[[1,'x₀'],[0,'0'],[-1,'−x₀']];
     g+=frame(G,a,{yt:yt,lx:2,dpx:0,xl:'t / s',yl:'displacement x'});
@@ -816,16 +864,17 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     // now
     g+=ln(gx(G,a,t),G.y,gx(G,a,t),G.y+G.h,'var(--ink-faint)',1.2);
     g+=dotAt(gx(G,a,t),gy(G,a,xA(t)),'var(--pa)',5.5)+dotAt(gx(G,a,t),gy(G,a,xB(t)),'var(--pb)',5.5);
-    // the points and their names
-    m=onCirc(cx,cy,R+15,thA); g+=dotAt(pA[0],pA[1],'var(--pa)',7.5)+txt(m[0],m[1]+5,'A',{a:'middle',fs:14,c:'var(--pa)',w:700,halo:1});
-    m=onCirc(cx,cy,R+15,thB); g+='<g class="grab">'+dotAt(pB[0],pB[1],'var(--pb)',8.5)+'</g>'+txt(m[0],m[1]+5,'B',{a:'middle',fs:14,c:'var(--pb)',w:700,halo:1});
+    // the pegs and their names (B is the one to drag), then the masses
+    i = s===0 ? 0.17 : 0;   // in phase the pegs are at one place: their letters stand either side of it
+    m=onCirc(cx,cy,R+20,thA-i); g+=ball(pA[0],pA[1],8,'var(--pa)')+txt(m[0],m[1]+5,'A',{a:'middle',fs:14,c:'var(--pa)',w:700,halo:1});
+    m=onCirc(cx,cy,R+20,thB+i); g+='<g class="grab">'+ball(pB[0],pB[1],9,'var(--pb)')+'</g>'+txt(m[0],m[1]+5,'B',{a:'middle',fs:14,c:'var(--pb)',w:700,halo:1});
+    g+=bob(MX[0],pA[1],'var(--pa)','A')+bob(MX[1],pB[1],'var(--pb)','B');
     // the key
     k = tall ? [G.x, G.y+G.h+50] : [G.x, 338];
     g+=ln(k[0],k[1]-4,k[0]+22,k[1]-4,'var(--pa)',3)+txt(k[0]+28,k[1],'A: x = x₀ sin ωt',{fs:12.5,c:'var(--ink)'});
     i = tall ? [k[0], k[1]+22] : [k[0]+210, k[1]];
     g+=ln(i[0],i[1]-4,i[0]+22,i[1]-4,'var(--pb)',3)+txt(i[0]+28,i[1],'B: x = x₀ sin (ωt + ϕ)',{fs:12.5,c:'var(--ink)'});
-    if(tall) g+=txt(cx,cy+R+34,'ϕ = '+angSvg(PH),{a:'middle',fs:14,c:'var(--ph)',w:700,halo:1});
-    else g+=txt(cx,cy+R+34,'ϕ = '+angSvg(PH),{a:'middle',fs:14,c:'var(--ph)',w:700,halo:1});
+    g+=txt(cx,cy+R+40,'ϕ = '+angSvg(PH),{a:'middle',fs:14,c:'var(--ph)',w:700,halo:1});
     return g;
   }
   function notePhase(){
@@ -851,44 +900,53 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     return (unit()==='both' ? stat('ϕ in radians', angSvg(s,'rad'), true)+stat('ϕ in degrees', degTxt(s), true) : stat('phase angle ϕ', angSvg(s), true))+stat('time gap Δt', sn(dtOf(),2)+' s')+stat('period T', sn(TP,1)+' s'); }
 
   // ===== Explore: degrees and radians =====
-  // the double ruler: 0 to 360° along L units from X0; degrees above the line, the arc laid flat below it in pieces one radius long
+  // the double rule: 0 to 360° along L units from X0. A rule marked in degrees above and one marked in radians below, with the arc
+  // laid flat between their edges as a tape, in pieces one radius long
   function ruler(X0,Y,L,th,show,lab){
-    var g='', i, X, k=L/360, R1=k*180/PI, n, p, col;
-    g+=txt(X0-18,Y-14,'degrees',{a:'end',fs:11.5,c:'var(--ink-soft)'})+txt(X0-18,Y+40,'radians',{a:'end',fs:11.5,c:'var(--ink-soft)'});
+    var g='', i, X, k=L/360, R1=k*180/PI, n, col, ink='var(--rule-ink)', edge=' stroke="var(--rule-ink)" stroke-width="0.8" opacity=".55"';
+    g+=txt(X0-20,Y-11,'degrees',{a:'end',fs:11.5,c:'var(--ink-soft)'})+txt(X0-20,Y+47,'radians',{a:'end',fs:11.5,c:'var(--ink-soft)'});
+    g+=rect(X0-9,Y-28,L+30,32,'#000',' opacity=".1"')+rect(X0-9,Y+23,L+30,50,'#000',' opacity=".1"');
+    g+=box(X0-12,Y-32,L+30,32,4,-3,'var(--rule-t)',{side:'var(--rule-f)'})+rect(X0-12,Y-32,L+30,32,'none',edge);
+    g+=box(X0-12,Y+19,L+30,50,4,-3,'var(--rule-t)',{side:'var(--rule-f)'})+rect(X0-12,Y+19,L+30,50,'none',edge);
     if(show && th>0.05){
       for(i=0; i*R1<th*k-1e-9; i++){ n=Math.min((i+1)*R1, th*k); col=i%2 ? 'var(--arc2)' : 'var(--arc)';
-        g+=rect(X0+i*R1, Y+3, n-i*R1, 13, col, ' opacity=".9"'); }
+        g+=rect(X0+i*R1, Y+2.5, n-i*R1, 13, col); }
+      g+=ln(X0,Y+4.6,X0+th*k,Y+4.6,'#fff',1.3,' opacity=".4"')+ln(X0,Y+15.5,X0+th*k,Y+15.5,'#000',1,' opacity=".25"');
     }
-    g+=ln(X0,Y,X0+L,Y,'var(--ink)',2)+ln(X0,Y+16,X0+L,Y+16,'var(--ink-faint)',1);
-    for(i=0;i<=360;i+=30){ X=X0+i*k; g+=ln(X,Y,X,Y-(i%90?6:11),'var(--ink)',1.4); if(i%90===0) g+=txt(X,Y-15,i+'°',{a:'middle',fs:12,c:'var(--ink)'}); }
-    for(i=1;i<=6;i++){ X=X0+i*R1; g+=ln(X,Y+16,X,Y+24,'var(--ink-soft)',1.4)+txt(X,Y+36,i===1?'1 rad':String(i),{a:'middle',fs:12,c:'var(--ink-soft)'}); }
-    [[0,'0'],[90,'π/2'],[180,'π'],[270,'3π/2'],[360,'2π']].forEach(function(r){ X=X0+r[0]*k; g+=ln(X,Y+16,X,Y+46,'var(--ink)',1.2)+txt(X,Y+60,r[1],{a:'middle',fs:13,c:'var(--ink)',w:600}); });
-    if(show){ X=X0+th*k; g+=ln(X,Y-30,X,Y+66,'var(--hot)',2.2)+pg([[X,Y-24],[X-6,Y-34],[X+6,Y-34]],'var(--hot)');
-      if(lab) g+=txt(Math.max(X0+40,Math.min(X0+L-40,X)),Y-42,lab,{a:'middle',fs:14,c:'var(--hot)',w:700,halo:1}); }
+    for(i=0;i<=360;i+=30){ X=X0+i*k; g+=ln(X,Y,X,Y-(i%90?6:11),ink,1.4); if(i%90===0) g+=txt(X,Y-15,i+'°',{a:'middle',fs:12,c:ink,w:600}); }
+    for(i=1;i<=6;i++){ X=X0+i*R1; g+=ln(X,Y+19,X,Y+27,ink,1.4)+txt(X,Y+39,i===1?'1 rad':String(i),{a:'middle',fs:12,c:ink}); }
+    [[0,'0'],[90,'π/2'],[180,'π'],[270,'3π/2'],[360,'2π']].forEach(function(r){ X=X0+r[0]*k; g+=ln(X,Y+19,X,Y+48,ink,1.2)+txt(X,Y+62,r[1],{a:'middle',fs:13,c:ink,w:700}); });
+    if(show){ X=X0+th*k; g+=ln(X,Y-38,X,Y+73,'var(--hot)',2.2)+pg([[X,Y-36],[X-6.5,Y-47],[X+6.5,Y-47]],'var(--hot)');
+      if(lab) g+=txt(Math.max(X0+40,Math.min(X0+L-40,X)),Y-54,lab,{a:'middle',fs:14,c:'var(--hot)',w:700,halo:1}); }
     return g;
   }
   function drawRad(){
-    var tall=LY.VW===430, g='', cx, cy, R, a=TH*PI/180, i, p, m, ra=30, rul, n, pc, col;
+    var tall=LY.VW===430, g='', cx, cy, R, a=TH*PI/180, i, p, m, ra=30, rul, n, col, y, fx, fs=13.5;
     if(tall){ cx=215; cy=170; R=118; rul=[72,420,330]; } else { cx=190; cy=172; R=122; rul=[470,150,360]; }
-    // arc pieces one radius long, round the circle
+    // the wheel, the radius r along the start line and the radius to the point
+    p=onCirc(cx,cy,R,a);
+    g+=wheel(cx,cy,R);
+    g+=ln(cx-R-14,cy,cx+R+14,cy,'var(--ink-faint)',1)+ln(cx,cy-R-14,cx,cy+R+14,'var(--ink-faint)',1);
+    g+=tube(cx,cy,cx+R,cy,4.4,'var(--steel-sh)','var(--steel-hi)')+tube(cx,cy,p[0],p[1],4.4,'var(--steel-sh)','var(--steel-hi)')+hub(cx,cy);
+    g+=txt(cx+R/2,cy+19,'r',{a:'middle',fs:14,c:'var(--ink)',w:700,halo:1});
+    // the arc: a tape round the rim, in pieces one radius long
     for(i=0; i<a-1e-9; i++){ n=Math.min(i+1,a); col=i%2 ? 'var(--arc2)' : 'var(--arc)';
       g+=arcPath(cx,cy,R,i,n)+' stroke="'+col+'" stroke-width="9" stroke-linecap="butt"/>'; }
-    g+='<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(R)+'" fill="none" stroke="var(--ink-soft)" stroke-width="1.4"/>';
-    g+=ln(cx-R-14,cy,cx+R+14,cy,'var(--ink-faint)',1)+ln(cx,cy-R-14,cx,cy+R+14,'var(--ink-faint)',1);
-    // whole radians round the circle
-    for(i=1;i<=6;i++){ p=onCirc(cx,cy,R-6,i); m=onCirc(cx,cy,R+8,i); g+=ln(p[0],p[1],m[0],m[1],i<=a+1e-9?'var(--ink)':'var(--ink-faint)',1.6);
-      m=onCirc(cx,cy,R+22,i); g+=txt(m[0],m[1]+4,i===1?'1 rad':String(i),{a:'middle',fs:12,c:i<=a+1e-9?'var(--ink)':'var(--ink-faint)',halo:1}); }
-    // the radius r along the start line and the radius to the point
-    g+=ln(cx,cy,cx+R,cy,'var(--ink)',2.2)+txt(cx+R/2,cy+17,'r',{a:'middle',fs:14,c:'var(--ink)',w:700,halo:1});
-    p=onCirc(cx,cy,R,a); g+=ln(cx,cy,p[0],p[1],'var(--ink)',2.2);
+    if(a>0.02) g+=arcPath(cx,cy,R+2.8,0,a)+' stroke="#fff" stroke-width="1.2" opacity=".4"/>';
+    // whole radians round the rim
+    for(i=1;i<=6;i++){ p=onCirc(cx,cy,R+6,i); m=onCirc(cx,cy,R+13,i); g+=ln(p[0],p[1],m[0],m[1],i<=a+1e-9?'var(--ink)':'var(--ink-faint)',1.6);
+      m=onCirc(cx,cy,R+25,i); g+=txt(m[0],m[1]+4,i===1?'1 rad':String(i),{a:'middle',fs:12,c:i<=a+1e-9?'var(--ink)':'var(--ink-faint)',halo:1}); }
+    p=onCirc(cx,cy,R,a);
     if(a>0.02){ g+=arcPath(cx,cy,ra,0,a)+' stroke="var(--hot)" stroke-width="2.4" stroke-linecap="round"/>'; m=onCirc(cx,cy,ra+14,a/2); g+=txt(m[0],m[1]+5,'θ',{a:'middle',fs:14,c:'var(--hot)',w:700,halo:1}); }
-    if(a>0.35){ m=onCirc(cx,cy,R-22,a/2); g+=txt(m[0],m[1]+5,'s',{a:'middle',fs:15,c:'var(--arc)',w:700,halo:1}); }
-    g+='<g class="grab">'+dotAt(p[0],p[1],'var(--hot)',8.5)+'</g>';
-    // the ruler, and what it says
+    if(a>0.35){ m=onCirc(cx,cy,R-24,a/2); g+=txt(m[0],m[1]+5,'s',{a:'middle',fs:15,c:'var(--arc)',w:700,halo:1}); }
+    g+='<g class="grab">'+ball(p[0],p[1],9,'var(--hot)')+'</g>';
+    // the rules, and what they say: θ = s over r, as a stacked fraction
     g+=ruler(rul[0],rul[1],rul[2],TH,true,degTxt(Math.round(TH*10)/10)+' = '+sig(a,3)+' rad');
-    m = tall ? [rul[0], rul[1]+96] : [rul[0], rul[1]+104];
+    m = tall ? [rul[0]-10, rul[1]+100] : [rul[0]-10, rul[1]+108];
     g+=txt(m[0],m[1],'Arc s laid flat, in pieces one radius r long:',{fs:12.5,c:'var(--ink-soft)'});
-    g+=txt(m[0],m[1]+20,'θ = s ÷ r = '+sig(a,3)+' rad',{fs:13.5,c:'var(--ink)',w:600});
+    y=m[1]+31; fx=m[0]+fs*0.6*4+5;
+    g+=txt(m[0],y,'θ =',{fs:fs,c:'var(--ink)',w:600})+txt(fx,y-8,'s',{a:'middle',fs:fs,c:'var(--ink)',w:600})+ln(fx-8,y-4.5,fx+8,y-4.5,'var(--ink)',1.5)+txt(fx,y+9,'r',{a:'middle',fs:fs,c:'var(--ink)',w:600});
+    g+=txt(fx+15,y,'= '+sig(a,3)+' rad',{fs:fs,c:'var(--ink)',w:600});
     return g;
   }
   function noteRad(){
@@ -972,9 +1030,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(!Q.ok) for(i=0;i<Q.trap.length;i++) if(numClose(val,Q.trap[i][0],0.03)){ tp=Q.trap[i][1]+' '; break; }
     Q.why=tp+Q.exp;
   }
-  // the phase questions' picture: the reference circle (to the graph's scale) and the graph
+  // the phase questions' picture: the mass on its spring, the reference circle (to the graph's scale) and the graph
   function drawQPhase(){
-    var tall=LY.VW===430, P=Q.pv, g='', G, a, cx, cy, R, done=Q.st!=='ask', u=done?Q.u:0, tt, th, p, m, isV=P.how==='v', fn, s, b2, c2, isS=P.how==='g'||P.how==='s', yt=[], v;
+    var tall=LY.VW===430, P=Q.pv, g='', G, a, cx, cy, R, done=Q.st!=='ask', u=done?Q.u:0, tt, th, p, m, isV=P.how==='v', fn, s, b2, c2, isS=P.how==='g'||P.how==='s', yt=[], v, MQ=34, yM, dash=' stroke-dasharray="4 4" opacity=".7"';
     G = tall ? {x:58,y:330,w:340,h:220} : {x:370,y:40,w:460,h:236};
     a={x0:0,x1:Q.W,xs:Q.ts,y0:-Q.M,y1:Q.M};
     for(v=-Q.M; v<=Q.M+1e-9; v+=Q.ys) yt.push([v, Math.round((v+Q.M)/Q.ys)%Q.ly===0 ? (isV?sn(v,2):mm(Math.round(v))) : null]);
@@ -982,23 +1040,26 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     g+=frame(G,a,{yt:yt,lx:2,dpx:1,xl:'t / s',yl:Q.yl});
     // the circle: radius = the amplitude on the graph's scale, centred on its time axis
     R = isV ? (gy(G,a,0)-gy(G,a,QW*P.A)) : (gy(G,a,0)-gy(G,a,Q.A)); cy = tall ? 160 : gy(G,a,0); cx = tall ? 215 : 175;
-    g+='<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(R)+'" fill="none" stroke="var(--ink-soft)" stroke-width="1.4"/>';
-    g+=ln(cx-R-12,cy,cx+R+12,cy,'var(--ink-faint)',1)+ln(cx,cy-R-12,cx,cy+R+12,'var(--ink-faint)',1);
+    tt=u*Q.tEnd; th=Q.ph+QW*tt;
+    // the mass is level with its peg on the wheel: at x = x₀ sin (ωt + ϕ), and at its t = 0 height until the answer is checked
+    yM = (done || !isS) ? cy-R*Math.sin(th) : cy-R*P.x0/P.A;
+    g+=beam(MQ-22,MQ+22)+wheel(cx,cy,R,(done || !isS) ? th : 0);
+    g+=ln(MQ-24,cy,cx+R+12,cy,'var(--ink-faint)',1)+ln(cx,cy-R-12,cx,cy+R+12,'var(--ink-faint)',1);
     g+=txt(cx,cy-R-20,'reference circle',{a:'middle',fs:12.5,c:'var(--ink)'});
-    tt=u*Q.tEnd;
     if(isS){
       if(P.how==='g') g+=trace(G,a,fn,0,Q.W,'var(--pb)',2.4);
       else if(done) g+=trace(G,a,fn,0,Math.max(tt,0),'var(--pb)',2.4);
-      // t = 0 on the graph, with its direction for 's'
+      // t = 0 on the graph, with its direction for 's' (and the same arrow beside the mass)
       p=[gx(G,a,0),gy(G,a,P.x0)];
       if(P.how==='s'){ g+=dotAt(p[0],p[1],'var(--pb)',5.5); s=Math.abs(P.x0)===P.A?0:P.up?-1:1;
         if(s) g+=ln(p[0]+13,p[1],p[0]+13,p[1]+s*22,'var(--pb)',2.2)+pg([[p[0]+13,p[1]+s*29],[p[0]+8,p[1]+s*21],[p[0]+18,p[1]+s*21]],'var(--pb)');
+        if(s && !done) g+=arrow(MQ-23,yM-s*13,MQ-23,yM+s*15,'var(--pb)',2.2);
         g+=txt(p[0]+24,p[1]+(s>0?-6:s<0?14:-10),'t = 0',{fs:12,c:'var(--ink)',w:600,halo:1}); }
       // the two points on the circle at that height (one at the top or bottom), until it is checked
       b2=onCirc(cx,cy,R,Q.base); c2=onCirc(cx,cy,R,PI-Q.base);
-      if(!done){ g+='<circle cx="'+f1(b2[0])+'" cy="'+f1(b2[1])+'" r="7" fill="var(--panel)" stroke="var(--pb)" stroke-width="2" stroke-dasharray="3 2"/>';
-        if(Math.abs(P.x0)!==P.A) g+='<circle cx="'+f1(c2[0])+'" cy="'+f1(c2[1])+'" r="7" fill="var(--panel)" stroke="var(--pb)" stroke-width="2" stroke-dasharray="3 2"/>';
-        if(!tall) g+=ln(Math.min(b2[0],c2[0])-10,b2[1],gx(G,a,0),b2[1],'var(--pb)',1.1,' stroke-dasharray="4 4" opacity=".7"');
+      if(!done){ g+=ln(MQ+16,b2[1],tall?Math.max(b2[0],c2[0]):gx(G,a,0),b2[1],'var(--pb)',1.1,dash);
+        g+='<circle cx="'+f1(b2[0])+'" cy="'+f1(b2[1])+'" r="7.5" fill="var(--panel)" stroke="var(--pb)" stroke-width="2" stroke-dasharray="3 2"/>';
+        if(Math.abs(P.x0)!==P.A) g+='<circle cx="'+f1(c2[0])+'" cy="'+f1(c2[1])+'" r="7.5" fill="var(--panel)" stroke="var(--pb)" stroke-width="2" stroke-dasharray="3 2"/>';
         g+=txt(cx,cy+R+30,'which point is the mass?',{a:'middle',fs:12.5,c:'var(--ink-soft)',halo:1});
       }
     } else {
@@ -1006,22 +1067,25 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(done) g+=trace(G,a,fn,0,tt,isV?'var(--pa)':'var(--pb)',2.4)+dotAt(gx(G,a,tt),gy(G,a,fn(tt)),isV?'var(--pa)':'var(--pb)',5.5);
     }
     if(done || !isS){
-      th=Q.ph+QW*tt; p=onCirc(cx,cy,R,th);
+      p=onCirc(cx,cy,R,th);
+      // the mass level with its peg, and (for a displacement graph) with the point on the graph
+      g+=ln(MQ+16,p[1],p[0],p[1],'var(--pb)',1.1,dash);
+      if(!isV && done && !tall) g+=ln(p[0],p[1],gx(G,a,tt),p[1],'var(--pb)',1.1,dash);
       // ϕ from the start line, and (for x and v) the angle turned since
+      g+=ln(cx,cy,cx+R,cy,'var(--ink-soft)',1.6);
       g+=arcPath(cx,cy,R*0.3,Q.ph<0?Q.ph:0,Q.ph<0?0:Q.ph)+' stroke="var(--ph)" stroke-width="2.4" stroke-linecap="round"/>';
       m=onCirc(cx,cy,R*0.3+15,Q.ph/2); g+=txt(m[0],m[1]+4,'ϕ',{a:'middle',fs:13.5,c:'var(--ph)',w:700,halo:1});
-      g+=ln(cx,cy,cx+R,cy,'var(--ink-soft)',1.6)+ln(cx,cy,p[0],p[1],'var(--pb)',2.2);
-      if(!isV && done) g+=ln(p[0],p[1],gx(G,a,tt),p[1],'var(--pb)',1.1,' stroke-dasharray="4 4" opacity=".7"');
-      g+=dotAt(p[0],p[1],'var(--pb)',7.5);
+      g+=spoke(cx,cy,p,'var(--pb)')+hub(cx,cy)+ball(p[0],p[1],8,'var(--pb)');
       if(done && isS) g+=txt(cx,cy+R+30,'ϕ = '+sig(Q.ph,3)+' rad',{a:'middle',fs:13.5,c:'var(--ph)',w:700,halo:1});
       else if(!isS) g+=txt(cx,cy+R+30,(done&&u>=1?'ωt + ϕ = '+sig(th,3)+' rad':'ϕ = '+Q.ph.toFixed(2)+' rad'),{a:'middle',fs:13.5,c:'var(--ph)',w:700,halo:1});
-    }
+    } else g+=hub(cx,cy);
+    g+=bob(MQ,yM,'var(--pb)');
     return g;
   }
   function drawQRad(){
     var tall=LY.VW===430, q=Q.rq, g='', done=Q.st!=='ask', u=done?Q.u:1;
-    if(tall){ g+=RAD.pic(q,215,170,118,u,done&&Q.u>=1); g+=ruler(72,450,330,q.ang*180/PI*Math.min(1,Q.u),done,done?q.both:''); }
-    else { g+=RAD.pic(q,190,158,118,u,done&&Q.u>=1); g+=ruler(470,150,360,q.ang*180/PI*Math.min(1,Q.u),done,done?q.both:''); }
+    if(tall){ g+=wheel(215,170,124)+RAD.pic(q,215,170,118,u,done&&Q.u>=1); g+=ruler(72,450,330,q.ang*180/PI*Math.min(1,Q.u),done,done?q.both:''); }
+    else { g+=wheel(190,158,124)+RAD.pic(q,190,158,118,u,done&&Q.u>=1); g+=ruler(470,150,360,q.ang*180/PI*Math.min(1,Q.u),done,done?q.both:''); }
     return g;
   }
   /* ===== Degrees and radians drill (TODO 9ac, 5 Dec 2026). Written to be copied unchanged into another animation page
@@ -1162,8 +1226,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // drag B round the circle (phase), or the point or the ruler's pointer (radians); arrow keys on the picture
   function centre(){ var tall=LY && LY.VW===430;
     if(view()==='rad') return tall ? [215,170,118] : [190,172,122];
-    var G = tall ? {x:52,y:320,w:350,h:210} : {x:350,y:40,w:480,h:236}, a={x0:0,x1:TW,y0:-1.32,y1:1.32};
-    return [tall?215:168, tall?158:gy(G,a,0), gy(G,a,0)-gy(G,a,1)]; }
+    var G = tall ? {x:52,y:320,w:350,h:210} : {x:388,y:40,w:444,h:236}, a={x0:0,x1:TW,y0:-1.32,y1:1.32};
+    return [tall?215:232, tall?158:gy(G,a,0), gy(G,a,0)-gy(G,a,1)]; }
   var dragWhat=null;
   svgDrag(svg, {
     ok:function(){ return !Q.on; },
@@ -1172,7 +1236,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
         p=onCirc(c[0],c[1],c[2],TH*PI/180);
         if(Math.hypot(q.x-p[0],q.y-p[1])<26 || Math.abs(d-c[2])<20){ dragWhat='circ'; return true; }
         var r = tall ? [72,420,330] : [470,150,360];
-        if(q.x>=r[0]-12 && q.x<=r[0]+r[2]+12 && q.y>=r[1]-45 && q.y<=r[1]+70){ dragWhat='rule'; return true; }
+        if(q.x>=r[0]-12 && q.x<=r[0]+r[2]+18 && q.y>=r[1]-58 && q.y<=r[1]+74){ dragWhat='rule'; return true; }
         return false; }
       a=WP*t+PH*PI/180; p=onCirc(c[0],c[1],c[2],a);
       if(Math.hypot(q.x-p[0],q.y-p[1])<28){ dragWhat='B'; return true; }
@@ -1193,8 +1257,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     $('#pr-ulab').hidden=r; $('#pr-unit').hidden=r; $('#pr-jphl').hidden=r; $('#pr-jph').hidden=r; $('#pr-jthl').hidden=!r; $('#pr-jth').hidden=!r;
     $('#pr-phs').hidden=r; $('#pr-ths').hidden=!r;
     $('#pr-eye').innerHTML='Animations &middot; IB C.1 &middot; '+(r?'radians':'phase angle');
-    svg.setAttribute('aria-label', r ? 'A circle with an angle θ drawn from the start line. The arc it cuts off is shaded in pieces one radius long, and laid out flat on a ruler marked in degrees above and radians below. Drag the point round the circle or along the ruler, or use the arrow keys, to change the angle.'
-      : 'Two points, A and B, going round one reference circle with B a phase angle ϕ further round. Beside it, their displacement–time graphs, with the time gap Δt between their peaks. Drag B round the circle, or use the arrow keys, to change ϕ.');
+    svg.setAttribute('aria-label', r ? 'A wheel with an angle θ between two of its radii, measured from the start line. The arc it cuts off is a tape round the rim, in pieces one radius long, and the same tape is laid out flat between a rule marked in degrees and a rule marked in radians. Drag the point round the wheel or along the rules, or use the arrow keys, to change the angle.'
+      : 'Two masses on springs, A and B, hang from a beam beside a wheel, the reference circle. The wheel has a peg for each mass, with B a phase angle ϕ further round, and each mass is level with its peg. Beside it are their displacement–time graphs, with the time gap Δt between their peaks. Drag B round the wheel, or use the arrow keys, to change ϕ.');
     draw();
   }
   var qsetSeg=segGroup($('#pr-qset'), function(){ if(Q.on){ stop(); Q.n=0; Q.tried=0; Q.right=0; deal(); } });
