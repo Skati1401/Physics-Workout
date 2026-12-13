@@ -61,7 +61,9 @@
 
   /* ---------- answers ---------- */
   function firstNumber(s) {
-    s = String(s).replace(/−/g, '-').replace(/[\s,]/g, '');
+    s = String(s).replace(/−/g, '-').replace(/\s/g, '');
+    // a comma followed by exactly three digits is a thousands comma (1,012.6); any other comma is a decimal point (81,28)
+    s = s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.');
     var m = s.match(/-?(?:\d+\.?\d*|\.\d+)/);
     return m ? parseFloat(m[0]) : null;
   }
@@ -335,6 +337,10 @@
     var s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
     return h ? t('hours', { h: h, m: ('0' + m).slice(-2) }) : t('minutes', { m: m, s: s % 60 });
   }
+  function when(ms) {
+    var d = new Date(ms), M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ', ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
   function renderReport() {
     var canons = [];
     (R.checkQuestions || []).forEach(function (n) {
@@ -355,6 +361,7 @@
       row('reportPlayer', esc(st.name) + ' &middot; ' + t('playerOption', { p: st.player, system: R.systems[sizeKey()][st.player - 1] })) +
       row('reportSize', esc(t('sizeOption', { n: st.size }))) +
       row('reportTime', esc(duration((st.finished || Date.now()) - st.started))) +
+      (st.finished && UI.reportFinished ? row('reportFinished', esc(when(st.finished))) : '') +
       row('reportTries', '<span class="tries">' + tries + '</span>') +
       row('reportTeacher', esc(teach), st.teacher.length ? 'flag' : '') +
       row('reportCode', '<span class="check-code">' + code + '</span>') +
