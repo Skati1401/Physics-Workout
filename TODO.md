@@ -168,8 +168,7 @@ Escape rooms, revision chains and other group tasks for lessons. Built with the 
 
 Work on Alex's IB Physics Question Index workbook (`D:\Claude\IB Spec Analysis\`, on his PC). The method is the `ib-past-paper-index` skill; the workbook's current state and the standing rules stay in the IB Spec Analysis project doc (`claude/ib-index-state.md`); per-batch detail goes in `_scripts\IB Spec Analysis History.md` on the PC. These jobs write the workbook, so they run on the personal account with the PC linked. Index batches run at high effort; Claude makes every judgement call itself and cuts when unsure. Never copy the papers or the index into this repo.
 
-- [ ] **13c** Index the November 2026 papers (P1A, P1B, P2, HL and SL) once they are released, with their Papers Tracker rows and reserve group (added 11 Dec 2026).
-- [ ] **13d** Find the missing papers (May 2008 TZ1 and TZ2 P1 and P2 HL, the only gap in 2004 to 2024; 2016 SL P1 and P2, twin value only) on the school Drive past-papers folder and index any found (added 11 Dec 2026).
+- [ ] **13d** Find the missing May 2008 TZ1 and TZ2 P1 and P2 HL papers (the only gap in 2004 to 2024) and index them when Alex drops them in (added 11 Dec 2026). **2016 SL P1 and P2 done 13 Dec 2026 (Opus, personal account):** filed by Alex, indexed as batch 48 (P1 SL 26 kept / 4 excluded; P2 SL 46 / 50 marks kept), twinned to the 16 May HL rows; detail in the History file's Batch log, script `_scripts\P1P2_16MaySL_batch48\`. Nov 2025 TZ2: no Physics papers have been published (only TZ1 and TZ3), so nothing to chase.
 
 ## 14. IAL Question Index (from the IAL Spec Analysis project, 11 Dec 2026)
 
