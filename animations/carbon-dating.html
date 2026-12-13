@@ -157,6 +157,22 @@
   .cd-a.c14{fill:var(--c14);}
   .cd-a.n14{fill:var(--lens);stroke:var(--n14);stroke-width:1.8;}
   .sl-out{color:var(--ink);font-weight:600;white-space:nowrap;margin-left:6px;}
+  .q-off{display:none!important;}
+  /* Questions (Explore | Questions, ?show=predict; 13 Dec 2026, TODO 2y): copied from random-decay.html */
+  .qpanel{display:flex;flex-direction:column;gap:10px;padding:10px 12px;border-radius:8px;background:var(--bg);}
+  .qtext{margin:0;font-size:15px;line-height:1.5;color:var(--ink);}
+  .qtext b{color:var(--topic);}
+  .qopts{display:flex;flex-direction:column;gap:6px;}
+  .qopts button{text-align:left;font:14px var(--font-body);line-height:1.35;padding:9px 12px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qopts button[aria-pressed="true"]{border:2px solid var(--topic);padding:8px 11px;}
+  .qopts button.ok{background:var(--good-soft);border-color:var(--good);}
+  .qopts button.no{background:var(--bad-soft);border-color:var(--bad);}
+  .qopts button:disabled{cursor:default;color:var(--ink);}
+  .qin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:13px var(--font-mono);color:var(--ink-soft);}
+  .qin input{width:110px;min-height:40px;padding:4px 8px;border:1px solid var(--panel-border);border-radius:6px;background:var(--panel);color:var(--ink);font:600 15px var(--font-mono);}
+  .qv{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);}
+  .qv:empty{display:none;}
+  .qv .ok{color:var(--good);font-weight:600;} .qv .no{color:var(--bad);font-weight:600;}
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -423,6 +439,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <button class="btn btn-primary" id="cd-play" type="button">&#9654; Play</button>
           <button class="btn" id="cd-reset" type="button">&#8634; Reset</button>
           <button class="btn" id="cd-slow" type="button" aria-pressed="false">Slow motion</button>
+          <button class="btn" id="cd-new" type="button" hidden>New question</button>
           <button class="btn to-q" type="button" data-mode="cd-mode" hidden>Try the questions &rarr;</button>
         </div>
         <div class="sliders">
@@ -433,7 +450,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="side">
       <div class="toprow">
-        <div class="seg tabs mode" id="cd-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+        <div class="seg tabs mode" id="cd-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
         <div class="seg tabs" id="cd-level" role="group" aria-label="Level"><button type="button" data-v="ks4" aria-pressed="true">IGCSE</button><button type="button" data-v="ial" aria-pressed="false">IAL</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
       </div>
       <div class="cgrid" id="cd-choices">
@@ -443,6 +460,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div class="seg" id="cd-jump2"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="5" aria-pressed="false">5</button></div>
       </div>
       <p class="note" id="cd-note" aria-live="polite"></p>
+      <div class="qpanel" id="cd-q" hidden>
+        <p class="qtext" id="cd-qtext"></p>
+        <div class="qopts" id="cd-qopts" role="group" aria-label="Answers"></div>
+        <div class="qin" id="cd-qin" hidden><label for="cd-qval" id="cd-qlab">Your answer</label><input id="cd-qval" type="text" inputmode="decimal" autocomplete="off"><span id="cd-qunit"></span><button class="btn" id="cd-qcheck" type="button">Check</button></div>
+        <p class="qv" id="cd-qv" aria-live="polite"></p>
+      </div>
       <div class="stats" id="cd-stats">
         <div class="stat"><small>Time since it died (years)</small><strong id="cd-s-t">0</strong></div>
         <div class="stat"><small>Half-lives</small><strong id="cd-s-hl">0</strong></div>
@@ -573,8 +596,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ================= Carbon dating (TODO 2y, picture built 12 Dec 2026) =================
   // A living tree keeps its carbon-14 topped up from the air; after it dies the carbon-14 decays and is not replaced, while
   // the carbon-12 stays. Half-life of carbon-14: 5700 years (the value animations/isotope-choice.html uses).
-  // No Questions yet: they are the second half of TODO 2y, with kinds taken from the question indexes. They drive the page
-  // through window.CD (set, get, play, reset) at the end of this script.
+  // Questions (13 Dec 2026, the Opus half of TODO 2y): Explore | Questions and ?show=predict, after window.CD below.
   var T_HALF=5700, MAX_HL=5, YSTEP=100;
   var ALIVE_SECS=5.2, FALL_SECS=1.4, HOLD_SECS=1.1, RUN_SECS=16;
   var A0=14;                 // decays per minute in 1 g of carbon from a living tree (about 14)
@@ -588,6 +610,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // S: where the story has got to. alive (ta seconds of the living tree shown), fall (tf 0 to 1), dead (hl half-lives since it died)
   var S={ph:'alive', ta:0, tf:0, hl:0, hold:0}, running=false, done=false, raf=0, last=0;
   var H={}, LOCK=false;      // parts hidden and controls locked by a question (window.CD.set)
+  var QM=false, Q=null;      // Questions mode and the question dealt (see "Questions" below)
   var L=null;                // the layout: wide, or tall on a phone
 
   function ease(t){ return t<=0?0:(t>=1?1:t*t*(3-2*t)); }
@@ -799,7 +822,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     else if(H.age) note='<b>Dead wood.</b> Only the carbon-14 has fallen: the carbon-12 is stable, so it has not changed.';
     else note='<b>'+yr(y)+' years.</b> The carbon-14 has fallen to '+nice(p,4)+'% of the amount in a living tree. The carbon-12 has not changed: it is stable.'+
       (whole && n>0 ? ' That is '+n.toFixed(0)+' half-'+(n>1.5?'lives':'life')+'.' : '')+
-      (done ? ' The older the sample, the less carbon-14 is left to measure.' : '');
+      (done ? ' The older the sample, the lower its activity: after many half-lives it is too low to measure, or to tell apart from background radiation.' : '');
     var el=$('#cd-note'); if(el.innerHTML!==note) el.innerHTML=note; el.hidden=!!H.note;
     $('#cd-stats').hidden=!!H.stats; $('#cd-work').hidden=!!(H.work||H.age);
     var e1, e2='', sym=(ib?'T':'t')+'<sub>½</sub>', pc=nice(p,4)+'%';
@@ -814,9 +837,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     else e1='carbon-14 left = '+pc+'<br>This is between '+Math.floor(n)+' and '+Math.ceil(n)+' half-lives ('+nice(100/Math.pow(2,Math.floor(n)),4)+'% and '+nice(100/Math.pow(2,Math.ceil(n)),4)+'%).<br>age from the graph = '+yr(y)+' years';
     $('#cd-eq1').innerHTML=FR(e1);
     var q2=$('#cd-eq2'); q2.hidden=!(k5 && dead); q2.innerHTML=FR(e2);
-    $('#cd-eq3').innerHTML='Carbon-14 decays by beta emission: carbon-14 → nitrogen-14 + β⁻'+(k5?' + ν̄':'')+'. Carbon-12 is stable.';
-    playBtn.innerHTML = running ? '&#10074;&#10074; Pause' : (done ? '&#8634; Run again' : '&#9654; Play');
-    slider.disabled=LOCK; playBtn.disabled=LOCK && !running && done;
+    $('#cd-eq3').innerHTML='Carbon-14 decays by beta emission: carbon-14 → nitrogen-14 + β⁻'+(k5?' + ν̄':'')+'. A neutron becomes a proton: 6 protons and 8 neutrons become 7 protons and 7 neutrons. Carbon-12 is stable.'+(k5 && dead ? ' The activity A = λN falls in the same way: A = A₀e<sup>−λt</sup>.' : '');
+    playBtn.innerHTML = running ? '&#10074;&#10074; Pause' : (QM ? '&#9654; Go' : (done ? '&#8634; Run again' : '&#9654; Play'));
+    slider.disabled=LOCK; playBtn.disabled = QM ? !!(Q && (Q.marked || Q.typed) && !running) : (LOCK && !running && done);
   }
   function draw(){ scene(); over(); key(lens()); graphDyn(); readout(); }
 
@@ -824,10 +847,12 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function tick(now){
     if(!running) return;
     var dt=Math.min(0.05,(now-last)/1000)*(pressed(slowBtn)?0.3:1); last=now;
-    if(S.ph==='alive'){ S.ta+=dt; if(S.ta>=ALIVE_SECS){ S.ph='fall'; S.tf=0; } }
+    if(S.ph==='alive'){ S.ta+=dt; if(S.ta>=ALIVE_SECS){ S.ph='fall'; S.tf=0; if(QM && Q && Q.stop==='fall'){ S.ph='alive'; S.ta=ALIVE_SECS; stop(); draw(); qArrived(); return; } } }
     else if(S.ph==='fall'){ S.tf+=dt/FALL_SECS; if(S.tf>=1){ S.ph='dead'; S.hl=0; S.hold=HOLD_SECS; } }
     else if(S.hold>0) S.hold-=dt;
-    else { S.hl+=dt*MAX_HL/RUN_SECS; if(S.hl>=MAX_HL){ S.hl=MAX_HL; running=false; done=true; if(CDAPI.onEnd) CDAPI.onEnd(); } }
+    else { S.hl+=dt*MAX_HL/RUN_SECS;
+      if(QM && Q && typeof Q.stop==='number' && S.hl>=Q.stop){ S.hl=Q.stop; stop(); draw(); qArrived(); return; }
+      if(S.hl>=MAX_HL){ S.hl=MAX_HL; running=false; done=true; if(CDAPI.onEnd) CDAPI.onEnd(); if(QM && Q){ draw(); qArrived(); return; } } }
     draw();
     if(running) raf=requestAnimationFrame(tick);
   }
@@ -837,7 +862,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function reset(){ toStart(); draw(); }
   function toYears(y){ stop(); done=false; S={ph:'dead', ta:0, tf:1, hl:clamp(Math.round(y/YSTEP)*YSTEP,0,MAX_HL*T_HALF)/T_HALF, hold:0}; draw(); }
 
-  playBtn.addEventListener('click', function(){ if(running){ stop(); draw(); } else play(); });
+  playBtn.addEventListener('click', function(){ if(QM){ qGo(); return; } if(running){ stop(); draw(); } else play(); });
   $('#cd-reset').addEventListener('click', reset);
   slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!pressed(slowBtn))); });
   slider.addEventListener('input', function(){ if(!LOCK) toYears(+slider.value); });
@@ -875,6 +900,169 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       return {phase:S.ph, alive:S.ph!=='dead', years:y, halfLives:y/T_HALF, pct:p, activity:A0*p/100, c12:n.c12, c14:n.c14, n14:n.n14, running:running, done:done}; },
     play:play, pause:function(){ stop(); draw(); }, reset:reset, onEnd:null
   };
+
+  // ---------- Questions (Explore | Questions, ?show=predict; 13 Dec 2026, TODO 2y, the Opus half) ----------
+  // Kinds from the question indexes, with the feedback in the mark schemes' words (reserved papers for the kind and wording only,
+  // never their scenario or numbers):
+  //   age from whole half-lives (IAL 9PH0/02 June 2023 Q7, reserved: kind only; IGCSE 4PH1/1P Nov 2023 Q7(b), reserved);
+  //   age read off the graph: across from the percentage to the curve, then down (IGCSE 4PH1/1P Nov 2023 Q7(b)(iii), reserved:
+  //   wording only, not its percentage; IGCSE 4PH0 May 2018 Q12(b) and 4420/2H Nov 2009 Q2(c), the half-life read the same way);
+  //   at IAL and IB the age from λ and A = A₀e^−λt with a ratio that is not a whole number of halvings (IAL 6PH05 Jan 2012 Q18(c),
+  //   6PH05 Jan 2013 Q12(a), WPH05 June 2016 Q19(c)(iii); IB P2 HL May 2006 TZ1 B3(b)(ii), whose scheme gives no marks for counting
+  //   half-lives there);
+  //   why living wood keeps its carbon-14 and dead wood loses it (IB P2 HL May 2006 TZ1 B3(b)(i));
+  //   carbon-14's beta decay: protons up by 1, neutrons down by 1 (IGCSE 4PH1/1P Nov 2023 Q7(a)(ii), 4PH0 May 2018 Q12(a)(iv));
+  //   why very old samples cannot be dated: too many half-lives, activity too low to measure or to tell from background (IGCSE 4PH0
+  //   May 2018 Q12(d), 4420/2H Nov 2009 Q2(c); IAL WPH05 June 2016 Q19(d); IB P2 HL May 2006 TZ1 B3(b)(iii)); at IGCSE also why an
+  //   isotope with a short half-life will not do (4420/2H June 2005 Q6(b), 4PH0 May 2014 TZ1 Q4(d));
+  //   more carbon-14 in the past makes the age found too small (IAL 6PH05 Jan 2012 Q18(d), Jan 2013 Q12(b); IGCSE 4PH1/1P Nov 2023
+  //   Q7(c), reserved: kind only, so not its bomb tests).
+  var modeSeg=segGroup($('#cd-mode'), function(v){ setMode(v); });
+  var newBtn=$('#cd-new'), qBox=$('#cd-q'), qText=$('#cd-qtext'), qOpts=$('#cd-qopts'), qIn=$('#cd-qin'), qVal=$('#cd-qval'), qV=$('#cd-qv');
+  var ROUNDS=[], qi=0;
+  var WHAT=['a wooden bowl','charcoal from an ancient fire','a wooden spear','a timber from an old boat','a wooden tool','a piece of rope'];
+  function pickOf(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+  function kinds(){ return ks5() ? ['halves','lambda','died','beta','old','past'] : ['halves','read','died','beta','old','past']; }
+  function TS(){ return levelSeg.value()==='ib' ? 'T<sub>½</sub>' : 't<sub>½</sub>'; }
+  function setMode(v){
+    QM = v==='predict'; stop();
+    Array.prototype.forEach.call(document.querySelectorAll('#cd-choices,#cd-stats,#cd-work,#cd-note,#cd-reset'), function(e){ e.classList.toggle('q-off', QM); });
+    newBtn.hidden=!QM; qBox.hidden=!QM;
+    if(QM){ ROUNDS=['halves'].concat(shuffle(kinds().slice(1))); qi=0; deal(); }
+    else { Q=null; H={}; LOCK=false; graphStatic(); reset(); }
+  }
+  function ups(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+  function deal(){
+    stop(); done=false;
+    var kind=ROUNDS[qi%ROUNDS.length], what=pickOf(WHAT), k5=ks5(), n, p, y;
+    Q={kind:kind, marked:false, choice:null, opts:null, tries:0, stop:null, typed:false};
+    H={age:true}; LOCK=true;
+    if(kind==='halves'){
+      n=pickOf([2,3,4]); p=100/Math.pow(2,n); Q.stop=n; toYears(0);
+      Q.text='Predict. '+ups(what)+' has <b>'+nice(p,4)+'%</b> of the carbon-14 that living wood has. The half-life of carbon-14 is 5700 years. How old is it? Choose, then press <b>Go</b>.';
+      Q.opts=[{t:yr(n*T_HALF)+' years', ok:true},
+        {t:yr((n-1)*T_HALF)+' years', why:'That is '+(n-1)+' half-li'+(n>2?'ves':'fe')+', which leaves '+nice(100/Math.pow(2,n-1),4)+'%.'},
+        {t:yr((n+1)*T_HALF)+' years', why:'That is '+(n+1)+' half-lives, which leaves '+nice(100/Math.pow(2,n+1),4)+'%.'},
+        {t:yr(Math.pow(2,n)*T_HALF)+' years', why:'[[100|'+nice(p,4)+']] = '+Math.pow(2,n)+' is how many times smaller the carbon-14 is, not the number of half-lives. Count the halvings instead.'}];
+      Q.explain='The carbon-14 halves every half-life: '+chain(n)+'. That is '+n+' half-lives, so the age = '+n+' × 5700 = '+yr(n*T_HALF)+' years.';
+    } else if(kind==='read'){
+      p=pickOf([80,70,60,40,30,20,15]); y=Math.round(-T_HALF*Math.log(p/100)/Math.LN2/YSTEP)*YSTEP;
+      Q.p=p; Q.ans=y; Q.typed=true; LOCK=false; toYears(0);
+      Q.text=ups(what)+' has <b>'+p+'%</b> of the carbon-14 that living wood has. Use the graph to find its age: drag the point along the curve until the carbon-14 left is '+p+'%, then read the age off the time axis. Type it and press <b>Check</b>.';
+      Q.lab='Age'; Q.unit='years';
+    } else if(kind==='lambda'){
+      y=pickOf([2600,3300,4400,7400,8700,9800,13600,15200]); var A=+(A0*Math.pow(0.5,y/T_HALF)).toPrecision(3), lam=Math.LN2/T_HALF;
+      Q.A=A; Q.ans=Math.log(A0/A)/lam; Q.typed=true; toYears(y);
+      Q.text=(levelSeg.value()==='ib'?'<b>HL.</b> ':'')+'Carbon from '+what+' has an activity of <b>'+sig(A,3)+'</b> decays per minute per gram. Carbon from living wood has an activity of <b>14.0</b> decays per minute per gram. The half-life of carbon-14 is 5700 years. Calculate the age of '+(what.indexOf('charcoal')===0?'the charcoal':'the '+what.replace(/^an? /,''))+'.';
+      Q.lab='Age'; Q.unit='years';
+    } else if(kind==='died'){
+      if(Math.random()<0.5){
+        Q.sub='alive'; Q.stop='fall'; toStart();
+        Q.text='Predict. While the tree is alive, carbon-14 nuclei in its wood decay. Why does the amount of carbon-14 in its wood stay the same? Choose, then press <b>Go</b> and watch the close-up.';
+        Q.opts=[{t:'It keeps taking in carbon from the air, so the carbon-14 that decays is replaced', ok:true},
+          {t:'Carbon-14 does not decay while the tree is alive', why:'It does decay: watch the close-up. Each carbon-14 nucleus that decays is replaced by new carbon from the air.'},
+          {t:'Carbon-12 changes into carbon-14 to replace it', why:'Carbon-12 is stable: it does not change into anything.'},
+          {t:'The nitrogen-14 changes back into carbon-14', why:'The decay does not go backwards. The new carbon-14 comes from the air.'}];
+        Q.explain='A living tree takes in carbon dioxide from the air, so the ratio of carbon-14 to carbon-12 in its wood stays the same as in the air. When it dies, no more carbon-14 is taken in.';
+      } else {
+        Q.sub='dead'; Q.stop=2; toYears(0);
+        Q.text='Predict. The tree has just died. What happens to the carbon-14 and the carbon-12 in its wood from now on? Choose, then press <b>Go</b>.';
+        Q.opts=[{t:'The carbon-14 decreases; the carbon-12 stays the same', ok:true},
+          {t:'Both decrease', why:'Carbon-12 is stable, so it does not decay.'},
+          {t:'Neither changes, because the tree is dead', why:'No more carbon-14 is taken in, but the carbon-14 already in the wood is radioactive, so it still decays.'},
+          {t:'The carbon-14 decays into carbon-12', why:'Carbon-14 decays by beta emission into nitrogen-14. Carbon-12 is stable, so it stays the same.'}];
+        Q.explain='No more carbon-14 is taken in when the tree is dead. Carbon-14 is radioactive, so the amount in the wood, and its activity, decreases with time. Carbon-12 is stable.';
+      }
+    } else if(kind==='beta'){
+      Q.stop=1; toYears(0);
+      Q.text='Predict. Carbon-14 decays by beta (β⁻) emission into nitrogen-14. How do the numbers of protons and neutrons in the nucleus change? Choose, then press <b>Go</b> and watch the close-up.';
+      Q.opts=[{t:'Protons increase by 1, neutrons decrease by 1', ok:true},
+        {t:'Protons decrease by 1, neutrons increase by 1', why:'That is the wrong way round. Carbon has 6 protons and nitrogen has 7.'},
+        {t:'Protons decrease by 2, neutrons decrease by 2', why:'That is alpha decay. In beta decay the mass number stays the same (14).'},
+        {t:'No change: only energy is given out', why:'That is gamma emission. Carbon-14 changes into a different element, nitrogen-14.'}];
+      Q.explain='A neutron changes into a proton and an electron, and the electron leaves as the beta particle'+(k5?' (with an antineutrino)':'')+'. So carbon-14 (6 protons, 8 neutrons) becomes nitrogen-14 (7 protons, 7 neutrons): the mass number stays 14 and the atomic number goes up by 1.';
+    } else if(kind==='old'){
+      Q.stop=MAX_HL; toYears(0);
+      if(!k5 && Math.random()<0.5){
+        Q.sub='short';
+        Q.text='Predict. Why could an isotope with a half-life of a few days not be used, instead of carbon-14, to find the age of wood that is thousands of years old? Choose, then press <b>Go</b> to watch carbon-14 for five half-lives.';
+        Q.opts=[{t:'Its half-life is far too short: after thousands of years too little would be left to measure', ok:true},
+          {t:'Its half-life is too long: it would hardly have changed', why:'A few days is far shorter than thousands of years, not longer.'},
+          {t:'Its activity would always be too high to measure', why:'It would be high at first, but it halves every few days, so after thousands of years almost none is left.'},
+          {t:'Wood cannot take in any isotope except carbon', why:'The problem is the half-life: it must be long enough for some of the isotope to be left after thousands of years.'}];
+        Q.explain='The half-life must be similar to the age being measured. In thousands of years an isotope with a half-life of a few days halves hundreds of times, so its activity is far too low to measure.';
+      } else {
+        Q.sub='fossil';
+        Q.text='Predict. Why can carbon dating not find the age of a fossil fish that is 50 million years old? Choose, then press <b>Go</b> to watch five half-lives.';
+        Q.opts=[{t:'So many half-lives have passed that its activity is too low to measure', ok:true},
+          {t:'The half-life of carbon-14 is too long', why:'It is the other way round: 5700 years is far too short for 50 million years.'},
+          {t:'Fish do not contain carbon', why:'Living things contain carbon. The problem is how little carbon-14 is left after so many half-lives.'},
+          {t:'Carbon-14 decays faster in very old samples', why:'The half-life does not change: the carbon-14 halves every 5700 years however old the sample is.'}];
+        Q.explain='50 million years is nearly 9000 half-lives of carbon-14. The activity is far too low to measure, or to tell apart from background radiation.';
+      }
+    } else {
+      Q.stop=2; toYears(0);
+      Q.text='Predict. Suppose there was more carbon-14 in the air when the tree was alive than there is today. Its age is found by comparing it with living wood today. What will the age found be? Choose, then press <b>Go</b>.';
+      Q.opts=[{t:'Too small: the wood is older than the age found', ok:true},
+        {t:'Too large: the wood is younger than the age found', why:'The wood started with more carbon-14 than living wood today, so more is left than we expect. It looks younger, not older.'},
+        {t:'Correct, because the half-life has not changed', why:'The half-life is the same, but the starting amount is not: we are not comparing like with like.'}];
+      Q.explain='The ratio of carbon-14 to carbon-12 in living material was greater in the past, so comparing with living wood today underestimates the starting value. The age found is an underestimate: the wood is older.';
+    }
+    graphStatic(); draw();
+    qText.innerHTML=FR(Q.text); qV.innerHTML=''; qIn.hidden=!Q.typed; qVal.value=''; qVal.disabled=false;
+    $('#cd-qlab').textContent=Q.lab||'Your answer'; $('#cd-qunit').textContent=Q.unit||'';
+    qOpts.innerHTML='';
+    if(Q.opts){
+      shuffle(Q.opts.map(function(o,i){ return i; })).forEach(function(i){
+        var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.dataset.i=i; b.innerHTML=FR(Q.opts[i].t);
+        b.addEventListener('click', function(){ if(Q.marked || running) return; Q.choice=i; Array.prototype.forEach.call(qOpts.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qV.innerHTML=''; });
+        qOpts.appendChild(b);
+      });
+    }
+    qOpts.hidden=!Q.opts;
+    readout();
+  }
+  function qGo(){
+    if(running){ stop(); draw(); return; }
+    if(!Q || Q.marked || Q.typed) return;
+    if(Q.opts && Q.choice===null){ qV.textContent='Choose an answer first.'; return; }
+    play();
+  }
+  function qArrived(){ if(Q && Q.opts && !Q.marked) mark(Q.opts[Q.choice].ok, Q.opts[Q.choice].why); }
+  function mark(ok, why, extra){
+    Q.marked=true; H={}; graphStatic();
+    Array.prototype.forEach.call(qOpts.children, function(b){ var o=Q.opts[+b.dataset.i]; b.disabled=true; if(o.ok) b.classList.add('ok'); else if(+b.dataset.i===Q.choice) b.classList.add('no'); });
+    var more='';
+    if(Q.kind==='old') more=' After five half-lives ('+yr(MAX_HL*T_HALF)+' years) only '+nice(100/Math.pow(2,MAX_HL),4)+'% of the carbon-14 is left.';
+    qV.innerHTML=FR((ok?'<span class="ok">✓ Correct.</span> ':'<span class="no">✗ Not quite.</span> '+(why||'')+' ')+(Q.explain||'')+more+(extra||'')+' Press <b>New question</b> for another.');
+    draw();
+  }
+  function qCheck(){
+    if(!Q || Q.marked || !Q.typed) return;
+    var v=parseFloat(String(qVal.value).replace(/[\s,]/g,'').replace('−','-'));
+    if(!isFinite(v)){ qV.textContent='Type a number.'; return; }
+    var ok, hint, work, sym=TS();
+    if(Q.kind==='read'){
+      ok=Math.abs(v-Q.ans)<=500;
+      hint='Drag the point until the carbon-14 left reads '+Q.p+'%, then follow the dashed line down to the time axis. The grid lines are 5700 years apart.';
+      work=' Across from '+Q.p+'% to the curve, then down to the time axis: about '+yr(Q.ans)+' years (the graph shows it now).';
+      if(Q.tries>=1 || ok) toYears(Q.ans);
+    } else {
+      var lam=Math.LN2/T_HALF;
+      ok=Math.abs(v-Q.ans)/Q.ans<=0.02;
+      hint='The activity has not halved a whole number of times, so do not count half-lives: use λ = [[ln 2|'+sym+']] and A = A₀e<sup>−λt</sup>, then take ln of both sides.';
+      work='<br><span class="eq" style="display:block;margin-top:6px">λ = [[ln 2|'+sym+']] = [[0.693|5700]] = 1.22 × 10⁻⁴ year⁻¹<br>A = A₀e<sup>−λt</sup><br>'+sig(Q.A,3)+' = 14.0 × e<sup>−λt</sup><br>ln [['+sig(Q.A,3)+'|14.0]] = −λt<br>t = '+grp(Math.round(Q.ans/10)*10)+' years</span>';
+    }
+    Q.tries++;
+    if(ok){ qVal.disabled=true; mark(true,'',work); }
+    else if(Q.tries<2){ qV.innerHTML=FR('<span class="no">✗ Not quite.</span> '+hint+' Try again.'); }
+    else { qVal.disabled=true; mark(false,hint,work); }
+  }
+  $('#cd-qcheck').addEventListener('click', qCheck);
+  qVal.addEventListener('keydown', function(e){ if(e.key==='Enter') qCheck(); });
+  newBtn.addEventListener('click', function(){ qi++; if(qi%ROUNDS.length===0) ROUNDS=['halves'].concat(shuffle(kinds().slice(1))); deal(); });
+  $('#cd-level').addEventListener('click', function(){ if(QM) setTimeout(function(){ setMode('predict'); }, 0); });
 
   watchEquals($('#cd-eq1')); watchEquals($('#cd-eq2'));
   // ---------- teacher page (not in a workout frame): the teach kit ----------
@@ -1006,11 +1194,15 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     return {fit:fit, layout:function(){ return L; }};
   }
   // ---- end of teach kit ----
-  if(!/[?&]embed\b/.test(location.search) && window.self===window.top){
+  if(!/[?&]embed\b/.test(location.search) && window.self===window.top){   // with ?show=predict it stays the student page, with its questions
     document.querySelector('.page-head').appendChild(document.getElementById('cd-level'));   // the level switch goes on the title line
-    teachPage({svg:svg, mode:'cd-mode', strip:['cd-choices'], q:null});
+    if(!/[?&]show=predict\b/.test(location.search)) teachPage({svg:svg, mode:'cd-mode', strip:['cd-choices'],
+      q:PW_LEVEL==='ial'?{href:'../radioactive-decay-ial.html#carbon'}
+       :PW_LEVEL==='ib'?{href:'../radioactive-decay.html#carbon'}
+       :{href:'../radioactivity.html#halflife'}});
   }
   relayout();
+  if(/[?&]show=predict\b/.test(location.search)){ modeSeg.pick('predict'); setMode('predict'); }
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
