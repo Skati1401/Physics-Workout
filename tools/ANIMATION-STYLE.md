@@ -243,4 +243,6 @@ An animation page opened on its own (not `?embed` in a workout) is for the teach
 
 ## Starting a batch in a new chat
 
-> Do animation batch N from `TODO.md` section 8 in the physics-workout repo (`Skati1401/Physics-Workout`), following `tools/ANIMATION-STYLE.md`.
+All batches (1 to 14) were done by 14 Nov 2026, and their old section 8 was merged into `TODO.md` section 9, Animations, on 13 Dec 2026 (the batch items keep their 8 IDs in Done). For a new review of an animation, start the chat with:
+
+> Review `animations/<page>.html` in the physics-workout repo (`Skati1401/Physics-Workout`) against the standard in `tools/ANIMATION-STYLE.md` ("What a batch chat does", "The standard", "Checks before pushing").
