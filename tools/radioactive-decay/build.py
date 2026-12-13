@@ -25,7 +25,7 @@ LEVELS = {
         'store': 'ib-e3-decay-v4',
         'desc': 'IB Diploma Physics E.3 radioactive decay revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'the penetration and ionizing ability of alpha, beta and gamma radiation, decay equations with &beta;&minus;, &beta;+, neutrinos and antineutrinos, '
-                'random and spontaneous decay, half-life and background count rate with integer half-lives, and at HL the decay constant, '
+                'random and spontaneous decay, half-life and background count rate with integer half-lives, carbon dating, and at HL the decay constant, '
                 'N = N&#8320;e<sup>&minus;&lambda;t</sup>, A = &lambda;N and T&frac12; = ln 2/&lambda;.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ib.html">IB</a>' + SEP + '<a href="ib.html#theme-e">Theme E</a>' + SEP,
         'note': '<span class="head-note">HL = higher level only</span>',
@@ -35,6 +35,7 @@ LEVELS = {
             ('levels', 'Energy Levels', 'Nuclear Energy Levels', HL + '<b>E.3</b>', True),
             ('random', 'Random Decay', 'Random Decay and Half-Life', '<b>E.3</b>', False),
             ('cp', 'half-life-ib-practical.html', 'Half-Life Practical &rarr;', 'E.3 practical: determining the half-life of a nuclide'),
+            ('carbon', 'Carbon Dating', 'Carbon Dating', '<b>E.3</b>', False),
             ('isotope', 'Which Isotope?', 'Which Isotope?', '<b>E.3</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>E.3</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>E.3</b>', False),
@@ -48,7 +49,7 @@ LEVELS = {
         'store': 'ial-137-decay-v4',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 137 to 142) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'background radiation, the nature, penetration, ionising ability and range of alpha, beta and gamma radiation, nuclear equations, '
-                'the spontaneous and random nature of decay, half-life from a graph, and A = &lambda;N, &lambda; = ln 2/t&frac12;, '
+                'the spontaneous and random nature of decay, half-life from a graph, carbon dating, and A = &lambda;N, &lambda; = ln 2/t&frac12;, '
                 'N = N&#8320;e<sup>&minus;&lambda;t</sup>, A = A&#8320;e<sup>&minus;&lambda;t</sup> and the log equations.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-5">Unit 5</a>' + SEP,
         'note': '',
@@ -58,6 +59,7 @@ LEVELS = {
             ('equations', 'Nuclear Equations', 'Nuclear Equations', '<b>139</b>', False),
             ('random', 'Random Decay', 'Random Decay and Half-Life', '<b>141</b><b>142</b>', False),
             ('cp', 'half-life-ial-practical.html', 'Half-Life Practical &rarr;', 'Practical: the half-life of a radioactive isotope from a graph of ln C against t'),
+            ('carbon', 'Carbon Dating', 'Carbon Dating', '<b>142</b>', False),
             ('isotope', 'Which Isotope?', 'Which Isotope?', '<b>138</b><b>142</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>137</b><b>142</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>137</b><b>141</b>', False),
