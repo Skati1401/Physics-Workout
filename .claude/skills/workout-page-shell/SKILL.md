@@ -7,6 +7,15 @@ description: "Use with interactive-revision-lab or teaching-animations when buil
 
 Shared by `interactive-revision-lab` and `teaching-animations`. Read the shell, engine and animation sections when building a new page from scratch or changing how the shell, the engine or the movement works; for an edit to an existing page, that page's own code is the shell, so copy from it. Read the equations section for any page that shows an equation or a calculation.
 
+## Escape-room pages (`escape-rooms/`)
+
+The HTML escape rooms are not workouts. They have their own engine (`escape-rooms/engine.js`, `engine.css`) and a dark control-room look, and none of this skill's tabs, `act()` engine or design tokens apply. Each room is a folder holding a small shell `index.html`, a generated `room.js`, `figures/` and `art/`; `escape-rooms/index.html` is the room chooser, one card per room.
+- **Shared with the site:** the favicon, Google Fonts (Big Shoulders, IBM Plex Sans and Mono), the breadcrumb header ("Workouts › Escape Rooms ›"), the visit counter, the licence footer, no capitals-only text, reduced motion, no sideways scrolling at 380 px, and at 1366 × 657 the first lock above the fold.
+- **Not included:** the Aa · Display panel, Draft tags and the sitemap. The site's draft, display, licence and sitemap scripts only cover the root and `animations/`, so the chooser's reviewer snippet and both pages' footers are hand copies: update them by hand when the masters change.
+- **Never edit a `room.js` by hand.** It is built on Alex's PC from the room's source and holds only salted hashes of the answers. Never put answers, check codes or the teacher passphrase in the repo.
+- A room's card stays `data-teacher-only`, and both pages stay `noindex` with no link from the front page, until Alex has played the room through.
+- Building or changing a room: load `escape-room-design` and `group-task-design` (both on Alex's personal account only).
+
 ## Page shell
 
 - **Structure**: `<title>`, Google Fonts links, one big `<style>` block, then `<div class="page">` containing a `<header class="page-head">` (a breadcrumb line + a small `<h1>`, no lede paragraph — it just eats space; see **Header** below), a `<nav class="tabs" role="tablist">` of short 1-2 word tab labels, then one `<section id="panel-{id}" class="panel" hidden>` per activity (the first/default tab has no `hidden`), then a single `<script>` IIFE with all data, helpers, activity factories, and wiring.
