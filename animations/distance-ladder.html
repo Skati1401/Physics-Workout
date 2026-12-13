@@ -175,6 +175,53 @@
   .teach #dl-jump{flex-wrap:nowrap;}
   .teach #dl-jump button{min-height:36px;padding:3px 10px;white-space:nowrap;}
   @media (max-width:1100px){ .teach .under #dl-sliders{grid-template-columns:minmax(0,1fr);} .teach #dl-jump{flex-wrap:wrap;} }
+  /* Questions (TODO 6h, Opus half): pick a bar on the picture, numbers, chips that score, a chain in order, predict then watch */
+  .qcard{display:flex;flex-direction:column;gap:10px;}
+  .qcard[hidden]{display:none;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .qprompt{font-size:14.5px;line-height:1.5;color:var(--ink);margin:0;}
+  .qprompt b{color:var(--topic);}
+  .qsub{font-size:13px;color:var(--ink-soft);margin:0;}
+  .qverdict{padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;color:var(--ink);}
+  .qverdict.ok{background:var(--good-soft);border-left:3px solid var(--good);}
+  .qverdict.no{background:var(--bad-soft);border-left:3px solid var(--bad);}
+  .qverdict .model{display:block;margin-top:6px;color:var(--ink-soft);}
+  .qverdict ol{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);}
+  .qverdict .eq{margin-top:8px;}
+  .qchips,.qopts{display:flex;flex-direction:column;gap:5px;}
+  .qchips button,.qopts button,.qseq button{text-align:left;font:13.5px var(--font-body);line-height:1.38;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;width:100%;}
+  .qchips button[aria-pressed="true"],.qopts button[aria-pressed="true"]{border-color:var(--topic);background:var(--topic-soft);font-weight:600;}
+  .qchips.order button[aria-pressed="true"]{display:none;}
+  .qchips button.is-right,.qopts button.is-right,.qseq button.is-right{border-color:var(--good);background:var(--good-soft);}
+  .qchips button.is-wrong,.qopts button.is-wrong,.qseq button.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .qchips button.is-missed,.qseq button.is-late{border-style:dashed;border-color:var(--good);}
+  .qchips button:disabled,.qopts button:disabled,.qseq button:disabled{cursor:default;color:var(--ink);}
+  .qchips button .tag,.qseq button .tag{display:block;font:600 11.5px var(--font-mono);margin-top:2px;}
+  .qchips button.is-right .tag,.qseq button.is-right .tag{color:var(--good);} .qchips button.is-wrong .tag,.qseq button.is-wrong .tag{color:var(--bad);} .qchips button.is-missed .tag,.qseq button.is-late .tag{color:var(--good);}
+  .qseq{margin:0;padding:6px;list-style:none;display:flex;flex-direction:column;gap:5px;border:1px dashed var(--panel-border);border-radius:9px;min-height:44px;counter-reset:qs;}
+  .qseq li{display:flex;gap:6px;align-items:flex-start;counter-increment:qs;}
+  .qseq li::before{content:counter(qs);font:600 12.5px var(--font-mono);color:var(--topic);min-width:1.4em;padding-top:9px;text-align:right;}
+  .qseq .empty{font-size:13px;color:var(--ink-faint);padding:6px 4px;}
+  .qseq .empty::before{content:none;}
+  .qnum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .qnum input{font:600 15px var(--font-mono);width:11em;min-height:42px;padding:6px 10px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);}
+  .qnum span{font:600 14px var(--font-mono);}
+  .qrows{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:13.5px;}
+  .qrows .seg button{min-height:38px;padding:5px 9px;}
+  .qrows .seg button.is-right{background:var(--good-soft);border-color:var(--good);color:var(--ink);}
+  .qrows .seg button.is-wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink);}
+  .qsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px;}
+  .qsum b{font-family:var(--font-mono);}
+  .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+  .qmode #dl-sliders,.qmode #dl-choices{display:none!important;}
+  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button,.qseq button{min-height:34px;padding-block:4px;font-size:13px;} .qcard{gap:8px;} }
+  @media (prefers-reduced-motion: no-preference){
+    .qhead .score.pop{animation:dlpop .25s ease-out;}
+    @keyframes dlpop{50%{transform:scale(1.08);}}
+    .qverdict{animation:dlin .25s ease-out;}
+    @keyframes dlin{from{opacity:0;}}
+  }
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -444,7 +491,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </div>
     <div class="side">
-      <div class="seg tabs mode" id="dl-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="seg tabs mode" id="dl-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qcard" id="dl-q" hidden><div class="qhead"><span id="dl-q-round"></span><span class="score" id="dl-q-score"></span></div><div id="dl-q-body"></div><div class="qbtns"><button class="btn btn-primary" id="dl-q-check" type="button">Check</button><button class="btn" id="dl-q-next" type="button" hidden>Next &rarr;</button></div></div>
       <div class="cgrid" id="dl-choices">
         <span class="rowlab" id="dl-view-lab">The ladder</span>
         <div class="seg tabs" id="dl-view" role="group" aria-label="Use the ladder or build it"><button type="button" data-v="use" aria-pressed="true">Use it</button><button type="button" data-v="build" aria-pressed="false">Build it</button></div>
@@ -606,7 +654,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   //   how the luminosity of a standard candle is found, then used: WPH15 Oct 2022 Q13
   //   an error low down carrying up: 6PH05 June 2016 Q16(b) (a cluster closer than thought), WPH05 Jan 2015 Q17(c)(ii)
   //     (a nearby Cepheid closer than thought: luminosity less, distances less, H₀ greater, universe younger)
-  // No Questions yet: they are the Opus half of TODO 6h, driven through window.DL at the end of this script.
+  // The Questions (the Opus half of TODO 6h) are driven through window.DL near the end of this script; ?show=predict opens them.
   var SHOW=(location.search.match(/[?&]show=(use|build)\b/)||[])[1];
   var MQ=+((location.search.match(/[?&]method=([1-4])\b/)||[])[1]||0);
   (function(){ var hl=$('.home-link'); if(hl){ hl.href='ial.html'; hl.innerHTML='&larr; IAL animations'; } })();   // IAL only: the back link is always the IAL list
@@ -1065,6 +1113,216 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     play:play, pause:function(){ stop(); draw(); }, reset:reset, onEnd:null, onPick:null
   };
 
+  // ---------- Questions (TODO 6h, the Opus half), driven through window.DL ----------
+  // Kinds from Alex's IAL Past Paper Index (164–166, 169–171), wording from the mark schemes (see the list at the top):
+  //   which method (a bar on the picture): 9PH0/02 Oct 2020 Q4, Nov 2021 Q17(c);
+  //   deduce whether parallax can be used, from the smallest angle (MS: use of trigonometry, the angle, a comparison with a valid
+  //     conclusion): WPH15 Jan 2022 Q19(a), June 2026 Q17(a) (both reserved: the star and the numbers here are this page's own);
+  //   why parallax only works for nearby stars (MS: the angle decreases with distance / is too small; the instrument is not
+  //     sensitive enough / the percentage uncertainty is too high; "not that the star can't be seen"): WPH15 June 2025 Q14(a);
+  //   why Cepheids only work for relatively close galaxies: WPH05 Jan 2016 Q14(a)(ii);
+  //   the luminosity of a standard candle found, then used, as a chain (MS indicative content, the Cepheid alternative):
+  //     WPH15 Oct 2022 Q13, and Jan 2022 Q19(b) (intensity measured, luminosity known, inverse square law);
+  //   the nearby Cepheids closer than thought (luminosity less, distances less, H₀ greater, universe younger):
+  //     WPH05 Jan 2015 Q17(c)(ii), 6PH05 June 2016 Q16(b).
+  // No question is copied: the stars, the galaxies and the numbers are this page's own.
+  var QS=(function(){
+    var root=document.documentElement, qCard=$('#dl-q'), qBody=$('#dl-q-body'), qChk=$('#dl-q-check'), qNx=$('#dl-q-next');
+    var Q={on:false};
+    function each(list,fn){ Array.prototype.forEach.call(list,fn); }
+    function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+    var MNAME=['trigonometric parallax','Cepheid variables','Type Ia supernovae','red-shift and Hubble’s law'];
+    var MBTN=['1 Trigonometric parallax','2 Cepheid variables','3 Type Ia supernovae','4 Red-shift and Hubble’s law'];
+    function method(d, t, ask, model){ return {view:'use', t:t, d:d, stages:['method'], ask:ask, model:model}; }
+    var ROUNDS=[
+      method(4.0e17, 'A nearby star',
+        'Star X is in our own galaxy, <b>4.0 × 10¹⁷ m</b> from the Earth. <b>Which method would astronomers use to find its distance?</b> Click its bar on the picture, or a button below.',
+        'X is close enough for its parallax angle, 3.75 × 10⁻⁷ rad, to be measured. It is a single star, not a standard candle, and it is in our own galaxy, so it is not moving away with the expansion of the universe.'),
+      method(2.0e22, 'A nearby galaxy',
+        'Galaxy Y is one of the nearest galaxies, <b>2.0 × 10²² m</b> away. <b>Which method could astronomers use to find its distance?</b> Choose one.',
+        'Both are standard candles: a Cepheid variable in Y (its luminosity known from its period), or a Type Ia supernova if one goes off there. Y’s parallax angle would be 7.5 × 10⁻¹² rad, far too small to measure, and Y is too close for its red-shift to give its distance.'),
+      method(4.0e25, 'A very distant galaxy',
+        'Galaxy W is one of the most distant galaxies seen, <b>4.0 × 10²⁵ m</b> away. <b>Which method would astronomers use to find its distance?</b>',
+        'W’s light is red-shifted (z ≈ 0.31): z ≈ v/c gives its velocity, and v = H₀d gives its distance. Even a Type Ia supernova would be too faint to measure this far away.'),
+      {view:'use', t:'Can parallax be used?', stages:['calc','yesno'], pickD:[6.0e19, 3.0e20]},
+      {view:'use', t:'Why parallax stops working', d:4.0e20, m:1, stages:['why'],
+        why:{kind:'chips', ask:'Star Z is <b>4.0 × 10²⁰ m</b> away, on the far side of our galaxy. <b>Explain why trigonometric parallax cannot be used to find its distance.</b> Choose all the points that would score.',
+          r:['The further away a star is, the smaller its parallax angle','Z’s parallax angle is too small to measure','The instrument cannot measure an angle this small: the percentage uncertainty would be too high'],
+          w:['Z is too faint to be seen from the Earth','A star this far away does not move against the distant stars','Parallax only works for standard candles'],
+          model:'The parallax angle decreases the further the star is from the Earth, so for a very distant star it is too small: the instrument is not sensitive enough, or the percentage uncertainty in the measurement is too high. Saying the star cannot be seen does not score.'}},
+      {view:'use', t:'Why Cepheids stop working', d:1.0e24, m:2, stages:['why'],
+        why:{kind:'chips', ask:'Cepheid variables give the distances of nearby galaxies, but not of galaxy V, <b>1.0 × 10²⁴ m</b> away. <b>Explain why.</b> Choose all the points that would score.',
+          r:['The intensity of a standard candle at the Earth decreases with distance: I = L/4πd²','So the intensity from a Cepheid in V would be too small to measure','Individual stars cannot be picked out (resolved) in a galaxy this far away'],
+          w:['The luminosity of a Cepheid this far away is not known','Cepheid variables are only found in our own galaxy','V’s red-shift makes the Cepheid’s period impossible to measure'],
+          model:'A Cepheid’s luminosity is known from its period, but the radiation flux at the Earth falls as 1/d². In a galaxy this far away a single Cepheid is too faint to measure (and cannot be resolved), so a brighter standard candle, a Type Ia supernova, or red-shift is needed.'}},
+      {view:'build', t:'Setting up a standard candle', m:2, stages:['why'],
+        why:{kind:'order', ask:'<b>Describe how the luminosity of a Cepheid variable is found, and how Cepheids are then used to find the distance to a nearby galaxy.</b> Click the steps in order. Leave out any that are wrong.',
+          r:[['Use trigonometric parallax to find the distance d to a nearby Cepheid',0],['Measure the intensity I of the radiation from that Cepheid at the Earth',0],['Use the inverse square law, L = 4πd²I, to calculate its luminosity',1],
+             ['Measure its period: plotted for several Cepheids, luminosity against period gives one line',2],['Locate a Cepheid in the nearby galaxy and measure its period, so its luminosity is known',3],
+             ['Measure the intensity of its radiation and use I = L/4πd² to calculate the distance to the galaxy',4]],
+          w:['Use Hubble’s law to find the distance to the nearby Cepheid','Use Wien’s law to find the luminosity from the period','Measure the red-shift of the Cepheid to find its luminosity'],
+          model:'The first two steps can come in either order.'}},
+      {view:'build', t:'An error low down the ladder', m:1, stages:['rows','why'],
+        rows:{ask:'Astronomers find that the nearby Cepheids used to set up the ladder are really <b>20% closer</b> than was thought. Their measured intensities do not change. <b>Predict what happens to each value.</b>',
+          r:[['The luminosity of a Cepheid with a period of 10 days',0],['The distance to a nearby galaxy, found from its Cepheids',0],['The Hubble constant, H₀',2],['The age of the universe',0]],
+          model:'The Cepheids’ distances are × 0.80, so L = 4πd²I is × 0.64: less luminous than thought. So every distance found from them, and from the Type Ia supernovae they calibrate, is × 0.80. The velocities from red-shift do not change, so H₀ = v/d is × 1.25, and the age, about 1/H₀, is × 0.80.'},
+        why:{kind:'order', ask:'<b>Explain why the universe would be younger than was thought.</b> Click the points in order. Leave out any that are wrong.',
+          r:[['The Cepheids are closer, so with the same intensity their luminosity is less (L = 4πd²I)',0],['So the distances to galaxies found from Cepheids are smaller',1],['So the distances found with Type Ia supernovae are smaller too',2],
+             ['The velocities from red-shift are unchanged, so H₀ = v/d is greater',3],['The age of the universe is about 1/H₀, so it is less',4]],
+          w:['The Cepheids are closer, so their luminosity is greater','Closer galaxies have a larger red-shift, so H₀ is greater','A greater Hubble constant means the universe is older'],
+          model:'Lower luminosity, smaller distances, a larger Hubble constant, a younger universe.'}}
+    ];
+    var ROWOPT=['Smaller','The same','Greater'];
+
+    function qScore(pop){ var e=$('#dl-q-score'); e.textContent='Score '+Q.score+' / '+Q.out; if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
+    function qMark(got,of){ Q.got+=got; Q.of+=of; Q.score+=got; Q.out+=of; qScore(true); }
+    function verdict(ok,html){ var d=document.createElement('div'); d.className='qverdict '+(ok?'ok':'no'); d.setAttribute('role','status'); d.innerHTML=html; qBody.appendChild(d); return d; }
+    function lockBody(){ each(qBody.querySelectorAll('button,input'), function(b){ b.disabled=true; }); }
+    function optsHtml(o){ return '<div class="qopts" id="dl-q-opts" role="group" aria-label="Your answer">'+o.map(function(t,k){ return '<button type="button" data-k="'+k+'" aria-pressed="false">'+t+'</button>'; }).join('')+'</div>'; }
+    // a standard-form number: 2.5e-9, 2.5 × 10^-9, 2.5x10-9, 2.5 × 10⁻⁹
+    function parseSF(s){
+      var sup={'⁻':'-','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+      s=String(s).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){ return '^'+sup[c]; }).replace(/\^(?=\^)/g,'').replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/,/g,'.').replace(/rad$/i,'');
+      s=s.replace(/\^\^/g,'^');
+      var m=s.match(/^([-+]?\d*\.?\d+)(?:(?:[x×*]10\^?|e)([-+]?\d+))?$/i);
+      return m ? parseFloat(m[1])*Math.pow(10, m[2]?+m[2]:0) : NaN;
+    }
+    // marks on the bars: the right ones green, a wrong pick red (drawn over the picture, not clickable)
+    function barMarks(right, pick){
+      var B=DLAPI.bars(), s='';
+      B.forEach(function(b){ var ok=right.indexOf(b.m)>=0, col=ok?'var(--good)':(b.m===pick?'var(--bad)':null); if(!col) return;
+        s+='<rect x="'+(b.x-4).toFixed(1)+'" y="'+(b.y-4).toFixed(1)+'" width="'+(b.w+8).toFixed(1)+'" height="'+(b.h+8).toFixed(1)+'" rx="9" fill="none" stroke="'+col+'" stroke-width="3.5" pointer-events="none"/>'; });
+      DLAPI.overlay(s); }
+    function hideWith(o){ var h={note:true, stats:true, work:true}; for(var k in o) h[k]=o[k]; return h; }
+
+    function qStart(){ Q.list=ROUNDS.filter(function(r){ return !SHOW || r.view===SHOW; }); Q.i=0; Q.score=0; Q.out=0; Q.log=[]; qDeal(); }
+    function qDeal(){
+      var r=Q.list[Q.i]; Q.r=r; Q.got=0; Q.of=0; Q.si=0; DLAPI.overlay('');
+      if(r.pickD){ r.d=r.pickD[Math.floor(Math.random()*r.pickD.length)]; r.m=1; }
+      if(r.view==='use') DLAPI.set({view:'use', method:r.m||1, d:r.d, err:0, lock:true, hide:r.stages[0]==='method' ? hideWith({verdict:true, pane:true}) : hideWith({verdict:true, tags:true, val:true})});
+      else DLAPI.set({view:'build', method:r.m||1, err:0, lock:true, hide:hideWith({tags:true})});
+      qStage(r.stages[0]); }
+    function qStage(st){
+      var r=Q.r, h='';
+      Q.stage=st; Q.pick=null;
+      $('#dl-q-round').textContent=st==='summary'?'All questions done':'Question '+(Q.i+1)+' of '+Q.list.length+': '+r.t;
+      qScore(false); qChk.hidden=false; qChk.disabled=true; qNx.hidden=true;
+      if(st==='method'){ h='<p class="qprompt">'+r.ask+'</p>'+optsHtml(MBTN); }
+      else if(st==='calc'){
+        h='<p class="qprompt">Star S is <b>'+S2(r.d)+' m</b> from the Earth. The radius of the Earth’s orbit is 1.50 × 10¹¹ m. <b>Calculate the parallax angle of S, in radians.</b></p>'+
+          '<p class="qsub">Type it in standard form, such as 4.2e-8 or 4.2 × 10^-8.</p><div class="qnum"><input id="dl-q-in" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="The parallax angle in radians"><span>rad</span></div>';
+        qChk.disabled=false; }
+      else if(st==='yesno'){
+        h='<p class="qprompt">The smallest angle this space telescope can measure is <b>1.0 × 10⁻⁹ rad</b>. <b>Deduce whether the distance of S can be found by trigonometric parallax.</b></p>'+
+          optsHtml(['Yes: its parallax angle is larger than the smallest angle that can be measured','No: its parallax angle is smaller than the smallest angle that can be measured','Yes: parallax works for every star in our own galaxy','No: parallax only works for stars closer than the Sun’s nearest neighbour']); }
+      else if(st==='rows'){
+        h='<p class="qprompt">'+r.rows.ask+'</p><div class="qrows" id="dl-q-rows">'+r.rows.r.map(function(x,i){ return '<span>'+x[0]+'</span><div class="seg" role="group" aria-label="'+x[0]+'" data-row="'+i+'">'+ROWOPT.map(function(o,k){ return '<button type="button" data-k="'+k+'" aria-pressed="false">'+o+'</button>'; }).join('')+'</div>'; }).join('')+'</div>';
+        Q.rows=r.rows.r.map(function(){ return -1; }); }
+      else if(st==='why'){ var p=r.why;
+        Q.chips=shuffle(p.r.map(function(t,i){ return Array.isArray(t) ? {t:t[0],ok:1,at:t[1],on:false} : {t:t,ok:1,at:i,on:false}; }).concat(p.w.map(function(t){ return {t:t,ok:0,on:false}; })));
+        Q.seq=[];
+        h='<p class="qprompt">'+p.ask+'</p>'+(p.kind==='order'?'<ol class="qseq" id="dl-q-seq" aria-label="Your answer, in order"></ol>':'')+
+          '<div class="qchips'+(p.kind==='order'?' order':'')+'" id="dl-q-chips" role="group" aria-label="Points">'+Q.chips.map(function(x,j){ return '<button type="button" data-k="'+j+'" aria-pressed="false">'+x.t+'</button>'; }).join('')+'</div>'; }
+      else if(st==='summary'){
+        h='<p class="qprompt"><b>Score '+Q.score+' out of '+Q.out+'.</b> '+(Q.score>=0.8*Q.out?'Excellent: you can choose the right rung of the ladder and explain it in the words the mark schemes credit.':'Try again to beat it: the points that score are the ones in green.')+'</p>'+
+          '<div class="qsum">'+Q.log.map(function(l){ return '<span>'+l.t+'</span><b>'+l.got+' / '+l.of+'</b>'; }).join('')+'</div>';
+        qChk.hidden=true; qNx.innerHTML='Try again'; qNx.hidden=false; }
+      qBody.innerHTML=h; if(st==='why' && Q.r.why.kind==='order') seqDraw(); }
+    function seqDraw(){
+      var ol=$('#dl-q-seq'); if(!ol) return;
+      ol.innerHTML=Q.seq.length ? Q.seq.map(function(j,n){ return '<li><button type="button" data-s="'+n+'" aria-label="'+Q.chips[j].t+': click to take it out">'+Q.chips[j].t+'</button></li>'; }).join('')
+        : '<li class="empty">Click the steps below, in order.</li>';
+      each(qBody.querySelectorAll('#dl-q-chips button'), function(b){ b.setAttribute('aria-pressed', String(Q.seq.indexOf(+b.dataset.k)>=0)); });
+      qChk.disabled=!Q.seq.length; }
+    function qNextBtn(){
+      var last=Q.si>=Q.r.stages.length-1;
+      qNx.innerHTML=!last ? ({yesno:'Next: deduce',why:'Next: explain'}[Q.r.stages[Q.si+1]]||'Next')+' &rarr;' : (Q.i>=Q.list.length-1?'See your score &rarr;':'Next question &rarr;');
+      qNx.hidden=false; qChk.hidden=true; try{ qNx.focus({preventScroll:true}); }catch(e){} }
+    function done(){ Q.stage='marked'; qNextBtn(); }
+    function pickMethod(k){ if(!Q.on || Q.stage!=='method') return; Q.pick=k;
+      each(qBody.querySelectorAll('#dl-q-opts button'), function(b){ b.setAttribute('aria-pressed', String(+b.dataset.k===k)); });
+      DLAPI.set({method:k+1}); qChk.disabled=false; }
+    DLAPI.onPick=function(v){ if(/^[1-4]$/.test(v)) pickMethod(+v-1); };
+    function qCheck(){
+      var r=Q.r, ok, p;
+      if(Q.stage==='method'){ var w=DLAPI.works(r.d), m=Q.pick+1; ok=w.indexOf(m)>=0; qMark(ok?1:0,1); lockBody();
+        each(qBody.querySelectorAll('#dl-q-opts button'), function(b){ var k=+b.dataset.k+1; if(w.indexOf(k)>=0) b.classList.add('is-right'); else if(k===m) b.classList.add('is-wrong'); });
+        DLAPI.set({method:ok?m:w[0], hide:{}}); barMarks(w, m);
+        verdict(ok,'<b>'+(ok?'✓ Right: ':'✗ Not quite: ')+w.map(function(x){ return MNAME[x-1]; }).join(' or ')+'.</b> '+r.model+(ok?'':' The picture now shows why '+MNAME[m-1]+' does not work here.'));
+        return done(); }
+      if(Q.stage==='calc'){ var inp=$('#dl-q-in'), v=parseSF(inp.value), th=Math.atan(RAU/r.d);
+        if(!isFinite(v)){ inp.focus(); return; }
+        ok=Math.abs(v-th)<=0.02*th; qMark(ok?2:0,2); lockBody();
+        var d=verdict(ok,(ok?'<b>✓ Right.</b>':'<b>✗ Not quite:</b> the parallax angle is '+S2(th)+' rad.')+'<div class="eq">'+FR('tan θ = [[r|d]]<br>tan θ = [[1.50 × 10¹¹|'+S2(r.d)+']]<br>θ = <b>'+S2(th)+' rad</b>')+'</div><span class="model">For a very small angle, tan θ ≈ θ in radians.</span>');
+        alignEquals(d.querySelector('.eq')); return done(); }
+      if(Q.stage==='yesno'){ var yes=Math.atan(RAU/r.d)>=THMIN, right=yes?0:1; ok=Q.pick===right; qMark(ok?1:0,1); lockBody();
+        each(qBody.querySelectorAll('#dl-q-opts button'), function(b){ var k=+b.dataset.k; if(k===right) b.classList.add('is-right'); else if(k===Q.pick) b.classList.add('is-wrong'); });
+        DLAPI.set({hide:{}});
+        verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+S2(Math.atan(RAU/r.d))+' rad is '+(yes?'larger':'smaller')+' than 1.0 × 10⁻⁹ rad, so the parallax angle of S '+(yes?'can':'cannot')+' be measured: '+(yes?'parallax gives its distance.':'its distance cannot be found by parallax.')+
+          '<span class="model">A full answer calculates the angle (or the greatest distance, 1.5 × 10²⁰ m, from the smallest angle), compares it with the value given, and draws a conclusion.</span>');
+        return done(); }
+      if(Q.stage==='rows'){ var R=r.rows.r, got=0;
+        each(qBody.querySelectorAll('#dl-q-rows .seg'), function(g){ var i=+g.dataset.row; each(g.querySelectorAll('button'), function(b){ var k=+b.dataset.k; if(k===R[i][1]) b.classList.add('is-right'); else if(k===Q.rows[i]) b.classList.add('is-wrong'); }); if(Q.rows[i]===R[i][1]) got++; });
+        qMark(got,R.length); lockBody(); ok=got===R.length;
+        verdict(ok,(ok?'<b>✓ All '+R.length+' right.</b> ':'<b>'+got+' of '+R.length+'.</b> ')+r.rows.model+'<span class="model">Watch the error climb the ladder.</span>');
+        DLAPI.set({hide:{note:true, work:true}}); setErr(-20); setTimeout(function(){ if(Q.on && Q.r===r) DLAPI.play(); }, 900);
+        return done(); }
+      if(Q.stage==='why' && r.why.kind==='chips'){ p=r.why; var g2=0, bad=0, n=p.r.length;
+        each(qBody.querySelectorAll('#dl-q-chips button'), function(b){ var x=Q.chips[+b.dataset.k], tag=document.createElement('span'); tag.className='tag';
+          if(x.ok && x.on){ g2++; b.classList.add('is-right'); tag.textContent='✓ scores'; }
+          else if(!x.ok && x.on){ bad++; b.classList.add('is-wrong'); tag.textContent='✗ does not score'; }
+          else if(x.ok){ b.classList.add('is-missed'); tag.textContent='Missed: this scores'; }
+          else return;
+          b.appendChild(tag); });
+        var mk=Math.max(0,g2-bad); qMark(mk,n); lockBody(); DLAPI.set({hide:{}});
+        verdict(mk===n,(mk===n?'<b>✓ All '+n+', and nothing wrong.</b>':'<b>'+mk+' of '+n+'.</b> '+(bad?'A wrong point cancels a right one. ':''))+'<span class="model">'+p.model+'</span>');
+        return done(); }
+      if(Q.stage==='why'){ p=r.why; var n2=p.r.length, rights=Q.seq.filter(function(j){ return Q.chips[j].ok; }), wrong=Q.seq.length-rights.length;
+        // the longest run of right steps in an allowed order scores (steps with the same rank may come either way round)
+        var Lr=[], keep={}, i, j2;
+        for(i=0;i<rights.length;i++){ Lr[i]={n:1,prev:-1}; for(j2=0;j2<i;j2++) if(Q.chips[rights[j2]].at<=Q.chips[rights[i]].at && Lr[j2].n+1>Lr[i].n) Lr[i]={n:Lr[j2].n+1,prev:j2}; }
+        var bi=-1; for(i=0;i<Lr.length;i++) if(bi<0||Lr[i].n>Lr[bi].n) bi=i;
+        for(i=bi;i>=0;i=Lr[i].prev) keep[rights[i]]=1;
+        var inOrder=Object.keys(keep).length;
+        each(qBody.querySelectorAll('#dl-q-seq button'), function(b){ var k=Q.seq[+b.dataset.s], x=Q.chips[k], tag=document.createElement('span'); tag.className='tag';
+          if(!x.ok){ b.classList.add('is-wrong'); tag.textContent='✗ does not score'; }
+          else if(keep[k]){ b.classList.add('is-right'); tag.textContent='✓ scores'; }
+          else { b.classList.add('is-late'); tag.textContent='Right step, out of order'; }
+          b.appendChild(tag); });
+        each(qBody.querySelectorAll('#dl-q-chips button'), function(b){ var x=Q.chips[+b.dataset.k]; if(x.ok && Q.seq.indexOf(+b.dataset.k)<0){ b.classList.add('is-missed'); var tag=document.createElement('span'); tag.className='tag'; tag.textContent='Missed: this scores'; b.appendChild(tag); } });
+        var m2=Math.max(0,inOrder-wrong); qMark(m2,n2); lockBody();
+        var chain=p.r.map(function(t){ return Array.isArray(t)?t[0]:t; });
+        verdict(m2===n2,(m2===n2?'<b>✓ All '+n2+', in order.</b>':'<b>'+m2+' of '+n2+'.</b> '+(wrong?'A wrong step cancels a right one. ':''))+'<span class="model">'+p.model+'</span><ol>'+chain.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ol>');
+        if(r.view==='build' && r.stages.length===1){ DLAPI.set({hide:{}}); setTimeout(function(){ if(Q.on && Q.r===r) DLAPI.play(); }, 600); }
+        else DLAPI.set({hide:{}});
+        return done(); }
+    }
+    function qNext(){
+      if(Q.stage==='summary'){ qStart(); return; }
+      if(Q.si<Q.r.stages.length-1){ Q.si++; qStage(Q.r.stages[Q.si]); return; }
+      Q.log.push({t:Q.r.t, got:Q.got, of:Q.of}); Q.i++;
+      if(Q.i>=Q.list.length){ DLAPI.overlay(''); DLAPI.set({view:'use', d:4.0e16, method:1, err:0, hide:hideWith({})}); qStage('summary'); } else qDeal(); }
+    qBody.addEventListener('click', function(e){
+      var b=e.target.closest('button'); if(!b || b.disabled || !Q.on) return; var grp=b.parentNode;
+      if(grp.id==='dl-q-opts'){ if(Q.stage==='method') return pickMethod(+b.dataset.k); Q.pick=+b.dataset.k; each(grp.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qChk.disabled=false; }
+      else if(grp.hasAttribute('data-row')){ Q.rows[+grp.dataset.row]=+b.dataset.k; each(grp.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qChk.disabled=Q.rows.indexOf(-1)>=0; }
+      else if(grp.id==='dl-q-chips' && Q.r.why && Q.r.why.kind==='order'){ var k=+b.dataset.k, at=Q.seq.indexOf(k); if(at>=0) Q.seq.splice(at,1); else Q.seq.push(k); seqDraw(); }
+      else if(grp.id==='dl-q-chips'){ var x=Q.chips[+b.dataset.k]; x.on=!x.on; b.setAttribute('aria-pressed', String(x.on)); qChk.disabled=!Q.chips.some(function(y){ return y.on; }); }
+      else if(b.hasAttribute('data-s')){ Q.seq.splice(+b.dataset.s,1); seqDraw(); } });
+    qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='dl-q-in'){ e.preventDefault(); if(!qChk.hidden) qCheck(); } });
+    qChk.addEventListener('click', qCheck);
+    qNx.addEventListener('click', qNext);
+    // Explore | Questions: each question sets the picture itself, so the choices and the slider are hidden; the note, the readings
+    // and the working give answers away, so they stay hidden until each part is answered.
+    function setMode(m){
+      Q.on=m==='predict'; root.classList.toggle('qmode', Q.on); qCard.hidden=!Q.on; DLAPI.overlay('');
+      if(Q.on){ slowBtn.setAttribute('aria-pressed','false'); qStart(); }
+      else { Q.stage=''; DLAPI.set({lock:false, hide:{}, err:0}); }
+    }
+    var modeSeg=segGroup($('#dl-mode'), setMode);
+    return {open:function(){ modeSeg.pick('predict'); setMode('predict'); }};
+  })();
+
   watchEquals($('#dl-eq1')); watchEquals($('#dl-eq2'));
   if(SHOW){ S.view=SHOW; viewSeg.pick(SHOW); $('#dl-view').hidden=true; $('#dl-view-lab').hidden=true; }
   if(MQ){ S.m=MQ; methodSeg.pick(String(MQ)); }
@@ -1198,9 +1456,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   // ---- end of teach kit ----
   if(!/[?&]embed\b/.test(location.search) && window.self===window.top){
-    teachPage({svg:svg, mode:'dl-mode', strip:['dl-choices'], q:null});
+    teachPage({svg:svg, mode:'dl-mode', strip:['dl-choices'], q:{href:'../expanding-universe-ial.html#ladder'}});
   }
   relayout();
+  if(/[?&]show=predict\b/.test(location.search)) QS.open();
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
