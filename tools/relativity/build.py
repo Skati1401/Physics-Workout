@@ -19,12 +19,11 @@ C = {
     'title': 'A.5 Relativity Workout',
     'store': 'ib-a5-relativity-v2',
     'desc': 'IB Diploma Physics A.5 (HL) relativity revision with animations, calculations and exam-style multiple-choice questions: '
-            'the light clock and time dilation, length contraction, proper time and proper length, the muon experiment in both frames, '
+            'time dilation and length contraction, proper time and proper length, the muon experiment in both frames, '
             'space&ndash;time diagrams and simultaneity, the Galilean and Lorentz transformations, velocity addition and the space&ndash;time interval.',
     'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ib.html">IB</a>' + SEP + '<a href="ib.html#theme-a">Theme A</a>' + SEP,
     'note': '<span class="head-note">HL only</span>',
     'tabs': [
-        ('clock', 'Light Clock', 'The Light Clock', '<b>A.5</b>', False),
         ('muons', 'Muons', 'The Muon Experiment', '<b>A.5</b>', False),
         ('spacetime', 'Space–Time', 'Space–Time Diagrams', '<b>A.5</b>', False),
         ('calc', 'Calculations', 'Calculations', '<b>A.5</b>', False),

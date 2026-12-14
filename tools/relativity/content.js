@@ -7,8 +7,8 @@
    wording was checked against the mark schemes in 5af) and regrouped one card per equation; its quick checks moved to
    the MCQ tabs; the Warm Up, cloze, Order, Sort, Exam and Sum Up went (no small activities in this format). Old tab
    links (#dilation, #simul, #exam …) open the tab that holds that content now (the map just below).
-   Frames: animations/time-dilation.html (part=clock, part=muon; no Questions mode, as the papers have no light-clock
-   question) and animations/spacetime-diagram.html (no part, so its Show row and Explore | Questions stay: the six views,
+   Frames: animations/time-dilation.html (part=muon only: the light clock is not in the A.5 guide, so it stays on the
+   animation page; no Questions mode) and animations/spacetime-diagram.html (no part, so its Show row and Explore | Questions stay: the six views,
    and Questions for the drawing kinds: world line, x′ axis, light signal, plot an event, first event, ship’s clock).
    A.5 (IB guide 2025) is all additional HL: reference frames, Galilean relativity (x′ = x − vt, t′ = t, u′ = u − v), the
    postulates, the Lorentz transformation and relativistic velocity addition, the invariant interval, proper time and
@@ -41,7 +41,7 @@
    the same place).
    c = 3.00 × 10⁸ m s⁻¹. Muons: half-life at rest 1.5 µs, as in animations/time-dilation.html. The questions use other
    speeds and heights than the animations' fixed runs (0.99c and 2.00 km; 0.60c on the space–time diagram). */
-try{const to={overview:'clock',dilation:'calc',contraction:'calc',muonnums:'calc',simul:'spacetime',transform:'spacetime',exam:'explain',sumup:'explain'}[location.hash.slice(1)];if(to)history.replaceState(null,'','#'+to);}catch(e){}
+try{const to={overview:'muons',clock:'muons',dilation:'calc',contraction:'calc',muonnums:'calc',simul:'spacetime',transform:'spacetime',exam:'explain',sumup:'explain'}[location.hash.slice(1)];if(to)history.replaceState(null,'','#'+to);}catch(e){}
 const LV='%%LV%%';   // the page's level (ib), filled in by build.py
 const rowQ=o=>{const n=o.cols.length,row=c=>'<span class="row-opt" style="--nc:'+n+'">'+c.map(x=>'<span>'+x+'</span>').join('')+'</span>';
   return {title:o.title,ctx:o.ctx,q:o.q,pre:(o.pre||'')+'<div class="row-head" style="--nc:'+n+'" aria-hidden="true">'+o.cols.map(x=>'<span>'+x+'</span>').join('')+'</div>',
@@ -251,9 +251,7 @@ const iv_q1=rnd=>{
     hints:['Find Δx and cΔt first, by subtracting the coordinates.','(Δs)² is negative when the events are further apart in x than light travels between them: type the minus sign.'],
     working:wk(['Δx = '+n1(x1+dx)+' − '+n1(x1)+' = '+n1(dx)+' ly','cΔt = '+n1(c1+cdt)+' − '+n1(c1)+' = '+n1(cdt)+' ly','(Δs)² = ?'],['(Δs)² = (cΔt)² − (Δx)²','(Δs)² = '+n1(cdt)+'² − '+n1(dx)+'²','(Δs)² = '+n1(cdt*cdt)+' − '+n1(dx*dx),'(Δs)² = '+m3(a)+' ly²'])};};
 
-/* ================= 1. THE LIGHT CLOCK (frame) ================= */
-exploreFrameQ('clock','A light clock at rest and a light clock moving','Clock A is at rest in the lab; the identical clock B moves at v. Change v (or <b>Try these</b>) and watch the path of the light in B: seen from the lab it is a longer, diagonal path, but the light still travels at c, so each tick of B takes longer. Compare the ticks of both clocks against lab time and read γ. One tick of a clock measured beside it, where it starts and ends at the same place, is the proper time Δt₀. Press <b>Derivation</b> to see where Δt = γΔt₀ comes from (the IB does not ask you to derive it).',
-  'animations/time-dilation.html','part=clock&level=ib','Light clock animation: a clock at rest and a moving clock, with the path of the light and the ticks of each clock','light clock');
+/* The light clock (time-dilation.html part=clock) is not framed: it is not in the A.5 guide (Alex, 14 Dec 2026). */
 
 /* ================= 2. THE MUON EXPERIMENT (frame) ================= */
 exploreFrameQ('muons','Muons from a mountain top to sea level','Muons pass detector 1 on a mountain top and fall to detector 2 at sea level. Compare the Earth’s frame (left), where the muons’ half-life is dilated, with the muons’ frame (right), where the atmosphere is contracted, and follow the trip on the space–time diagram. Switch <b>Relativity</b> to Galilean to see how few would arrive without it, and change the speed and the height. Then press <b>Experiment</b> to count the muons at both detectors and compare the counts with the two predictions.',
