@@ -155,7 +155,7 @@ Review everything on the site (workouts, exam-skills tasks, core practicals, ani
 
 Models: Sonnet medium for steps 1 and 2; tagging Sonnet high for IGCSE and KS3, Opus high for IB and IAL (SL/HL, theme numbering, shared IAL | IB pages); findings Opus high.
 
-- [ ] **18a** Site review, IGCSE and KS3 (steps 1 to 6 above) (added 14 Dec 2026)
+- [ ] **18a** Site review, IGCSE and KS3 (steps 1 to 6 above) (added 14 Dec 2026) **Steps 1 and 2 done 14 Dec 2026 (Opus, home):** spec lists (IGCSE 195 points, none untaught; KS3 38 points for 8K and 8L from the summary and word sheets, with 8Lc Magnetic Earth marked "check": is it taught?) and the inventory (`tools/site-review/inventory.py --levels IGCSE,KS3`: 128 page rows, 908 activity rows), all in `D:\Claude\Animated\Site review\` (`18a README.md` there has notes for step 3). Next: step 3, tagging (Sonnet high).
 - [ ] **18b** Site review, IB and IAL together, shared pages tagged once with every level they serve (steps 1 to 6 above) (added 14 Dec 2026)
 
 ## 11. Lesson Resources: question packs (moved from the Lesson Resources project, 11 Dec 2026)
