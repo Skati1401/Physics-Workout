@@ -149,7 +149,7 @@ Question packs and other teaching resources that are not site pages. Built in a 
 
 - [ ] **11f** `mcq-exam-to-slides` skill: it still gives the old IB years (Topic test 2021 to 2024); change to Topic test 2022 to 2024, Question pack 2021 and earlier (added 9 Nov 2026).
 - [ ] **11h** New skill: revision spider diagrams, the workflow behind `Forces 1a - Revision Spider Diagram.pptx` and `Forces 1b - Revision Spider Diagram.pptx` (`D:\Claude\Checking\Forces Spider Diagram`). Write it the next time one is made, recording the layout, how the content is chosen from the spec or deck, and the checks (added 9 Nov 2026).
-- [ ] **11i** Extend the `lesson-student-notes` skill after its first IB and IGCSE runs: IB (E1 Structure of the Atom) the SL/HL split (the re-shown spec slide, slide 57 in E1) and hidden slides; KS3 and IGCSE, how to pick out the notes text in the red boxes on the Notes slide layouts reliably (added 9 Nov 2026).
+- [ ] **11i** Extend the `lesson-student-notes` skill for the parts still missing (narrowed 14 Dec 2026: IGCSE red boxes and hidden slides were already in it): IB SL/HL notes (separate SL and HL files, as Alex made by hand for E1, E2 and E3; HL slides found by the SL/HL badge shapes or, in E1, the re-shown `E1 Structure of the Atom HL` spec slide, now slide 69) and KS3 (red boxes, found as for IGCSE; checked on 8L). Update card offered 14 Dec 2026. Still open after saving it: on the first KS3 run, ask Alex whether KS3 notes get an equation section and how fill-in-the-gap notes text (8L slide 50) is handled, then record it (added 9 Nov 2026).
 
 ## 12. Escape Rooms and Group Work (moved from the Escape Rooms and Group Work project, 11 Dec 2026)
 
