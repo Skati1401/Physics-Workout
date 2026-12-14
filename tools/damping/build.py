@@ -4,9 +4,9 @@ animation tabs (nothing under the frames), Calculations, then three multiple-cho
     python3 tools/damping/build.py
 
 page.html holds the shell and engine (copied from tools/shm/page.html); content.js holds the content and branches on
-LV. Only the IAL page is built so far (IAL 148, 150 to 153). The IB C.4 twin is left for TODO 6z (IB C.4 Standing Waves
-and Resonance Workout), which needs standing-wave tabs at IB only: add an 'ib' entry here then, as tools/shm/build.py
-does. Writes damping-resonance-ial.html in the repo root, then runs tools/review/drafts.py sync. Edit page.html,
+LV. It writes two pages in the repo root: damping-resonance-ial.html (IAL 148, 150 to 153) and, since TODO 6z
+(14 Dec 2026), its IB twin standing-waves-resonance.html (IB C.4: the same damping, resonance and bridge frames, plus a
+Standing Waves tab and IB-only Calculations and MCQs), then runs tools/review/drafts.py sync. Edit page.html,
 content.js or this file, never the built page. A tab given as ('cp', href, label, title) is a core practical link on the
 tab row, not a panel.
 """
@@ -18,6 +18,28 @@ SEP = '<span class="sep" aria-hidden="true">›</span>'
 
 # (id, tab label, panel heading, spec badges HTML, HL tab?), or ('cp', href, label, title) for a practical link
 LEVELS = {
+    'ib': {
+        'file': 'standing-waves-resonance.html',
+        'title': 'C.4 Standing Waves and Resonance Workout',
+        'store': 'ib-c4-standing-waves-v1',
+        'desc': 'IB Diploma Physics C.4 revision with animations and their questions, calculations and exam-style multiple-choice questions: '
+                'how standing waves form from two identical waves travelling in opposite directions, nodes and antinodes, amplitude and phase along a standing wave, '
+                'harmonics on strings and in pipes open at both ends or closed at one end, resonance and natural frequency, '
+                'and the effect of light, critical and heavy damping on a system and on its resonance curve.',
+        'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ib.html">IB</a>' + SEP + '<a href="ib.html#theme-c">Theme C</a>' + SEP,
+        'note': '',
+        'tabs': [
+            ('strings', 'Strings', 'Standing Waves on a String', '<b>C.4</b>', False),
+            ('pipes', 'Pipes', 'Standing Waves in Pipes', '<b>C.4</b>', False),
+            ('damping', 'Damping', 'Types of Damping', '<b>C.4</b>', False),
+            ('resonance', 'Resonance', 'Forced Oscillations and Resonance', '<b>C.4</b>', False),
+            ('bridge', 'Bridge Game', 'Stop the Bridge Wobbling', '<b>C.4</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>C.4</b>', False),
+            ('expression', 'Which Expression? MCQs', 'Which Expression?', '<b>C.4</b>', False),
+            ('whichrow', 'Which Row? MCQs', 'Which Row Is Correct?', '<b>C.4</b>', False),
+            ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>C.4</b>', False),
+        ],
+    },
     'ial': {
         'file': 'damping-resonance-ial.html',
         'title': 'Damping and Resonance Workout',
