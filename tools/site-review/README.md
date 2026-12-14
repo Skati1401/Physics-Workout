@@ -11,8 +11,8 @@
 
 Run from the repo root (needs Playwright with Chromium; about 4 minutes for the whole site):
 
-    python3 tools/site-review/inventory.py --levels IGCSE,KS3 --out <folder>   # 18a
-    python3 tools/site-review/inventory.py --levels IAL,IB --out <folder>      # 18b
+    python3 tools/site-review/inventory.py --levels IGCSE,KS3 --out <folder>   # 18a and 18b
+    python3 tools/site-review/inventory.py --levels IAL,IB --out <folder>      # 18g and 18h
 
 Every list is always visited, so `framed_by` sees every workout; `--levels` only filters the rows written.
 

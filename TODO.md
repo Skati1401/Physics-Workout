@@ -163,8 +163,8 @@ Each site review is one to-do per step: 18a to 18f for IGCSE and KS3, 18g to 18l
 - [ ] **18d** IGCSE and KS3 step 4, goal checks: workouts over 30 minutes or doing exam-skills work, exam question kinds nothing practises, animations that quiz rather than teach or that no workout uses (Opus high) (added 14 Dec 2026)
 - [ ] **18e** IGCSE and KS3 step 5, repetition (Opus high) (added 14 Dec 2026)
 - [ ] **18f** IGCSE and KS3 step 6, output: the Sheet and the findings list for Alex to decide (Opus high) (added 14 Dec 2026)
-- [ ] **18g** IB and IAL step 1, spec lists, with the untaught topics and the open IAL CPs on separate lists (Sonnet medium; after 18f) (added 14 Dec 2026)
-- [ ] **18h** IB and IAL step 2, inventory: `tools/site-review/inventory.py --levels IAL,IB` (Sonnet medium) (added 14 Dec 2026)
+- [x] **18g** IB and IAL step 1, spec lists, with the untaught topics and the open IAL CPs on separate lists (Sonnet medium; after 18f) (added 14 Dec 2026) **Done 14 Dec 2026 (Opus, home):** IAL 100 taught rows (Unit 5 points 125–171, CP2, CP5–CP8, CP12–CP16, Unit 3 and 6 practical-skill bullets), 113 not taught (Units 1, 2, 4), 6 CPs not taught this year (CP1, 3, 4, 9, 10, 11); IB 123 taught understandings (A.5, B.5, C, E; SL/HL column), 143 not taught (A.1–A.4, B.1–B.4, D), plus a 16-row skills list (Tools and Inquiry) for the exam-skills pages. Notes in `18g-18h README.md` in the Site review folder.
+- [x] **18h** IB and IAL step 2, inventory: `tools/site-review/inventory.py --levels IAL,IB` (Sonnet medium) (added 14 Dec 2026) **Done 14 Dec 2026 (Opus, home, commit 34084ba):** 215 page rows (54 pages, 84 animations; 71 pages on both lists), 710 activity rows. data-skills, show-that, uncertainties, 6-mark-linkage-questions and ia-pendulum have no activity rows, like the generator pages: tag them by hand in 18i.
 - [ ] **18i** IB and IAL step 3, tagging; shared pages tagged once with every level they serve (Opus high) (added 14 Dec 2026)
 - [ ] **18j** IB and IAL step 4, goal checks (Opus high) (added 14 Dec 2026)
 - [ ] **18k** IB and IAL step 5, repetition (Opus high) (added 14 Dec 2026)
