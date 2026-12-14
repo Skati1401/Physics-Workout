@@ -155,8 +155,20 @@ Review everything on the site (workouts, exam-skills tasks, core practicals, ani
 
 Models: Sonnet medium for steps 1 and 2; tagging Sonnet high for IGCSE and KS3, Opus high for IB and IAL (SL/HL, theme numbering, shared IAL | IB pages); findings Opus high.
 
-- [ ] **18a** Site review, IGCSE and KS3 (steps 1 to 6 above) (added 14 Dec 2026) **Steps 1 and 2 done 14 Dec 2026 (Opus, home):** spec lists (IGCSE 195 points, none untaught; KS3 37 points for 8K and 8L from the summary and word sheets; 8Lc Magnetic Earth is not taught (Alex, 14 Dec 2026) and is on the not-taught list) and the inventory (`tools/site-review/inventory.py --levels IGCSE,KS3`: 128 page rows, 908 activity rows), all in `D:\Claude\Animated\Site review\` (`18a README.md` there has notes for step 3). Next: step 3, tagging (Sonnet high).
-- [ ] **18b** Site review, IB and IAL together, shared pages tagged once with every level they serve (steps 1 to 6 above) (added 14 Dec 2026)
+Each site review is one to-do per step: 18a to 18f for IGCSE and KS3, 18g to 18l for IB and IAL (split 14 Dec 2026, Alex). Outputs go in `D:\Claude\Animated\Site review\`.
+
+- [x] **18a** IGCSE and KS3 step 1, spec lists (added 14 Dec 2026) **Done 14 Dec 2026 (Opus, home):** IGCSE 195 points, none untaught; KS3 37 points for 8K and 8L from the summary and word sheets; 8Lc Magnetic Earth is not taught (Alex, 14 Dec 2026) and is on the not-taught list.
+- [x] **18b** IGCSE and KS3 step 2, inventory (added 14 Dec 2026) **Done 14 Dec 2026 (Opus, home):** `tools/site-review/inventory.py --levels IGCSE,KS3`: 128 page rows, 908 activity rows; `18a README.md` in the Site review folder has notes for step 3.
+- [ ] **18c** IGCSE and KS3 step 3, tagging every activity against the spec lists; off spec and wrong level flagged (Sonnet high) (added 14 Dec 2026)
+- [ ] **18d** IGCSE and KS3 step 4, goal checks: workouts over 30 minutes or doing exam-skills work, exam question kinds nothing practises, animations that quiz rather than teach or that no workout uses (Opus high) (added 14 Dec 2026)
+- [ ] **18e** IGCSE and KS3 step 5, repetition (Opus high) (added 14 Dec 2026)
+- [ ] **18f** IGCSE and KS3 step 6, output: the Sheet and the findings list for Alex to decide (Opus high) (added 14 Dec 2026)
+- [ ] **18g** IB and IAL step 1, spec lists, with the untaught topics and the open IAL CPs on separate lists (Sonnet medium; after 18f) (added 14 Dec 2026)
+- [ ] **18h** IB and IAL step 2, inventory: `tools/site-review/inventory.py --levels IAL,IB` (Sonnet medium) (added 14 Dec 2026)
+- [ ] **18i** IB and IAL step 3, tagging; shared pages tagged once with every level they serve (Opus high) (added 14 Dec 2026)
+- [ ] **18j** IB and IAL step 4, goal checks (Opus high) (added 14 Dec 2026)
+- [ ] **18k** IB and IAL step 5, repetition (Opus high) (added 14 Dec 2026)
+- [ ] **18l** IB and IAL step 6, output: the Sheet and the findings list (Opus high) (added 14 Dec 2026)
 
 ## 11. Lesson Resources: question packs (moved from the Lesson Resources project, 11 Dec 2026)
 
