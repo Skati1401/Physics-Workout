@@ -577,7 +577,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
      Predict (IAL and IB only, ?show=predict): one graph of a dealt journey is given and the student clicks which of four sketches
      (A to D) is another of its graphs, then Go drives the journey. This is the papers' commonest motion-graph question
      (checked 11 Nov 2026: WPH11 Oct 2020 Q10, Jan 2021 Q3, Jan 2022 Q3, Oct 2022 Q4, June 2025 Q20(b), Jan 2026 A Q16(b);
-     IB P1 Nov 2006 Q4, Nov 2009 Q2, May 2017 TZ1 Q2). The sketches have no numbers, as in the papers. */
+     IB P1 Nov 2006 Q4, Nov 2009 Q2, May 2017 TZ1 Q2). The sketches have no numbers, as in the papers.
+     Checked 14 Dec 2026 against the IAL and IB question indexes (TODO 5ah): choosing the matching graph is the commonest kind at both
+     levels (IAL: 13 MCQs across WPH11, 8PH0/01 and the old spec; IB P1: 7). IAL also asks s to a and a to s (8PH0/01 June 2025 Q5, WPH11 Jan 2023 Q7,
+     Oct 2025 Q9), so those two pairs are dealt at IAL only. Notes checked against the mark schemes WPH11 Jan 2026 Q17(b) (gradient
+     represents velocity; negative gradient, moving backwards), Oct 2024 Q19(b)(i) (area between the line and the axis is displacement,
+     below the axis negative), Jan 2026 A Q16(b), June 2019 Q13(a); IB P2 May 2026 TZ2 Q8(f) (positive and negative areas under a–t are
+     the increase and decrease in velocity), May 2012 TZ2 A2(b), May 2016 Q1(c). */
   function initMotionGraphs(){
     var vIn=$('#mg-v'), ACC=2, TMAX=20, svg=$('#mg-svg'), mainG=$('#mg-main'), pkG=$('#mg-pk'), levelEl=$('#mg-level'), tabEl=$('#mg-tab'), L=null;
     var level='ks4', PRED=false, Q=null;
@@ -712,7 +718,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
         else if(a>0) note='Slowing down while moving backwards: the velocity is negative but the acceleration is positive.';
         else if(Math.abs(v)<0.01) note='At rest: the displacement–time line is flat, and the velocity and the acceleration are both zero.';
         else if(v>0) note='Constant velocity forwards: a straight line sloping up on the displacement–time graph, a flat line on the velocity–time graph and zero acceleration.';
-        else note='Constant velocity backwards: the displacement–time line slopes down, and the velocity–time line is flat below the axis. The area below the axis is a negative displacement.';
+        else note='Constant velocity backwards: the displacement–time line slopes down (a negative gradient), and the velocity–time line is flat below the axis. The area below the axis is a negative displacement.';
       }else{
         if(hand){   // driven by hand: the speed now is the gradient of the distance–time graph over the last second
           var t1=Math.max(0,t-1), d1=0;
@@ -751,11 +757,14 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       a:{min:-2.5,max:2.5,ticks:[-2,-1,0,1,2],lab:'Acceleration a / m s⁻²',col:'var(--balance)',idx:3,area:1,name:'acceleration–time',q:'a'}};
     // each journey: [time, new target velocity]. Every one stays on the road.
     var JOURNEYS=[[[0,8],[9,0]], [[0,6],[7,-6]], [[0,-8],[8,0],[14,6]], [[0,4],[6,10],[11,2]], [[0,10],[5,-10]], [[3,6],[10,0],[14,-4]], [[0,-6],[6,8],[15,0]], [[2,-10],[9,-2]]];
-    var KINDS=[['s','v'],['v','s'],['v','a'],['a','v']];
+    // s to a and a to s at IAL only (8PH0/01 June 2025 Q5, WPH11 Jan 2023 Q7, Oct 2025 Q9); the IB papers ask only the first four (TODO 5ah)
+    var KINDS=[['s','v'],['v','s'],['v','a'],['a','v'],['s','a'],['a','s']];
     var RULE={sv:'The velocity is the gradient of the displacement–time graph: constant where that line is straight, changing where it curves, and negative where it slopes down.',
       vs:'The gradient of the displacement–time graph is the velocity: it curves while the velocity changes and is straight while the velocity is constant. The area under the velocity–time graph is the change in displacement.',
       va:'The acceleration is the gradient of the velocity–time graph: constant where that line is straight and sloping, zero where it is flat, and negative where it slopes down.',
-      av:'The area under the acceleration–time graph is the change in velocity: the velocity rises steadily while a is positive, stays constant while a is zero and falls while a is negative.'};
+      av:'The area under the acceleration–time graph is the change in velocity: the velocity rises steadily while a is positive, stays constant while a is zero and falls while a is negative.',
+      sa:'Find the velocity first, as the gradient of the displacement–time graph; the acceleration is the gradient of the velocity–time graph. Where the displacement–time line is straight the acceleration is zero; where its gradient increases the acceleration is positive, and where its gradient decreases it is negative.',
+      as:'Find the velocity first: the area under the acceleration–time graph is the change in velocity. Then the velocity is the gradient of the displacement–time graph: its gradient increases while a is positive, stays constant (a straight line) while a is zero and decreases while a is negative.'};
     var WRONG={same:'Yours has the same shape as the graph you were given. ', flip:'Yours has every sign the wrong way round. ', other:'Yours is the car’s # graph. '};
     function simulate(sched){
       var T=0, V=0, D=0, h=0.02, k=0, target=0, out=[], prev=null, a, i, n=Math.round(TMAX/h);
@@ -791,7 +800,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     }
     function newQ(){
       var j, kd, tries=0;
-      do { j=Math.floor(Math.random()*JOURNEYS.length); kd=KINDS[Math.floor(Math.random()*KINDS.length)]; } while(Q && j===Q.j && ++tries<20);
+      do { j=Math.floor(Math.random()*JOURNEYS.length); kd=KINDS[Math.floor(Math.random()*(level==='ial'?6:4))]; } while(Q && j===Q.j && ++tries<20);
       var sim=simulate(JOURNEYS[j]), other='sva'.replace(kd[0],'').replace(kd[1],''), col=function(key,sign){ var ix=SPEC[key].idx; return sim.map(function(q){ return [q[0],sign*q[ix]]; }); };
       // the right sketch; the given graph's own shape; the car's third graph; and the right one with every sign changed
       var opts=[{kind:'right',ser:col(kd[1],1)},{kind:'same',ser:col(kd[0],1)},{kind:'other',ser:col(other,1)},{kind:'flip',ser:col(kd[1],-1)}], k, r, sw;
