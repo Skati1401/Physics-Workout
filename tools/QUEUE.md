@@ -63,7 +63,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 ## Home lane (personal account, cloud, PC can be off)
 
 - [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
-- [>] 15b **[Opus medium]** D5 Smart materials, rebuild (running, Home, 16 Dec 2026)
+- [x] 15b **[Opus medium]** D5 Smart materials, rebuild (done, Home, 16 Dec 2026)
 - [ ] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes
 - [ ] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes
 - [ ] 15e **[Opus medium]** B6 Transport and excretion, fixes
