@@ -17,6 +17,7 @@ The session then:
 2. Claims it straight away: changes `[ ]` to `[>]`, adds `(running, <lane>, <date>)`, commits and pushes. If the push clashes, it pulls and claims the next free job instead, so two sessions never take the same job.
 3. Reads that ID's entry in `TODO.md` and does it. Alex isn't watching, so it asks him nothing. It makes the reasonable call and lists its decisions at the top of its hand-off. It uses the model and effort in `MODEL`; if the session runs on a different model, it says so in its first line.
 4. When it's done, it ticks the item in `TODO.md` (and its row in `tools/todo.html`) and marks the job `[x]` here. If something needs Alex, it marks the job `[?]` and adds a "For Alex:" line under it here, saying exactly what to decide.
+5. **Its last message says what to open next.** It names the next free job in the same lane, with the model and effort in square brackets on its line, for example: "Next School job: 9n, Opus high. Open a new session on Opus, set effort to high, and type 'School: next job'." Alex reads this on his phone, so it goes first in that message, on one line. If the lane is empty, or every remaining job is waiting, it says so.
 
 **Ced's card jobs (lanes Home and Duet).** Alex checks only physics cards. For every other subject the session is the checker. It reads the files from the synced Claude folder on the school Drive and saves new files there, never overwriting. Each set goes through three steps:
 
@@ -26,99 +27,101 @@ The session then:
 
 Physics sets get the tightening pass, then go to Alex.
 
+Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins.
+
 Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## School lane (school account)
 
-- [ ] 2y Carbon dating questions (Y11 Unit 7)
-- [ ] 2l E4 Fission, stage 1 review only (ready for Alex's nuclear group)
-- [ ] 9n Electric Fields: browser check, IB wording
-- [ ] 9o Circular Motion questions
-- [ ] 9p Greenhouse Effect questions
-- [ ] 9s Rotation questions
-- [ ] 2m E5 Fusion and Stars, stage 1 review only
-- [ ] 2n A5 Relativity, stage 1 review only
-- [ ] 6l Motion Workout (IAL)
-- [ ] 6m Vectors and Projectiles Workout (IAL)
-- [ ] 6n Forces and Newton's Laws Workout (IAL)
-- [ ] 6o Momentum and Moments Workout (IAL)
-- [ ] 6p Work, Energy and Power Workout (IAL)
-- [ ] 6q Fluids Workout (IAL)
-- [ ] 6r Materials Workout (IAL)
-- [ ] 6s Plan the IAL Unit 2 and 4 workouts
-- [ ] 11i Student notes skill: IB SL/HL notes
-- [ ] 9af Frame the IB games (Sonnet)
-- [ ] 11f mcq-exam-to-slides years fix (Sonnet)
-- [ ] 9ad IB IA practice
-- [ ] 9aj Which Isotope? rebuild *after Alex agrees the round list*
-- [ ] 9ak Bridge game length *after Alex agrees the round list*
-- [ ] 5h IAL CP1 (nice to have)
-- [ ] 5j IAL CP3 (nice to have)
-- [ ] 5o IAL CP10 (nice to have)
-- [ ] 5p IAL CP11 (nice to have)
+- [ ] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7)
+- [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
+- [ ] 9n **[Opus high]** Electric Fields: browser check, IB wording
+- [ ] 9o **[Opus high]** Circular Motion questions
+- [ ] 9p **[Opus high]** Greenhouse Effect questions
+- [ ] 9s **[Opus high]** Rotation questions
+- [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
+- [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
+- [ ] 6l **[Opus high]** Motion Workout (IAL)
+- [ ] 6m **[Opus high]** Vectors and Projectiles Workout (IAL)
+- [ ] 6n **[Opus high]** Forces and Newton's Laws Workout (IAL)
+- [ ] 6o **[Opus high]** Momentum and Moments Workout (IAL)
+- [ ] 6p **[Opus high]** Work, Energy and Power Workout (IAL)
+- [ ] 6q **[Opus high]** Fluids Workout (IAL)
+- [ ] 6r **[Opus high]** Materials Workout (IAL)
+- [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts
+- [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
+- [ ] 9af **[Sonnet medium]** Frame the IB games
+- [ ] 11f **[Sonnet medium]** mcq-exam-to-slides years fix
+- [ ] 9ad **[Opus high]** IB IA practice
+- [ ] 9aj **[Opus high]** Which Isotope? rebuild *after Alex agrees the round list*
+- [ ] 9ak **[Opus medium]** Bridge game length *after Alex agrees the round list*
+- [ ] 5h **[Opus high]** IAL CP1 (nice to have)
+- [ ] 5j **[Opus high]** IAL CP3 (nice to have)
+- [ ] 5o **[Opus high]** IAL CP10 (nice to have)
+- [ ] 5p **[Opus high]** IAL CP11 (nice to have)
 
 ## Home lane (personal account, cloud, PC can be off)
 
-- [ ] 15ar Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
-- [ ] 15b D5 Smart materials, rebuild
-- [ ] 15c B2 Variety of organisms and Photosynthesis, fixes
-- [ ] 15d B5 Respiration and gas exchange, fixes
-- [ ] 15e B6 Transport and excretion, fixes
-- [ ] 15f B7 Co-ordination and response, fixes
-- [ ] 15g B8 Reproduction, fixes
-- [ ] 15h B9 Inheritance and evolution, fixes
-- [ ] 15i B10 Ecology, fixes
-- [ ] 15j B11 Biological resources, fixes
-- [ ] 15k C3 Formulae, equations and moles, fixes
-- [ ] 15l C4 Bonding, fixes
-- [ ] 15m C5 Air and reactivity series, fixes
-- [ ] 15n C6 Acids, salts and tests, fixes
-- [ ] 15s CS3, fixes then step 2
-- [ ] 15t CS4, fixes then step 2
-- [ ] 15u D6a Making processes 1, fixes
-- [ ] 15v C7 Energetics, rates and reversible reactions
-- [ ] 15w C8 Organic chemistry
-- [ ] 15x CS5
-- [ ] 15y CS6
-- [ ] 15z CS7
-- [ ] 15aa CS8
-- [ ] 15ab CS9
-- [ ] 15ac CS10
-- [ ] 15ad CS11
-- [ ] 15ae CS12
-- [ ] 15af CS13
-- [ ] 15ag CS14
-- [ ] 15ah D6b Making processes 2
-- [ ] 15ai D7 Commercial manufacturing
-- [ ] 15aj D8 Product analysis
-- [ ] 15ak D9 Structures
-- [ ] 15al D10 Mechanisms
-- [ ] 15am D11 Electronics
-- [ ] 15an D12 Designing and communicating
-- [ ] 15ao Maths card plan (the session decides the plan)
-- [ ] 15aq English Language: decide the spec *after Duet job R1*
-- [ ] 15ap Klara and the Sun card plan *after Duet job R1*
-- [ ] 18c Site review IGCSE/KS3 step 3 (Sonnet)
-- [ ] 18d Site review IGCSE/KS3 step 4
-- [ ] 18e Site review IGCSE/KS3 step 5
-- [ ] 18i Site review IB/IAL step 3
-- [ ] 18j Site review IB/IAL step 4
-- [ ] 18k Site review IB/IAL step 5
-- [ ] 12e Radioactivity whodunnit (Fable pictures first)
-- [ ] 12f Whodunnit IAL and IB layer
-- [ ] 12h Deep-space probe investigation
-- [ ] 12b Riverside Bank Job v3
+- [ ] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
+- [ ] 15b **[Opus medium]** D5 Smart materials, rebuild
+- [ ] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes
+- [ ] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes
+- [ ] 15e **[Opus medium]** B6 Transport and excretion, fixes
+- [ ] 15f **[Opus medium]** B7 Co-ordination and response, fixes
+- [ ] 15g **[Opus medium]** B8 Reproduction, fixes
+- [ ] 15h **[Opus medium]** B9 Inheritance and evolution, fixes
+- [ ] 15i **[Opus medium]** B10 Ecology, fixes
+- [ ] 15j **[Opus medium]** B11 Biological resources, fixes
+- [ ] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes
+- [ ] 15l **[Opus medium]** C4 Bonding, fixes
+- [ ] 15m **[Opus medium]** C5 Air and reactivity series, fixes
+- [ ] 15n **[Opus medium]** C6 Acids, salts and tests, fixes
+- [ ] 15s **[Opus medium]** CS3, fixes then step 2
+- [ ] 15t **[Opus medium]** CS4, fixes then step 2
+- [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
+- [ ] 15v **[Opus high]** C7 Energetics, rates and reversible reactions
+- [ ] 15w **[Opus high]** C8 Organic chemistry
+- [ ] 15x **[Opus high]** CS5
+- [ ] 15y **[Opus high]** CS6
+- [ ] 15z **[Opus high]** CS7
+- [ ] 15aa **[Opus high]** CS8
+- [ ] 15ab **[Opus high]** CS9
+- [ ] 15ac **[Opus high]** CS10
+- [ ] 15ad **[Opus high]** CS11
+- [ ] 15ae **[Opus high]** CS12
+- [ ] 15af **[Opus high]** CS13
+- [ ] 15ag **[Opus high]** CS14
+- [ ] 15ah **[Opus high]** D6b Making processes 2
+- [ ] 15ai **[Opus high]** D7 Commercial manufacturing
+- [ ] 15aj **[Opus high]** D8 Product analysis
+- [ ] 15ak **[Opus high]** D9 Structures
+- [ ] 15al **[Opus high]** D10 Mechanisms
+- [ ] 15am **[Opus high]** D11 Electronics
+- [ ] 15an **[Opus high]** D12 Designing and communicating
+- [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
+- [ ] 15aq **[Opus medium]** English Language: decide the spec *after Duet job R1*
+- [ ] 15ap **[Opus high]** Klara and the Sun card plan *after Duet job R1*
+- [ ] 18c **[Sonnet high]** Site review IGCSE/KS3 step 3
+- [ ] 18d **[Opus high]** Site review IGCSE/KS3 step 4
+- [ ] 18e **[Opus high]** Site review IGCSE/KS3 step 5
+- [ ] 18i **[Opus high]** Site review IB/IAL step 3
+- [ ] 18j **[Opus high]** Site review IB/IAL step 4
+- [ ] 18k **[Opus high]** Site review IB/IAL step 5
+- [ ] 12e **[Opus high, then Fable high]** Radioactivity whodunnit (Fable pictures first)
+- [ ] 12f **[Opus high, then Fable high]** Whodunnit IAL and IB layer
+- [ ] 12h **[Opus high, then Fable high]** Deep-space probe investigation
+- [ ] 12b **[Opus high]** Riverside Bank Job v3
 
 **Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
 
-- [ ] R-thermal Unit 5 Solids, Liquids and Gases (IG), then IAL Thermodynamics, then IB B.5
-- [ ] R-nuclear Unit 7 Lessons 1 to 5 (IG), then IAL Nuclear Decay
-- [ ] R-magnetism Unit 6 (IG)
-- [ ] R-oscillations 5.3 Oscillations (IAL)
-- [ ] R-quantum IB E.1 and E.2
-- [ ] R-site Act on the 18f and 18l findings for taught topics
-- [ ] R-cards Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
-- [ ] R-forces Unit 1 Forces (IG), last
+- [ ] R-thermal **[Opus high]** Unit 5 Solids, Liquids and Gases (IG), then IAL Thermodynamics, then IB B.5
+- [ ] R-nuclear **[Opus high]** Unit 7 Lessons 1 to 5 (IG), then IAL Nuclear Decay
+- [ ] R-magnetism **[Opus high]** Unit 6 (IG)
+- [ ] R-oscillations **[Opus high]** 5.3 Oscillations (IAL)
+- [ ] R-quantum **[Opus high]** IB E.1 and E.2
+- [ ] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics
+- [ ] R-cards **[Opus high]** Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
+- [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last
 
 ## Duet lane (Claude Duet, free credit)
 
@@ -128,9 +131,9 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## PC lane (personal account, home PC on)
 
-- [ ] 14f IAL index batch H1-C
-- [ ] 2x E2 Quantum housekeeping
-- [ ] Swap in any new index or Revision Card Index file a cloud job saved
+- [ ] 14f **[Opus high]** IAL index batch H1-C
+- [ ] 2x **[Opus medium]** E2 Quantum housekeeping
+- [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)
 
