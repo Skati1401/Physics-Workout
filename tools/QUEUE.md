@@ -43,6 +43,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
 - [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
 - [>] 9n **[Opus high]** Electric Fields: browser check, IB wording (running, PC, 16 Dec 2026)
+  - Note: the IB wording from the IB mark schemes is already on main (15 Dec 2026), so only the browser check is left; start from main, not the old branch `claude/project-thread-p38bu4`.
 - [ ] 9o **[Opus high]** Circular Motion questions
 - [ ] 9p **[Opus high]** Greenhouse Effect questions
 - [ ] 9s **[Opus high]** Rotation questions
