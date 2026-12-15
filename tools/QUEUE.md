@@ -62,7 +62,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## Home lane (personal account, cloud, PC can be off)
 
-- [ ] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
+- [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
 - [ ] 15b **[Opus medium]** D5 Smart materials, rebuild
 - [ ] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes
 - [ ] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes
