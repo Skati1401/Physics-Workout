@@ -64,7 +64,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 - [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
 - [x] 15b **[Opus medium]** D5 Smart materials, rebuild (done, Home, 16 Dec 2026)
-- [>] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes (running, Home, 16 Dec 2026)
+- [x] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes (done, Home, 16 Dec 2026)
 - [ ] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes
 - [ ] 15e **[Opus medium]** B6 Transport and excretion, fixes
 - [ ] 15f **[Opus medium]** B7 Co-ordination and response, fixes
@@ -133,6 +133,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
+- [ ] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B2 so far. Alex at hand for the first Chrome prompts
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)

@@ -234,7 +234,6 @@ To-dos from the IAL Spec Analysis project (claude.ai): the IAL Past Paper Index 
 
 IGCSE revision cards. Run in the Cedric project on the personal account (it has the link to Alex's PC, the card drafts and the `ced-revision-cards` skill). How each step works, the set tables with every set's stage, the check docs with the flags, and the finished sets are in the project's `To-Do List.md` and its check docs; never copy the cards, drafts or anything else about the student into this repo. When a set moves on, update its row in `To-Do List.md` and tick or edit its item here. Steps: **1 Build** (Opus high, with the ChatGPT check), **1b Corrections** (Alex's corrections, then Opus medium), **2 Rebuild** (ChatGPT restyles, proofread, Word file; Opus medium). Chinese and History are up to date (next History set when Alex knows the topic).
 
-- [ ] **15c** **B2** Variety of organisms + Photosynthesis (9 cards, Draft v2): Alex's corrections (flags 1–8) (added 11 Dec 2026)
 - [ ] **15d** **B5** Respiration and gas exchange (10 cards, Draft v2): Alex's corrections (added 11 Dec 2026)
 - [ ] **15e** **B6** Transport and excretion (11 cards, Draft v1, no ChatGPT check): Alex's corrections (flags 1–6) (added 11 Dec 2026)
 - [ ] **15f** **B7** Co-ordination and response (11 cards, Draft v2): Alex's corrections (added 11 Dec 2026)
@@ -273,6 +272,7 @@ IGCSE revision cards. Run in the Cedric project on the personal account (it has 
 - [ ] **15am** **D11** Electronics: first run (Run 25) (added 11 Dec 2026)
 - [ ] **15an** **D12** Designing and communicating: first run (Run 26) (added 11 Dec 2026)
 - [ ] **15ao** Maths (Edexcel 4MA1 Higher): plan the first cards from the school's Algebra 1–4 lessons (map them to spec points; a card plan for Alex to agree) (added 11 Dec 2026)
+- [ ] **15as** Ced cards step 2 Rebuild (ChatGPT restyles in Claude in Chrome, proofread, Word file) for every set whose fixes are done: **B2** so far (added 16 Dec 2026). Needs the home PC on and Alex at hand for the first Chrome permission prompts.
 - [ ] **15ap** English Literature (Edexcel 4ET1): plan the *Klara and the Sun* cards (Paper 1 Modern Prose) (added 11 Dec 2026)
 - [ ] **15aq** English Language: Alex to say which spec (4EA1 or 4EB1) (added 11 Dec 2026)
 
@@ -306,6 +306,7 @@ The Physics index has no open items (checked 11 Dec 2026: the school order form 
 
 
 ## Done
+- [x] **15c** **B2** Variety of organisms + Photosynthesis (9 cards, Draft v2): Alex's corrections (flags 1–8) (added 11 Dec 2026) **Done 16 Dec 2026** (Home lane, session as checker): flags 1–8 settled with no card changes (all eight keep the card as drafted; guard cells and stomata confirmed triple only, 2.43B in the checklist). Fixes done; restyles and Word file are now 15as.
 - [x] **15b** **D5** Smart, modern and alternative materials (4 cards): step 2 Rebuild once the school 2.1.5 PPT check is done (added 11 Dec 2026) **Done 16 Dec 2026** (Home lane): restyles already made 6 Dec, proofread (card 4 box colour repainted), Word file built, index Final.
 - [x] **15a** **P3** Electricity (12 cards): step 2 Rebuild from Draft v2 (corrections done 14 Nov) (added 11 Dec 2026) **Done 12 Dec 2026** (stage 2 + Word file; Final in the Cedric project). Ticked 16 Dec 2026.
 - [x] **15ar** Computer Science: Alex to check the later units' school slides are in `Teach PowerPoints` (download any missing as .pptx) and say which units have been taught beyond 2A (added 11 Dec 2026) **Closed 16 Dec 2026 (Alex): not needed:** all 39 CS lessons are in `Teach PowerPoints` (checked on the PC: 39 files), so the cards cover every unit.
