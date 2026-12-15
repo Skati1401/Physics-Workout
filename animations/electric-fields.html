@@ -228,8 +228,8 @@
     .qverdict{animation:qin .25s ease-out;}
     @keyframes qin{from{opacity:0;}to{opacity:1;}}
   }
-  .qsketch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
-  .qsketch button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;}
+  .qsketch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+  .qsketch button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px;}
   .qsketch svg{width:100%;max-width:150px;height:auto;}
 </style>
 <style id="choice-kit">
@@ -898,7 +898,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(S.part==='plates'){ ux=-1; uy=0; }
     if(S.dirs){ ux=-0.75; uy=0.75; }
     var lx=x+ux*19, ly=y+uy*17+4.5, name=run?'':'P', g='';
-    if(name && !free(lx-7,ly-12,14,15)){ lx=x-ux*19; ly=y-uy*17+4.5; if(!free(lx-7,ly-12,14,15)){ lx=x+uy*19; ly=y-ux*17+4.5; } }
+    if(name && !free(lx-7,ly-12,14,15)){ var cand=[[-ux,-uy],[uy,-ux],[-uy,ux],[0,-1],[0,1]], j;
+      for(j=0;j<cand.length;j++){ var cx=x+cand[j][0]*19, cy=y+cand[j][1]*17+4.5; if(free(cx-7,cy-12,14,15)){ lx=cx; ly=cy; break; } } }
     if(name){ take(lx-7,ly-12,14,15); g+=txt(lx,ly,name,{a:'middle',fs:13,c:'var(--ink)',w:700,halo:1}); }
     return '<g class="drag" data-drag="P" tabindex="0" role="button" aria-label="The test charge at P, '+(S.tq>0?'+1':'−1')+' nanocoulomb, '+posWords(p)+'. Arrow keys move it.">'+
       '<circle class="ring" cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+(R+5)+'" fill="none" stroke="var(--ink)" stroke-width="1.6"/>'+
@@ -907,10 +908,15 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // lettered points and lettered arrows, for the Questions
   function marksSvg(){ var g='';
     (S.marks||[]).forEach(function(m){ var x=X(m.x), y=Y(m.y), col=m.mark==='good'?'var(--good)':m.mark==='bad'?'var(--bad)':'var(--ink)';
-      take(x-9,y-9,18,18); take(x-8,y+8,16,16);
+      var rt=S.part==='plates', lx=rt?x+15:x, ly=rt?y+4.5:y+21;
+      take(x-9,y-9,18,18); take(lx-8,ly-13,16,16);
       g+='<g class="pick" data-pick="M:'+m.label+'" tabindex="0" role="button" aria-label="Point '+m.label+'"><circle class="pk" cx="'+f1(x)+'" cy="'+f1(y)+'" r="14"/>'+
-        '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="4.5" fill="var(--panel)" stroke="'+col+'" stroke-width="2"/></g>'+txt(x,y+21,m.label,{a:'middle',fs:13,c:col,w:700,halo:1}); });
+        '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="4.5" fill="var(--panel)" stroke="'+col+'" stroke-width="2"/></g>'+txt(lx,ly,m.label,{a:'middle',fs:13,c:col,w:700,halo:1}); });
     return g; }
+  function claimPicks(p){
+    (S.marks||[]).forEach(function(m){ var x=X(m.x), y=Y(m.y), rt=S.part==='plates'; take(x-9,y-9,18,18); take(rt?x+7:x-8,rt?y-8.5:y+8,16,16); });
+    var x=X(p.x), y=Y(p.y), L=LY.tall?46:58;
+    (S.dirs||[]).forEach(function(d){ var a=d.deg*Math.PI/180, cx=x+Math.cos(a)*(L+12), cy=y-Math.sin(a)*(L+12); take(cx-9,cy-9,18,18); }); }
   function dirsSvg(p){ var g='', x=X(p.x), y=Y(p.y), L=LY.tall?46:58;
     (S.dirs||[]).forEach(function(d){ var a=d.deg*Math.PI/180, ux=Math.cos(a), uy=-Math.sin(a), col=d.mark==='good'?'var(--good)':d.mark==='bad'?'var(--bad)':'var(--ink)';
       g+='<g class="pick" data-pick="D:'+d.label+'" tabindex="0" role="button" aria-label="Arrow '+d.label+'"><circle class="pk" cx="'+f1(x+ux*(L+12))+'" cy="'+f1(y+uy*(L+12))+'" r="15"/>'+
@@ -979,6 +985,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function drawPoints(){
     var g='', p=tp(), A=at(p), clip=' clip-path="url(#ef-clip)"', E=null, top='';
     S.charges.forEach(function(c){ var R=LY.tall?10:12; take(X(c.x)-R-3,Y(c.y)-R-3,2*R+6,2*R+6); });
+    claimPicks(p);                                                    // the Questions' lettered points and arrows, so no charge label lands on a letter
     S.charges.forEach(function(c,i){ top+=chargeSvg(c,i); });        // the charges are drawn last but claim their space first
     top+=marksSvg(); var bar=scaleBar();
     var test=testSvg(p,A);
@@ -1389,8 +1396,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     zero:function(){
       var sc=variant('zero', qShuf(['unlike4','like4','like1','unlike1','unlike4'])), f=Math.random()<0.5?1:-1, sg=Math.random()<0.5?1:-1, s=6, small=qOne([1,2]), big=4*small, ch, ans, others;
       // the smaller charge sits at x = +3f, the larger at x = −3f
-      if(sc==='unlike4'){ ch=[{x:-3*f,y:0,q:big*sg},{x:3*f,y:0,q:-small*sg}]; ans=9*f; others=[1*f,0,-9*f]; }
-      else if(sc==='like4'){ ch=[{x:-3*f,y:0,q:big*sg},{x:3*f,y:0,q:small*sg}]; ans=1*f; others=[9*f,0,-1*f]; }
+      if(sc==='unlike4'){ ch=[{x:-3*f,y:0,q:big*sg},{x:3*f,y:0,q:-small*sg}]; ans=9*f; others=[1*f,-1*f,-9*f]; }
+      else if(sc==='like4'){ ch=[{x:-3*f,y:0,q:big*sg},{x:3*f,y:0,q:small*sg}]; ans=1*f; others=[9*f,-1*f,-9*f]; }
       else if(sc==='like1'){ small=2; ch=[{x:-3,y:0,q:2*sg},{x:3,y:0,q:2*sg}]; ans=0; others=[1.5*f,-9*f,9*f]; }
       else { small=2; ch=[{x:-3,y:0,q:2*sg},{x:3,y:0,q:-2*sg}]; ans=null; others=[0,9*f,-9*f,1.5*f]; }
       var xs=qShuf((ans===null?[]:[ans]).concat(others).slice(0,4)), lab='ABCD', ri=ans===null?4:xs.indexOf(ans);
@@ -1434,10 +1441,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       qBody('The picture shows the field lines of two point charges, X and Y. What can you say about the charges?', qOpts(opts));
       qWire();
       Q.check=function(){ if(Q.pick==null){ qV(qVerdict(null,'Choose an answer first.')); return; }
-        var ok=Q.pick===ri; qMark(ok); qMarkOpts(ri); API.set({hide:{P:true, stats:true}});
+        var ok=Q.pick===ri; qMark(ok); qMarkOpts(ri); API.set({hide:{P:true, pane:true, stats:true}});
         qV(qVerdict(ok,(ok?'Right. ':'')+'Field lines point away from a positive charge and towards a negative one. '+
-          (sg[0]===sg[1]?'Lines from like charges never meet: they bend away from each other. ':'The lines go from the positive charge to the negative one. ')+
-          (sz[0]===sz[1]?'The same number of lines leave or reach each charge, so they are equal in size.':'More lines leave or reach the larger charge: the lines are closer together near it, so the field there is stronger.'))); };
+          (sg[0]===sg[1]?'Lines from like charges never meet: they bend away from each other. ':'')+
+          (sz[0]===sz[1]?'The same number of lines leave or reach each charge, so they are equal in size.':'More lines leave or reach the larger charge, and they are closer together near it.'))); };
       Q.solve=function(){ Q.pick=ri; Q.check(); };
     },
     // 4. Calculate E, F or V at a point
@@ -1493,7 +1500,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(v==='same'){ d=6; var ys=[1.8,0,-1.8].map(function(y){ return y*top; }), xs=qShuf([-4,0,4]);
         var mk=[{x:xs[0],y:ys[0],label:'A'},{x:xs[1],y:ys[1],label:'B'},{x:xs[2],y:ys[2],label:'C'}];
         deal({part:'plates', V:V, d:d, top:top, P:{x:0,y:0}, marks:mk, hide:{P:true, pane:true, stats:true, vectors:true}});
-        var opts=['The force is the same size at A, B and C','The force is greatest at A, nearest the positive plate','The force is greatest at C, nearest the negative plate','The force is greatest at B, halfway between the plates'], o=qShuf([0,1,2,3]), ri=o.indexOf(0);
+        var opts=['The same size at A, B and C','Greatest at A, nearest the positive plate','Greatest at C, nearest the negative plate','Greatest at B, halfway between the plates'], o=qShuf([0,1,2,3]), ri=o.indexOf(0);
         qBody('A small positive charge is placed at A, then at B, then at C. How does the electric force on it compare at the three points?', qOpts(o.map(function(i){ return opts[i]; })));
         qWire();
         Q.check=function(){ if(Q.pick==null){ qV(qVerdict(null,'Choose an answer first.')); return; } var ok=Q.pick===ri; qMark(ok); qMarkOpts(ri);
@@ -1580,14 +1587,14 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(sc==='plates') deal({part:'plates', V:600, d:6, top:1, P:{x:qOne([-3,0,3]),y:2}, hide:{pane:true, stats:true, vectors:true}});
       else deal({charges:[{x:-4,y:0,q:2},{x:4,y:0,q:-2}], P:sc==='axis'?{x:-1.5,y:0}:{x:qOne([-2,2]),y:qOne([2.5,3])}, hide:{pane:true, stats:true, vectors:true}});
       var straight=sc!=='curve';
-      var o=['Yes: the field line through P is straight, so the force always acts along it','No: the field line through P is curved, so the charge does not follow it','Yes: a charge released from rest always moves along a field line','No: a charge can never move along a field line'];
+      var o=['Yes: the field line through P is straight','No: the field line through P is curved','Yes: a charge always follows a field line','No: a charge never moves along a field line'];
       var ord=qShuf([0,1,2,3]); ri=ord.indexOf(straight?0:1);
       qBody('A small positive charge is released from rest at P. Does it move along the field line through P?', qOpts(ord.map(function(i){ return o[i]; })));
       qWire();
       Q.check=function(){ if(Q.pick==null){ qV(qVerdict(null,'Choose an answer first.')); return; } var ok=Q.pick===ri; qMark(ok); qMarkOpts(ri);
         qV(qVerdict(ok,(ok?'Right. ':'')+(S.ib?'A field line shows the direction of the force on a small positive test charge. '+
           (straight?'Released from rest where the line is straight, the charge moves along the field line, speeding up as it goes.':'Where the line is curved, the force keeps changing direction, but the charge’s velocity is not along the force, so the charge leaves the line.')
-          :'Field lines show the direction of the force on a small positive test charge, so a field line shows the direction of its acceleration. '+
+          :'A field line shows the direction of the force on a small positive test charge, so it shows the direction of the acceleration. '+
           (straight?'Where the line is straight, a charge (initially at rest) will follow the line.':'Where the line is curved, the acceleration keeps changing direction, but the velocity is not in the direction of the acceleration, so the charge leaves the line.'))+' Watch where it goes.'));
         API.release(); };
       Q.solve=function(){ Q.pick=ri; Q.check(); };
@@ -1616,22 +1623,22 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
         Q.check=function(){ var ix=keys(); if(ix.length<2 || Q.d.dir==null){ qV(qVerdict(null,'Draw some lines and choose the direction of the arrows first.')); return; }
           var p1=ix.length>=4, p2=evenGaps(ix,N), p3=Q.d.dir===(q>0?0:1), ok=p1&&p2&&p3; qMark(ok);
           API.set({overlay:null, lines:true});
-          qV(qVerdict(ok,(ok?'Right. ':'Not quite. ')+'The mark scheme gives a mark for each of these:'+(S.ib?tick(p1,'at least four radial lines, touching the charge')+tick(p2,'lines evenly spaced around the charge')+tick(p3,'arrows '+(q>0?'away from the centre':'in towards the centre')+' (away from a positive charge, towards a negative one)')
-            :tick(p1,'at least 4 radial straight lines')+tick(p2,'lines distributed equally')+tick(p3,'arrows pointing '+(q>0?'away from':'towards')+' the charge (outwards from a positive charge, towards the centre for a negative one)'))+'<br>The picture now shows the field lines.')); };
+          qV(qVerdict(ok,(ok?'Right. ':'Not quite. ')+'One mark for each mark-scheme point:'+(S.ib?tick(p1,'at least four radial lines, touching the charge')+tick(p2,'lines evenly spaced around the charge')+tick(p3,'arrows '+(q>0?'away from the centre':'in towards the centre'))
+            :tick(p1,'at least 4 radial straight lines')+tick(p2,'lines distributed equally')+tick(p3,'arrows pointing '+(q>0?'away from':'towards')+' the charge'))+'<br>The picture now shows the field lines.')); };
         Q.solve=function(){ Q.d.sel={0:1,4:1,8:1,12:1}; Q.d.dir=q>0?0:1; Q.check(); };
         return; }
       if(v==='rings'){ var q2=qOne([4,-4]), RR=[1.5,2,2.5,3,3.5,4,5,6,7,8,9];
         deal({charges:[{x:0,y:0,q:q2}], P:{x:0,y:8}, lines:false, equi:false, hide:{P:true, vectors:true, pane:true, stats:true}, overlay:function(h){ var g='';
           RR.forEach(function(r,i){ var on=!!Q.d.sel[i], cx=h.X(0), cy=h.Y(0), rr=r*h.s;
             g+='<g class="pick" data-pick="M:'+i+'" tabindex="0" role="button" aria-label="Circle of radius '+r+' centimetres'+(on?', drawn':'')+'"><circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(rr)+'" fill="none" stroke="transparent" stroke-width="9" pointer-events="stroke"/>'+
-              '<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(rr)+'" fill="none" stroke="'+(on?'var(--equi)':'var(--ink-faint)')+'" stroke-width="'+(on?2:0.9)+'" stroke-dasharray="'+(on?'6 4':'2 5')+'" opacity="'+(on?1:0.7)+'"/></g>'; });
+              '<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(rr)+'" fill="none" stroke="'+(on?'var(--equi)':'var(--ink-soft)')+'" stroke-width="'+(on?2:1)+'" stroke-dasharray="'+(on?'6 4':'2 5')+'" opacity="'+(on?1:0.6)+'"/></g>'; });
           return g; }});
         qBody('Draw three equipotentials around this point charge, at equal steps of potential.', '<p class="qsub">Click three of the faint circles to draw them.</p>');
         Q.check=function(){ var ix=keys(); if(ix.length!==3){ qV(qVerdict(null,'Choose exactly three circles.')); return; }
           var r=ix.map(function(i){ return RR[i]; }), p2=r[1]-r[0]<r[2]-r[1]-1e-9, ok=p2; qMark(ok);
           API.set({overlay:null, equi:true, lines:true});
-          qV(qVerdict(ok,(ok?'Right. ':'Not quite. ')+'The mark scheme gives a mark for each of these:'+(S.ib?tick(true,'three concentric circles')+tick(p2,'spacing between them increasing further from the charge'):tick(true,'three concentric circles around the charge')+tick(p2,'increasing spacing further from the charge'))+
-            '<br>The field strength is the potential gradient, and it gets weaker further out, so each equal step of potential takes a bigger distance. The picture now shows the equipotentials and the field lines, which they meet at right angles.')); };
+          qV(qVerdict(ok,(ok?'Right. ':'Not quite. ')+'One mark for each mark-scheme point:'+(S.ib?tick(true,'three concentric circles')+tick(p2,'spacing between them increasing further from the charge'):tick(true,'three concentric circles around the charge')+tick(p2,'increasing spacing further from the charge'))+
+            '<br>The field strength is the potential gradient. It gets weaker further out, so equal steps of potential are further apart. The picture now shows the equipotentials, at right angles to the field lines.')); };
         Q.solve=function(){ Q.d.sel={1:1,3:1,6:1}; Q.check(); };
         return; }
       // the plates
@@ -1649,7 +1656,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       Q.check=function(){ var ix=keys(); if(ix.length<2 || Q.d.dir==null || (S.ib && Q.d.edge==null)){ qV(qVerdict(null,'Draw some lines and make each choice first.')); return; }
         var p1=ix.length>=3, p2=evenGaps(ix,0), p3=Q.d.dir===(top>0?0:1), p4=!S.ib || Q.d.edge===1, ok=p1&&p2&&p3&&p4; qMark(ok);
         API.set({overlay:null, lines:true});
-        qV(qVerdict(ok,(ok?'Right. ':'Not quite. ')+'The mark scheme gives a mark for each of these:'+(S.ib?tick(p1,'at least three lines perpendicular to the plates, touching both plates')+tick(p2,'lines equally spaced (a uniform field)')+tick(p3,'arrows from the positive plate to the negative plate, none the other way')+tick(p4,'edge effect shown: the lines curve outwards at the ends of the plates')
+        qV(qVerdict(ok,(ok?'Right. ':'Not quite. ')+'One mark for each mark-scheme point:'+(S.ib?tick(p1,'at least three lines perpendicular to the plates, touching both plates')+tick(p2,'lines equally spaced (a uniform field)')+tick(p3,'arrows from + to −, none the other way')+tick(p4,'edge effect shown: lines curve out at the ends')
           :tick(p1,'at least three parallel lines touching the plates at top and bottom')+tick(p2,'lines equally spaced')+tick(p3,'arrows pointing from the positive plate to the negative plate'))+'<br>The picture now shows the field lines.')); };
       Q.solve=function(){ Q.d.sel={2:1,4:1,6:1,8:1,10:1}; Q.d.dir=top>0?0:1; Q.d.edge=1; Q.check(); };
       Q.click=function(d){ if(d.kind==='point') toggle(+d.label); };
