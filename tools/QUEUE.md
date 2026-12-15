@@ -72,7 +72,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
 - [x] 15b **[Opus medium]** D5 Smart materials, rebuild (done, Home, 16 Dec 2026)
 - [x] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes (done, Home, 16 Dec 2026)
-- [ ] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes
+- [>] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes (running, Home, 16 Dec 2026)
 - [ ] 15e **[Opus medium]** B6 Transport and excretion, fixes
 - [ ] 15f **[Opus medium]** B7 Co-ordination and response, fixes
 - [ ] 15g **[Opus medium]** B8 Reproduction, fixes
