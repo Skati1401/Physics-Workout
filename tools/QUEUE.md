@@ -33,7 +33,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## School lane (school account)
 
-- [>] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (running, School at home, 16 Dec 2026)
+- [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
 - [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
 - [ ] 9n **[Opus high]** Electric Fields: browser check, IB wording
 - [ ] 9o **[Opus high]** Circular Motion questions
