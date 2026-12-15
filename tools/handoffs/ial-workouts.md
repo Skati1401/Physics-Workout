@@ -49,7 +49,7 @@ Alex has taught Thermodynamics and Nuclear decay; Oscillations and Astrophysics 
 
 | ID | Workout | Points | Content | Frames | Practical links |
 |---|---|---|---|---|---|
-| 6l | Motion | 1–3 | Displacement–Time (gradient, tangent, average against instantaneous), Velocity–Time (gradient, area, non-uniform), Acceleration–Time, suvat | `motion-graphs.html`, `ramp-motion.html` | CP1 once built (5h) |
+| 6l | Motion | 1–3 | Displacement–Time (gradient, tangent, average against instantaneous), Velocity–Time (gradient, area, non-uniform), Acceleration–Time, suvat | `motion-graphs.html`, `ramp-motion.html` (**built 16 Dec 2026** as `motion-ial.html` with `motion-graphs.html` only: `ramp-motion.html` is IGCSE CP 1.5's animation) | CP1 once built (5h) |
 | 6m | Vectors and Projectiles | 4–7 | Scalars and Vectors, Resolving, Adding Vectors (drawing; right angles by calculation), Projectiles | `projectile-lab.html`, `shoot-the-monkey.html`, `inclined-plane.html` | — |
 | 6n | Forces and Newton's Laws | 8–10, 12 | Free-Body Diagrams (centre of gravity), ΣF = ma, Terminal Velocity, Weight and g, Newton's Third Law | `free-body-diagrams.html`, `newtons-laws.html`, `skydiver.html` | CP1 once built (5h) |
 | 6o | Momentum and Moments | 13–16 | Momentum (p = mv, conservation in one dimension), Moments (Fx, perpendicular distance), Centre of Gravity and Equilibrium | `momentum-collision.html`, `seesaw-moments.html` | — |
