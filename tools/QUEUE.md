@@ -1,0 +1,148 @@
+# Job queue (holiday run, Dec 2026 to Jan 2027)
+
+The order the open items in [`TODO.md`](../TODO.md) are run in, split into lanes. Each job is an item ID: the task itself, with its detail, is that ID's entry in `TODO.md`, and its model is its `MODEL` entry in [`tools/todo.html`](todo.html) ([live to-do page](https://skati1401.github.io/Physics-Workout/tools/todo.html)). This file holds only the order and who runs it.
+
+## How to call a job
+
+Alex says one line in a new session with this repo attached:
+
+- **"School: next job"** on the school account
+- **"Home: next job"** on the personal account (cloud session)
+- **"Duet: next job"** in Claude Duet
+- **"PC: next job"** on the personal account with the home PC linked
+
+The session then:
+
+1. Pulls `main` and reads this file. It takes the first `[ ]` job in its lane that isn't waiting on anything (a job marked *after X* waits until X is `[x]`).
+2. Claims it straight away: changes `[ ]` to `[>]`, adds `(running, <lane>, <date>)`, commits and pushes. If the push clashes, it pulls and claims the next free job instead, so two sessions never take the same job.
+3. Reads that ID's entry in `TODO.md` and does it. Alex isn't watching, so it asks him nothing. It makes the reasonable call and lists its decisions at the top of its hand-off. It uses the model and effort in `MODEL`; if the session runs on a different model, it says so in its first line.
+4. When it's done, it ticks the item in `TODO.md` (and its row in `tools/todo.html`) and marks the job `[x]` here. If something needs Alex, it marks the job `[?]` and adds a "For Alex:" line under it here, saying exactly what to decide.
+
+**Ced's card jobs (lanes Home and Duet).** Alex checks only physics cards. For every other subject the session is the checker. It reads the files from the synced Claude folder on the school Drive and saves new files there, never overwriting. Each set goes through three steps:
+
+1. A Sonnet tightening pass. It cuts repetition (within a card, across the set, and against earlier sets in the subject), words not needed for grade 8, and anything over the word limit. It adds nothing.
+2. A fresh Opus check of every fact against the spec, the school slides and the mark schemes.
+3. The print file.
+
+Physics sets get the tightening pass, then go to Alex.
+
+Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
+
+## School lane (school account)
+
+- [ ] 2y Carbon dating questions (Y11 Unit 7)
+- [ ] 2l E4 Fission, stage 1 review only (ready for Alex's nuclear group)
+- [ ] 9n Electric Fields: browser check, IB wording
+- [ ] 9o Circular Motion questions
+- [ ] 9p Greenhouse Effect questions
+- [ ] 9s Rotation questions
+- [ ] 2m E5 Fusion and Stars, stage 1 review only
+- [ ] 2n A5 Relativity, stage 1 review only
+- [ ] 6l Motion Workout (IAL)
+- [ ] 6m Vectors and Projectiles Workout (IAL)
+- [ ] 6n Forces and Newton's Laws Workout (IAL)
+- [ ] 6o Momentum and Moments Workout (IAL)
+- [ ] 6p Work, Energy and Power Workout (IAL)
+- [ ] 6q Fluids Workout (IAL)
+- [ ] 6r Materials Workout (IAL)
+- [ ] 6s Plan the IAL Unit 2 and 4 workouts
+- [ ] 11i Student notes skill: IB SL/HL notes
+- [ ] 9af Frame the IB games (Sonnet)
+- [ ] 11f mcq-exam-to-slides years fix (Sonnet)
+- [ ] 9ad IB IA practice
+- [ ] 9aj Which Isotope? rebuild *after Alex agrees the round list*
+- [ ] 9ak Bridge game length *after Alex agrees the round list*
+- [ ] 5h IAL CP1 (nice to have)
+- [ ] 5j IAL CP3 (nice to have)
+- [ ] 5o IAL CP10 (nice to have)
+- [ ] 5p IAL CP11 (nice to have)
+
+## Home lane (personal account, cloud, PC can be off)
+
+- [ ] 15ar Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
+- [ ] 15b D5 Smart materials, rebuild
+- [ ] 15c B2 Variety of organisms and Photosynthesis, fixes
+- [ ] 15d B5 Respiration and gas exchange, fixes
+- [ ] 15e B6 Transport and excretion, fixes
+- [ ] 15f B7 Co-ordination and response, fixes
+- [ ] 15g B8 Reproduction, fixes
+- [ ] 15h B9 Inheritance and evolution, fixes
+- [ ] 15i B10 Ecology, fixes
+- [ ] 15j B11 Biological resources, fixes
+- [ ] 15k C3 Formulae, equations and moles, fixes
+- [ ] 15l C4 Bonding, fixes
+- [ ] 15m C5 Air and reactivity series, fixes
+- [ ] 15n C6 Acids, salts and tests, fixes
+- [ ] 15s CS3, fixes then step 2
+- [ ] 15t CS4, fixes then step 2
+- [ ] 15u D6a Making processes 1, fixes
+- [ ] 15v C7 Energetics, rates and reversible reactions
+- [ ] 15w C8 Organic chemistry
+- [ ] 15x CS5
+- [ ] 15y CS6
+- [ ] 15z CS7
+- [ ] 15aa CS8
+- [ ] 15ab CS9
+- [ ] 15ac CS10
+- [ ] 15ad CS11
+- [ ] 15ae CS12
+- [ ] 15af CS13
+- [ ] 15ag CS14
+- [ ] 15ah D6b Making processes 2
+- [ ] 15ai D7 Commercial manufacturing
+- [ ] 15aj D8 Product analysis
+- [ ] 15ak D9 Structures
+- [ ] 15al D10 Mechanisms
+- [ ] 15am D11 Electronics
+- [ ] 15an D12 Designing and communicating
+- [ ] 15ao Maths card plan (the session decides the plan)
+- [ ] 15aq English Language: decide the spec *after Duet job R1*
+- [ ] 15ap Klara and the Sun card plan *after Duet job R1*
+- [ ] 18c Site review IGCSE/KS3 step 3 (Sonnet)
+- [ ] 18d Site review IGCSE/KS3 step 4
+- [ ] 18e Site review IGCSE/KS3 step 5
+- [ ] 18i Site review IB/IAL step 3
+- [ ] 18j Site review IB/IAL step 4
+- [ ] 18k Site review IB/IAL step 5
+- [ ] 12e Radioactivity whodunnit (Fable pictures first)
+- [ ] 12f Whodunnit IAL and IB layer
+- [ ] 12h Deep-space probe investigation
+- [ ] 12b Riverside Bank Job v3
+
+**Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
+
+- [ ] R-thermal Unit 5 Solids, Liquids and Gases (IG), then IAL Thermodynamics, then IB B.5
+- [ ] R-nuclear Unit 7 Lessons 1 to 5 (IG), then IAL Nuclear Decay
+- [ ] R-magnetism Unit 6 (IG)
+- [ ] R-oscillations 5.3 Oscillations (IAL)
+- [ ] R-quantum IB E.1 and E.2
+- [ ] R-site Act on the 18f and 18l findings for taught topics
+- [ ] R-cards Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
+- [ ] R-forces Unit 1 Forces (IG), last
+
+## Duet lane (Claude Duet, free credit)
+
+- [ ] R1 Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
+- [ ] R2 Independent fact check of each finished non-physics card set (repeat this job until none are left): take the oldest finished set with no check report, check every fact against the spec and mark schemes, and save "<set> - Duet check.md" beside it.
+- [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
+
+## PC lane (personal account, home PC on)
+
+- [ ] 14f IAL index batch H1-C
+- [ ] 2x E2 Quantum housekeeping
+- [ ] Swap in any new index or Revision Card Index file a cloud job saved
+
+## Alex lane (one deck at a time, IG then IAL then IB within a topic)
+
+Finish each deck's stage 2, notes and close-off before opening the next.
+
+1. Nuclear: 2u Unit 7 L6 to 8, then 2k E3 sections 4 to 8 and notes, then 2l E4
+2. Close-offs: 2w 8L, 2f C1 SHM
+3. Astrophysics: 2v Unit 8, then 2q 5.4b, then 2m E5
+4. Energy: Unit 4 Lessons 10 to 12
+5. Waves: 2s Unit 3, then 2g C2, 2h C3, 2i C4, 2j C5
+6. Fields: 2p 5.4a
+7. Electricity: 2r Unit 2
+8. Relativity: 2n A5
+
+Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 9aj and 9ak round lists, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
