@@ -133,7 +133,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## Duet lane (Claude Duet, free credit)
 
-- [>] R1 (running, Duet, 15 Dec 2026) Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
+- [?] R1 (Duet, 15 Dec 2026) Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
+  - For Alex: run "Get Ced English specs and papers.bat" (now in Ced's card folder on Drive; read me beside it) on the home PC: it downloads the 4EA1, 4ET1 and 4EB1 specs and 59 public papers and mark schemes (Nov 2025, June 2025, Nov 2024, plus June 2024 R papers) into an English folder. Confirm Ced takes 4EA1: the school's 2026 exam timetable enters 4EA1 and 4ET1 (R papers), no 4EB1. Not found: June 2026 papers (centre login only). Maths 4MA1 spec and papers were already there.
 - [ ] R2 Independent fact check of each finished non-physics card set (repeat this job until none are left): take the oldest finished set with no check report, check every fact against the spec and mark schemes, and save "<set> - Duet check.md" beside it.
 - [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
 
