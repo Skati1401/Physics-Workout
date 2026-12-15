@@ -48,7 +48,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 9s **[Opus high]** Rotation questions
 - [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
 - [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
-- [ ] 6l **[Opus high]** Motion Workout (IAL)
+- [>] 6l **[Opus high]** Motion Workout (IAL) (running, PC, 16 Dec 2026)
 - [ ] 6m **[Opus high]** Vectors and Projectiles Workout (IAL)
 - [ ] 6n **[Opus high]** Forces and Newton's Laws Workout (IAL)
 - [ ] 6o **[Opus high]** Momentum and Moments Workout (IAL)
