@@ -131,7 +131,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## PC lane (personal account, home PC on)
 
-- [>] 14f **[Opus high]** IAL index batch H1-C (running, PC, 15 Dec 2026)
+- [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 
