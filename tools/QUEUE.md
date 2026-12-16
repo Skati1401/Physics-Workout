@@ -58,7 +58,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 6p **[Opus high]** Work, Energy and Power Workout (IAL)
 - [ ] 6q **[Opus high]** Fluids Workout (IAL)
 - [ ] 6r **[Opus high]** Materials Workout (IAL)
-- [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts
 - [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
 - [ ] 9af **[Sonnet medium]** Frame the IB games
 - [ ] 11f **[Sonnet medium]** mcq-exam-to-slides years fix
@@ -69,6 +68,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 5j **[Opus high]** IAL CP3 (nice to have)
 - [ ] 5o **[Opus high]** IAL CP10 (nice to have)
 - [ ] 5p **[Opus high]** IAL CP11 (nice to have)
+- [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
 
 ## Home lane (personal account, cloud, PC can be off)
 
