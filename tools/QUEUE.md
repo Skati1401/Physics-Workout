@@ -172,8 +172,8 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: save the four round 2 update cards in the 20j chat (torrent-intake, movie-intake, series-intake, jellyfin-match-check); they include the Low fixes, so skip the three earlier cards.
 - [ ] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (PC on; see `TODO.md` 20m)
 - [ ] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
-- [?] 20k **[Fable high]** Group K: Cross-group review and held fixes *after 20a to 20j and 20m* (maps and fix list written 17 Dec 2026, PC; started before 20m, so the jellyfin-match-check reference waits for it)
-  - For Alex: in the 20k chat, approve the held-fix list and answer questions 1 to 10 (recommendation is (a) in each): 1 superseded files go to `_to_delete` with no prompt; 2 keep the two newest backups; 3 a small `skill-updates` skill; 4 usage names without a version; 5 one marking skill with two reference files; 6 revision-test-and-menu-pack owns the mock revision packs; 7 the games skill waits for 21l; 8 Word fonts stay as they are; 9 the media skills keep one short copy of their PC rules; 10 the MCQ Practice app is decided with the games skill. Detail: Group K in `Findings.md` and `House-style map.md` in the Skills-audit folder.
+- [>] 20k **[Fable high]** Group K: Cross-group review and held fixes *after 20a to 20j and 20m* (running, PC, 17 Dec 2026: Alex approved everything; round 1 offered, round 2, the structure changes, still to do; the jellyfin-match-check reference waits for 20m)
+  - For Alex: in the 20k chat, (1) save the 22 round 1 update cards and the new `skill-updates` skill; (2) say whether the school account's private Pack Builder copy is still needed now that the page is in the repo (recommended: retire it).
 
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)
 
