@@ -167,7 +167,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20e **[Opus high]** Group D: Group tasks and games (done 16 Dec 2026)
 - [x] 20f **[Opus high]** Group E: Question indexes and usage (done, 16 Dec 2026)
   - For Alex: both rounds of cards are saved; save the one last card (question-usage-recording, E17) in the 20f chat. The project-doc follow-up is job 20l.
-- [ ] 20g **[Opus high]** Group F: Tests and mock exams
+- [>] 20g **[Opus high]** Group F: Tests and mock exams (running, Skills Audit project chat on the personal account, 16 Dec 2026)
 - [ ] 20h **[Opus high]** Group G: Marking, IA and reports
 - [ ] 20i **[Opus high]** Group I: Cedric's revision cards
 - [ ] 20j **[Opus high]** Group J: Media (Jellyfin) (needs folder access to D:\Torrents, D:\Movies and E:\)
