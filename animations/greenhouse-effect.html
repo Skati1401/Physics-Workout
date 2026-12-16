@@ -205,6 +205,36 @@
   .lab output{display:inline;margin-left:6px;}
   .eq .eqh{font-weight:600;color:var(--topic);}
   .frac{align-items:stretch;text-align:center;}   /* the bar is as wide as the longer of the two lines */
+  /* Questions (Explore | Questions, ?show=predict; 16 Dec 2026, TODO 9p, the Opus half): copied from carbon-dating.html */
+  .q-off{display:none!important;}
+  .qpanel{display:flex;flex-direction:column;gap:10px;padding:10px 12px;border-radius:8px;background:var(--bg);}
+  .qpanel[hidden]{display:none;}
+  .qtext{margin:0;font-size:15px;line-height:1.5;color:var(--ink);}
+  .qtext b{color:var(--topic);}
+  .qopts{display:flex;flex-direction:column;gap:6px;}
+  .qopts[hidden]{display:none;}
+  .qopts button{text-align:left;font:14px var(--font-body);line-height:1.35;padding:9px 12px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qopts button[aria-pressed="true"]{border:2px solid var(--topic);padding:8px 11px;}
+  .qopts button.ok{background:var(--good-soft);border-color:var(--good);}
+  .qopts button.no{background:var(--bad-soft);border-color:var(--bad);}
+  .qopts button:disabled{cursor:default;color:var(--ink);}
+  .qin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:13px var(--font-mono);color:var(--ink-soft);}
+  .qin[hidden]{display:none;}
+  .qin input{width:110px;min-height:40px;padding:4px 8px;border:1px solid var(--panel-border);border-radius:6px;background:var(--panel);color:var(--ink);font:600 15px var(--font-mono);}
+  .qchain{display:flex;flex-direction:column;gap:8px;}
+  .qchain[hidden]{display:none;}
+  .qchain ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;min-height:44px;border:1px dashed var(--panel-border);border-radius:8px;padding:8px 8px 8px 30px;}
+  .qchain ol:empty::before{content:'Your chain starts here';font:13px var(--font-mono);color:var(--ink-faint);margin-left:-22px;}
+  .qchain .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .qchain button{text-align:left;font:13.5px var(--font-body);line-height:1.35;padding:7px 10px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qchain ol button{width:100%;}
+  .qchain button.ok{background:var(--good-soft);border-color:var(--good);}
+  .qchain button.no{background:var(--bad-soft);border-color:var(--bad);}
+  .qchain button:disabled{cursor:default;color:var(--ink);}
+  .qv{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink);}
+  .qv:empty{display:none;}
+  .qv .ok{color:var(--good);font-weight:600;} .qv .no{color:var(--bad);font-weight:600;}
+  .qv .eq{display:block;margin-top:6px;}
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -457,6 +487,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <button class="btn" id="gh-bal" type="button" title="Jump to the temperature at which the power absorbed equals the power radiated">Skip to balance</button>
           <button class="btn" id="gh-reset" type="button">&#8634; Reset</button>
           <button class="btn" id="gh-slow" type="button" aria-pressed="false">Slow motion</button>
+          <button class="btn" id="gh-new" type="button" hidden>New question</button>
           <button class="btn to-q" type="button" data-mode="gh-mode" hidden>Try the questions &rarr;</button>
         </div>
         <div class="sliders" id="gh-sliders">
@@ -481,7 +512,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </div>
     <div class="side">
-      <div class="toprow"><div class="seg tabs mode" id="gh-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div></div>
+      <div class="toprow"><div class="seg tabs mode" id="gh-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div></div>
       <div class="cgrid" id="gh-grid">
         <span class="rowlab" id="gh-viewlab">Picture</span>
         <div class="seg" id="gh-view" role="group" aria-label="Picture"><button type="button" data-v="planet" aria-pressed="true">From space</button><button type="button" data-v="air" aria-pressed="false">Atmosphere</button></div>
@@ -491,6 +522,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div class="btn-group" id="gh-try" role="group" aria-labelledby="gh-trylab"><button class="btn" type="button" data-p="earth">Earth today</button><button class="btn" type="button" data-p="none">No greenhouse gases</button><button class="btn" type="button" data-p="more">More greenhouse gases</button><button class="btn" type="button" data-p="ice">More ice and cloud</button><button class="btn" type="button" data-p="mars">Mars</button></div>
       </div>
       <p class="note" id="gh-note" aria-live="polite"></p>
+      <div class="qpanel" id="gh-q" hidden>
+        <p class="qtext" id="gh-qtext"></p>
+        <div class="qopts" id="gh-qopts" role="group" aria-label="Answers"></div>
+        <div class="qchain" id="gh-qchain" hidden><ol id="gh-qorder" aria-label="Your chain, in order"></ol><div class="chips" id="gh-qchips" role="group" aria-label="Steps to choose from"></div><div class="btn-group"><button class="btn" id="gh-qundo" type="button">Undo</button><button class="btn btn-primary" id="gh-qcheckc" type="button">Check</button></div></div>
+        <div class="qin" id="gh-qin" hidden><label for="gh-qval" id="gh-qlab">Your answer</label><input id="gh-qval" type="text" inputmode="decimal" autocomplete="off"><span id="gh-qunit"></span><button class="btn" id="gh-qcheck" type="button">Check</button></div>
+        <p class="qv" id="gh-qv" aria-live="polite"></p>
+      </div>
       <div class="stats four" id="gh-stats">
         <div class="stat"><small>Mean intensity in, S/4</small><strong id="gh-s1">&ndash;</strong></div>
         <div class="stat"><small>Absorbed</small><strong id="gh-s2">&ndash;</strong></div>
@@ -835,7 +873,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var cIn=26, cRe=74, cSu=142, cUp=210, cDn=262, yT=48, yR=112, yb0=150, yb1=182, ys=292, vmax=Math.max(f['in'],f.surf,1);
     function w(v){ return S.hide.widths ? 8 : Math.max(1.6,v/vmax*24); }
     function v(x,y,k,o){ return txt(X(x),Y(y),val(f,k),{a:(o&&o.a)||'middle',fs:12.5,w:600,c:'var(--ink)'}); }
-    function lab(k){ return NAME[k]+(hid(k)?'':', '+r0(f[k])+' watts per square metre'); }
+    function lab(k){ return S.hide.names ? 'An arrow in the diagram' : NAME[k]+(hid(k)?'':', '+r0(f[k])+' watts per square metre'); }
     g+=txt(X(50),Y(18),'Sunlight',{a:'middle',fs:11.5,c:'var(--ink)'})+txt(X(202),Y(18),'Infrared',{a:'middle',fs:11.5,c:'var(--ink)'})+txt(X(366),Y(18),'all in W m⁻²',{a:'end',fs:11.5});
     g+=rect(X(6),Y(yb0),360,yb1-yb0,'var(--band)',' rx="6" stroke="var(--band-edge)" stroke-width="1"');
     g+=rect(X(6),Y(ys),360,8,'var(--land-f)',' rx="2"')+ln(X(6),Y(ys),X(366),Y(ys),'var(--ink)',1.6);
@@ -886,7 +924,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function cuPlanet(){ return thermoAt(); }
   function diaPlanet(f){ var g='', X=function(x){ return G.ox+x; }, Y=function(y){ return G.oy+y; };
     var base=270+G.dh, H=190+G.dh*0.8, vmax=Math.max(f['in'],f.out,1), yTop=base-H*f['in']/vmax, yAbs=base-H*f.abs/vmax, yOut=base-H*f.out/vmax, c='var(--ink)', yc;
-    function lab(k){ return NAME[k]+(hid(k)?'':', '+r0(f[k])+' watts per square metre'); }
+    function lab(k){ return S.hide.names ? 'An arrow in the diagram' : NAME[k]+(hid(k)?'':', '+r0(f[k])+' watts per square metre'); }
     g+=txt(X(8),Y(18),'Averaged over the whole surface, in W m⁻²',{fs:11.5,c:c});
     g+=ln(X(84),Y(base),X(334),Y(base),'var(--ink)',1.6);
     g+=ln(X(96),Y(yAbs),X(322),Y(yAbs),'var(--ink-faint)',1.2,' stroke-dasharray="5 4"');
@@ -991,7 +1029,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
 
   var viewSeg=segGroup($('#gh-view'), setView), TP=null;
   function setGas(v){ if(!GAS[v]) return; S.gas=v; S.sel='mol'; changed(true); }
-  playBtn.addEventListener('click', function(){ if(playing) pause(); else play(); });
+  playBtn.addEventListener('click', function(){ if(QHOOK && QHOOK()) return; if(playing) pause(); else play(); });   // QHOOK: the questions' Go
   balBtn.addEventListener('click', toBalance);
   resetBtn.addEventListener('click', reset);
   slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!slowOn())); });
@@ -1028,6 +1066,299 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     geom:function(){ return {VW:G.VW, VH:G.VH, tall:tall, view:S.view, scene:{x0:G.x0,x1:G.x1,y0:G.y0,y1:G.y1}, dia:{ox:G.ox, oy:G.oy, cols:G.air?{'in':26,refl:74,surf:142,trans:142,up:210,down:262}:{'in':126,out:292}}}; },
     overlay:gOv, onPick:null, onEvent:null
   };
+
+  // ---------- Questions (Explore | Questions, ?show=predict; 16 Dec 2026, TODO 9p, the Opus half) ----------
+  // Driven only through window.GH. Kinds from the IB Physics Question Index (B.2, and 8.2 in the old guide), with the feedback in
+  // the mark schemes' words (papers from 2022 on are reserved: their wording only, never their scenario or numbers):
+  //   pick   click the arrow for a named transfer on the energy balance diagram (P1 MCQs on the intensities in an energy balance:
+  //          M14 TZ1 Q36, N21 Q25, M21 TZ1 SL Q30);
+  //   s4     why the mean intensity is S/4 (P2 M11 TZ1 B4(a), M13 TZ1 B3(e)(i), M12 TZ2 B2(d), M21 TZ1 4(a)(i));
+  //   teq    the temperature at balance from (1 − albedo)S/4 = eσT⁴ (M12 TZ2 B2(e), M16 Q9(b)(c), M14 TZ1 6(e), M21 TZ1 4(b) the
+  //          Moon, N21 6(a) Titan), or the surface temperature from the surface's arrow, σT⁴ (M11 TZ1 B4(b)(iii); M24 TZ1 7(b), reserved);
+  //   albedo the albedo from the incident and reflected intensities, or the intensity radiated at balance from the albedo
+  //          (P1 N10 Q38, M18 TZ1 Q25, M21 TZ1 SL Q30, M14 TZ1 Q36; the definition from M09 TZ1 B2(b), M09 TZ2 B4(d)(ii));
+  //   missing a missing intensity on the surface and atmosphere diagram (N21 P1 Q25; P2 M09 TZ1 B2(c)-(e), M11 TZ1 B4(b),
+  //          M19 TZ2 7(c)(i); M24 TZ1 7(b) and M25 TZ1 8(b)(iii), reserved: kind only);
+  //   emis   the emissivity of the planet seen from space (the definition from M09 TZ1 B2(b); M11 TZ1 B4(b)(i));
+  //   predict more or less greenhouse gas, or ice melting: warmer or cooler, and why it settles at a new balance (M10 TZ2 B3(c),
+  //          N11 B1(b)(iv), M15 TZ2 6(b)(iii), N13 8(a)(ii); ice: P1 M09 TZ2 Q37, N14 Q36);
+  //   chain  the greenhouse effect, the enhanced greenhouse effect, and how the molecules absorb infrared (resonance, or energy
+  //          levels), built from the mark schemes' steps (M12 TZ2 B2(f), M16 Q9(d), M13 TZ2 B2(d), M19 TZ2 7(b), N11 B1(a);
+  //          M10 TZ2 B3(c), N11 B1(b)(iv), M14 TZ1 6(g), M15 TZ1 6(d)(i); M09 TZ2 B4(a), M11 TZ1 B4(c), M15 TZ1 6(d)(ii)).
+  //          "Traps the heat" is a distractor: the schemes give it no marks (M16 Q9(d), M13 TZ2 B2(d)).
+  var QM=false, Q=null, ROUNDS=[], qi=0, QHOOK=null;
+  var modeSeg=segGroup($('#gh-mode'), function(v){ setMode(v); });
+  var newBtn=$('#gh-new'), qBox=$('#gh-q'), qText=$('#gh-qtext'), qOpts=$('#gh-qopts'), qIn=$('#gh-qin'), qVal=$('#gh-qval'), qV=$('#gh-qv');
+  var qChain=$('#gh-qchain'), qOrder=$('#gh-qorder'), qChips=$('#gh-qchips');
+  var QOFF='#gh-note,#gh-stats,#gh-working,#gh-sliders,#gh-hint,#gh-grid,#gh-try-wrap,#gh-bal,#gh-reset';
+  var KINDS=['pick','s4','teq','albedo','missing','emis','predict','chain'];
+  function pickOf(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+  function qoff(on, sel){ Array.prototype.forEach.call(document.querySelectorAll(sel||QOFF), function(e){ e.classList.toggle('q-off', on); }); }
+  function ok(t){ return '<span class="ok">✓ Correct.</span> '+(t||''); }
+  function no(t){ return '<span class="no">✗ Not quite.</span> '+(t||''); }
+  function wk(lines){ return '<span class="eq">'+lines.join('<br>')+'</span>'; }
+  function d2(x){ return x.toFixed(2); }
+  function setMode(v){
+    QM=(v==='predict'); GH.pause();
+    qoff(QM); newBtn.hidden=!QM; qBox.hidden=!QM;
+    if(QM){ ROUNDS=['pick'].concat(shuffle(KINDS.slice(1))); qi=0; deal(); }
+    else { Q=null; QHOOK=null; GH.onPick=null; GH.onEvent=null; GH.set({hide:{}, lock:false, sel:null}); GH.reset(); }
+  }
+  // the energy balance diagram rounds to the nearest W m⁻², so an answer is worked out from the numbers shown
+  function shown(f,k){ return Math.round(f[k]); }
+  function deal(){
+    var kind=ROUNDS[qi%ROUNDS.length], f, s, a, e, ab, c;
+    GH.pause(); GH.onPick=function(k){ if(!Q || Q.marked) return false; if(Q.kind==='pick') qPick(k); return true; };   // after marking, the arrows say what they are again
+    GH.onEvent=qEvent; QHOOK=qGo;
+    Q={kind:kind, marked:false, choice:null, opts:null, tries:0, typed:false, chain:null};
+    qoff(true, '#gh-note,#gh-stats,#gh-working');
+    if(kind==='pick'){
+      a=pickOf([['down','the infrared that the greenhouse gases re-radiate back towards the surface'],['surf','the infrared radiation emitted by the surface'],
+        ['atm','the infrared from the surface that the greenhouse gases absorb'],['abs','the sunlight absorbed by the surface'],
+        ['refl','the part of the incoming radiation that the albedo describes'],['trans','the infrared that passes through the atmosphere without being absorbed'],
+        ['up','the infrared that the greenhouse gases radiate out to space']]);
+      Q.ans=a[0]; Q.what=a[1];
+      GH.set({view:'air', S:1360, albedo:0.30, absorb:pickOf([0.72,0.78,0.84]), T:'eq', lock:true, sel:null, hide:{names:true}});
+      Q.text='Click the arrow on the energy balance diagram that shows <b>'+a[1]+'</b>.';
+      Q.explain=pickExplain(a[0]);
+    } else if(kind==='s4'){
+      GH.set({view:'planet', S:1360, albedo:0.30, absorb:0.78, T:'eq', lock:true, sel:null, hide:{}});
+      Q.text='The solar constant S is the intensity of the Sun’s radiation arriving at the Earth: 1360 W m⁻². The mean intensity over the whole surface of the Earth is only S/4 = 340 W m⁻². Why is it S/4?';
+      Q.opts=[{t:'The Earth catches the radiation on a disc of area πR², but it is spread over the whole surface, 4πR², which is four times as large', ok:true},
+        {t:'Half of the Earth is in darkness at any time', why:'That gives a factor of 2, not 4: the sunlit half has area 2πR², and the rays do not hit most of it face on.'},
+        {t:'The atmosphere reflects three quarters of the radiation', why:'Reflection is a separate factor, the albedo: (1 − albedo) × S/4 is absorbed. The 4 comes from the areas.'},
+        {t:'The intensity falls with the square of the distance from the Sun', why:'The inverse square law gives S at the Earth’s distance. The 4 is the ratio of the sphere’s area to the disc’s.'}];
+      Q.explain='The Earth appears to the Sun as a disc of radius R, so the power received is S × πR². Shared over the whole surface: [[S × πR²|4πR²]] = [[S|4]] = 340 W m⁻². The disc is outlined in the picture.';
+      Q.after={sel:'in'};
+    } else if(kind==='teq'){
+      if(Math.random()<0.6){
+        c=pickOf([{n:'the Earth', S:pickOf([1360,1370,1380,1400]), al:pickOf([0.28,0.30,0.32]), e:pickOf([0.60,0.61,0.62,0.64])},
+          {n:'the Earth with no greenhouse gases', S:pickOf([1360,1370,1380,1400]), al:pickOf([0.28,0.30,0.32]), e:1},
+          {n:'an airless moon at the Earth’s distance from the Sun', S:1360, al:pickOf([0.11,0.12,0.14]), e:1},
+          {n:'Mars', S:pickOf([580,590,600]), al:pickOf([0.24,0.25,0.26]), e:pickOf([0.96,0.97])},
+          {n:'a rocky exoplanet that a space probe is studying', S:pickOf([1800,2000,2200]), al:pickOf([0.35,0.40,0.45]), e:pickOf([0.70,0.75,0.80])}]);
+        GH.set({view:'planet', S:c.S, albedo:c.al, e:c.e, T:'eq', lock:true, sel:null, hide:{T:true, vals:['abs','out'], widths:true}});
+        f=GH.get().flows; Q.ans=f.Teq; Q.typed=true; Q.sub='planet'; Q.tol=2;
+        Q.text='For '+c.n+': the solar constant S = <b>'+c.S+' W m⁻²</b>, the albedo is <b>'+d2(c.al)+'</b> and the emissivity e = <b>'+d2(c.e)+'</b>. Calculate the mean surface temperature at balance.';
+        Q.lab='T'; Q.unit='K';
+        Q.hint='Power absorbed = power radiated: (1 − albedo)[[S|4]] = eσT⁴, so T⁴ = [[(1 − albedo)S|4eσ]].';
+        Q.work=wk(['(1 − albedo)[[S|4]] = eσT⁴','(1 − '+d2(c.al)+') × [['+c.S+'|4]] = '+d2(c.e)+' × 5.67 × 10⁻⁸ × T⁴',n4(f.abs)+' = '+d2(c.e)+' × 5.67 × 10⁻⁸ × T⁴','T⁴ = [['+n4(f.abs)+'|'+d2(c.e)+' × 5.67 × 10⁻⁸]]','T = '+r0(f.Teq)+' K']);
+      } else {
+        ab=pickOf([0.74,0.78,0.82,0.86]);
+        GH.set({view:'air', S:pickOf([1340,1360,1380]), albedo:pickOf([0.28,0.30,0.32]), absorb:ab, T:'eq', lock:true, sel:null, hide:{T:true, widths:true}});
+        f=GH.get().flows; s=shown(f,'surf'); Q.ans=Math.pow(s/GH.SIGMA,0.25); Q.typed=true; Q.sub='surf'; Q.tol=2;
+        Q.text='The surface radiates as a black body. Use the energy balance diagram to calculate the temperature of the surface.';
+        Q.lab='T'; Q.unit='K';
+        Q.hint='The arrow up from the surface is the intensity it radiates: σT⁴ = '+s+' W m⁻². Then T = ([['+s+'|σ]])<sup>¼</sup>.';
+        Q.work=wk(['σT⁴ = '+s,'T⁴ = [['+s+'|5.67 × 10⁻⁸]]','T = '+r0(Q.ans)+' K']);
+      }
+      Q.explain=Q.sub==='planet' ? 'At balance the power absorbed per square metre equals the power radiated per square metre.' : 'The surface is a black body (e = 1), so the intensity it radiates is σT⁴.';
+    } else if(kind==='albedo'){
+      s=pickOf([1320,1340,1360,1380,1400,1440]); a=pickOf([0.25,0.28,0.30,0.32,0.35,0.40]);
+      if(Math.random()<0.5){
+        GH.set({view:'planet', S:s, albedo:a, absorb:0.78, T:'eq', lock:true, sel:null, hide:{vals:['abs','out'], widths:true}});
+        f=GH.get().flows; Q.ans=shown(f,'refl')/shown(f,'in'); Q.typed=true; Q.sub='find'; Q.tol=0.011;
+        Q.text='The bars show the mean intensity of the sunlight arriving and the intensity reflected back to space. Calculate the albedo of the planet.';
+        Q.lab='Albedo'; Q.unit='';
+        Q.hint='Albedo = [[total scattered (reflected) power|total incident power]]: divide the reflected intensity by the incoming one.';
+        Q.work=wk(['albedo = [[reflected|incident]]','albedo = [['+shown(f,'refl')+'|'+shown(f,'in')+']]','albedo = '+d2(Q.ans)]);
+      } else {
+        GH.set({view:'planet', S:s, albedo:a, absorb:0.78, T:'eq', lock:true, sel:null, hide:{vals:['refl','abs','out'], widths:true}});
+        f=GH.get().flows; Q.ans=(1-a)*shown(f,'in'); Q.typed=true; Q.sub='rad'; Q.tol=2;
+        Q.text='The mean intensity of the sunlight arriving is shown on the bars. The albedo of the planet is <b>'+d2(a)+'</b>. The planet is at balance: its temperature is not changing. Calculate the intensity it radiates to space.';
+        Q.lab='Radiated'; Q.unit='W m⁻²';
+        Q.hint='At balance the planet radiates as much as it absorbs. It absorbs the fraction (1 − albedo) of the incoming intensity.';
+        Q.work=wk(['absorbed = (1 − albedo) × [[S|4]]','absorbed = (1 − '+d2(a)+') × '+shown(f,'in'),'absorbed = '+r0(Q.ans)+' W m⁻²','radiated = absorbed = '+r0(Q.ans)+' W m⁻²']);
+      }
+      Q.explain='Albedo is the fraction of the incident power that is reflected.';
+      Q.after={sel:Q.sub==='find'?'refl':'out'};
+    } else if(kind==='missing'){
+      a=pickOf(['down','surf','trans']);
+      GH.set({view:'air', S:pickOf([1340,1360,1380]), albedo:pickOf([0.28,0.30,0.32]), absorb:pickOf([0.70,0.76,0.80,0.84,0.90]), T:'eq', lock:true, sel:null,
+        hide:{T:true, widths:true, vals:a==='down'?['up','down']:a==='surf'?['surf','atm','trans']:['trans','atm']}});
+      f=GH.get().flows; Q.typed=true; Q.sub=a; Q.tol=2; Q.lab='Intensity'; Q.unit='W m⁻²';
+      var A=shown(f,'abs'), D=shown(f,'down'), U=shown(f,'up'), SU=shown(f,'surf');
+      if(a==='down'){
+        Q.ans=SU-A;
+        Q.text='The planet is at balance. The “?” arrows show the infrared the atmosphere radiates up and down, which are equal. Calculate the intensity the atmosphere radiates back down to the surface.';
+        Q.hint='At balance the surface gains as much as it loses: sunlight absorbed + infrared from the atmosphere = infrared the surface radiates.';
+        Q.work=wk(['absorbed by the surface = radiated by the surface',A+' + down = '+SU,'down = '+SU+' − '+A,'down = '+Q.ans+' W m⁻²']);
+      } else if(a==='surf'){
+        Q.ans=A+D;
+        Q.text='The planet is at balance. Calculate the intensity of the infrared radiated by the surface, shown “?” on the diagram.';
+        Q.hint='At balance the surface radiates as much as it absorbs: the sunlight it absorbs and the infrared that comes back down from the atmosphere.';
+        Q.work=wk(['radiated by the surface = absorbed by the surface','surface = '+A+' + '+D,'surface = '+Q.ans+' W m⁻²']);
+      } else {
+        Q.ans=A-U;
+        Q.text='The planet is at balance. Calculate the intensity of the infrared from the surface that passes straight through the atmosphere to space, shown “?” on the diagram.';
+        Q.hint='At balance the planet radiates to space as much as it absorbs: straight through + radiated up by the atmosphere = sunlight absorbed.';
+        Q.work=wk(['radiated to space = absorbed','straight through + '+U+' = '+A,'straight through = '+A+' − '+U,'straight through = '+Q.ans+' W m⁻²']);
+      }
+      Q.explain='At balance (equilibrium) the power in equals the power out, for the surface and for the planet as a whole.';
+      Q.after={sel:a};
+    } else if(kind==='emis'){
+      GH.set({view:'air', S:1360, albedo:pickOf([0.28,0.30,0.32]), absorb:pickOf([0.70,0.74,0.80,0.84,0.88]), T:'eq', lock:true, sel:null, hide:{T:true}});
+      f=GH.get().flows; var TR=shown(f,'trans'), UP=shown(f,'up'), SF=shown(f,'surf');
+      Q.ans=(TR+UP)/SF; Q.typed=true; Q.tol=0.011; Q.lab='e'; Q.unit='';
+      Q.text='Seen from space, the planet radiates the infrared that passes straight through the atmosphere and the infrared the atmosphere radiates up. A black body at the temperature of the surface would radiate σT⁴, the arrow up from the surface. Calculate the emissivity of the planet.';
+      Q.hint='Emissivity = [[power radiated per unit area|σT⁴]], the power radiated compared with a black body at the same temperature. Add the two arrows that reach space first.';
+      Q.work=wk(['radiated to space = '+TR+' + '+UP,'radiated to space = '+(TR+UP)+' W m⁻²','e = [[power radiated per unit area|σT⁴]]','e = [['+(TR+UP)+'|'+SF+']]','e = '+d2(Q.ans)]);
+      Q.explain='Emissivity is the ratio of the power radiated per unit area to the power radiated per unit area by a black body at the same temperature.';
+    } else if(kind==='predict'){
+      Q.sub=pickOf(['more','less','ice']);
+      if(Q.sub==='ice'){ Q.from={S:1360, albedo:0.40, absorb:0.78}; Q.to={albedo:0.32}; }
+      else if(Q.sub==='more'){ Q.from={S:1360, albedo:0.30, absorb:0.78}; Q.to={absorb:pickOf([0.84,0.86,0.88])}; }
+      else { Q.from={S:1360, albedo:0.30, absorb:0.78}; Q.to={absorb:pickOf([0.64,0.68,0.70])}; }
+      GH.set({view:Q.sub==='ice'?'planet':'air', S:Q.from.S, albedo:Q.from.albedo, absorb:Q.from.absorb, T:'eq', lock:true, sel:null, hide:{}});
+      qoff(false, '#gh-stats');
+      if(Q.sub==='more'){
+        Q.text='Predict. The planet is at balance. More greenhouse gases are added to its atmosphere, so they absorb '+Math.round(Q.to.absorb*100)+' % of the surface’s infrared instead of 78 %. What happens to the surface temperature? Choose, then press <b>Go</b>.';
+        Q.opts=[{t:'It rises, then stops rising: the atmosphere absorbs more infrared and radiates more back to the surface, and a warmer surface radiates more until power in equals power out again', ok:true},
+          {t:'It rises and keeps rising for as long as the extra gas is there', why:'A warmer surface radiates more (σT⁴), so the temperature rises only until the planet radiates as much as it absorbs: a new balance.'},
+          {t:'It falls: the gases absorb more of the incoming sunlight', why:'Sunlight is short wavelength radiation, which the greenhouse gases let through. They absorb the long wavelength infrared from the surface.'},
+          {t:'It stays the same: the gases radiate as much energy up as down', why:'Half of the extra infrared they absorb is radiated back down to the surface, so the surface gains more than before.'}];
+        Q.explain='The extra greenhouse gas absorbs more of the infrared from the surface and re-radiates it in all directions, so more returns to the surface (the enhanced greenhouse effect). The temperature rises until the planet again radiates as much power as it absorbs.';
+      } else if(Q.sub==='less'){
+        Q.text='Predict. The planet is at balance. Some greenhouse gas is removed from its atmosphere, so it absorbs '+Math.round(Q.to.absorb*100)+' % of the surface’s infrared instead of 78 %. What happens to the surface temperature? Choose, then press <b>Go</b>.';
+        Q.opts=[{t:'It falls, then stops falling: less infrared is absorbed and re-radiated back to the surface, and a cooler surface radiates less until power in equals power out again', ok:true},
+          {t:'It falls and keeps falling until the surface freezes', why:'A cooler surface radiates less (σT⁴), so the temperature falls only until the planet radiates as much as it absorbs: a new balance.'},
+          {t:'It rises: more sunlight can now reach the surface', why:'The greenhouse gases let the short wavelength sunlight through anyway. They absorb the infrared from the surface.'},
+          {t:'It stays the same: the sunlight arriving has not changed', why:'The sunlight absorbed is the same, but less infrared comes back down to the surface, so it loses more than it gains at first.'}];
+        Q.explain='Greenhouse gas molecules absorb infrared and re-emit it in all directions. Less greenhouse gas means less infrared returned to the surface, so the temperature falls to reach a new equilibrium.';
+      } else {
+        Q.text='Predict. The planet is at balance with an albedo of 0.40. Some of its ice melts, and the albedo falls to 0.32. What happens to the surface temperature? Choose, then press <b>Go</b>.';
+        Q.opts=[{t:'It rises, then stops rising: less sunlight is reflected, so more is absorbed, and a warmer planet radiates more until power in equals power out again', ok:true},
+          {t:'It falls: water radiates more than ice', why:'The change is in the sunlight reflected. Water and land reflect less than ice, so the planet absorbs more.'},
+          {t:'It stays the same: the solar constant has not changed', why:'S is the same, but the albedo is the fraction reflected: a smaller albedo means more of S/4 is absorbed.'},
+          {t:'It rises and keeps rising', why:'A warmer planet radiates more (eσT⁴), so the temperature rises only until it radiates as much as it absorbs.'}];
+        Q.explain='The albedo decreases, so less radiation is reflected and more is absorbed: (1 − albedo)S/4 goes up. The temperature rises until the planet radiates as much as it absorbs.';
+      }
+    } else {
+      Q.sub=pickOf(['ghe','enh','res']);
+      var CH={
+        ghe:{q:'Build the explanation of the greenhouse effect: why the surface is warmer than it would be with no atmosphere. Choose the steps in order, then press <b>Check</b>.',
+          s:['The surface absorbs the Sun’s radiation and emits infrared (long wavelength) radiation','Greenhouse gases in the atmosphere, such as CO₂, CH₄ and H₂O, absorb the infrared',
+            'The gases re-radiate the infrared in all directions','Some of it returns to the surface, so the surface temperature is higher'],
+          x:[['The greenhouse gases trap the heat','The mark schemes give no marks for “trap the heat”: say they absorb infrared and re-radiate it in all directions.'],
+            ['The greenhouse gases absorb most of the incoming sunlight','Sunlight is mostly visible, short wavelength radiation, which the gases do not absorb.'],
+            ['The ozone layer lets in extra radiation','The ozone layer is about ultraviolet. The greenhouse effect is about infrared from the surface.']],
+          e:'Greenhouse gases absorb the infrared emitted by the surface and re-radiate it in all directions, so some returns and warms the surface.'},
+        enh:{q:'Build the explanation of the enhanced greenhouse effect. Choose the steps in order, then press <b>Check</b>.',
+          s:['Burning fossil fuels adds more greenhouse gases, such as CO₂, to the atmosphere','The atmosphere absorbs more of the infrared emitted by the surface',
+            'It re-radiates it in all directions, so more energy returns to the surface','The surface temperature increases (global warming)'],
+          x:[['The extra CO₂ reflects more sunlight back to space','That would cool the surface. CO₂ absorbs infrared from the surface; it does not reflect sunlight.'],
+            ['The greenhouse gases trap the heat','The mark schemes give no marks for “trap the heat”: say they absorb infrared and re-radiate it in all directions.'],
+            ['The hole in the ozone layer lets more sunlight in','The ozone layer is about ultraviolet. The enhanced greenhouse effect is about more infrared being absorbed.']],
+          e:'More greenhouse gas means more absorption of the outgoing infrared, so more energy returns to the surface, and its temperature rises further.'}
+      };
+      if(Math.random()<0.5) CH.res={q:'Build the explanation of how a greenhouse gas molecule absorbs infrared, using resonance. Choose the steps in order, then press <b>Check</b>.',
+          s:['The surface emits radiation in the infrared region','The greenhouse gas molecules have a natural frequency of oscillation in the infrared region',
+            'Infrared at that frequency makes the molecules resonate, so it is absorbed','The molecules re-emit the radiation in all directions'],
+          x:[['The molecules absorb radiation of any frequency','They absorb only near their natural frequency of oscillation. Most of the sunlight passes through.'],
+            ['The infrared heats the molecules by conduction','Radiation is absorbed by resonance, not by conduction.'],
+            ['The molecules re-emit the radiation only back down to the surface','They re-emit in all (random) directions: some goes up to space and some comes back down.']],
+          e:'The molecules’ natural frequency of oscillation is in the infrared, so infrared from the surface makes them resonate and is absorbed; they then re-emit it in all directions.'};
+      else CH.res={q:'Build the explanation of how a greenhouse gas molecule absorbs infrared, using energy levels. Choose the steps in order, then press <b>Check</b>.',
+          s:['The surface emits photons of infrared radiation','The difference between two of a molecule’s energy levels equals the energy of an infrared photon',
+            'So the infrared photons are absorbed and the molecule is excited','The molecule re-emits photons in all directions'],
+          x:[['The molecules absorb photons of any energy','A photon is absorbed only if its energy matches the gap between two energy levels.'],
+            ['Photons of sunlight have less energy than infrared photons','It is the other way round: sunlight has a shorter wavelength, so its photons have more energy.'],
+            ['The molecule re-emits photons only back down to the surface','It re-emits in random directions: some go up to space and some come back down.']],
+          e:'The greenhouse gases have energy level differences that correspond to infrared photon energies, so the infrared photons are absorbed; the molecules then re-emit in all directions.'};
+      c=CH[Q.sub];
+      GH.set({view:'air', S:1360, albedo:0.30, absorb:0.78, T:'eq', lock:true, sel:Q.sub==='res'?'mol':null, gas:pickOf(['co2','h2o','ch4','n2o']), hide:{}});
+      Q.text=c.q; Q.chain={steps:c.s, extra:c.x, picked:[]}; Q.explain=c.e;
+      GH.play();
+    }
+    qText.innerHTML=FR(Q.text); qV.innerHTML=''; qIn.hidden=!Q.typed; qVal.value=''; qVal.disabled=false;
+    $('#gh-qlab').textContent=Q.lab||'Your answer'; $('#gh-qunit').textContent=Q.unit||'';
+    qOpts.innerHTML='';
+    if(Q.opts){
+      shuffle(Q.opts.map(function(o,i){ return i; })).forEach(function(i){
+        var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed','false'); b.dataset.i=i; b.innerHTML=FR(Q.opts[i].t);
+        b.addEventListener('click', function(){ if(Q.marked || Q.going) return; Q.choice=i; Array.prototype.forEach.call(qOpts.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qV.innerHTML=''; if(Q.kind!=='predict'){ var o=Q.opts[i]; mark(!!o.ok, o.why); } });   // a multiple-choice question marks on the click; a Predict waits for Go
+        qOpts.appendChild(b);
+      });
+    }
+    qOpts.hidden=!Q.opts;
+    qChain.hidden=!Q.chain; if(Q.chain) chainDraw();
+  }
+  function pickExplain(k){
+    return {down:'The greenhouse gases absorb the surface’s infrared and re-radiate it in all directions: half comes back down to the surface.',
+      surf:'The warm surface emits infrared (long wavelength) radiation, σT⁴ for a black body.',
+      atm:'The greenhouse gases absorb infrared from the surface; the rest passes straight through.',
+      abs:'The surface absorbs the sunlight that is not reflected: (1 − albedo) × S/4.',
+      refl:'Albedo is the fraction of the incident power that is reflected back to space, by clouds, ice and the surface.',
+      trans:'Infrared that the greenhouse gases do not absorb passes through the atmosphere to space.',
+      up:'The gases radiate in all directions, so half of what they absorb goes up to space.'}[k];
+  }
+  function qPick(k){
+    if(['in','refl','abs','surf','atm','trans','up','down'].indexOf(k)<0) return;
+    Q.tries++;
+    if(k===Q.ans){ mark(true,''); return; }
+    var wrong='That arrow is '+{'in':'the incoming sunlight, S/4',refl:'the sunlight reflected',abs:'the sunlight absorbed by the surface',surf:'the infrared radiated by the surface',
+      atm:'the infrared absorbed by the atmosphere',trans:'the infrared that passes straight through to space',up:'the infrared the atmosphere radiates up to space',down:'the infrared the atmosphere radiates back to the surface'}[k]+'.';
+    if(Q.tries<2) qV.innerHTML=no(wrong+' Try again.');
+    else mark(false, wrong);
+  }
+  function qGo(){
+    if(!QM) return false;
+    if(!Q || Q.kind!=='predict'){ return false; }   // other kinds: Play just runs the picture
+    if(Q.marked) return false;
+    if(Q.going){ if(GH.get().playing) GH.pause(); else GH.play(); return true; }
+    if(Q.choice===null){ qV.textContent='Choose an answer first.'; return true; }
+    Q.going=true; Q.T0=GH.get().T; GH.set(Q.to); GH.play();
+    qV.innerHTML='Watch the thermometer and the arrows'+(Q.sub==='ice'?' (the bars)':'')+'…';
+    return true;
+  }
+  function qEvent(type){ if(type==='balance' && Q && Q.kind==='predict' && Q.going && !Q.marked){ var o=Q.opts[Q.choice]; mark(!!o.ok, o.why); } }
+  function mark(good, why, extra){
+    Q.marked=true; var g=GH.get(), more='';
+    if(Q.kind==='predict') more=' New balance: '+r0(g.T)+' K ('+(g.T>Q.T0?'+':'−')+Math.abs(Math.round(g.T-Q.T0))+' K).';
+    var sel=Q.kind==='pick'?Q.ans:(Q.after&&Q.after.sel)||null;
+    GH.set({hide:{}, sel:sel});
+    if(Q.opts) Array.prototype.forEach.call(qOpts.children, function(b){ var o=Q.opts[+b.dataset.i]; b.disabled=true; if(o.ok) b.classList.add('ok'); else if(+b.dataset.i===Q.choice) b.classList.add('no'); });
+    qoff(false, '#gh-note,#gh-stats,#gh-working');
+    qV.innerHTML=FR((good?ok():no(why||''))+' '+(Q.explain||'')+more+(extra||'')+' Press <b>New question</b> for another.');
+  }
+  function qCheck(){
+    if(!Q || Q.marked || !Q.typed) return;
+    var v=parseFloat(String(qVal.value).replace(/[\s,]/g,'').replace('−','-'));
+    if(!isFinite(v)){ qV.textContent='Type a number.'; return; }
+    var good=Math.abs(v-Q.ans)<=Q.tol;
+    Q.tries++;
+    if(good){ qVal.disabled=true; mark(true,'',Q.work); }
+    else if(Q.tries<2){ qV.innerHTML=FR(no(Q.hint+' Try again.')); }
+    else { qVal.disabled=true; mark(false,Q.hint,Q.work); }
+  }
+  // the chain: choose steps in order from the chips (the steps and three distractors)
+  function chainDraw(){ var C=Q.chain, all;
+    if(!C.order){ C.order=shuffle(C.steps.map(function(t,i){ return {t:t,i:i}; }).concat(C.extra.map(function(x){ return {t:x[0],i:-1,why:x[1]}; }))); }
+    qOrder.innerHTML=''; qChips.innerHTML='';
+    C.picked.forEach(function(o,j){ var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.innerHTML=o.t;
+      if(C.res) b.classList.add(C.res[j]?'ok':'no');
+      b.disabled=Q.marked; b.addEventListener('click', function(){ if(Q.marked) return; C.picked.splice(j,1); C.res=null; chainDraw(); }); li.appendChild(b); qOrder.appendChild(li); });
+    C.order.forEach(function(o){ if(C.picked.indexOf(o)>=0) return; var b=document.createElement('button'); b.type='button'; b.innerHTML=o.t; b.disabled=Q.marked;
+      b.addEventListener('click', function(){ if(Q.marked) return; C.picked.push(o); C.res=null; qV.innerHTML=''; chainDraw(); }); qChips.appendChild(b); });
+    $('#gh-qundo').disabled=Q.marked || !C.picked.length; $('#gh-qcheckc').disabled=Q.marked;
+  }
+  function chainCheck(){ var C=Q&&Q.chain; if(!C || Q.marked) return;
+    if(C.picked.length<C.steps.length){ qV.textContent='Choose '+C.steps.length+' steps.'; return; }
+    C.res=C.picked.map(function(o,j){ return o.i===j; });
+    var bad=C.picked.filter(function(o){ return o.i<0; }), good=C.res.every(Boolean) && C.picked.length===C.steps.length;
+    Q.tries++;
+    if(good){ mark(true,''); chainDraw(); return; }
+    var why=bad.length ? bad[0].why : 'The steps are right, but not all in order: the cross marks the ones in the wrong place.';
+    if(Q.tries<2){ chainDraw(); qV.innerHTML=FR(no(why+' Click a step to take it out, then try again.')); return; }
+    C.picked=C.steps.map(function(t,i){ return C.order.filter(function(o){ return o.i===i; })[0]; }); C.res=C.picked.map(function(){ return true; });
+    mark(false, why+' The chain in order is shown.'); chainDraw();
+  }
+  $('#gh-qcheck').addEventListener('click', qCheck);
+  qVal.addEventListener('keydown', function(e){ if(e.key==='Enter') qCheck(); });
+  $('#gh-qcheckc').addEventListener('click', chainCheck);
+  $('#gh-qundo').addEventListener('click', function(){ if(Q && Q.chain && !Q.marked && Q.chain.picked.length){ Q.chain.picked.pop(); Q.chain.res=null; chainDraw(); } });
+  newBtn.addEventListener('click', function(){ qi++; if(qi%ROUNDS.length===0) ROUNDS=['pick'].concat(shuffle(KINDS.slice(1))); deal(); });
 
   // ---------- start ----------
   (function(){ var q=location.search, m;
@@ -1171,9 +1502,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   // ---- end of teach kit ----
   if(!EMBED && window.self===window.top){
-    TP=teachPage({svg:svg, mode:'gh-mode', strip:['gh-grid','gh-try-wrap'], q:null});   // no workout frames this page yet (the Opus half of 9p adds one)
+    // no workout frames this page yet (there is no IB B.2 workout), so the student version is this page with its questions
+    if(!/[?&]show=predict\b/.test(location.search)) TP=teachPage({svg:svg, mode:'gh-mode', strip:['gh-grid','gh-try-wrap'], q:{href:'greenhouse-effect.html?level=ib&show=predict'}});
   }
   sync();
+  if(/[?&]show=predict\b/.test(location.search)){ modeSeg.pick('predict'); setMode('predict'); }
   // redraw when the picture changes between its wide and its tall shape
   if(window.ResizeObserver) new ResizeObserver(function(){ var w=svg.getBoundingClientRect().width; if(G && (w>0 && w<520)!==tall){ draw(); sync(); } }).observe(svg);
 })();
