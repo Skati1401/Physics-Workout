@@ -17,6 +17,7 @@ The session then:
 2. Claims it straight away: changes `[ ]` to `[>]`, adds `(running, <lane>, <date>)`, commits and pushes. If the push clashes, it pulls and claims the next free job instead, so two sessions never take the same job.
 3. Reads that ID's entry in `TODO.md` and does it. Alex isn't watching, so it asks him nothing. It makes the reasonable call and lists its decisions at the top of its hand-off. It uses the model and effort in `MODEL`; if the session runs on a different model, it says so in its first line.
 4. When it's done, it ticks the item in `TODO.md` (and its row in `tools/todo.html`) and marks the job `[x]` here. If something needs Alex, it marks the job `[?]` and adds a "For Alex:" line under it here, saying exactly what to decide.
+   **Nothing it leaves may live only in its hand-off** (Alex, 16 Dec 2026: he doesn't read every summary). Every job ends in one of these, or a mix: (a) the task is complete; (b) the next step is a new open item in `TODO.md`, with a row in `tools/todo.html`, its `MODEL` entry and a line in the right lane here; (c) the leftover is added to an existing open item's text; (d) Alex's decisions go in one numbered list (recommendation first) in a "For Alex:" line here, which the to-do page shows at the top. Notes like "left for later", "still to do", "Alex to check" or "not yet checked" inside a ticked item don't count: use (b), (c) or (d).
 5. **Its last message says what to open next.** It names the next free job in the same lane, with the model and effort in square brackets on its line, for example: "Next School job: 9n, Opus high. Open a new session on Opus, set effort to high, and type 'School: next job'." Alex reads this on his phone, so it goes first in that message, on one line. If the lane is empty, or every remaining job is waiting, it says so.
 
 **Ced's card jobs (lanes Home and Duet).** Alex checks only physics cards. For every other subject the session is the checker. It reads the files from the synced Claude folder on the school Drive and saves new files there, never overwriting. Each set goes through three steps:
@@ -88,6 +89,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15s **[Opus medium]** CS3, fixes then step 2
 - [ ] 15t **[Opus medium]** CS4, fixes then step 2
 - [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
+- [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
 - [ ] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (as for R2b)
 - [ ] 15v **[Opus high]** C7 Energetics, rates and reversible reactions
 - [ ] 15w **[Opus high]** C8 Organic chemistry
@@ -146,6 +148,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
 - [ ] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B2, B5 to B11 so far. Alex at hand for the first Chrome prompts
+- [ ] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (unblocked: 14c to 14f done 15 Dec 2026)
+- [ ] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a)
 - [ ] 15at **[Opus medium]** Apply Alex's R2b decisions to the 9 PC-checked Ced card sets (incl. 3 redraws: Human Nutrition card 3, History Recovery G2.06, DT 2.1.2b quarter-sawn log), rebuild their Word files. Alex at hand for the first Chrome prompts
 - [x] R2b **[Opus high]** (done, PC, 16 Dec 2026: 9 "Duet check" reports saved beside the sets; 10 errors, 30 to confirm) Fact check of the 9 finished Ced card sets too big for the Drive connector (R2 checked the other 7 in Duet). Oldest first, in `D:\Claude\Ced\<Subject>\`: History Recovery; Chemistry 1c 1d 2a 2b Atoms Periodic Table and Groups; History Weimar Republic 1918-23; History Rise of Hitler 1919-33; History Nazi Germany 1933-39; Biology 1 Cells and Transport; Biology Human Nutrition; Chemistry 1a 1b Principles of Chemistry; DT Timbers and Boards (each the "... Revision Cards.docx" Word file). For each: read the fronts (images in word/media) and the backs, check every fact, spec wording, card ID and back question against the sources, and save a NEW file "<Word file name without .docx> - Duet check.md" beside the set, laid out like the 7 R2 reports already there (e.g. "Biology 2b Molecules and Enzymes Revision Cards - Duet check.md": Summary, Errors to fix, To confirm, Card by card, Could not check). Sources: Biology and Chemistry spec checklists and revision guides (scanned; render pages) in the subject folder, mark schemes in each subject's past-paper folders (Biology 4BI1 1B; Chemistry 4CH1 1C, Double Award); History `int-gcse-history-specification.pdf`, the textbook `German Dictator (2).pdf` (dates and figures must match it) and the 4HI1 Paper 1 mark schemes in History\Resources; DT the CIE spec and cut-down spec, `CIE IGCSE Textbook - Section 3 Resistant Materials.pdf`, the school slides and the 0445 mark schemes in DT\Resources. Never edit, rename or delete a card set or any other file; new report files only. The `ced-revision-cards` skill has the check rules (section 5).
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
@@ -162,5 +166,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 6. Fields: 2p 5.4a
 7. Electricity: 2r Unit 2
 8. Relativity: 2n A5
+
+Also yours: 19c (MCQ app paste, setup and deploy steps), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 12d (live progress screen) when you want it queued.
 
 Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 9aj and 9ak round lists, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
