@@ -230,7 +230,6 @@ To-dos from the IAL Spec Analysis project (claude.ai): the IAL Past Paper Index 
 
 IGCSE revision cards. Run in the Cedric project on the personal account (it has the link to Alex's PC, the card drafts and the `ced-revision-cards` skill). How each step works, the set tables with every set's stage, the check docs with the flags, and the finished sets are in the project's `To-Do List.md` and its check docs; never copy the cards, drafts or anything else about the student into this repo. When a set moves on, update its row in `To-Do List.md` and tick or edit its item here. Steps: **1 Build** (Opus high, with the ChatGPT check), **1b Corrections** (Alex's corrections, then Opus medium), **2 Rebuild** (ChatGPT restyles, proofread, Word file; Opus medium). Chinese and History are up to date (next History set when Alex knows the topic).
 
-- [ ] **15i** **B10** Ecology and the environment (11 cards, Draft v1, no ChatGPT check): Alex's corrections (flags 1–7) (added 11 Dec 2026)
 - [ ] **15k** **C3** Formulae, equations and moles (Draft v2): Alex's corrections (added 11 Dec 2026)
 - [ ] **15l** **C4** Ionic and covalent bonding (11 cards, Draft v2): Alex's corrections (added 11 Dec 2026)
 - [ ] **15m** **C5** Air and the reactivity series (11 cards, Draft v2): Alex's corrections (added 11 Dec 2026)
@@ -262,7 +261,7 @@ IGCSE revision cards. Run in the Cedric project on the personal account (it has 
 - [ ] **15am** **D11** Electronics: first run (Run 25) (added 11 Dec 2026)
 - [ ] **15an** **D12** Designing and communicating: first run (Run 26) (added 11 Dec 2026)
 - [ ] **15ao** Maths (Edexcel 4MA1 Higher): plan the first cards from the school's Algebra 1–4 lessons (map them to spec points; a card plan for Alex to agree) (added 11 Dec 2026)
-- [ ] **15as** Ced cards step 2 Rebuild (ChatGPT restyles in Claude in Chrome, proofread, Word file) for every set whose fixes are done: **B2**, **B5**, **B6**, **B7**, **B8**, **B9** and **B11** so far (added 16 Dec 2026). Needs the home PC on and Alex at hand for the first Chrome permission prompts.
+- [ ] **15as** Ced cards step 2 Rebuild (ChatGPT restyles in Claude in Chrome, proofread, Word file) for every set whose fixes are done: **B2**, **B5**, **B6**, **B7**, **B8**, **B9**, **B10** and **B11** so far (added 16 Dec 2026). Needs the home PC on and Alex at hand for the first Chrome permission prompts.
 - [ ] **15ap** English Literature (Edexcel 4ET1): plan the *Klara and the Sun* cards (Paper 1 Modern Prose) (added 11 Dec 2026)
 - [ ] **15aq** English Language: Alex to say which spec (4EA1 or 4EB1) (added 11 Dec 2026)
 
@@ -296,6 +295,7 @@ The Physics index has no open items (checked 11 Dec 2026: the school order form 
 
 
 ## Done
+- [x] **15i** **B10** Ecology and the environment (11 cards, Draft v1, no ChatGPT check): Alex's corrections (flags 1–7) (added 11 Dec 2026) **Done 16 Dec 2026** (Home lane, session as checker): flags 1–7 settled; unsourced wording cut or changed to the guide's (card 2 "number of quadrats", card 7 "millions of years", card 8 "without enough air", card 9 water vapour source); cards 4, 5 and 10 kept; 11 cards. Next: step 2 Rebuild in 15as.
 - [x] **15j** **B11** Use of biological resources (10 cards, Draft v1, no ChatGPT check): Alex's corrections (flags 1–12) (added 11 Dec 2026) **Done 16 Dec 2026** (Home lane, session as checker): flags 1–12 settled with no card changes (yoghurt 40 °C, cooling step and "attractive flowers" match the guide on re-check; phosphate and potassium kept as mark-scheme points; 10 cards; no ChatGPT check). Next: step 2 Rebuild in 15as.
 - [x] **15h** **B9** Inheritance and evolution (10 cards, Draft v1, no ChatGPT check): Alex's corrections (flags 1–6) (added 11 Dec 2026) **Done 16 Dec 2026** (Home lane, session as checker): flags 1–6 settled with no card changes (chromosome and new-allele wording both match the guide on re-check; 10 cards, the two-step probability and the test cross kept; no ChatGPT check). Next: step 2 Rebuild in 15as.
 - [x] **15g** **B8** Reproduction (12 cards, Draft v1, no ChatGPT check): Alex's corrections (flags 1–7; decide the overlap with B7 card 11) (added 11 Dec 2026) **Done 16 Dec 2026** (Home lane, session as checker): flags 1–7 settled; "prostate" (card 8) and "a piece of stem" (card 7) cut as unsourced; the B7 card 11 overlap kept (different spec points). Next: step 2 Rebuild in 15as.

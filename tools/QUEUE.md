@@ -79,7 +79,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15f **[Opus medium]** B7 Co-ordination and response, fixes (done, Home, 16 Dec 2026)
 - [x] 15g **[Opus medium]** B8 Reproduction, fixes (done, Home, 16 Dec 2026)
 - [x] 15h **[Opus medium]** B9 Inheritance and evolution, fixes (done, Home, 16 Dec 2026)
-- [>] 15i **[Opus medium]** B10 Ecology, fixes (running, Home, 16 Dec 2026)
+- [x] 15i **[Opus medium]** B10 Ecology, fixes (done, Home, 16 Dec 2026)
 - [x] 15j **[Opus medium]** B11 Biological resources, fixes (done, Home, 16 Dec 2026)
 - [ ] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes
 - [ ] 15l **[Opus medium]** C4 Bonding, fixes
@@ -144,7 +144,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
-- [ ] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B2, B5 to B9 and B11 so far. Alex at hand for the first Chrome prompts
+- [ ] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B2, B5 to B11 so far. Alex at hand for the first Chrome prompts
 - [x] R2b **[Opus high]** (done, PC, 16 Dec 2026: 9 "Duet check" reports saved beside the sets; 10 errors, 30 to confirm) Fact check of the 9 finished Ced card sets too big for the Drive connector (R2 checked the other 7 in Duet). Oldest first, in `D:\Claude\Ced\<Subject>\`: History Recovery; Chemistry 1c 1d 2a 2b Atoms Periodic Table and Groups; History Weimar Republic 1918-23; History Rise of Hitler 1919-33; History Nazi Germany 1933-39; Biology 1 Cells and Transport; Biology Human Nutrition; Chemistry 1a 1b Principles of Chemistry; DT Timbers and Boards (each the "... Revision Cards.docx" Word file). For each: read the fronts (images in word/media) and the backs, check every fact, spec wording, card ID and back question against the sources, and save a NEW file "<Word file name without .docx> - Duet check.md" beside the set, laid out like the 7 R2 reports already there (e.g. "Biology 2b Molecules and Enzymes Revision Cards - Duet check.md": Summary, Errors to fix, To confirm, Card by card, Could not check). Sources: Biology and Chemistry spec checklists and revision guides (scanned; render pages) in the subject folder, mark schemes in each subject's past-paper folders (Biology 4BI1 1B; Chemistry 4CH1 1C, Double Award); History `int-gcse-history-specification.pdf`, the textbook `German Dictator (2).pdf` (dates and figures must match it) and the 4HI1 Paper 1 mark schemes in History\Resources; DT the CIE spec and cut-down spec, `CIE IGCSE Textbook - Section 3 Resistant Materials.pdf`, the school slides and the 0445 mark schemes in DT\Resources. Never edit, rename or delete a card set or any other file; new report files only. The `ced-revision-cards` skill has the check rules (section 5).
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 
