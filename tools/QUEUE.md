@@ -170,7 +170,8 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: both rounds of cards are saved; save the one last card (question-usage-recording, E17) in the 20f chat. The project-doc follow-up is job 20l.
 - [x] 20g **[Opus high]** Group F: Tests and mock exams (done, 16 Dec 2026)
   - For Alex: save the eight update cards in the 20g chat (round 1: four Low-fix cards; round 2: topic-test, ial-mock-exam, ib-mock-exam, revision-test-and-menu-pack).
-- [>] 20h **[Opus high]** Group G: Marking, IA and reports (running, PC, 16 Dec 2026)
+- [?] 20h **[Opus high]** Group G: Marking, IA and reports (audited 16 Dec 2026; waiting for Alex)
+  - For Alex: in the 20h chat, (1) answer questions 1 to 6 and approve G1 to G15 (24 findings in `Findings.md`, 2 High); (2) save the four Low-fix cards (physics-exam-marking, student-report-writing, ia-draft-feedback, parents-evening-summaries).
 - [ ] 20i **[Opus high]** Group I: Cedric's revision cards
 - [ ] 20j **[Opus high]** Group J: Media (Jellyfin) (needs folder access to D:\Torrents, D:\Movies and E:\)
 - [ ] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
