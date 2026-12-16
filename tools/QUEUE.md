@@ -89,6 +89,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15s **[Opus medium]** CS3, fixes then step 2
 - [ ] 15t **[Opus medium]** CS4, fixes then step 2
 - [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
+- [ ] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length)
 - [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
 - [x] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (done, PC, 16 Dec 2026: Alex answered, decisions recorded in the 7 reports; apply job 15av)
 - [ ] 15v **[Opus high]** C7 Energetics, rates and reversible reactions
@@ -163,8 +164,8 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20b **[Fable high]** Group A: Deck review and formatting (done, 16 Dec 2026)
   - For Alex: one chat in the Lesson Resources project to merge the six dated rule docs into House style (finding A11; start line in the 20b chat).
 - [x] 20c **[Fable high]** Group B: Questions to slides and packs (done, 16 Dec 2026)
-- [?] 20d **[Fable high]** Group C: Pages and apps (audited 16 Dec 2026; Low fixes applied)
-  - For Alex: in the 20d chat, (1) save the four update cards and the `interactive-revision-lab.skill` file, (2) approve the High and Medium fixes, (3) answer the 9 questions (group C in `Findings.md`).
+- [x] 20d **[Fable high]** Group C: Pages and apps (done, 16 Dec 2026)
+  - For Alex: in the 20d chat, (1) save the five update cards and the two .skill files (interactive-revision-lab, class-name-trainer); (2) say whether the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (question 7).
 - [ ] 20e **[Opus high]** Group D: Group tasks and games
 - [ ] 20f **[Opus high]** Group E: Question indexes and usage
 - [ ] 20g **[Opus high]** Group F: Tests and mock exams

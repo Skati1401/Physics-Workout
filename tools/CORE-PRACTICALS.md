@@ -4,7 +4,7 @@ Alex wants every IGCSE physics practical built the way 1.22 Hooke's law was. Eac
 
 ## The 1.22 model (Alex, 5 Nov 2026)
 
-Every IGCSE practical page now follows `hookes-law-practical.html` as it stands on 5 Nov 2026 (the teaching-animations skill, "IGCSE practicals", has the details). This replaces the core route + Extra practice layout of 4 Nov.
+Every IGCSE practical page now follows `hookes-law-practical.html` as it stands on 5 Nov 2026 (the igcse-practical-pages skill has the details). This replaces the core route + Extra practice layout of 4 Nov.
 
 - **No Overview tab (Alex, 12 Nov 2026)** except on 1.22 Hooke's law, whose Overview is the law and its graph rather than the method: on every other IGCSE practical the Overview's fill-in-the-blanks repeated the Method Order and the results tabs, so it was removed and the page opens on its first remaining tab. IAL and IB practicals keep theirs.
 - **One row of tabs**, in this order: (Overview, 1.22 only), Variables, Method, Accuracy, Do Experiment, Show Experiment, Results, Graph Analysis. No core route and no Extra practice: leave `core` and `coreMinutes` out of `page.json`.
@@ -165,7 +165,7 @@ Paste this into a new chat in the "Animated activities for kids" project:
 The new chat should then:
 
 1. Attach and clone `Skati1401/Physics-Workout` (push access). Read `CLAUDE.md`, this file and `tools/README.md`.
-2. Load the **interactive-revision-lab** skill and read its "Core practicals" section. That section has the design rules, the tab pattern, the wording rules and the review checklist.
+2. Load the **teaching-animations** skill and read its "Core practicals" section, then the layout skill for the course (**igcse-practical-pages** or **ial-ib-practical-pages**). Between them they have the design rules, the tab pattern, the wording rules and the review checklist.
 3. Open the model pages: `hookes-law-practical.html` (built from `tools/practical-gen/practicals/hookes-law/`) and `animations/hookes-law.html`.
 4. Read the guide pages for each practical in the batch from the Project doc `claude/core-practical-guide-physics.md`. The PDF page numbers are in the table below. Use the guide for the method, safety, apparatus and the questions it suggests. Never copy its exam questions; the repo is public.
 5. **Check the spec numbers against the current 4PH1 specification.** The guide is from 2017 and leaves the P off some Triple Award points. CLAUDE.md says to take the numbers from the spec itself, so if the spec pages aren't in the chat, ask Alex for them.

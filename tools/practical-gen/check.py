@@ -42,19 +42,21 @@ async () => {
     await sleep(30);
     try {
     if (kind === 'Calc') {
-      const rows = [...host.querySelectorAll('.calc-num-input')].slice(-c.questions.length);
-      // find the inputs belonging to this calc: the last calc-inputs added under host with this many rows
+      // find the rows belonging to this calc: the first calc-inputs under host with this many rows not yet answered.
+      // Count rows, not inputs: each row also holds the x 10 power box (.calc-pow, 11 Dec 2026). The answer is typed
+      // whole into the main box (1.2e-7 is accepted), so the power box stays empty.
       const wraps = [...host.querySelectorAll('.calc-inputs')];
-      const wrap = wraps.find(w => w.querySelectorAll('.calc-num-input').length === c.questions.length && !w.dataset.done);
+      const wrap = wraps.find(w => w.querySelectorAll('.calc-input-row').length === c.questions.length && !w.dataset.done);
       wrap.dataset.done = 1;
-      const inps = [...wrap.querySelectorAll('.calc-num-input')];
+      const inps = [...wrap.querySelectorAll('.calc-num-input:not(.calc-pow)')];
       c.questions.forEach((q, i) => { inps[i].value = String(q.answer); });
       const btn = wrap.nextElementSibling.querySelector('.btn.primary'); btn.click();
       res = wrap.nextElementSibling.querySelector('.fb').textContent + ' | ' + c.questions.map(q => q.q.slice(0, 40) + '=' + q.answer).join(' ; ');
     } else if (kind === 'Predict') {
       const right = c.options.filter(o => o.correct);
       const lens = c.options.map(o => o.text.length);
-      const btn = [...host.querySelectorAll('.pred-opt')].find(b => b.textContent === right[0].text);
+      const plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };   // an option may hold markup (V<sub>out</sub>, a stacked fraction)
+      const btn = [...host.querySelectorAll('.pred-opt')].find(b => b.textContent === right[0].text || b.textContent === plain(right[0].text));
       btn.click();
       const longest = Math.max(...lens) === right[0].text.length && lens.filter(l => l === right[0].text.length).length === 1;
       res = (host.querySelector('.pred-out').textContent.startsWith('That is right') ? 'OK' : 'FAIL') + (right.length !== 1 ? ' NCORRECT=' + right.length : '') + (longest ? ' (right answer is the longest)' : '') + ' lens=' + lens.join(',');
@@ -124,7 +126,7 @@ ROUTE_JS = r"""
   const est = a => {
     const k = (a.querySelector('.kind') || {}).textContent || '';
     if (k === 'Predict' || k === 'Multiple choice') return 0.75;
-    if (k === 'Calculate') return Math.max(1, a.querySelectorAll('.calc-num-input').length);
+    if (k === 'Calculate') return Math.max(1, a.querySelectorAll('.calc-num-input:not(.calc-pow)').length);
     if (k === 'Spot the error') return Math.max(1, a.querySelectorAll('.err-block').length);
     if (k === 'Plot') return 2.5;
     if (k === 'Your turn') return 5;

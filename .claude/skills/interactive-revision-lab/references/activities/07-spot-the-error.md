@@ -1,5 +1,7 @@
 # Activity 7: Spot the Error (interactive-revision-lab)
 
+**Do not use (Alex, 4 Nov 2026; every page, practicals included, 16 Dec 2026).** Students should only ever see clear, correct working, so worked mistakes are not shown on any page. Use a Calculate with hints, or a Multiple choice on the common wrong step, instead. The notes below are kept only to recognise old code.
+
 Shared rules (headings, no capitals, checklist, verification) are in SKILL.md; the engine helpers, layout and equations are in the `workout-page-shell` skill.
 
 `createSpot({host, scenario, lines, wrong, explain, fix})` in the `act()` engine (`density-pressure-state.html`). For calculation topics, each example is a **clean worked solution, one step per line**, in substitute-then-rearrange order, with the step number in its own small badge (never typed into the line text, and never several steps on one numbered line):
