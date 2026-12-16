@@ -60,7 +60,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 6r **[Opus high]** Materials Workout (IAL)
 - [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
 - [ ] 9af **[Sonnet medium]** Frame the IB games
-- [ ] 11f **[Sonnet medium]** mcq-exam-to-slides years fix
+- [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
 - [ ] 9ad **[Opus high]** IB IA practice
 - [ ] 9aj **[Opus high]** Which Isotope? rebuild *after Alex agrees the round list*
 - [ ] 9ak **[Opus medium]** Bridge game length *after Alex agrees the round list*
