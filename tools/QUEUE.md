@@ -20,13 +20,7 @@ The session then:
    **Nothing it leaves may live only in its hand-off** (Alex, 16 Dec 2026: he doesn't read every summary). Every job ends in one of these, or a mix: (a) the task is complete; (b) the next step is a new open item in `TODO.md`, with a row in `tools/todo.html`, its `MODEL` entry and a line in the right lane here; (c) the leftover is added to an existing open item's text; (d) Alex's decisions go in one numbered list (recommendation first) in a "For Alex:" line here, which the to-do page shows at the top. Notes like "left for later", "still to do", "Alex to check" or "not yet checked" inside a ticked item don't count: use (b), (c) or (d).
 5. **Its last message says what to open next.** It names the next free job in the same lane, with the model and effort in square brackets on its line, for example: "Next School job: 9n, Opus high. Open a new session on Opus, set effort to high, and type 'School: next job'." Alex reads this on his phone, so it goes first in that message, on one line. If the lane is empty, or every remaining job is waiting, it says so.
 
-**Ced's card jobs (lanes Home and Duet).** Alex checks only physics cards. For every other subject the session is the checker. It reads the files from the synced Claude folder on the school Drive and saves new files there, never overwriting. Each set goes through three steps:
-
-1. A Sonnet tightening pass. It cuts repetition (within a card, across the set, and against earlier sets in the subject), words not needed for grade 8, and anything over the word limit. It adds nothing.
-2. A fresh Opus check of every fact against the spec, the school slides and the mark schemes.
-3. The print file.
-
-Physics sets get the tightening pass, then go to Alex.
+**Ced's card jobs (lanes Home and Duet).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
 
 Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins.
 
