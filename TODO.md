@@ -156,7 +156,7 @@ Each site review is one to-do per step: 18a to 18f for IGCSE and KS3, 18g to 18l
 
 - [x] **18a** IGCSE and KS3 step 1, spec lists (added 14 Dec 2026) **Done 14 Dec 2026 (Opus, home):** IGCSE 195 points, none untaught; KS3 37 points for 8K and 8L from the summary and word sheets; 8Lc Magnetic Earth is not taught (Alex, 14 Dec 2026) and is on the not-taught list.
 - [x] **18b** IGCSE and KS3 step 2, inventory (added 14 Dec 2026) **Done 14 Dec 2026 (Opus, home):** `tools/site-review/inventory.py --levels IGCSE,KS3`: 128 page rows, 908 activity rows; `18a README.md` in the Site review folder has notes for step 3.
-- [ ] **18c** IGCSE and KS3 step 3, tagging every activity against the spec lists; off spec and wrong level flagged (Sonnet high) (added 14 Dec 2026)
+- [ ] **18c** IGCSE and KS3 step 3, tagging every activity against the spec lists; off spec and wrong level flagged (Opus high; Alex, 16 Dec 2026) (added 14 Dec 2026)
 - [ ] **18d** IGCSE and KS3 step 4, goal checks: workouts over 30 minutes or doing exam-skills work, exam question kinds nothing practises, animations that quiz rather than teach or that no workout uses (Opus high) (added 14 Dec 2026)
 - [ ] **18e** IGCSE and KS3 step 5, repetition (Opus high) (added 14 Dec 2026)
 - [ ] **18f** IGCSE and KS3 step 6, output: the Sheet and the findings list for Alex to decide (Opus high) (added 14 Dec 2026)
