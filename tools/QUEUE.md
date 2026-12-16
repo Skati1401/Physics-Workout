@@ -172,7 +172,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: save the eight update cards in the 20g chat (round 1: four Low-fix cards; round 2: topic-test, ial-mock-exam, ib-mock-exam, revision-test-and-menu-pack).
 - [x] 20h **[Opus high]** Group G: Marking, IA and reports (done, 16 Dec 2026)
   - For Alex: in the 20h chat, (1) save the nine update cards (round 1: physics-exam-marking, student-report-writing, ia-draft-feedback, parents-evening-summaries; round 2: exam-script-transcription, ia-marking, ia-draft-feedback, student-report-writing, parents-evening-summaries) and the `physics-exam-marking.skill` file, which replaces that skill whole (so its round 1 card is optional).
-- [ ] 20i **[Opus high]** Group I: Cedric's revision cards
+- [>] 20i **[Opus high]** Group I: Cedric's revision cards (running, Skills Audit chat with repo, 16 Dec 2026)
 - [ ] 20j **[Opus high]** Group J: Media (Jellyfin) (needs folder access to D:\Torrents, D:\Movies and E:\)
 - [ ] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
 - [ ] 20k **[Fable high]** Group K: Cross-group review and held fixes *after 20a to 20j*
