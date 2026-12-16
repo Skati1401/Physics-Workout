@@ -111,8 +111,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15am **[Opus high]** D11 Electronics
 - [ ] 15an **[Opus high]** D12 Designing and communicating
 - [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
-- [ ] 15aq **[Opus medium]** English Language: decide the spec *after Duet job R1*
-- [ ] 15ap **[Opus high]** Klara and the Sun card plan *after Duet job R1*
+- [ ] 15aq **[Opus medium]** English Language: decide the spec (R1 done)
+- [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 - [ ] 18c **[Sonnet high]** Site review IGCSE/KS3 step 3
 - [ ] 18d **[Opus high]** Site review IGCSE/KS3 step 4
 - [ ] 18e **[Opus high]** Site review IGCSE/KS3 step 5
@@ -137,8 +137,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## Duet lane (Claude Duet, free credit)
 
-- [?] R1 (Duet, 15 Dec 2026) Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
-  - For Alex: run "Get Ced English specs and papers.bat" (now in Ced's card folder on Drive; read me beside it) on the home PC: it downloads the 4EA1, 4ET1 and 4EB1 specs and 59 public papers and mark schemes (Nov 2025, June 2025, Nov 2024, plus June 2024 R papers) into an English folder. Alex confirmed 15 Dec 2026 that Ced takes 4EA1 (R papers), so the 4EB1 files are not needed. Not found: June 2026 papers (centre login only). Maths 4MA1 spec and papers were already there.
+- [x] R1 (done, Duet, 15 Dec 2026; Alex ran the .bat 16 Dec 2026: 59 files in `Ced\English`) Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
+  - Done: Alex ran "Get Ced English specs and papers.bat" (now in Ced's card folder on Drive; read me beside it) on the home PC: it downloads the 4EA1, 4ET1 and 4EB1 specs and 59 public papers and mark schemes (Nov 2025, June 2025, Nov 2024, plus June 2024 R papers) into an English folder. Alex confirmed 15 Dec 2026 that Ced takes 4EA1 (R papers), so the 4EB1 files are not needed. Not found: June 2026 papers (centre login only). Maths 4MA1 spec and papers were already there.
 - [x] R2 (done, Duet, 15 Dec 2026) Independent fact check of each finished non-physics card set (repeat this job until none are left): take the oldest finished set with no check report, check every fact against the spec and mark schemes, and save "<set> - Duet check.md" beside it.
   - Done for the 7 sets under 10 MB, each with a "Duet check" report beside it on Drive: Biology 2b Molecules and Enzymes; DT Polymers, Metals, Composites, Smart materials; CS1; CS2. The other 9 are over the Drive connector's 10 MB limit; Alex chose 15 Dec 2026 to check them on the home PC: PC lane job R2b.
 - [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
