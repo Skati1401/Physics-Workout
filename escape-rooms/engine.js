@@ -2,7 +2,8 @@
    One engine for every HTML escape room: a room is window.ROOM (made by build_room.py from the
    room's source on Alex's PC) plus its pictures. The room page loads engine.css, room.js, then this.
    Locks hold salted SHA-256 hashes only. The clean-up of an answer here must match build_room.py:
-     number: the first number once spaces and commas are removed, as floor(x*10^dp + 0.5 + 1e-9)
+     number: the first number once spaces and thousands commas are removed (any other comma is a
+             decimal point: 81,28), as floor(x*10^dp + 0.5 + 1e-9)
      code:   digits only        pick: the chosen letters in order
      hash:   first 16 hex of sha256(salt|lockId|canon), lockId = size-player-question-lock
    Progress is saved on the device (localStorage), never sent anywhere. */

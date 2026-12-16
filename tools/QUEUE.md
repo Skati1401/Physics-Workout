@@ -166,7 +166,8 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20c **[Fable high]** Group B: Questions to slides and packs (done, 16 Dec 2026)
 - [x] 20d **[Fable high]** Group C: Pages and apps (done, 16 Dec 2026)
   - For Alex: in the 20d chat, (1) save the five update cards and the two .skill files (interactive-revision-lab, class-name-trainer); (2) say whether the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (question 7).
-- [>] 20e **[Opus high]** Group D: Group tasks and games (running, Skills audit, 16 Dec 2026)
+- [?] 20e **[Opus high]** Group D: Group tasks and games (audited 16 Dec 2026; Low fixes applied)
+  - For Alex: in the 20e chat (Skills Audit project), (1) save the two update cards (escape-room-design, group-task-design); (2) approve D1 to D5 (all Medium, recommended: approve all); (3) answer the seven questions at the end of group D in `Findings.md` (recommended: 1a, 2a, 3a, 4a, 5b, 6a, 7a). 20f waits for this.
 - [ ] 20f **[Opus high]** Group E: Question indexes and usage
 - [ ] 20g **[Opus high]** Group F: Tests and mock exams
 - [ ] 20h **[Opus high]** Group G: Marking, IA and reports
