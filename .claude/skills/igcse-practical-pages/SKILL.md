@@ -7,7 +7,7 @@ description: "Use with teaching-animations when building or changing an IGCSE co
 
 A sub-skill of `teaching-animations`: load that skill too, and follow its "Core practicals" section, which applies to every practical page.
 
-Every IGCSE practical page follows `hookes-law-practical.html` (source `tools/practical-gen/practicals/hookes-law/`). Copy its `page.json` and `content.js` and change the data. Students do **either** Do Experiment **or** Show Experiment, not both, so the page is about 40 minutes (give the estimate per tab whenever the page changes; count a typed results table as about 4 minutes, not one minute per box as `check.py` does).
+Every IGCSE practical page follows `hookes-law-practical.html` (source `tools/practical-gen/practicals/hookes-law/`). Copy its `page.json` and `content.js` and change the data. Students do **either** Do Experiment **or** Show Experiment, not both, so the page is about 40 minutes (give the estimate per tab whenever the page changes, worked out by hand: `tools/practical-gen/check.py` prints times only for a page with a core route, and counts one minute per box; count a typed results table as about 4 minutes).
 
 **No core route and no Extra practice.** One row of tabs, no dashed extra tabs, no closed Extra practice blocks: leave `core` and `coreMinutes` out of `page.json`. **No Calculate tab:** equation drill (W = mg and the like) belongs in the spec point's workout, so check it is there instead.
 

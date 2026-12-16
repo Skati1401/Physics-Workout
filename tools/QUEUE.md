@@ -162,7 +162,8 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20b **[Fable high]** Group A: Deck review and formatting (done, 16 Dec 2026)
   - For Alex: one chat in the Lesson Resources project to merge the six dated rule docs into House style (finding A11; start line in the 20b chat).
 - [x] 20c **[Fable high]** Group B: Questions to slides and packs (done, 16 Dec 2026)
-- [ ] 20d **[Fable high]** Group C: Pages and apps (attach the physics-workout repo to the chat)
+- [?] 20d **[Fable high]** Group C: Pages and apps (audited 16 Dec 2026; Low fixes applied)
+  - For Alex: in the 20d chat, (1) save the four update cards and the `interactive-revision-lab.skill` file, (2) approve the High and Medium fixes, (3) answer the 9 questions (group C in `Findings.md`).
 - [ ] 20e **[Opus high]** Group D: Group tasks and games
 - [ ] 20f **[Opus high]** Group E: Question indexes and usage
 - [ ] 20g **[Opus high]** Group F: Tests and mock exams
