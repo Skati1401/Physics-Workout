@@ -90,7 +90,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15t **[Opus medium]** CS4, fixes then step 2
 - [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
 - [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
-- [>] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (as for R2b) (running, PC, 16 Dec 2026)
+- [?] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (as for R2b) (list done, PC, 16 Dec 2026)
+  - For Alex: answer the 35-point list in the Cedric project doc "Ced cards - R2 decisions list 16 Dec 2026" (Biology 2b, DT Polymers, Metals, Composites, Smart materials, CS1, CS2; 3 errors, 28 to confirm). "All as recommended" is enough; only group E (31 to 35) are real choices: 31 CS1 abstraction "code gets no mark" line (recommend replace), 32 DT Metals alloy stars (recommend star cast iron too), 33 case-hardening 0.05 mm and back Q7 (recommend drop), 34 hydrochromic and 35 metal foam on the Smart materials backs (recommend add one line each). Then reply in a Cedric project chat: "15au: <answers>".
 - [ ] 15v **[Opus high]** C7 Energetics, rates and reversible reactions
 - [ ] 15w **[Opus high]** C8 Organic chemistry
 - [ ] 15x **[Opus high]** CS5
