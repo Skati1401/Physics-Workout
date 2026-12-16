@@ -170,14 +170,15 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: save the four update cards in the 20i chat (round 1 and round 2, for ced-revision-cards and ced-cards-chatgpt-helper; any order).
 - [x] 20j **[Opus high]** Group J: Media (Jellyfin) (done, 17 Dec 2026)
   - For Alex: save the four round 2 update cards in the 20j chat (torrent-intake, movie-intake, series-intake, jellyfin-match-check); they include the Low fixes, so skip the three earlier cards.
-- [>] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (PC on; see `TODO.md` 20m) (running, PC, 17 Dec 2026)
+- [?] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (PC on; see `TODO.md` 20m) (parts 1 to 3 done, PC, 17 Dec 2026)
+  - For Alex: the two leftovers. (1) E:\Temp: copy `claude_sheets\fix_episodes_2026-12-13.py` and `season_folders_2026-12-13.py` into `D:\Claude\Media\_scripts` (that folder was not connected) and delete them from E:\Temp (recommended); "Space - Sun - BBC.avi" (813 MB) there: file it in Series Documentaries, or delete it? (2) `D:\Torrents\_roundup_check.jpg` (a 12 Dec frame grab): delete (recommended) or keep?
 - [x] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
 - [x] 20k **[Fable high]** Group K: Cross-group review and held fixes (done, 17 Dec 2026; the rewrites are 20n to 20q)
 - [ ] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack
 - [ ] 20o **[Opus high]** Follow-on: one marking skill
 - [ ] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting
 - [ ] 20q **[Fable high]** Follow-on: the three site skills, repo attached
-- [ ] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference *after 20m*
+- [ ] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026)
 - [ ] 20s **[Opus high]** Follow-on: classroom games skill, and the MCQ Practice app decision *after 21l*
 - [ ] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
 - [ ] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves *after 20n to 20q*
