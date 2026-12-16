@@ -45,7 +45,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9n **[Opus high]** Electric Fields: browser check, IB wording (done, PC, 16 Dec 2026)
 - [>] 9o **[Opus high]** Circular Motion questions (running, Duet, 16 Dec 2026)
 - [ ] 9p **[Opus high]** Greenhouse Effect questions
-- [ ] 9s **[Opus high]** Rotation questions
+- [>] 9s **[Opus high]** Rotation questions (running, Duet, 16 Dec 2026)
 - [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
 - [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
 - [x] 6l **[Opus high]** Motion Workout (IAL) (done, PC, 16 Dec 2026)
