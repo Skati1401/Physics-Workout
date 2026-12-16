@@ -74,7 +74,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes (done, Home, 16 Dec 2026)
 - [x] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes (done, Home, 16 Dec 2026)
 - [x] 15e **[Opus medium]** B6 Transport and excretion, fixes (done, Home, 16 Dec 2026)
-- [ ] 15f **[Opus medium]** B7 Co-ordination and response, fixes
+- [>] 15f **[Opus medium]** B7 Co-ordination and response, fixes (running, Home, 16 Dec 2026)
 - [ ] 15g **[Opus medium]** B8 Reproduction, fixes
 - [ ] 15h **[Opus medium]** B9 Inheritance and evolution, fixes
 - [ ] 15i **[Opus medium]** B10 Ecology, fixes
