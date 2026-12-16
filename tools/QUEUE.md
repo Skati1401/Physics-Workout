@@ -113,7 +113,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15aq **[Opus medium]** English Language: decide the spec (R1 done)
 - [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 - [x] 18c **[Opus high]** Site review IGCSE/KS3 step 3 (done, Duet, 16 Dec 2026)
-- [>] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (running, Duet, 16 Dec 2026)
+- [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
 - [ ] 18e **[Opus high]** Site review IGCSE/KS3 step 5
 - [ ] 18i **[Opus high]** Site review IB/IAL step 3
 - [ ] 18j **[Opus high]** Site review IB/IAL step 4
