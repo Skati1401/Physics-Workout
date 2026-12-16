@@ -43,7 +43,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
 - [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
 - [x] 9n **[Opus high]** Electric Fields: browser check, IB wording (done, PC, 16 Dec 2026)
-- [ ] 9o **[Opus high]** Circular Motion questions
+- [>] 9o **[Opus high]** Circular Motion questions (running, Duet, 16 Dec 2026)
 - [ ] 9p **[Opus high]** Greenhouse Effect questions
 - [ ] 9s **[Opus high]** Rotation questions
 - [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
