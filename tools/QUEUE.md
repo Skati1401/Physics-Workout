@@ -80,7 +80,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15g **[Opus medium]** B8 Reproduction, fixes (done, Home, 16 Dec 2026)
 - [x] 15h **[Opus medium]** B9 Inheritance and evolution, fixes (done, Home, 16 Dec 2026)
 - [>] 15i **[Opus medium]** B10 Ecology, fixes (running, Home, 16 Dec 2026)
-- [ ] 15j **[Opus medium]** B11 Biological resources, fixes
+- [>] 15j **[Opus medium]** B11 Biological resources, fixes (running, Home, 16 Dec 2026)
 - [ ] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes
 - [ ] 15l **[Opus medium]** C4 Bonding, fixes
 - [ ] 15m **[Opus medium]** C5 Air and reactivity series, fixes
