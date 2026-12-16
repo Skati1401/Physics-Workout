@@ -166,11 +166,12 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: in the 20d chat, (1) save the five update cards and the two .skill files (interactive-revision-lab, class-name-trainer); (2) say whether the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (question 7).
 - [x] 20e **[Opus high]** Group D: Group tasks and games (done 16 Dec 2026)
 - [x] 20f **[Opus high]** Group E: Question indexes and usage (done, 16 Dec 2026)
-  - For Alex: (1) save the eight update cards in the 20f chat (two rounds; either order); (2) the next chat in the IB Spec Analysis project updates the md5 line of `claude/ib-index-state.md` to d2c00f66, and the next chat in the IAL Spec Analysis project updates `claude/ial-index-progress.md` to 3476e5ed (both changed by 20f; details in each History file).
+  - For Alex: save the eight update cards in the 20f chat (two rounds; either order). The project-doc follow-up is job 20l.
 - [ ] 20g **[Opus high]** Group F: Tests and mock exams
 - [ ] 20h **[Opus high]** Group G: Marking, IA and reports
 - [ ] 20i **[Opus high]** Group I: Cedric's revision cards
 - [ ] 20j **[Opus high]** Group J: Media (Jellyfin) (needs folder access to D:\Torrents, D:\Movies and E:\)
+- [ ] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
 - [ ] 20k **[Fable high]** Group K: Cross-group review and held fixes *after 20a to 20j*
 
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)
