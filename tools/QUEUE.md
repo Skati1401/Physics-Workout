@@ -171,7 +171,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20j **[Opus high]** Group J: Media (Jellyfin) (done, 17 Dec 2026)
   - For Alex: save the four round 2 update cards in the 20j chat (torrent-intake, movie-intake, series-intake, jellyfin-match-check); they include the Low fixes, so skip the three earlier cards.
 - [ ] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (PC on; see `TODO.md` 20m)
-- [ ] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
+- [x] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
 - [x] 20k **[Fable high]** Group K: Cross-group review and held fixes (done, 17 Dec 2026; the rewrites are 20n to 20q)
 - [ ] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack
 - [ ] 20o **[Opus high]** Follow-on: one marking skill
