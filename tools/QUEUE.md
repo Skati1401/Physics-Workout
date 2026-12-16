@@ -43,7 +43,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
 - [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
 - [x] 9n **[Opus high]** Electric Fields: browser check, IB wording (done, PC, 16 Dec 2026)
-- [>] 9o **[Opus high]** Circular Motion questions (running, Duet, 16 Dec 2026)
+- [?] 9o **[Opus high]** Circular Motion questions (done, Duet, 16 Dec 2026)
+  - For Alex: built and run without errors in a script test at both levels, but not opened in a real browser (none could be installed here); open `animations/circular-motion.html?show=predict` and look through the questions.
 - [x] 9p **[Opus high]** Greenhouse Effect questions (done, Duet, 16 Dec 2026)
 - [?] 9s **[Opus high]** Rotation questions (done, Duet, 16 Dec 2026)
   - For Alex: open `animations/rotation.html?show=predict` in a browser (laptop and phone width) and play a few rounds: it was tested only in a headless script (every kind marked right and wrong, no errors), not looked at on screen. Also decide in its `tools/REVIEW.md` row: "counter-clockwise" (the guide) or "anticlockwise" (the mark schemes), and whether the free-body diagram as name-the-arrows suits you.

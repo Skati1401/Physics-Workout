@@ -158,6 +158,55 @@
   .stats{grid-template-columns:1fr 1fr;flex:none;max-width:none;}
   .stat strong{white-space:normal;}
   .note{min-height:118px;}
+  /* Questions (?show=predict; TODO 9o, 16 Dec 2026), the qcard from gravitational-fields.html */
+  .qcard{display:flex;flex-direction:column;gap:9px;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .qprompt{font-size:14.5px;line-height:1.5;color:var(--ink);}
+  .qprompt b{color:var(--topic);}
+  .qdata{font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:4px;}
+  .qverdict{padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;color:var(--ink);}
+  .qverdict.ok{background:var(--good-soft);border-left:3px solid var(--good);}
+  .qverdict.no{background:var(--bad-soft);border-left:3px solid var(--bad);}
+  .qverdict.wait{background:var(--bg);border-left:3px solid var(--ink-faint);color:var(--ink-soft);}
+  .qverdict .v{display:block;margin-top:4px;padding-left:20px;position:relative;}
+  .qverdict .v i{position:absolute;left:0;top:0;font-style:normal;font-weight:700;}
+  .qverdict .v.ok i{color:var(--good);} .qverdict .v.no i{color:var(--bad);}
+  .qverdict .eq{margin-top:8px;font-size:12.5px;overflow-x:auto;}
+  .qverdict .eqg-r{white-space:nowrap;}
+  .qopts{display:flex;flex-direction:column;gap:5px;}
+  .qopts button{text-align:left;font:13.5px var(--font-body);line-height:1.38;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qopts button[aria-pressed="true"]{border-color:var(--topic);background:var(--topic-soft);font-weight:600;}
+  .qopts button.is-right{border-color:var(--good);background:var(--good-soft);}
+  .qopts button.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .qopts button:disabled{cursor:default;color:var(--ink);}
+  .qopts.tab button,.qtabh{display:grid;grid-template-columns:1.6em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;}
+  .qtabh{font:600 12px var(--font-mono);color:var(--ink-soft);padding:0 12px;}
+  .qopts .ol{font:600 13px var(--font-mono);color:var(--ink-soft);}
+  .qnum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .qnum input{font:600 15px var(--font-mono);width:11em;min-height:42px;padding:6px 10px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);}
+  .qnum span{font:600 14px var(--font-mono);}
+  .qsub{font-size:12.5px;color:var(--ink-soft);}
+  .qtools{display:flex;flex-wrap:wrap;gap:6px;}
+  .qtools .btn{min-height:36px;padding:5px 12px;font-size:14px;}
+  .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+  .qcard [hidden]{display:none!important;}
+  .qopts.multi button{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:6px;align-items:start;}
+  .qopts.multi button .tk{font:700 14px var(--font-mono);color:var(--ink-faint);}
+  .qopts.multi button[aria-pressed="true"] .tk{color:var(--topic);}
+  .qfbd{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 8px;align-items:center;font-size:13px;}
+  .qfbd .h{font:600 12px var(--font-mono);color:var(--ink-soft);}
+  .qfbd .seg button{min-height:34px;padding:3px 8px;font-size:13px;}
+  .view .pick .pk{fill:var(--topic);fill-opacity:0;}
+  .view .pick:hover .pk{fill-opacity:.16;}
+  .view .pick:focus-visible .pk{fill-opacity:.16;stroke:var(--accent);stroke-width:2.4;}
+  @media (prefers-reduced-motion: no-preference){
+    .qhead .score.pop{animation:qpop .25s ease-out;}
+    @keyframes qpop{50%{transform:scale(1.08);}}
+    .qverdict{animation:qin .25s ease-out;}
+    @keyframes qin{from{opacity:0;}to{opacity:1;}}
+  }
+
   .seg.apps button[aria-pressed="true"]::before{content:"\2713\00a0";}
   #cm-jump button{min-height:34px;padding-block:4px;}
   @media (max-width:700px){ .sliders{grid-template-columns:1fr;} }
@@ -423,7 +472,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <button class="btn" id="cm-slow" type="button" aria-pressed="false">Slow motion</button>
           <button class="btn to-q" type="button" data-mode="cm-mode" hidden>Try the questions &rarr;</button>
         </div>
-        <div class="sliders">
+        <div class="sliders" id="cm-sliders">
           <div class="sl">
             <label class="lab" for="cm-r"><span id="cm-rl">Radius r</span> <output id="cm-ro"></output></label>
             <input type="range" id="cm-r" min="0.3" max="1" step="0.05" value="0.6">
@@ -440,7 +489,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </div>
     <div class="side">
-      <div class="seg tabs mode" id="cm-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="seg tabs mode" id="cm-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
       <div class="cgrid" id="cm-cgrid">
         <span class="rowlab">Scene</span>
         <div class="seg" id="cm-scene" role="group" aria-label="Scene"><button type="button" data-v="string" aria-pressed="true">Puck on a string</button><button type="button" data-v="bend" aria-pressed="false">Car on a bend</button><button type="button" data-v="loop" aria-pressed="false">Vertical loop</button></div>
@@ -468,6 +517,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <summary id="cm-work-sum">Show working</summary>
         <div class="eq" id="cm-eq"></div>
       </details>
+      <div class="qcard" id="cm-q" hidden>
+        <div class="qhead"><span id="cm-q-round"></span><span class="score" id="cm-q-score" aria-live="polite"></span></div>
+        <div id="cm-q-body"></div>
+        <div class="qbtns"><button class="btn btn-primary" id="cm-q-check" type="button">Check</button><button class="btn" id="cm-q-next" type="button">Next &rarr;</button></div>
+      </div>
     </div>
   </section>
 </div>
@@ -484,8 +538,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
 })();
 (function(){
   // circular-motion.html is the one copy of this animation (TODO.md 9o; IAL 87 to 91, IB A.2; no circular motion in 4PH1 beyond
-  // orbital speed, which orbits.html has). This is the Fable half: the pictures and an Explore view. The questions
-  // (?show=predict, the hidden #cm-mode switch) are the second half; they drive the page through window.CM (end of this script).
+  // orbital speed, which orbits.html has). The pictures and Explore view came first (Fable); the Questions mode (#cm-mode,
+  // ?show=predict; 16 Dec 2026) is built inside this script near the end, from the past papers listed there.
   //
   // Three scenes, each a body in a circle with one force (or two) giving the centripetal force:
   //   string  a puck on a string on a smooth (air) table, seen at an angle and from above, with the vector diagram for the
@@ -605,7 +659,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var UA=120, KA=0.4133, UB=96, UC=7.6, UL=9.2;           // picture units per metre: table (and its squash), plan, track, loop
   var S={scene:'string', by:'v', dth:30, road:'dry', arrows:{v:true,a:true,f:false}, limit:null, blank:{}, th0:0, cutAt:null,
          string:{r:0.6,v:2,w:4,m:0.2}, bend:{r:10,v:7,m:1200}, loop:{r:10,v:24,m:500}};
-  var M={}, phase='idle', raf=0, last=0, overlay=null, GEO=null, DR=null, FK=1, noteKey='';
+  var M={}, phase='idle', raf=0, last=0, overlay=null, GEO=null, DR=null, FK=1, noteKey='', QON=false;   // QON: the Questions are open (nothing to drag)
   var svg=$('#cm-view'), goBtn=$('#cm-go'), cutBtn=$('#cm-cut'), slowBtn=$('#cm-slow');
   var levelSeg, sceneSeg, bySeg, dthSeg, roadSeg;
 
@@ -810,7 +864,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(cut){ var qx=ox+cut.x*UB, qy=oy-cut.y*UB; b+=ln(qx,qy,bx,by,'var(--puck)',2.2,' stroke-linecap="round"')+ln(qx-4,qy-4,qx+4,qy+4,'var(--ink)',1.4)+ln(qx-4,qy+4,qx+4,qy-4,'var(--ink)',1.4); }
     else b+=ln(ox,oy,bx,by,'var(--string)',1.7);
     b+=circ(ox,oy,3.2,'var(--ink)')+T(ox-7,oy+15,'O',{a:'end',fs:12.5,w:600,halo:1});
-    var showAB=!cut && !S.blank.c;
+    var showAB=!cut && (!S.blank.c || S.blank.ab);   // blank.ab keeps A and B for the vector-diagram question
     if(showAB){ var thA=M.th-P.dth, ax=ox+rp*Math.cos(thA), ay=oy-rp*Math.sin(thA), atx=-Math.sin(thA), aty=-Math.cos(thA);
       b+=circ(ax,ay,7,'var(--panel)',' stroke="var(--puck)"'+dash(1.4,3,3)+' opacity=".9"');
       if(S.arrows.v) b+=vec(ax,ay,atx,aty,Lv,'var(--vel)',2.6,{extra:' opacity=".5"'});
@@ -823,9 +877,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(S.arrows.v && !(cut && phase==='done')){ b+=vec(bx,by,tx,ty,Lv,'var(--vel)',3)+tipLab(bx,by,tx,ty,Lv,'v','var(--vel)'); }   // stopped at the rim: no arrow
     b+=circ(bx,by,7.5,'var(--puck)',' stroke="var(--puck-sh)" stroke-width="1.2"');
     if(showAB){ b+=Tm([[bx-ix*17,by-iy*17+4.5],[bx-ix*30,by-iy*30+4.5]],'B',{a:'middle',fs:12.5,w:600,c:'var(--ink-soft)',halo:1})+Tm(labA,'A',{a:'middle',fs:12.5,w:600,c:'var(--ink-soft)',halo:1}); }
-    b+=T(130,290,'r = '+fx(P.r,2)+' m,  v = '+n3(P.v)+' m s⁻¹',{a:'middle'});
+    b+=T(130,290,S.blank.v?'r = '+fx(P.r,2)+' m':'r = '+fx(P.r,2)+' m,  v = '+n3(P.v)+' m s⁻¹',{a:'middle'});   // blank.v: the questions give the speed some other way
     if(cut){ b+=T(130,310,'It leaves along the tangent',{a:'middle',c:'var(--puck-sh)',w:600})+T(130,329,'at the speed it had.',{a:'middle',c:'var(--puck-sh)',w:600}); }
-    else { b+=T(130,310,'angle turned θ = '+fx(sw,2)+' rad',{a:'middle'})+T(130,329,'= '+fx(deg(sw),0)+'°',{a:'middle'}); }
+    else if(!S.blank.v){ b+=T(130,310,'angle turned θ = '+fx(sw,2)+' rad',{a:'middle'})+T(130,329,'= '+fx(deg(sw),0)+'°',{a:'middle'}); }
     b+=flush(260,342);
     // --- C: the vector diagram ---
     FK=L.C.f; BOX=[]; PEND=[];
@@ -849,7 +903,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
         c+=eqLine(40,318,'','v²','r','= '+n3(P.a)+' m s⁻²'); } }
     c+=flush(250,342);
     g=at(L.A,a)+at(L.B,b)+(L.C?at(L.C,c):'')+rules(L);
-    if(phase!=='run' && !cut){ var hv=toView(L.B,bx,by); g+=grab(L.B,bx,by,16,'Drag to change the radius');
+    if(phase!=='run' && !cut && !QON){ var hv=toView(L.B,bx,by); g+=grab(L.B,bx,by,16,'Drag to change the radius');
       DR={hx:hv.x, hy:hv.y, R:RANGE.string.r, r:function(p){ var o=toView(L.B,ox,oy); return Math.hypot(p.x-o.x,p.y-o.y)/(UB*L.B.k); }}; }
     geo.O=toView(L.B,ox,oy); geo.upm=UB*L.B.k; geo.obj=toView(L.B,bx,by); geo.pane=L.B; geo.rim=RIM;
     return g; }
@@ -902,9 +956,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     {
       b+=vec(122,188,0,1,LW,'var(--wt)',3.2)+T(113,286,'{W}',{a:'end',fs:13.5,w:600,c:'var(--wt)',halo:1});
       b+=vec(138,230,0,-1,LW,'var(--nor)',3.2)+T(148,140,'{R}',{fs:13.5,w:600,c:'var(--nor)',halo:1});
-      if(!K.off){ b+=vec(92,229,-1,0,Lfr,'var(--force)',3.4)+T(92-Math.max(Lfr,18)/2,219,'{F}',{a:'middle',fs:13.5,w:600,c:'var(--force)',halo:1}); } }
+      if(!K.off){ var Lq=S.blank.c?40:Lfr; b+=vec(92,229,-1,0,Lq,'var(--force)',3.4)+T(92-Math.max(Lq,18)/2,219,'{F}',{a:'middle',fs:13.5,w:600,c:'var(--force)',halo:1}); } }
     b+=T(130,312,'{W} = {R} = '+kN(P.W),{a:'middle'});
-    b+=T(130,331,K.off?'off the track':'friction {F} = '+kN(K.F),{a:'middle',c:K.sliding||K.off?'var(--bad)':'var(--ink)'});
+    b+=T(130,331,K.off?'off the track':'friction {F} = '+(S.blank.c?'?':kN(K.F)),{a:'middle',c:K.sliding||K.off?'var(--bad)':'var(--ink)'});
     b+=flush(260,342);
     // --- C: the friction needed and the largest the track can give ---
     FK=L.C.f; BOX=[]; PEND=[];
@@ -924,7 +978,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       c+=T(125,331,P.grips?'the car grips':'the car slides outwards',{a:'middle',w:600,c:P.grips?'var(--good)':'var(--bad)'}); }
     c+=flush(250,342);
     g=at(L.A,a)+at(L.B,b)+(L.C?at(L.C,c):'')+rules(L);
-    if(phase!=='run' && !K.sliding){ var hv=toView(L.A,cxs,cys); g+=grab(L.A,cxs,cys,17,'Drag to change the radius');
+    if(phase!=='run' && !K.sliding && !QON){ var hv=toView(L.A,cxs,cys); g+=grab(L.A,cxs,cys,17,'Drag to change the radius');
       DR={hx:hv.x, hy:hv.y, R:RANGE.bend.r, r:function(p){ var o=toView(L.A,ox,oy); return Math.hypot(p.x-o.x,p.y-o.y)/(UC*L.A.k); }}; }
     geo.O=toView(L.A,ox,oy); geo.upm=UC*L.A.k; geo.obj=toView(L.A,cxs,cys); geo.pane=L.A;
     return g; }
@@ -992,7 +1046,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
         (P.outcome==='falls' ? ['It leaves the track','before the top:','{R} falls to zero',fx(P.hC,1)+' m above the','bottom.'] : ['It does not reach','the top: it stops',fx(P.hM,1)+' m above the','bottom and rolls','back.']).forEach(function(s,i){ b+=T(208,196+i*19,s,{c:'var(--bad)',w:i<2?600:400}); }); } }
     b+=flush(390,342);
     g=at(L.A,a)+at(L.B,b)+rules(L);
-    if(phase!=='run' && M.stage==='in' && M.t===0){ var hv=toView(L.A,cx,cy-Rt); g+=grab(L.A,cx,cy-Rt,18,'Drag to change the radius');
+    if(phase!=='run' && M.stage==='in' && M.t===0 && !QON){ var hv=toView(L.A,cx,cy-Rt); g+=grab(L.A,cx,cy-Rt,18,'Drag to change the radius');
       DR={hx:hv.x, hy:hv.y, R:RANGE.loop.r, r:function(p){ var ly=(p.y-L.A.y)/L.A.k; return (gy-10.6-ly)/(2*UL); }}; }
     geo.O=toView(L.A,cx,cy); geo.upm=UL*L.A.k; geo.obj=toView(L.A,px,py); geo.pane=L.A; geo.bottom=toView(L.A,cx,gy);
     return g; }
@@ -1329,12 +1383,403 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     return {fit:fit, layout:function(){ return L; }};
   }
   // ---- end of teach kit ----
-  teachPage({svg:svg, mode:'cm-mode', strip:['cm-cgrid','cm-jump-wrap'], q:null});
+  // ---------- Questions (?show=predict; TODO 9o, the Opus half, 16 Dec 2026) ----------
+  // The question kinds come from Alex's IAL Past Paper Index (points 87 to 91) and IB Physics Question Index (A.2), read 16 Dec 2026;
+  // the feedback uses their mark schemes' words. Unreserved papers asked these: 9PH0/01 SAM Q20, Jun 2018 Q17, Jun 2019 Q11, Oct 2020
+  // Q13, Jun 2024 Q18; 9PH0/03 Nov 2021 Q6; IB P2 May 2004 TZ1 A2, May 2004 TZ2 B1, May 2008 TZ2 B4, May 2013 TZ1 A2, May 2014 TZ1 Q8,
+  // May 2014 TZ2 Q9, May 2017 TZ1 Q1, Nov 2020 Q2, May 2021 TZ1 Q2; IB P1 May 2018 TZ2 Q17 and Q23, Nov 2018 Q7. Every WPH14 paper
+  // is reserved (from 2020), as are IB papers from 2022: they give wording only. Every scenario and number here is the page's own.
+  //  cut      the string is cut at P: which way does the puck go? (MS: no force perpendicular to the velocity; continues in a
+  //           straight line, at a tangent; "thrown outwards" is wrong)
+  //  accel    the direction of the acceleration or resultant force (MCQs on both courses)
+  //  omega    revolutions in a time, revolutions per minute or the period to ω, then v = ωr, a = rω² (IB a = 4π²r/T²), F = mrω²
+  //  rad      (IAL 87) degrees to radians, and the time to turn through an angle
+  //  explain  tick what belongs in the answer: why it accelerates at a steady speed (MS: direction changing; velocity is a vector
+  //           so it is changing; a resultant force must act), why the force does no work (perpendicular to the velocity), and the
+  //           passenger "thrown outwards" (MS: Newton's first law, continue in a straight line; an inward force from the car;
+  //           there is no outward force)
+  //  work     (IB) the direction of the centripetal force and the work it does, a two-column MCQ
+  //  grip     will the car grip or slide on the bend (MS: friction between the tyres and the road acts towards the centre;
+  //           as v increases the F needed increases until it exceeds friction and the car slides off)
+  //  vmax     the greatest speed on the bend: IAL from the largest friction force, IB from μs (F_f ≤ μs F_N)
+  //  snap     will the string break (the tension needed against the largest it can take)
+  //  loop     does the car complete the loop, leave the track, or roll back
+  //  vmin     the least speed at the top (MS: reaction force is zero, so mg = mv²/r)
+  //  contact  where the contact force is largest, and the reaction force at the bottom (R − W = mv²/r) or the top (R + W = mv²/r)
+  //  fbd      draw-it (tools/DRAWING-DIAGRAMS.md row 7): the free-body diagrams at the bottom and the top of the loop (MS: one weight
+  //           force in each, vertically downwards; reaction up at the bottom, down at the top; no extra centripetal force arrow)
+  //  dv       (IAL 89) draw-it (row 8): complete the vector diagram for Δv (MS: third side identified as Δv, approximately towards
+  //           the centre)
+  var Q={on:false, n:0, right:0, tried:0, k:null, check:null, pick:null, ans:null, done:false, onPick:null, seq:null, fbd:null, multi:null, A:null};
+  var qBody=$('#cm-q-body'), qChk=$('#cm-q-check'), qNx=$('#cm-q-next'), resetBtn=$('#cm-reset');
+  var KINDS_IAL=['cut','omega','grip','accel','loop','rad','explain','vmax','contact','fbd','snap','dv','vmin'];
+  var KINDS_IB=['cut','omega','grip','accel','loop','explain','work','vmax','contact','fbd','snap','vmin'];
+  var Q_HIDE=['cm-cgrid','cm-jump-wrap','cm-note','cm-stats','cm-work','cm-sliders'];
+  function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function gT(){ return fx(gNow(),ib()?1:2); }
+  function score(){ var s=$('#cm-q-score'); s.textContent=Q.right+' / '+Q.tried; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); }
+  function verdict(ok, html){ return '<div class="qverdict '+(ok===null?'wait':ok?'ok':'no')+'">'+html+'</div>'; }
+  function mp(ok, t){ return '<span class="v '+(ok?'ok':'no')+'"><i>'+(ok?'✓':'✗')+'</i>'+t+'</span>'; }
+  function body(prompt, extra){ qBody.innerHTML='<p class="qprompt">'+FR(sy(prompt))+'</p>'+(extra?sy(extra):'')+'<div id="cm-q-v" aria-live="polite"></div>'; }
+  // the verdict, with any working lined up on its = signs
+  function setV(html, work){ $('#cm-q-v').innerHTML=FR(sy(html)); if(work){ var v=$('#cm-q-v .qverdict'), e=document.createElement('div'); e.className='eq'; e.innerHTML=FR(sy(work.join('<br>'))); v.appendChild(e); alignEquals(e); } }
+  function mark(ok){ Q.done=true; Q.tried++; if(ok) Q.right++; score(); qChk.hidden=true; qHide(); draw(); }
+  function opts(list, head){
+    return (head?'<div class="qtabh" aria-hidden="true"><span></span><span>'+head[0]+'</span><span>'+head[1]+'</span></div>':'')+
+      '<div class="qopts'+(head?' tab':'')+'" id="cm-qo">'+list.map(function(t,i){
+        return '<button type="button" data-i="'+i+'" aria-pressed="false">'+(head?'<span class="ol">'+'ABCD'[i]+'</span><span>'+t[0]+'</span><span>'+t[1]+'</span>':FR(t))+'</button>'; }).join('')+'</div>'; }
+  function wireOpts(){ var el=$('#cm-qo'); el.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b||Q.done) return;
+    each(el.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); Q.pick=+b.dataset.i; }); }
+  function markOpts(right){ each($('#cm-qo').children, function(b,i){ b.disabled=true; if(i===right) b.classList.add('is-right'); else if(i===Q.pick) b.classList.add('is-wrong'); }); }
+  // tick every statement that belongs in the answer
+  function multi(list){ return '<div class="qopts multi" id="cm-qo">'+list.map(function(t,i){ return '<button type="button" data-i="'+i+'" aria-pressed="false"><span class="tk" aria-hidden="true">□</span><span>'+t+'</span></button>'; }).join('')+'</div>'; }
+  function wireMulti(){ var el=$('#cm-qo'); Q.multi=[]; el.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b||Q.done) return;
+    var on=!pressed(b); b.setAttribute('aria-pressed',String(on)); b.querySelector('.tk').textContent=on?'■':'□'; Q.multi[+b.dataset.i]=on; }); }
+  function numIn(unit, lab){ return '<div class="qnum"><input id="cm-qin" type="text" inputmode="decimal" autocomplete="off" aria-label="'+lab+' in '+unit+'"><span>'+unit+'</span></div>'; }
+  function readNum(){
+    var el=$('#cm-qin'); if(!el) return null;
+    var t=(el.value||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(m){ return '^'+m.replace(/./g,function(c){ return ({'⁻':'-','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'})[c]; }); });
+    t=t.replace(/[x×*]10\^?/i,'e').replace(/,/g,'.');
+    var v=parseFloat(t); return isFinite(v) ? v : null; }
+  function within(v, t, tol){ return v!=null && Math.abs(v-t)<=tol*Math.abs(t); }
+  function ask(){ setV(verdict(null,'Type your answer first.')); }
+  function choose(){ setV(verdict(null,'Choose an answer first.')); }
+  // nothing to drag, no readings: Play, Reset and Slow motion come back once the question is marked, to watch it again
+  function qHide(){ Q_HIDE.forEach(function(id){ $('#'+id).hidden=true; }); cutBtn.hidden=true; goBtn.hidden=resetBtn.hidden=slowBtn.hidden=!Q.done; }
+  function qset(o){ var d={blank:{c:true}, arrows:{v:true,a:false,f:false}, limit:null, cutAt:null, angle:0, by:'v', dth:30}, k; for(k in o) d[k]=o[k]; set(d); qHide(); }
+  function reveal(o){ var k; if(o.blank) S.blank=o.blank; if(o.arrows) for(k in o.arrows) S.arrows[k]=o.arrows[k]; noteKey=''; draw(); }
+  function inPane(Pn, html){ return '<g transform="translate('+f1(Pn.x)+' '+f1(Pn.y)+') scale('+Pn.k+')">'+html+'</g>'; }
+  function unit(x,y){ var l=Math.hypot(x,y)||1; return [x/l,y/l]; }
+  // an option drawn on the picture: an arrow (or a point) with a letter, to click
+  function stateOf(id){ return Q.done ? (id===Q.ans ? 'ok' : (id===Q.pick ? 'no' : '')) : (id===Q.pick ? 'sel' : ''); }
+  function colOf(st){ return st==='ok'?'var(--good)':st==='no'?'var(--bad)':st==='sel'?'var(--topic)':'var(--ink-soft)'; }
+  function optArrow(id, x, y, d, L, lab, desc){ var st=stateOf(id), c=colOf(st), x2=x+d[0]*L, y2=y+d[1]*L;
+    return '<g class="pick" data-pick="'+id+'" tabindex="0" role="button" aria-pressed="'+(id===Q.pick)+'" aria-label="Arrow '+lab+', '+desc+'">'+
+      circ(x2,y2,15,'transparent',' class="pk"')+arrow(x,y,x2,y2,c,st?3.2:2.4,st?'':' stroke-dasharray="5 4"')+
+      txt(x+d[0]*(L+14),y+d[1]*(L+14)+4.5,lab,{a:'middle',fs:14,w:700,c:c,halo:1})+'</g>'; }
+  function optCurve(id, O, R, a0, da, lab, desc){ var st=stateOf(id), c=colOf(st), p=[], i, n=16;
+    for(i=0;i<=n;i++){ var a=a0+da*i/n; p.push([O.x+R*Math.cos(a), O.y-R*Math.sin(a)]); }
+    var e=p[n], e1=p[n-1], d=unit(e[0]-e1[0],e[1]-e1[1]), o=unit(e[0]-O.x,e[1]-O.y);
+    return '<g class="pick" data-pick="'+id+'" tabindex="0" role="button" aria-pressed="'+(id===Q.pick)+'" aria-label="Arrow '+lab+', '+desc+'">'+
+      circ(e[0],e[1],15,'transparent',' class="pk"')+pl(p.slice(0,n),c,st?3.2:2.4,st?'':' stroke-dasharray="5 4"')+arrow(e1[0]-d[0]*6,e1[1]-d[1]*6,e[0]+d[0]*2,e[1]+d[1]*2,c,st?3.2:2.4)+
+      txt(e[0]-o[0]*16+d[0]*6,e[1]-o[1]*16+d[1]*6+4.5,lab,{a:'middle',fs:14,w:700,c:c,halo:1})+'</g>'; }
+  function optPoint(id, x, y, lab, desc){ var on=Q.seq && Q.seq.indexOf(id)>=0, c=on?'var(--topic)':'var(--ink)';
+    return '<g class="pick" data-pick="'+id+'" tabindex="0" role="button" aria-pressed="'+on+'" aria-label="'+desc+'">'+circ(x,y,13,'transparent',' class="pk"')+circ(x,y,on?5:4,c)+'</g>'; }
+
+  var K={};
+  // 1. The string is cut at P: which way does the puck go?
+  K.cut=function(){ var r=rnd([0.5,0.55,0.6]), v=rnd([1.5,2,2.5]), P=rnd([30,45,135,150,210,225,315,330]);
+    qset({scene:'string', r:r, v:v, m:0.2, angle:P-110, cutAt:P});
+    var ids=shuffle(['t','o','c','d']), L={}; ids.forEach(function(k,i){ L[k]='ABCD'[i]; }); Q.ans='t'; Q.L=L;
+    CM.overlay=function(Lay, geo){ var a=P*Math.PI/180, R=r*geo.upm, O=geo.O, p=[O.x+R*Math.cos(a), O.y-R*Math.sin(a)], k=geo.pane.k,
+      t=[-Math.sin(a),-Math.cos(a)], o=[Math.cos(a),-Math.sin(a)], dg=unit(t[0]+o[0],t[1]+o[1]), g='';
+      g+=optArrow('o',p[0],p[1],o,46*k,L.o,'straight out from the centre')+optArrow('d',p[0],p[1],dg,54*k,L.d,'between the tangent and straight out');
+      g+=optCurve('c',O,R,a,1.0,L.c,'curving round, on along the circle')+optArrow('t',p[0],p[1],t,58*k,L.t,'along the tangent');
+      g+=circ(p[0],p[1],5,'var(--panel)',' stroke="var(--ink)" stroke-width="1.6"')+txt(p[0]-o[0]*16,p[1]-o[1]*16+4.5,'P',{a:'middle',fs:13,w:600,c:'var(--ink)',halo:1});
+      return g; };
+    Q.onPick=function(id){ Q.pick=id; draw(); };
+    body('The puck moves anticlockwise round the circle at a steady speed. The string is cut when the puck is at <b>P</b>. Which arrow shows the path of the puck after the string is cut? Click an arrow on the view from above.');
+    Q.check=function(){ if(Q.pick==null){ setV(verdict(null,'Click an arrow on the picture first.')); return; } var ok=Q.pick==='t'; mark(ok);
+      var why={o:'It is not thrown outwards: there is no outward force on it. ', c:'It cannot keep curving: with no force towards the centre, nothing changes the direction of its velocity. ', d:'Nothing pushes it outwards, so it cannot turn away from its direction of motion. '};
+      setV(verdict(ok,(ok?'Yes. ':'Not quite: arrow '+L.t+'. '+(why[Q.pick]||''))+'When the string is cut the tension becomes zero, so there is <b>no force perpendicular to the velocity</b>. With no resultant force (Newton’s first law) the puck continues in a <b>straight line, at a tangent</b> to the circle, at the speed it had. Watch it go.'));
+      play(); };
+  };
+
+  // 2. Which arrow shows the acceleration (or the resultant force)?
+  K.accel=function(){ var w=rnd(['string','top','bottom']), what=rnd(['acceleration','resultant force']), r, u, P, th;
+    if(w==='string'){ r=rnd([0.5,0.6,0.7]); th=rnd([25,60,115,150,205,240,295,330]); qset({scene:'string', r:r, v:2, m:0.2, angle:th, arrows:{v:false,a:false,f:false}}); }
+    else { r=rnd([7,8,9,10,11]); P=CM.plan({scene:'loop', r:r, v:0}); u=Math.min(26,Math.ceil(P.uMin*1.15)); qset({scene:'loop', r:r, v:u, m:500, arrows:{v:false,a:false,f:false}}); seek(w); }
+    var ids=shuffle(['i','o','f','b']), L={}; ids.forEach(function(k,i){ L[k]='ABCD'[i]; }); Q.ans='i'; Q.L=L;
+    CM.overlay=function(Lay, geo){ var O=geo.O, b=geo.obj, k=geo.pane.k, u_=unit(b.x-O.x,b.y-O.y), fw=[u_[1],-u_[0]], len=44*k, g='';
+      g+=optArrow('i',b.x,b.y,[-u_[0],-u_[1]],len,L.i,w==='string'?'towards the centre':(w==='top'?'down, towards the centre':'up, towards the centre'));
+      g+=optArrow('o',b.x,b.y,u_,len,L.o,w==='string'?'away from the centre':(w==='top'?'up, away from the centre':'down, away from the centre'));
+      g+=optArrow('f',b.x,b.y,fw,len,L.f,'forwards, the way it is moving')+optArrow('b',b.x,b.y,[-fw[0],-fw[1]],len,L.b,'backwards');
+      return g; };
+    Q.onPick=function(id){ Q.pick=id; draw(); };
+    var where = w==='string' ? 'The puck moves anticlockwise round the circle at a steady speed on a smooth table.' :
+      (w==='top' ? 'The car is at the <b>top</b> of the loop, moving to the left.' : 'The car is at the <b>bottom</b> of the loop, moving to the right.')+' Friction and air resistance are negligible.';
+    body(where+' Which arrow shows the direction of its <b>'+what+'</b>? Click an arrow on the picture.');
+    Q.check=function(){ if(Q.pick==null){ setV(verdict(null,'Click an arrow on the picture first.')); return; } var ok=Q.pick==='i'; mark(ok);
+      var fwd=Q.pick==='f'||Q.pick==='b', out=Q.pick==='o';
+      var t=(ok?'Yes. ':'Not quite: arrow '+L.i+'. '+(fwd?'The '+what+' is not along the velocity: at a steady speed nothing speeds it up or slows it down. ':out?'Nothing pulls it outwards. ':''))+
+        'In circular motion the velocity is along the tangent, and its direction is always changing. The '+what+' is <b>perpendicular to the velocity, towards the centre</b> of the circle.';
+      if(w==='string') t+=' Here the tension in the string pulls the puck towards the centre.';
+      else if(w==='top') t+=' At the top the weight and the {Rname} both act downwards, towards the centre: {R} + {W} = [[mv²|r]].';
+      else t+=' At the bottom the {Rname} up is larger than the weight down, so the resultant force is upwards, towards the centre: {R} − {W} = [[mv²|r]].';
+      setV(verdict(ok,t)); reveal({arrows:{v:true,a:true,f:w!=='string'}, blank:w==='string'?{c:true}:{}}); };
+  };
+
+  // 3. From revolutions, revolutions per minute or the period to ω, then v, a or F
+  K.omega=function(){ var r=rnd([0.4,0.5,0.6,0.75,0.8]), m=rnd([0.1,0.15,0.2,0.25,0.3]), how=rnd(['rpm','revs','T']), w, giv, wl, n, N, t, T;
+    if(how==='rpm'){ n=rnd([24,30,36,40,45,48]); w=2*Math.PI*n/60; giv='It makes '+n+' revolutions per minute.'; wl=['ω = [[2π × '+n+'|60]]']; }
+    else if(how==='revs'){ do{ N=rnd([5,8,10,12,15,20]); t=rnd([6,8,10,12,15,20,25]); w=2*Math.PI*N/t; }while(w<2.2 || w>7.2); giv='It makes '+N+' revolutions in '+t+'.0 s.'; wl=['ω = [[2π × '+N+'|'+t+'.0]]']; }
+    else { T=rnd([1.0,1.2,1.5,1.6,2.0,2.5]); w=2*Math.PI/T; giv='The period of its motion is '+fx(T,1)+' s.'; wl=['ω = [[2π|T]]','ω = [[2π|'+fx(T,1)+']]']; }
+    wl.push('ω = '+n3(w)+' rad s⁻¹');
+    var want=rnd(['w','v','a','F']), ans, un, lab, v=w*r, a=w*w*r;
+    if(want==='w'){ ans=w; un='rad s⁻¹'; lab='angular velocity ω'; }
+    if(want==='v'){ ans=v; un='m s⁻¹'; lab='speed v'; wl.push('v = ωr','v = '+n4(w)+' × '+fx(r,2),'v = '+n3(v)+' m s⁻¹'); }
+    if(want==='a'){ ans=a; un='m s⁻²'; lab='centripetal acceleration a';
+      if(how==='T' && ib()){ wl=['a = [[4π²r|T²]]','a = [[4π² × '+fx(r,2)+'|'+fx(T,1)+'²]]','a = '+n3(a)+' m s⁻²']; }
+      else wl.push('a = rω²','a = '+fx(r,2)+' × '+n4(w)+'²','a = '+n3(a)+' m s⁻²'); }
+    if(want==='F'){ ans=m*a; un='N'; lab='tension in the string'; wl.push('F = mrω²','F = '+fx(m,2)+' × '+fx(r,2)+' × '+n4(w)+'²','F = '+n3(m*a)+' N'); }
+    qset({scene:'string', by:'w', w:w, r:r, m:m, blank:{c:true, v:true}});
+    body('A puck of mass '+fx(m,2)+' kg on a string moves in a horizontal circle of radius '+fx(r,2)+' m on a smooth table. '+giv+' Calculate the <b>'+lab+'</b>'+(want==='F'?' (the centripetal force on the puck)':'')+'.',
+      numIn(un, Cap(lab)));
+    Q.check=function(){ var x=readNum(); if(x==null) return ask(); var ok=within(x,ans,0.02), why=''; mark(ok);
+      if(!ok && (want==='w'||want==='v') && within(x, ans/(2*Math.PI), 0.03)) why='Each revolution is 2π radians, so ω = 2πf. ';
+      else if(!ok && how==='rpm' && (want==='w'||want==='v') && within(x, ans*60, 0.03)) why='Revolutions per minute: divide by 60 to get revolutions per second. ';
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. '+why)+'The answer is '+n3(ans)+' '+un+'.'), wl);
+      reveal({blank:{c:true}}); play(); };
+  };
+
+  // 4. (IAL 87) Degrees and radians
+  K.rad=function(){ var th=rnd([60,120,135,150,210,240,270,300]), w=rnd([2,2.5,3,4,5]), tr=th*Math.PI/180;
+    qset({scene:'string', by:'w', w:w, r:0.6, m:0.2, angle:0, blank:{c:true, v:true}, arrows:{v:true,a:false,f:false}});
+    if(Math.random()<0.5){
+      var o=shuffle([[tr,'r'],[th/180,'n'],[th*Math.PI/90,'d'],[th*Math.PI/360,'h']]), right=o.map(function(x){ return x[1]; }).indexOf('r'); Q.ans=right;
+      body('The puck starts on the dashed line and turns anticlockwise through an angle of '+th+'°. What is this angle in <b>radians</b>?', opts(o.map(function(x){ return n3(x[0])+' rad'; })));
+      wireOpts();
+      Q.check=function(){ if(Q.pick==null) return choose(); var ok=Q.pick===right; mark(ok); markOpts(right);
+        setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+'A full turn, 360°, is 2π radians, so 180° is π radians.'), ['θ = '+th+' × [[π|180]]','θ = '+n3(tr)+' rad']);
+        reveal({blank:{c:true}}); advance(tr/w); };
+    } else {
+      var t=tr/w;
+      body('The puck turns at a steady angular velocity of '+fx(w,1)+' rad s⁻¹. Calculate the <b>time</b> it takes to turn through '+th+'°.', numIn('s','Time'));
+      Q.check=function(){ var x=readNum(); if(x==null) return ask(); var ok=within(x,t,0.02), why=''; mark(ok);
+        if(!ok && within(x, th/w, 0.02)) why='ω is in radians per second, so turn the angle into radians first. ';
+        setV(verdict(ok,(ok?'Yes. ':'Not quite. '+why)+'The time is '+n3(t)+' s.'), ['θ = '+th+' × [[π|180]]','θ = '+n4(tr)+' rad','ω = [[θ|t]]','t = [[θ|ω]]','t = [['+n4(tr)+'|'+fx(w,1)+']]','t = '+n3(t)+' s']);
+        reveal({blank:{c:true}}); advance(t); };
+    } };
+
+  // 5. Tick what belongs in the answer
+  var EXPLAIN=[
+    {sc:'string', q:'The puck moves in a circle at a <b>constant speed</b>. Explain why it is <b>accelerating</b>. Choose every statement that belongs in the answer.',
+     ok:['The direction of its motion is changing.','Velocity is a vector, so its velocity is changing.','A resultant force must be acting on it, towards the centre.'],
+     no:['Its speed is changing as it goes round.','The forces on it are balanced.','A centrifugal force acts on it, outwards.'],
+     end:'Acceleration is the rate of change of <b>velocity</b>. The speed is constant, but the direction is always changing, so the velocity is changing and the puck is accelerating. A resultant force must be acting: the tension, towards the centre.'},
+    {sc:'string', q:'The tension in the string does <b>no work</b> on the puck as it goes round. Explain why. Choose every statement that belongs in the answer.',
+     ok:['The tension is always perpendicular to the velocity.','There is no displacement in the direction of the force.','So the kinetic energy of the puck, and its speed, do not change.'],
+     no:['The tension is zero while the puck moves.','The puck is not moving towards the centre, so it is not moving.','An outward force balances the tension.'],
+     end:'Work done = force × distance moved in the direction of the force. The tension is perpendicular to the velocity at every moment, so the puck never moves along the force: the work done is zero and its speed stays the same.'},
+    {sc:'bend', q:'A passenger in a car going round a bend says they are “thrown outwards”. Explain what is really happening. Choose every statement that belongs in the answer.',
+     ok:['Without a force on them, the passenger would continue in a straight line (Newton’s first law).','The car (the seat or the door) exerts an inward force on the passenger, towards the centre.','There is no outward force on the passenger.'],
+     no:['A centrifugal force pushes the passenger outwards.','Friction between the tyres and the road pushes the passenger outwards.','The passenger speeds up as the car turns.'],
+     end:'The passenger’s body would carry on in a straight line. The car turns towards the centre and pushes on them (an inward force), so they move in a circle too. It only feels like being thrown outwards: there is no outward force.'}];
+  K.explain=function(){ var E=rnd(EXPLAIN);
+    if(E.sc==='string') qset({scene:'string', r:0.6, v:2, m:0.2, arrows:{v:true,a:false,f:false}}); else qset({scene:'bend', r:10, v:8, m:1200, road:'dry'});
+    var all=shuffle(E.ok.map(function(t){ return [t,true]; }).concat(E.no.map(function(t){ return [t,false]; })));
+    body(E.q, multi(all.map(function(x){ return x[0]; }))); wireMulti();
+    Q.check=function(){ var ch=Q.multi||[], any=ch.some(Boolean); if(!any) return setV(verdict(null,'Choose at least one statement first.'));
+      var ok=all.every(function(x,i){ return !!ch[i]===x[1]; }), lines=''; mark(ok);
+      each($('#cm-qo').children, function(b,i){ b.disabled=true; if(all[i][1]) b.classList.add('is-right'); else if(ch[i]) b.classList.add('is-wrong'); });
+      all.forEach(function(x,i){ if(x[1]) lines+=mp(!!ch[i], x[0]+(ch[i]?'':' (this belongs in the answer)')); else if(ch[i]) lines+=mp(false, x[0]+' (not true)'); });
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+lines+'<span class="v" style="padding-left:0">'+E.end+'</span>'));
+      reveal({arrows:{v:true,a:true,f:true}}); play(); };
+  };
+
+  // 6. (IB) The centripetal force and the work it does
+  K.work=function(){ var rows=[['towards the centre','zero'],['towards the centre','F × πr'],['along the velocity','zero'],['along the velocity','F × πr']], right=0;
+    qset({scene:'string', r:0.6, v:2, m:0.2, arrows:{v:true,a:false,f:false}});
+    body('A puck moves at a constant speed in a horizontal circle of radius r on a smooth table. The centripetal force on it is F. Which row gives the direction of F and the <b>work done by F</b> in half a revolution?', opts(rows,['Direction of F','Work done']));
+    wireOpts();
+    Q.check=function(){ if(Q.pick==null) return choose(); var ok=Q.pick===right; mark(ok); markOpts(right);
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+'The centripetal force acts towards the centre, perpendicular to the velocity. There is no displacement in the direction of the force, so the work done is <b>zero</b> and the kinetic energy does not change. (πr is the distance round half the circle, not a distance along the force.)'));
+      reveal({arrows:{v:true,a:false,f:true}}); play(); };
+  };
+
+  // the bend: a speed that is clearly below or clearly above the top speed
+  function bendDeal(grip){ var tries=0, c;
+    do{ c={road:rnd(['dry','wet','icy']), r:6+Math.floor(Math.random()*9), m:800+100*Math.floor(Math.random()*13), v:3+0.5*Math.floor(Math.random()*21)};
+      c.P=CM.plan({scene:'bend', road:c.road, r:c.r, v:c.v, m:c.m}); c.q=c.P.Fneed/c.P.Fmax; }
+    while(tries++<500 && (grip ? !(c.q<0.82 && c.q>0.35) : !(c.q>1.2 && c.q<2.2)));
+    return c; }
+  function fmaxText(c){ return ib() ? 'The coefficient of static friction between the tyres and the track is '+fx(ROADS[c.road].mu,2)+'.' : 'The largest friction force between the tyres and the track is '+kN(c.P.Fmax)+'.'; }
+
+  // 7. Will the car grip or slide?
+  K.grip=function(){ var c=bendDeal(Math.random()<0.5), P=c.P, o=['It follows the circle: friction gives all the centripetal force it needs.','It slides outwards, on a path of larger radius, and leaves the track.','It slides inwards, towards the centre of the circle.'], right=P.grips?0:1;
+    qset({scene:'bend', road:c.road, r:c.r, v:c.v, m:c.m}); Q.ans=right;
+    body('A car of mass '+sp(String(c.m))+' kg drives round a flat circular track of radius '+c.r+' m at '+fx(c.v,1)+' m s⁻¹. '+fmaxText(c)+' What happens?', opts(o));
+    wireOpts();
+    Q.check=function(){ if(Q.pick==null) return choose(); var ok=Q.pick===right; mark(ok); markOpts(right);
+      var W=['F = [[mv²|r]]','F = [['+c.m+' × '+fx(c.v,1)+'²|'+c.r+']]','F = '+n3(P.Fneed)+' N'];
+      if(ib()) W.push('{F} ≤ μ<sub>s</sub>{R}','μ<sub>s</sub>{R} = '+fx(P.mu,2)+' × '+c.m+' × '+gT(),'μ<sub>s</sub>{R} = '+n3(P.Fmax)+' N');
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+'The friction force between the tyres and the road acts towards the centre of the circle: it is the centripetal force. The car needs '+kN(P.Fneed)+'; the largest friction force is '+kN(P.Fmax)+'. '+
+        (P.grips?'That is enough, so the car follows the circle.':'The force needed is more than friction can give, so the car cannot follow the circle: it slides outwards on a path of larger radius.')), W);
+      reveal({blank:{}}); play(); };
+  };
+
+  // 8. The greatest speed on the bend
+  K.vmax=function(){ var c; do{ c=bendDeal(true); c.road=rnd(['dry','wet']); c.P=CM.plan({scene:'bend', road:c.road, r:c.r, v:c.v, m:c.m}); }while(c.P.vmax<3.5 || c.P.vmax>12.8);
+    var P=c.P; qset({scene:'bend', road:c.road, r:c.r, v:3, m:c.m, arrows:{v:true,a:false,f:false}});
+    body('A car of mass '+sp(String(c.m))+' kg drives round a flat circular track of radius '+c.r+' m. '+fmaxText(c)+' Calculate the <b>greatest speed</b> at which the car can go round without sliding.', numIn('m s⁻¹','Greatest speed'));
+    var W = ib() ? ['[[mv²|r]] = μ<sub>s</sub>mg','v² = μ<sub>s</sub>gr','v² = '+fx(P.mu,2)+' × '+gT()+' × '+c.r,'v = '+n3(P.vmax)+' m s⁻¹']
+                 : ['[[mv²|r]] = F<sub>max</sub>','[['+c.m+' × v²|'+c.r+']] = '+n4(P.Fmax),'v² = [['+n4(P.Fmax)+' × '+c.r+'|'+c.m+']]','v = '+n3(P.vmax)+' m s⁻¹'];
+    Q.check=function(){ var x=readNum(); if(x==null) return ask(); var ok=within(x,P.vmax,0.02); mark(ok);
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+'At the greatest speed the centripetal force needed, [[mv²|r]], equals the largest friction force. Any faster and the force needed exceeds friction, and the car slides off. The car now goes round just below this speed.'), W);
+      qset({scene:'bend', road:c.road, r:c.r, v:Math.floor(P.vmax*2)/2, m:c.m, blank:{}, arrows:{v:true,a:false,f:true}}); play(); };
+  };
+
+  // 9. Will the string break?
+  K.snap=function(){ var br=Math.random()<0.5, r, v, m, F, lim, P;
+    do{ r=rnd([0.4,0.5,0.6,0.8]); v=rnd([1.5,2,2.5,3]); m=rnd([0.2,0.25,0.3,0.4,0.5]); F=m*v*v/r; lim=+((br?F/rnd([1.25,1.4,1.6]):F/rnd([0.65,0.75,0.8])).toPrecision(2)); }
+    while(br ? F<lim*1.15 : F>lim*0.85);
+    qset({scene:'string', r:r, v:v, m:m, limit:lim, angle:rnd([0,90,180,270])});
+    var o=['Yes: the tension needed is more than the string can take.','No: the string can take the tension needed.'], right=br?0:1; Q.ans=right;
+    body('A puck of mass '+fx(m,2)+' kg on a string moves in a horizontal circle of radius '+fx(r,2)+' m on a smooth table at '+fx(v,1)+' m s⁻¹. The string breaks if the tension in it is more than '+sig(lim,2)+' N. Does the string <b>break</b>?', opts(o));
+    wireOpts();
+    Q.check=function(){ if(Q.pick==null) return choose(); var ok=Q.pick===right; mark(ok); markOpts(right);
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+'The tension is the centripetal force: it must be [[mv²|r]] = '+n3(F)+' N. '+(br?'That is more than '+sig(lim,2)+' N, so the string breaks. Then there is no centripetal force: the puck continues in a straight line, at a tangent.':'That is less than '+sig(lim,2)+' N, so the string holds.')),
+        ['F = [[mv²|r]]','F = [['+fx(m,2)+' × '+fx(v,1)+'²|'+fx(r,2)+']]','F = '+n3(F)+' N']);
+      play(); };
+  };
+
+  // the loop: a speed at the bottom that clearly completes it, leaves the track or rolls back
+  function loopDeal(want){ var c=[], r, u, x, g=gNow();
+    for(r=6;r<=12;r++) for(u=8;u<=26;u++){ x=u*u/(g*r);
+      if(want==='loops' ? x>=5.6 : want==='falls' ? (x>2.4 && x<4.4) : x<1.7) c.push({r:r,u:u}); }
+    return rnd(c); }
+  // 10. Does the car complete the loop?
+  K.loop=function(){ var want=rnd(['loops','loops','falls','back']), c=loopDeal(want), m=rnd([300,400,500,600]);
+    var o=['It goes all the way round the loop.','It leaves the track before the top and falls.','It stops below the height of O, still on the track, and rolls back.'], right={loops:0,falls:1,back:2}[want]; Q.ans=right;
+    qset({scene:'loop', r:c.r, v:c.u, m:m});
+    var P=plan();
+    body('A roller-coaster car enters a vertical loop of radius '+c.r+' m at '+c.u+' m s⁻¹. It is not held on to the track, and friction is negligible. What happens? (g = '+gT()+' N kg⁻¹)', opts(o));
+    wireOpts();
+    Q.check=function(){ if(Q.pick==null) return choose(); var ok=Q.pick===right; mark(ok); markOpts(right);
+      var W=['<b>Speed at the top</b>','½mu² = ½mv² + mg(2r)','v² = u² − 4gr','v² = '+c.u+'² − 4 × '+gT()+' × '+c.r,'v² = '+n4(P.vTop2)+' m² s⁻²'];
+      if(P.vTop2>0) W.push('v = '+n3(P.vTop)+' m s⁻¹'); else W.push('v² cannot be negative: the car cannot reach the top.');
+      W.push('<b>Least speed at the top</b>','mg = [[mv²|r]]','v = √(gr)','v = √('+gT()+' × '+c.r+')','v = '+n3(P.vMinTop)+' m s⁻¹');
+      var t = want==='loops' ? 'At the top it would have '+n3(P.vTop)+' m s⁻¹. That is more than the least speed, √(gr) = '+n3(P.vMinTop)+' m s⁻¹, at which the weight alone gives the centripetal force, so the track still pushes on it and it goes round.' :
+              want==='falls' ? 'It is too slow to reach the top at √(gr) = '+n3(P.vMinTop)+' m s⁻¹. As it climbs the {Rname} falls to zero; the track cannot pull, so the car leaves the track and falls as a projectile.' :
+              'Its kinetic energy, ½mu², is less than mgr, the gain in potential energy up to the height of O. It stops below O, where the track still holds it, and rolls back.';
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+t), want==='back'?['½mu² = mgh','h = [[u²|2g]]','h = [['+c.u+'²|2 × '+gT()+']]','h = '+n3(P.hM)+' m, less than r = '+c.r+' m']:W);
+      reveal({blank:{}, arrows:{v:true,a:false,f:true}}); play(); };
+  };
+
+  // 11. The least speed at the top of the loop
+  K.vmin=function(){ var r=rnd([6,7,8,9,10,11,12]), P=CM.plan({scene:'loop', r:r, v:20}), v=P.vMinTop;
+    qset({scene:'loop', r:r, v:Math.min(26,Math.ceil(P.uMin)), m:500, arrows:{v:true,a:false,f:false}});
+    body('A roller-coaster car goes round a vertical loop of radius '+r+' m. It is not held on to the track. Calculate the <b>least speed</b> it can have at the top of the loop without losing contact with the track. (g = '+gT()+' N kg⁻¹)', numIn('m s⁻¹','Least speed'));
+    Q.check=function(){ var x=readNum(); if(x==null) return ask(); var ok=within(x,v,0.02); mark(ok);
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+'At the least speed the {Rname} at the top is zero: the minimum value of the reaction force is zero, so the weight alone gives the centripetal force. The car now enters just fast enough: see the free-body diagram at the top.'),
+        ['{R} + {W} = [[mv²|r]]','{R} = 0','mg = [[mv²|r]]','v² = gr','v² = '+gT()+' × '+r,'v = '+n3(v)+' m s⁻¹']);
+      reveal({blank:{}, arrows:{v:true,a:false,f:true}}); seek('top'); };
+  };
+
+  // 12. Where the contact force is largest, or the contact force at the bottom or the top
+  K.contact=function(){ var c=loopDeal('loops'), m=rnd([300,400,500,600]), w=rnd(['where','bottom','top']), P, g=gNow();
+    qset({scene:'loop', r:c.r, v:c.u, m:m}); P=plan();
+    if(w==='where'){ var o=['At the bottom','Halfway up the loop','At the top','It is the same all the way round'], right=0; Q.ans=right;
+      body('A roller-coaster car goes all the way round a vertical loop. Where is the <b>{Rname}</b> of the track on the car largest?', opts(o));
+      wireOpts();
+      Q.check=function(){ if(Q.pick==null) return choose(); var ok=Q.pick===right; mark(ok); markOpts(right);
+        setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+'At the bottom {R} − {W} = [[mv²|r]], so {R} is the weight plus [[mv²|r]], and the speed is greatest there. At the top {R} + {W} = [[mv²|r]], so {R} is [[mv²|r]] minus the weight, and the speed is least. The reaction force is minimum at the top and maximum at the bottom.'));
+        reveal({blank:{}, arrows:{v:true,a:false,f:true}}); seek('bottom'); };
+      return; }
+    var top=w==='top', vt=top?+sig(P.vTop,3):c.u, R=top?m*(vt*vt/c.r-g):m*(c.u*c.u/c.r+g);
+    body('A roller-coaster car of mass '+m+' kg goes round a vertical loop of radius '+c.r+' m. '+(top?'It passes the <b>top</b> at '+sig(vt,3)+' m s⁻¹.':'It passes the <b>bottom</b> at '+c.u+' m s⁻¹.')+' Calculate the <b>{Rname}</b> {R} of the track on the car there. (g = '+gT()+' N kg⁻¹)', numIn('N',Cap(plainText(sy('{Rname}')))));
+    var W=top?['{R} + {W} = [[mv²|r]]','{R} + '+m+' × '+gT()+' = [['+m+' × '+sig(vt,3)+'²|'+c.r+']]','{R} + '+n4(m*g)+' = '+n4(m*vt*vt/c.r),'{R} = '+n3(R)+' N']
+             :['{R} − {W} = [[mv²|r]]','{R} − '+m+' × '+gT()+' = [['+m+' × '+c.u+'²|'+c.r+']]','{R} − '+n4(m*g)+' = '+n4(m*c.u*c.u/c.r),'{R} = '+n3(R)+' N'];
+    Q.check=function(){ var x=readNum(); if(x==null) return ask(); var ok=within(x,R,0.02), why=''; mark(ok);
+      if(!ok && within(x, m*vt*vt/c.r, 0.02)) why='That is [[mv²|r]], the resultant force. The weight acts too. ';
+      else if(!ok && within(x, top?m*(vt*vt/c.r+g):m*(c.u*c.u/c.r-g), 0.02)) why=top?'At the top the weight acts towards the centre too, so subtract it. ':'At the bottom the weight acts away from the centre, so add it. ';
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. '+why)+(top?'At the top both forces act downwards, towards the centre.':'At the bottom {R} acts up, towards the centre, and {W} acts down.')), W);
+      reveal({blank:{}, arrows:{v:true,a:false,f:true}}); seek(top?'top':'bottom'); };
+  };
+
+  // 13. Draw it: the free-body diagrams at the bottom and the top of the loop (DRAWING-DIAGRAMS row 7)
+  var FBD_ROWS=[['W','Weight {W}','var(--wt)'],['R','{Rname} {R}','var(--nor)'],['C','Centripetal force','var(--acc)']];
+  var FBD_RIGHT={Wb:'down', Rb:'up', Cb:'none', Wt:'down', Rt:'down', Ct:'none'};
+  function fbdOverlay(Lay){ var g='', yb=176, yt=176, x1=90, x2=268, Ln=44, slot={W:-20,R:0,C:20};
+    g+=txt(195,6,'Free-body diagrams',{a:'middle',fs:12.5,w:600,c:'var(--ink)'});
+    g+=loopIcon(34,30,false)+txt(52,34,'At the bottom',{fs:12.5,w:600,c:'var(--ink)'})+loopIcon(228,30,true)+txt(246,34,'At the top',{fs:12.5,w:600,c:'var(--ink)'});
+    g+=ln(195,20,195,336,'var(--panel-border)',1,' stroke-dasharray="3 4"');
+    g+=ln(30,yb+6,30,yb-34,'var(--ink-soft)',1.2,' stroke-dasharray="4 3"')+pg([[30,yb-42],[25.5,yb-32],[34.5,yb-32]],'var(--ink-soft)')+txt(30,yb-50,'to O',{a:'middle',fs:11.5});
+    g+=ln(212,yt-6,212,yt+34,'var(--ink-soft)',1.2,' stroke-dasharray="4 3"')+pg([[212,yt+42],[207.5,yt+32],[216.5,yt+32]],'var(--ink-soft)')+txt(212,yt+58,'to O',{a:'middle',fs:11.5});
+    [['b',x1,yb],['t',x2,yt]].forEach(function(s){ var x=s[1], y=s[2];
+      FBD_ROWS.forEach(function(rw){ var d=Q.fbd[rw[0]+s[0]], xx=x+slot[rw[0]], up=d==='up', lab=rw[0]==='C'?'centripetal':sy('{'+rw[0]+'}');
+        if(d==='none') return;
+        g+=arrow(xx,up?y-7:y+7,xx,up?y-7-Ln:y+7+Ln,rw[2],3.2);
+        var mid=up?y-7-Ln/2+4.5:y+7+Ln/2+4.5;   // W on the left of its arrow, the centripetal force on the right, R at its tip
+        g+= rw[0]==='R' ? txt(xx,up?y-7-Ln-7:y+7+Ln+15,svgSub(lab),{a:'middle',fs:13.5,w:600,c:rw[2],halo:1})
+                        : txt(xx+(rw[0]==='W'?-6:6),mid,svgSub(lab),{a:rw[0]==='W'?'end':'start',fs:rw[0]==='C'?11:13.5,w:600,c:rw[2],halo:1}); });
+      g+=rect(x-27,y-7,54,14,'var(--coaster)',' rx="4" stroke="var(--coaster-sh)" stroke-width="1"'); });
+    g+=txt(195,318,'Choose each force on the right.',{a:'middle',fs:11.5});
+    return inPane(Lay.B,g); }
+  K.fbd=function(){ var c=loopDeal('loops'); qset({scene:'loop', r:c.r, v:c.u, m:500, arrows:{v:true,a:false,f:false}}); seek('top');
+    Q.fbd={Wb:'none', Rb:'none', Cb:'none', Wt:'none', Rt:'none', Ct:'none'};
+    var seg=function(key){ return '<div class="seg" role="group" data-k="'+key+'" aria-label="'+key+'">'+['none','up','down'].map(function(v){ return '<button type="button" data-v="'+v+'" aria-pressed="'+(v==='none')+'">'+Cap(v)+'</button>'; }).join('')+'</div>'; };
+    var grid='<div class="qfbd" id="cm-qfbd"><span></span><span class="h">At the bottom</span><span class="h">At the top</span>'+
+      FBD_ROWS.map(function(rw){ return '<span>'+rw[1]+'</span>'+seg(rw[0]+'b')+seg(rw[0]+'t'); }).join('')+'</div>';
+    body('The car goes all the way round the loop. It is not held on to the track. Complete the <b>free-body diagrams</b> for the car at the bottom and at the top of the loop: choose the direction of each force, or None if it does not act.', grid);
+    each($('#cm-qfbd').querySelectorAll('.seg'), function(sg){ var key=sg.dataset.k, lab=FBD_ROWS.filter(function(rw){ return rw[0]===key.charAt(0); })[0][1];
+      sg.setAttribute('aria-label', plainText(sy(lab))+(key.charAt(1)==='b'?', at the bottom':', at the top'));
+      sg.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b||Q.done) return; each(sg.children,function(x){ x.setAttribute('aria-pressed',String(x===b)); }); Q.fbd[key]=b.dataset.v; draw(); }); });
+    CM.overlay=fbdOverlay;
+    Q.check=function(){ var F=Q.fbd, okW=F.Wb==='down'&&F.Wt==='down', okR=F.Rb==='up'&&F.Rt==='down', okC=F.Cb==='none'&&F.Ct==='none', ok=okW&&okR&&okC; mark(ok);
+      each($('#cm-qfbd').querySelectorAll('button'), function(b){ b.disabled=true; });
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. ')+
+        mp(okW,'One weight force in each diagram, vertically downwards (label it weight, {W} or mg, not “gravity”)')+
+        mp(okR,'One {Rname} on each: vertically upwards at the bottom, vertically downwards at the top (the track is above the car there)')+
+        mp(okC,'No extra “centripetal force” arrow: the centripetal force is the resultant of {W} and {R}, not another force')+
+        '<span class="v" style="padding-left:0">The diagrams for this car, with the sizes of the forces, are now on the picture.</span>'));
+      CM.overlay=null; reveal({blank:{}, arrows:{v:true,a:false,f:true}}); };
+  };
+  function plainText(s){ return String(s).replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,''); }
+
+  // 14. (IAL 89) Draw it: complete the vector diagram for Δv (DRAWING-DIAGRAMS row 8)
+  function dvGeo(){ var P=plan(), thA=M.th-P.dth, dA=[-Math.sin(thA),-Math.cos(thA)], dB=[-Math.sin(M.th),-Math.cos(M.th)], LV=96;
+    var q0=[125-(LV/3)*(dA[0]+dB[0]), 116-(LV/3)*(dA[1]+dB[1])];
+    return {q0:q0, tA:[q0[0]+LV*dA[0],q0[1]+LV*dA[1]], tB:[q0[0]+LV*dB[0],q0[1]+LV*dB[1]], dA:dA, dB:dB, LV:LV}; }
+  function dvOverlay(Lay){ var G=dvGeo(), q0=G.q0, tA=G.tA, tB=G.tB, g='', s=Q.seq||[];
+    var nA=[-G.dA[1],G.dA[0]], nB=[-G.dB[1],G.dB[0]], sA=(nA[0]*(G.dB[0]-G.dA[0])+nA[1]*(G.dB[1]-G.dA[1]))<0?1:-1, sB=(nB[0]*(G.dA[0]-G.dB[0])+nB[1]*(G.dA[1]-G.dB[1]))<0?1:-1;
+    g+=txt(125,6,'Change in velocity, A to B',{a:'middle',fs:12.5,w:600,c:'var(--ink)'});
+    g+=arrow(q0[0],q0[1],tA[0],tA[1],'var(--vel)',2.8,' opacity=".55"')+arrow(q0[0],q0[1],tB[0],tB[1],'var(--vel)',3);
+    g+=txt(q0[0]+0.5*G.LV*G.dA[0]+sA*16*nA[0],q0[1]+0.5*G.LV*G.dA[1]+sA*16*nA[1]+4.5,svgSub('v<sub>A</sub>'),{a:'middle',fs:13,w:600,c:'var(--vel)',halo:1});
+    g+=txt(q0[0]+0.5*G.LV*G.dB[0]+sB*16*nB[0],q0[1]+0.5*G.LV*G.dB[1]+sB*16*nB[1]+4.5,svgSub('v<sub>B</sub>'),{a:'middle',fs:13,w:600,c:'var(--vel)',halo:1});
+    var P_={o:q0, a:tA, b:tB};
+    if(s.length===2){ var p1=P_[s[0]], p2=P_[s[1]], c=Q.done?(Q.ok?'var(--good)':'var(--bad)'):'var(--acc)'; g+=arrow(p1[0],p1[1],p2[0],p2[1],c,3); }
+    if(Q.done && !Q.ok) g+=arrow(tA[0],tA[1],tB[0],tB[1],'var(--good)',3);
+    g+=optPoint('o',q0[0],q0[1],'','Where the two velocity arrows start')+optPoint('a',tA[0],tA[1],'','The tip of velocity at A')+optPoint('b',tB[0],tB[1],'','The tip of velocity at B');
+    g+=txt(125,214,s.length===1?'Now click where Δv ends.':'Click where Δv starts, then where it ends.',{a:'middle',fs:11.5});
+    return inPane(Lay.C,g); }
+  K.dv=function(){ var th=rnd([60,100,150,200,250,300]);
+    qset({scene:'string', r:0.6, v:2, m:0.2, angle:th, dth:60, blank:{c:true, ab:true}, arrows:{v:true,a:false,f:false}});
+    Q.seq=[]; Q.ok=false; CM.overlay=dvOverlay;
+    Q.onPick=function(id){ if(Q.seq.length>=2 || Q.seq.indexOf(id)>=0) Q.seq=[]; Q.seq.push(id); draw(); };
+    body('The puck moves from A to B at a constant speed. The vector diagram on the right shows its velocities v<sub>A</sub> and v<sub>B</sub>, drawn from the same point. <b>Complete the vector diagram</b> to show the change in velocity Δv: click where Δv starts, then where it ends.');
+    Q.check=function(){ if(!Q.seq || Q.seq.length<2){ setV(verdict(null,'Click two points on the vector diagram first.')); return; }
+      var ok=Q.seq[0]==='a' && Q.seq[1]==='b'; Q.ok=ok; mark(ok);
+      var why = Q.seq[0]==='b'&&Q.seq[1]==='a' ? 'That arrow is v<sub>A</sub> − v<sub>B</sub>: it points the wrong way. ' : Q.seq[0]==='o' ? 'An arrow from the start is a velocity, not the change in velocity. ' : '';
+      setV(verdict(ok,(ok?'Yes. ':'Not quite. '+why)+'Δv = v<sub>B</sub> − v<sub>A</sub> = v<sub>B</sub> + (−v<sub>A</sub>), so Δv is the third side of the triangle, from the tip of v<sub>A</sub> to the tip of v<sub>B</sub>. It points approximately <b>towards the centre</b> of the circle, like the acceleration.'));
+      setTimeout(function(){ if(Q.done && Q.k==='dv'){ CM.overlay=null; reveal({blank:{}}); } }, 2200); };
+  };
+
+  function studentHref(){ return 'circular-motion.html?show=predict&level='+(ib()?'ib':'ial'); }
+  function qStart(){ Q.n=0; Q.right=0; Q.tried=0; score(); qNext(); }
+  function qClear(){ Q.check=Q.onPick=null; Q.ans=Q.pick=null; Q.done=false; Q.seq=Q.fbd=Q.multi=null; overlay=null; pause(); }
+  function qNext(){ var list=ib()?KINDS_IB:KINDS_IAL; qClear(); Q.k=list[Q.n%list.length]; Q.n++; qChk.hidden=false;
+    $('#cm-q-round').textContent='Question '+Q.n; K[Q.k](); }
+  qChk.addEventListener('click', function(){ if(Q.check && !Q.done) Q.check(); });
+  qNx.addEventListener('click', qNext);
+  qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='cm-qin'){ e.preventDefault(); if(Q.check && !Q.done) Q.check(); } });
+  CM.onPick=function(id){ if(Q.on && !Q.done && Q.onPick) Q.onPick(id); };
+  $('#cm-level').addEventListener('click', function(e){ if(Q.on && e.target.closest('button')) qStart(); });   // the level changes g, the symbols and the kinds
+  function setMode(m){ Q.on=m==='predict'; QON=Q.on; $('#cm-q').hidden=!Q.on;
+    if(Q.on){ qStart(); return; }
+    qClear(); Q.k=null; Q_HIDE.forEach(function(id){ $('#'+id).hidden=false; }); goBtn.hidden=resetBtn.hidden=slowBtn.hidden=false;
+    set({blank:{}, arrows:{v:true,a:true,f:false}, limit:null, cutAt:null, angle:0}); }
+  var modeSeg=segGroup($('#cm-mode'), setMode);
+  var PRED=/[?&]show=predict\b/.test(location.search);
+  // the teacher page: opened on its own, not in a frame, and not as the student version (?show=predict)
+  if(!EMBED && window.self===window.top && !PRED) teachPage({svg:svg, mode:'cm-mode', strip:['cm-cgrid','cm-jump-wrap'], q:{href:studentHref()}});
 
   (function(){ var lv=PW_LEVEL; if(!lv){ try{ if(localStorage.getItem('pw-symbols')==='ib') lv='ib'; }catch(e){} } if(lv==='ib') levelSeg.pick('ib'); })();
   var qs=location.search, m;
   if((m=qs.match(/[?&]scene=(string|bend|loop)\b/))) S.scene=m[1];
   syncUI(); reset();
+  if(PRED){ modeSeg.pick('predict'); setMode('predict'); }
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
