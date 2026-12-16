@@ -78,7 +78,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15e **[Opus medium]** B6 Transport and excretion, fixes (done, Home, 16 Dec 2026)
 - [x] 15f **[Opus medium]** B7 Co-ordination and response, fixes (done, Home, 16 Dec 2026)
 - [x] 15g **[Opus medium]** B8 Reproduction, fixes (done, Home, 16 Dec 2026)
-- [ ] 15h **[Opus medium]** B9 Inheritance and evolution, fixes
+- [>] 15h **[Opus medium]** B9 Inheritance and evolution, fixes (running, Home, 16 Dec 2026)
 - [ ] 15i **[Opus medium]** B10 Ecology, fixes
 - [ ] 15j **[Opus medium]** B11 Biological resources, fixes
 - [ ] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes
