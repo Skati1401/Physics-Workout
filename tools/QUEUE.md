@@ -45,7 +45,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9n **[Opus high]** Electric Fields: browser check, IB wording (done, PC, 16 Dec 2026)
 - [>] 9o **[Opus high]** Circular Motion questions (running, Duet, 16 Dec 2026)
 - [x] 9p **[Opus high]** Greenhouse Effect questions (done, Duet, 16 Dec 2026)
-- [>] 9s **[Opus high]** Rotation questions (running, Duet, 16 Dec 2026)
+- [?] 9s **[Opus high]** Rotation questions (done, Duet, 16 Dec 2026)
+  - For Alex: open `animations/rotation.html?show=predict` in a browser (laptop and phone width) and play a few rounds: it was tested only in a headless script (every kind marked right and wrong, no errors), not looked at on screen. Also decide in its `tools/REVIEW.md` row: "counter-clockwise" (the guide) or "anticlockwise" (the mark schemes), and whether the free-body diagram as name-the-arrows suits you.
 - [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
 - [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
 - [x] 6l **[Opus high]** Motion Workout (IAL) (done, PC, 16 Dec 2026)
