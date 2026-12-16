@@ -268,7 +268,7 @@ IGCSE revision cards. Run in the Cedric project on the personal account (it has 
 - [ ] **15am** **D11** Electronics: first run (Run 25) (added 11 Dec 2026)
 - [ ] **15an** **D12** Designing and communicating: first run (Run 26) (added 11 Dec 2026)
 - [ ] **15ao** Maths (Edexcel 4MA1 Higher): plan the first cards from the school's Algebra 1–4 lessons (map them to spec points; a card plan for Alex to agree) (added 11 Dec 2026)
-- [ ] **15as** Ced cards step 2 Rebuild (ChatGPT restyles in Claude in Chrome, proofread, Word file) for every set whose fixes are done: **B2** so far (added 16 Dec 2026). Needs the home PC on and Alex at hand for the first Chrome permission prompts.
+- [ ] **15as** Ced cards step 2 Rebuild (ChatGPT restyles in Claude in Chrome, proofread, Word file) for every set whose fixes are done: **B2**, **B5** and **B6** so far (added 16 Dec 2026). Needs the home PC on and Alex at hand for the first Chrome permission prompts.
 - [ ] **15ap** English Literature (Edexcel 4ET1): plan the *Klara and the Sun* cards (Paper 1 Modern Prose) (added 11 Dec 2026)
 - [ ] **15aq** English Language: Alex to say which spec (4EA1 or 4EB1) (added 11 Dec 2026)
 
