@@ -172,12 +172,11 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: save the four round 2 update cards in the 20j chat (torrent-intake, movie-intake, series-intake, jellyfin-match-check); they include the Low fixes, so skip the three earlier cards.
 - [ ] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (PC on; see `TODO.md` 20m)
 - [ ] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
-- [?] 20k **[Fable high]** Group K: Cross-group review and held fixes (maps, the shared rules, pointer cards, the usage owner, the new `skill-updates` and `escape-room-engine` skills offered 17 Dec 2026, PC; the big rewrites are 20n to 20q)
-  - For Alex: the round 2 cards are saved and zipped. The 22 round 1 cards were missed (they were further up the chat) and were offered again on 17 Dec in the 20k chat: save them, then say "saved" there so they are checked, zipped and 20k is ticked.
-- [ ] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack *after 20k's cards are saved*
-- [ ] 20o **[Opus high]** Follow-on: one marking skill *after 20k's cards are saved*
-- [ ] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting *after 20k's cards are saved*
-- [ ] 20q **[Fable high]** Follow-on: the three site skills, repo attached *after 20k's cards are saved*
+- [x] 20k **[Fable high]** Group K: Cross-group review and held fixes (done, 17 Dec 2026; the rewrites are 20n to 20q)
+- [ ] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack
+- [ ] 20o **[Opus high]** Follow-on: one marking skill
+- [ ] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting
+- [ ] 20q **[Fable high]** Follow-on: the three site skills, repo attached
 - [ ] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference *after 20m*
 - [ ] 20s **[Opus high]** Follow-on: classroom games skill, and the MCQ Practice app decision *after 21l*
 - [ ] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
