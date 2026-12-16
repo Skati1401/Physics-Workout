@@ -174,10 +174,11 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: in the 20h chat, (1) save the nine update cards (round 1: physics-exam-marking, student-report-writing, ia-draft-feedback, parents-evening-summaries; round 2: exam-script-transcription, ia-marking, ia-draft-feedback, student-report-writing, parents-evening-summaries) and the `physics-exam-marking.skill` file, which replaces that skill whole (so its round 1 card is optional).
 - [x] 20i **[Opus high]** Group I: Cedric's revision cards (done, 16 Dec 2026)
   - For Alex: save the four update cards in the 20i chat (round 1 and round 2, for ced-revision-cards and ced-cards-chatgpt-helper; any order).
-- [?] 20j **[Opus high]** Group J: Media (Jellyfin) (needs folder access to D:\Torrents, D:\Movies and E:\) (audited 17 Dec 2026, PC; waiting for Alex)
-  - For Alex: in the 20j chat, answer questions 1 to 5 and approve J1 to J8 (Group J in `Findings.md`), and save the three Low-fix cards (torrent-intake, movie-intake, jellyfin-match-check).
+- [x] 20j **[Opus high]** Group J: Media (Jellyfin) (done, 17 Dec 2026)
+  - For Alex: save the four round 2 update cards in the 20j chat (torrent-intake, movie-intake, series-intake, jellyfin-match-check); they include the Low fixes, so skip the three earlier cards.
+- [ ] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (PC on; see `TODO.md` 20m)
 - [ ] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
-- [ ] 20k **[Fable high]** Group K: Cross-group review and held fixes *after 20a to 20j*
+- [ ] 20k **[Fable high]** Group K: Cross-group review and held fixes *after 20a to 20j and 20m*
 
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)
 
