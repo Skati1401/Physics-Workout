@@ -154,6 +154,23 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] R2b **[Opus high]** (done, PC, 16 Dec 2026: 9 "Duet check" reports saved beside the sets; 10 errors, 30 to confirm) Fact check of the 9 finished Ced card sets too big for the Drive connector (R2 checked the other 7 in Duet). Oldest first, in `D:\Claude\Ced\<Subject>\`: History Recovery; Chemistry 1c 1d 2a 2b Atoms Periodic Table and Groups; History Weimar Republic 1918-23; History Rise of Hitler 1919-33; History Nazi Germany 1933-39; Biology 1 Cells and Transport; Biology Human Nutrition; Chemistry 1a 1b Principles of Chemistry; DT Timbers and Boards (each the "... Revision Cards.docx" Word file). For each: read the fronts (images in word/media) and the backs, check every fact, spec wording, card ID and back question against the sources, and save a NEW file "<Word file name without .docx> - Duet check.md" beside the set, laid out like the 7 R2 reports already there (e.g. "Biology 2b Molecules and Enzymes Revision Cards - Duet check.md": Summary, Errors to fix, To confirm, Card by card, Could not check). Sources: Biology and Chemistry spec checklists and revision guides (scanned; render pages) in the subject folder, mark schemes in each subject's past-paper folders (Biology 4BI1 1B; Chemistry 4CH1 1C, Double Award); History `int-gcse-history-specification.pdf`, the textbook `German Dictator (2).pdf` (dates and figures must match it) and the 4HI1 Paper 1 mark schemes in History\Resources; DT the CIE spec and cut-down spec, `CIE IGCSE Textbook - Section 3 Resistant Materials.pdf`, the school slides and the 0445 mark schemes in DT\Resources. Never edit, rename or delete a card set or any other file; new report files only. The `ced-revision-cards` skill has the check rules (section 5).
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 
+## Skills audit lane (personal account, Skills Audit project, home PC on)
+
+One chat per group, in this order. To run one, open a new chat in the claude.ai **Skills Audit** project on the model shown and say "start": the project's instructions make the chat read `Audit checklist.md` and `Findings.md` in `D:\Claude\Skills-audit` and name its group first. These chats can't push to the repo, so whoever ticks a group (Alex, or any session with the repo attached) marks it `[x]` here and in `TODO.md`. 20k waits for all the others.
+
+- [x] 20a **[Fable high]** Group H: PC workflow and housekeeping (done, 16 Dec 2026)
+- [x] 20b **[Fable high]** Group A: Deck review and formatting (done, 16 Dec 2026)
+  - For Alex: one chat in the Lesson Resources project to merge the six dated rule docs into House style (finding A11; start line in the 20b chat).
+- [x] 20c **[Fable high]** Group B: Questions to slides and packs (done, 16 Dec 2026)
+- [ ] 20d **[Fable high]** Group C: Pages and apps (attach the physics-workout repo to the chat)
+- [ ] 20e **[Opus high]** Group D: Group tasks and games
+- [ ] 20f **[Opus high]** Group E: Question indexes and usage
+- [ ] 20g **[Opus high]** Group F: Tests and mock exams
+- [ ] 20h **[Opus high]** Group G: Marking, IA and reports
+- [ ] 20i **[Opus high]** Group I: Cedric's revision cards
+- [ ] 20j **[Opus high]** Group J: Media (Jellyfin) (needs folder access to D:\Torrents, D:\Movies and E:\)
+- [ ] 20k **[Fable high]** Group K: Cross-group review and held fixes *after 20a to 20j*
+
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)
 
 Finish each deck's stage 2, notes and close-off before opening the next.
