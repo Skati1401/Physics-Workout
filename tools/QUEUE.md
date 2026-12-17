@@ -174,7 +174,8 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: (1) the two 13 Dec scripts are now in `D:\Claude\Media\_scripts` (md5 match, README updated) and gone from E:\Temp (Alex, 17 Dec 2026). Still to decide: (a) "E:\Temp\Space - Sun - BBC.avi" (59 min, 640x352, 2007; not an episode of Space (2001), whose 6 episodes are all there): delete, or keep it as a documentary? (b) `D:\Torrents\_roundup_check.jpg` (a 12 Dec frame grab): delete (recommended) or keep?
 - [x] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
 - [x] 20k **[Fable high]** Group K: Cross-group review and held fixes (done, 17 Dec 2026; the rewrites are 20n to 20q)
-- [>] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack (running, Skills Audit project with the PC, 17 Dec 2026)
+- [?] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack (offered, Skills Audit project with the PC, 17 Dec 2026)
+  - For Alex: in the 20n chat, (1) save the `mcq-exam-to-slides.skill` file and the screenshot-questions-to-slides update card, then say "saved" there so the chat can check them, save the zips and tick the job; (2) delete structured-questions-pack from the personal account's skills (its zips are in `Skills\Retired\`); (3) where do MCQ decks from this skill go? (a) the topic's folder in `Checking\`, as packs do (recommended; question-pack says "never in a Spec Analysis folder"), or (b) the IB Spec Analysis folder, as the skill says now.
 - [ ] 20o **[Opus high]** Follow-on: one marking skill
 - [ ] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting
 - [ ] 20q **[Fable high]** Follow-on: the three site skills, repo attached
