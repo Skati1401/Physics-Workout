@@ -113,7 +113,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [?] 18f **[Opus high]** Site review IGCSE/KS3 step 6 (decisions list done, Duet, 17 Dec 2026; the Sheet still to do)
   - Alex answered the 34 decisions (18 Dec 2026; recorded on the 18f line in `TODO.md`): all as recommended except 6 (keep free electrons), 32 (later, as 10h), 33 (no equation practice) and 34 (only markable kinds: questions, ordering, cloze). Still to do: the Sheet.
 - [x] 18i **[Opus high]** Site review IB/IAL step 3 (done, Duet, 17 Dec 2026)
-- [ ] 18j **[Opus high]** Site review IB/IAL step 4
+- [>] 18j **[Opus high]** Site review IB/IAL step 4 (running, Duet, 17 Dec 2026)
 - [ ] 18k **[Opus high]** Site review IB/IAL step 5
 - [ ] 12e **[Opus high, then Fable high]** Radioactivity whodunnit (Fable pictures first)
 - [ ] 12f **[Opus high, then Fable high]** Whodunnit IAL and IB layer
