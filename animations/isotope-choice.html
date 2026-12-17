@@ -154,7 +154,7 @@
   @media (max-width:560px){ .stats{grid-template-columns:1fr 1fr;} .stats .stat.hi{grid-column:1/-1;} .stage{padding:12px;} .note{font-size:14px;min-height:0;} .eq{font-size:12px;padding:6px 8px;} }
   @media (max-height:700px) and (min-width:861px){ .side{gap:7px;} .side .seg button{min-height:34px;padding-block:4px;} .note{font-size:13.5px;line-height:1.38;padding:7px 10px;min-height:150px;} .side .lab{margin-bottom:3px;} details.working summary{min-height:32px;} }
 
-  /* Questions (TODO 9f, Opus half): isotope cards, Check, then the reasons from chips */
+  /* Questions (TODO 9f; rebuilt 17 Dec 2026, TODO 9aj): isotope cards, verdicts and the calculation */
   .qcard{display:flex;flex-direction:column;gap:10px;}
   .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
   .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
@@ -196,9 +196,40 @@
   .qsum b{font-family:var(--font-mono);}
   .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
   .qverdict .eq{margin-top:8px;}
+  /* Questions (TODO 9aj, 17 Dec 2026): jobs with gaps, chips to drag onto them (as power-the-town.html) */
+  #ic-q-body{display:flex;flex-direction:column;gap:8px;}
+  .bench{border:1px solid var(--panel-border);border-radius:10px;padding:7px 10px;display:flex;flex-direction:column;gap:5px;background:var(--panel);}
+  .bench.on{border-color:var(--topic);box-shadow:inset 3px 0 0 var(--topic);}
+  .bench h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14.5px var(--font-body);color:var(--ink);}
+  .bench .given{font:500 12.5px var(--font-mono);color:var(--ink-soft);}
+  .bench .given span{font-weight:700;}
+  .jobtxt{font-size:13px;line-height:1.4;color:var(--ink-soft);}
+  .brow{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px;align-items:center;font:12px var(--font-mono);color:var(--ink-soft);}
+  .slot{width:100%;min-height:36px;padding:4px 8px;border:1.5px dashed var(--ink-faint);border-radius:8px;background:var(--bg);color:var(--ink-faint);font:13px var(--font-body);line-height:1.3;text-align:left;cursor:pointer;}
+  .slot.ok{border-style:solid;border-color:var(--good);background:var(--good-soft);color:var(--ink);cursor:default;}
+  .slot.no{border-style:solid;border-color:var(--bad);background:var(--bad-soft);}
+  .slot.over{outline:3px solid var(--accent);outline-offset:-1px;}
+  .bmsg{font-size:13px;line-height:1.4;color:var(--ink-soft);min-height:1.4em;}
+  .bmsg.no{color:var(--bad);}
+  .pool-wrap{display:flex;flex-direction:column;gap:5px;}
+  .qpool{margin-top:12px;}
+  .jobs{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;}
+  .jobs button{min-height:36px;padding:5px 11px;font:600 13px var(--font-body);}
+  .jobs button.done::after{content:' ✓';color:var(--good);}
+  .pool-lab{font:12px var(--font-mono);color:var(--ink-soft);}
+  .pool{display:flex;flex-wrap:wrap;gap:5px;}
+  .chip{font:12.5px var(--font-body);line-height:1.25;padding:5px 10px;min-height:34px;border:1px solid var(--panel-border);border-radius:16px;background:var(--panel);color:var(--ink);cursor:grab;touch-action:none;text-align:left;}
+  .chip.st{font-family:var(--font-mono);}
+  .chip.rad{font:600 13.5px var(--font-mono);}
+  .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600;}
+  .chip.hint{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);}
+  .chip.lift{opacity:.4;}
+  .ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0;box-shadow:var(--shadow);}
   @media (max-height:700px) and (min-width:861px){ .iso{min-height:46px;padding-block:4px;} .iso .sym{font-size:21px;} .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button{min-height:36px;padding-block:5px;font-size:13px;} }
   @media (prefers-reduced-motion: no-preference){
-    .qhead .score.pop{animation:icpop .25s ease-out;}
+    .qhead .score.pop,.slot.pop{animation:icpop .25s ease-out;}
+    .slot.shake{animation:icshake .45s ease-in-out;}
+    @keyframes icshake{20%{transform:translateX(-5px);}40%{transform:translateX(5px);}60%{transform:translateX(-3px);}80%{transform:translateX(3px);}}
     @keyframes icpop{50%{transform:scale(1.08);}}
   }
   .embed body{background:transparent;}
@@ -465,6 +496,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <div class="stat hi"><small>This isotope</small><strong id="ic-s3">&ndash;</strong></div>
         </div>
       </div>
+      <div class="qpool" id="ic-pool" hidden></div>
     </div>
     <div class="side">
       <div class="seg tabs mode" id="ic-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
@@ -714,7 +746,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
 
   // ---- state ----
   var svg=$('#ic-view'), goBtn=$('#ic-go'), slowBtn=$('#ic-slow');
-  var cur='tracer', rad='g', hli=1, levelSeg, Q={on:false};
+  var cur='tracer', rad='g', hli=1, levelSeg, Q={on:false}, qBlank=false;
   var phase='idle', u=0, raf=0, last=0, clock=0, emitAcc=0, parts=[], R={};
   var RUN_T=9;                                     // seconds for one run at normal speed
   function sc(){ return SC[cur]; }
@@ -996,6 +1028,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var bw=gx(s.win)-gx(0);
     if(bw>150) g+=txt(gx(0)+bw/2,gy(0.34),s.winName,{a:'middle',fs:12,c:'var(--topic)',w:600,x:' paint-order="stroke" stroke="var(--topic-soft)" stroke-width="5" stroke-linejoin="round"'});
     else g+=txt(gx(s.win)+8,Y0+16,'← '+s.winName,{fs:12,c:'var(--topic)',w:600});
+    if(qBlank){ g+=txt(12,(Y0+Y1)/2,'Activity / % of the start',{a:'middle',fs:12,x:' transform="rotate(-90 12 '+f1((Y0+Y1)/2)+')"'})+txt((X0+X1)/2,Y1+40,'Time / '+s.unit,{a:'middle',fs:12})+txt(X0,16,'Half-life ?',{fs:12.5,c:'var(--ink)',w:600}); return g; }
     var h=s.hl[hli].h; if(h>s.span/30 && h<s.span*0.95) g+=pl([[X0,gy(0.5)],[gx(h),gy(0.5)],[gx(h),Y1]],'var(--ink-faint)',1.2,' stroke-dasharray="4 3"')+txt(gx(h)+5,Y1-6,'one half-life',{fs:11.5,halo:1});
     var all=[], done=[], tn=tOf(u), n=140; for(i=0;i<=n;i++){ t=s.span*Math.pow(i/n,2.2); all.push([gx(t),gy(act(t))]); if(t<=tn) done.push([gx(t),gy(act(t))]); }
     g+=pl(all,'var(--gamma)',1.6,' stroke-dasharray="3 4" opacity=".55"');
@@ -1111,210 +1144,326 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     play:play, reset:reset, state:function(){ return {scene:cur, rad:type(), hl:hli, phase:phase, u:u, radOK:radOK(), hlOK:hlOK(), reading:READ[cur]()}; } };
 
 
-  // ================= Questions (TODO 9f, Opus half) =================
-  // Each round deals one job and four to six isotope cards (what it emits, its half-life, its state). The student picks
-  // one and presses Check: the picture then runs that isotope (IC.set, IC.play), so a wrong pick is seen going wrong.
-  // Then the reasons, chosen from chips in the mark schemes' words (tools/handoffs/9f-isotope-choice.md), some follow-ups
-  // (scenarios 2, 10, 11 and 13, and contamination against irradiation), and at IAL and IB a half-life calculation.
-  var STATE={tracer:'liquid (injected)', treat:'solid seed', beam:'solid', sterilise:'solid', alarm:'solid', gauge:'solid', dating:'in the wood', leak:'liquid (dissolves in water)'};
-  var RS={   // r: reasons that score marks; w: reasons that do not (they tempt); model: the model answer
-    tracer:{r:['Gamma penetrates out of the body, so it can be detected outside','Alpha and beta would be absorbed in the body and are more ionising, so more harmful','The half-life is long enough for the scan, but short enough for the activity to fall to a safe level quickly'],
-      w:['Gamma is the most ionising, so it shows up best on the camera','Alpha is best because it stays inside the organ being scanned','A half-life of years is safest, because the activity is low'],
-      model:'Gamma penetrates out of the body, so it can be detected outside; alpha and beta would be absorbed in the body and are more ionising. A half-life of hours: long enough for the scan, short enough to fall to a safe level quickly.'},
-    treat:{r:['Beta has a short range, so it is absorbed within the tumour','Beta is ionising, so it kills the tumour cells but little healthy tissue','It stays active through the treatment, then decays'],
-      w:['Gamma would be better because it is the most ionising','Alpha is best because it penetrates the whole tumour','A half-life of hours is best, so the patient is safe sooner'],
-      model:'Beta has a short range, so it is absorbed within the tumour, and it is ionising, so it kills the tumour cells only. A half-life of a few months: it stays active through the treatment, then decays.'},
-    beam:{r:['Gamma is penetrating, so it reaches the tumour from outside the head','The beams cross at the tumour, so the dose is highest there','A long half-life, so the source is replaced less often'],
-      w:['Beta is best because it passes easily through the skull','Alpha is best: it is the most ionising, so it kills the tumour from outside','A short half-life, so the patient is not left radioactive'],
-      model:'Gamma is penetrating: it reaches the tumour from several directions, so the dose is highest where the beams cross. A long half-life, so the source is replaced less often. (The patient is irradiated, not contaminated, so is never made radioactive.)'},
-    sterilise:{r:['Gamma passes through the packaging and all the fruit','Gamma is ionising, so it kills the bacteria','A long half-life, so the source is replaced less often'],
-      w:['Alpha is best because it is absorbed by the bacteria','A short half-life, so the fruit is not left radioactive','The fruit becomes radioactive, so it must be stored before it is sold'],
-      model:'Gamma is the most penetrating: it passes through the packaging and kills the bacteria on all the fruit. A long half-life, so the source is replaced less often. The fruit is irradiated, not contaminated, so it does not become radioactive.'},
-    alarm:{r:['Smoke absorbs alpha, so fewer reach the detector, the count falls and the alarm sounds','Alpha has a range of a few centimetres in air, so it is no hazard outside the alarm','A long half-life, so the count stays nearly constant and the source does not need replacing'],
-      w:['Gamma is best because smoke absorbs it','Beta is best because it cannot pass through the casing','A short half-life is safer, so the alarm is replaced each year'],
-      model:'Smoke absorbs alpha, so fewer particles reach the detector, the count falls and the alarm sounds; beta and gamma pass through smoke. Alpha has a short range in air, so it is no hazard outside the alarm. A long half-life keeps the count nearly constant.'},
-    gauge:{r:['Beta is partly absorbed, and how much depends on the thickness','Alpha would be stopped by the foil, and gamma would pass straight through','A long half-life, so the count changes only when the thickness does'],
-      w:['Gamma is best because thicker foil stops it','Alpha is best: the count falls to zero when the foil is too thick','A short half-life, so the count falls when the foil gets thicker'],
-      model:'Beta is partly absorbed, and how much depends on the thickness, so the count changes when the thickness does; alpha is stopped by the sheet and gamma passes straight through. A long half-life, so it stays active and is replaced less often.'},
-    dating:{r:['The half-life is comparable with the age of the bowl','The activity has fallen by a measurable amount, but is still well above background','After about two half-lives, about a quarter of the activity is left'],
-      w:['The shortest half-life is best, because its activity changes fastest','The longest half-life is best, because the bowl is still very radioactive','Any half-life works if the count is measured for long enough'],
-      model:'The half-life is comparable with the age: about two half-lives have passed, so the fall in activity is easy to measure and the count is still well above background. With far too many half-lives the activity is too low to measure; with far too few it has hardly changed.'},
-    leak:{r:['Gamma penetrates the soil to reach the detector above','The count is higher where the tracer has leaked out','The half-life is long enough for the survey, and short enough not to stay in the water supply'],
-      w:['Beta is best because it passes through the soil','Alpha is best because the soil round the leak absorbs it','A half-life of years, so the leak can be found again next year'],
-      model:'Gamma penetrates the soil to reach the detector, and the count is higher where the tracer has leaked out. A half-life of hours: long enough for the survey, short enough not to stay in the water supply.'}
+  // ================= Questions (TODO 9aj, 17 Dec 2026: rebuilt on the 9ai pattern) =================
+  // Three rounds, about 5 minutes, learning by matching (round list agreed by Alex, 17 Dec 2026:
+  // tools/handoffs/9aj-9ak-round-lists.md). Wrong chips bounce back with the reason; a second miss lights up the chips that fit.
+  //   Round 1, one clear answer: drag alpha, beta or gamma onto three jobs, then the reason that scores. Every radiation
+  //     dropped runs in the picture (IC.set, IC.play), so a wrong pick is seen going wrong.
+  //   Round 2, a trade-off: the radiation is given; drag a half-life onto three jobs (each runs in the picture), then the
+  //     reason. IAL and IB then calculate the tracer's activity left after 24 hours (A = A0 e^(-lambda t)).
+  //   Round 3, both at once: a leak in a pipe under a road; four isotope cards (radiation and half-life). Pick one and Check
+  //     runs it (pick again after a wrong one); then build the reason from three chips.
+  // Scenarios and chip wording: tools/handoffs/9f-isotope-choice.md, from the IGCSE, IAL and IB question indexes and their
+  // mark schemes (papers reserved for mocks and topic tests: wording only, never their scenario with its numbers):
+  //   smoke alarm: IGCSE May 2018 P1 TZ1 10(d), 10(e)(ii); IAL 6PH05 June 2010 14(a), 14(c); WPH05 June 2014 18(c)(ii);
+  //   thickness gauge: IGCSE Jan 2013 P2 1(b), Nov 2010 SS 10(c);
+  //   sterilising, irradiated not contaminated: IGCSE May 2019 P1 TZ1 3(a), 3(b); IAL WPH05 June 2017 16(a);
+  //   tracer: IGCSE Jan 2012 P1 6(c), May 2015 P1 TZ1 11(b), Jan 2020 P1 11(b) (reserved); IAL WPH05 Oct 2018 18(b);
+  //   seed in a tumour: IGCSE Jan 2014 P2 1(b), May 2011 P1 13(d), 13(e);
+  //   pipe leak: the IB E.3 guidance (no paper question found), in the same words.
+  var STATE={tracer:'liquid (injected)', treat:'solid seed', sterilise:'solid', alarm:'solid', gauge:'solid', leak:'liquid (dissolves in water)'};
+  var SLOTLAB={rad:'Radiation', hl:'Half-life', why:'Reason', after:'The fruit afterwards', find:'Finding the leak'};
+  var CHIPS={   // reasons. job and slot: where it is right; no: why it never scores
+    alarm:  {t:'Smoke absorbs alpha, so fewer reach the detector and the count falls', job:'alarm', slot:'why'},
+    gauge:  {t:'Beta is partly absorbed, and how much depends on the thickness', job:'gauge', slot:'why'},
+    ster:   {t:'Gamma passes through the packaging and all the fruit', job:'sterilise', slot:'why'},
+    irr:    {t:'Irradiated, not contaminated: it does not become radioactive', job:'sterilise', slot:'after'},
+    w_smoke:{t:'Smoke absorbs gamma, so the count falls', no:'Gamma passes through smoke, so the count would not fall.'},
+    w_foil: {t:'Alpha passes through the foil, and less gets through thicker foil', no:'Alpha is stopped by the foil, whatever its thickness.'},
+    w_beta: {t:'Beta is the most penetrating, so it reaches all the fruit', no:'Gamma is the most penetrating: beta is absorbed by the packaging and the top layer.'},
+    w_cont: {t:'Contaminated: it stays radioactive for a few days', no:'No radioactive material gets onto the fruit, so it is irradiated, not contaminated.'},
+    tracerH:{t:'Long enough for the scan, short enough to fall to a safe level quickly', job:'tracer', slot:'why'},
+    treatH: {t:'It stays active through the treatment, then decays', job:'treat', slot:'why'},
+    alarmH: {t:'The count stays nearly constant, so the source is replaced less often', job:'alarm', slot:'why'},
+    w_safe: {t:'The shortest half-life is always the safest choice', no:'Too short, and it decays before the job is done.'},
+    w_years:{t:'A half-life of years, so the tumour is treated for longer', no:'Then the seed goes on irradiating the body for years after the treatment.'},
+    w_sens: {t:'A short half-life makes the alarm more sensitive to smoke', no:'A short half-life makes the count fall on its own, so the alarm sounds with no smoke.'},
+    leakR:  {t:'Gamma penetrates the soil to reach the detector above', job:'leak', slot:'rad'},
+    leakF:  {t:'The count is higher where the tracer leaks out', job:'leak', slot:'find'},
+    leakH:  {t:'Long enough for the survey, short enough not to stay in the water supply', job:'leak', slot:'hl'},
+    w_bsoil:{t:'Beta passes through the soil to the detector', no:'Beta is absorbed by the soil, so nothing reaches the detector.'},
+    w_low:  {t:'The count is lower where the tracer leaks out', no:'The tracer collects in the soil round the leak, so the count is higher there.'},
+    w_next: {t:'A half-life of years, so the leak can be found again next year', no:'Then the tracer would stay in the water supply for years.'}
   };
-  var FU={   // follow-ups: one question, one mark
-    hosp:{t:'Made at the hospital', ask:'The tracer is made at the hospital, a few minutes before it is injected. Why?',
-      opts:['It decays quickly, so most of it would be gone before it arrived','It is too dangerous to carry on a road','It only becomes radioactive once it is injected','Gamma rays cannot pass through the walls of a van'], right:0,
-      model:'Its half-life is short: it decays quickly, so most of it would have gone before it arrived from far away.'},
-    gut:{t:'Following food', ask:'A doctor wants to follow food through a patient’s digestive system. The patient swallows a tracer with a meal. Which tracer, and why?',
-      opts:['A gamma emitter: it is detected outside the body, so its path can be followed','An alpha emitter: it is absorbed by the food, so it stays with it','A beta emitter: it is the most penetrating, so it is easy to detect','An alpha emitter: it is the least ionising, so the safest'], right:0,
-      model:'A gamma emitter: gamma passes out of the body and is detected outside, so the tracer’s path can be followed. Alpha and beta would be absorbed inside the body, where they ionise the cells.'},
-    irr:{t:'Contamination or irradiation?', ask:'After the boxes have passed under the source, is the fruit radioactive?',
-      opts:['No: the fruit is irradiated, not contaminated; no radioactive material gets onto it','Yes: the gamma rays stay in the fruit and keep it radioactive','Yes, for a few days, until the gamma rays in it have decayed','No, because gamma rays are not ionising'], right:0,
-      model:'The fruit is irradiated, not contaminated: it is exposed to radiation from a source outside it, but no radioactive material gets onto or into it, so it does not become radioactive.'},
-    steady:{t:'A steady count', ask:'In a school experiment a source must give a steady count for an hour while readings are taken. Which half-life should it have?',
-      opts:['30 seconds: it decays quickly, so there are more counts','30 minutes: it lasts for the whole lesson','30 years: the activity stays nearly constant during the investigation'], right:2,
-      model:'A long half-life: the activity must stay (nearly) constant during the investigation. With a 30-minute half-life the count would fall to a quarter in the hour.'},
-    water:{t:'Contamination or irradiation?', ask:'The tracer is added to the water in the pipe. Is the water contaminated or irradiated?',
-      opts:['Contaminated: radioactive material is in the water, so it keeps giving out radiation','Irradiated: the water is only exposed to gamma rays','Neither: gamma rays do not affect water','Irradiated: the radiation stops when the detector is taken away'], right:0,
-      model:'Contaminated: the radioactive tracer is in the water, so the water gives out radiation until the tracer decays. That is why the half-life must be short.'},
-    waste:{t:'Radioactive waste', ask:'A power station makes two kinds of radioactive waste. Waste P has a half-life of 30 years; waste Q has a half-life of 24 000 years. Which is the bigger long-term problem?',
-      opts:['Q: it stays radioactive for much longer, so it must be stored securely for thousands of years','P: a shorter half-life means it is more dangerous for ever','Neither: all radioactive waste is safe after a few years','P: it decays into more dangerous waste'], right:0,
-      model:'The waste with the longer half-life stays radioactive for longer, so it needs long-term storage in strong, secure containers.'}
-  };
+  var ROUNDS=[
+    {title:'One clear answer', kind:'rad', jobs:['alarm','gauge','sterilise'],
+     ask:'Three jobs, three radiations. <b>Drag α, β or γ onto each job</b>, then the reason that scores. Every radiation you drop runs in the picture.',
+     slots:{alarm:['rad','why'], gauge:['rad','why'], sterilise:['rad','why','after']},
+     pool:['alarm','gauge','ster','irr','w_smoke','w_foil','w_beta','w_cont']},
+    {title:'A trade-off', kind:'hl', jobs:['tracer','treat','alarm'],
+     ask:'Each job has the right radiation. <b>Drag a half-life onto each job</b>: too short and it decays before the job is done; too long and it stays active for years. Then the reason.',
+     slots:{tracer:['hl','why'], treat:['hl','why'], alarm:['hl','why']},
+     hls:[['tracer',0],['tracer',1],['treat',1],['treat',2],['alarm',1],['alarm',2]],
+     pool:['tracerH','treatH','alarmH','w_safe','w_years','w_sens'], calc:'tracer'},
+    {title:'Both at once', kind:'card', jobs:['leak'],
+     slots:{leak:['rad','find','hl']},
+     pool:['leakR','leakF','leakH','w_bsoil','w_low','w_next']}
+  ];
+  var UNIT_H={hours:1, days:24, weeks:168, years:YEAR_H};
+  function hOf(job,i){ var s=SC[job]; return s.hl[i].h*UNIT_H[s.unit]; }   // a half-life in hours
   function T12(){ return levelSeg.value()==='ib'?'T<sub>½</sub>':'t<sub>½</sub>'; }
   var CALC={   // IAL and IB: A = A0 e^(-lambda t). Intermediate lines to 4 significant figures, the answer to 3.
-  // hl:1 marks a round that needs the decay law for a time that is not a whole number of half-lives: IB HL only (E.3)
     tracer:function(){ return {ask:'The tracer’s half-life is 6.0 hours. What percentage of its activity is left 24 hours after the injection?', ans:6.25, tol:0.03, unit:'%', unitName:'per cent',
       work:'λ = [[ln 2|'+T12()+']]<br>λ = [[0.6931|6.0 h]]<br>λ = 0.1155 h<sup>−1</sup><br>A = A<sub>0</sub>e<sup>−λt</sup><br>[[A|A<sub>0</sub>]] = e<sup>−λt</sup><br>[[A|A<sub>0</sub>]] = e<sup>−0.1155 × 24</sup><br>[[A|A<sub>0</sub>]] = e<sup>−2.773</sup><br>[[A|A<sub>0</sub>]] = 0.0625<br>percentage left = 6.25 %',
-      model:'24 hours is four half-lives, so the activity halves four times: 100 % → 6.25 %.'}; },
-    treat:function(){ return {hl:1, ask:'The seed’s half-life is 8.7 weeks. What percentage of its activity is left at the end of the six-week treatment?', ans:61.99, tol:0.02, unit:'%', unitName:'per cent',
-      work:'λ = [[ln 2|'+T12()+']]<br>λ = [[0.6931|8.7 weeks]]<br>λ = 0.07967 week<sup>−1</sup><br>A = A<sub>0</sub>e<sup>−λt</sup><br>[[A|A<sub>0</sub>]] = e<sup>−λt</sup><br>[[A|A<sub>0</sub>]] = e<sup>−0.07967 × 6</sup><br>[[A|A<sub>0</sub>]] = e<sup>−0.4780</sup><br>[[A|A<sub>0</sub>]] = 0.6200<br>percentage left = 62.0 %',
-      model:'Less than one half-life, so more than half is left: the seed is still active at the end of the treatment.'}; },
-    sterilise:function(){ return {hl:1, ask:'The source’s half-life is 30 years. It is replaced when its activity has fallen to 70 % of its activity when new. How many years after it is installed is it replaced?', ans:15.44, tol:0.02, unit:'years', unitName:'years',
-      work:'λ = [[ln 2|'+T12()+']]<br>λ = [[0.6931|30 years]]<br>λ = 0.02310 year<sup>−1</sup><br>A = A<sub>0</sub>e<sup>−λt</sup><br>[[A|A<sub>0</sub>]] = e<sup>−λt</sup><br>0.70 = e<sup>−0.02310 t</sup><br>ln 0.70 = −0.02310 t<br>−0.3567 = −0.02310 t<br>t = [[0.3567|0.02310]]<br>t = 15.4 years',
-      model:'About half of one half-life: the long half-life means the source lasts many years before it is replaced.'}; },
-    dating:function(){ return {ask:'New wood gives 16.0 counts per minute above background; the bowl gives 4.0. The isotope’s half-life is 5700 years. How old is the bowl, in years?', ans:11400, tol:0.02, unit:'years', unitName:'years',
-      work:'λ = [[ln 2|'+T12()+']]<br>λ = [[0.6931|5700 years]]<br>λ = 1.216 × 10<sup>−4</sup> year<sup>−1</sup><br>A = A<sub>0</sub>e<sup>−λt</sup><br>[[A|A<sub>0</sub>]] = e<sup>−λt</sup><br>[[4.0|16.0]] = e<sup>−λt</sup><br>ln 0.25 = −λt<br>−1.386 = −1.216 × 10<sup>−4</sup> t<br>t = [[1.386|1.216 × 10<sup>−4</sup>]]<br>t = 11 400 years',
-      model:'The count has fallen to a quarter: two half-lives, 2 × 5700 = 11 400 years.'}; }
+      model:'24 hours is four half-lives, so the activity halves four times: 100 % → 6.25 %.'}; }
   };
-  var ROUNDS=[ {sc:'tracer', fu:['hosp','gut']}, {sc:'treat'}, {sc:'beam'}, {sc:'sterilise', fu:['irr']}, {sc:'alarm', fu:['steady']}, {sc:'gauge'}, {sc:'dating', fu:['waste']}, {sc:'leak', fu:['water']} ];
   var SYM={a:['α','alpha','sa'], b:['β','beta','sb'], g:['γ','gamma','sg']};
 
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
-  var qBody=$('#ic-q-body'), qChk=$('#ic-q-check'), qNx=$('#ic-q-next'), statsEl=$('#ic-stats');
-  function qStart(){ Q.list=shuffle(ROUNDS.slice(1)); Q.list.unshift(ROUNDS[0]); Q.i=0; Q.score=0; Q.out=0; Q.log=[]; qDeal(); }   // the tracer first, the rest in any order
-  // the cards: the right isotope, the right radiation with the two wrong half-lives, the right half-life with the two
-  // wrong radiations, and one wrong twice; for dating (one radiation) the three half-lives
-  function deal(s){
-    var c=[], rads=['a','b','g'], i;
-    if(s.ans===null){ for(i=0;i<3;i++) c.push({rad:'b', hl:i}); return shuffle(c); }
-    c.push({rad:s.ans, hl:s.ok});
-    [0,1,2].forEach(function(h){ if(h!==s.ok) c.push({rad:s.ans, hl:h}); });
-    rads.forEach(function(r){ if(r!==s.ans) c.push({rad:r, hl:s.ok}); });
-    var both=[]; rads.forEach(function(r){ [0,1,2].forEach(function(h){ if(r!==s.ans && h!==s.ok) both.push({rad:r, hl:h}); }); });
-    c.push(shuffle(both)[0]);
-    return shuffle(c);
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function strip(h){ var d=document.createElement('div'); d.innerHTML=h; return d.textContent; }
+  var qBody=$('#ic-q-body'), qChk=$('#ic-q-check'), qNx=$('#ic-q-next'), statsEl=$('#ic-stats'), poolEl=$('#ic-pool');
+  // beside the picture, the chips sit under it (one drag across); stacked on a narrow screen, they go under the questions
+  var poolHome=poolEl.parentNode, poolMQ=window.matchMedia('(max-width:860px)');
+  function placePool(){ var q=$('#ic-q'); if(poolMQ.matches){ if(poolEl.previousElementSibling!==q) q.parentNode.insertBefore(poolEl, q.nextSibling); } else if(poolEl.parentNode!==poolHome) poolHome.appendChild(poolEl); }
+  if(poolMQ.addEventListener) poolMQ.addEventListener('change', placePool);
+  function qAll(sel){ return document.querySelectorAll('#ic-q-body '+sel+', #ic-pool '+sel); }   // the chips sit under the picture
+  function qStart(){ Q.i=0; Q.score=0; Q.right=0; Q.placed=0; Q.log=[]; qDeal(); }
+  // round 3's cards: the right isotope, the right radiation with a wrong half-life, a wrong radiation with the right
+  // half-life, and one wrong twice
+  function deal4(s){
+    var rads=['a','b','g'].filter(function(r){ return r!==s.ans; }), hls=[0,1,2].filter(function(h){ return h!==s.ok; });
+    return shuffle([{rad:s.ans, hl:s.ok}, {rad:s.ans, hl:shuffle(hls.slice())[0]}, {rad:shuffle(rads.slice())[0], hl:s.ok}, {rad:shuffle(rads.slice())[0], hl:shuffle(hls.slice())[0]}]);
   }
   function qDeal(){
-    var r=Q.list[Q.i], s=SC[r.sc]; Q.r=r; Q.pick=null; Q.got=0; Q.of=0; Q.si=0;
-    Q.stages=['pick','why'].concat((r.fu||[]).map(function(f){ return 'fu:'+f; }));
-    if(ks5() && CALC[r.sc]) Q.stages.push('calc');
-    Q.cards=deal(s);
-    window.IC.set(r.sc, Q.cards[0].rad, Q.cards[0].hl);
-    qStage('pick');
+    var r=ROUNDS[Q.i]; Q.r=r; Q.pick=null; Q.fill={}; Q.miss={}; Q.got=0; Q.of=0; Q.msg=''; Q.bad=false; Q.canGo=false;
+    r.jobs.forEach(function(j){ Q.fill[j]={}; });
+    Q.pool=shuffle(r.pool.slice()); Q.hls=r.hls?shuffle(r.hls.map(function(x,i){ return i; })):[];
+    Q.sel=r.jobs[0];
+    if(r.kind==='card'){ Q.stage='pick'; Q.cards=deal4(SC[Q.sel]); Q.cpick=null; Q.ctries=0; Q.cardDone=false; Q.cgone=null; }
+    else Q.stage='match';
+    show(Q.sel, false);
+    qRender();
   }
-  function qScore(pop){ var e=$('#ic-q-score'); e.textContent='Score '+Q.score+' / '+Q.out; if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
-  function cardHtml(c,k){ var s=sc(), y=SYM[c.rad];
-    return '<button type="button" class="iso" data-k="'+k+'" aria-pressed="false"><span class="sym '+y[2]+'" aria-hidden="true">'+y[0]+'</span>'+
-      '<span class="nm">Isotope <em>'+'ABCDEF'[k]+'</em> · '+y[1]+'</span><span class="hl">Half-life '+s.hl[c.hl].l+'</span></button>'; }
-  function cardName(k){ return 'isotope '+'ABCDEF'[k]; }
-  function lockGo(){ goBtn.disabled = Q.on && Q.stage==='pick'; }
-  function qStage(st){
-    Q.stage=st; var r=Q.r, s=r?SC[r.sc]:null, h='';
-    $('#ic-q-round').textContent=st==='summary'?'All rounds done':'Round '+(Q.i+1)+' of '+Q.list.length+': '+s.name;
-    qScore(false); qChk.hidden=true; qChk.disabled=false; qNx.hidden=true;
-    statsEl.hidden = st==='pick' || st==='summary';
-    if(st==='pick'){
-      h='<p class="qprompt">'+s.job+' <b>Which isotope should be used?</b></p>'+
-        '<p class="qsub">Each is '+STATE[r.sc]+'. Pick one: the graph shows how its activity falls. Then press Check to see it do the job.</p>'+
-        '<div class="isos" id="ic-q-isos" role="group" aria-label="The isotopes">'+Q.cards.map(cardHtml).join('')+'</div>';
-      qChk.hidden=false; qChk.disabled=true;
-    }
-    else if(st==='why'){
-      var R=RS[r.sc]; Q.chips=shuffle(R.r.map(function(t){ return {t:t,ok:1}; }).concat(R.w.map(function(t){ return {t:t,ok:0}; })));
-      Q.chips.forEach(function(x){ x.on=false; });
-      var k=Q.cards.findIndex(function(c){ return (s.ans===null || c.rad===s.ans) && c.hl===s.ok; });
-      window.IC.set(r.sc, Q.cards[k].rad, s.ok); window.IC.play();
-      h='<p class="qprompt">'+cap(cardName(k))+' ('+(s.ans===null?'':SYM[s.ans][1]+', ')+'half-life '+s.hl[s.ok].l+') does the job: watch it run. <b>Which reasons would score marks?</b> Choose all that are right.</p>'+
-        '<div class="qchips" id="ic-q-chips" role="group" aria-label="Reasons">'+Q.chips.map(function(x,j){ return '<button type="button" data-k="'+j+'" aria-pressed="false">'+x.t+'</button>'; }).join('')+'</div>';
-      qChk.hidden=false; qChk.disabled=true;
-    }
-    else if(st.indexOf('fu:')===0){
-      var f=FU[st.slice(3)];
-      h='<p class="qprompt"><b>'+f.t+'.</b> '+f.ask+'</p>'+optsHtml(f.opts);
-      qChk.hidden=false; qChk.disabled=true;
-    }
-    else if(st==='calc'){
-      var c=CALC[r.sc]();
-      h='<p class="qprompt"><b>'+(c.hl && levelSeg.value()==='ib'?'HL: calculate.':'Calculate.')+'</b> '+c.ask+'</p><div class="qnum"><input id="ic-q-in" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer in '+c.unitName+'"><span>'+c.unit+'</span></div>';
-      qChk.hidden=false;
-    }
-    else if(st==='summary'){
-      h='<p class="qprompt"><b>Score '+Q.score+' out of '+Q.out+'.</b> '+(Q.score>=0.8*Q.out?'Excellent: you can choose an isotope and give the reasons the mark schemes credit.':'Play again to beat it: the reasons that score are the ones in green.')+'</p>'+
-        '<div class="qsum">'+Q.log.map(function(l){ return '<span>'+l.t+'</span><b>'+l.got+' / '+l.of+'</b>'; }).join('')+'</div>';
-      qNx.innerHTML='Play again'; qNx.hidden=false;
-    }
-    qBody.innerHTML=h; lockGo();
+  function qScore(pop){ var e=$('#ic-q-score'); e.textContent='Score '+Q.score; if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
+  function lockGo(){ goBtn.disabled = Q.on && Q.stage!=='summary' && !Q.canGo; statsEl.hidden = Q.on && Q.stage!=='summary' && !Q.canGo; }
+  // show a job in the picture: what the student has chosen for it so far (nothing chosen: the readings stay hidden)
+  function show(j, run){
+    var s=SC[j], f=Q.fill[j]||{}, r=Q.r;
+    Q.sel=j;
+    if(r.kind==='rad') Q.canGo=!!f.rad; else if(r.kind==='hl') Q.canGo=f.hl!=null; else Q.canGo=Q.cardDone;
+    qBlank=!Q.canGo;   // nothing chosen yet: the graph shows no curve and no half-life
+    if(r.kind==='rad') window.IC.set(j, f.rad||null, s.ok);
+    else if(r.kind==='hl') window.IC.set(j, s.ans, f.hl!=null?s.ok:null);
+    else window.IC.set(j, Q.cardDone?s.ans:null, Q.cardDone?s.ok:null);
+    if(run && Q.canGo) window.IC.play();
+    lockGo();
   }
-  function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
-  function optsHtml(o){ return '<div class="qopts" id="ic-q-opts" role="group" aria-label="Your answer">'+o.map(function(t,k){ return '<button type="button" data-k="'+k+'" aria-pressed="false">'+t+'</button>'; }).join('')+'</div>'; }
-  function verdict(ok, html){ var d=document.createElement('div'); d.className='qverdict '+(ok?'ok':'no'); d.setAttribute('role','status'); d.innerHTML=html; qBody.appendChild(d); return d; }
-  function lockBody(){ each(qBody.querySelectorAll('button,input'), function(b){ b.disabled=true; }); }
-  function qMark(got,of){ Q.got+=got; Q.of+=of; Q.score+=got; Q.out+=of; qScore(true); }
-  function qNextBtn(){
-    var last=Q.si>=Q.stages.length-1, nxt=Q.stages[Q.si+1];
-    qNx.innerHTML=!last?(nxt==='why'?'Next: why?':(nxt==='calc'?'Next: calculate':'Next question'))+' &rarr;':(Q.i>=Q.list.length-1?'See your score &rarr;':'Next round &rarr;');
-    qNx.hidden=false; qChk.hidden=true; try{ qNx.focus({preventScroll:true}); }catch(e){}
+  function slotsLeft(){ var n=0, r=Q.r; r.jobs.forEach(function(j){ r.slots[j].forEach(function(k){ if(Q.fill[j][k]==null) n++; }); }); return n; }
+  function chipLabel(c){
+    if(c.charAt(0)==='r') return SYM[c.slice(2)][0]+' '+SYM[c.slice(2)][1];
+    if(c.charAt(0)==='h'){ var x=Q.r.hls[+c.slice(2)]; return SC[x[0]].hl[x[1]].l; }
+    return CHIPS[c].t; }
+  function slotHtml(j,k){
+    var v=Q.fill[j][k], lab=SLOTLAB[k], txt=v==null?'':(k==='rad'&&Q.r.kind==='rad'?SYM[v][0]+' '+SYM[v][1]:(k==='hl'&&Q.r.kind==='hl'?SC[j].hl[v].l:CHIPS[v].t));
+    var empty=k==='rad'&&Q.r.kind==='rad'?'drop α, β or γ here':(k==='hl'&&Q.r.kind==='hl'?'drop a half-life here':'drop a reason here');
+    return '<div class="brow"><span>'+lab+'</span><button type="button" class="slot'+(v!=null?' ok':'')+'" data-job="'+j+'" data-slot="'+k+'" aria-label="'+SC[j].name+', '+lab+': '+(v!=null?esc(txt):'empty, drop a chip here')+'"'+(v!=null?' aria-disabled="true"':'')+'>'+(v!=null?esc(txt):empty)+'</button></div>';
   }
+  function benchHtml(j){
+    var s=SC[j], r=Q.r, given=r.kind==='hl'?' <span class="given"><span class="'+SYM[s.ans][2]+'">'+SYM[s.ans][0]+'</span> '+SYM[s.ans][1]+'</span>':'';
+    return '<div class="bench" data-job="'+j+'"><h3>'+s.name+given+'</h3>'+
+      '<p class="jobtxt">'+s.job+'</p>'+r.slots[j].map(function(k){ return slotHtml(j,k); }).join('')+'</div>';
+  }
+  function jobDone(j){ var r=Q.r; return r.slots[j].every(function(k){ return Q.fill[j][k]!=null; }); }
+  function jobsHtml(){ var r=Q.r; if(r.jobs.length<2) return '';
+    return '<div class="seg pick jobs" role="group" aria-label="The jobs: choose one to see it in the picture">'+r.jobs.map(function(j){
+      return '<button type="button" data-act="show" data-job="'+j+'" class="'+(jobDone(j)?'done':'')+'" aria-pressed="'+(Q.sel===j)+'">'+SC[j].name+'</button>'; }).join('')+'</div>'; }
+  function poolHtml(){
+    var r=Q.r, h='<div class="pool-wrap">';
+    if(r.kind==='rad') h+='<div class="pool-lab" id="ic-rad-lab">Radiation: each can be used more than once</div><div class="pool" role="group" aria-labelledby="ic-rad-lab">'+
+      ['a','b','g'].map(function(x){ var c='r:'+x; return '<button type="button" class="chip rad" data-chip="'+c+'" aria-pressed="'+(Q.pick===c)+'"><span class="'+SYM[x][2]+'">'+SYM[x][0]+'</span> '+SYM[x][1]+'</button>'; }).join('')+'</div>';
+    if(r.kind==='hl' && Q.hls.length) h+='<div class="pool-lab" id="ic-hl-lab">Half-lives</div><div class="pool" role="group" aria-labelledby="ic-hl-lab">'+
+      Q.hls.map(function(i){ var c='h:'+i; return '<button type="button" class="chip st" data-chip="'+c+'" aria-pressed="'+(Q.pick===c)+'">'+esc(chipLabel(c))+'</button>'; }).join('')+'</div>';
+    if(Q.pool.length) h+='<div class="pool-lab" id="ic-why-lab">Reasons: drag one onto a gap, or select it and then select the gap</div><div class="pool" role="group" aria-labelledby="ic-why-lab">'+
+      Q.pool.map(function(c){ return '<button type="button" class="chip" data-chip="'+c+'" aria-pressed="'+(Q.pick===c)+'">'+esc(CHIPS[c].t)+'</button>'; }).join('')+'</div>';
+    return h+'</div>';
+  }
+  function cardHtml(c,k){ var s=SC[Q.sel], y=SYM[c.rad], gone=Q.cgone&&Q.cgone[k];
+    return '<button type="button" class="iso'+(Q.cardDone&&k===Q.cpick?' is-right':(gone?' is-wrong':''))+'" data-k="'+k+'" aria-pressed="'+(Q.cpick===k)+'"'+(gone||Q.cardDone?' disabled':'')+'><span class="sym '+y[2]+'" aria-hidden="true">'+y[0]+'</span>'+
+      '<span class="nm">Isotope <em>'+'ABCD'[k]+'</em> · '+y[1]+'</span><span class="hl">Half-life '+s.hl[c.hl].l+'</span></button>'; }
+  function qRender(){
+    var r=Q.r, h='', pool='';
+    $('#ic-q-round').textContent=Q.stage==='summary'?'All three rounds':'Round '+(Q.i+1)+' of '+ROUNDS.length+': '+r.title;
+    qScore(false); qChk.hidden=true; qNx.hidden=true;
+    if(Q.stage==='summary'){ qBody.innerHTML=summaryHtml(); poolEl.innerHTML=''; poolEl.hidden=true; qNx.innerHTML='Play again'; qNx.hidden=false; lockGo(); return; }
+    if(r.kind==='card'){
+      var s=SC[Q.sel];
+      h+='<p class="qprompt"><b>'+s.name+'.</b> '+s.job+' <b>Which isotope should be used?</b></p>';
+      if(!Q.cardDone){
+        h+='<p class="qsub">Each is a '+STATE[Q.sel]+'. Pick one: the graph shows how its activity falls. Check runs it.</p>'+
+          '<div class="isos" id="ic-q-isos" role="group" aria-label="The isotopes">'+Q.cards.map(cardHtml).join('')+'</div>';
+        qChk.hidden=false; qChk.disabled=Q.cpick==null;
+      } else {
+        h+='<div class="isos" id="ic-q-isos" role="group" aria-label="The isotopes">'+Q.cards.map(cardHtml).join('')+'</div>'+
+          '<p class="qsub"><b>Now the reasons.</b> Drag the one that scores into each gap.</p>'+benchHtml(Q.sel).replace('<p class="jobtxt">'+s.job+'</p>','');
+        if(Q.stage!=='done') pool=poolHtml();
+      }
+    } else if(Q.stage==='match'){
+      h+='<p class="qprompt">'+r.ask+'</p>'+jobsHtml()+benchHtml(Q.sel); pool=poolHtml();
+    } else if(Q.stage==='calc'){
+      var c=CALC[r.calc]();
+      h+='<p class="qprompt"><b>Calculate.</b> '+c.ask+'</p><div class="qnum"><input id="ic-q-in" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer in '+c.unitName+'"><span>'+c.unit+'</span></div>';
+      qChk.hidden=false; qChk.disabled=false;
+    } else if(Q.stage==='done'){
+      h+=jobsHtml()+benchHtml(Q.sel);
+    }
+    h+='<div class="bmsg'+(Q.bad?' no':'')+'" id="ic-bmsg" role="status" aria-live="polite">'+Q.msg+'</div>';
+    qBody.innerHTML=h; poolEl.innerHTML=pool; poolEl.hidden=!pool; placePool();
+    if(Q.stage==='done'){ qNx.innerHTML=Q.i>=ROUNDS.length-1?'See your score &rarr;':'Next round &rarr;'; qNx.hidden=false; }
+    lockGo();
+  }
+  function msg(html, bad){ Q.msg=html; Q.bad=!!bad; var m=$('#ic-bmsg'); if(!m) return; m.innerHTML=html; m.classList.toggle('no',!!bad); }
+  function summaryHtml(){
+    return '<p class="qprompt"><b>Score '+Q.score+'.</b> '+(Q.right>=0.8*Q.placed?'Excellent: you can choose the radiation and the half-life for a job, and give the reasons the mark schemes credit.':'Play again to beat it: the words on the chips are the ones the mark schemes credit.')+'</p>'+
+      '<div class="qsum"><span>Chips right first go</span><b>'+Q.right+' of '+Q.placed+'</b>'+Q.log.map(function(l){ return '<span>'+l.t+'</span><b>'+l.v+'</b>'; }).join('')+'</div>'; }
+  // a chip ('r:a' a radiation, 'h:3' a half-life, or a reason) dropped on a gap: true if it stays
+  function tryDrop(c, j, k){
+    if(Q.stage!=='match') return false;
+    var s=SC[j], r=Q.r, slot=qBody.querySelector('.slot[data-job="'+j+'"][data-slot="'+k+'"]'), ok=false, why='', key=j+'|'+k;
+    if(!slot || slot.classList.contains('ok')) return false;
+    var isRad=c.charAt(0)==='r'&&c.charAt(1)===':', isHl=c.charAt(0)==='h'&&c.charAt(1)===':';
+    if(k==='rad' && r.kind==='rad'){
+      if(!isRad){ why='Drop α, β or γ here: the reason goes in the gap below.'; }
+      else { var x=c.slice(2); ok=x===s.ans; why=s.why[x].split(' The fruit is irradiated')[0];   // the fruit afterwards is its own gap
+        qBlank=false; window.IC.set(j, x, s.ok); Q.canGo=true; window.IC.play(); lockGo(); }
+    } else if(k==='hl' && r.kind==='hl'){
+      if(!isHl){ why='Drop a half-life here: the reason goes in the gap below.'; }
+      else { var p=r.hls[+c.slice(2)], idx;
+        if(p[0]===j) idx=p[1]; else idx=hOf(p[0],p[1])<hOf(j,s.ok)?0:2;
+        ok=p[0]===j && p[1]===s.ok;
+        why=(ok?'':(idx===0?'Too short. ':'Too long. '))+s.hlWhy[idx]+(p[0]!==j?' (The picture runs it with a half-life of '+s.hl[idx].l+'.)':'');
+        qBlank=false; window.IC.set(j, s.ans, idx); Q.canGo=true; window.IC.play(); lockGo(); }
+    } else {
+      var C=CHIPS[c];
+      if(isRad||isHl) why='Drop a reason here.';
+      else if(C.no) why=C.no;
+      else if(C.job!==j) why='True, but that is the reason for the '+SC[C.job].name.toLowerCase()+'.';
+      else if(C.slot!==k) why='True, but it goes in the '+SLOTLAB[C.slot].toLowerCase()+' gap.';
+      else ok=true;
+    }
+    if(ok){
+      Q.fill[j][k]=isRad?c.slice(2):(isHl?r.hls[+c.slice(2)][1]:c);
+      if(!isRad){ if(isHl) Q.hls.splice(Q.hls.indexOf(+c.slice(2)),1); else Q.pool.splice(Q.pool.indexOf(c),1); }
+      Q.placed++; Q.of++; if(!Q.miss[key]){ Q.right++; Q.got++; Q.score++; qScore(true); }
+      Q.pick=null;
+      var left=slotsLeft(), done=!left;
+      var nextJob=!isRad&&!isHl&&jobDone(j)?r.jobs.filter(function(x){ return !jobDone(x); })[0]:null;
+      if(nextJob) show(nextJob,false);
+      if(done) finishMatch(); else { msg(isRad||isHl?'✓ Right: watch it do the job.'+(r.slots[j].some(function(x){ return Q.fill[j][x]==null; })?' Now the reason that scores.':''):'✓ Right.'); qRender(); }
+      var s2=qBody.querySelector('.slot[data-job="'+j+'"][data-slot="'+k+'"]'); if(s2) s2.classList.add('pop');
+      if(!done){ var nb=qBody.querySelector('.slot:not(.ok)'); if(nb && !dragging) try{ nb.focus({preventScroll:true}); }catch(e){} }
+      return true;
+    }
+    Q.miss[key]=(Q.miss[key]||0)+1; Q.pick=null; each(qAll('.chip'), function(x){ x.setAttribute('aria-pressed','false'); });
+    slot.classList.remove('no','shake'); void slot.offsetWidth; slot.classList.add('no','shake');
+    setTimeout(function(){ slot.classList.remove('no','shake'); },600);
+    if(Q.miss[key]>=2) hint(j,k);
+    msg('✗ '+why+(Q.miss[key]>=2?' The chips that fit are lit up.':''), true);
+    return false;
+  }
+  function hint(j,k){ var s=SC[j], r=Q.r;
+    each(qAll('.chip'), function(b){ var c=b.dataset.chip, fits;
+      if(k==='rad'&&r.kind==='rad') fits=c==='r:'+s.ans;
+      else if(k==='hl'&&r.kind==='hl'){ fits=c.charAt(1)===':'&&c.charAt(0)==='h'&&r.hls[+c.slice(2)][0]===j&&r.hls[+c.slice(2)][1]===s.ok; }
+      else fits=!!CHIPS[c] && CHIPS[c].job===j && CHIPS[c].slot===k;
+      b.classList.toggle('hint',!!fits); }); }
+  function finishMatch(){
+    var r=Q.r;
+    Q.log.push({t:'Round '+(Q.i+1)+': '+r.title, v:Q.got+' of '+Q.of+' first go'});
+    if(r.calc && ks5()){ Q.stage='calc'; Q.msg=''; Q.bad=false; }
+    else { Q.stage='done'; Q.msg=doneMsg(); Q.bad=false; }
+    show(Q.sel, false); qRender();
+    var f=Q.stage==='calc'?$('#ic-q-in'):qNx; if(f && !dragging) try{ f.focus({preventScroll:true}); }catch(e){}
+  }
+  function doneMsg(){ var r=Q.r;
+    if(r.kind==='rad') return '<b>✓ All three jobs done.</b> Alpha is stopped by a few centimetres of air or a sheet of paper, beta by a few millimetres of aluminium, and gamma only by thick lead or concrete. The job decides how far the radiation must reach.';
+    if(r.kind==='hl') return '<b>✓ All three half-lives right.</b> The half-life must be long enough for the job, and short enough that the activity does not go on for years after it.';
+    return '<b>✓ Leak found.</b> The water is contaminated: the tracer is in it, so it gives out radiation until the tracer decays. That is why the half-life must be short.'; }
+  // round 3: Check the isotope card picked
   function qCheck(){
-    var r=Q.r, s=SC[r.sc], ok, d;
+    var r=Q.r, s=SC[Q.sel], d;
     if(Q.stage==='pick'){
-      var c=Q.cards[Q.pick], rOK=s.ans===null || c.rad===s.ans, hOK=c.hl===s.ok, of=s.ans===null?1:2;
-      ok=rOK&&hOK; qMark((s.ans===null?0:(rOK?1:0))+(hOK?1:0), of); lockBody();
-      each(qBody.querySelectorAll('.iso'), function(b){ var k=+b.dataset.k, cc=Q.cards[k];
-        if((s.ans===null || cc.rad===s.ans) && cc.hl===s.ok) b.classList.add('is-right'); else if(k===Q.pick) b.classList.add('is-wrong'); });
-      var h=ok?'<b>✓ Right: '+cardName(Q.pick)+'.</b>':'<b>✗ Not '+cardName(Q.pick)+'.</b> Watch what goes wrong; the right one is in green.';
-      if(s.ans!==null) h+='<span class="v '+(rOK?'ok':'no')+'"><i>'+(rOK?'✓':'✗')+'</i>'+s.why[c.rad]+'</span>';
-      h+='<span class="v '+(hOK?'ok':'no')+'"><i>'+(hOK?'✓':'✗')+'</i>Half-life '+s.hl[c.hl].l+'. '+s.hlWhy[c.hl]+'</span>';
-      verdict(ok,h);
-      window.IC.set(r.sc, c.rad, c.hl); Q.stage='marked'; lockGo(); statsEl.hidden=false; window.IC.play();
+      if(Q.cpick==null) return;
+      var c=Q.cards[Q.cpick], rOK=c.rad===s.ans, hOK=c.hl===s.ok, ok=rOK&&hOK;
+      Q.ctries++;
+      // only what goes wrong is explained here: the reasons that score are the chips that come next
+      var h=ok?'<b>✓ Right: isotope '+'ABCD'[Q.cpick]+'.</b> Watch it find the leak, then build the reasons.':'<b>✗ Not isotope '+'ABCD'[Q.cpick]+'.</b> Watch what goes wrong, then pick again.'+
+        (rOK?'':'<span class="v no"><i>✗</i>'+s.why[c.rad]+'</span>')+(hOK?'':'<span class="v no"><i>✗</i>Half-life '+s.hl[c.hl].l+'. '+s.hlWhy[c.hl]+'</span>');
+      qBlank=false; window.IC.set(Q.sel, c.rad, c.hl); Q.canGo=true;
+      if(ok){ Q.cardDone=true; var pts=Q.ctries===1?2:(Q.ctries===2?1:0); Q.score+=pts; qScore(true);
+        Q.log.push({t:'Round 3: the isotope', v:Q.ctries===1?'first go':(Q.ctries+' goes')}); Q.stage='match'; }
+      else { Q.cgone=Q.cgone||{}; Q.cgone[Q.cpick]=1; Q.cpick=null; Q.canGo=true; }
+      qRender(); verdictInto(ok,h); window.IC.play(); lockGo();
+      if(ok){ var nb=qBody.querySelector('.slot:not(.ok)'); if(nb) try{ nb.focus({preventScroll:true}); }catch(e){} }
+      return;
     }
-    else if(Q.stage==='why'){
-      var got=0, bad=0, R=RS[r.sc];
-      each(qBody.querySelectorAll('#ic-q-chips button'), function(b){ var x=Q.chips[+b.dataset.k], tag=document.createElement('span'); tag.className='tag';
-        if(x.ok && x.on){ got++; b.classList.add('is-right'); tag.textContent='✓ scores'; }
-        else if(!x.ok && x.on){ bad++; b.classList.add('is-wrong'); tag.textContent='✗ does not score'; }
-        else if(x.ok){ b.classList.add('is-missed'); tag.textContent='Missed: this scores'; }
-        else return;
-        b.appendChild(tag); });
-      var m=Math.max(0,got-bad); qMark(m,R.r.length); lockBody();
-      verdict(m===R.r.length, (m===R.r.length?'<b>✓ All three, and nothing wrong.</b>':'<b>'+m+' of '+R.r.length+'.</b> '+(bad?'A wrong reason cancels a right one. ':''))+'<span class="model">'+R.model+'</span>');
-    }
-    else if(Q.stage.indexOf('fu:')===0){
-      var f=FU[Q.stage.slice(3)]; ok=Q.pick===f.right;
-      each(qBody.querySelectorAll('#ic-q-opts button'), function(b){ var k=+b.dataset.k; if(k===f.right) b.classList.add('is-right'); else if(k===Q.pick) b.classList.add('is-wrong'); });
-      qMark(ok?1:0,1); lockBody();
-      verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+f.model);
-    }
-    else if(Q.stage==='calc'){
-      var cq=CALC[r.sc](), inp=$('#ic-q-in'), v=parseFloat(String(inp.value).replace(/[\s,%]/g,'').replace('−','-'));
+    if(Q.stage==='calc'){
+      var cq=CALC[r.calc](), inp=$('#ic-q-in'), v=parseFloat(String(inp.value).replace(/[\s,%]/g,'').replace('−','-'));
       if(!isFinite(v)){ inp.focus(); return; }
-      ok=Math.abs(v-cq.ans)/cq.ans<=cq.tol;
-      qMark(ok?2:0,2); lockBody();
-      d=verdict(ok,(ok?'<b>✓ Right.</b> ':'<b>✗ Not quite:</b> the answer is '+(cq.ans>=1000?fmtInt(Math.round(cq.ans)):+cq.ans.toPrecision(3))+' '+cq.unit+'. ')+cq.model+'<div class="eq">'+FR(cq.work)+'</div>');
+      var good=Math.abs(v-cq.ans)/cq.ans<=cq.tol;
+      if(good){ Q.score+=2; qScore(true); }
+      Q.log.push({t:'Calculation', v:good?'right':'not right'});
+      Q.stage='done'; Q.msg=doneMsg(); Q.bad=false; qRender();
+      d=verdictInto(good,(good?'<b>✓ Right.</b> ':'<b>✗ Not quite:</b> the answer is '+(+cq.ans.toPrecision(3))+' '+cq.unit+'. ')+cq.model+'<div class="eq">'+FR(cq.work)+'</div>');
       alignEquals(d.querySelector('.eq'));
+      try{ qNx.focus({preventScroll:true}); }catch(e){}
     }
-    qNextBtn();
   }
+  function verdictInto(ok, html){ var d=document.createElement('div'); d.className='qverdict '+(ok?'ok':'no'); d.setAttribute('role','status'); d.innerHTML=html;
+    var m=$('#ic-bmsg'); qBody.insertBefore(d, m); return d; }
   function qNext(){
     if(Q.stage==='summary'){ qStart(); return; }
-    if(Q.si<Q.stages.length-1){ Q.si++; Q.pick=null; qStage(Q.stages[Q.si]); return; }
-    Q.log.push({t:SC[Q.r.sc].name, got:Q.got, of:Q.of}); Q.i++;
-    if(Q.i>=Q.list.length) qStage('summary'); else qDeal();
+    Q.i++; Q.cgone=null;
+    if(Q.i>=ROUNDS.length){ Q.stage='summary'; Q.canGo=true; qRender(); try{ qNx.focus({preventScroll:true}); }catch(e){} }
+    else qDeal();
   }
-  qBody.addEventListener('click', function(e){
-    var b=e.target.closest('button'); if(!b || b.disabled || !Q.on) return;
-    var grp=b.parentNode;
-    if(grp.id==='ic-q-isos'){ Q.pick=+b.dataset.k; each(grp.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); });
-      var c=Q.cards[Q.pick]; window.IC.set(Q.r.sc, c.rad, c.hl); qChk.disabled=false; lockGo(); }
-    else if(grp.id==='ic-q-chips'){ var x=Q.chips[+b.dataset.k]; x.on=!x.on; b.setAttribute('aria-pressed', String(x.on)); qChk.disabled=!Q.chips.some(function(y){ return y.on; }); }
-    else if(grp.id==='ic-q-opts'){ Q.pick=+b.dataset.k; each(grp.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qChk.disabled=false; }
-  });
-  qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='ic-q-in'){ e.preventDefault(); if(!qChk.hidden) qCheck(); } });
   qChk.addEventListener('click', qCheck);
   qNx.addEventListener('click', qNext);
+
+  // select then place (keyboard and tap), and drag (mouse and touch)
+  var dragging=false, noClick=false;
+  function qClick(e){
+    if(noClick || !Q.on) return;
+    var b=e.target.closest('button'); if(!b || b.disabled) return;
+    if(b.dataset.act==='show'){ show(b.dataset.job, false); Q.pick=null; qRender(); return; }
+    if(b.classList.contains('iso')){ Q.cpick=+b.dataset.k; each(b.parentNode.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      var c=Q.cards[Q.cpick]; qBlank=false; window.IC.set(Q.sel, c.rad, c.hl); Q.canGo=false; qChk.disabled=false; lockGo(); return; }
+    if(b.classList.contains('chip')){ var c2=b.dataset.chip; Q.pick=Q.pick===c2?null:c2;
+      each(qAll('.chip'), function(x){ x.setAttribute('aria-pressed', String(x===b && Q.pick!==null)); });
+      if(Q.pick) msg('Now select the gap it goes in.'); return; }
+    if(b.classList.contains('slot')){ if(b.classList.contains('ok')) return;
+      if(!Q.pick){ msg('Select a chip first, then this gap.'); return; }
+      tryDrop(Q.pick, b.dataset.job, b.dataset.slot); }
+  }
+  qBody.addEventListener('click', qClick); poolEl.addEventListener('click', qClick);
+  qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='ic-q-in'){ e.preventDefault(); if(!qChk.hidden) qCheck(); } });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && Q.on && Q.pick){ Q.pick=null; each(qAll('.chip'), function(x){ x.setAttribute('aria-pressed','false'); }); } });
+  function reduced(){ return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function dragFrom(root, sel, drop){
+    root.addEventListener('pointerdown', function(e){
+      var el=e.target.closest(sel); if(!el || el.disabled || e.button>0 || !Q.on || Q.stage!=='match') return;
+      var sx=e.clientX, sy=e.clientY, r=el.getBoundingClientRect(), gh=null, over=null, pid=e.pointerId;
+      function at(ev){ return document.elementFromPoint(ev.clientX, ev.clientY); }
+      function mv(ev){ if(ev.pointerId!==pid) return; var dx=ev.clientX-sx, dy=ev.clientY-sy;
+        if(!gh){ if(Math.abs(dx)+Math.abs(dy)<6) return;
+          gh=el.cloneNode(true); gh.classList.add('ghost'); gh.removeAttribute('aria-pressed'); gh.style.width=r.width+'px'; document.body.appendChild(gh); el.classList.add('lift'); dragging=true; }
+        ev.preventDefault(); gh.style.transform='translate('+(r.left+dx)+'px,'+(r.top+dy)+'px)';
+        var o=drop.over(at(ev)); if(o!==over){ if(over) over.classList.remove('over'); over=o; if(over) over.classList.add('over'); } }
+      function up(ev){ if(ev.pointerId!==pid) return;
+        document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+        if(!gh) return;
+        if(over) over.classList.remove('over');
+        el.classList.remove('lift'); noClick=true; setTimeout(function(){ noClick=false; },0);
+        var kept=ev.type==='pointerup' && drop.at(el, at(ev));
+        dragging=false;
+        if(kept || reduced()){ gh.remove(); return; }
+        gh.style.transition='transform .25s ease-out'; gh.style.transform='translate('+r.left+'px,'+r.top+'px)';   // it bounces back
+        setTimeout(function(){ gh.remove(); },260); }
+      document.addEventListener('pointermove', mv, {passive:false}); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    });
+  }
+  dragFrom(poolEl, '.chip', {over:function(x){ return x && x.closest('.slot:not(.ok)'); },
+    at:function(el,x){ var s=x && x.closest('.slot'); return !!s && tryDrop(el.dataset.chip, s.dataset.job, s.dataset.slot); }});
 
   // Explore | Questions. The note gives the answers, so it and the three choices are hidden in the Questions.
   function setMode(m){
@@ -1322,7 +1471,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     ['ic-scene-wrap','ic-hl-wrap','ic-note','ic-work'].forEach(function(id){ $('#'+id).hidden=Q.on; });
     $('#ic-q').hidden=!Q.on;
     if(Q.on) qStart();
-    else { Q.stage=''; statsEl.hidden=false; goBtn.disabled=false; setScene(cur); }
+    else { Q.stage=''; qBlank=false; poolEl.hidden=true; statsEl.hidden=false; goBtn.disabled=false; setScene(cur); }
   }
   var modeSeg=segGroup($('#ic-mode'), setMode);
 
