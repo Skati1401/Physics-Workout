@@ -184,8 +184,8 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20o **[Opus high]** Follow-on: one marking skill (done, 17 Dec 2026)
   - For Alex: delete exam-script-transcription from the personal account's skills (its zips are already in `Skills\Retired\`).
 - [x] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting (done, 17 Dec 2026)
-- [?] 20q **[Fable high]** Follow-on: the three site skills, repo attached (repo master pushed and four cards offered, PC, 17 Dec 2026)
-  - For Alex: in the 20q chat, (1) workout-page-shell and ial-ib-practical-pages are saved, checked and zipped (17 Dec 2026); the 20q chat could not yet see the saved interactive-revision-lab and teaching-animations, so check those two cards are saved and reply there; (2) no × in algebra: (a) every course, as `CLAUDE.md` says, or (b) IGCSE and KS3 only, as workout-page-shell says; (3) the 13 reference files of interactive-revision-lab still give some old rules (file 10: two Calculate questions per card): (a) bring them into line in the 20q chat, as one `.skill` file, or (b) leave them, with the "the doc wins" note now in the skill.
+- [?] 20q **[Fable high]** Follow-on: the three site skills, repo attached (four cards saved; round 2 offered, PC, 17 Dec 2026)
+  - For Alex: in the 20q chat, (1) all four cards are saved, checked and zipped; round 2 (your answers 1a and 2a) is offered: save the workout-page-shell card and the `interactive-revision-lab.skill` file, then say "saved"; (2) no × in algebra is now "every course" on the site, but House style for decks says IGCSE and KS3: (a) every course on decks too (one line added to 11l), (b) leave decks as they are, or (c) put the site back to IGCSE and KS3.
 - [ ] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026)
 - [ ] 20s **[Opus high]** Follow-on: classroom games skill, and the MCQ Practice app decision *after 21l*
 - [ ] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
