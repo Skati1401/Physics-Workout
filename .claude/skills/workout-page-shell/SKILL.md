@@ -52,10 +52,9 @@ The rules are "Animation" in `CLAUDE.md`.
 
 ## Equations: what the docs lack
 
-The rules are "Equations" in `CLAUDE.md`: never ÷ (write `[[top|bottom]]` and pass it through `FR()`), substitute then rearrange, motion answers from the graph, = signs lined up, and keep the "why it's wrong" explanations. Copy `FR()` and the `.frac` CSS from `density-pressure-state.html`.
+The rules are "Equations" in `CLAUDE.md`: never ÷ (write `[[top|bottom]]` and pass it through `FR()`), substitute then rearrange with no × in algebra, motion answers from the graph, = signs lined up, and keep the "why it's wrong" explanations. Copy `FR()` and the `.frac` CSS from `density-pressure-state.html`.
 
 - Where a button's text contains a fraction, give it an `aria-label` that reads the fraction as "top over bottom".
-- **No × in algebra unless it is between two numbers** (IGCSE/KS3; Alex, 10 Nov 2026): `F = ma`, `p = mv`, `3v`, `2500a`; keep × between numbers and in word equations.
 - **Motion: use the graph, not the equations of motion.** The working writes speed or acceleration as [[change in velocity|time taken]] with the two points read off the graph; distance = area under the velocity–time graph (rectangle = thinking distance, triangle = ½ × base × height = braking distance, total area = stopping distance). In a live readout, read the times off the graph first ("brakes on at 0.7 s, stops at 3.56 s"), then work the areas. For a "what if the speed doubles" question, draw both journeys on one graph (the old one dashed) and compare the shapes: the rectangle is twice as tall (× 2), the triangle twice as tall and twice as wide (× 4).
 - **Use a real minus sign.** A number formatter like `num()` gives a hyphen ("-13"); wrap it (`sn(v)` → `'−'+num(-v)`) for every negative value in working, notes and slider outputs, and put negative values inside brackets when substituted (1 × (−3)).
 - **Keep fractions narrow enough for a phone.** A fraction never wraps (`white-space:nowrap`), so a long top such as "p(gas) − p(air)" pushes the page sideways at 380px. Name it first (Δp = p(gas) − p(air)), then substitute into Δp = h × ρ × g (4000 = h × 1000 × 10), then rearrange (h = [[4000|1000 × 10]]), which also reads better, and drop the working to about 12px under 420px.

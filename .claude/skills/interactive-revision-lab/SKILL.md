@@ -69,7 +69,7 @@ This skill's folder holds the activity types as separate files. Read a file with
 
 **Types added since, with no file here:** Quick check (`quickCheck`), Multiple choice, Crossword (`createCrossword`), Warm Up and Sum Up (`goalsAct`, `wordBox`) and Draw the ray (`rayDrawAct`). They are described in the repo's `tools/WORKOUT-RULES.md`, "Activity types to choose from" and "Warm Up and Sum Up", which is the current list; the rule on drawing the exam diagrams is under "Balance against the spec" there.
 
-The reference files were written before the rules moved to the repo docs. Where one differs from `CLAUDE.md` or `tools/WORKOUT-RULES.md`, the doc wins: file 10 still describes two Calculate questions per card and does not have the 10 Dec 2026 rules (no equation until Hint; one question at a time with Easy | Hard), and several files point to sections of `workout-page-shell` that are now short pointers to the docs.
+The reference files describe each activity's design and what review caught; the rules are in the repo docs, and where a file and a doc differ, the doc wins (the files were brought into line with the docs on 17 Dec 2026).
 
 ## Icon style
 All decorative SVG icons on the page share one visual language: `viewBox="0 0 64" (or 32) fill="none"`, shapes via a small set of reusable classes — a "body" class (`fill:var(--bg); stroke:var(--ink-faint)`) for solid objects, a neutral "line" class for structural details, and a warm "wave"/"flame" class (`stroke:var(--rad or --accent)`) for anything representing heat/energy/motion. Reuse this class set across every new icon rather than inventing one-off styles — it's what makes a page of 15+ small icons look like one coherent set instead of clip art.
