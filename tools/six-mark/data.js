@@ -44,6 +44,7 @@ const INDEX = [
  {"id":"as-8PH0-01-jun-2017_q14~c","ref":"8PH0/01 Jun 2017 Q14(c)","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"as-8PH0-01-oct-2020_q14~b","ref":"8PH0/01 Oct 2020 Q14(b)","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"ial-WPH12-oct-2019_q14~a","ref":"WPH12 Oct 2019 Q14(a)","unit":2,"topic":"2.4","cw":"Explain"},
+ {"id":"a2-9PH0-01-jun-2024_q16~b","ref":"9PH0/01 Jun 2024 Q16(b)","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2024_q8~a","ref":"9PH0/03 Jun 2024 Q8(a)","unit":4,"topic":"4.3","cw":"Describe"},
  {"id":"a2-9PH0-03-jun-2019_q8~b","ref":"9PH0/03 Jun 2019 Q8(b)","unit":4,"topic":"4.3","cw":"Discuss"},
  {"id":"a2-9PH0-03-nov-2021_q6~a","ref":"9PH0/03 Nov 2021 Q6(a)","unit":4,"topic":"4.3","cw":"Explain"},
@@ -51,11 +52,21 @@ const INDEX = [
  {"id":"ial-WPH14-jun-2021_q14","ref":"WPH14 Jun 2021 Q14","unit":4,"topic":"4.4","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2018_q10~c","ref":"9PH0/03 Jun 2018 Q10(c)","unit":4,"topic":"4.4","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2022_q5","ref":"9PH0/03 Jun 2022 Q5","unit":4,"topic":"4.4","cw":"Explain"},
+ {"id":"a2-9PH0-01-specimen_q15~a","ref":"9PH0/01 Specimen Q15(a)","unit":4,"topic":"4.4","cw":"Explain"},
+ {"id":"a2-9PH0-01-specimen_q16~a","ref":"9PH0/01 Specimen Q16(a)","unit":4,"topic":"4.4","cw":"Describe"},
+ {"id":"a2-9PH0-01-jun-2018_q12","ref":"9PH0/01 Jun 2018 Q12","unit":4,"topic":"4.4","cw":"Explain"},
+ {"id":"a2-9PH0-01-oct-2020_q17~a","ref":"9PH0/01 Oct 2020 Q17(a)","unit":4,"topic":"4.4","cw":"Describe"},
+ {"id":"a2-9PH0-01-jun-2023_q16~a","ref":"9PH0/01 Jun 2023 Q16(a)","unit":4,"topic":"4.4","cw":"Describe"},
+ {"id":"a2-9PH0-01-jun-2025_q17~a","ref":"9PH0/01 Jun 2025 Q17(a)","unit":4,"topic":"4.4","cw":"Explain"},
  {"id":"ial-WPH14-jan-2020_q15~b","ref":"WPH14 Jan 2020 Q15(b)","unit":4,"topic":"4.5","cw":"Discuss"},
  {"id":"ial-WPH14-jan-2021_q15~a","ref":"WPH14 Jan 2021 Q15(a)","unit":4,"topic":"4.5","cw":"Explain"},
  {"id":"ial-WPH14-oct-2021_q13~a","ref":"WPH14 Oct 2021 Q13(a)","unit":4,"topic":"4.5","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2023_q4","ref":"9PH0/03 Jun 2023 Q4","unit":4,"topic":"4.5","cw":"Describe"},
  {"id":"a2-9PH0-03-jun-2025_q11~b","ref":"9PH0/03 Jun 2025 Q11(b)","unit":4,"topic":"4.5","cw":"Explain"},
+ {"id":"a2-9PH0-01-jun-2017_q13~a","ref":"9PH0/01 Jun 2017 Q13(a)","unit":4,"topic":"4.5","cw":"Explain"},
+ {"id":"a2-9PH0-01-jun-2019_q16~b(iv)","ref":"9PH0/01 Jun 2019 Q16(b)(iv)","unit":4,"topic":"4.5","cw":"Discuss"},
+ {"id":"a2-9PH0-01-nov-2021_q16~a","ref":"9PH0/01 Nov 2021 Q16(a)","unit":4,"topic":"4.5","cw":"Explain"},
+ {"id":"a2-9PH0-01-jun-2022_q15~a","ref":"9PH0/01 Jun 2022 Q15(a)","unit":4,"topic":"4.5","cw":"Explain"},
  {"id":"ial-WPH15-oct-2020_q17~b","ref":"WPH15 Oct 2020 Q17(b)","unit":5,"topic":"5.3","cw":"Explain"},
  {"id":"a2-9PH0-02-jun-2025_q14","ref":"9PH0/02 Jun 2025 Q14","unit":5,"topic":"5.3","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2018_q12~a","ref":"9PH0/03 Jun 2018 Q12(a)","unit":5,"topic":"5.3","cw":"Explain"},
@@ -4454,4 +4465,681 @@ Explain how the circuit should be set up to keep the classroom cool. Your answer
     rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
   },
   prompts: [['The thermistor','What happens to the electrons in the thermistor when the room gets hotter, and so to its resistance?'],['The p.d.s','How do the p.d.s across YZ and XY change?'],['Setting it up','Where should the air conditioner be connected?']]
+});
+
+// ---------- 9PH0/01 home papers (added 17 Dec 2026, TODO 6af) ----------
+const EMFW = ['e.m.f','emf','voltage','potential difference'];
+const INDW = ['induce','induction'];
+
+// Topic 4.4 – Electric and magnetic fields (9PH0/01)
+
+defQ('a2-9PH0-01-specimen_q15~a', {
+  shape: 'One chain: balanced forces at terminal velocity → upward electric force → it grows with the p.d. → upward resultant force, so the drop decelerates → the drag falls → stationary when the electric force equals the weight',
+  text: `In an experiment to determine the charge on an electron, negatively charged oil drops are allowed to fall between two parallel metal plates separated by a distance <i>d</i>.
+A potential difference (p.d.) is applied across the plates. The diagram shows one oil drop between the plates.
+[img:oilplates]
+When the p.d. is 0 V the oil drop accelerates to terminal velocity. The p.d. is increased. It is observed that at a particular p.d. <i>V</i> the oil drop stops falling and remains stationary between the plates.
+Explain the motion of the oil drop in terms of the forces acting on it as the p.d. is increased from 0 to <i>V</i>.`,
+  decode: [
+    [1,'The forces on the drop at terminal velocity','Its weight and the drag are equal, so the forces are balanced.'],
+    [1,'What the p.d. across the plates does to the drop','It gives an upward electric force on the charged drop.'],
+    [1,'What happens to that force as the p.d. rises','It gets bigger.'],
+    [1,'What an upward resultant force does to a falling drop','It decelerates the drop.'],
+    [1,'What happens to the drag as the drop slows','The drag gets smaller.'],
+    [1,'Why the drop ends up stationary','The electric force equals the weight.'],
+    [0,'Calculating the charge on the drop','That is part (b).'],
+    [0,'How the drop became charged','Not asked: the question is about the forces as the p.d. rises.']
+  ],
+  ok: [
+    ['o1','With no potential difference, the drop falls at terminal velocity because its weight is equal to the drag, so the forces are balanced.','IP1'],
+    ['o2','The potential difference across the plates gives an upward electrostatic force on the negatively charged drop.','IP2'],
+    ['o3','As the potential difference increases, the electrostatic force increases.','IP3'],
+    ['o4','The resultant force on the drop is now upwards, so it decelerates.','IP4'],
+    ['o5','As the drop slows down, the drag on it decreases.','IP5'],
+    ['o6','The drop becomes stationary when the electrostatic force is equal to its weight.','IP6']
+  ],
+  wrong: [
+    ['x1','The electric force acts downwards on the negative drop, so it falls faster.','Wrong: the drop stops falling, so the electric force on it must be upwards.',['(electric|electrostatic) force[^.;]*down','falls? faster']],
+    ['x2','Once the drop is stationary, the electric force is greater than its weight.','Wrong: a stationary drop has no resultant force, so the electric force equals the weight.',['stationary[^.;]*(greater|larger|bigger|more) than']],
+    ['x3','The drag increases as the drop slows down.','Wrong: the drag depends on the speed, so it gets smaller as the drop slows.',['drag[^.;]*(increase|bigger|larger|greater|rises)']]
+  ],
+  irr: [
+    ['i1','The charge on the drop is a whole-number multiple of the electron charge.','True, but it doesn’t explain the motion as the p.d. rises.'],
+    ['i2','Oil is used because the drops evaporate very slowly.','True, but it doesn’t explain the forces on the drop.']
+  ],
+  chains: [['Zero to V','o1|o2|o3|o4|o5|o6']],
+  concl: null,
+  gaps: [
+    ['o4','Missing link: what does an upward resultant force do to a falling drop?', [['resultant force',['resultant','net','unbalanced']],['it decelerates',['decelerat','slows']]]],
+    ['o5','Missing link: what happens to the drag as the drop slows?', [['the drag',['drag','air resistance']],['decreases',['decrease','smaller','less']]]]
+  ],
+  ms: [
+    ['IP1','at terminal velocity the forces on the drop are balanced, or weight = drag', [[['terminal velocity','terminal speed','constant velocity','constant speed'],['balanced','equal','no resultant','zero resultant','resultant force is zero']],[['weight','gravit'],['drag','air resistance','viscous'],['equal','balanced','same as']]]],
+    ['IP2','the p.d. creates an electrostatic force acting upwards on the drop', [[['electric','electrostatic'],['force'],['up']]]],
+    ['IP3','the electrostatic force increases as the p.d. increases', [[['electric','electrostatic'],['force'],['increase','larger','bigger','greater','grows','stronger']]]],
+    ['IP4','the net upward force causes the drop to have a negative acceleration', [[['resultant','net force','net upward','unbalanced'],['decelerat','slows','slow down','negative acceleration','upward acceleration','accelerates upward']]]],
+    ['IP5','as the speed decreases the drag decreases', [[['drag','air resistance','viscous'],['decrease','smaller','reduce','less','lower']]]],
+    ['IP6','the drop remains stationary when weight = electrostatic force', [[['stationary','at rest','stops moving','stops falling','stops'],['equal','balanced','same as','no resultant','zero resultant']]]]
+  ],
+  ex: {
+    s: ['With no potential difference, the drop falls at terminal velocity because its weight equals the drag.',
+        'When the potential difference is switched on, there is an upward electric force on the drop.',
+        'The electric force acts downwards on the negative drop, so it falls faster.',
+        'The drop slows down, so the drag decreases.',
+        'Finally the drop is stationary when the electric force equals the weight.'],
+    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
+    missing: {IP3:'Never says that the electric force grows as the p.d. is increased, which is why the motion changes.', IP4:'Says the drop slows down, but not why: the resultant force is now upwards, so it decelerates.'},
+    wrong: {2:'The drop stops falling, so the electric force on it is upwards, not downwards.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It also contradicts sentence 2.'
+  },
+  prompts: [['At the start','What are the forces on the drop at terminal velocity?'],['The p.d. rises','What force does the p.d. give, which way, and how does it change as the p.d. rises?'],['Slowing to a stop','What does the resultant force do, what happens to the drag, and when does the drop stop?']]
+});
+
+defQ('a2-9PH0-01-specimen_q16~a', {
+  shape: 'One chain: a.c. in the charger coil → changing field in the core → same rate of change of flux in the toothbrush coil → e.m.f. induced → fewer turns steps it down → larger than the battery e.m.f. → the diode stops the battery discharging',
+  text: `The diagram shows the inside of an electric toothbrush and a charger.
+The charger contains a coil wrapped around an iron core. The coil is plugged into the mains a.c. supply.
+The toothbrush also contains a coil that sits around the iron core when the toothbrush is placed on the charger to recharge the battery of the toothbrush.
+[img:toothbrush]
+Describe how the charger is able to charge the low-voltage battery.`,
+  decode: [
+    [1,'What the a.c. supply does in the iron core','It makes a changing magnetic field in the core.'],
+    [1,'How the flux in the toothbrush coil compares','For an ideal transformer the rate of change of flux is the same in both coils.'],
+    [1,'What a changing flux linkage causes','An e.m.f. is induced in the toothbrush coil (Faraday’s law).'],
+    [1,'How the e.m.f. is made low','The toothbrush coil has fewer turns, so the e.m.f. is stepped down.'],
+    [1,'How big the e.m.f. must be','Larger than the e.m.f. of the battery, or it can’t charge it.'],
+    [1,'Why there is a diode','It lets current through one way only, so the battery isn’t discharged.'],
+    [0,'How the motor in the toothbrush works','Not asked: the question is about charging.'],
+    [0,'Calculating the resistance of the motor','That is part (b).']
+  ],
+  ok: [
+    ['c1','The alternating current in the charger coil creates a changing magnetic field in the iron core.','IP1'],
+    ['c2','For an ideal transformer, the rate of change of flux in the toothbrush coil is the same as in the charger coil.','IP2'],
+    ['c3','This changing flux linkage induces an emf in the toothbrush coil, by Faraday’s law.','IP3'],
+    ['c4','The emf is proportional to the number of turns, so the toothbrush coil has fewer turns than the charger coil to step the emf down.','IP4'],
+    ['c5','The emf in the toothbrush coil must be larger than the emf of the battery, so that it can charge it.','IP5'],
+    ['c6','The diode only lets current through in one direction, so the alternating emf cannot discharge the battery.','IP6']
+  ],
+  wrong: [
+    ['x1','The current flows through the iron core from the charger to the toothbrush.','Wrong: the two coils are not connected. The core carries a changing magnetic flux, which induces an e.m.f. in the toothbrush coil.',['current[^.;]*(through|along|via) the (iron )?core','core[^.;]*conducts?']],
+    ['x2','The toothbrush coil needs more turns than the charger coil to charge a low-voltage battery.','Wrong: more turns would step the e.m.f. up. To step it down, the toothbrush coil has fewer turns.',['toothbrush coil[^.;]*more turns','more turns (on|in) the toothbrush']],
+    ['x3','A steady direct current in the charger coil would charge the battery just as well.','Wrong: a steady current gives a steady flux, so no e.m.f. is induced in the toothbrush coil.',['(steady|direct|constant) (current|voltage|potential difference)[^.;]*(would|also|as well|just as)']]
+  ],
+  irr: [
+    ['i1','The charger is plugged into the 230 V mains.','True, but it doesn’t describe how the battery is charged.'],
+    ['i2','Iron is used for the core because it is easily magnetised.','True, but it is not one of the steps in the description.']
+  ],
+  chains: [['Mains to battery','c1|c2|c3|c4 c5|c6']],
+  concl: null,
+  gaps: [
+    ['c2','Missing link: how does the flux in the toothbrush coil compare with the charger coil?', [['rate of change of flux',['rate of change','changing flux','same flux']],['the same',['same','equal']]]],
+    ['c5','Missing link: how big must the e.m.f. be to charge the battery?', [['larger than',['larger','greater','bigger','higher','more']],['the battery',['battery']]]]
+  ],
+  ms: [
+    ['IP1','the supply creates a changing magnetic field in the iron core', [[['magnetic field','flux'],['changing','alternating','varying','changes','varies'],['core','iron']]]],
+    ['IP2','rate of change of flux in the toothbrush coil is equal to the rate of change of flux in the charger coil (for an ideal transformer)', [[['rate of change','same changing flux','same flux'],['same','equal'],['toothbrush','both coils','secondary','second coil']]]],
+    ['IP3','the changing flux linkage in the coil of the toothbrush induces an e.m.f. according to Faraday’s law', [[INDW,['e.m.f','emf','voltage','potential difference']]]],
+    ['IP4','E = −N dΦ/dt, so to step down the e.m.f. there must be fewer turns in the toothbrush coil', [[['fewer turns','less turns','smaller number of turns','fewer coils','fewer windings','more turns on the charger','more turns in the charger']]]],
+    ['IP5','the e.m.f. in the toothbrush coil must be larger than the e.m.f. of the battery', [[['larger than','greater than','bigger than','higher than','more than'],['battery'],['e.m.f','emf','voltage','potential difference']]]],
+    ['IP6','a diode is included so the battery is not discharged by the alternating e.m.f. (allow: provides d.c. to charge the battery)', [[['diode'],['one direction','one way','direct','d.c','discharg','rectif','only allows','only lets']]]]
+  ],
+  ex: {
+    s: ['The mains supply makes an alternating current in the charger coil, which creates a changing magnetic field in the iron core.',
+        'The current flows through the iron core to the toothbrush coil.',
+        'This induces an emf in the toothbrush coil.',
+        'The toothbrush coil has fewer turns, so the emf is stepped down.',
+        'The diode stops the battery discharging.'],
+    credit: {IP1:[0], IP3:[2], IP4:[3], IP6:[4]},
+    missing: {IP2:'Never links the two coils: the rate of change of flux in the toothbrush coil is the same as in the charger coil.', IP5:'Never says the induced e.m.f. must be larger than the e.m.f. of the battery, or it couldn’t charge it.'},
+    wrong: {1:'No current flows through the core: the coils are not connected. The core carries a changing magnetic flux.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The charger coil','What does the a.c. supply do in the charger coil and the iron core?'],['The toothbrush coil','How does the flux there compare, what is induced, and why is it a low e.m.f.?'],['Charging','How big must the e.m.f. be, and what is the diode for?']]
+});
+
+defQ('a2-9PH0-01-jun-2018_q12', {
+  shape: 'One chain: switch closed → current → the coil rotates → it cuts flux → e.m.f. induced (Faraday) → it opposes the battery e.m.f. (Lenz) → faster rotation, larger back e.m.f., smaller current',
+  text: `A simple electric motor consists of a coil that is free to rotate in a magnetic field.
+A student connects the motor to an ammeter and a battery.
+[img:motor18]
+The graph shows how the current <i>I</i> in the coil varies with time <i>t</i>. The switch is closed at time <i>T</i>.
+[img:igraph18]
+Explain why the current rises to a maximum then decreases.
+Your answer should include a reference to Faraday and Lenz’s laws.`,
+  decode: [
+    [1,'Why the current jumps up at time T','The switch completes the circuit, so the battery drives a current.'],
+    [1,'What the current does to the coil','There is a force on it in the magnetic field, so it rotates.'],
+    [1,'What the rotating coil does to the flux','It cuts the flux, so the flux linkage changes.'],
+    [1,'What Faraday’s law says happens next','An e.m.f. is induced in the coil.'],
+    [1,'What Lenz’s law says about that e.m.f.','It opposes the battery e.m.f. (a back e.m.f.).'],
+    [1,'Why the current keeps falling','The faster the coil turns, the bigger the back e.m.f., so the smaller the current.'],
+    [0,'The coil heating up','Not why the current falls here: the back e.m.f. is.'],
+    [0,'How the split ring works','Not needed to explain the shape of the graph.']
+  ],
+  ok: [
+    ['m1','When the switch is closed, there is a current in the coil from the battery.','IP1'],
+    ['m2','There is a force on the current-carrying coil in the magnetic field, so the coil rotates.','IP2'],
+    ['m3','As the coil rotates, it cuts the magnetic flux, so the flux linkage changes.','IP3'],
+    ['m4','This induces an emf in the coil, by Faraday’s law.','IP4'],
+    ['m5','By Lenz’s law, the induced emf opposes the battery emf.','IP5'],
+    ['m6','The faster the coil rotates, the larger this back emf, so the current decreases.','IP6']
+  ],
+  wrong: [
+    ['x1','The current decreases because the coil heats up and its resistance increases.','Wrong: the current falls because the rotating coil induces a back e.m.f. that opposes the battery.',['resistance[^.;]*(increase|goes up|rises|higher)','heats? up']],
+    ['x2','The induced emf adds to the battery emf, so the current rises.','Wrong: by Lenz’s law the induced e.m.f. opposes the change that causes it, so it acts against the battery e.m.f.',['(adds to|adds on to|in the same direction as|helps|supports) the (battery|supply)']],
+    ['x3','The current is largest when the coil is rotating fastest.','Wrong: the faster the coil turns, the larger the back e.m.f., so the current is smallest then.',['current is (largest|greatest|biggest|a maximum|highest)[^.;]*fast']]
+  ],
+  irr: [
+    ['i1','The ammeter must be connected in series with the coil.','True, but it doesn’t explain the shape of the graph.'],
+    ['i2','The split ring reverses the current every half turn.','True, but it doesn’t explain why the size of the current falls.']
+  ],
+  chains: [['Switch to smaller current','m1|m2|m3|m4|m5|m6']],
+  concl: null,
+  gaps: [
+    ['m3','Missing link: what does the rotating coil do to the flux?', [['flux',['flux','field lines']],['cuts / changes',['cut','change','changing']]]],
+    ['m5','Missing link: which way does the induced e.m.f. act?', [['opposes',['oppos','against','back emf']],['the battery e.m.f. / current',['battery','supply','current']]]]
+  ],
+  ms: [
+    ['IP1','(maximum / initial) current is equal to the battery e.m.f. divided by R, or current as the switch is closed / complete circuit / due to the battery', [[['current'],['switch is closed','switch closed','switch is turned on','at first','initially','to begin with','switched on','complete circuit','circuit is complete','circuit is completed','divided by the resistance','emf/r','e/r','initial current','maximum current']]]],
+    ['IP2','coil rotates', [[['coil','motor'],['rotate','rotates','rotating','turn','spin']]]],
+    ['IP3','(movement of the) coil cuts / changes the (magnetic) flux (linkage) (needs a link to the coil moving)', [[['flux','field lines','magnetic field'],['cut','change','changing','linkage'],['rotat','mov','turn','spin']]]],
+    ['IP4','which induces an e.m.f. (according to Faraday’s law)', [[INDW,EMFW]]],
+    ['IP5','opposes the original e.m.f. / current according to Lenz’s law', [[['oppos','lenz','back emf','back e.m.f','against'],['battery','supply','original','current','change','emf','e.m.f']]]],
+    ['IP6','the faster the coil rotates, the larger this (back) e.m.f., the smaller the current', [[['faster','speed','speeds up','rate of rotation'],['current'],['decrease','smaller','reduce','less','lower','falls']]]]
+  ],
+  ex: {
+    s: ['When the switch is closed, a current flows in the coil.',
+        'The coil rotates because of the force from the magnetic field.',
+        'The current decreases because the coil heats up and its resistance increases.',
+        'As it rotates, the coil cuts the magnetic flux and induces an emf.'],
+    credit: {IP1:[0], IP2:[1], IP3:[3], IP4:[3]},
+    missing: {IP5:'Never uses Lenz’s law: the induced e.m.f. opposes the battery e.m.f.', IP6:'Never links the speed to the current: the faster the coil turns, the bigger the back e.m.f., so the smaller the current.'},
+    wrong: {2:'The current falls because of the back e.m.f., not because the resistance rises. The question asks you to use Faraday’s and Lenz’s laws.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It stops the chain just before Lenz’s law.'
+  },
+  prompts: [['The rise','Why is there a current as soon as the switch is closed, and what does it make the coil do?'],['Faraday','What does the rotating coil do to the flux, and what is induced?'],['Lenz and the fall','Which way does the induced e.m.f. act, and why does the current keep falling as the coil speeds up?']]
+});
+
+defQ('a2-9PH0-01-oct-2020_q17~a', {
+  shape: 'Two chains: generator (the coil is turned → it cuts flux → e.m.f. induced) and motor (current supplied → force on the sides of the coil in the field → the forces give a moment, so it rotates)',
+  text: `Hybrid electric vehicles (HEV) use the same device both as a generator to charge the car battery and as an electric motor to support the propulsion system. A simplified diagram of the device is shown. The coil can rotate freely around the axis.
+[img:hev20]
+Describe how the device can be used as both a generator and an electric motor.`,
+  decode: [
+    [1,'What must happen to the coil for it to be a generator','It has to be turned (by the car’s motion).'],
+    [1,'What the turning coil does to the flux','It cuts the flux, so the flux linkage changes.'],
+    [1,'What a changing flux linkage causes','An e.m.f. is induced.'],
+    [1,'What is supplied to the coil for it to be a motor','A current, from the battery.'],
+    [1,'What acts on the sides of the coil','A force, as they carry a current perpendicular to the magnetic field.'],
+    [1,'Why the coil turns','The forces on the two sides give a moment about the axis.'],
+    [0,'How the battery stores energy','Not asked.'],
+    [0,'The petrol engine of the car','Not part of the device.']
+  ],
+  ok: [
+    ['g1','To use it as a generator, the coil is rotated by the motion of the car.','IP1'],
+    ['g2','As the coil rotates, it cuts the magnetic flux, so the flux linkage changes.','IP2'],
+    ['g3','This induces an emf in the coil, which can charge the battery.','IP3'],
+    ['e1','To use it as a motor, a current is supplied to the coil from the battery.','IP4'],
+    ['e2','There is a force on each side of the coil that is perpendicular to the magnetic field.','IP5'],
+    ['e3','The forces on opposite sides act in opposite directions, giving a moment that rotates the coil.','IP6']
+  ],
+  wrong: [
+    ['x1','A steady magnetic field through a stationary coil induces an emf.','Wrong: an e.m.f. is induced only when the flux linkage changes, so the coil has to be turned.',['(stationary|still|stopped|fixed) coil[^.;]*induc','induc[^.;]*(stationary|still) coil']],
+    ['x2','As a motor, the current makes the magnets rotate.','Wrong: the magnets are fixed. The forces act on the current-carrying coil, which rotates.',['magnets? (rotate|rotates|spin|spins|turn|turns)','makes? the magnets? (rotate|spin|turn)']],
+    ['x3','The force on the coil is parallel to the magnetic field.','Wrong: the force on a current-carrying wire is perpendicular to both the current and the field.',['force[^.;]*parallel to the (magnetic )?field']]
+  ],
+  irr: [
+    ['i1','Hybrid cars also have a petrol engine.','True, but it doesn’t describe how the device works.'],
+    ['i2','The battery stores chemical energy.','True, but it isn’t a step in either description.']
+  ],
+  chains: [['Generator','g1|g2|g3'],['Motor','e1|e2|e3']],
+  concl: null,
+  gaps: [
+    ['g2','Missing link: what does turning the coil do to the flux?', [['flux',['flux']],['cuts / changes',['cut','change','changing']]]],
+    ['e3','Missing link: how do the forces on the sides make the coil turn?', [['moment / torque',['moment','torque','couple','turning']],['rotates',['rotat','turn']]]]
+  ],
+  ms: [
+    ['IP1','generator: the coil has to be rotated', [[['coil'],['is rotated','is turned','be rotated','be turned','is spun','made to rotate','rotated by','turned by','driven by']]]],
+    ['IP2','cuts magnetic flux, or rate of change of flux linkage', [[['flux'],['cut','change','changing','linkage']],[['cut'],['field line','magnetic field']]]],
+    ['IP3','induces an e.m.f.', [[INDW,EMFW]]],
+    ['IP4','motor: current provided to the coil', [[['current'],['from the battery','supplied','provided','passed through','battery supplies','battery drives']]]],
+    ['IP5','force on the sides of the coil that are perpendicular to the magnetic field', [[['force'],['side','wire','coil'],['perpendicular','magnetic field','f = bil','f=bil']]]],
+    ['IP6','rotates the coil as the forces provide a moment', [[['moment','torque','couple','turning effect'],['rotat','turn','spin']]]]
+  ],
+  ex: {
+    s: ['For the generator, the coil is turned by the wheels.',
+        'This induces an emf in the coil.',
+        'For the motor, a current is supplied to the coil from the battery.',
+        'The current makes the magnets rotate.',
+        'There is a force on each side of the coil in the magnetic field.'],
+    credit: {IP1:[0], IP3:[1], IP4:[2], IP5:[4]},
+    missing: {IP2:'Jumps from turning the coil to the e.m.f. The link is that the coil cuts the flux, so the flux linkage changes.', IP6:'Never says how the forces turn the coil: they give a moment about the axis.'},
+    wrong: {3:'The magnets don’t move. The forces act on the current-carrying coil, which rotates.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Generator','What has to happen to the coil, what does that do to the flux, and what is induced?'],['Motor','What is supplied to the coil, and what acts on its sides?'],['Turning','How do the forces on the sides make the coil rotate?']]
+});
+
+defQ('a2-9PH0-01-jun-2023_q16~a', {
+  shape: 'One chain: current D to C → force on a current in a magnetic field → down on DC, up on BA → moment, so it rotates → the split ring reverses the current each half turn → it keeps rotating the same way',
+  text: `Electric vehicles use a direct current (d.c.) electric motor powered by a battery for propulsion. A simplified diagram of a d.c. electric motor is shown.
+A split ring consists of two semi-circular sections that are attached to a coil. The coil is labelled ABCD. Two brushes, made of carbon, rub against and make electrical contact with the split ring.
+[img:dcmotor23]
+Describe how this arrangement can lead to the coil rotating.`,
+  decode: [
+    [1,'Which way the current goes round the coil','From D to C (and from B to A).'],
+    [1,'Why there is a force on the sides of the coil','They carry a current in a magnetic field.'],
+    [1,'Which way the forces act','Down on side DC, up on side BA.'],
+    [1,'What the two forces do together','They give a moment about the axis, so the coil rotates.'],
+    [1,'What the split ring does every half turn','It reverses the current in each side of the coil.'],
+    [1,'Why that matters','The coil keeps rotating in the same direction.'],
+    [0,'Why the brushes are made of carbon','Not needed to explain the rotation.'],
+    [0,'Calculating the power of the motor','That is part (b).']
+  ],
+  ok: [
+    ['d1','The current in the coil flows from D to C, and from B to A.','IP1'],
+    ['d2','There is a force on each side because it is a current-carrying conductor in a magnetic field.','IP2'],
+    ['d3','The force on side DC is vertically downwards and the force on side BA is upwards.','IP3'],
+    ['d4','These forces produce a moment about the axis, so the coil rotates anticlockwise.','IP4'],
+    ['d5','After each half turn, the split ring reverses the current in each side of the coil.','IP5'],
+    ['d6','So the forces keep producing a moment in the same direction, and the coil continues to rotate.','IP6']
+  ],
+  wrong: [
+    ['x1','The magnets attract the coil, so it rotates.','Wrong: the coil is not magnetic. The forces come from the current in the coil being in the magnetic field.',['magnets?[^.;]*attract']],
+    ['x2','The split ring keeps the current in the coil in the same direction all the time.','Wrong: the split ring reverses the current in the coil every half turn. That is what keeps the coil turning the same way.',['split ring[^.;]*same direction','current[^.;]*same direction all the time']],
+    ['x3','The brushes rotate with the coil.','Wrong: the brushes are fixed. The split ring turns with the coil and slides against them.',['brushes[^.;]*(rotate|turn|spin)']]
+  ],
+  irr: [
+    ['i1','The brushes are made of carbon, which conducts electricity.','True, but it doesn’t explain why the coil rotates.'],
+    ['i2','Electric vehicles produce no exhaust gases.','True, but it has nothing to do with how the motor works.']
+  ],
+  chains: [['Current to rotation','d1|d2|d3|d4|d5|d6']],
+  concl: null,
+  gaps: [
+    ['d3','Missing link: which way do the forces on the two sides act?', [['down on DC',['down']],['up on BA',['up']]]],
+    ['d6','Missing link: what does reversing the current do to the rotation?', [['keeps rotating',['continu','keeps','carries on']],['same direction',['same direction','rotat']]]]
+  ],
+  ms: [
+    ['IP1','current direction is D to C in the coil, or B to A', [[['d to c','b to a','d towards c','b towards a']]]],
+    ['IP2','there is a force due to a current-carrying conductor in a magnetic field (accept F = BIl)', [[['force'],['current','f = bil','f=bil'],['magnetic field','field']],[['force'],['f = bil','f=bil']]]],
+    ['IP3','the force is vertically down on side DC, or up on side BA', [[['down','downward'],['side dc','side cd','on dc','on cd',' dc ']],[['up','upward'],['side ba','side ab','on ba','on ab',' ba ']]]],
+    ['IP4','the moment of the force (about the axis) produces rotation (anticlockwise)', [[['moment','torque','couple','turning effect'],['rotat','turn','anticlockwise','spin']]]],
+    ['IP5','as the coil moves through half a turn the split ring makes the current switch direction (for a particular side)', [[['split ring','commutator'],['revers','switch','change','swap']]]],
+    ['IP6','this results in the coil continuing to rotate (in the same direction)', [[['continu','keeps','carries on','same direction'],['rotat','turn','spin']]]]
+  ],
+  ex: {
+    s: ['Current flows through the coil from D to C.',
+        'There is a force on the wire because it carries a current in a magnetic field.',
+        'The magnets attract the coil, so it rotates.',
+        'The forces produce a moment, so the coil rotates.',
+        'The split ring reverses the current every half turn.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3], IP5:[4]},
+    missing: {IP3:'Never says which way the forces act (down on DC, up on BA), which is why they turn the coil.', IP6:'Stops at the split ring. The point is what it leads to: the coil keeps rotating in the same direction.'},
+    wrong: {2:'The coil isn’t attracted by the magnets: the forces come from the current in the magnetic field.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The forces','Which way is the current in the coil, and why is there a force on each side?'],['Turning','Which way do the forces act, and what do they do together?'],['Keeping going','What does the split ring do every half turn, and what does that lead to?']]
+});
+
+defQ('a2-9PH0-01-jun-2025_q17~a', {
+  shape: 'One chain: the rotating magnet changes the flux linked with the disc → e.m.f. induced → current in the disc → force on the disc (current in a magnetic field) → it moves to reduce the change in flux → Lenz’s law',
+  text: `The diagram shows a section through the components of a speedometer for a bicycle. The front wheel axle of the bicycle is connected to a cable. The cable rotates as the bicycle wheel rotates. The other end of the cable is connected to a magnet which also rotates, as shown.
+[img:speedo25]
+An aluminium disc is shaped so that it is close to, but not touching, the magnet. The disc is connected to a pointer by a shaft. A spring prevents the disc and shaft from freely rotating.
+Explain why the aluminium disc rotates in the same direction as the magnet.`,
+  decode: [
+    [1,'What the rotating magnet does to the disc','The flux linked with the disc changes (the disc cuts the field).'],
+    [1,'What a changing flux linkage causes','An e.m.f. is induced in the disc.'],
+    [1,'Why there is a current','The disc is a conductor, so there is a current (eddy currents) in it.'],
+    [1,'What acts on the disc','A force, as there is a current in a magnetic field.'],
+    [1,'Why it turns the same way as the magnet','That reduces the relative motion, and so the change in flux.'],
+    [1,'Which law says so','Lenz’s law: the induced effect opposes the change causing it.'],
+    [0,'How the spring and pointer show the speed','That is part (b).'],
+    [0,'Whether aluminium is magnetic','It isn’t. The effect comes from induced currents.']
+  ],
+  ok: [
+    ['s1','As the magnet rotates, the magnetic flux linked with the aluminium disc changes.','IP1'],
+    ['s2','This induces an emf in the disc.','IP2'],
+    ['s3','The disc is a conductor, so there is a current in the disc.','IP3'],
+    ['s4','The current in the disc is in the magnetic field of the magnet, so there is a force on the disc.','IP4'],
+    ['s5','The disc turns the same way as the magnet, which reduces the relative motion and so reduces the change in flux.','IP5'],
+    ['s6','This is Lenz’s law: the induced effect opposes the change that causes it.','IP6']
+  ],
+  wrong: [
+    ['x1','Aluminium is magnetic, so the magnet attracts the disc.','Wrong: aluminium is not magnetic. The force comes from the currents induced in the disc.',['aluminium is (a )?(magnetic|ferromagnetic)','attracts? the (aluminium )?disc','disc[^.;]*(magnetised|magnetized)']],
+    ['x2','The disc rotates in the opposite direction to the magnet, by Lenz’s law.','Wrong: Lenz’s law says the disc moves so as to reduce the change in flux, so it follows the magnet round.',['opposite (direction|way) to the magnet']],
+    ['x3','The magnet rubs on the disc, so friction turns the disc.','Wrong: the disc is close to the magnet but not touching it. The force comes from the induced current.',['friction']]
+  ],
+  irr: [
+    ['i1','The spring stops the pointer going round and round.','True, but it doesn’t explain why the disc turns.'],
+    ['i2','Aluminium has a low density, so the disc is light.','True, but it isn’t a step in the explanation.']
+  ],
+  chains: [['Magnet to disc','s1|s2|s3|s4|s5|s6']],
+  concl: null,
+  gaps: [
+    ['s3','Missing link: why is there a current?', [['current',['current']],['in the disc',['disc','conductor','aluminium']]]],
+    ['s5','Missing link: why does the disc turn the same way as the magnet?', [['reduces / opposes',['reduce','oppos']],['the change / relative motion',['change','relative']]]]
+  ],
+  ms: [
+    ['IP1','there is a change in the (magnetic) field / flux (linkage with the aluminium disc), or the disc is cutting the field / flux', [[['flux','field'],['change','changing','cut','cuts','varies','linkage']]]],
+    ['IP2','so an e.m.f. is induced', [[INDW,EMFW]]],
+    ['IP3','there is a current (in the disc)', [[['current','eddy'],['disc','aluminium']]]],
+    ['IP4','a force acts on the disc, as there is a current in a magnetic field (or the field due to the current interacts with the field of the magnet)', [[['force','pull'],['disc'],['current','field']]]],
+    ['IP5','the disc moves to reduce the change in field / flux', [[['reduce','oppose','opposes','smaller','less'],['change','relative','motion','movement']]]],
+    ['IP6','according to Lenz’s law (needs IP5)', [[['lenz']]]]
+  ],
+  ex: {
+    s: ['As the magnet rotates, the disc cuts the magnetic field.',
+        'This induces an emf in the disc, so there is a current in it.',
+        'Aluminium is magnetic, so the magnet attracts the disc.',
+        'The current in the magnetic field gives a force on the disc.'],
+    credit: {IP1:[0], IP2:[1], IP3:[1], IP4:[3]},
+    missing: {IP5:'Never says why the force turns the disc the same way: that reduces the relative motion and so the change in flux.', IP6:'Never names Lenz’s law, which is what decides the direction.'},
+    wrong: {2:'Aluminium is not magnetic, so the magnet doesn’t attract it. The force comes from the induced current.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The question asks why the disc turns the same way, and this answer never gets there.'
+  },
+  prompts: [['Induction','What does the rotating magnet do to the flux linked with the disc, and what is induced?'],['The force','Why is there a current, and why is there a force on the disc?'],['The direction','Why does the disc turn the same way as the magnet, and which law is this?']]
+});
+
+// Topic 4.5 – Nuclear and particle physics (9PH0/01)
+
+defQ('a2-9PH0-01-jun-2017_q13~a', {
+  shape: 'Two chains: the electric field (alternating p.d. → accelerates the protons in the gap) and the magnetic field (perpendicular to the dees → curved path → radius grows with speed → time in a dee stays the same)',
+  text: `Proton beam therapy is being introduced in the UK as a new cancer treatment.
+A beam of protons is accelerated by a cyclotron to an energy of 23 MeV and is then focused onto a tumour.
+[img:cyclo17]
+Explain how the cyclotron produces the high-energy proton beam.`,
+  decode: [
+    [1,'What is connected across the dees','An alternating p.d., so there is an electric field in the gap.'],
+    [1,'Where the protons gain energy','In the gap between the dees, from the electric field.'],
+    [1,'Which way the magnetic field points','Perpendicular to the plane of the dees.'],
+    [1,'What the magnetic field does to the protons','It curves their path inside the dees.'],
+    [1,'What happens to the path as they speed up','The radius increases (r = p/BQ).'],
+    [1,'Why one frequency works all the way out','The time in each dee stays the same, so the frequency of the p.d. is constant.'],
+    [0,'Why protons are better than X-rays for a tumour','That is part (b).'],
+    [0,'Converting 23 MeV into joules','Not needed to explain how the beam is made.']
+  ],
+  ok: [
+    ['p1','There is an alternating potential difference between the dees.','IP1'],
+    ['p2','The protons are accelerated by the electric field in the gap between the dees.','IP2'],
+    ['p3','A magnetic field acts perpendicular to the plane of the dees.','IP3'],
+    ['p4','Inside a dee, the magnetic force makes the path of the protons curve into a semicircle.','IP4'],
+    ['p5','As the speed of the protons increases, the radius of their path increases, as r = p/BQ.','IP5'],
+    ['p6','The time a proton spends in each dee stays the same, so the frequency of the potential difference can stay constant.','IP6']
+  ],
+  wrong: [
+    ['x1','The magnetic field speeds the protons up each time they go round.','Wrong: the magnetic force is perpendicular to the velocity, so it changes the direction but not the speed. The electric field in the gap speeds them up.',['magnetic (field|force)[^.;]*(speeds?( the protons)? up|accelerates? the protons|increases? (the |their |its )?(speed|kinetic))']],
+    ['x2','The protons are accelerated inside the dees.','Wrong: there is no electric field inside a dee. The protons speed up only in the gap between the dees.',['accelerat[^.;]*inside the dees?','speeds? up inside the dees?']],
+    ['x3','As the protons speed up, the time they take to go round each dee gets longer.','Wrong: the radius grows in step with the speed, so the time in each dee stays the same.',['time[^.;]*(longer|increases|gets bigger)']]
+  ],
+  irr: [
+    ['i1','Protons deposit most of their energy in the tumour.','True, but it doesn’t explain how the cyclotron works.'],
+    ['i2','The energy of the beam is 23 MeV.','It is given in the question. It doesn’t explain how the beam is produced.']
+  ],
+  chains: [['Electric field','p1|p2'],['Magnetic field','p3|p4|p5|p6']],
+  concl: null,
+  gaps: [
+    ['p2','Missing link: where and how do the protons gain energy?', [['accelerated',['accelerat','speed up','gain']],['in the gap / by the electric field',['gap','electric field','between the dees']]]],
+    ['p5','Missing link: what happens to the path as the protons speed up?', [['the radius',['radius']],['increases',['increase','larger','bigger']]]]
+  ],
+  ms: [
+    ['IP1','there is an alternating p.d. / electric field', [[['alternat'],['p.d','potential difference','voltage','electric field','e-field','field']]]],
+    ['IP2','the p.d. / electric field accelerates the protons between the dees (accept in the gap; accept increases Eₖ)', [[['accelerat','speed up','speeds up','gains energy','gains kinetic','kinetic energy increases','increases the kinetic'],['gap','between the dees','electric field','potential difference']]]],
+    ['IP3','magnetic field perpendicular to the plane of the dees (accept vertical or upwards)', [[['magnetic field'],['perpendicular','right angles','90','vertical','upward']]]],
+    ['IP4','proton path curved by the magnetic field', [[['magnetic'],['curve','circular','circle','semicircle','bends','centripetal']]]],
+    ['IP5','as the velocity of the protons increases, the radius of the path in the dees increases (accept r = p/BQ)', [[['radius','spiral','r = p/bq','r=p/bq'],['increase','larger','bigger','greater','outward']]]],
+    ['IP6','the time for which a proton is in a dee remains constant, or the frequency of the p.d. / electric field is constant', [[['time','frequency','period'],['constant','same','does not change','doesn\'t change','fixed','unchanged']]]]
+  ],
+  ex: {
+    s: ['There is an alternating potential difference between the dees.',
+        'The protons are accelerated in the gap between the dees.',
+        'The magnetic field speeds the protons up each time they go round.',
+        'The magnetic field makes the protons move in a circular path.',
+        'They leave the cyclotron as a high-energy beam.'],
+    credit: {IP1:[0], IP2:[1], IP4:[3]},
+    missing: {IP3:'Never says which way the magnetic field points: perpendicular to the plane of the dees.', IP5:'Never says that the radius of the path grows as the protons speed up, which is how they spiral out to the exit.', IP6:'Never explains why a fixed frequency works: the time in each dee stays the same.'},
+    wrong: {2:'The magnetic force is perpendicular to the velocity, so it can’t change the speed. Only the electric field in the gap speeds the protons up.'},
+    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (this paper’s table: 2–3 points allow 1), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Electric field','What is connected across the dees, and where do the protons speed up?'],['Magnetic field','Which way does the magnetic field point, and what does it do to the path?'],['Spiralling out','What happens to the radius as the protons speed up, and why can the frequency stay the same?']]
+});
+
+defQ('a2-9PH0-01-jun-2019_q16~b(iv)', {
+  shape: 'Two chains: the anomaly (time = distance/speed → about 3.4 × 10⁻⁵ s → much longer than 2.2 μs) and the explanation (relativistic speed → time dilation → longer lifetime measured from the Earth)',
+  text: `Muons are produced from the decay of pions in the upper atmosphere.
+The muons are produced at a height of 10 km in the atmosphere. The velocity of the muons is 0.99c. The average lifetime for muons is normally 2.2 μs and yet muons produced in the upper atmosphere are found in significant numbers at sea level.
+Discuss this apparent anomaly.`,
+  decode: [
+    [1,'How long the muons take to travel 10 km','Time = distance/speed at 0.99c: about 3.4 × 10⁻⁵ s.'],
+    [1,'How that compares with the lifetime','About 15 times longer than 2.2 μs, so most should decay first: the anomaly.'],
+    [1,'Why relativity matters here','0.99c is close to the speed of light.'],
+    [1,'What time dilation does','Time for the moving muons passes more slowly, as measured from the Earth.'],
+    [1,'The result','Their lifetime measured from the Earth is longer, so many reach sea level.'],
+    [0,'The conservation laws in the pion decay','Those were earlier parts.'],
+    [0,'Calculating the Lorentz factor','IAL needs no relativistic equations here (spec point 120): the idea is enough.'],
+    [0,'Why the muons are made 10 km up','It is given. You need to explain why they reach the ground.']
+  ],
+  ok: [
+    ['u1','The muons travel 10 km at 0.99c, and time = distance / speed.','IP1'],
+    ['u2','So the time they take is 3.4 × 10⁻⁵ s.','IP2'],
+    ['u3','This is about 15 times longer than 2.2 μs, so most muons should decay before they reach sea level.','IP3'],
+    ['u4','The muons travel at a relativistic speed, close to the speed of light.','IP4'],
+    ['u5','So time dilation occurs: time for the moving muons passes more slowly, as measured from the Earth.','IP5'],
+    ['u6','So the muon lifetime, measured from the Earth, increases, and many muons reach sea level.','IP6']
+  ],
+  wrong: [
+    ['x1','The muons travel faster than the speed of light, so they reach the ground in time.','Wrong: nothing travels faster than light. At 0.99c the muons still take about 3.4 × 10⁻⁵ s.',['faster than (the speed of )?light','faster than c\\b']],
+    ['x2','The muons speed up as they fall through the atmosphere, so they reach sea level.','Wrong: the question gives their velocity as 0.99c. The explanation is time dilation, not a change of speed.',['(muons?|they)[^.;]*(speed up|accelerat)']],
+    ['x3','The muon lifetime is shorter at high speed, so it decays sooner.','Wrong: time dilation makes the lifetime measured from the Earth longer, not shorter.',['lifetime[^.;]*(shorter|decreases|smaller|less)']]
+  ],
+  irr: [
+    ['i1','Muons are leptons, like electrons.','True, but it doesn’t explain why they reach sea level.'],
+    ['i2','A muon has a mass of 106 MeV/c².','True, but it isn’t needed for this explanation.']
+  ],
+  chains: [['The anomaly','u1|u2|u3'],['The explanation','u4|u5|u6']],
+  concl: null,
+  gaps: [
+    ['u3','Missing link: how does the travel time compare with the muon lifetime?', [['2.2 μs',['2.2']],['compares',['longer','larger','greater','times','more']]]],
+    ['u6','Missing link: what does time dilation do to the muon lifetime?', [['lifetime',['lifetime','life time']],['longer',['longer','increase','extended','greater']]]]
+  ],
+  ms: [
+    ['IP1','uses velocity = distance / time', [[['distance/time','distance / time','distance divided by','distance ÷','speed = distance','velocity = distance','time = distance','v = d/t','v = s/t','t = d/v','t = s/v','d/v','s/v']]]],
+    ['IP2','calculates a time = 3 × 10⁻⁵ s (alternative: calculates the height of atmosphere = 653 m)', [[['3.4','3.37','3.36','3.3'],['10^-5','10-5','e-5']],[['34 μs','34 µs','34 us','34 microsecond']],[['653','650 m','0.65 km']]]],
+    ['IP3','compares with 2.2 μs, which is (15 times) smaller (alternative: compares with 10 km, which is larger)', [[['2.2'],['15 times','fifteen','much smaller','much shorter','much less','smaller than','shorter than','less than','longer than','greater than','more than']],[['10 km','10 000','10000'],['larger than','greater than','longer than','further than','more than','much further']]]],
+    ['IP4','identifies relativistic speed / effects (as the velocity is close to c)', [[['relativ'],['speed','velocity','0.99','close to c','close to the speed of light','effect']]]],
+    ['IP5','time (between events is much) slower / longer, or mentions time dilation', [[['time dilation','time is dilated','dilat','time runs slower','time passes more slowly','time passes slower','clocks run slow','time slows','slower time']]]],
+    ['IP6','so the muon lifetime increases', [[['lifetime','life time','half-life','live longer','lives longer','survive longer'],['increase','longer','extended','greater','more']]]]
+  ],
+  ex: {
+    s: ['The muons travel 10 km at 0.99c, so the time taken is distance divided by speed.',
+        'This gives a time of 3.4 × 10⁻⁵ s, much longer than 2.2 μs.',
+        'The muons travel faster than the speed of light, so they reach the ground in time.',
+        'Time dilation means time passes more slowly for the muons.'],
+    credit: {IP1:[0], IP2:[1], IP3:[1], IP5:[3]},
+    missing: {IP4:'Never says why relativity matters here: 0.99c is a relativistic speed, close to the speed of light.', IP6:'Stops at time dilation. The point is what it leads to: the muon lifetime measured from the Earth is longer, so many reach sea level.'},
+    wrong: {2:'Nothing travels faster than light. At 0.99c the muons still take about 3.4 × 10⁻⁵ s, so this can’t be the explanation.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The anomaly','How long do the muons take to reach sea level, and how does that compare with 2.2 μs?'],['Relativity','Why does relativity matter at 0.99c, and what is time dilation?'],['The result','What happens to the muon lifetime measured from the Earth?']]
+});
+
+defQ('a2-9PH0-01-nov-2021_q16~a', {
+  shape: 'Two chains: the charge (no track before the decay, tracks curve opposite ways → the lambda is neutral) and the momentum (measure the radius → p = BQr → momentum conserved → the lambda’s momentum)',
+  text: `The bubble chamber photograph shows tracks made by a proton and a pion. The proton and pion were both created by the decay of a lambda particle. No other particles were produced.
+[img:bubble21]
+Explain how observations and measurements from the photograph can be used to establish information about the lambda particle.`,
+  decode: [
+    [1,'What the photograph shows before the decay point','No track, so the lambda particle is uncharged.'],
+    [1,'Which ways the proton and pion tracks curve','Opposite ways, so they have opposite charges, which add to zero.'],
+    [1,'What you measure on each track','Its radius of curvature.'],
+    [1,'How the radius gives the momentum','p = BQr.'],
+    [1,'Which conservation law links the particles','Conservation of momentum.'],
+    [1,'What that tells you about the lambda','Its momentum (and so its energy) can be found.'],
+    [0,'What a bubble chamber contains','Not information about the lambda.'],
+    [0,'The quarks in a proton','Not asked.']
+  ],
+  ok: [
+    ['k2','There is no track before the decay point, and the proton and pion tracks curve in opposite directions.','IP2'],
+    ['k1','So the lambda particle is neutral, as the charges of the proton and pion cancel.','IP1'],
+    ['k3','The radius of each track can be measured from the photograph to find each particle’s momentum.','IP3'],
+    ['k4','The momentum is found using p = BQr, with the magnetic flux density and the charge.','IP4'],
+    ['k5','Momentum is conserved in the decay.','IP5'],
+    ['k6','So the momentum of the lambda particle is the vector sum of the momenta of the proton and pion, which gives its size and direction.','IP6']
+  ],
+  wrong: [
+    ['x1','The lambda particle is positively charged because it curves.','Wrong: the lambda leaves no track, so it is neutral.',['lambda[^.;]*(positive|negative)(ly)? charged','lambda[^.;]*curves']],
+    ['x2','A larger radius means a smaller momentum.','Wrong: r = p/BQ, so a larger radius means a larger momentum.',['(larger|bigger|greater) radius[^.;]*(smaller|less|lower) momentum']],
+    ['x3','Kinetic energy is conserved in the decay, so it gives the lambda’s mass directly.','Wrong: kinetic energy is not conserved in a decay, as mass is converted to energy. Momentum is the conserved quantity to use.',['kinetic energy[^.;]*conserved']]
+  ],
+  irr: [
+    ['i1','A bubble chamber contains a superheated liquid.','True, but it isn’t information about the lambda particle.'],
+    ['i2','The proton is a baryon made of three quarks.','True, but it doesn’t come from the photograph.']
+  ],
+  chains: [['Charge','k2|k1'],['Momentum','k3|k4|k5|k6']],
+  concl: null,
+  gaps: [
+    ['k3','Missing link: what can be measured on the photograph to find the momentum?', [['radius',['radius','radii','curvature']],['measured',['measur']]]],
+    ['k6','Missing link: what does conservation of momentum tell you about the lambda?', [['the lambda',['lambda']],['its momentum',['momentum']]]]
+  ],
+  ms: [
+    ['IP1','the lambda particle is neutral', [[['neutral','no charge','uncharged','zero charge','not charged']]]],
+    ['IP2','because it does not leave a track, or the two tracks are oppositely charged', [[['no track','not leave a track','doesn\'t leave a track','does not leave a track','leaves no track','no visible track','not visible','invisible']],[['opposite'],['charge','curve','direction','ways']]]],
+    ['IP3','the momentum of the proton / pion can be determined by measuring the radius of the curve', [[['radius','curvature','radii'],['measur','momentum']]]],
+    ['IP4','using p = BQr', [[['p = bqr','p=bqr','bqr','r = p/bq','r=p/bq']]]],
+    ['IP5','the law of conservation of momentum can then be applied', [[['conserv'],['momentum']]]],
+    ['IP6','so the momentum / energy of the lambda particle can be determined', [[['lambda'],['momentum','energy','mass','speed','velocity','direction'],['determin','found','find','work out','calculat','deduce','equal','sum']]]]
+  ],
+  ex: {
+    s: ['The lambda particle leaves no track, so it is neutral.',
+        'The radius of each track can be measured.',
+        'A larger radius means a smaller momentum.',
+        'Momentum is conserved in the decay.'],
+    credit: {IP1:[0], IP2:[0], IP3:[1], IP5:[3]},
+    missing: {IP4:'Never says how the radius gives the momentum: p = BQr.', IP6:'Stops at conservation of momentum. The point is what it tells you: the momentum (and energy) of the lambda particle.'},
+    wrong: {2:'r = p/BQ, so a larger radius means a larger momentum, not a smaller one.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['Charge','What does the photograph show about the charge of the lambda particle?'],['Measuring','What can you measure on the tracks, and how does it give the momentum?'],['The lambda','Which law links the three particles, and what can you then find?']]
+});
+
+defQ('a2-9PH0-01-jun-2022_q15~a', {
+  shape: 'One chain: a line of drift tubes → adjacent tubes at opposite polarity → the electric field accelerates the electrons → only in the gaps → the p.d. alternates, so the next tube is always positive → tubes get longer to keep the time in each the same',
+  text: `A series of experiments was carried out in the 1970s to investigate the structure of protons using the linac at Stanford, USA.
+Explain how an electron is accelerated in a linac.`,
+  decode: [
+    [1,'What a linac is made of','A line of metal drift tubes.'],
+    [1,'How the tubes are connected','Adjacent tubes go to opposite terminals of the supply.'],
+    [1,'What accelerates the electrons','The electric field (the p.d.) between the tubes.'],
+    [1,'Where they are accelerated','In the gaps between the tubes, not inside them.'],
+    [1,'Why the p.d. must alternate','So that each time an electron leaves a tube, the next tube is positive.'],
+    [1,'Why the tubes get longer','The electrons get faster, and the time in each tube must stay the same.'],
+    [0,'What the electrons revealed about protons','That is a later part.'],
+    [0,'The de Broglie wavelength of the electrons','That is part (b).']
+  ],
+  ok: [
+    ['l1','A linac is a line of metal drift tubes, connected to a power supply.','IP1'],
+    ['l2','Adjacent tubes are connected to opposite terminals of the supply, so they have opposite polarity.','IP4'],
+    ['l3','The electrons are accelerated by the electric field.','IP2'],
+    ['l4','This acceleration happens in the gaps between the tubes, as there is no field inside a tube.','IP3'],
+    ['l5','The potential difference alternates, so each time an electron leaves a tube, the next tube is positive.','IP5'],
+    ['l6','The time in each tube must be the same, so as the electrons speed up, the tubes must get longer.','IP6']
+  ],
+  wrong: [
+    ['x1','The electrons are accelerated inside the tubes.','Wrong: there is no electric field inside a tube. The electrons speed up only in the gaps.',['accelerat[^.;]*inside (the |each |a )?tubes?','speeds? up inside']],
+    ['x2','The tubes get shorter as the electrons speed up.','Wrong: faster electrons go further in the same time, so the tubes get longer.',['tubes?[^.;]*shorter']],
+    ['x3','A magnetic field accelerates the electrons.','Wrong: a linac uses an electric field. A magnetic force is perpendicular to the velocity, so it can’t speed the electrons up.',['magnetic (field|force)[^.;]*accelerat']]
+  ],
+  irr: [
+    ['i1','The Stanford linac was about 3 km long.','True, but it doesn’t explain how the electrons are accelerated.'],
+    ['i2','Electrons are leptons.','True, but it isn’t a step in the explanation.']
+  ],
+  chains: [['Tubes to acceleration','l1|l2|l3|l4|l5|l6']],
+  concl: null,
+  gaps: [
+    ['l3','Missing link: what accelerates the electrons?', [['electric field / p.d.',['electric field','potential difference','voltage']],['accelerates',['accelerat','speed']]]],
+    ['l4','Missing link: where are the electrons accelerated?', [['the gaps',['gap','between']],['between the tubes',['tube']]]]
+  ],
+  ms: [
+    ['IP1','set of (metal drift) tubes (in a line)', [[['tube','cylinder','electrode'],['series of','line of','row of','set of','drift','metal']]]],
+    ['IP2','electrons accelerated by the electric field / potential difference', [[['accelerat','speed up','speeds up','gains energy','gain energy','gains kinetic'],['electric field','potential difference','p.d','voltage','e-field']]]],
+    ['IP3','acceleration takes place in the gaps between the tubes', [[['accelerat','speed up','speeds up','gain'],['gap','between the tubes','between tubes','between adjacent']]]],
+    ['IP4','adjacent tubes are connected to opposite terminals of the power supply, or have opposite charge / polarity', [[['adjacent','neighbouring','next tube','consecutive','each tube'],['opposite','positive and negative','different polarity']]]],
+    ['IP5','the power supply / p.d. / electric field is alternating (so that as the electron emerges from one tube the next tube is positive)', [[['alternat','reverses','switches'],['p.d','potential difference','voltage','supply','polarity','electric field','charge']]]],
+    ['IP6','the time spent in each tube must be the same, so as the electrons travel faster the tubes must be longer / the gaps between them get longer', [[['longer','further apart'],['tube','gap']]]]
+  ],
+  ex: {
+    s: ['A linac is a line of tubes.',
+        'The electrons are accelerated inside the tubes.',
+        'Adjacent tubes have opposite charges.',
+        'The potential difference alternates so the electrons are attracted to the next tube.',
+        'The tubes get longer because the electrons are moving faster.'],
+    credit: {IP1:[0], IP4:[2], IP5:[3], IP6:[4]},
+    missing: {IP2:'Never says what does the accelerating: the electric field between the tubes.', IP3:'Never says where the electrons speed up: in the gaps between the tubes.'},
+    wrong: {1:'There is no electric field inside a tube, so the electrons can’t be accelerated there. They speed up in the gaps.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
+  },
+  prompts: [['The set-up','What is a linac made of, and how are the tubes connected?'],['Accelerating','What accelerates the electrons, and where?'],['Keeping in step','Why must the p.d. alternate, and why do the tubes get longer?']]
+});
+
+// Topic 2.4 – DC electricity (9PH0/01)
+
+defQ('a2-9PH0-01-jun-2024_q16~b', {
+  shape: 'One chain: at A the bulb is short-circuited (not lit) → moving to B the resistance in series with the bulb falls → the p.d. across the bulb rises → brighter → at B lit normally, with the full 1.5 V',
+  text: `A student is investigating circuits that include a filament bulb. The filament bulb is labelled ‘1.5 V, 0.50 W’.
+The student wishes to control the brightness of the filament bulb using a potentiometer. The student connects the circuit shown. The total resistance of the potentiometer is very much larger than the resistance of the filament bulb.
+[img:potcct24]
+Explain how the brightness of the filament bulb changes as the potentiometer slider is moved from A to B.`,
+  decode: [
+    [1,'The bulb when the slider is at A','It is short-circuited: no p.d. across it, so it is not lit.'],
+    [1,'What changes as the slider moves towards B','The resistance between the slider and B, in series with the bulb, falls.'],
+    [1,'What happens to the p.d. across the bulb','It increases.'],
+    [1,'What happens to the brightness','It increases.'],
+    [1,'The bulb when the slider is at B','The p.d. is 1.5 V, so it is lit normally.'],
+    [0,'Calculating the resistance of the bulb','That is part (a).'],
+    [0,'Whether a filament bulb is ohmic','Not needed to explain the brightness.'],
+    [0,'How a potentiometer is made','You need what it does in this circuit.']
+  ],
+  ok: [
+    ['b1','When the slider is at A, the bulb is short-circuited, so the potential difference across it is zero and it is not lit.','IP1'],
+    ['b2','As the slider moves towards B, the resistance of the section between the slider and B, which is in series with the bulb, decreases.','IP6'],
+    ['b3','So the potential difference across the bulb increases.','IP5'],
+    ['b4','So the bulb gets brighter as the slider moves towards B.','IP4'],
+    ['b5','When the slider is at B, the bulb is lit normally, at full brightness.','IP2'],
+    ['b6','At B, the potential difference across the bulb is 1.5 V, the supply voltage.','IP3']
+  ],
+  wrong: [
+    ['x1','The bulb gets dimmer as the slider moves towards B.','Wrong: the p.d. across the bulb rises from zero at A to 1.5 V at B, so it gets brighter.',['dimmer','less bright','brightness decreases']],
+    ['x2','The total resistance of the potentiometer changes as the slider moves.','Wrong: the total resistance of the track is fixed. What changes is how it is shared either side of the slider.',['total resistance[^.;]*(changes|increases|decreases)']],
+    ['x3','The bulb has its normal brightness all the way from A to B.','Wrong: at A the bulb is short-circuited and not lit. It only reaches normal brightness at B.',['(same|normal|constant) brightness[^.;]*(all the way|from a to b|throughout)','brightness (stays|remains) the same']]
+  ],
+  irr: [
+    ['i1','The resistance of the bulb is about 5 Ω when it works normally.','True (part (a)), but it doesn’t explain how the brightness changes.'],
+    ['i2','A filament bulb is a non-ohmic component.','True, but it isn’t a step in the explanation.']
+  ],
+  chains: [['A to B','b1|b2|b3|b4|b5 b6']],
+  concl: null,
+  gaps: [
+    ['b2','Missing link: why does the p.d. across the bulb change as the slider moves?', [['resistance',['resistance']],['in series with the bulb / between the slider and B',['series','slider and b','right']]]],
+    ['b5','Missing link: how bright is the bulb at B?', [['at B',['at b']],['normal / full brightness',['normal','full','maximum']]]]
+  ],
+  ms: [
+    ['IP1','when the slider is at A the bulb is not lit, or the p.d. (across the bulb) is zero', [[['at a ','at a,','at a.','is at a','at end a','near a'],['not lit','off','zero','0 v','no current','does not light','unlit','no potential difference','dark']]]],
+    ['IP2','when the slider is at B the bulb will be lit normally / at maximum brightness', [[['at b ','at b,','at b.','is at b','reaches b','at end b','at point b'],['normal','full brightness','fully lit','maximum brightness','brightest','most bright']]]],
+    ['IP3','when the slider is at B the p.d. (across the bulb) is 1.5 V (accept the supply voltage)', [[['1.5','supply voltage','emf of the cell','all of the voltage','whole of the voltage'],['bulb','across','potential difference','voltage']]]],
+    ['IP4','the brightness of the bulb will increase as the slider moves towards B', [[['bright'],['increase','brighter','more bright']]]],
+    ['IP5','the p.d. / current in the bulb increases as the slider is moved towards B', [[['p.d','potential difference','voltage','current'],['bulb','lamp','filament'],['increase','rises','goes up','larger','greater','bigger','higher']]]],
+    ['IP6','resistance to the right of the slider decreases, or resistance of the section of the potentiometer in series with the bulb decreases, or the bulb lights just before B (accept resistance to the left of the slider increases)', [[['resistance'],['right of','in series','between the slider and b','slider and b'],['decrease','smaller','less','reduce','falls']],[['resistance'],['left of','in parallel','between a and the slider','a and the slider'],['increase','larger','bigger','greater']],[['just before b','close to b','near b','only near']]]]
+  ],
+  ex: {
+    s: ['When the slider is at A, the bulb is not lit.',
+        'As the slider moves towards B, the potential difference across the bulb increases.',
+        'The total resistance of the potentiometer changes as the slider moves.',
+        'So the bulb gets brighter.',
+        'At B, the potential difference across the bulb is 1.5 V.'],
+    credit: {IP1:[0], IP5:[1], IP4:[3], IP3:[4]},
+    missing: {IP2:'Says the p.d. at B is 1.5 V, but not what that means for the bulb: it is lit normally.', IP6:'Never says why the p.d. across the bulb rises: the resistance in series with it (between the slider and B) decreases.'},
+    wrong: {2:'The total resistance of the potentiometer is fixed. Moving the slider changes how it is shared either side of the slider.'},
+    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It sits where the reason for the rising p.d. should be.'
+  },
+  prompts: [['At A','What is the p.d. across the bulb when the slider is at A?'],['Moving to B','Which resistance changes as the slider moves, and what does that do to the p.d. across the bulb and its brightness?'],['At B','What is the p.d. across the bulb at B, and how bright is it?']]
 });

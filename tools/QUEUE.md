@@ -143,7 +143,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
 - [ ] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B2, B5 to B11 so far. Alex at hand for the first Chrome prompts
-- [ ] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (unblocked: 14c to 14f done 15 Dec 2026)
+- [x] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (done, School, 17 Dec 2026: 11 questions added)
 - [ ] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a)
 - [ ] 15at **[Opus medium]** Apply Alex's R2b decisions to the 9 PC-checked Ced card sets (incl. 3 redraws: Human Nutrition card 3, History Recovery G2.06, DT 2.1.2b quarter-sawn log), rebuild their Word files. Alex at hand for the first Chrome prompts
 - [ ] 15av **[Opus medium]** Apply Alex's R2 decisions to the 7 Duet-checked Ced card sets (Bio 2b, DT Polymers, Metals, Composites, Smart materials, CS1, CS2), rebuild their Word files. Alex at hand for the first Chrome prompts

@@ -175,7 +175,29 @@ const P = [
  ['a2-9PH0-03-jun-2023_q7~a','The electrons de-excite and emit photons.',['IP5','IP6'],['IP4'],false],
  ['ial-WPH12-jan-2021_q16','The resistance of the thermistor decreases.',['IP4'],['IP1'],false],
  ['ial-WPH12-oct-2019_q14~a','As the room cools, the resistance of the thermistor increases.',[],[],false],
- ['as-8PH0-01-jun-2024_q14~b','There is no current in the LED.',['IP5'],['IP2'],false]
+ ['as-8PH0-01-jun-2024_q14~b','There is no current in the LED.',['IP5'],['IP2'],false],
+ ['a2-9PH0-01-specimen_q15~a','The upward electric force gets bigger as the voltage goes up.',['IP2','IP3'],[],false],
+ ['a2-9PH0-01-specimen_q15~a','The drop slows down.',[],['IP4','IP5'],false],
+ ['a2-9PH0-01-specimen_q16~a','An emf is induced in the secondary coil.',['IP3'],[],false],
+ ['a2-9PH0-01-specimen_q16~a','The battery gets charged.',[],['IP5','IP6'],false],
+ ['a2-9PH0-01-jun-2018_q12','The rotating coil produces a back emf that opposes the battery, so the current falls.',['IP5'],[],false],
+ ['a2-9PH0-01-jun-2018_q12','The current is high at first because there is no back emf yet.',['IP1'],[],false],
+ ['a2-9PH0-01-oct-2020_q17~a','The coil cuts the magnetic field lines.',['IP2'],[],false],
+ ['a2-9PH0-01-oct-2020_q17~a','The magnets rotate.',[],[],true],
+ ['a2-9PH0-01-jun-2023_q16~a','F = BIl gives a force on the wires carrying a current.',['IP2'],[],false],
+ ['a2-9PH0-01-jun-2023_q16~a','The coil rotates.',[],['IP4','IP6'],false],
+ ['a2-9PH0-01-jun-2025_q17~a','Eddy currents are induced in the disc.',['IP3'],[],false],
+ ['a2-9PH0-01-jun-2025_q17~a','The disc follows the magnet to reduce the relative motion.',['IP5'],['IP6'],false],
+ ['a2-9PH0-01-jun-2017_q13~a','The protons spiral outwards as their speed increases.',['IP5'],[],false],
+ ['a2-9PH0-01-jun-2017_q13~a','The protons go round in circles.',[],['IP4'],false],
+ ['a2-9PH0-01-jun-2019_q16~b(iv)','The muons have a relativistic speed, so time dilation happens.',['IP4','IP5'],[],false],
+ ['a2-9PH0-01-jun-2019_q16~b(iv)','The muons decay.',[],['IP6'],false],
+ ['a2-9PH0-01-nov-2021_q16~a','The tracks curve opposite ways, so the proton and pion have opposite charges.',['IP2'],[],false],
+ ['a2-9PH0-01-nov-2021_q16~a','The proton and the pion have momentum.',[],['IP3','IP5','IP6'],false],
+ ['a2-9PH0-01-jun-2022_q15~a','The electrons only speed up in the gaps between tubes.',['IP3'],[],false],
+ ['a2-9PH0-01-jun-2022_q15~a','The tubes are long.',[],['IP6'],false],
+ ['a2-9PH0-01-jun-2024_q16~b','At B the bulb has the full 1.5 V across it.',['IP3'],['IP2'],false],
+ ['a2-9PH0-01-jun-2024_q16~b','The bulb is brightest at B.',['IP2'],[],false]
 ];
 for (const [id, text, must, mustNot, wrong] of P){
   const b = breakdown(Q[id], text), f = Object.keys(b.ipSents);
