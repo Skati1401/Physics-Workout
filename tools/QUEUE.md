@@ -31,18 +31,14 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 **Running School jobs in parallel (Alex, 16 Dec 2026).** Two or three School sessions can run at once; the claim step stops two taking the same job. Limits:
 
 - 9o, 9p and 9s are separate animation pages and can run alongside anything.
-- 2l, 2m and 2n (stage 1 deck reviews): one at a time, never two at once (one deck open at a time).
 - 6l to 6r (IAL workouts): one at a time and in order, 6l first; they share `ial.html` and the build files.
 - A session that would break one of these rules skips to the next free job.
 
 - [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
-- [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
 - [x] 9n **[Opus high]** Electric Fields: browser check, IB wording (done, PC, 16 Dec 2026)
 - [x] 9o **[Opus high]** Circular Motion questions (done, Duet, 16 Dec 2026; checked by Alex 16 Dec)
 - [x] 9p **[Opus high]** Greenhouse Effect questions (done, Duet, 16 Dec 2026)
 - [x] 9s **[Opus high]** Rotation questions (done, Duet, 16 Dec 2026; checked by Alex 16 Dec)
-- [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
-- [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
 - [x] 6l **[Opus high]** Motion Workout (IAL) (done, PC, 16 Dec 2026)
 - [ ] 6m **[Opus high]** Vectors and Projectiles Workout (IAL)
 - [ ] 6n **[Opus high]** Forces and Newton's Laws Workout (IAL)
@@ -50,7 +46,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 6p **[Opus high]** Work, Energy and Power Workout (IAL)
 - [ ] 6q **[Opus high]** Fluids Workout (IAL)
 - [ ] 6r **[Opus high]** Materials Workout (IAL)
-- [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
 - [ ] 9af **[Sonnet medium]** Frame the IB games
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
 - [ ] 9ad **[Opus high]** IB IA practice
@@ -75,6 +70,11 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15h **[Opus medium]** B9 Inheritance and evolution, fixes (done, Home, 16 Dec 2026)
 - [x] 15i **[Opus medium]** B10 Ecology, fixes (done, Home, 16 Dec 2026)
 - [x] 15j **[Opus medium]** B11 Biological resources, fixes (done, Home, 16 Dec 2026)
+**Lesson resources run at home (Alex, 17 Dec 2026):** lesson decks, student notes and question packs are Home or PC jobs, never School. 2l, 2m and 2n (stage 1 deck reviews) run one at a time, never two at once.
+- [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
+- [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
+- [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
+- [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
 - [ ] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes
 - [ ] 15l **[Opus medium]** C4 Bonding, fixes
 - [ ] 15m **[Opus medium]** C5 Air and reactivity series, fixes
