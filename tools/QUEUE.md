@@ -49,9 +49,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 9af **[Sonnet medium]** Frame the IB games
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
 - [ ] 9ad **[Opus high]** IB IA practice
-- [ ] 9aj **[Opus high]** Which Isotope? rebuild *after Alex agrees the round list*
-- [ ] 9ak **[Opus medium]** Bridge game length *after Alex agrees the round list*
-  - For Alex: round lists for 9aj and 9ak are drafted in `tools/handoffs/9aj-9ak-round-lists.md` (17 Dec 2026). (1) Agree 9aj as drafted (recommended), or keep dating as a fourth round. (2) Agree 9ak as drafted (recommended), or keep the stiffness calculation at IAL. Both builds also wait for 20q.
+- [ ] 9aj **[Opus high]** Which Isotope? rebuild *after 20q* (round list agreed 17 Dec 2026)
+- [ ] 9ak **[Opus medium]** Bridge game rebuild *after 20q* (round list agreed 17 Dec 2026)
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [ ] 5h **[Opus high]** IAL CP1 (nice to have)
 - [ ] 5j **[Opus high]** IAL CP3 (nice to have)

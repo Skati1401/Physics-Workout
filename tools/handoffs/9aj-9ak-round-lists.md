@@ -25,7 +25,7 @@ Cut: the brain-tumour beam (5), dating (now taught on `carbon-dating.html`, 2y),
 
 Cut: the driving-frequency calculation (no spec point), the stiffness calculation (the 6e and 6z Calculations tabs cover T = 2π√(m/k)), the slender-deck and big-crowd rounds (repeat round 1), and IB critical damping (repeats `damping.html` in the same workout).
 
-## For Alex
+## Agreed (Alex, 17 Dec 2026)
 
-1. Agree 9aj as above (recommended), or keep dating as a fourth round.
-2. Agree 9ak as above (recommended), or keep the stiffness calculation at IAL.
+1. 9aj as above (dating not kept).
+2. 9ak as above (stiffness calculation not kept).
