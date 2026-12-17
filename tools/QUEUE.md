@@ -186,7 +186,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting (done, 17 Dec 2026)
 - [x] 20q **[Fable high]** Follow-on: the three site skills, repo attached (done, PC, 17 Dec 2026)
 - [x] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026) (done, PC, 17 Dec 2026)
-- [ ] 20s **[Opus high]** Follow-on: classroom games skill, and the MCQ Practice app decision *after 21l*
+- [ ] 20s **[Opus high]** Follow-on: the MCQ Practice app decision
 - [ ] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
 - [ ] 20v **[Opus high]** Follow-on: the deck skills against the merged House style, line by line
 - [ ] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves (20n to 20q done)
