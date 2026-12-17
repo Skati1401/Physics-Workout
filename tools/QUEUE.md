@@ -56,6 +56,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 9ad **[Opus high]** IB IA practice
 - [ ] 9aj **[Opus high]** Which Isotope? rebuild *after Alex agrees the round list*
 - [ ] 9ak **[Opus medium]** Bridge game length *after Alex agrees the round list*
+- [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [ ] 5h **[Opus high]** IAL CP1 (nice to have)
 - [ ] 5j **[Opus high]** IAL CP3 (nice to have)
 - [ ] 5o **[Opus high]** IAL CP10 (nice to have)
@@ -127,6 +128,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics
 - [ ] R-cards **[Opus high]** Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last
+- [ ] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project
 
 ## Duet lane (Claude Duet, free credit)
 
@@ -148,6 +150,11 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] R2b **[Opus high]** (done, PC, 16 Dec 2026: 9 "Duet check" reports saved beside the sets; 10 errors, 30 to confirm) Fact check of the 9 finished Ced card sets too big for the Drive connector (R2 checked the other 7 in Duet). Oldest first, in `D:\Claude\Ced\<Subject>\`: History Recovery; Chemistry 1c 1d 2a 2b Atoms Periodic Table and Groups; History Weimar Republic 1918-23; History Rise of Hitler 1919-33; History Nazi Germany 1933-39; Biology 1 Cells and Transport; Biology Human Nutrition; Chemistry 1a 1b Principles of Chemistry; DT Timbers and Boards (each the "... Revision Cards.docx" Word file). For each: read the fronts (images in word/media) and the backs, check every fact, spec wording, card ID and back question against the sources, and save a NEW file "<Word file name without .docx> - Duet check.md" beside the set, laid out like the 7 R2 reports already there (e.g. "Biology 2b Molecules and Enzymes Revision Cards - Duet check.md": Summary, Errors to fix, To confirm, Card by card, Could not check). Sources: Biology and Chemistry spec checklists and revision guides (scanned; render pages) in the subject folder, mark schemes in each subject's past-paper folders (Biology 4BI1 1B; Chemistry 4CH1 1C, Double Award); History `int-gcse-history-specification.pdf`, the textbook `German Dictator (2).pdf` (dates and figures must match it) and the 4HI1 Paper 1 mark schemes in History\Resources; DT the CIE spec and cut-down spec, `CIE IGCSE Textbook - Section 3 Resistant Materials.pdf`, the school slides and the 0445 mark schemes in DT\Resources. Never edit, rename or delete a card set or any other file; new report files only. The `ced-revision-cards` skill has the check rules (section 5).
 - [ ] 13h **[Opus high]** Rebuild the E1 & E2 Topic Test HL (topic-test skill). Needs Alex's new Pack Builder order: paste it with "PC: next job"
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
+- [ ] 21l **[Opus high]** Games engine split out of Battleships
+- [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i*
+- [ ] 21m **[Opus high]** Territory game *after 21k and 21l*
+- [ ] 11j **[Opus medium]** Equipment slides: the first model slide *after Alex agrees what it looks like*
+- [ ] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made*
 
 ## Skills audit lane (personal account, Skills Audit project, home PC on)
 
@@ -197,6 +204,6 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 7. Electricity: 2r Unit 2
 8. Relativity: 2n A5
 
-Also yours: 19c (MCQ app paste, setup and deploy steps), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 12d (live progress screen) when you want it queued.
+Also yours: 19c (MCQ app paste, setup and deploy steps), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 12d (live progress screen) when you want it queued; 21a to 21g, 21i and 21k (Battleships setup, tests, question cull, first lesson, Territory steal rule); 12a (retire the Reactor Meltdown Forms once 12c has been played through); 12g (queue it when Y10 have done Unit 2).
 
 Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 9aj and 9ak round lists, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
