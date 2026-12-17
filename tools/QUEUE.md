@@ -50,7 +50,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
 - [ ] 9ad **[Opus high]** IB IA practice *waiting: Alex replaces the DRAFT blocks in the pendulum `data.js` first*
 - [x] 9aj **[Opus high]** Which Isotope? rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
-- [>] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (running, School, 17 Dec 2026)
+- [x] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [ ] 5h **[Opus high]** IAL CP1 (nice to have)
 - [ ] 5j **[Opus high]** IAL CP3 (nice to have)

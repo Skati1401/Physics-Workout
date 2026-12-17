@@ -220,9 +220,40 @@
   .qsum b{font-family:var(--font-mono);}
   .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
   .qcard [hidden]{display:none!important;}
+  /* the game (9ak): choice cards, the gaps and the chip pool, as isotope-choice.html (9aj) */
+  .fixes{display:flex;flex-direction:column;gap:5px;}
+  .fix{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;text-align:left;font:13.5px var(--font-body);line-height:1.35;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .fix .t{flex:1 1 14em;} .fix .cost{font:600 12px var(--font-mono);color:var(--ink-soft);}
+  .fix .tag{flex-basis:100%;font:600 11.5px var(--font-mono);}
+  .fix[aria-pressed="true"]{border-color:var(--topic);box-shadow:inset 0 0 0 2px var(--topic);background:var(--topic-soft);}
+  .fix.is-right{border-color:var(--good);box-shadow:inset 0 0 0 2px var(--good);background:var(--good-soft);}
+  .fix.is-ok{border-color:var(--good);} .fix.is-right .tag,.fix.is-ok .tag{color:var(--good);}
+  .fix.is-wrong{border-color:var(--bad);background:var(--bad-soft);} .fix.is-wrong .tag{color:var(--bad);}
+  .fix:disabled{cursor:default;color:var(--ink);}
+  .bench{border:1px solid var(--panel-border);border-radius:10px;padding:7px 10px;display:flex;flex-direction:column;gap:5px;background:var(--panel);}
+  .brow{display:grid;grid-template-columns:7.8em minmax(0,1fr);gap:6px;align-items:center;font:12px var(--font-mono);color:var(--ink-soft);}
+  .brow.bin{align-items:start;} .brow.bin>span{padding-top:9px;}
+  .slot{width:100%;min-height:36px;padding:4px 8px;border:1.5px dashed var(--ink-faint);border-radius:8px;background:var(--bg);color:var(--ink-faint);font:13px var(--font-body);line-height:1.3;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;justify-content:center;}
+  .slot .in{color:var(--ink);} .bin .slot .in{padding-left:12px;position:relative;} .bin .slot .in::before{content:'•';position:absolute;left:0;}
+  .slot.ok{border-style:solid;border-color:var(--good);background:var(--good-soft);color:var(--ink);cursor:default;}
+  .slot.no{border-style:solid;border-color:var(--bad);background:var(--bad-soft);}
+  .slot.over{outline:3px solid var(--accent);outline-offset:-1px;}
+  .bmsg{font-size:13px;line-height:1.4;color:var(--ink-soft);min-height:1.4em;}
+  .bmsg.no{color:var(--bad);} .bmsg .model{display:block;margin-top:4px;}
+  .qpool{margin-top:12px;}
+  .pool-wrap{display:flex;flex-direction:column;gap:5px;}
+  .pool-lab{font:12px var(--font-mono);color:var(--ink-soft);}
+  .pool{display:flex;flex-wrap:wrap;gap:5px;}
+  .chip{font:12.5px var(--font-body);line-height:1.25;padding:5px 10px;min-height:34px;border:1px solid var(--panel-border);border-radius:16px;background:var(--panel);color:var(--ink);cursor:grab;touch-action:none;text-align:left;}
+  .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600;}
+  .chip.hint{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);}
+  .chip.lift{opacity:.4;}
+  .ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0;box-shadow:var(--shadow);}
   @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button{min-height:34px;padding-block:4px;font-size:13px;} }
   @media (prefers-reduced-motion: no-preference){
-    .qhead .score.pop{animation:qpop .25s ease-out;}
+    .qhead .score.pop,.slot.pop{animation:qpop .25s ease-out;}
+    .slot.shake{animation:qshake .45s ease-in-out;}
+    @keyframes qshake{20%{transform:translateX(-5px);}40%{transform:translateX(5px);}60%{transform:translateX(-3px);}80%{transform:translateX(3px);}}
     @keyframes qpop{50%{transform:scale(1.08);}}
     .qverdict{animation:qin .25s ease-out;}
     @keyframes qin{from{opacity:0;}to{opacity:1;}}
@@ -494,6 +525,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <div id="br-ybox" hidden><label class="lab" for="br-y">The ground moves each way by<output id="br-yo"></output></label><input type="range" id="br-y" min="5" max="40" step="5" value="20"></div>
         </div>
       </div>
+      <div class="qpool" id="br-pool" hidden></div>
     </div>
     <div class="side">
       <div class="toprow"><div class="seg tabs mode" id="br-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div><div class="seg tabs" id="br-level" role="group" aria-label="Level"><button type="button" data-v="ial" aria-pressed="true">IAL</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div></div>
@@ -1057,287 +1089,301 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   if(/[?&]struct=tower\b/.test(location.search)) structSeg.pick('tower');
   crowd();
 
-  // ================= Questions: the game (TODO 9t, Opus half, 1 Dec 2026) =================
-  // Each round deals a structure and what drives it (BR.set), the student predicts whether it wobbles dangerously, chooses a fix,
-  // and Check runs it (BR.run) and marks it from BR.result(); then the reasons, chosen from chips in the mark schemes' words.
-  // Question kinds, found through the IAL Past Paper Index and the IB Physics Question Index and checked against the mark schemes
-  // (reserved papers: their wording only, never their scenario with its numbers):
-  //   why it wobbles (resonance): WPH05 Jan 2016 Q13(a), 6PH05 Jun 2010 Q18(a), 6PH05 Jun 2015 Q13(a)(ii), WPH15 Jan 2025 Q15
-  //     (reserved: IC1 to IC4), IB P2 HL 07 May TZ2 B2(d), IB P2 HL 05 May TZ1 B2(f);
-  //   how the dampers work: 6PH05 Jun 2010 Q18(d), 6PH05 Jun 2014 Q17(b)(iii), WPH15 Jan 2025 Q15 (reserved: IC5, IC6),
-  //     WPH15 Jun 2024 Q20(c) (reserved);
-  //   how damping changes the resonance curve: 6PH05 Jun 2014 R Q11 (curve B), IB P3 HL 19 May TZ2 Q14(c), IB P2 HL 10 Nov B1(e),
+  // ================= Questions: the game (TODO 9ak, 17 Dec 2026: rebuilt on the 9ai pattern) =================
+  // Three rounds that get harder, about 5 minutes, learning by matching (round list agreed by Alex, 17 Dec 2026:
+  // tools/handoffs/9aj-9ak-round-lists.md). Wrong chips bounce back with the reason; a second miss lights up the chips that fit.
+  //   Round 1, one clear answer: soldiers march at the bridge's natural frequency. Predict, Check runs it (BR.run), then build
+  //     the resonance explanation in order from chips.
+  //   Round 2, a trade-off: the same bridge; pick a fix (several work, two do not). Check runs it; pick again after a wrong one.
+  //     Then heavier dampers are fitted and the frequency is swept (the curve with no dampers dashed), and the reasons.
+  //   Round 3, no perfect answer: a 10-storey block at 1.0 Hz in a 1.0 Hz earthquake; pick a design, each with its cost.
+  //     IAL: why a ductile steel frame reduces the amplitude (153). IB: sort useful and destructive resonance (C.4).
+  // Cut from the 1 Dec game: the driving-frequency and stiffness calculations, the slender-deck and big-crowd rounds and IB
+  // critical damping (damping.html asks it in the same workout).
+  // Chip wording from the mark schemes (checked again 17 Dec 2026; reserved papers: wording only, never their scenario):
+  //   resonance chain: WPH05 Jan 2016 Q13(a) ("forced/driven into oscillation", "at its natural frequency", "maximum transfer
+  //     of energy to the bridge"), 6PH05 Jun 2010 Q18(a), 6PH05 Jun 2015 Q13(a)(ii), 6PH05 Jun 2017 Q16(c)(i) ("forced to
+  //     oscillate at/near its natural frequency", "maximum transfer of energy", "large amplitude"), WPH15 Jan 2025 Q15 (reserved),
+  //     IB P2 HL 07 May TZ2 B2(d), IB P2 HL 05 May TZ1 B2(f);
+  //   forced oscillation at the driving frequency (the tempting wrong chip): 6PH05 Jun 2012 Q7, 6PH05 Jan 2012 Q3, WPH05 Jan 2014 Q9;
+  //   the dampers: 6PH05 Jun 2010 Q18(d) ("absorb energy", "must not return energy to bridge / must dissipate the energy"),
+  //     6PH05 Jun 2014 Q17(b)(iii), WPH15 Jun 2024 Q20(c) (reserved);
+  //   the curve: 6PH05 Jun 2014 R Q11 ("smaller amplitude ... for a wide range of frequencies", "energy is being removed",
+  //     "the frequency at which resonance occurs is lower"), IB P3 HL 19 May TZ2 Q14(c), IB P2 HL 10 Nov B1(e),
   //     WPH15 Oct 2022 Q10 and IB P1A 25 Nov TZ1 Q22 (reserved);
-  //   a forced oscillation is at the driving frequency: 6PH05 Jun 2012 Q7, 6PH05 Jan 2012 Q3, WPH05 Jan 2014 Q9;
-  //   the frequency of a driving force from a spacing and a speed: IB P3 HL 19 May TZ2 Q14(a); WPH15 Jan 2023 Q19(b) (reserved);
-  //   the stiffness (spring constant) from the natural frequency, T = 2π√(m/k): WPH15 Jun 2024 Q20(b)(ii) (reserved), WPH16 Jan 2024 Q1(b)(ii);
-  //   buildings in an earthquake: IB P2 HL 07 May TZ2 B2(d)(ii), IB P2 HL 04 May TZ1 B2(d)(ii); IAL 153, ductile steel:
-  //     WPH05 Jun 2015 Q8, WPH05 Oct 2018 Q8, 6PH05 Jun 2017 Q6, 6PH05 Jan 2013 Q4;
-  //   IB critical damping: IB P2 HL 12 May TZ2 B4(b) ("stops in the minimum time without overshooting"), IB P1 HL 13 Nov Q11;
-  //   IB useful resonance: the C.4 guidance ("useful and destructive effects of resonance"), 6PH05 Jun 2017 Q16(c)(ii),
-  //     IB P2 HL 15 May TZ1 Q6 (greenhouse gases), WPH15 Jun 2024 Q20(b)(i) (reserved: the damper matched to the driving frequency).
-  var RS={   // r: reasons that score; w: reasons that do not (they tempt); model: the model answer
-    res:{q:'Why did the marching crowd make the bridge wobble so much?',
-      r:['The marchers force (drive) the bridge to oscillate',
-         'The driving frequency equals the natural frequency of the bridge: resonance',
-         'There is a maximum transfer of energy to the bridge',
-         'So the amplitude of oscillation of the bridge is a maximum'],
-      w:['The weight of the crowd bends the deck further down',
-         'The natural frequency of the bridge rises to match the marchers',
-         'The bridge oscillates at its natural frequency, whatever the driving frequency'],
-      model:'Model answer: the people force the bridge to oscillate. Resonance occurs when the driving frequency is equal to the natural frequency of the bridge: there is a maximum transfer of energy to the bridge, so its amplitude of oscillation is a maximum.'},
-    damp:{q:'Why do the dampers reduce the amplitude?',
-      r:['Energy is transferred from the bridge to the dampers',
-         'The dampers dissipate the energy, so it is not returned to the bridge',
-         'So the maximum amplitude of oscillation is reduced'],
-      w:['The dampers change the frequency of the marchers’ steps',
-         'The dampers make the natural frequency of the bridge much higher',
-         'The dampers store the energy and give it back to the bridge later'],
-      model:'Model answer: energy is transferred from the bridge to the dampers, which dissipate it (it is not returned to the bridge), so the maximum amplitude is reduced. The resonance peak is lower and broader, at a slightly lower frequency.'},
-    tower:{q:'Why is this building in danger in the earthquake?',
-      r:['The ground forces (drives) the building to oscillate',
-         'The frequency of the ground’s movement equals the natural frequency of the building: resonance',
-         'There is a maximum transfer of energy to the building, so its amplitude is very large'],
-      w:['All tall buildings fall in an earthquake, whatever their natural frequency',
-         'The building oscillates at its natural frequency, not at the frequency of the ground',
-         'The earthquake makes the natural frequency of the building higher'],
-      model:'Model answer: the ground forces the building to oscillate. The frequency of the earthquake equals the natural frequency of the building, so there is resonance: a maximum transfer of energy to the building and a very large amplitude.'},
-    useful:{q:'Resonance is not always destructive. <b>Which of these are useful effects of resonance?</b> Choose all that are right.',
-      r:['The air in a wind instrument resonates and makes a loud note',
-         'Greenhouse gas molecules absorb infrared at their natural frequency',
-         'A damper is tuned to the building’s frequency, so there is a maximum transfer of energy to the damper'],
-      w:['A footbridge wobbling as a crowd marches across it',
-         'A building swaying in an earthquake',
-         'A car body vibrating over speed bumps at one speed'],
-      model:'Useful: a musical instrument (the air or the body resonates), the greenhouse effect (molecules resonate at infrared frequencies), a tuned damper that takes energy from a building. Destructive: bridges, buildings in earthquakes, a car over speed bumps.'}
+  //   buildings in an earthquake: IB P2 HL 07 May TZ2 B2(d)(ii), IB P2 HL 04 May TZ1 B2(d)(ii);
+  //   IAL 153, ductile steel: 6PH05 Jun 2017 Q6 ("ductile ... plastic deformation allows high energy absorption"),
+  //     6PH05 Jun 2011 Q3, 6PH05 Jan 2013 Q4, WPH05 Jun 2015 Q8;
+  //   IB useful and destructive resonance: the C.4 guidance, 6PH05 Jun 2017 Q16(c)(ii) (the air in a musical instrument),
+  //     IB P2 HL 15 May TZ1 Q6 (greenhouse gases), WPH15 Jun 2024 Q20(b)(i) (reserved: the damper matched to the frequency).
+  var CH={   // slot: the gap where it scores; no: why it never scores
+    force: {t:'The soldiers force (drive) the bridge to oscillate', slot:'s1'},
+    match: {t:'The driving frequency equals the natural frequency of the bridge: resonance', slot:'s2'},
+    energy:{t:'There is a maximum transfer of energy to the bridge', slot:'s3'},
+    amp:   {t:'So the amplitude of oscillation of the bridge is a maximum', slot:'s4'},
+    w_nat: {t:'The bridge oscillates at its natural frequency, whatever the driving frequency', no:'A forced oscillation is at the driving frequency. It oscillates at its natural frequency only when pushed once and let go (a free oscillation).'},
+    w_wt:  {t:'The weight of the soldiers bends the deck further down', no:'Their weight is the same marching or standing still: what matters is the frequency of the pushes.'},
+    w_rise:{t:'The natural frequency of the bridge rises to match the soldiers', no:'The natural frequency is set by the bridge itself (its mass and stiffness), not by the soldiers.'},
+    diss:  {t:'Energy is transferred from the bridge to the dampers, which dissipate it', slot:'how'},
+    curve: {t:'The peak is lower and broader, at a slightly lower frequency', slot:'curve'},
+    w_store:{t:'The dampers store the energy and return it to the bridge later', no:'Energy returned to the bridge keeps it oscillating: the dampers must dissipate it, not return it.'},
+    w_step:{t:'The dampers change the frequency of the soldiers’ steps', no:'The driving frequency is still 2.0 Hz: the dampers act on the bridge, not on the soldiers.'},
+    w_narrow:{t:'The peak is the same height, but narrower', no:'Damping lowers the peak and makes it broader.'},
+    w_high:{t:'The peak moves to a much higher frequency', no:'With more damping the resonant frequency is slightly lower, not much higher.'},
+    steel: {t:'Steel is ductile: it deforms plastically and dissipates energy', slot:'steel'},
+    w_brit:{t:'Steel is brittle: it breaks before it bends', no:'Steel is ductile, not brittle: it deforms plastically a long way before it breaks.'},
+    w_elas:{t:'Steel is elastic: it stores the energy and returns it to the building', no:'Energy returned to the building keeps it oscillating. Plastic deformation dissipates it.'},
+    w_dens:{t:'Steel is dense: its mass stops the building moving', no:'A heavier building still oscillates: what reduces the amplitude is energy being dissipated.'},
+    u_inst:{t:'The air in a wind instrument resonates and makes a loud note', slot:'useful', why:'The air column resonates at particular frequencies, so the instrument makes a loud note.'},
+    u_ghg: {t:'Greenhouse gas molecules absorb infrared at their natural frequency', slot:'useful', why:'The molecules resonate at infrared frequencies and absorb the energy: this is how the greenhouse effect warms the Earth.'},
+    u_tmd: {t:'A damper tuned to the building’s natural frequency takes energy from it', slot:'useful', why:'The tuned damper resonates, so there is a maximum transfer of energy from the building to the damper.'},
+    d_brid:{t:'A footbridge wobbling as a crowd marches across it', slot:'destr', why:'The bridge can be damaged: this is the resonance in round 1.'},
+    d_bldg:{t:'A building swaying in an earthquake', slot:'destr', why:'The building can collapse: this is the resonance you have just designed out.'},
+    d_car: {t:'A car body rattling over speed bumps at one speed', slot:'destr', why:'The car body vibrates with a large amplitude, which is uncomfortable and can damage it.'}
   };
-  // the rounds. base: the BR.set() settings; fixes: the cards (each a change to base); stages in order
   var ROUNDS=[
-    {id:'march', name:'Marching in step', base:{struct:'bridge', deck:'standard', drive:'march', people:60, damp:'none', f:2.0},
-     setup:'Sixty soldiers march across the standard footbridge in step, at <b>2.0 steps per second</b>. The bridge’s natural frequency is <b>2.0 Hz</b>.',
-     fixes:[{k:'light', t:'Fit light dampers', s:{damp:'light'}}, {k:'heavy', t:'Fit heavier dampers', s:{damp:'heavy'}},
-            {k:'stiff', t:'Stiffen the deck (natural frequency 3.0 Hz)', s:{deck:'stiff'}}, {k:'p40', t:'Let only 40 of them march across', s:{people:40}},
-            {k:'step', t:'Order them to break step and walk', s:{drive:'walk'}}],
-     stages:['predict','fix','why:res','calcK']},
-    {id:'slender', name:'A crowd of walkers', base:{struct:'bridge', deck:'slender', drive:'walk', people:160, damp:'none', f:2.0},
-     setup:'A crowd of 160 people walks across the slender footbridge, out of step, at about <b>2.0 steps per second</b>. The slender deck’s natural frequency is <b>1.4 Hz</b>.',
-     stages:['predict','forced']},
-    {id:'crowd', name:'A big crowd on the standard deck', base:{struct:'bridge', deck:'standard', drive:'walk', people:160, damp:'none', f:2.0},
-     setup:'After a concert, 160 people walk across the standard footbridge (natural frequency <b>2.0 Hz</b>), out of step.',
-     fixes:[{k:'light', t:'Fit light dampers', s:{damp:'light'}}, {k:'slender', t:'Use the slender deck (natural frequency 1.4 Hz)', s:{deck:'slender'}},
-            {k:'p120', t:'Let only 120 people on at a time', s:{people:120}}, {k:'march', t:'Ask them to walk in step, to keep them in order', s:{drive:'march'}}],
-     stages:['calcF','predict','fix']},
-    {id:'curve', name:'The resonance curve', base:{struct:'bridge', deck:'standard', drive:'march', people:60, damp:'none', f:2.0},
-     stages:['curve','why:damp']},
-    {id:'tower', name:'A building in an earthquake', base:{struct:'tower', height:10, ground:15, damp:'none', f:1.0},
-     setup:'In this city, earthquakes shake the ground to and fro at about <b>1.0 Hz</b>. A 10-storey office block has a natural frequency of <b>1.0 Hz</b>.',
-     fixes:[{k:'light', t:'Fit light dampers', s:{damp:'light'}}, {k:'heavy', t:'Fit heavier dampers', s:{damp:'heavy'}},
-            {k:'h20', t:'Build it 20 storeys tall instead (0.50 Hz)', s:{height:20}}, {k:'h5', t:'Build it 5 storeys tall instead (2.0 Hz)', s:{height:5}}],
-     stages:['predict','fix','why:tower','steel|useful']},
-    {id:'gust', name:'After a gust', ib:true, base:{struct:'bridge', deck:'slender', drive:'wind', damp:'none', f:1.4},
-     stages:['crit']}
+    {title:'One clear answer', name:'Marching in step', base:{struct:'bridge', deck:'standard', drive:'march', people:60, damp:'none', f:2.0},
+     setup:'Sixty soldiers march across the footbridge in step, at <b>2.0 steps per second</b>. The bridge’s natural frequency is <b>2.0 Hz</b>.',
+     first:'predict', ask:'<b>Build the explanation in order:</b> drag a reason into each step.',
+     slots:[['s1','Step 1'],['s2','Step 2'],['s3','Step 3'],['s4','Step 4']], pool:['force','match','energy','amp','w_nat','w_wt','w_rise'],
+     model:'Model answer: the soldiers force the bridge to oscillate. The driving frequency equals the natural frequency of the bridge, so there is resonance: a maximum transfer of energy to the bridge, and its amplitude of oscillation is a maximum.'},
+    {title:'A trade-off', name:'Fix the bridge', base:{struct:'bridge', deck:'standard', drive:'march', people:60, damp:'none', f:2.0},
+     setup:'The same soldiers, the same bridge. <b>Choose a fix</b> that keeps the deck below the safe limit of 10 mm. More than one works.',
+     first:'pick', cards:[{k:'light', t:'Fit light dampers', s:{damp:'light'}}, {k:'heavy', t:'Fit heavier dampers', s:{damp:'heavy'}},
+       {k:'stiff', t:'Stiffen the deck (natural frequency 3.0 Hz)', s:{deck:'stiff'}}, {k:'step', t:'Order them to break step and walk', s:{drive:'walk'}},
+       {k:'p40', t:'Let only 40 of them march across', s:{people:40}}],
+     sweep:true, ask:'The graph shows the bridge with no dampers (dashed) and with heavier dampers. <b>Drag the reason that scores into each gap.</b>',
+     slots:[['how','The dampers'],['curve','The curve']], pool:['diss','curve','w_store','w_step','w_narrow','w_high'],
+     model:'Model answer: energy is transferred from the bridge to the dampers, which dissipate it (it is not returned to the bridge), so the maximum amplitude is reduced. The resonance peak is lower and broader, at a slightly lower frequency.'},
+    {title:'No perfect answer', name:'A building in an earthquake', base:{struct:'tower', height:10, ground:15, damp:'none', f:1.0},
+     setup:'Earthquakes here shake the ground to and fro at about <b>1.0 Hz</b>. The planned 10-storey office block has a natural frequency of <b>1.0 Hz</b>. <b>Choose a design</b> that keeps its sway below 60 mm. Every safe design costs something.',
+     first:'pick', cards:[{k:'light', t:'10 storeys with light dampers', cost:'+ $1 million', s:{damp:'light'}}, {k:'heavy', t:'10 storeys with heavier dampers', cost:'+ $4 million', s:{damp:'heavy'}},
+       {k:'h5', t:'5 storeys (natural frequency 2.0 Hz)', cost:'Half the offices', s:{height:5}}, {k:'h20', t:'20 storeys (natural frequency 0.50 Hz)', cost:'+ $30 million to build', s:{height:20}}],
+     al:{ask:'Buildings in earthquake zones often have steel frames. <b>Drag the reason that scores into the gap.</b>', slots:[['steel','Steel frame']], pool:['steel','w_brit','w_elas','w_dens'],
+       model:'Model answer: steel is ductile. When it deforms plastically, energy is dissipated, so less energy is left in the oscillation and its amplitude is reduced.'},
+     ib:{ask:'Resonance is not always destructive. <b>Drag each effect into its box.</b>', slots:[['useful','Useful'],['destr','Destructive']], pool:['u_inst','u_ghg','u_tmd','d_brid','d_bldg','d_car'],
+       model:'Useful: a musical instrument, the greenhouse effect (molecules resonate at infrared frequencies) and a tuned damper. Destructive: bridges, buildings in earthquakes, a car over speed bumps.'}}
   ];
-  // one-answer questions. run(pick, done): what Check shows on the picture before the verdict
-  var FU={
-    forced:{t:'Forced oscillation', ask:'While the walkers cross, at what frequency does the deck oscillate?',
-      opts:['2.0 Hz, the driving frequency','1.4 Hz, its natural frequency','3.4 Hz, the sum of the two','It does not oscillate: the walkers are out of step'], right:0,
-      model:'The deck is forced to oscillate at the driving frequency, 2.0 Hz. It would oscillate at its natural frequency, 1.4 Hz, only if it were pushed once and let go (a free oscillation). The driving frequency is not equal to the natural frequency, so there is no resonance and the amplitude stays small.'},
-    curve:{t:'Damping and resonance', ask:'The graph shows the amplitude of the bridge against the driving frequency, with no dampers. <b>Heavier dampers are fitted. How does the curve change?</b> Check sweeps the frequency again.',
-      opts:['The peak is lower and broader, at a slightly lower frequency','The peak is lower, at a much higher frequency','The peak is the same height but narrower','The peak is higher, at the same frequency'], right:0,
-      model:'With more damping the amplitude is smaller at every frequency, so the peak is lower and broader, and the resonant frequency is slightly lower. Energy is removed from the bridge by the dampers.',
-      run:function(pick, done){ window.BR.set(rset({damp:'heavy', keep:true})); window.BR.sweep(7); waitFor(function(){ return window.BR.live().mode!=='sweep'; }, 9, done); }},
-    steel:{t:'Ductile materials', ask:'Buildings in earthquake zones are often built with steel frames. <b>Why does steel reduce the amplitude of the oscillations?</b>',
-      opts:['Steel is ductile: it deforms plastically and dissipates energy','Steel is brittle: it breaks before it bends','Steel is elastic: it stores the energy and returns it to the building','Steel is dense: its mass stops the building moving'], right:0,
-      model:'Steel is ductile. When it deforms plastically, work is done and energy is dissipated, so less energy is left in the oscillation and its amplitude is reduced.'},
-    crit:{t:'Critical damping', ask:'A gust of wind pushes the slender deck down, then stops. The engineers want the deck to return to its rest position <b>in the minimum time, without oscillating</b>. Which damping should they choose? Check pushes it and lets go.',
-      opts:['Light damping','Critical damping','Heavy damping'], right:1, keys:['light','crit','over'],
-      model:'Critical damping: the deck returns to its equilibrium position in the minimum time, without overshooting it. Light damping lets it oscillate with a decreasing amplitude; heavy damping stops it oscillating, but it returns more slowly.',
-      run:function(pick, done){ window.BR.set(rset({damp:FU.crit.keys[pick]})); window.BR.push(); waitFor(function(){ return !window.BR.live().running; }, 7, done); }}
-  };
-  var Q={on:false, list:[], i:0, score:0, out:0, log:[], tm:0};
-  var qBody=$('#br-q-body'), qChk=$('#br-q-check'), qNx=$('#br-q-next');
-  function eachIn(root, sel, fn){ Array.prototype.forEach.call(root.querySelectorAll(sel), fn); }
+  var Q={on:false, i:0, score:0, right:0, placed:0, log:[], tm:0};
+  var qBody=$('#br-q-body'), qChk=$('#br-q-check'), qNx=$('#br-q-next'), poolEl=$('#br-pool');
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function eachEl(list, fn){ Array.prototype.forEach.call(list, fn); }
+  function qAll(sel){ return document.querySelectorAll('#br-q-body '+sel+', #br-pool '+sel); }
   function rset(extra){ var o={}, k; for(k in Q.r.base) o[k]=Q.r.base[k]; for(k in (extra||{})) o[k]=extra[k]; return o; }
   function resOf(extra){ window.BR.set(rset(extra)); return window.BR.result(); }
   // wait until test() is true or the time is up (seconds of real time), then done()
   function waitFor(test, maxS, done){ clearInterval(Q.tm); var t0=Date.now(); Q.tm=setInterval(function(){ if(test() || (Date.now()-t0)/1000>=maxS){ clearInterval(Q.tm); Q.tm=0; if(Q.on) done(); } }, 150); }
   function mmT(a){ return (a>=100 ? Math.round(a) : sig(a,2))+' mm'; }
-  function qScore(pop){ var e=$('#br-q-score'); e.textContent='Score '+Q.score+' / '+Q.out; if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
-  function qStart(){ Q.list=ROUNDS.filter(function(r){ return !r.ib || ib(); }); Q.i=0; Q.score=0; Q.out=0; Q.log=[]; qDeal(); }
+  function lim(){ return Q.r.base.struct==='tower' ? 60 : 10; }
+  // beside the picture, the chips sit under it (one drag across); stacked on a narrow screen, they go under the question
+  var poolHome=poolEl.parentNode, poolMQ=window.matchMedia('(max-width:860px)');
+  function placePool(){ var q=$('#br-q'); if(poolMQ.matches){ if(poolEl.previousElementSibling!==q) q.parentNode.insertBefore(poolEl, q.nextSibling); } else if(poolEl.parentNode!==poolHome) poolHome.appendChild(poolEl); }
+  if(poolMQ.addEventListener) poolMQ.addEventListener('change', placePool);
+  function qScore(pop){ var e=$('#br-q-score'); e.textContent='Score '+Q.score; if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
+  function qStart(){ Q.i=0; Q.score=0; Q.right=0; Q.placed=0; Q.log=[]; qDeal(); }
   function qDeal(){
-    var r=Q.list[Q.i]; Q.r=r; Q.si=0; Q.got=0; Q.of=0; Q.pick=null;
-    Q.stages=r.stages.map(function(st){ return st.indexOf('|')>0 ? st.split('|')[ib()?1:0] : st; });
+    var r=ROUNDS[Q.i]; Q.r=r; Q.pick=null; Q.cpick=null; Q.tries=0; Q.gone={}; Q.miss={}; Q.got=0; Q.of=0; Q.msg=''; Q.bad=false; Q.note=''; Q.safe=null;
+    var m=r.al ? (ib() ? r.ib : r.al) : r; Q.m=m;
+    Q.slots=m.slots.map(function(s){ var need=m.pool.filter(function(c){ return CH[c].slot===s[0]; }).length; return {k:s[0], lab:s[1], need:need, fill:[]}; });
+    Q.pool=shuffle(m.pool.slice()); Q.cards=r.cards ? shuffle(r.cards.slice()) : null;
+    if(Q.cards) Q.cards.forEach(function(c){ var x=resOf(c.s); c.amp=x.amplitude; c.ok=!x.danger; });
     window.BR.set(rset()); window.BR.graph('af');
-    qStage(Q.stages[0]);
+    Q.stage=r.first; qRender();
   }
-  function optsHtml(o, two){ return '<div class="qopts'+(two?' two':'')+'" id="br-q-opts" role="group" aria-label="Your answer">'+o.map(function(t,k){ return '<button type="button" data-k="'+k+'" aria-pressed="false">'+t+'</button>'; }).join('')+'</div>'; }
-  function chipsHtml(){ return '<div class="qchips" id="br-q-chips" role="group" aria-label="Reasons">'+Q.chips.map(function(x,j){ return '<button type="button" data-k="'+j+'" aria-pressed="false">'+x.t+'</button>'; }).join('')+'</div>'; }
-  function qStage(st){
-    Q.stage=st; Q.pick=null; var r=Q.r, h='', lim=r.base.struct==='tower' ? 60 : 10;
-    $('#br-q-round').textContent = st==='summary' ? 'All rounds done' : 'Round '+(Q.i+1)+' of '+Q.list.length+': '+r.name;
-    qScore(false); qChk.hidden=false; qChk.disabled=true; qNx.hidden=true;
-    if(st==='predict'){
-      h='<p class="qprompt">'+r.setup+' <b>Will it move more than the safe limit of '+lim+' mm?</b></p>'+optsHtml(['Yes: it wobbles dangerously','No: it stays safe'], true)+
-        '<p class="qsub">Check runs it.</p>';
-    }
-    else if(st==='fix'){
-      Q.cards=shuffle(r.fixes.slice());
-      Q.cards.forEach(function(c){ var x=resOf(c.s); c.amp=x.amplitude; c.ok=!x.danger; c.f0=x.f0; });
-      window.BR.set(rset());
-      h='<p class="qprompt"><b>Choose a fix</b> that keeps the amplitude below '+lim+' mm, at the same driving frequency. Check runs it.</p>'+optsHtml(Q.cards.map(function(c){ return c.t; }));
-    }
-    else if(st.indexOf('why:')===0){
-      var R=RS[st.slice(4)]; Q.chips=shuffle(R.r.map(function(t){ return {t:t,ok:1}; }).concat(R.w.map(function(t){ return {t:t,ok:0}; })));
-      Q.chips.forEach(function(x){ x.on=false; });
-      h='<p class="qprompt">'+R.q+' <b>Which reasons would score marks?</b> Choose all that are right.</p>'+chipsHtml();
-    }
-    else if(st==='useful'){
-      var U=RS.useful; Q.chips=shuffle(U.r.map(function(t){ return {t:t,ok:1}; }).concat(U.w.map(function(t){ return {t:t,ok:0}; })));
-      Q.chips.forEach(function(x){ x.on=false; });
-      h='<p class="qprompt">'+U.q+'</p>'+chipsHtml();
-    }
-    else if(FU[st]){
-      var f=FU[st];
-      if(st==='curve'){ window.BR.fill(); }
-      h='<p class="qprompt"><b>'+f.t+'.</b> '+f.ask+'</p>'+optsHtml(f.opts);
-    }
-    else if(st==='calcK'){
-      window.BR.set(rset({deck:'stiff'}));   // the picture shows the stiffened deck
-      h='<p class="qprompt"><b>Calculate.</b> The stiffened deck has a natural frequency of 3.0 Hz. The mass of the deck that moves is 40 000 kg. Calculate its '+kname()+'.</p>'+
-        '<div class="qnum"><input id="br-q-in" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer in newtons per metre"><span>N m⁻¹</span></div><p class="qsub">You can type 1.2e6 for 1.2 × 10⁶.</p>';
-      qChk.disabled=false;
-    }
-    else if(st==='calcF'){
-      h='<p class="qprompt">'+r.setup+' <b>Calculate.</b> Each walker’s steps are 0.75 m apart and they walk at 1.5 m s⁻¹. Each step pushes down on the deck. Calculate the frequency of the driving force.</p>'+
-        '<div class="qnum"><input id="br-q-in" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer in hertz"><span>Hz</span></div>';
-      qChk.disabled=false;
-    }
-    else if(st==='summary'){
-      qChk.hidden=true;
-      h='<p class="qprompt"><b>Score '+Q.score+' out of '+Q.out+'.</b> '+(Q.score>=0.8*Q.out ? 'Excellent: you can spot resonance, stop it, and explain it in the words the mark schemes credit.' : 'Play again to beat it: the reasons that score are the ones in green.')+'</p>'+
-        '<div class="qsum">'+Q.log.map(function(l){ return '<span>'+l.t+'</span><b>'+l.got+' / '+l.of+'</b>'; }).join('')+'</div>';
-      qNx.innerHTML='Play again'; qNx.hidden=false;
-    }
-    qBody.innerHTML=h;
+  function slotOf(k){ for(var i=0;i<Q.slots.length;i++) if(Q.slots[i].k===k) return Q.slots[i]; return null; }
+  function slotsLeft(){ return Q.slots.reduce(function(n,s){ return n+s.need-s.fill.length; }, 0); }
+  function slotHtml(s){
+    var full=s.fill.length>=s.need, multi=s.need>1;
+    var inner=s.fill.map(function(c){ return '<span class="in">'+esc(CH[c].t)+'</span>'; }).join('')+(full ? '' : '<span class="empty">'+(multi ? 'drop the '+s.lab.toLowerCase()+' effects here' : 'drop a reason here')+'</span>');
+    return '<div class="brow'+(multi?' bin':'')+'"><span>'+s.lab+'</span><button type="button" class="slot'+(full?' ok':'')+'" data-slot="'+s.k+'" aria-label="'+s.lab+': '+(s.fill.length ? s.fill.length+' placed' : 'empty')+(full ? '' : ', drop a chip here')+'"'+(full?' aria-disabled="true"':'')+'>'+inner+'</button></div>';
   }
-  function verdict(ok, html){ var d=document.createElement('div'); d.className='qverdict '+(ok===null?'wait':(ok?'ok':'no')); d.setAttribute('role','status'); d.innerHTML=html; qBody.appendChild(d); return d; }
-  function lockBody(){ eachIn(qBody, 'button,input', function(b){ b.disabled=true; }); }
-  function qMark(got,of){ Q.got+=got; Q.of+=of; Q.score+=got; Q.out+=of; qScore(true); }
-  function qNextBtn(){
-    var last=Q.si>=Q.stages.length-1;
-    qNx.innerHTML = !last ? 'Next &rarr;' : (Q.i>=Q.list.length-1 ? 'See your score &rarr;' : 'Next round &rarr;');
-    qNx.hidden=false; qChk.hidden=true; try{ qNx.focus({preventScroll:true}); }catch(e){}
+  function poolHtml(){
+    return '<div class="pool-wrap"><div class="pool-lab" id="br-pool-lab">'+(Q.slots[0].need>1 ? 'Effects' : 'Reasons')+': drag one onto a gap, or select it and then select the gap</div><div class="pool" role="group" aria-labelledby="br-pool-lab">'+
+      Q.pool.map(function(c){ return '<button type="button" class="chip" data-chip="'+c+'" aria-pressed="'+(Q.pick===c)+'">'+esc(CH[c].t)+'</button>'; }).join('')+'</div></div>';
   }
-  function markOpts(right){ eachIn(qBody, '#br-q-opts button', function(b){ var k=+b.dataset.k; if(k===right) b.classList.add('is-right'); else if(k===Q.pick) b.classList.add('is-wrong'); }); }
-  // Check runs the structure first, then gives the verdict once the picture has shown it (or after a few seconds)
-  function runThen(extra, then){
-    var x=resOf(extra); window.BR.graph('af'); window.BR.run();
-    var w=verdict(null, 'Watch the amplitude…');
-    waitFor(function(){ var L=window.BR.live(); return x.danger ? L.amp>L.limit*1.02 : false; }, x.danger ? 11 : 3.5, function(){ w.remove(); then(x); });
+  function cardHtml(c,k){ var done=Q.safe!=null, gone=Q.gone[k], tag='';
+    if(done) tag='<span class="tag">'+(c.ok?'✓ safe: ':'✗ dangerous: ')+mmT(c.amp)+'</span>';
+    else if(gone) tag='<span class="tag">✗ dangerous: '+mmT(c.amp)+'</span>';
+    var cls=done ? (k===Q.safe ? ' is-right' : (c.ok ? ' is-ok' : ' is-wrong')) : (gone ? ' is-wrong' : '');
+    return '<button type="button" class="fix'+cls+'" data-k="'+k+'" aria-pressed="'+(Q.cpick===k)+'"'+(gone||done?' disabled':'')+'><span class="t">'+c.t+'</span>'+(c.cost?'<span class="cost">'+c.cost+'</span>':'')+tag+'</button>'; }
+  function qRender(){
+    var r=Q.r, h='', pool='';
+    $('#br-q-round').textContent=Q.stage==='summary' ? 'All three rounds' : 'Round '+(Q.i+1)+' of '+ROUNDS.length+': '+r.title;
+    qScore(false); qChk.hidden=true; qNx.hidden=true;
+    if(Q.stage==='summary'){ qBody.innerHTML=summaryHtml(); poolEl.innerHTML=''; poolEl.hidden=true; qNx.innerHTML='Play again'; qNx.hidden=false; return; }
+    if(Q.stage==='predict'){
+      h='<p class="qprompt">'+r.setup+' <b>Will the deck move more than the safe limit of '+lim()+' mm?</b></p>'+
+        '<div class="qopts two" id="br-q-opts" role="group" aria-label="Your prediction">'+['Yes: it wobbles dangerously','No: it stays safe'].map(function(t,k){ return '<button type="button" data-k="'+k+'" aria-pressed="'+(Q.cpick===k)+'">'+t+'</button>'; }).join('')+'</div><p class="qsub">Check runs it.</p>';
+      qChk.innerHTML='Check'; qChk.hidden=false; qChk.disabled=Q.cpick==null;
+    } else if(Q.stage==='pick'){
+      h='<p class="qprompt">'+r.setup+'</p><div class="fixes" id="br-q-fixes" role="group" aria-label="The choices">'+Q.cards.map(cardHtml).join('')+'</div>'+
+        (Q.safe==null ? '<p class="qsub">Pick one: the picture shows it. Check runs it.</p>' : '');
+      if(Q.safe==null){ qChk.innerHTML='Check'; qChk.hidden=false; qChk.disabled=Q.cpick==null; }
+    } else if(Q.stage==='sweep'){
+      h='<p class="qprompt"><b>Now look at the resonance curve.</b> The graph shows how the amplitude of the bridge with no dampers depends on the driving frequency. Heavier dampers are fitted: Sweep plots the curve again.</p>';
+      qChk.innerHTML='Sweep the frequency'; qChk.hidden=false; qChk.disabled=false;
+    } else if(Q.stage==='match' || Q.stage==='done'){
+      h=(Q.note ? '<div class="qverdict ok">'+Q.note+'</div>' : '')+'<p class="qprompt">'+Q.m.ask+'</p><div class="bench">'+Q.slots.map(slotHtml).join('')+'</div>';
+      if(Q.stage==='match') pool=poolHtml();
+    }
+    h+='<div class="bmsg'+(Q.bad?' no':'')+'" id="br-bmsg" role="status" aria-live="polite">'+Q.msg+'</div>';
+    qBody.innerHTML=h; poolEl.innerHTML=pool; poolEl.hidden=!pool; placePool();
+    if(Q.stage==='done'){ qNx.innerHTML=Q.i>=ROUNDS.length-1 ? 'See your score &rarr;' : 'Next round &rarr;'; qNx.hidden=false; }
+    if(Q.stage==='pick' && Q.safe!=null){ qNx.innerHTML=r.sweep ? 'Next: the dampers &rarr;' : 'Next: the reasons &rarr;'; qNx.hidden=false; }
   }
+  function msg(html, bad){ Q.msg=html; Q.bad=!!bad; var m=$('#br-bmsg'); if(!m) return; m.innerHTML=html; m.classList.toggle('no',!!bad); }
+  function verdictInto(ok, html){ var d=document.createElement('div'); d.className='qverdict '+(ok===null?'wait':(ok?'ok':'no')); d.setAttribute('role','status'); d.innerHTML=html; qBody.insertBefore(d, $('#br-bmsg')); return d; }
+  function summaryHtml(){
+    return '<p class="qprompt"><b>Score '+Q.score+'.</b> '+(Q.right>=0.8*Q.placed ? 'Excellent: you can spot resonance, stop it, and explain it in the words the mark schemes credit.' : 'Play again to beat it: the words on the chips are the ones the mark schemes credit.')+'</p>'+
+      '<div class="qsum"><span>Chips right first go</span><b>'+Q.right+' of '+Q.placed+'</b>'+Q.log.map(function(l){ return '<span>'+l.t+'</span><b>'+l.v+'</b>'; }).join('')+'</div>'; }
   function why(x){   // one line: why this setting is safe or not, in the mark schemes' words
-    var at=Math.abs(x.f-x.f0)<0.05, thingN=Q.r.base.struct==='tower' ? 'the building' : 'the deck';
-    return at ? 'The driving frequency ('+sn(x.f,1)+' Hz) equals the natural frequency of '+thingN+': resonance, so there is a maximum transfer of energy.'
+    var at=Math.abs(x.f-x.f0)<0.05, thingN=Q.r.base.struct==='tower' ? 'the building' : 'the bridge';
+    return at ? 'The driving frequency ('+sn(x.f,1)+' Hz) equals the natural frequency of '+thingN+': resonance.'
               : 'The driving frequency ('+sn(x.f,1)+' Hz) is not equal to the natural frequency of '+thingN+' ('+sn(x.f0,1)+' Hz), so there is no resonance.';
-  }
-  function qCheck(){
-    var r=Q.r, st=Q.stage, ok;
-    if(st==='predict'){
-      var said=Q.pick===0; lockBody(); qChk.hidden=true;
-      runThen({}, function(x){
-        ok=said===x.danger; qMark(ok?1:0,1); markOpts(x.danger?0:1);
-        verdict(ok, (ok?'<b>✓ Right.</b> ':'<b>✗ Not this time.</b> ')+(x.danger ? 'It wobbles dangerously: the amplitude grows to '+mmT(x.amplitude)+'.' : 'It stays safe: the amplitude is only '+mmT(x.amplitude)+'.')+
-          '<span class="model">'+why(x)+(r.id==='crowd' ? ' Out of step, the walkers’ pushes largely cancel, but 160 of them still drive it at its natural frequency.' : '')+'</span>');
-        qNextBtn();
-      });
-      return;
-    }
-    if(st==='fix'){
-      var c=Q.cards[Q.pick]; lockBody(); qChk.hidden=true;
-      runThen(c.s, function(x){
-        ok=!x.danger; qMark(ok?1:0,1);
-        eachIn(qBody, '#br-q-opts button', function(b){ var cc=Q.cards[+b.dataset.k], tag=document.createElement('span'); tag.className='tag';
-          tag.textContent=(cc.ok?'✓ safe: ':'✗ still dangerous: ')+mmT(cc.amp); b.appendChild(tag);
-          if(cc.ok && +b.dataset.k===Q.pick) b.classList.add('is-right'); else if(+b.dataset.k===Q.pick) b.classList.add('is-wrong'); });
-        var h=(ok?'<b>✓ Safe: '+mmT(x.amplitude)+'.</b> ':'<b>✗ Still dangerous: '+mmT(x.amplitude)+'.</b> ')+fixWhy(c, x);
-        var others=Q.cards.filter(function(cc){ return cc.ok && cc!==c; }).map(function(cc){ return cc.t.charAt(0).toLowerCase()+cc.t.slice(1); });
-        if(others.length) h+='<span class="model">'+(ok?'These work too: ':'These work: ')+others.join('; ')+'.</span>';
-        verdict(ok, h); qNextBtn();
-      });
-      return;
-    }
-    if(st.indexOf('why:')===0 || st==='useful'){
-      var R=st==='useful' ? RS.useful : RS[st.slice(4)], got=0, bad=0;
-      eachIn(qBody, '#br-q-chips button', function(b){ var x=Q.chips[+b.dataset.k], tag=document.createElement('span'); tag.className='tag';
-        if(x.ok && x.on){ got++; b.classList.add('is-right'); tag.textContent='✓ '+(st==='useful'?'useful':'scores'); }
-        else if(!x.ok && x.on){ bad++; b.classList.add('is-wrong'); tag.textContent='✗ '+(st==='useful'?'destructive':'does not score'); }
-        else if(x.ok){ b.classList.add('is-missed'); tag.textContent='Missed: '+(st==='useful'?'this is useful':'this scores'); }
-        else { b.hidden=true; return; }
-        b.appendChild(tag); });
-      var m=Math.max(0,got-bad); qMark(m,R.r.length); lockBody();
-      verdict(m===R.r.length, (m===R.r.length ? '<b>✓ All '+R.r.length+', and nothing wrong.</b>' : '<b>'+m+' of '+R.r.length+'.</b> '+(bad?'A wrong one cancels a right one. ':''))+'<span class="model">'+R.model+'</span>');
-      qNextBtn(); return;
-    }
-    if(FU[st]){
-      var f=FU[st], fin=function(){ ok=Q.pick===f.right; markOpts(f.right); qMark(ok?1:0,1); verdict(ok, (ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+f.model); qNextBtn(); };
-      lockBody();
-      if(f.run){ qChk.hidden=true; var w=verdict(null,'Watch the graph…'); f.run(Q.pick, function(){ w.remove(); fin(); }); }
-      else fin();
-      return;
-    }
-    if(st==='calcK' || st==='calcF'){
-      var inp=$('#br-q-in'), v=readNum(inp.value);
-      if(!isFinite(v)){ inp.focus(); return; }
-      var cq=st==='calcK' ? calcK() : calcF();
-      ok=Math.abs(v-cq.ans)/cq.ans<=0.02; qMark(ok?2:0,2); lockBody();
-      var d=verdict(ok, (ok?'<b>✓ Right.</b> ':'<b>✗ Not quite:</b> the answer is '+cq.show+'. ')+'<span class="model">'+FR(cq.model)+'</span><div class="eq">'+FR(cq.work)+'</div>');
-      alignEquals(d.querySelector('.eq')); qNextBtn();
-    }
   }
   function fixWhy(c, x){
     var k=c.k;
-    if(k==='light') return x.danger ? 'Light dampers dissipate some energy, but it is still driven at its natural frequency and the resonance peak is above the safe limit.' : 'The dampers dissipate energy, so the resonance peak is lower: below the safe limit.';
+    if(k==='light') return x.danger ? 'Light dampers dissipate some energy, but it is still driven at its natural frequency and the peak is above the safe limit.' : 'The dampers dissipate energy, so the peak is lower: below the safe limit.';
     if(k==='heavy') return 'The dampers dissipate energy, so the resonance peak is lower. It is still driven at its natural frequency, but the amplitude stays below the safe limit.';
     if(k==='stiff') return 'A stiffer deck has a larger '+kname()+', so a higher natural frequency. '+why(x);
-    if(k==='slender') return 'The slender deck has a lower natural frequency. '+why(x);
     if(k==='h20'||k==='h5') return 'A building of a different height has a different natural frequency. '+why(x);
-    if(k==='step') return 'Walking out of step, their pushes largely cancel, so the driving force is much smaller, even at resonance.';
-    if(k==='march') return 'In step, all the pushes add together: a much larger driving force at the natural frequency.';
-    return x.danger ? 'Fewer people give a smaller driving force, but they still drive it at its natural frequency: resonance.' : 'Fewer people give a smaller driving force, so the amplitude at resonance is smaller.';
+    if(k==='step') return 'Out of step, their pushes largely cancel, so the driving force is much smaller, even at resonance.';
+    return x.danger ? 'Fewer soldiers give a smaller driving force, but they still drive it at its natural frequency: resonance.' : 'Fewer soldiers give a smaller driving force, so the amplitude at resonance is smaller.';
   }
-  // a number typed as 14200000, 1.42e7, 1.42 × 10^7 or 1.42 × 10⁷
-  function readNum(t){
-    var S={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
-    t=String(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,function(c){ return S[c]; }).replace(/\s+/g,'').replace(/−/g,'-').replace(/,/g,'');
-    var m=t.match(/^(-?\d*\.?\d+)(?:[×xX*]10\^?(-?\d+)|[eE](-?\d+))?$/); if(!m) return NaN;
-    var v=parseFloat(m[1]), e=m[2]||m[3]; return e ? v*Math.pow(10,+e) : v;
+  // Check runs the structure from rest; the verdict comes once the picture has shown it (or after a few seconds)
+  function runThen(extra, then){
+    var x=resOf(extra); window.BR.graph('af'); window.BR.run();
+    var w=verdictInto(null, 'Watch the amplitude…');
+    waitFor(function(){ var L=window.BR.live(); return x.danger ? L.amp>L.limit*1.02 : false; }, x.danger ? 11 : 3.5, function(){ w.remove(); then(x); });
   }
-  function calcK(){ var m=40000, f=3.0, T=1/f, k=4*Math.PI*Math.PI*m/(T*T);
-    return {ans:k, show:sci(k,2)+' N m⁻¹',
-      model:'Use T = 2π'+RT('[[m|k]]')+' ('+(ib()?'in the data booklet':'on the data sheet')+') with T = [[1|f]].',
-      work:'T = [[1|f]]<br>T = [[1|3.0]]<br>T = '+sig(T,4)+' s<br>T = 2π'+RT('[[m|k]]')+'<br>T² = 4π²[[m|k]]<br>k = [[4π²m|T²]]<br>k = [[4π² × 40 000|'+sig(T,4)+'²]]<br>k = <b>'+sci(k,2)+' N m⁻¹</b>'}; }
-  function calcF(){ var s=0.75, v=1.5, t=s/v, f=1/t;
-    return {ans:f, show:sn(f,1)+' Hz',
-      model:'The time between steps is the period of the driving force. This equals the natural frequency of the standard deck.',
-      work:'v = [[s|t]]<br>t = [[s|v]]<br>t = [[0.75|1.5]]<br>t = '+sn(t,2)+' s<br>T = '+sn(t,2)+' s<br>f = [[1|T]]<br>f = [[1|'+sn(t,2)+']]<br>f = <b>'+sn(f,1)+' Hz</b>'}; }
+  function lockBody(){ eachEl(qBody.querySelectorAll('button'), function(b){ b.disabled=true; }); qChk.hidden=true; }
+  function qCheck(){
+    var r=Q.r;
+    if(Q.stage==='predict'){
+      if(Q.cpick==null) return;
+      var said=Q.cpick===0; lockBody();
+      runThen({}, function(x){
+        var ok=said===x.danger; if(ok){ Q.score++; qScore(true); }
+        Q.log.push({t:'Round 1: the prediction', v:ok?'right':'not right'});
+        Q.note=(ok?'<b>✓ Right.</b> ':'<b>✗ Not this time.</b> ')+(x.danger ? 'It wobbles dangerously: the amplitude grows to '+mmT(x.amplitude)+'.' : 'It stays safe: only '+mmT(x.amplitude)+'.')+' Now explain why.';
+        Q.stage='match'; Q.msg=''; qRender(); focusGap();
+      });
+      return;
+    }
+    if(Q.stage==='pick'){
+      if(Q.cpick==null) return;
+      var c=Q.cards[Q.cpick], k0=Q.cpick; Q.tries++; lockBody();
+      runThen(c.s, function(x){
+        if(!x.danger){ Q.safe=k0; var pts=Q.tries===1?2:(Q.tries===2?1:0); Q.score+=pts; qScore(true);
+          Q.log.push({t:'Round '+(Q.i+1)+': '+(r.sweep?'the fix':'the design'), v:Q.tries===1?'first go':(Q.tries+' goes')}); }
+        else { Q.gone[k0]=1; Q.cpick=null; }
+        qRender();
+        var h=(!x.danger ? '<b>✓ Safe: '+mmT(x.amplitude)+'.</b> ' : '<b>✗ Still dangerous: '+mmT(x.amplitude)+'.</b> ')+fixWhy(c, x)+(x.danger?' Pick again.':'');
+        if(!x.danger){
+          var others=Q.cards.filter(function(cc,j){ return cc.ok && j!==k0; }).map(function(cc){ return cc.t.charAt(0).toLowerCase()+cc.t.slice(1)+(cc.cost?' ('+cc.cost+')':''); });
+          if(others.length) h+='<span class="model">'+(r.sweep ? 'These work too: ' : 'These are safe too, each with its own cost: ')+others.join('; ')+'.'+(r.sweep ? '' : ' There is no perfect answer: the engineers weigh the cost against the risk.')+'</span>';
+        }
+        verdictInto(!x.danger, h);
+        if(!x.danger) try{ qNx.focus({preventScroll:true}); }catch(e){}
+      });
+      return;
+    }
+    if(Q.stage==='sweep'){
+      lockBody();
+      window.BR.set(rset()); window.BR.fill(); window.BR.set(rset({damp:'heavy', keep:true})); window.BR.sweep(7);
+      var w=verdictInto(null, 'Watch the graph…');
+      waitFor(function(){ return window.BR.live().mode!=='sweep'; }, 9, function(){ w.remove(); Q.stage='match'; Q.note=''; Q.msg=''; qRender(); focusGap(); });
+    }
+  }
+  function focusGap(){ var nb=qBody.querySelector('.slot:not(.ok)'); if(nb && !dragging) try{ nb.focus({preventScroll:true}); }catch(e){} }
+  // a chip dropped on a gap: true if it stays
+  function tryDrop(c, k){
+    if(Q.stage!=='match') return false;
+    var s=slotOf(k), C=CH[c], el=qBody.querySelector('.slot[data-slot="'+k+'"]'), ok=false, whyT='';
+    if(!s || !C || s.fill.length>=s.need) return false;
+    if(C.no) whyT=C.no;
+    else if(C.slot===k) ok=true;
+    else if(/^s\d$/.test(k) && /^s\d$/.test(C.slot)) whyT='True, but it comes '+(C.slot<k ? 'earlier' : 'later')+' in the explanation.';
+    else if(C.why) whyT=(C.slot==='useful' ? 'This one is useful. ' : 'This one is destructive. ')+C.why;
+    else whyT='True, but it goes in the other gap.';
+    if(ok){
+      s.fill.push(c); Q.pool.splice(Q.pool.indexOf(c),1);
+      Q.placed++; Q.of++; if(!Q.miss[k+'|'+c] && !Q.miss[k]){ Q.right++; Q.got++; Q.score++; qScore(true); }
+      delete Q.miss[k]; Q.pick=null;
+      if(!slotsLeft()) finishMatch(); else { Q.msg='✓ Right.'+(C.why ? ' '+C.why : ''); Q.bad=false; qRender(); focusGap(); }
+      var s2=qBody.querySelector('.slot[data-slot="'+k+'"]'); if(s2) s2.classList.add('pop');
+      return true;
+    }
+    Q.miss[k]=(Q.miss[k]||0)+1; Q.pick=null; eachEl(qAll('.chip'), function(x){ x.setAttribute('aria-pressed','false'); });
+    if(el){ el.classList.remove('no','shake'); void el.offsetWidth; el.classList.add('no','shake'); setTimeout(function(){ el.classList.remove('no','shake'); },600); }
+    if(Q.miss[k]>=2) eachEl(qAll('.chip'), function(b){ b.classList.toggle('hint', CH[b.dataset.chip].slot===k); });
+    msg('✗ '+whyT+(Q.miss[k]>=2 ? ' The chips that fit are lit up.' : ''), true);
+    return false;
+  }
+  function finishMatch(){
+    var r=Q.r;
+    Q.log.push({t:'Round '+(Q.i+1)+': '+r.name, v:Q.got+' of '+Q.of+' first go'});
+    Q.stage='done'; Q.bad=false; Q.msg='<b>✓ All done.</b> <span class="model">'+Q.m.model+'</span>';
+    qRender(); if(!dragging) try{ qNx.focus({preventScroll:true}); }catch(e){}
+  }
   function qNext(){
     clearInterval(Q.tm);
     if(Q.stage==='summary'){ qStart(); return; }
-    if(Q.si<Q.stages.length-1){ Q.si++; qStage(Q.stages[Q.si]); return; }
-    Q.log.push({t:Q.r.name, got:Q.got, of:Q.of}); Q.i++;
-    if(Q.i>=Q.list.length){ window.BR.set(rset()); qStage('summary'); } else qDeal();
+    if(Q.stage==='pick' && Q.safe!=null){   // the fix or the design is found: on to the sweep or the reasons
+      Q.stage=Q.r.sweep ? 'sweep' : 'match'; Q.msg=''; Q.note=Q.r.sweep ? '' : '<b>✓ '+Q.cards[Q.safe].t+'</b>: safe.';
+      if(Q.r.sweep){ window.BR.set(rset()); window.BR.fill(); }
+      qRender(); if(Q.stage==='match') focusGap(); return;
+    }
+    Q.i++;
+    if(Q.i>=ROUNDS.length){ Q.stage='summary'; qRender(); try{ qNx.focus({preventScroll:true}); }catch(e){} }
+    else qDeal();
   }
-  qBody.addEventListener('click', function(e){
-    var b=e.target.closest('button'); if(!b || b.disabled || !Q.on) return;
-    var grp=b.parentNode;
-    if(grp.id==='br-q-opts'){ Q.pick=+b.dataset.k; eachIn(grp, 'button', function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qChk.disabled=false;
-      if(Q.stage==='fix'){ var c=Q.cards[Q.pick]; window.BR.set(rset(c.s)); window.BR.graph('af'); } }   // the picture shows the chosen fix before Check
-    else if(grp.id==='br-q-chips'){ var x=Q.chips[+b.dataset.k]; x.on=!x.on; b.setAttribute('aria-pressed', String(x.on)); qChk.disabled=!Q.chips.some(function(y){ return y.on; }); }
-  });
-  qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='br-q-in'){ e.preventDefault(); if(!qChk.hidden && !qChk.disabled) qCheck(); } });
   qChk.addEventListener('click', qCheck);
   qNx.addEventListener('click', qNext);
+  // select then place (keyboard and tap), and drag (mouse and touch), as isotope-choice.html (9aj)
+  var dragging=false, noClick=false;
+  function qClick(e){
+    if(noClick || !Q.on) return;
+    var b=e.target.closest('button'); if(!b || b.disabled) return;
+    if(b.parentNode.id==='br-q-opts'){ Q.cpick=+b.dataset.k; eachEl(b.parentNode.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); }); qChk.disabled=false; return; }
+    if(b.classList.contains('fix')){ Q.cpick=+b.dataset.k; eachEl(b.parentNode.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      window.BR.set(rset(Q.cards[Q.cpick].s)); window.BR.graph('af'); qChk.disabled=false; return; }   // the picture shows the choice before Check
+    if(b.classList.contains('chip')){ var c2=b.dataset.chip; Q.pick=Q.pick===c2?null:c2;
+      eachEl(qAll('.chip'), function(x){ x.setAttribute('aria-pressed', String(x===b && Q.pick!==null)); });
+      if(Q.pick) msg('Now select the gap it goes in.'); return; }
+    if(b.classList.contains('slot')){ if(b.classList.contains('ok')) return;
+      if(!Q.pick){ msg('Select a chip first, then this gap.'); return; }
+      tryDrop(Q.pick, b.dataset.slot); }
+  }
+  qBody.addEventListener('click', qClick); poolEl.addEventListener('click', qClick);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && Q.on && Q.pick){ Q.pick=null; eachEl(qAll('.chip'), function(x){ x.setAttribute('aria-pressed','false'); }); } });
+  function reduced(){ return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function dragFrom(root, sel, drop){
+    root.addEventListener('pointerdown', function(e){
+      var el=e.target.closest(sel); if(!el || el.disabled || e.button>0 || !Q.on || Q.stage!=='match') return;
+      var sx=e.clientX, sy=e.clientY, r=el.getBoundingClientRect(), gh=null, over=null, pid=e.pointerId;
+      function at(ev){ return document.elementFromPoint(ev.clientX, ev.clientY); }
+      function mv(ev){ if(ev.pointerId!==pid) return; var dx=ev.clientX-sx, dy=ev.clientY-sy;
+        if(!gh){ if(Math.abs(dx)+Math.abs(dy)<6) return;
+          gh=el.cloneNode(true); gh.classList.add('ghost'); gh.removeAttribute('aria-pressed'); gh.style.width=r.width+'px'; document.body.appendChild(gh); el.classList.add('lift'); dragging=true; }
+        ev.preventDefault(); gh.style.transform='translate('+(r.left+dx)+'px,'+(r.top+dy)+'px)';
+        var o=drop.over(at(ev)); if(o!==over){ if(over) over.classList.remove('over'); over=o; if(over) over.classList.add('over'); } }
+      function up(ev){ if(ev.pointerId!==pid) return;
+        document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+        if(!gh) return;
+        if(over) over.classList.remove('over');
+        el.classList.remove('lift'); noClick=true; setTimeout(function(){ noClick=false; },0);
+        var kept=ev.type==='pointerup' && drop.at(el, at(ev));
+        dragging=false;
+        if(kept || reduced()){ gh.remove(); if(kept) focusGap(); return; }
+        gh.style.transition='transform .25s ease-out'; gh.style.transform='translate('+r.left+'px,'+r.top+'px)';   // it bounces back
+        setTimeout(function(){ gh.remove(); },260); }
+      document.addEventListener('pointermove', mv, {passive:false}); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    });
+  }
+  dragFrom(poolEl, '.chip', {over:function(x){ return x && x.closest('.slot:not(.ok)'); },
+    at:function(el,x){ var s=x && x.closest('.slot'); return !!s && tryDrop(el.dataset.chip, s.dataset.slot); }});
   // Explore | Questions. The note and the working give the answers, and the choices would change the round, so they are hidden in the Questions.
   var Q_HIDE=['br-grid','br-note','br-working','br-sliders','br-play','br-sweep','br-push','br-reset'];
   function setMode(m){
@@ -1347,7 +1393,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     // the readings go under the picture in the Questions (the side holds the question), back beside it in Explore
     var stats=$('#br-stats'); if(Q.on) $('.under').appendChild(stats); else $('#br-note').parentNode.insertBefore(stats, $('#br-working'));
     if(Q.on) qStart();
-    else { Q.stage=''; window.BR.set({struct:'bridge', drive:'walk', deck:'standard', people:80, damp:'none', f:1.2}); window.BR.graph('af'); }
+    else { Q.stage=''; poolEl.hidden=true; window.BR.set({struct:'bridge', drive:'walk', deck:'standard', people:80, damp:'none', f:1.2}); window.BR.graph('af'); }
   }
   var modeSeg=segGroup($('#br-mode'), setMode);
   var PRED=/[?&]show=predict\b/.test(location.search);

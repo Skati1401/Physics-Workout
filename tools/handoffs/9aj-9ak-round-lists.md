@@ -27,7 +27,7 @@ Cut: the driving-frequency calculation (no spec point), the stiffness calculatio
 
 ## Agreed (Alex, 17 Dec 2026)
 
-9aj built 17 Dec 2026 (see `tools/PAGE-NOTES.md`).
+9aj and 9ak built 17 Dec 2026 (see `tools/PAGE-NOTES.md`).
 
 1. 9aj as above (dating not kept).
 2. 9ak as above (stiffness calculation not kept).
