@@ -110,7 +110,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 18c **[Opus high]** Site review IGCSE/KS3 step 3 (done, Duet, 16 Dec 2026)
 - [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
 - [x] 18e **[Opus high]** Site review IGCSE/KS3 step 5 (done, Duet, 16 Dec 2026)
-- [ ] 18i **[Opus high]** Site review IB/IAL step 3
+- [>] 18i **[Opus high]** Site review IB/IAL step 3 (running, Duet, 17 Dec 2026)
 - [ ] 18j **[Opus high]** Site review IB/IAL step 4
 - [ ] 18k **[Opus high]** Site review IB/IAL step 5
 - [ ] 12e **[Opus high, then Fable high]** Radioactivity whodunnit (Fable pictures first)
