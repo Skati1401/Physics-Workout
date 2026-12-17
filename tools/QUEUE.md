@@ -46,11 +46,11 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 6p **[Opus high]** Work, Energy and Power Workout (IAL)
 - [ ] 6q **[Opus high]** Fluids Workout (IAL)
 - [ ] 6r **[Opus high]** Materials Workout (IAL)
-- [ ] 9af **[Sonnet medium]** Frame the IB games
+- [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
-- [ ] 9ad **[Opus high]** IB IA practice
-- [ ] 9aj **[Opus high]** Which Isotope? rebuild *after 20q* (round list agreed 17 Dec 2026)
-- [ ] 9ak **[Opus medium]** Bridge game rebuild *after 20q* (round list agreed 17 Dec 2026)
+- [ ] 9ad **[Opus high]** IB IA practice *waiting: Alex replaces the DRAFT blocks in the pendulum `data.js` first*
+- [ ] 9aj **[Opus high]** Which Isotope? rebuild (round list agreed 17 Dec 2026)
+- [ ] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026)
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [ ] 5h **[Opus high]** IAL CP1 (nice to have)
 - [ ] 5j **[Opus high]** IAL CP3 (nice to have)
@@ -189,7 +189,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [ ] 20s **[Opus high]** Follow-on: classroom games skill, and the MCQ Practice app decision *after 21l*
 - [ ] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
 - [ ] 20v **[Opus high]** Follow-on: the deck skills against the merged House style, line by line
-- [ ] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves *after 20n to 20q*
+- [ ] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves (20n to 20q done)
 
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)
 
@@ -206,4 +206,4 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 
 Also yours: 19c (MCQ app paste, setup and deploy steps), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 12d (live progress screen) when you want it queued; 21a to 21g, 21i and 21k (Battleships setup, tests, question cull, first lesson, Territory steal rule); 12a (retire the Reactor Meltdown Forms once 12c has been played through); 12g (queue it when Y10 have done Unit 2).
 
-Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 9aj and 9ak round lists, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
+Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
