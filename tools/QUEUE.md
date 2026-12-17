@@ -176,7 +176,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack (done, 17 Dec 2026)
 - [x] 20o **[Opus high]** Follow-on: one marking skill (done, 17 Dec 2026)
   - For Alex: delete exam-script-transcription from the personal account's skills (its zips are already in `Skills\Retired\`).
-- [ ] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting
+- [>] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting (running, PC, 17 Dec 2026)
 - [ ] 20q **[Fable high]** Follow-on: the three site skills, repo attached
 - [ ] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026)
 - [ ] 20s **[Opus high]** Follow-on: classroom games skill, and the MCQ Practice app decision *after 21l*
