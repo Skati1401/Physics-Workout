@@ -171,7 +171,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20j **[Opus high]** Group J: Media (Jellyfin) (done, 17 Dec 2026)
   - For Alex: save the four round 2 update cards in the 20j chat (torrent-intake, movie-intake, series-intake, jellyfin-match-check); they include the Low fixes, so skip the three earlier cards.
 - [?] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (PC on; see `TODO.md` 20m) (parts 1 to 3 done, PC, 17 Dec 2026)
-  - For Alex: the two leftovers. (1) E:\Temp: copy `claude_sheets\fix_episodes_2026-12-13.py` and `season_folders_2026-12-13.py` into `D:\Claude\Media\_scripts` (that folder was not connected) and delete them from E:\Temp (recommended); "Space - Sun - BBC.avi" (813 MB) there: file it in Series Documentaries, or delete it? (2) `D:\Torrents\_roundup_check.jpg` (a 12 Dec frame grab): delete (recommended) or keep?
+  - For Alex: (1) the two 13 Dec scripts are now in `D:\Claude\Media\_scripts` (md5 match, README updated) and gone from E:\Temp (Alex, 17 Dec 2026). Still to decide: (a) "E:\Temp\Space - Sun - BBC.avi" (59 min, 640x352, 2007; not an episode of Space (2001), whose 6 episodes are all there): delete, or keep it as a documentary? (b) `D:\Torrents\_roundup_check.jpg` (a 12 Dec frame grab): delete (recommended) or keep?
 - [x] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
 - [x] 20k **[Fable high]** Group K: Cross-group review and held fixes (done, 17 Dec 2026; the rewrites are 20n to 20q)
 - [ ] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack
