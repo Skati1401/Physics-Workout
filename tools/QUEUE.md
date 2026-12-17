@@ -186,7 +186,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting (done, 17 Dec 2026)
 - [x] 20q **[Fable high]** Follow-on: the three site skills, repo attached (done, PC, 17 Dec 2026)
 - [?] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026) (offered, PC, 17 Dec 2026)
-  For Alex: 1. Save the jellyfin-match-check `.skill` file and the series-intake card offered on 17 Dec 2026 (recommended). 2. Then say "20r saved" in a PC session: it checks the live skills against what was offered, saves the two zips and ticks 20r.
+  For Alex: 1. Save `jellyfin-match-check.skill` again (sent twice on 17 Dec 2026; at the check after "20r saved" the live skill was still the old one, with no `references/` folder). series-intake is saved, checked and zipped. 2. Then say "20r saved" in a PC session: it checks jellyfin-match-check against what was offered, saves its zip and ticks 20r.
 - [ ] 20s **[Opus high]** Follow-on: classroom games skill, and the MCQ Practice app decision *after 21l*
 - [ ] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
 - [ ] 20v **[Opus high]** Follow-on: the deck skills against the merged House style, line by line
