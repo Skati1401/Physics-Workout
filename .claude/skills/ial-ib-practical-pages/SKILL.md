@@ -30,7 +30,7 @@ IAL and IB practical pages follow `gamma-absorption-practical.html` and its anim
 **Measure mode in the animation** (`?show=measure`; `MEAS` in `gamma-radiation.html`):
 - One part of the animation only, with Experiment on and its button hidden; no graph (the SVG `viewBox` is trimmed to the apparatus), no results table, no stat boxes and no working. The note box says what to do next and what to write down; the student reads the instrument (the counter and its timer).
 - The readings are **fixed** (`MEAS_BG`, `MEAS_C`), not random, and the practical's `content.js` checks against the same numbers (`GA_BG`, `GA_C`); a comment in each file names the other. Repeating a reading gives the same value.
-- Choose the readings so every plotted value lies well away from half a snap step of the plot's grid (e.g. ln I = 4.489 sits almost exactly between 4.48 and 4.50 with a 0.02 snap, so a cross placed on the point can be marked wrong; 4.477 is safe). Then work out the best-fit line through them and use two points on it in the gradient Calculate.
+- Choose the readings by the half-snap-step rule in `teaching-animations`, "Core practicals" (every plotted value well away from half a snap step of the plot's grid). Then work out the best-fit line through them and use two points on it in the gradient Calculate.
 - Fixed steps (4 mm of lead at a time, up to 24 mm) keep the table to about 7 rows.
 - Show the apparatus doing what the method says: for a background count the source is taken out of its holder (dashed, "empty") and shut in its lead box beside the counter, and goes back afterwards.
 
