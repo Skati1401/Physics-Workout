@@ -192,7 +192,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [?] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
   - For Alex: save the apply-school-handovers and skill-updates cards (personal account; then say "saved" in the Skills Audit project) and the two update cards the school chat offers from `to school\2026-12-17 school skills updated by the audit.md`.
 - [x] 20v **[Opus high]** Follow-on: the deck skills against the merged House style, line by line (done, PC, 17 Dec 2026)
-- [ ] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves (20n to 20q done)
+- [x] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves (20n to 20q done) (done, PC, 17 Dec 2026)
 
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)
 
