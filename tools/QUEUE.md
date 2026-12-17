@@ -188,7 +188,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026) (done, PC, 17 Dec 2026)
 - [ ] 20s **[Opus medium]** Follow-on: MCQ Practice app notes file (no skill)
 - [ ] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
-- [ ] 20v **[Opus high]** Follow-on: the deck skills against the merged House style, line by line
+- [ ] 20v **[Opus high]** Follow-on: the deck skills against the merged House style, line by line (run 17 Dec 2026: five cards offered, waiting for Alex to save them)
 - [ ] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves (20n to 20q done)
 
 ## Alex lane (one deck at a time, IG then IAL then IB within a topic)
