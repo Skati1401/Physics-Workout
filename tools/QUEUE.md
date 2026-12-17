@@ -174,8 +174,8 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
 - [x] 20k **[Fable high]** Group K: Cross-group review and held fixes (done, 17 Dec 2026; the rewrites are 20n to 20q)
 - [x] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack (done, 17 Dec 2026)
-- [?] 20o **[Opus high]** Follow-on: one marking skill (offered, Skills Audit project with the PC, 17 Dec 2026)
-  - For Alex: in the 20o chat, (1) save `physics-exam-marking.skill` and the revision-test-and-menu-pack card and say "saved"; (2) delete exam-script-transcription from the personal account's skills.
+- [x] 20o **[Opus high]** Follow-on: one marking skill (done, 17 Dec 2026)
+  - For Alex: delete exam-script-transcription from the personal account's skills (its zips are already in `Skills\Retired\`).
 - [ ] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting
 - [ ] 20q **[Fable high]** Follow-on: the three site skills, repo attached
 - [ ] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026)
