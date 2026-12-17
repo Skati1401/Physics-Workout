@@ -111,7 +111,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
 - [x] 18e **[Opus high]** Site review IGCSE/KS3 step 5 (done, Duet, 16 Dec 2026)
 - [?] 18f **[Opus high]** Site review IGCSE/KS3 step 6 (decisions list done, Duet, 17 Dec 2026; the Sheet still to do)
-  - For Alex: answer the 34 numbered decisions in `18f step 6 - decisions list.md` (Site review folder): reply with the numbers you want done differently; the rest go ahead as recommended (R-site acts on them). Real choices: 1 compass Order in 6a, 2 split magnetism, waves and radioactivity, 3 split KS3 space, 4 alien-life as a project, 5 Year 9 thermometer wording, 6 free electrons, 7 motion.html negative section D.
+  - Alex answered the 34 decisions (18 Dec 2026; recorded on the 18f line in `TODO.md`): all as recommended except 6 (keep free electrons), 32 (later, as 10h), 33 (no equation practice) and 34 (only markable kinds: questions, ordering, cloze). Still to do: the Sheet.
 - [x] 18i **[Opus high]** Site review IB/IAL step 3 (done, Duet, 17 Dec 2026)
 - [ ] 18j **[Opus high]** Site review IB/IAL step 4
 - [ ] 18k **[Opus high]** Site review IB/IAL step 5
