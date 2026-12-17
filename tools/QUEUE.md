@@ -184,8 +184,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 - [x] 20o **[Opus high]** Follow-on: one marking skill (done, 17 Dec 2026)
   - For Alex: delete exam-script-transcription from the personal account's skills (its zips are already in `Skills\Retired\`).
 - [x] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting (done, 17 Dec 2026)
-- [?] 20q **[Fable high]** Follow-on: the three site skills, repo attached (four cards saved; round 2 offered, PC, 17 Dec 2026)
-  - For Alex: round 2 is saved by you (17 Dec 2026) but the 20q chat has not yet been able to read the saved workout-page-shell and interactive-revision-lab to check and zip them: send one more message in the 20q chat. Your answer (a), no × in algebra on every course on decks too, is item (6) of 11l.
+- [x] 20q **[Fable high]** Follow-on: the three site skills, repo attached (done, PC, 17 Dec 2026)
 - [ ] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026)
 - [ ] 20s **[Opus high]** Follow-on: classroom games skill, and the MCQ Practice app decision *after 21l*
 - [ ] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills*
