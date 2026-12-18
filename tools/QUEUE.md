@@ -45,7 +45,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 6o **[Opus high]** Momentum and Moments Workout (IAL) (done, School, 18 Dec 2026)
 - [x] 6p **[Opus high]** Work, Energy and Power Workout (IAL) (done, School, 18 Dec 2026)
 - [x] 6q **[Opus high]** Fluids Workout (IAL) (done, School, 19 Dec 2026)
-- [ ] 6r **[Opus high]** Materials Workout (IAL)
+- [>] 6r **[Opus high]** Materials Workout (IAL) (running, School, 19 Dec 2026)
 - [ ] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab *after 9al*
 - [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
