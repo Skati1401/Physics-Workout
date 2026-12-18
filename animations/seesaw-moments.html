@@ -593,11 +593,12 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     function WHY(t){ return '<span class="why">'+t+'</span>'; }
     // the plank is 5.2 m long: with the pivot s to the right of its centre, the right-hand person has 2.5 − s to sit on
     function fitRight(){ var mx=2.5-(kp()?+sIn.value:0); d2.max=mx; if(+d2.value>mx) d2.value=mx; }
-    function setLevel(v){ level=v; Array.prototype.forEach.call(levelEl.children,function(x){ x.setAttribute('aria-pressed',String(x.dataset.v===v)); }); cancelAnimationFrame(raf); show(); }
+    function setLevel(v){ level=v; Array.prototype.forEach.call(levelEl.children,function(x){ x.setAttribute('aria-pressed',String(x.dataset.v===v)); }); cancelAnimationFrame(raf); if(mode==='predict') deal(); else show(); }
     levelEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b && b.dataset.v!==level) setLevel(b.dataset.v); });
     // the weights and distances in the picture: the sliders in Explore, the dealt question in Predict (d2 is null until a seat is picked).
-    // Wp and s: the plank's weight and how far its centre of gravity is to the left of the pivot (both 0 at IGCSE and in Predict)
-    function V(){ if(mode==='predict' && q) return {W1:q.W1, d1:q.d1, W2:q.W2, d2:q.kind==='seat' ? (q.pick ? SPOTS[LET.indexOf(q.pick)] : null) : q.d2, Wp:0, s:0};
+    // Wp and s: the plank's weight and how far its centre of gravity is to the left of the pivot (both 0 at IGCSE; in Questions
+    // at IAL and IB the dealt question sets them, as the IAL papers' planks and beams have their own weight: TODO 6o, 18 Dec 2026)
+    function V(){ if(mode==='predict' && q) return {W1:q.W1, d1:q.d1, W2:q.W2, d2:q.kind==='seat' ? (q.pick ? SPOTS[LET.indexOf(q.pick)] : null) : q.d2, Wp:q.Wp||0, s:q.s||0};
       return {W1:+w1.value, d1:+d1.value, W2:+w2.value, d2:+d2.value, Wp:kp()?+wp.value:0, s:kp()?+sIn.value:0}; }
     function tilt(v){ var diff=v.W2*v.d2-v.W1*v.d1-v.Wp*v.s; return diff===0 ? 0 : Math.max(-11,Math.min(11, diff/40 + (diff>0?3:-3))); }   // degrees; positive: the right side goes down
 
@@ -647,7 +648,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       // while a question is asked the pivot is locked, so the seesaw stays level until Go
       if(ask) g+='<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="none" stroke="var(--bad)" stroke-width="2.5"/>'+ln(cx-5.5,cy-5.5,cx+5.5,cy+5.5,'var(--bad)',2.5)+txt(cx,cy-15,'locked',{a:'middle',fs:12,c:'var(--bad)',w:600,halo:1});
       // seats to choose from (Predict, "where must they sit?"): a lettered ring on the grass under each seat, with a dotted line up to the beam
-      if(pr && q.kind==='seat') SPOTS.forEach(function(d,i){ var id=LET[i], s=pt(d,-4.5), x=cx+d*P, y=gy+24, sel=q.pick===id, st=done?(id===q.ans?'good':(sel?'bad':'')):'';
+      if(pr && q.kind==='seat') SPOTS.forEach(function(d,i){ if(d>2.5-(q.s||0)) return; var id=LET[i], s=pt(d,-4.5), x=cx+d*P, y=gy+24, sel=q.pick===id, st=done?(id===q.ans?'good':(sel?'bad':'')):'';
         if(!sel) g+=ln(x,y-14,s[0],s[1]+1,'var(--ink-faint)',1.2,' stroke-dasharray="2 3"');
         g+=pickG(id,x,y,id+': '+d+' m from the pivot',function(col){ return txt(x,y+4.5,id,{a:'middle',fs:13,c:col,w:700}); },st,sel,ask); });
       function who(d, W, side, col, girl){
@@ -683,7 +684,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       g+=rect(E.cx-2.6*e,by,5.2*e,7,'var(--ink)',' rx="1.5"');
       // IAL and IB: the plank's weight at its centre of gravity, and the force from the pivot (it has no moment about the pivot)
       // (the pivot's force is only named: it equals the total weight only when the seesaw is balanced, and the note gives it then)
-      if(kp()){ var pl3=L.tall?66:84, up=level==='ib'?'F<tspan dy="3" font-size="9">N</tspan>':'R';
+      if(kp() || v.Wp>0){ var pl3=L.tall?66:84, up=level==='ib'?'F<tspan dy="3" font-size="9">N</tspan>':'R';
         if(v.Wp>0 && v.s>0) g+=arrow(E.cx,by+8,E.cx,by+8+pl3,'var(--wood-s)',3)+(L.tall ? txt(E.cx,by+23+pl3,'plank '+v.Wp+' N, '+v.s+' m from the pivot',{a:'middle',fs:11.5,c:'var(--ink)',w:600,halo:1})
           : txt(E.cx,by+22+pl3,'plank '+v.Wp+' N',{a:'middle',fs:12,c:'var(--ink)',w:600,halo:1})+txt(E.cx,by+35+pl3,v.s+' m from the pivot',{a:'middle',fs:11,c:'var(--ink-soft)',halo:1}));
         else if(v.Wp>0) g+=txt(E.cx,by+22+pl3,'plank '+v.Wp+' N: acts through the pivot',{a:'middle',fs:11,c:'var(--ink-soft)',halo:1});
@@ -691,7 +692,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       function force(d, W, side, col, row){
         var x=x0+side*d*e, len=16+W/16, yd=by-(row?38:15), r='';
         // at IAL and IB a label that would sit on the plank's arrow or the pivot's force goes beside its own arrow, on the outside
-        var near=kp() && (Math.abs(x-x0)<34 || (v.Wp>0 && v.s>0 && Math.abs(x-E.cx)<26));
+        var near=(kp() || v.Wp>0) && (Math.abs(x-x0)<34 || (v.Wp>0 && v.s>0 && Math.abs(x-E.cx)<26));
         r+=arrow(x,by+8,x,by+8+len,col,3)+(near ? txt(x+side*8,by+8+len/2+4,W+' N',{a:side<0?'end':'start',fs:12,c:col,w:600,halo:1}) : txt(x,by+22+len,W+' N',{a:'middle',fs:12,c:col,w:600}));
         r+=ln(x0,yd,x,yd,'var(--ink-soft)',1.3)+ln(x0,yd-4,x0,yd+4,'var(--ink-soft)',1.3)+ln(x,yd-4,x,yd+4,'var(--ink-soft)',1.3)+ln(x,yd+4,x,by-1,'var(--ink-faint)',1,' stroke-dasharray="2 3"');
         r+=txt((x0+x)/2,yd-6,d+' m',{a:'middle',fs:12,c:'var(--ink)'});
@@ -735,7 +736,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       return h.replace(/ × /g,'\u00a0×\u00a0');
     }
     function workingOf(v){
-      if(kp()) return workingKS5(v);
+      if(kp() || v.Wp>0) return workingKS5(v);
       var acw=v.W1*v.d1, cw=v.W2*v.d2, diff=cw-acw;
       return 'anticlockwise moment = '+v.W1+' × '+v.d1+' = '+num(acw,1)+' N m<br>clockwise moment = '+v.W2+' × '+v.d2+' = '+num(cw,1)+' N m<br><b>'+(diff===0?'Balanced':(diff>0?'Clockwise is bigger: the right side goes down':'Anticlockwise is bigger: the left side goes down'))+'</b>';
     }
@@ -756,21 +757,28 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     function rnd(list){ return list[Math.floor(Math.random()*list.length)]; }
     var WS=[100,150,200,250,300,350,400,450,500,550,600,650,700,750,800];
     function deal(){
-      var k, W1, W2, a, b, kind=nDealt%2?'seat':'side', bal=Math.random()<0.3, tricky=Math.random()<0.65; nDealt++;
-      for(k=0;k<4000;k++){ W1=rnd(WS); W2=rnd(WS); a=rnd(SPOTS); b=rnd(SPOTS);
-        if(kind==='seat'){ if(W1!==W2 && SPOTS.indexOf(W1*a/W2)>=0) break; continue; }
+      // IAL and IB: the plank has its own weight Wp at its centre of gravity, s to the left of the pivot (the IAL papers' planks and
+      // beams: WPH11 Jan 2021 Q11(b), Oct 2025 A Q11(b), 8PH0/01 Jun 2023 Q13(b), Nov 2021 Q9), so the right-hand seats stop at 2.5 − s.
+      // A tricky "which side" question is one where the heavier person loses, or where leaving out the plank's weight gives the wrong side.
+      var k, W1, W2, a, b, Wp=0, s=0, R=SPOTS, kind=nDealt%2?'seat':'side', bal=Math.random()<0.3, tricky=Math.random()<0.65; nDealt++;
+      for(k=0;k<4000;k++){ W1=rnd(WS); W2=rnd(WS); a=rnd(SPOTS);
+        if(ks5()){ Wp=rnd([100,150,200,250,300]); s=rnd([0.25,0.5,0.75]); R=SPOTS.filter(function(d){ return d<=2.5-s; }); }
+        b=rnd(R); var acw=W1*a+Wp*s;
+        if(kind==='seat'){ if(W1!==W2 && R.indexOf(acw/W2)>=0) break; continue; }
         if(W1===W2 || a===b) continue;
-        var diff=W2*b-W1*a;
-        if(bal ? diff===0 : (diff!==0 && (!tricky || (W2>W1)!==(diff>0)))) break; }
-      q={kind:kind, W1:W1, d1:a, W2:W2, d2:b, pick:null, phase:'ask', ok:false};
-      q.ans = kind==='seat' ? LET[SPOTS.indexOf(W1*a/W2)] : (W2*b===W1*a ? 'E' : (W2*b>W1*a ? 'R' : 'L'));
+        var diff=W2*b-acw, nop=W2*b-W1*a;
+        if(bal ? diff===0 : (diff!==0 && (!tricky || (W2>W1)!==(diff>0) || (Wp>0 && (nop>0)!==(diff>0))))) break; }
+      q={kind:kind, W1:W1, d1:a, W2:W2, d2:b, Wp:Wp, s:s, pick:null, phase:'ask', ok:false};
+      var A=W1*a+Wp*s;
+      q.ans = kind==='seat' ? LET[SPOTS.indexOf(A/W2)] : (W2*b===A ? 'E' : (W2*b>A ? 'R' : 'L'));
       ang=0; target=0; cancelAnimationFrame(raf); show();
     }
+    function plankText(){ return q && q.Wp>0 ? ' The plank has a weight of '+q.Wp+' N, acting at its centre of gravity, '+q.s+' m to the left of the pivot.' : ''; }
     function askText(){ return q.kind==='side' ? 'Predict: the seesaw is locked level. Which side goes down when it is let go? Click an arrow, or = if it stays balanced.'
       : 'Predict: the seesaw is locked level. Where must the '+q.W2+' N boy sit so that it stays balanced when it is let go? Click a letter.'; }
     function sideWord(id){ return id==='E' ? 'it stays balanced' : (id==='L' ? 'the left side goes down' : 'the right side goes down'); }
     function answerText(){
-      var acw=q.W1*q.d1;
+      var acw=q.W1*q.d1+(q.Wp||0)*(q.s||0);
       if(q.kind==='side') return sideWord(q.ans)+'.';
       var dn=acw/q.W2; return 'it balances at '+q.ans+', '+dn+' m from the pivot.';
     }
@@ -783,17 +791,19 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       $('#ss-score').textContent='Score: '+score[0]+' of '+score[1];
       if(q.phase!=='done'){
         n.className='note';
-        n.innerHTML = q.kind==='side' ? '<b>Predict.</b> The seesaw is locked level. Which side goes down when it is let go? Click an arrow on the picture, or = if it stays balanced'+(q.pick?' (you chose: '+sideWord(q.pick)+')':'')+', then press <b>Go</b>.'
-          : '<b>Predict.</b> The seesaw is locked level. Where must the '+q.W2+' N boy sit so that it stays balanced when it is let go? Click a letter on the picture'+(q.pick?' (you chose <b>'+q.pick+'</b>)':'')+', then press <b>Go</b>.';
+        n.innerHTML = q.kind==='side' ? '<b>Predict.</b> The seesaw is locked level.'+plankText()+' Which side goes down when it is let go? Click an arrow on the picture, or = if it stays balanced'+(q.pick?' (you chose: '+sideWord(q.pick)+')':'')+', then press <b>Go</b>.'
+          : '<b>Predict.</b> The seesaw is locked level.'+plankText()+' Where must the '+q.W2+' N boy sit so that it stays balanced when it is let go? Click a letter on the picture'+(q.pick?' (you chose <b>'+q.pick+'</b>)':'')+', then press <b>Go</b>.';
         $('#ss-eq').innerHTML='Press Go to see the working.';
       } else {
-        acw=q.W1*q.d1; n.className='note '+(q.ok?'good':'bad');
+        acw=q.W1*q.d1+(q.Wp||0)*(q.s||0); n.className='note '+(q.ok?'good':'bad');
         if(q.kind==='side'){ var cw=q.W2*q.d2;
-          n.innerHTML=(q.ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+'Anticlockwise moment = '+num(acw,1)+' N m, clockwise moment = '+num(cw,1)+' N m: '+(cw===acw?'they are equal, so it stays balanced.':(cw>acw?'clockwise is bigger, so the right side goes down.':'anticlockwise is bigger, so the left side goes down.'))+(q.ok||q.ans==='E'?'':' The heavier person does not always win: the distance from the pivot matters too.');
+          n.innerHTML=(q.ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+(q.Wp>0?'Total anticlockwise moment (the left-hand person and the plank) = ':'Anticlockwise moment = ')+num(acw,1)+' N m, clockwise moment = '+num(cw,1)+' N m: '+(cw===acw?'they are equal, so it stays balanced.':(cw>acw?'clockwise is bigger, so the right side goes down.':'anticlockwise is bigger, so the left side goes down.'))+(q.ok||q.ans==='E'?'':(q.Wp>0?' The plank’s own weight has a moment about the pivot too: it acts at its centre of gravity, '+q.s+' m to the left.':' The heavier person does not always win: the distance from the pivot matters too.'));
           n.innerHTML=tw(n.innerHTML); $('#ss-eq').innerHTML=tw(workingOf(v));
         } else { var dn=acw/q.W2, dp=SPOTS[LET.indexOf(q.pick)];
-          n.innerHTML=(q.ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+'It balances at <b>'+q.ans+'</b>, '+dn+' m from the pivot: '+q.W2+' × '+dn+' = '+num(acw,1)+' N m, equal to the anticlockwise moment.'+(q.ok?'':' At '+q.pick+' ('+dp+' m) the clockwise moment is '+num(q.W2*dp,1)+' N m, so the '+(q.W2*dp>acw?'right':'left')+' side goes down.');
-          n.innerHTML=tw(n.innerHTML); $('#ss-eq').innerHTML=tw(FR('anticlockwise moment = clockwise moment<br>'+q.W1+' × '+q.d1+' = '+q.W2+'d<br>'+num(acw,1)+' = '+q.W2+'d<br>d = [['+num(acw,1)+'|'+q.W2+']]<br>d = <b>'+dn+' m</b>'));
+          n.innerHTML=(q.ok?'<b>✓ Right.</b> ':'<b>✗ Not quite.</b> ')+'It balances at <b>'+q.ans+'</b>, '+dn+' m from the pivot: '+q.W2+' × '+dn+' = '+num(acw,1)+' N m, equal to the '+(q.Wp>0?'sum of the anticlockwise moments (the left-hand person’s and the plank’s).':'anticlockwise moment.')+(q.ok?'':' At '+q.pick+' ('+dp+' m) the clockwise moment is '+num(q.W2*dp,1)+' N m, so the '+(q.W2*dp>acw?'right':'left')+' side goes down.');
+          n.innerHTML=tw(n.innerHTML); $('#ss-eq').innerHTML=tw(FR(q.Wp>0
+            ? 'sum of anticlockwise moments = sum of clockwise moments<br>'+q.W1+'\u00a0×\u00a0'+q.d1+' + '+q.Wp+'\u00a0×\u00a0'+q.s+' = '+q.W2+'d<br>'+num(acw,1)+' = '+q.W2+'d<br>d = [['+num(acw,1)+'|'+q.W2+']]<br>d = <b>'+dn+' m</b>'
+            : 'anticlockwise moment = clockwise moment<br>'+q.W1+' × '+q.d1+' = '+q.W2+'d<br>'+num(acw,1)+' = '+q.W2+'d<br>d = [['+num(acw,1)+'|'+q.W2+']]<br>d = <b>'+dn+' m</b>'));
         }
       }
       draw();
@@ -966,7 +976,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   // ---- end of teach kit ----
   // teacher page: the people are dragged on the picture; the weight and distance sliders go in the strip
-  teachPage({svg:document.getElementById('ss-svg'), mode:'ss-mode', strip:['ss-sliders'], q:(PW_LEVEL==='ial'||PW_LEVEL==='ib')?null:{href:'../momentum-and-moments.html#moments'}});
+  teachPage({svg:document.getElementById('ss-svg'), mode:'ss-mode', strip:['ss-sliders'], q:PW_LEVEL==='ial'?{href:'../momentum-and-moments-ial.html#moments'}:PW_LEVEL==='ib'?null:{href:'../momentum-and-moments.html#moments'}});
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
