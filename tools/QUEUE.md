@@ -45,7 +45,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 6o **[Opus high]** Momentum and Moments Workout (IAL) (done, School, 18 Dec 2026)
 - [x] 6p **[Opus high]** Work, Energy and Power Workout (IAL) (done, School, 18 Dec 2026)
 - [x] 6q **[Opus high]** Fluids Workout (IAL) (done, School, 19 Dec 2026)
-- [>] 6r **[Opus high]** Materials Workout (IAL) (running, School, 19 Dec 2026)
+- [?] 6r **[Opus high]** Materials Workout (IAL) (built, School, 19 Dec 2026: `materials-ial.html` is live as a Draft)
+  - For Alex: the workout has no animation tab, because the handoff’s frame, `animations/hookes-law.html`, is IGCSE core practical 1.22’s animation (the rule 6q followed). Choose one: (1) frame `hookes-law.html?embed&level=ial` anyway as the first tab (recommended: it is not an IAL practical, its IAL view already shows the stiffness from the gradient and the energy as the area, for springs, a wire past its limit of proportionality and a rubber band; a short Opus job); (2) a new Fable animation of a wire stretched to breaking with its stress–strain graph and the Young modulus, framed as the first tab (like 9al for fluids); (3) no animation tab. Say the number and it becomes a job.
 - [ ] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab *after 9al*
 - [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
