@@ -46,6 +46,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 6p **[Opus high]** Work, Energy and Power Workout (IAL) (done, School, 18 Dec 2026)
 - [x] 6q **[Opus high]** Fluids Workout (IAL) (done, School, 19 Dec 2026)
 - [ ] 6r **[Opus high]** Materials Workout (IAL)
+- [ ] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab *after 9al*
 - [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
 - [ ] 9ad **[Opus high]** IB IA practice *waiting: Alex replaces the DRAFT blocks in the pendulum `data.js` first*
@@ -119,6 +120,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12f **[Opus high, then Fable high]** Whodunnit IAL and IB layer
 - [ ] 12h **[Opus high, then Fable high]** Deep-space probe investigation
 - [ ] 12b **[Opus high]** Riverside Bank Job v3
+- [ ] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore
 
 **Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
 
