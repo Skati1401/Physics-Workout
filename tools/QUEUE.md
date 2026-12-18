@@ -41,7 +41,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9s **[Opus high]** Rotation questions (done, Duet, 16 Dec 2026; checked by Alex 16 Dec)
 - [x] 6l **[Opus high]** Motion Workout (IAL) (done, PC, 16 Dec 2026)
 - [x] 6m **[Opus high]** Vectors and Projectiles Workout (IAL) (done, School, 17 Dec 2026)
-- [>] 6n **[Opus high]** Forces and Newton's Laws Workout (IAL) (running, School, 18 Dec 2026)
+- [x] 6n **[Opus high]** Forces and Newton's Laws Workout (IAL) (done, School, 18 Dec 2026)
 - [ ] 6o **[Opus high]** Momentum and Moments Workout (IAL)
 - [ ] 6p **[Opus high]** Work, Energy and Power Workout (IAL)
 - [ ] 6q **[Opus high]** Fluids Workout (IAL)
