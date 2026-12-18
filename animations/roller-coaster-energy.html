@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roller Coaster Energy Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<meta name="description" content="Interactive physics animation. Change the mass, start speed, friction and heights: GPE, kinetic energy and work done against friction always add up to the same total.">
+<meta name="description" content="Interactive physics animation for Edexcel IGCSE and International A Level Physics. Change the mass, start speed, friction and heights: GPE, kinetic energy and work done against friction always add up to the same total. IAL questions: the speed at the bottom of the drop, with or without friction, or the friction force.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -160,6 +160,17 @@
   .pick:focus-visible .ring{stroke:var(--accent);}
   #rc-car{pointer-events:none;}
 
+  .head-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;}
+  #rc-level button{font-weight:400;font-size:12.5px;padding:8px 10px;white-space:nowrap;}
+  #rc-level button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .embed #rc-level{display:none;}
+  /* the answer box in Questions at IAL (a typed speed or force) */
+  .ans{display:flex;align-items:center;gap:8px;font:600 15px var(--font-mono);color:var(--ink);}
+  .ans[hidden]{display:none;}
+  .ans input{font:600 16px var(--font-mono);color:var(--ink);background:var(--panel);border:2px solid var(--topic);border-radius:8px;padding:8px 10px;min-height:44px;width:7.5em;}
+  .ans input:disabled{opacity:.7;border-color:var(--panel-border);}
+  .ans.ok input{border-color:var(--good);background:var(--good-soft);opacity:1;}
+  .ans.no input{border-color:var(--bad);background:var(--bad-soft);opacity:1;}
   .embed body{background:transparent;}
   .embed .page{padding:0;max-width:none;display:flow-root;}
   .embed .home-link,.embed .page-head{display:none;}
@@ -408,7 +419,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <a class="home-link" href="igcse.html">&larr; IGCSE animations</a>
   <header class="page-head">
     <div class="eyebrow">Animations &middot; energy</div>
-    <h1>Energy on a Roller Coaster</h1>
+    <div class="head-line">
+      <h1>Energy on a Roller Coaster</h1>
+      <div class="seg tabs" id="rc-level" role="group" aria-label="Level"><button type="button" data-v="igcse" aria-pressed="true">IGCSE</button><button type="button" data-v="ial" aria-pressed="false">IAL</button></div>
+    </div>
   </header>
   <section class="card stage">
     <div>
@@ -438,6 +452,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div class="seg" id="rc-points"><button type="button" data-p="start" aria-pressed="false">Start</button><button type="button" data-p="bottom" aria-pressed="false">Bottom</button><button type="button" data-p="top2" aria-pressed="false">Top of hill 2</button><button type="button" data-p="end" aria-pressed="false">Finish</button></div>
       </div>
       <p class="note" id="rc-note" aria-live="polite"></p>
+      <label class="ans" id="rc-ans-row" hidden><span id="rc-ans-lab">v =</span><input type="text" id="rc-ans" inputmode="decimal" autocomplete="off" aria-label="Your answer"><span id="rc-ans-unit">m s⁻¹</span></label>
       <div class="stats">
         <div class="stat"><small>Height</small><strong id="rc-h">0 m</strong></div>
         <div class="stat hi"><small>Speed</small><strong id="rc-v">0 m/s</strong></div>
@@ -452,6 +467,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </section>
 </div>
+<script>
+var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+(function(){
+  var hl=document.querySelector('.home-link'); if(!hl) return;
+  var L={igcse:['igcse.html','IGCSE animations'],ial:['ial.html','IAL animations'],ib:['ib.html','IB animations']}[PW_LEVEL];
+  if(L){ hl.href=L[0]; hl.innerHTML='&larr; '+L[1]; }
+})();
+</script>
 <script>
 (function(){
   // roller-coaster-energy.html is the one copy of this animation. On its own it is the lesson version;
@@ -472,6 +495,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   function fix(n, dp){ return (Math.round(n*Math.pow(10,dp))/Math.pow(10,dp)).toFixed(dp); }
   function sig4(n){ return n===0 ? '0' : num(n, Math.max(0, 3-Math.floor(Math.log10(Math.abs(n))))); }
+  function sig3(n){   // 3 significant figures, keeping trailing zeros (12.0, 0.950)
+    if(n===0) return '0'; var e=Math.floor(Math.log10(Math.abs(n))+1e-9), r=+(+n).toPrecision(3);
+    return e>=2 ? num(r) : r.toFixed(2-e); }
   function FR(t){
     return String(t).replace(/(\d) (?=\d{3}\b)/g,'$1 ')
       .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
@@ -493,7 +519,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      x = 4 to 22: the drop, a curve that starts steep and levels out at the bottom
      x = 22 to 26: the valley; x = 26 to 46: hill 2, height h2, top at x = 36
      x = 46 to 64: the flat run to the end of the track (buffer at x = 64) */
-  var G=10, X_TOP=4, X_DROP=22, X_HA=26, X_HB=46, X_H2=36, X_BOT=24, X_END=64, TMAX=120, DT=0.002;
+  /* Level (TODO 6p, 18 Dec 2026): IGCSE | IAL. IAL uses g = 9.81 N kg⁻¹, m s⁻¹, the IAL symbols (ΔEgrav = mgΔh, Ek = ½mv²,
+     ΔW = FΔs) and adds typed questions to Questions: a speed at the bottom of the drop, with or without friction, or the friction
+     force (WPH11 Oct 2020 Q3 R, Jun 2021 Q12(a) R, Jan 2024 Q14(a)(ii) R, Oct 2021 Q11(b) R, Oct 2020 Q18(b) R, Oct 2025 A Q18(b) R). */
+  var IAL=PW_LEVEL==='ial', G=IAL?9.81:10;
+  function U(){ return IAL?'m s⁻¹':'m/s'; }
+  function GS(){ return IAL?'9.81':'10'; }
+  function nm(){ return IAL ? {G:'E<sub>grav</sub>', K:'E<sub>k</sub>', W:'ΔW', Gf:'ΔE<sub>grav</sub> = mgΔh', Kf:'E<sub>k</sub> = ½mv²', Wf:'ΔW = FΔs'}
+    : {G:'GPE', K:'KE', W:'work done', Gf:'GPE = m × g × h', Kf:'KE = ½ × m × v²', Wf:'work done = F × d'}; }
+  var X_TOP=4, X_DROP=22, X_HA=26, X_HB=46, X_H2=36, X_BOT=24, X_END=64, TMAX=120, DT=0.002;
   var ins={m:$('#rc-m'), u:$('#rc-u'), f:$('#rc-f'), h1:$('#rc-h1'), h2:$('#rc-h2')};
   var P={}, TX=[], TY=[], TS=[], S0=0, SEND=0, run=null;
   var t=0, playing=false, last=0, raf=0, mark='';
@@ -623,7 +657,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   // ---- end of solid kit ----
 
   var svgEl=$('#rc-svg'), L=null, mode='explore', q=null, score=[0,0], lastKind='';
-  var modeEl=$('#rc-mode'), resetBtn=$('#rc-reset');
+  var modeEl=$('#rc-mode'), resetBtn=$('#rc-reset'), levelEl=$('#rc-level');
+  var ansIn=$('#rc-ans'), ansRow=$('#rc-ans-row'), TYPED=['speed','fric','force'];
+  function readAns(){ var x=ansIn.value.trim().replace(/[−–]/g,'-').replace(',','.'); return x==='' || isNaN(+x) ? null : +x; }
+  function close(a,b){ return Math.abs(a-b)<=Math.abs(b)*0.02; }   // within 2%
   function narrow(){ return window.innerWidth<=520; }
   function layout(){
     var pr = mode==='predict';
@@ -715,17 +752,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     $('#rc-car').innerHTML=c+fr+'</g>';
   }
   // the exam diagram: a bar chart of the energy stores, with the total as a dashed line
-  var BARS=[{k:'GPE',n:'gravitational potential energy',c:'var(--grav)'},{k:'KE',n:'kinetic energy',c:'var(--kin)'},{k:'thermal',n:'work done against friction, now in the thermal store',c:'var(--therm)'}];
+  var BARS=[{k:'GPE',ial:'E<tspan font-size="0.78em" dy="3">grav</tspan>',n:'gravitational potential energy',c:'var(--grav)'},{k:'KE',ial:'E<tspan font-size="0.78em" dy="3">k</tspan>',n:'kinetic energy',c:'var(--kin)'},{k:'thermal',ial:'ΔW',n:'work done against friction, now in the thermal store',c:'var(--therm)'}];
   function drawChart(st){
     var C=L.C, H=C.base-C.top, E0=run.E0, v=[st.GPE,st.KE,st.W], g='', fs=L.tall?12.5:11.5;
     g+=txt((C.l+C.r)/2,C.top-34,'Energy stores (J)',{a:'middle',fs:13,c:'var(--ink)',w:600});
     g+=ln(C.l,C.top-6,C.l,C.base,'var(--ink-soft)',1.4)+ln(C.l,C.base,C.r,C.base,'var(--ink-soft)',1.4);
     BARS.forEach(function(b,i){ var h=Math.max(0,Math.min(1,v[i]/E0))*H, x=C.x[i]-C.bw/2;
       if(h>0.6) g+=box(x,C.base-h,C.bw,h,5,-3.5,b.c);
-      g+=txt(C.x[i],C.base+15,num(v[i]),{a:'middle',fs:fs,c:'var(--ink)',w:600})+txt(C.x[i],C.base+30,b.k,{a:'middle',fs:fs,c:b.c,w:600}); });
+      g+=txt(C.x[i],C.base+15,num(v[i]),{a:'middle',fs:fs,c:'var(--ink)',w:600})+txt(C.x[i],C.base+30,IAL?b.ial:b.k,{a:'middle',fs:fs,c:b.c,w:600}); });
     g+=ln(C.l,C.top,C.r,C.top,'var(--ink-soft)',1.3,' stroke-dasharray="5 4"')+txt(C.l+6,C.top-8,'total '+num(E0),{fs:fs,halo:1});
     $('#rc-chart').innerHTML=g;
-    svgEl.setAttribute('aria-label','A roller coaster cart on a track with two hills. The cart is '+fix(st.h,1)+' m up, moving at '+fix(st.v,1)+' m/s. Energy stores: '+
+    svgEl.setAttribute('aria-label','A roller coaster cart on a track with two hills. The cart is '+fix(st.h,1)+' m up, moving at '+fix(st.v,1)+' '+U()+'. Energy stores: '+
       BARS.map(function(b,i){ return b.n+' '+num(v[i])+' J'; }).join('; ')+'; total '+num(E0)+' J.');
   }
 
@@ -735,9 +772,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function pickOf(a){ return a[Math.floor(Math.random()*a.length)]; }
   function xOnHill2(h){ return X_HA+(X_HB-X_HA)/(2*Math.PI)*Math.acos(1-2*h/P.h2); }   // on the side of hill 2 nearer the start
   function deal(){
-    var kind; do{ kind=pickOf(['level','below','above','fast']); }while(kind===lastKind); lastKind=kind;
-    q={kind:kind, phase:'ask', pick:null, ok:false};
-    if(kind==='fast'){
+    var kind; do{ kind=pickOf(IAL?['level','below','above','speed','fric','force','speed','fric','force']:['level','below','above','fast']); }while(kind===lastKind); lastKind=kind;
+    q={kind:kind, phase:'ask', pick:null, ok:false, typed:TYPED.indexOf(kind)>=0};
+    ansIn.value=''; ansIn.disabled=false; ansRow.classList.remove('ok','no'); ansRow.hidden=!q.typed;
+    if(q.typed){
+      // IAL: a typed answer, marked when the cart reaches the bottom of the first drop (where its height is zero)
+      var c=pickOf([[250,12],[300,15],[400,18],[350,10],[300,16]]), Ff=kind==='speed'?0:pickOf([50,75,100,125,150]);
+      if(kind==='force'){   // the speed is given to 3 s.f., so keep only set-ups where that still gives the friction force to within 1.5%
+        var ok=[]; [[250,12],[300,15],[400,18],[350,10],[300,16],[250,15],[400,12]].forEach(function(cc){ [100,125,150,175,200].forEach(function(f){
+          setIns({m:cc[0],u:0,F:f,h1:cc[1],h2:6}); prep(); var d=+sig3(sAtX(X_BOT)-S0), vv=+sig3(Math.sqrt(2*(P.m*G*P.h1-f*d)/P.m));
+          if(Math.abs((P.m*G*P.h1-0.5*P.m*vv*vv)/d-f)<=0.015*f) ok.push([cc[0],cc[1],f]); }); });
+        var k2=pickOf(ok); c=[k2[0],k2[1]]; Ff=k2[2];
+      }
+      setIns({m:c[0],u:0,F:Ff,h1:c[1],h2:pickOf([6,8])}); prep();
+      var dB=+sig3(sAtX(X_BOT)-S0), Eg=P.m*G*P.h1;
+      q.dB=dB; q.tJudge=run.tBottom; q.picks=[];
+      if(kind==='speed'){ q.ans=Math.sqrt(2*G*P.h1); q.sym='v'; q.unit=U(); }
+      else if(kind==='fric'){ q.ans=Math.sqrt(2*(Eg-P.F*dB)/P.m); q.sym='v'; q.unit=U(); }
+      else { q.vB=+sig3(Math.sqrt(2*(Eg-P.F*dB)/P.m)); q.ans=(Eg-0.5*P.m*q.vB*q.vB)/dB; q.sym='F'; q.unit='N'; }
+      $('#rc-ans-lab').textContent=q.sym+' ='; $('#rc-ans-unit').textContent=q.unit;
+    } else if(kind==='fast'){
       var c=pickOf(L.tall ? [[300,100,15,10],[400,150,18,8]] : [[300,100,15,10],[400,150,18,8],[250,75,12,6]]);
       setIns({m:c[0],u:0,F:c[1],h1:c[2],h2:c[3]}); prep();
       if(run.out!=='end' || run.tTop===null){ setIns({m:300,u:0,F:100,h1:15,h2:10}); prep(); }
@@ -757,13 +811,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     stop(); t=0; setMark(''); drawTrack(); draw();
   }
   function qSetup(){
+    if(q.kind==='speed') return 'The cart, of mass '+P.m+' kg, starts at rest, '+P.h1+' m up. There is no friction.';
+    if(q.kind==='fric') return 'The cart, of mass '+P.m+' kg, starts at rest, '+P.h1+' m up. Friction is '+P.F+' N all the way, and the track from the start to the bottom of the first drop is '+sig3(q.dB)+' m long.';
+    if(q.kind==='force') return 'The cart, of mass '+P.m+' kg, starts at rest, '+P.h1+' m up. It reaches the bottom of the first drop, '+sig3(q.dB)+' m along the track, at '+sig3(q.vB)+' '+U()+'. A constant friction force acts all the way.';
     if(q.kind==='fast') return 'The cart starts at rest, '+P.h1+' m up. Friction is '+P.F+' N all the way.';
-    return q.kind==='above' ? 'The cart is already moving at '+P.u+' m/s at the top, '+P.h1+' m up. There is no friction.' :
+    return q.kind==='above' ? 'The cart is already moving at '+P.u+' '+U()+' at the top, '+P.h1+' m up. There is no friction.' :
       'The cart starts at rest, '+P.h1+' m up. '+(q.kind==='level'?'There is no friction.':'Friction is '+P.F+' N all the way.');
   }
-  function qAsk(){ return q.kind==='fast' ? 'Where is it moving fastest?' : 'How high does it get on hill 2?'; }
+  function qAsk(){ return q.kind==='force' ? 'What is the friction force?' : q.typed ? 'What is its speed at the bottom of the first drop?' : q.kind==='fast' ? 'Where is it moving fastest?' : 'How high does it get on hill 2?'; }
+  // the answer with the working, in the mark schemes' words (WPH11 Jan 2024 Q14(b), Jun 2024 Q19(c), Oct 2021 Q11(b))
+  function qWorkTyped(){
+    var m=P.m, h=P.h1, Eg=m*G*h;
+    if(q.kind==='speed') return 'The loss in E<sub>grav</sub> is transferred to E<sub>k</sub>: mgΔh = ½mv², so v = √(2gΔh) = √(2 × 9.81 × '+h+') = '+sig3(q.ans)+' '+U()+'. The mass is in both equations, so the speed does not depend on the mass of the cart.';
+    if(q.kind==='fric') return 'Loss in E<sub>grav</sub> = mgΔh = '+m+' × 9.81 × '+h+' = '+sig4(Eg)+' J. Work done against friction ΔW = FΔs = '+P.F+' × '+sig3(q.dB)+' = '+sig4(P.F*q.dB)+' J. E<sub>k</sub> = '+sig4(Eg)+' − '+sig4(P.F*q.dB)+' = '+sig4(Eg-P.F*q.dB)+' J, and ½mv² = E<sub>k</sub> gives v = '+sig3(q.ans)+' '+U()+'.';
+    var K=0.5*m*q.vB*q.vB;
+    return 'Loss in E<sub>grav</sub> = '+m+' × 9.81 × '+h+' = '+sig4(Eg)+' J. E<sub>k</sub> = ½ × '+m+' × '+sig3(q.vB)+'² = '+sig4(K)+' J. Work done against friction = '+sig4(Eg)+' − '+sig4(K)+' = '+sig4(Eg-K)+' J, so F = [['+sig4(Eg-K)+'|'+sig3(q.dB)+']] = '+sig3(q.ans)+' N.';
+  }
   function qWhy(){
-    if(q.kind==='fast') return 'It is fastest at the bottom of the first drop ('+num(stateAt(run.tBottom).v,1)+' m/s). Its GPE is lowest there, and friction has done less work than by the end of the track, which is just as low.';
+    if(q.typed) return qWorkTyped();
+    if(q.kind==='fast') return 'It is fastest at the bottom of the first drop ('+num(stateAt(run.tBottom).v,1)+' '+U()+'). Its GPE is lowest there, and friction has done less work than by the end of the track, which is just as low.';
     if(q.kind==='level') return 'With no friction, no energy is transferred away. All of its GPE becomes kinetic energy and then GPE again, so it climbs back to its start height exactly: '+P.h1+' m.';
     if(q.kind==='below') return 'Friction does work, transferring energy to the thermal store. Less than its starting GPE comes back, so it stops below its start height, at '+num(q.hTop,1)+' m.';
     return 'It starts with kinetic energy as well as GPE. With no friction all of it is GPE at its highest point, so it climbs above its start height, to '+num(q.hTop,1)+' m.';
@@ -771,9 +837,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function drawQ(){
     if(mode!=='predict' || !q){ $('#rc-q').innerHTML=''; return; }
     var ask=q.phase==='ask', over=q.phase==='done', k=L.k, g='', lines, col='var(--ink)';
-    if(over){ var right=q.picks.filter(function(p){ return p.id===q.ans; })[0];
-      lines=wrapLines((q.ok?'✓ Right: ':'✗ Not quite: ')+(q.kind==='fast'?'it is fastest ':'it gets ')+right.w+' ('+q.ans+').'+(q.ok?'':' You chose '+q.pick+'.'),L.wrap); col=q.ok?'var(--good)':'var(--bad)'; }
-    else lines=wrapLines('Predict: '+qSetup()+' '+qAsk()+' Click '+(q.kind==='fast'?'A, B, C or D':'A, B or C')+(q.pick?' (you chose '+q.pick+')':'')+', then press Go.',L.wrap);
+    if(over){ var right=q.typed?null:q.picks.filter(function(p){ return p.id===q.ans; })[0];
+      lines=wrapLines(q.typed ? (q.ok?'✓ Right: ':'✗ Not quite: ')+q.sym+' = '+sig3(q.ans)+' '+q.unit+'.'+(q.ok?'':' You typed '+q.val+' '+q.unit+'.') :
+        (q.ok?'✓ Right: ':'✗ Not quite: ')+(q.kind==='fast'?'it is fastest ':'it gets ')+right.w+' ('+q.ans+').'+(q.ok?'':' You chose '+q.pick+'.'),L.wrap); col=q.ok?'var(--good)':'var(--bad)'; }
+    else lines=wrapLines('Predict: '+qSetup()+' '+qAsk()+(q.typed?' Type your answer in the box, then press Go.':' Click '+(q.kind==='fast'?'A, B, C or D':'A, B or C')+(q.pick?' (you chose '+q.pick+')':'')+', then press Go.'),L.wrap);
     lines.slice(0,L.qy.length+1).forEach(function(s,i){ g+=txt(L.tall?8:16,L.qy[0]+i*(L.qy[1]-L.qy[0]),s,{fs:L.tall?12.5:13.5,c:col,w:over?600:500}); });
     q.picks.forEach(function(p){
       var X=px(p.x), Y=py(yAt(p.x)), sel=q.pick===p.id, st=over?(p.id===q.ans?'good':(sel?'bad':'')):'';
@@ -783,23 +850,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         '<circle class="ring" cx="'+f1(X)+'" cy="'+f1(Y)+'" r="'+(L.tall?14:16)+'" fill="transparent" stroke-width="2.5"/>'+
         '<circle cx="'+f1(X)+'" cy="'+f1(Y)+'" r="12.5" fill="'+fill+'" stroke="'+c+'" stroke-width="'+(sel||st?2.6:1.8)+'"'+(sel||st?'':' stroke-dasharray="4 3"')+'/>'+
         txt(X,Y+4.6,p.id,{a:'middle',fs:13.5,c:c,w:700})+'</g>';
-      if(over && q.kind==='fast') g+=txt(X,Y-19,fix(stateAt(p.t).v,1)+' m/s',{a:p.id==='D'?'end':'middle',fs:12.5,c:'var(--ink)',w:600,halo:1,x:p.id==='D'?' dx="'+(L.tall?8:14)+'"':''});
+      if(over && q.kind==='fast') g+=txt(X,Y-19,fix(stateAt(p.t).v,1)+' '+U(),{a:p.id==='D'?'end':'middle',fs:12.5,c:'var(--ink)',w:600,halo:1,x:p.id==='D'?' dx="'+(L.tall?8:14)+'"':''});
     });
     setKeepFocus($('#rc-q'),g);
   }
   onPick(svgEl,function(id){ if(!q || q.phase!=='ask') return; q.pick=id; draw(); });
-  function judge(){ q.phase='done'; q.ok=q.pick===q.ans; score[1]++; if(q.ok) score[0]++; }
+  function judge(){ q.phase='done'; q.ok=q.typed ? close(q.val,q.ans) : q.pick===q.ans; score[1]++; if(q.ok) score[0]++;
+    if(q.typed) ansRow.classList.add(q.ok?'ok':'no'); }
 
   function note(st){
     if(mode==='predict' && q){
-      if(q.phase==='ask') return '<b>Predict.</b> '+qSetup()+' '+qAsk()+' Click a letter on the picture'+(q.pick?' (you chose <b>'+q.pick+'</b>)':'')+', then press <b>Go</b>.';
+      if(q.phase==='ask') return '<b>Predict.</b> '+qSetup()+' '+qAsk()+(q.typed?' Type your answer in the box (to 3 significant figures), then press <b>Go</b>.':' Click a letter on the picture'+(q.pick?' (you chose <b>'+q.pick+'</b>)':'')+', then press <b>Go</b>.');
+      if(q.phase==='run' && q.typed) return '<b>Your answer: '+q.sym+' = '+q.val+' '+q.unit+'.</b> Watch the cart reach the bottom of the first drop.';
       if(q.phase==='done') return '<b>'+(q.ok?'✓ Right.':'✗ Not quite.')+'</b> '+qWhy()+' Score: '+score[0]+' of '+score[1]+'.';
     }
     var F=P.F, fric=F>0?' Friction also does work, transferring energy to the thermal store of the track and the air.':'';
-    if(t===0) return 'The cart is at the top, '+P.h1+' m up, '+(P.u>0?'moving at '+P.u+' m/s.':'at rest.')+' Will it get over hill 2? Decide, then press Go.';
+    if(t===0) return 'The cart is at the top, '+P.h1+' m up, '+(P.u>0?'moving at '+P.u+' '+U()+'.':'at rest.')+' Will it get over hill 2? Decide, then press Go.';
     if(st.ended){
       var over = run.tTop!==null;
-      if(run.out==='end') return 'The cart reaches the end of the track at '+num(st.v,1)+' m/s. Of the '+num(run.E0)+' J it started with, '+num(st.W)+' J has been transferred to the thermal store by friction and '+num(st.KE)+' J is still kinetic energy.';
+      if(run.out==='end') return 'The cart reaches the end of the track at '+num(st.v,1)+' '+U()+'. Of the '+num(run.E0)+' J it started with, '+num(st.W)+' J has been transferred to the thermal store by friction and '+num(st.KE)+' J is still kinetic energy.';
       if(run.out==='buffer') return 'The cart rolls all the way back and hits the buffer at the start'+(over?'':', having failed to get over hill 2')+'. Its start speed gave it more energy than its height alone.';
       if(run.out==='rest' && P.F===0) return 'The cart cannot get over hill 2. It rolls back up to exactly its starting height and stops there: with no friction, no energy was transferred away.';
       if(run.out==='rest') return (over?'The cart gets over hill 2, then':'The cart cannot get over hill 2. It rolls back and forth, then')+' comes to rest. Work done against friction = '+num(st.W)+' J'+(st.GPE>0?', and '+num(st.GPE)+' J is still GPE.':': all the energy it started with is now in the thermal store of the surroundings.');
@@ -813,18 +882,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   function draw(){
     var st=stateAt(t), E0=run.E0, pr=mode==='predict', done=pr && q && q.phase==='done';
-    if(done && q.kind!=='fast'){ st.KE=0; st.v=0; st.GPE=E0-st.W; }   // marked at its highest point, where it is at rest for a moment
+    if(done && !q.typed && q.kind!=='fast'){ st.KE=0; st.v=0; st.GPE=E0-st.W; }   // marked at its highest point, where it is at rest for a moment
     drawCar(st); drawChart(st); drawQ();
-    $('#rc-h').textContent=fix(st.h,1)+' m'; $('#rc-v').textContent=fix(st.v,1)+' m/s'; $('#rc-d').textContent=fix(st.d,1)+' m';
-    $('#rc-note').innerHTML=note(st);
-    var m=P.m, KE0=0.5*m*P.u*P.u, w='At the start:<br>GPE = m × g × h<br>GPE = '+m+' × 10 × '+P.h1+' = '+num(m*G*P.h1)+' J<br>KE = ½ × m × v²<br>KE = ½ × '+m+' × '+P.u+'² = '+num(KE0)+' J<br>total = '+num(m*G*P.h1)+' + '+num(KE0)+' = '+num(E0)+' J';
+    $('#rc-h').textContent=fix(st.h,1)+' m'; $('#rc-v').textContent=fix(st.v,1)+' '+U(); $('#rc-d').textContent=fix(st.d,1)+' m';
+    $('#rc-note').innerHTML=FR(note(st));
+    // IGCSE: the word symbols of the IGCSE spec (GPE = m × g × h); IAL: the IAL formula sheet (ΔEgrav = mgΔh, Ek = ½mv², ΔW = FΔs)
+    var m=P.m, KE0=0.5*m*P.u*P.u, N=nm(), w='At the start:<br>'+N.Gf+'<br>'+N.G+' = '+m+' × '+GS()+' × '+P.h1+' = '+num(m*G*P.h1)+' J<br>'+N.Kf+'<br>'+N.K+' = ½ × '+m+' × '+P.u+'² = '+num(KE0)+' J<br>total = '+num(m*G*P.h1)+' + '+num(KE0)+' = '+num(E0)+' J';
     if(t>0){
-      w+='<br>Now:<br>GPE = '+m+' × 10 × '+num(st.h,2)+' = '+num(st.GPE)+' J<br>work done = F × d<br>work done = '+P.F+' × '+num(st.d,2)+' = '+num(st.W)+' J'+
-         '<br>KE = total − GPE − work done<br>KE = '+num(E0)+' − '+num(st.GPE)+' − '+num(st.W)+'<br>KE = '+num(st.KE)+' J';
+      w+='<br>Now:<br>'+N.G+' = '+m+' × '+GS()+' × '+num(st.h,2)+' = '+num(st.GPE)+' J<br>'+N.Wf+'<br>'+N.W+' = '+P.F+' × '+num(st.d,2)+' = '+num(st.W)+' J'+
+         '<br>'+N.K+' = total − '+N.G+' − '+N.W+'<br>'+N.K+' = '+num(E0)+' − '+num(st.GPE)+' − '+num(st.W)+'<br>'+N.K+' = '+num(st.KE)+' J';
       if(st.KE>0){
         var v2=2*st.KE/m;
-        w+='<br>KE = ½ × m × v²<br>'+num(st.KE)+' = ½ × '+m+' × v²<br>'+num(st.KE)+' = '+num(m/2)+' × v²<br>v² = [['+num(st.KE)+'|'+num(m/2)+']]<br>v² = '+sig4(v2)+'<br>v = √'+sig4(v2)+'<br>v = <b>'+num(Math.sqrt(v2),Math.sqrt(v2)>=10?1:2)+' m/s</b>';
-      } else w+='<br>v = <b>0 m/s</b>';
+        w+='<br>'+N.Kf+'<br>'+num(st.KE)+' = ½ × '+m+' × v²<br>'+num(st.KE)+' = '+num(m/2)+(IAL?'v²':' × v²')+'<br>v² = [['+num(st.KE)+'|'+num(m/2)+']]<br>v² = '+sig4(v2)+'<br>v = √'+sig4(v2)+'<br>v = <b>'+num(Math.sqrt(v2),Math.sqrt(v2)>=10?1:2)+' '+U()+'</b>';
+      } else w+='<br>v = <b>0 '+U()+'</b>';
     }
     $('#rc-eq').innerHTML=FR(w);
     // the hill 2 check is shown once the cart has reached hill 2's top or turned back, so it never gives the answer away
@@ -832,12 +902,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var ov=$('#rc-over'); ov.hidden=!showOver;
     if(showOver){
       var Gt=m*G*P.h2, Wt=Math.round(P.F*run.dTop), need=Gt+Wt;
-      ov.innerHTML='Can it get over hill 2?<br>energy needed = GPE at the top + work done<br>GPE = '+m+' × 10 × '+P.h2+' = '+num(Gt)+' J<br>work done = '+P.F+' × '+num(run.dTop,2)+' = '+num(Wt)+' J<br>energy needed = '+num(Gt)+' + '+num(Wt)+' = '+num(need)+' J<br>'+
+      ov.innerHTML='Can it get over hill 2?<br>energy needed = '+N.G+' at the top + '+N.W+'<br>'+N.G+' = '+m+' × '+GS()+' × '+P.h2+' = '+num(Gt)+' J<br>'+N.W+' = '+P.F+' × '+num(run.dTop,2)+' = '+num(Wt)+' J<br>energy needed = '+num(Gt)+' + '+num(Wt)+' = '+num(need)+' J<br>'+
         (E0>need?'The '+num(E0)+' J it has is more than '+num(need)+' J, so it gets over.':(E0===need?'It has exactly '+num(need)+' J, so it only just reaches the top.':'The '+num(E0)+' J it has is less than '+num(need)+' J, so it cannot get over.'));
     }
     // in Predict nothing gives the answer away before the run is marked
     $('#rc-working').hidden = pr && !done;
-    if(pr){ goBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : (q.phase==='run' ? '&#9654; Play' : '&#9654; Go'); goBtn.disabled = done || (q.phase==='ask' && !q.pick); }
+    if(pr){ goBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : (q.phase==='run' ? '&#9654; Play' : '&#9654; Go'); goBtn.disabled = done || (q.phase==='ask' && !q.pick && !q.typed); }
     else { goBtn.disabled=false; goBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : (t>0 && t<run.tEnd ? '&#9654; Play' : (t>=run.tEnd ? '&#9654; Go again' : '&#9654; Go')); }
     resetBtn.innerHTML = pr ? 'New question' : '&#8634; Reset';
     resetBtn.classList.toggle('btn-primary', !!done); goBtn.classList.toggle('btn-primary', !done);
@@ -846,7 +916,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* ---------- controls ---------- */
   function read(){
     P={m:+ins.m.value, u:+ins.u.value, F:+ins.f.value, h1:+ins.h1.value, h2:+ins.h2.value};
-    $('#rc-mo').textContent=P.m+' kg'; $('#rc-uo').textContent=P.u+' m/s'; $('#rc-fo').textContent=P.F+' N';
+    $('#rc-mo').textContent=P.m+' kg'; $('#rc-uo').textContent=P.u+' '+U(); $('#rc-fo').textContent=P.F+' N';
     $('#rc-h1o').textContent=P.h1+' m'; $('#rc-h2o').textContent=P.h2+' m';
   }
   function setMark(p){
@@ -872,7 +942,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   goBtn.addEventListener('click',function(){
     if(playing){ stop(); draw(); return; }
-    if(mode==='predict'){ if(!q || q.phase==='done' || !q.pick) return; q.phase='run'; }
+    if(mode==='predict'){
+      if(!q || q.phase==='done') return;
+      if(q.typed && q.phase==='ask'){   // the answer is locked in before anything moves
+        var val=readAns(); if(val===null){ $('#rc-note').innerHTML='Type your answer in the box first, then press <b>Go</b>. '+qSetup()+' '+qAsk(); ansIn.focus(); return; }
+        q.val=val; q.pick='typed'; ansIn.disabled=true;
+      }
+      if(!q.pick) return; q.phase='run'; }
     else if(t>=run.tEnd) t=0;
     setMark(''); playing=true; last=performance.now(); raf=requestAnimationFrame(frame); draw();
   });
@@ -890,8 +966,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     mode=b.dataset.v; Array.prototype.forEach.call(modeEl.children,function(x){ x.setAttribute('aria-pressed', String(x===b)); });
     var pr=mode==='predict';
     $('#rc-sliders').hidden=pr; $('#rc-jump').hidden=pr; $('#rc-hint').hidden=pr;
-    if(pr){ score=[0,0]; deal(); } else { q=null; setIns({m:300,u:0,F:100,h1:15,h2:10}); reset(); }
+    if(pr){ score=[0,0]; deal(); } else { q=null; ansRow.hidden=true; setIns({m:300,u:0,F:100,h1:15,h2:10}); reset(); }
   });
+  ansIn.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); goBtn.click(); } });
+  // Level: IGCSE | IAL (hidden in a frame, where ?level= decides)
+  function setLevel(v){
+    IAL = v==='ial'; G = IAL ? 9.81 : 10;
+    Array.prototype.forEach.call(levelEl.children,function(x){ x.setAttribute('aria-pressed',String(x.dataset.v===v)); });
+    stop(); lastKind='';
+    if(mode==='predict'){ score=[0,0]; deal(); } else reset();
+  }
+  levelEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b && (b.dataset.v==='ial')!==IAL) setLevel(b.dataset.v); });
+  if(IAL) Array.prototype.forEach.call(levelEl.children,function(x){ x.setAttribute('aria-pressed',String(x.dataset.v==='ial')); });
 
   // drag a hill top up and down: the same as moving its height slider (which resets the run).
   // The picture's scale is fixed while the window keeps its size, so nothing needs freezing while dragging.
@@ -1044,7 +1130,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return {fit:fit, layout:function(){ return L; }};
   }
   // ---- end of teach kit ----
-  teachPage({svg:document.getElementById('rc-svg'), mode:'rc-mode', strip:['rc-jump'], q:{href:'../work-and-power.html#link'}});
+  teachPage({svg:document.getElementById('rc-svg'), mode:'rc-mode', strip:['rc-jump'], q:{href:PW_LEVEL==='ial'?'../work-energy-and-power-ial.html#coaster':'../work-and-power.html#link'}});
   watchEquals($('#rc-eq')); watchEquals($('#rc-over'));
   reset();
 })();

@@ -53,7 +53,7 @@ Alex has taught Thermodynamics and Nuclear decay; Oscillations and Astrophysics 
 | 6m | Vectors and Projectiles | 4–7 | Scalars and Vectors, Resolving, Adding Vectors (drawing; right angles by calculation), Projectiles | `projectile-lab.html`, `shoot-the-monkey.html`, `inclined-plane.html` | — |
 | 6n | Forces and Newton's Laws | 8–10, 12 | Free-Body Diagrams (centre of gravity), ΣF = ma, Terminal Velocity, Weight and g, Newton's Third Law | `free-body-diagrams.html`, `newtons-laws.html`, `skydiver.html` | CP1 once built (5h) |
 | 6o | Momentum and Moments | 13–16 | Momentum (p = mv, conservation in one dimension), Moments (Fx, perpendicular distance), Centre of Gravity and Equilibrium | `momentum-collision.html`, `seesaw-moments.html` | — |
-| 6p | Work, Energy and Power | 17–22 | Work Done (incl. a force at an angle), Kinetic and Potential Energy, Conservation of Energy, Power, Efficiency | `roller-coaster-energy.html` needs an IAL level first (small) | — |
+| 6p | Work, Energy and Power | 17–22 | Work Done (incl. a force at an angle), Kinetic and Potential Energy, Conservation of Energy, Power, Efficiency | `roller-coaster-energy.html` (**built 18 Dec 2026** as `work-energy-and-power-ial.html`, with the roller coaster's IAL level) | — |
 | 6q | Fluids | 23–26 | Density, Upthrust, Stokes' Law and Viscosity (laminar flow, temperature), Falling through a Fluid (weight = upthrust + drag) | `viscosity.html`, `density.html` | CP2 viscosity |
 | 6r | Materials | 27–32 | Hooke's Law (stiffness), Stress, Strain and the Young Modulus, Force–Extension Graphs (limit of proportionality, elastic limit, yield point, plastic), Stress–Strain Graphs (breaking stress), Elastic Strain Energy (area, non-linear too) | `hookes-law.html` | CP3 once built (5j) |
 
@@ -64,4 +64,4 @@ IB twins for Unit 1 (A.1 to A.3) are left out: Theme A apart from A.5 is not in 
 No animation yet for these; each workout covers them with its own activities unless Alex wants an animation:
 - L = σAT⁴ (6g): `wiens-law.html` has no Stefan–Boltzmann reading; a Luminosity part there would serve IB B.1 and E.5 too.
 - Gravitational potential and field lines (6f): no picture of V = −Gm/r (a potential well) or field lines; the electric fields idea 9n could share one page.
-- Upthrust (6q), stress–strain graphs (6r), and an IAL level for `roller-coaster-energy.html` (6p).
+- Upthrust (6q) and stress–strain graphs (6r). (The IAL level for `roller-coaster-energy.html` was added with 6p, 18 Dec 2026.)
