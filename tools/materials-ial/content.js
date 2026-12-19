@@ -5,7 +5,7 @@
    through its kinds), then three multiple-choice tabs. No animation tab: the handoff's frame, animations/hookes-law.html, is IGCSE core
    practical 1.22's animation, and a workout never frames a practical's animation (CLAUDE.md, "Core practicals"; the same call as 6q,
    where Alex chose a new animation instead, TODO 9al). Whether to frame it anyway is a "For Alex" question on 6r in tools/QUEUE.md.
-   CP3 (the Young modulus) has no practical page yet (TODO 5j), so there is no practical link on the tab row.
+   The tab row links to CP3, the Young modulus practical (young-modulus-practical.html, added 20 Dec 2026, TODO 5j).
    Which three MC kinds: counted in the IAL Past Paper Index (19 Dec 2026; 125 MCQs on spec 27–32 across WPH11, WPH01, 6PH01, 8PH0/02,
    9PH0/02 and WPH05): ratio and scaling (springs in series and in parallel, a stiffer spring or a larger force, a wire of another length
    or diameter, the energy when the force changes), about 40; reading or choosing a graph (stiffness from a length–force graph, energy
