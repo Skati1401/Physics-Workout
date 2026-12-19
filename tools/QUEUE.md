@@ -54,7 +54,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9aj **[Opus high]** Which Isotope? rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [x] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
-- [ ] 5h **[Opus high]** IAL CP1 (nice to have)
+- [>] 5h **[Opus high]** IAL CP1 (nice to have) (running, School, 19 Dec 2026)
 - [ ] 5j **[Opus high]** IAL CP3 (nice to have)
 - [ ] 5o **[Opus high]** IAL CP10 (nice to have)
 - [ ] 5p **[Opus high]** IAL CP11 (nice to have)
