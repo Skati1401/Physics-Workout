@@ -157,6 +157,23 @@
   .runs th{position:sticky;top:0;background:var(--bg);text-align:left;font-weight:600;color:var(--ink-soft);padding:5px 6px;white-space:nowrap;}
   .runs td{padding:4px 6px;border-top:1px solid var(--panel-border);}
   .runs tr.new td{background:var(--topic-soft);}
+  /* Questions (5h, 19 Dec 2026): the question card, copied from crash-test.html */
+  .qcard{display:flex;flex-direction:column;gap:10px;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .qprompt{font-size:14.5px;line-height:1.5;color:var(--ink);margin:0;}
+  .qprompt b{color:var(--topic);}
+  .qverdict{padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;color:var(--ink);margin:0;}
+  .qverdict.ok{background:var(--good-soft);border-left:3px solid var(--good);}
+  .qverdict.no{background:var(--bad-soft);border-left:3px solid var(--bad);}
+  .qopts{display:flex;flex-direction:column;gap:5px;}
+  .qopts button{text-align:left;font:13.5px var(--font-body);line-height:1.38;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qopts button[aria-pressed="true"]{border-color:var(--topic);background:var(--topic-soft);font-weight:600;}
+  .qopts button.is-right{border-color:var(--good);background:var(--good-soft);}
+  .qopts button.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .qopts button:disabled{cursor:default;color:var(--ink);}
+  .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qopts button{min-height:36px;padding-block:5px;font-size:13px;} }
   .under>.runs{flex:1 1 100%;}
   .meas-off{display:none !important;}
   @media (max-width:560px){ .stats .stat.hi{grid-column:auto;} .runs table{font-size:11px;} .runs th,.runs td{padding:4px 4px;} }
@@ -431,11 +448,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="side">
       <div class="seg tabs mode" id="ff-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qcard" id="ff-q" hidden></div>
       <div class="cgrid" id="ff-cgrid">
         <span class="rowlab" id="ff-method-lab">Method</span>
         <div class="seg" id="ff-method" role="group" aria-label="Method"><button type="button" data-v="trap" aria-pressed="true">Trapdoor timer</button><button type="button" data-v="gate" aria-pressed="false">Light gate</button></div>
         <span class="rowlab" id="ff-graph-lab">Graph</span>
-        <div class="seg" id="ff-graph" role="group" aria-label="Graph"><button type="button" data-v="st" aria-pressed="false">s vs t</button><button type="button" data-v="vt" aria-pressed="false">v vs t</button><button type="button" data-v="an" id="ff-graph-an" aria-pressed="true">t² vs h</button></div>
+        <div class="seg" id="ff-graph" role="group" aria-label="Graph"><button type="button" data-v="st" aria-pressed="false">s vs t</button><button type="button" data-v="vt" aria-pressed="false">v vs t</button><button type="button" data-v="an" id="ff-graph-an" aria-pressed="true">h vs t²</button></div>
         <span class="rowlab" id="ff-late-lab">Electromagnet</span>
         <div class="seg" id="ff-late" role="group" aria-label="Electromagnet"><button type="button" data-v="no" aria-pressed="true">Lets go at once</button><button type="button" data-v="yes" aria-pressed="false">Lets go late</button></div>
       </div>
@@ -470,8 +488,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   //
   // Two methods, one stand:
   //   trap: an electromagnet holds a steel ball h above a trapdoor switch (h from the bottom of the ball). The switch turns the
-  //         electromagnet off and starts the timer; the ball opens the trapdoor, which stops it. h = (1/2) g t^2, so t^2 against
-  //         h is a straight line through the origin with gradient 2/g. "Lets go late" adds DELAY to every time (Explore only).
+  //         electromagnet off and starts the timer; the ball opens the trapdoor, which stops it. h = (1/2) g t^2, so h against
+  //         t^2 is a straight line through the origin with gradient g/2 (5h: the papers' way round). "Lets go late" adds DELAY to every time (Explore only).
   //   gate: a weighted card LC tall is dropped from a clip, h above a light gate (h from the line across the middle of the
   //         card to the beam). The timer shows how long the card blocks the beam, so v = LC / t, and v^2 = 2 g h: v^2 against h
   //         has gradient 2g. (The mean speed over the card is the speed at the middle of that time, so g from one drop reads
@@ -608,7 +626,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function restY(){ return trap()?y0()-K*S.h-6:y0()-K*S.h; }   // centre of the ball, or of the card, before the drop
   function idx(){ var b=0; HS.forEach(function(v,i){ if(Math.abs(v-S.h)<Math.abs(HS[b]-S.h)) b=i; }); return b; }
   function reading(i,k){ return trap()?MEAS_T[i][k]:MEAS_G[i][k]/1000; }      // seconds
-  function yOf(read){ return trap()?read*read:(LC/read)*(LC/read); }           // what the analysis graph plots: t^2, or v^2
+  function yOf(read){ return trap()?read*read:(LC/read)*(LC/read); }           // the processed reading: t^2, or v^2
+  // 5h (19 Dec 2026): the IAL papers put the height on the y-axis against t² (WPH11 Jan 2020 Q11, Jan 2021 Q4, Jun 2023 Q6,
+  // Oct 2024 Q14, Jan 2025 Q7), so the trapdoor's straight line is h against t², gradient g/2. The light gate's stays v² against h,
+  // gradient 2g (v² = 2gh, as 9PH0 Jun 2025 Q12 and WPH11 Oct 2025 Q13 use v² = u² + 2as). xy() turns (h, t² or v²) into the
+  // graph's (x, y); dec() adds X, Y and the error bar along x (ex, the trapdoor's t²) or along y (ey, the light gate's v²).
+  function xy(h,y){ return trap()?[y,h]:[h,y]; }
+  function dec(r){ var q=xy(r.h,r.y); r.X=q[0]; r.Y=q[1]; r.ex=trap()?r.e:0; r.ey=trap()?0:r.e; return r; }
   function plan(){ var h=S.h, P={h:h, d:0};
     if(trap()){ P.d=(S.late&&!fixed())?DELAY:0; P.drop=h; P.end=P.d+Math.sqrt(2*h/GA); P.read=Math.round(P.end*1000)/1000; }
     else { P.t1=Math.sqrt(2*(h-LC/2)/GA); P.t2=Math.sqrt(2*(h+LC/2)/GA); P.drop=h+26/K; P.end=Math.sqrt(2*P.drop/GA); P.read=Math.round((P.t2-P.t1)*1e4)/1e4; }
@@ -627,14 +651,16 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function rowOf(i){ var r=E.rows[i]; if(!r||r.t.length<3) return null;
     var tr=trap(), u=tr?1:1000, a=r.t.map(function(x){ return x*u; }), m=+((a[0]+a[1]+a[2])/3).toFixed(tr?3:1);
     var half=(Math.max.apply(null,a)-Math.min.apply(null,a))/2||(tr?0.0005:0.05);
-    if(tr) return {i:i, h:HS[i], a:a, m:m, y:+(m*m).toFixed(3), e:2*m*half};   // t² to 3 decimal places, as the table shows it
-    var v=LC/(m/1000); return {i:i, h:HS[i], a:a, m:m, v:v, y:+(v*v).toFixed(1), e:2*v*v*half/m}; }   // v² to 1 decimal place
+    if(tr) return dec({i:i, h:HS[i], a:a, m:m, y:+(m*m).toFixed(3), e:2*m*half});   // t² to 3 decimal places, as the table shows it
+    var v=LC/(m/1000); return dec({i:i, h:HS[i], a:a, m:m, v:v, y:+(v*v).toFixed(1), e:2*v*v*half/m}); }   // v² to 1 decimal place
   function rows(){ return HS.map(function(_,i){ return rowOf(i); }).filter(Boolean); }
   function result(){ var R=rows(); if(R.length<5) return null;
-    var f=fitLine(R.map(function(r){ return [r.h,r.y]; })), a=R[0], b=R[R.length-1];
-    var mmax=((b.y+b.e)-(a.y-a.e))/(b.h-a.h), mmin=((b.y-b.e)-(a.y+a.e))/(b.h-a.h), dm=(mmax-mmin)/2;
-    var m3=+sig(f.m,3), g=trap()?2/m3:m3/2, dg=trap()?g*dm/f.m:dm/2;   // g from the gradient as it is shown, to 3 significant figures
-    return {m:f.m, c:f.c, g:g, dg:dg, mmax:mmax, mmin:mmin, a:a, b:b, n:R.length}; }
+    var f=fitLine(R.map(function(r){ return [r.X,r.Y]; })), a=R[0], b=R[R.length-1];
+    // the steepest and the shallowest lines join opposite ends of the first and the last error bars
+    var s1=[[a.X+a.ex,a.Y-a.ey],[b.X-b.ex,b.Y+b.ey]], s2=[[a.X-a.ex,a.Y+a.ey],[b.X+b.ex,b.Y-b.ey]];
+    var mmax=(s1[1][1]-s1[0][1])/(s1[1][0]-s1[0][0]), mmin=(s2[1][1]-s2[0][1])/(s2[1][0]-s2[0][0]), dm=(mmax-mmin)/2;
+    var m3=+sig(f.m,3), g=trap()?2*m3:m3/2, dg=trap()?2*dm:dm/2;   // g from the gradient as it is shown, to 3 significant figures
+    return {m:f.m, c:f.c, g:g, dg:dg, mmax:mmax, mmin:mmin, s1:s1, s2:s2, a:a, b:b, n:R.length}; }
   function pm(g,dg){ var e=Math.floor(Math.log10(dg)), dp=Math.max(0,-e), d=+dg.toFixed(dp); return g.toFixed(dp)+' ± '+d.toFixed(dp); }   // 9.8 ± 0.1
 
   // ================= the picture =================
@@ -750,7 +776,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function spec(){ var tr=trap();
     if(S.graph==='st') return {x0:0,x1:0.5,xs:0.1,xd:1,xl:'Time, t / s', y0:0,y1:1.2,ys:0.2,yd:1,yl:'Distance fallen, s / m'};
     if(S.graph==='vt') return {x0:0,x1:0.5,xs:0.1,xd:1,xl:'Time, t / s', y0:0,y1:5,ys:1,yd:0,yl:'Velocity, v / m s⁻¹'};
-    return tr?{x0:0,x1:1,xs:0.2,xd:1,xl:'Height, h / m', y0:0,y1:0.25,ys:0.05,yd:2,yl:'Time squared, t² / s²'}
+    return tr?{x0:0,x1:0.25,xs:0.05,xd:2,xl:'Time squared, t² / s²', y0:0,y1:1,ys:0.2,yd:1,yl:'Height, h / m'}
              :{x0:0,x1:1,xs:0.2,xd:1,xl:'Height, h / m', y0:0,y1:20,ys:5,yd:0,yl:'Speed squared, v² / m² s⁻²'}; }
   function gx(G,a,v){ return G.x+(v-a.x0)/(a.x1-a.x0)*G.w; }
   function gy(G,a,v){ return G.y+G.h-(v-a.y0)/(a.y1-a.y0)*G.h; }
@@ -761,28 +787,35 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     g+=txt(G.x+G.w/2,G.y+G.h+37,a.xl,{a:'middle',fs:12.5,c:'var(--ink)'});
     g+='<text transform="translate('+f1(G.x-42)+' '+f1(G.y+G.h/2)+') rotate(-90)" text-anchor="middle" font-size="12.5" fill="var(--ink)">'+a.yl+'</text>';
     return g; }
+  function segOf(a,m,c){ var x0=a.x0, x1=a.x1;   // the part of y = mx + c (m > 0) inside the graph's axes
+    if(m*x0+c<a.y0) x0=(a.y0-c)/m; if(m*x1+c>a.y1) x1=(a.y1-c)/m; return [[x0,m*x0+c],[x1,m*x1+c]]; }
   function curve(G,a,fn,u0,u1,col,w,extra){ var p=[], n=40, i, u; if(u1<=u0) return '';
     for(i=0;i<=n;i++){ u=u0+(u1-u0)*i/n; p.push([gx(G,a,u),gy(G,a,fn(u))]); } return pl(p,col,w,extra); }
   // 9aa (30 Nov 2026), IB only: the error bars are about 1 to 5 px tall at the graph's own scale, so an inset in the empty top left
   // corner shows the highest point zoomed (the same zoom both ways), with its error bar and the three lines at that point: the steepest
   // and the shallowest lines pass through the ends of its bar. A small square on the graph marks the point that is zoomed. The
   // uncertainties in the note are not changed.
-  function zoomInset(G,a,r,res){ var PX=gx(G,a,r.h), PY=gy(G,a,r.y), e=r.e/(a.y1-a.y0)*G.h, Zs=[2,5,10,20,50], Z=2, i;
-    var bw=Math.min(176,G.w*0.42), bh=Math.min(118,G.h*0.42), bx=G.x+12, by=G.y+32, cx=bx+bw/2, cy=by+20+(bh-20)/2, g='';
-    for(i=0;i<Zs.length;i++) if(e*Zs[i]<=(bh-20)/2-6) Z=Zs[i];
+  function zoomInset(G,a,r,res){ var PX=gx(G,a,r.X), PY=gy(G,a,r.Y), ex=r.ex/(a.x1-a.x0)*G.w, ey=r.ey/(a.y1-a.y0)*G.h, Zs=[2,5,10,20,50], Z=2, i;
+    // top left for v² against h; bottom right for h against t², where the line runs up the left (5h)
+    var bw=Math.min(176,G.w*0.42), bh=Math.min(118,G.h*0.42), br=trap(), bx=br?G.x+G.w-bw-12:G.x+12, by=br?G.y+G.h-bh-12:G.y+32, cx=bx+bw/2, cy=by+20+(bh-20)/2, g='';
+    for(i=0;i<Zs.length;i++) if(ey*Zs[i]<=(bh-20)/2-6 && ex*Zs[i]<=bw/2-8) Z=Zs[i];
     function T(x,y){ return [cx+(x-PX)*Z, cy+(y-PY)*Z]; }
-    function L2(h1,y1,h2,y2,col,w,ex){ var p=T(gx(G,a,h1),gy(G,a,y1)), q=T(gx(G,a,h2),gy(G,a,y2)); return ln(p[0],p[1],q[0],q[1],col,w,ex); }
-    g+=rect(PX-5,PY-5,10,10,'none',' stroke="var(--ink-soft)" stroke-width="1"')+ln(PX-5,PY-5,bx+bw,by+bh,'var(--ink-faint)',1,' stroke-dasharray="2 3"');
+    function L2(P1,P2,col,w,ex2){ var p=T(gx(G,a,P1[0]),gy(G,a,P1[1])), q=T(gx(G,a,P2[0]),gy(G,a,P2[1])); return ln(p[0],p[1],q[0],q[1],col,w,ex2); }
+    g+=rect(PX-5,PY-5,10,10,'none',' stroke="var(--ink-soft)" stroke-width="1"')+(br?ln(PX+5,PY+5,bx+bw,by,'var(--ink-faint)',1,' stroke-dasharray="2 3"'):ln(PX-5,PY-5,bx+bw,by+bh,'var(--ink-faint)',1,' stroke-dasharray="2 3"'));
     g+=rect(bx,by,bw,bh,'var(--panel)',' rx="6" stroke="var(--panel-border)" stroke-width="1.5"');
     g+='<clipPath id="ff-zclip"><rect x="'+f1(bx)+'" y="'+f1(by+20)+'" width="'+f1(bw)+'" height="'+f1(bh-20)+'"/></clipPath><g clip-path="url(#ff-zclip)">';
     if(res){
-      g+=L2(res.a.h,res.a.y-res.a.e,res.b.h,res.b.y+res.b.e,'var(--ghost)',1.3,' stroke-dasharray="2 3"');
-      g+=L2(res.a.h,res.a.y+res.a.e,res.b.h,res.b.y-res.b.e,'var(--ghost)',1.3,' stroke-dasharray="2 3"');
-      g+=L2(0,Math.max(0,res.c),1,res.c+res.m,'var(--graph)',2,' stroke-dasharray="7 5"');
+      g+=L2(res.s1[0],res.s1[1],'var(--ghost)',1.3,' stroke-dasharray="2 3"');
+      g+=L2(res.s2[0],res.s2[1],'var(--ghost)',1.3,' stroke-dasharray="2 3"');
+      var sg=segOf(a,res.m,res.c); g+=L2(sg[0],sg[1],'var(--graph)',2,' stroke-dasharray="7 5"');
     }
-    var E2=e*Z; g+=ln(cx,cy-E2,cx,cy+E2,'var(--ink)',1.5)+ln(cx-5,cy-E2,cx+5,cy-E2,'var(--ink)',1.5)+ln(cx-5,cy+E2,cx+5,cy+E2,'var(--ink)',1.5);
+    g+=bars(cx,cy,ex*Z,ey*Z);
     g+='<path d="M'+f1(cx-5)+','+f1(cy-5)+' L'+f1(cx+5)+','+f1(cy+5)+' M'+f1(cx+5)+','+f1(cy-5)+' L'+f1(cx-5)+','+f1(cy+5)+'" stroke="var(--accent)" stroke-width="2.2" fill="none"/></g>';
     g+=txt(bx+7,by+15,'×'+Z+' zoom, h = '+r.h.toFixed(2)+' m',{fs:11,c:'var(--ink)',w:600});
+    return g; }
+  function bars(X,Y,ex,ey){ var g='';   // an error bar along x, along y, or both, with its caps
+    if(ex) g+=ln(X-ex,Y,X+ex,Y,'var(--ink)',1.2)+ln(X-ex,Y-3,X-ex,Y+3,'var(--ink)',1.2)+ln(X+ex,Y-3,X+ex,Y+3,'var(--ink)',1.2);
+    if(ey) g+=ln(X,Y-ey,X,Y+ey,'var(--ink)',1.2)+ln(X-3,Y-ey,X+3,Y-ey,'var(--ink)',1.2)+ln(X-3,Y+ey,X+3,Y+ey,'var(--ink)',1.2);
     return g; }
   function graph(L,P){ var G=L.G, a=spec(), g=frameG(G,a), tr=trap(), tn=tNow(P), X, Y;
     GEO.G=G; GEO.gx=function(v){ return gx(G,a,v); }; GEO.gy=function(v){ return gy(G,a,v); };
@@ -795,39 +828,42 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       }
       if(!st&&phase==='done') g+=pg([[gx(G,a,P.d),gy(G,a,0)],[gx(G,a,P.end),gy(G,a,0)],[gx(G,a,P.end),gy(G,a,vAt(P,P.end))]],'var(--area)')+
         lab(gx(G,a,P.d+(P.end-P.d)*0.68),gy(G,a,vAt(P,P.end)*0.22),'area = distance fallen',{a:'middle',fs:11.5});
-      g+=curve(G,a,fn,0,P.end,'var(--ghost)',1.4,' stroke-dasharray="4 4"');
+      if(!S.hide.theory) g+=curve(G,a,fn,0,P.end,'var(--ghost)',1.4,' stroke-dasharray="4 4"');   // a question hides the shape until it is answered
       g+=curve(G,a,fn,0,tn,'var(--graph)',2.6);
       g+=circ(gx(G,a,tn),gy(G,a,fn(tn)),5,'var(--graph)',' stroke="var(--panel)" stroke-width="1.5"');
+      if(S.hide.theory) return g;
       g+=lab(G.x+12,G.y+20,st?'gradient = velocity: it keeps increasing':'gradient = acceleration = g',{fs:12,c:'var(--graph-ink)'});
       if(st) g+=lab(G.x+12,G.y+37,'a curve, because the '+(tr?'ball':'card')+' speeds up',{fs:11.5,c:'var(--ink-soft)'});
       else g+=lab(G.x+12,G.y+37,'a straight line: constant acceleration',{fs:11.5,c:'var(--ink-soft)'});
       return g;
     }
-    var m=tr?2/GA:2*GA, col='var(--graph)';
+    var m=tr?GA/2:2*GA, col='var(--graph)';
+    function L2(P1,P2,c2,w,ex2){ return ln(gx(G,a,P1[0]),gy(G,a,P1[1]),gx(G,a,P2[0]),gy(G,a,P2[1]),c2,w,ex2); }
     if(E.on){
       var R=rows(), res=result();
       if(res){
         if(ib()){   // IB: the steepest and the shallowest lines through the error bars
-          g+=ln(gx(G,a,res.a.h),gy(G,a,res.a.y-res.a.e),gx(G,a,res.b.h),gy(G,a,res.b.y+res.b.e),'var(--ghost)',1.1,' stroke-dasharray="2 3"');
-          g+=ln(gx(G,a,res.a.h),gy(G,a,res.a.y+res.a.e),gx(G,a,res.b.h),gy(G,a,res.b.y-res.b.e),'var(--ghost)',1.1,' stroke-dasharray="2 3"');
+          g+=L2(res.s1[0],res.s1[1],'var(--ghost)',1.1,' stroke-dasharray="2 3"');
+          g+=L2(res.s2[0],res.s2[1],'var(--ghost)',1.1,' stroke-dasharray="2 3"');
         }
-        g+=ln(gx(G,a,0),gy(G,a,Math.max(0,res.c)),gx(G,a,1),gy(G,a,res.c+res.m),col,2,' stroke-dasharray="7 5"');
+        var sg=segOf(a,res.m,res.c); g+=L2(sg[0],sg[1],col,2,' stroke-dasharray="7 5"');
         g+=lab(G.x+12,G.y+20,'line of best fit',{fs:12,c:'var(--graph-ink)'});
       }
-      R.forEach(function(r){ X=gx(G,a,r.h); Y=gy(G,a,r.y);
-        if(ib()){ var e=Math.max(2.5,r.e/(a.y1-a.y0)*G.h); g+=ln(X,Y-e,X,Y+e,'var(--ink)',1.2)+ln(X-3,Y-e,X+3,Y-e,'var(--ink)',1.2)+ln(X-3,Y+e,X+3,Y+e,'var(--ink)',1.2); }
+      R.forEach(function(r){ X=gx(G,a,r.X); Y=gy(G,a,r.Y);
+        if(ib()) g+=bars(X,Y,r.ex?Math.max(2.5,r.ex/(a.x1-a.x0)*G.w):0,r.ey?Math.max(2.5,r.ey/(a.y1-a.y0)*G.h):0);
         g+='<path d="M'+f1(X-5)+','+f1(Y-5)+' L'+f1(X+5)+','+f1(Y+5)+' M'+f1(X+5)+','+f1(Y-5)+' L'+f1(X-5)+','+f1(Y+5)+'" stroke="var(--accent)" stroke-width="2.2" fill="none"/>'; });
       if(ib() && R.length) g+=zoomInset(G,a,R[R.length-1],res);
       return g;
     }
     if(!S.hide.theory){
-      g+=ln(gx(G,a,0),gy(G,a,0),gx(G,a,1),gy(G,a,m),'var(--ghost)',1.6,' stroke-dasharray="6 5"');
+      var th=segOf(a,m,0); g+=L2(th[0],th[1],'var(--ghost)',1.6,' stroke-dasharray="6 5"');
       g+=lab(G.x+12,G.y+26,'gradient =',{fs:12.5,c:'var(--graph-ink)'});
-      g+=tr?svgFrac(G.x+104,G.y+22,'2','g',12.5,'var(--graph-ink)'):lab(G.x+92,G.y+26,'2g',{fs:12.5,c:'var(--graph-ink)'});
+      g+=tr?svgFrac(G.x+104,G.y+22,'g','2',12.5,'var(--graph-ink)'):lab(G.x+92,G.y+26,'2g',{fs:12.5,c:'var(--graph-ink)'});
     }
-    X=gx(G,a,S.h); g+=ln(X,G.y,X,G.y+G.h,'var(--ink-faint)',1,' stroke-dasharray="3 4"');
-    runs.forEach(function(r){ if(r.m!==S.method) return;
-      g+=circ(gx(G,a,r.h),gy(G,a,r.y),5,r.late?'var(--panel)':col,' stroke="'+(r.late?'var(--bad)':'var(--panel)')+'" stroke-width="'+(r.late?2.4:1.5)+'"'); });
+    if(tr){ Y=gy(G,a,S.h); g+=ln(G.x,Y,G.x+G.w,Y,'var(--ink-faint)',1,' stroke-dasharray="3 4"'); }   // the height now
+    else { X=gx(G,a,S.h); g+=ln(X,G.y,X,G.y+G.h,'var(--ink-faint)',1,' stroke-dasharray="3 4"'); }
+    runs.forEach(function(r){ if(r.m!==S.method) return; var q=xy(r.h,r.y);
+      g+=circ(gx(G,a,q[0]),gy(G,a,q[1]),5,r.late?'var(--panel)':col,' stroke="'+(r.late?'var(--bad)':'var(--panel)')+'" stroke-width="'+(r.late?2.4:1.5)+'"'); });
     return g; }
 
   // ---- the close-ups for the measure mode: the timer's display and the rule beside the ball or the card ----
@@ -884,8 +920,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(tr){
       L.push('s = ut + [[1|2]]at²','From rest, so u is 0; s is h and a is g','h = [[1|2]]gt²');
       if(!E.on&&done){ var half=0.5*T*T; L.push(hh+' = [[1|2]] × g × '+T.toFixed(3)+'²',hh+' = '+sig(half,4)+' × g','g = [[' +hh+'|'+sig(half,4)+']]','g = '+sig(S.h/half,3)+' m s⁻²'); }
-      L.push('<b>For the graph of t² against h</b>','2h = gt²','t² = [[2|g]]h','y = m x','gradient = [[2|g]]','g = [[2|gradient]]');
-      if(res) L.push('g = [[2|'+sig(res.m,3)+']]','g = '+sig(res.g,3)+' m s⁻²');
+      L.push('<b>For the graph of h against t²</b>','h = [[g|2]]t²','y = m x','gradient = [[g|2]]','g = 2 × gradient');
+      if(res) L.push('g = 2 × '+sig(res.m,3),'g = '+sig(res.g,3)+' m s⁻²');
     } else {
       L.push('v = [[height of the card|time in the beam]]');
       if(!E.on&&done){ var v=LC/T; L.push('v = [[0.0500|'+sig(T,4)+']]','v = '+sig(v,4)+' m s⁻¹'); }
@@ -913,14 +949,14 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       var R=rows(), res=result(), c=rowOf(idx());
       if(seq) s='Three drops from h = '+S.h.toFixed(2)+' m. Each time goes into the table.';
       else if(res){
-        s=tr?'<b>t² against h is a straight line through the origin</b>, so t² is directly proportional to h: the acceleration is constant. Gradient = '+sig(res.m,3)+' s² m⁻¹, which is [[2|g]], so <b>g = '+sig(res.g,3)+' m s⁻²</b>.'
+        s=tr?'<b>h against t² is a straight line through the origin</b>, so h is directly proportional to t²: the acceleration is constant. Gradient = '+sig(res.m,3)+' m s⁻², which is [[g|2]], so <b>g = 2 × '+sig(res.m,3)+' = '+sig(res.g,3)+' m s⁻²</b>.'
             :'<b>v² against h is a straight line through the origin</b>, so v² is directly proportional to h: the acceleration is constant. Gradient = '+sig(res.m,3)+' m s⁻², which is 2g, so <b>g = '+sig(res.g,3)+' m s⁻²</b>.';
         if(ib()) s+=' The steepest and the shallowest lines through the error bars give g = '+pm(res.g,res.dg)+' m s⁻², which agrees with '+gacc+' m s⁻².';
         else s+=' The accepted value is '+gacc+' m s⁻².';
         if(R.length<6) s+=' One height is still to do.';
       }
       else if(c&&phase==='done') s='h = '+S.h.toFixed(2)+' m: the mean time is '+c.m.toFixed(tr?3:1)+(tr?' s':' ms')+', and the point is plotted. Move the '+(tr?'electromagnet':'release clip')+' to another mark ('+R.length+' of 6 done).';
-      else s='<b>Experiment.</b> Drag the '+(tr?'electromagnet':'release clip')+' to each of the six marks in turn and press Release: the '+obj+' is dropped three times, and the mean time gives one point on the graph of '+(tr?'t²':'v²')+' against h.';
+      else s='<b>Experiment.</b> Drag the '+(tr?'electromagnet':'release clip')+' to each of the six marks in turn and press Release: the '+obj+' is dropped three times, and the mean time gives one point on the graph of '+(tr?'h against t²':'v² against h')+'.';
     } else if(phase==='idle'){
       s=tr?'An electromagnet holds a steel ball a height <b>h</b> above a trapdoor. Press Release: the switch turns the electromagnet off and starts the timer at the same moment. The ball opens the trapdoor, which stops the timer.'
           :'A release clip holds a weighted card a height <b>h</b> above a light gate. Press Release: the card falls through the beam, and the timer shows how long the card blocks the light.';
@@ -930,7 +966,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       var g1=gOne(P);
       s=tr?'The ball opens the trapdoor and the timer stops: <b>t = '+P.read.toFixed(3)+' s</b>. From h = [[1|2]]gt², g = '+sig(g1,3)+' m s⁻².'
           :'The card blocked the beam for <b>'+(P.read*1000).toFixed(1)+' ms</b>, so its speed at the gate was '+sig(LC/P.read,3)+' m s⁻¹. From v² = 2gh, g = '+sig(g1,3)+' m s⁻².';
-      if(tr&&S.late) s+=' Every time is 0.02 s too long, so g comes out too small: a <b>systematic error</b>. The points lie above the line.';
+      if(tr&&S.late) s+=' Every time is 0.02 s too long, so g comes out too small: a <b>systematic error</b>. The points lie to the right of the line.';
       else s+=' Change h and drop it again to build up the line.';
     } else {
       s='<b>Free fall:</b> the only force on the '+obj+' is its weight, so it accelerates at g. Its place is marked every 0.05 s: the gaps get bigger because it is speeding up. Shown '+slow+' times slower than real time.';
@@ -988,7 +1024,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     S.h=v; clearBall(); syncUI(); draw(); }
   function syncUI(){ var tr=trap(), fx=fixed();
     methodSeg.pick(S.method); graphSeg.pick(S.graph); lateSeg.pick(S.late?'yes':'no');
-    $('#ff-graph-an').textContent=tr?'t² against h':'v² against h';
+    $('#ff-graph-an').textContent=tr?'h vs t²':'v² vs h';
     $('#ff-method-lab').hidden=$('#ff-method').hidden=METHOD_FIXED;
     $('#ff-graph-lab').hidden=$('#ff-graph').hidden=fx;
     $('#ff-late-lab').hidden=$('#ff-late').hidden=fx||!tr;
@@ -998,6 +1034,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       .map(function(j){ return '<button type="button" data-v="'+j[0]+'" aria-pressed="false">'+j[1]+'</button>'; }).join('');
     hIn.min=fx?0.25:0.2; hIn.max=1; hIn.step=fx?0.15:0.05; hIn.value=S.h;
     $('#ff-hl').textContent=MEAS?(tr?'Move the electromagnet':'Move the release clip'):'Height, h';
+    qShow();
     expBtn.setAttribute('aria-pressed',String(E.on));
     handle.setAttribute('aria-label',(tr?'Height of the ball above the trapdoor':'Height of the card above the light gate')+'. Use the up and down arrow keys.');
     handle.setAttribute('aria-valuemin',fx?'0.25':'0.20'); handle.setAttribute('aria-valuemax','1.00');
@@ -1014,15 +1051,15 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   resetBtn.addEventListener('click', function(){ if(phase==='idle'&&!seq){ runs=[]; if(E.on){ E.rows={}; E.last=null; lastRuns=''; } if(MEAS) M.n=[0,0,0,0,0,0]; } reset(); });
   slowBtn.addEventListener('click', function(){ toggle(slowBtn); lastNote=''; if(phase!=='fall') draw(); });
   expBtn.addEventListener('click', function(){ setExp(!E.on); });
-  hIn.addEventListener('input', function(){ setH(+hIn.value); });
+  hIn.addEventListener('input', function(){ if(!LOCK) setH(+hIn.value); });
   // drag the electromagnet (or the clip) up and down; the arrow keys do the same
   function vpt(e){ var p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
   var drag=null;
-  handle.addEventListener('pointerdown', function(e){ if(busy()) return; drag={off:vpt(e).y-restY()}; try{ handle.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); handle.focus(); });
+  handle.addEventListener('pointerdown', function(e){ if(busy()||LOCK) return; drag={off:vpt(e).y-restY()}; try{ handle.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); handle.focus(); });
   handle.addEventListener('pointermove', function(e){ if(!drag) return; var yc=vpt(e).y-drag.off; setH(trap()?(y0()-6-yc)/K:(y0()-yc)/K); });
   function endDrag(){ drag=null; }
   handle.addEventListener('pointerup', endDrag); handle.addEventListener('pointercancel', endDrag);
-  handle.addEventListener('keydown', function(e){ if(busy()) return; var st=fixed()?0.15:0.05, d=e.key==='ArrowUp'||e.key==='ArrowRight'?st:e.key==='ArrowDown'||e.key==='ArrowLeft'?-st:0;
+  handle.addEventListener('keydown', function(e){ if(busy()||LOCK) return; var st=fixed()?0.15:0.05, d=e.key==='ArrowUp'||e.key==='ArrowRight'?st:e.key==='ArrowDown'||e.key==='ArrowLeft'?-st:0;
     if(e.key==='Home'){ e.preventDefault(); setH(0); return; } if(e.key==='End'){ e.preventDefault(); setH(1); return; }
     if(d){ e.preventDefault(); setH(S.h+d); } });
   window.addEventListener('resize', draw);
@@ -1185,7 +1222,125 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   // ---- end of teach kit ----
 
-  // start-up: ?level=ial or ib, ?method=trap or gate, ?show=exp or measure, ?graph=st, vt or an, ?h=0.60
+
+  // ================= Questions (?show=predict; TODO 5h, 19 Dec 2026, Opus) =================
+  // Kinds from the IAL Past Paper Index and the IB Physics Question Index (CP1, spec 1, 2, 11; IB A.1), not written from memory:
+  //   ratio: the time for four times (or a quarter of) the height (IB 13 Nov P1 HL Q2, fall times for 2h and h; WPH11 Jan 2026 Q2,
+  //          distance fallen against time; WPH11 Oct 2019 Q9, s = ½gt²);
+  //   late:  a timing error and whether g comes out too large or too small (WPH11 Jun 2024 Q8, Jun 2022 Q5, Jan 2023 Q4);
+  //   grad:  the gradient of h against t², which axes give gradient g, and the gradient of v² against h (WPH11 Jan 2021 Q4,
+  //          Jun 2023 Q6, Jan 2025 Q7, Oct 2024 Q14(b); WPH01 Oct 2017 Q4, velocity against displacement from v² = u² + 2as);
+  //   gate:  the time in the beam for four times the height (v = length ÷ time: WPH11 Oct 2025 Q13, 9PH0/03 Jun 2025 Q12);
+  //   shape: the s–t or v–t graph of the fall (IB 05 May TZ1 P1 HL Q6; the IAL "pick the graph" MCQs counted for motion-ial.html);
+  //   half:  the distance fallen in half the time (IB 19 Nov P1 HL Q3, odd-number ratios; 25 Nov TZ3 P1A Q1).
+  // Each question sets up the picture (Questions locks h), the student picks an option and presses Check, then the drop plays.
+  var QM=false, LOCK=false, Q={order:[], n:0, done:0, right:0, pick:null, phase:'ask', F:null}, qCard=$('#ff-q');
+  var modeSeg=segGroup($('#ff-mode'), function(v){ setMode(v==='predict'); });
+  function shuf(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+  function any(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function sec(x){ return x.toFixed(3)+' s'; }
+  function msec(x){ return (x*1000).toFixed(1)+' ms'; }
+  function addRuns(hs){ hs.forEach(function(h){ var P=FF.plan({h:h, late:false}); runs.push({m:S.method, h:h, late:false, y:yOf(P.read)}); }); }
+  var KINDS={
+    ratio:function(){ var pr=any([[0.20,0.80],[0.25,1.00],[1.00,0.25],[0.80,0.20]]), a=pr[0], b=pr[1], up=b>a;
+      var ta=FF.plan({method:'trap', h:a, late:false}).read, tb=FF.plan({method:'trap', h:b, late:false}).read;
+      return {t:'Four times '+(up?'higher':'lower'),
+        ask:'From h = '+a.toFixed(2)+' m the timer reads '+sec(ta)+'. The electromagnet is moved to h = '+b.toFixed(2)+' m. What will the timer read?',
+        opts:[[sec(tb),1],
+              [sec(ta*(up?4:0.25)),0,'Time is not proportional to height. h = [[1|2]]gt², so h is proportional to t².'],
+              [sec(ta*(up?Math.SQRT2:Math.SQRT1_2)),0,'That is the time for '+(up?'twice':'half')+' the height.'],
+              [sec(ta),0,'The ball falls '+(up?'further, so it takes longer.':'a shorter distance, so it takes less time.')]],
+        explain:'h = [[1|2]]gt², so t is proportional to √h. '+(up?'Four times the height gives √4 = 2 times the time.':'A quarter of the height gives √¼ = half the time.'),
+        setup:function(){ set({method:'trap', late:false, graph:'st', hide:{}, clear:true, h:a}); seek('end'); },
+        reveal:function(){ set({h:b}); play(); }}; },
+    late:function(){
+      return {t:'Lets go late',
+        ask:'The electromagnet holds the ball for 0.02 s after the switch has started the timer. The ball is dropped from h = 0.60 m. Where will its point be on the graph of h against t², and how does g from that drop compare with the true value?',
+        opts:[['To the right of the line, and g is too small',1],
+              ['To the left of the line, and g is too large',0,'The timer runs for longer than the fall, so t is too long, not too short.'],
+              ['On the line, and g is unchanged',0,'Every time has the extra 0.02 s in it, so t² is too large.'],
+              ['To the right of the line, and g is too large',0,'The point is to the right, but a larger t gives a smaller g = [[2h|t²]].']],
+        explain:'The timer starts 0.02 s before the ball falls, so the time is too long and t² too large: the point is to the right of the line, and g = [[2h|t²]] comes out too small. The same delay is in every time: a <b>systematic error</b>.',
+        setup:function(){ set({method:'trap', late:false, graph:'an', hide:{}, clear:true, h:0.60}); addRuns([0.30,0.45,0.75,0.90]); draw(); },
+        reveal:function(){ set({late:true, h:0.60}); play(); }}; },
+    grad:function(){ var v=any(['gh','axes','gate']), tr=v!=='gate';
+      var F={t:'The gradient', setup:function(){ set({method:tr?'trap':'gate', late:false, graph:'an', hide:{theory:true}, clear:true, h:0.50}); addRuns([0.25,0.40,0.55,0.70,0.85,1.00]); draw(); },
+        reveal:function(){ set({hide:{}}); play(); }};
+      if(v==='gh'){ F.ask='The ball falls from rest. What is the gradient of the graph of h against t²?';
+        F.opts=[['[[g|2]]',1],['g',0,'That is the gradient of 2h against t².'],['2g',0,'That is the gradient of v² against h, for the light gate.'],['[[2|g]]',0,'That is the gradient of t² against h, with the axes the other way round.']];
+        F.explain='From rest, s = ut + [[1|2]]at² gives h = [[g|2]]t². Compare with y = mx: the gradient is [[g|2]], so g = 2 × gradient.'; }
+      else if(v==='axes'){ F.ask='A ball is timed falling from rest through several heights h. Which graph has a gradient equal to g?';
+        F.opts=[['2h against t²',1],['h against t²',0,'Its gradient is [[g|2]].'],['t² against 2h',0,'Its gradient is [[1|g]].'],['h against 2t²',0,'Its gradient is [[g|4]].']];
+        F.explain='h = [[1|2]]gt², so 2h = gt². Compare with y = mx: 2h against t² is a straight line through the origin with gradient g.'; }
+      else { F.ask='The card falls h from rest to the light gate, and its speed there is v. What is the gradient of the graph of v² against h?';
+        F.opts=[['2g',1],['g',0,'v² = 2gh, so the gradient has the 2 in it.'],['[[g|2]]',0,'That is the gradient of h against t², for the trapdoor.'],['√(2g)',0,'That would be the gradient of v against √h.']];
+        F.explain='v² = u² + 2as with u = 0, a = g and s = h gives v² = 2gh. Compare with y = mx: the gradient is 2g, so g = [[gradient|2]].'; }
+      return F; },
+    gate:function(){ var pr=any([[0.25,1.00],[1.00,0.25]]), a=pr[0], b=pr[1], up=b>a;
+      var ta=FF.plan({method:'gate', h:a}).read, tb=FF.plan({method:'gate', h:b}).read;
+      return {t:'Time in the beam',
+        ask:'From h = '+a.toFixed(2)+' m the card blocks the beam for '+msec(ta)+'. The clip is moved to h = '+b.toFixed(2)+' m. How long will the card block the beam?',
+        opts:[[msec(tb),1],
+              [msec(ta*(up?0.25:4)),0,'That would need '+(up?'four times':'a quarter of')+' the speed, which is '+(up?'16 times':'a sixteenth of')+' the height.'],
+              [msec(ta*(up?Math.SQRT1_2:Math.SQRT2)),0,'That is the time for '+(up?'twice':'half')+' the height.'],
+              [msec(ta),0,'The card is '+(up?'faster':'slower')+' at the gate, so the time in the beam changes.']],
+        explain:'v² = 2gh, so v is proportional to √h: '+(up?'four times the height doubles the speed':'a quarter of the height halves the speed')+'. The card is the same length, so v = [[length|time]] means the time in the beam '+(up?'halves':'doubles')+'.',
+        setup:function(){ set({method:'gate', late:false, graph:'st', hide:{}, clear:true, h:a}); seek('end'); },
+        reveal:function(){ set({h:b}); play(); }}; },
+    shape:function(){ var st=Math.random()<0.5;
+      var F={t:st?'Distance against time':'Velocity against time',
+        setup:function(){ set({method:'trap', late:false, graph:st?'st':'vt', hide:{theory:true}, clear:true, h:0.80}); seek('start'); },
+        reveal:function(){ set({hide:{}}); play(); }};
+      if(st){ F.ask='The ball is released from rest and falls 0.80 m. Which describes the graph of distance fallen against time?';
+        F.opts=[['A curve that gets steeper',1],['A straight line through the origin',0,'That would be a constant velocity, but the ball speeds up.'],['A curve that gets less steep',0,'That would mean the ball slows down.'],['A curve that becomes a straight line',0,'That happens when an object reaches terminal velocity. For a small steel ball over 0.80 m, air resistance is negligible.']];
+        F.explain='The gradient of a distance–time graph is the velocity. The velocity increases all the way down, so the curve gets steeper (s = [[1|2]]gt²).'; }
+      else { F.ask='The ball is released from rest and falls 0.80 m. Which describes the graph of velocity against time?';
+        F.opts=[['A straight line through the origin',1],['A curve that gets steeper',0,'That would mean the acceleration increases, but g is constant.'],['A horizontal line',0,'That would be a constant velocity.'],['A curve that levels off',0,'That happens when an object reaches terminal velocity. For a small steel ball over 0.80 m, air resistance is negligible.']];
+        F.explain='The gradient of a velocity–time graph is the acceleration, g, which is constant, so the line is straight. It starts at the origin because the ball starts from rest (v = u + at with u = 0).'; }
+      return F; },
+    half:function(){
+      return {t:'Half the time',
+        ask:'The ball falls h = 0.80 m from rest in a time T. How far has it fallen after half the time, [[T|2]]?',
+        opts:[['0.20 m, a quarter of h',1],['0.40 m, half of h',0,'The ball is slower in the first half of the time, so it covers less than half the distance.'],['0.60 m, three quarters of h',0,'That is the distance it covers in the second half of the time.'],['0.57 m',0,'That is how far it falls in a time of [[T|√2]].']],
+        explain:'s = [[1|2]]gt², so s is proportional to t². Half the time gives a quarter of the distance, as 0.5² = 0.25: so 0.20 m. The ball covers the other three quarters in the second half, because it is moving faster.',
+        setup:function(){ set({method:'trap', late:false, graph:'st', hide:{theory:true}, clear:true, h:0.80}); seek('start'); },
+        reveal:function(){ set({hide:{}}); seek('halft'); }}; }
+  };
+  function deal(){
+    if(!Q.order.length) Q.order=shuf(Object.keys(KINDS));
+    var F=KINDS[Q.order.shift()](), o=shuf(F.opts.map(function(x){ return {text:x[0], ok:!!x[1], why:x[2]||''}; }));
+    F.opts=o; F.right=0; o.forEach(function(x,k){ if(x.ok) F.right=k; });
+    Q.F=F; Q.pick=null; Q.phase='ask'; Q.n++;
+    F.setup(); qRender(); syncUI(); }
+  function qRender(){ var F=Q.F, done=Q.phase==='done', h;
+    if(!F) return;
+    h='<div class="qhead"><span>Question '+Q.n+'</span><span class="score">'+Q.right+' of '+Q.done+' right</span></div>';
+    h+='<p class="qprompt"><b>'+F.t+'.</b> '+FR(F.ask)+'</p><div class="qopts" role="group" aria-label="Your answer">'+F.opts.map(function(x,k){
+      var c=done?(k===F.right?' class="is-right"':k===Q.pick?' class="is-wrong"':''):'';
+      return '<button type="button" data-k="'+k+'" aria-pressed="'+(Q.pick===k)+'"'+c+(done?' disabled':'')+'>'+FR(x.text)+'</button>'; }).join('')+'</div>';
+    if(done){ var ok=Q.pick===F.right, w=F.opts[Q.pick].why;
+      h+='<p class="qverdict '+(ok?'ok':'no')+'" aria-live="polite"><b>'+(ok?'Right.':'Not quite.')+'</b> '+(!ok&&w?FR(w)+' ':'')+FR(F.explain)+'</p>'; }
+    h+='<div class="qbtns">'+(done?'<button class="btn btn-primary" type="button" data-q="next">Next question</button><button class="btn" type="button" data-q="again">Watch again</button>'
+      :'<button class="btn btn-primary" type="button" data-q="check"'+(Q.pick==null?' disabled':'')+'>Check</button>')+'</div>';
+    qCard.innerHTML=h; }
+  qCard.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b||b.disabled||!Q.F) return;
+    if(b.dataset.k!=null && Q.phase==='ask'){ Q.pick=+b.dataset.k; qRender(); var n=qCard.querySelector('[data-k="'+Q.pick+'"]'); if(n) n.focus(); return; }
+    var a=b.dataset.q;
+    if(a==='check'){ Q.phase='done'; Q.done++; if(Q.pick===Q.F.right) Q.right++; qRender(); Q.F.reveal(); syncUI(); var nx=qCard.querySelector('[data-q="next"]'); if(nx) nx.focus(); }
+    else if(a==='next'){ deal(); var f=qCard.querySelector('.qopts button'); if(f) f.focus(); }
+    else if(a==='again'){ Q.F.setup(); Q.F.reveal(); syncUI(); } });
+  function qShow(){ var on=QM, ask=on&&Q.phase==='ask';
+    qCard.hidden=!on;
+    ['#ff-cgrid','#ff-exp','.stage .under .sliders','#ff-note'].forEach(function(q){ var el=$(q); if(el) el.hidden=on; });
+    if(on){ $('#ff-jump-wrap').hidden=true; $('#ff-work').hidden=true; runsEl.hidden=true; $('#ff-stats').hidden=true; }   // the verdict says what happened; the stage stays within 1366 × 657
+    goBtn.hidden=ask; }
+  function setMode(on){ QM=LOCK=!!on;
+    if(on){ if(E.on){ E.on=false; E.rows={}; E.last=null; lastRuns=''; } Q.order=[]; Q.n=0; Q.done=0; Q.right=0; deal(); }
+    else { Q.F=null; qCard.innerHTML=''; set({hide:{}, clear:true, late:false, graph:'st'}); }
+    syncUI(); draw(); }
+  $('#ff-mode').hidden=MEAS;
+
+  // start-up: ?level=ial or ib, ?method=trap or gate, ?show=exp, measure or predict, ?graph=st, vt or an, ?h=0.60
   var m;
   if((m=QS.match(/[?&]method=(trap|gate)\b/))){ S.method=m[1]; METHOD_FIXED=MEAS||EMBED; }
   if(PW_LEVEL==='ib') levelSeg.pick('ib');
@@ -1195,9 +1350,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   else if(/[?&]show=exp\b/.test(QS)){ E.on=true; S.graph='an'; S.h=0.25; }
   if(!MEAS && !EMBED && window.self===window.top){
     document.querySelector('.stage .under').appendChild(runsEl);   // the Experiment's table stays under the picture, not behind Notes
-    teachPage({svg:svg, mode:'ff-mode', strip:['ff-cgrid','ff-jump-wrap'], q:null});
+    teachPage({svg:svg, mode:'ff-mode', strip:['ff-cgrid','ff-jump-wrap'],
+      q:(PW_LEVEL==='ib')?null:{href:'../free-fall-practical.html#experiment', label:'Student version: core practical &rarr;'}});
   }
   syncUI(); setH(S.h,true);
+  if(!MEAS && /[?&]show=predict\b/.test(QS)){ modeSeg.pick('predict'); setMode(true); }
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".

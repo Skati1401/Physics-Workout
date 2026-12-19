@@ -14,14 +14,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SEP = '<span class="sep" aria-hidden="true">›</span>'
 
-# (id, tab label, panel heading, spec badges HTML, HL tab?)
+# (id, tab label, panel heading, spec badges HTML, HL tab?), or ('cp', href, label, title) for a practical link
 LEVELS = {
     'ial': {
         'file': 'forces-newtons-laws-ial.html',
         'title': "Forces and Newton's Laws Workout",
         'store': 'ial-8-forces-newtons-laws-v1',
         'desc': "Edexcel International A Level Physics Unit 1 revision (spec 8 to 10 and 12) with the free-body diagram, Newton's laws and skydiver animations and their questions, calculations and exam-style multiple-choice questions: "
-                "free-body force diagrams and the centre of gravity, ΣF = ma and Newton's first law, terminal velocity, weight and gravitational field strength, and Newton's third law pairs.",
+                "free-body force diagrams and the centre of gravity, ΣF = ma and Newton's first law, terminal velocity, weight and gravitational field strength, and Newton's third law pairs Links to core practical 1.",
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-1">Unit 1</a>' + SEP,
         'note': '',
         'tabs': [
@@ -32,6 +32,7 @@ LEVELS = {
             ('diagram', 'Pick the Diagram MCQs', 'Pick the Diagram', '<b>8</b><b>9</b>', False),
             ('equation', 'Which Equation? MCQs', 'Which Equation?', '<b>9</b><b>10</b>', False),
             ('explain', 'Explain MCQs', 'Laws and Definitions', '<b>9</b><b>10</b><b>12</b>', False),
+            ('cp', 'free-fall-practical.html', 'CP1 Practical &rarr;', 'Core practical 1: the acceleration of free fall'),
         ],
     },
 }

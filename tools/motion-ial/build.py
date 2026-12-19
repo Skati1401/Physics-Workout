@@ -14,14 +14,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SEP = '<span class="sep" aria-hidden="true">›</span>'
 
-# (id, tab label, panel heading, spec badges HTML, HL tab?)
+# (id, tab label, panel heading, spec badges HTML, HL tab?), or ('cp', href, label, title) for a practical link
 LEVELS = {
     'ial': {
         'file': 'motion-ial.html',
         'title': 'Motion Workout',
         'store': 'ial-1-motion-v1',
         'desc': 'Edexcel International A Level Physics Unit 1 revision (spec 1 to 3) with the motion graphs animation and its questions, calculations on every equation of uniformly accelerated motion and exam-style multiple-choice questions: '
-                'displacement&ndash;time, velocity&ndash;time and acceleration&ndash;time graphs, gradients, tangents and areas, average and instantaneous velocity, free fall and bouncing balls.',
+                'displacement&ndash;time, velocity&ndash;time and acceleration&ndash;time graphs, gradients, tangents and areas, average and instantaneous velocity, free fall and bouncing balls Links to core practical 1.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-1">Unit 1</a>' + SEP,
         'note': '',
         'tabs': [
@@ -30,6 +30,7 @@ LEVELS = {
             ('pickgraph', 'Pick the Graph MCQs', 'Pick the Graph', '<b>2</b><b>3</b>', False),
             ('readgraph', 'Read the Graph MCQs', 'Read the Graph', '<b>2</b><b>3</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>1</b><b>2</b><b>3</b>', False),
+            ('cp', 'free-fall-practical.html', 'CP1 Practical &rarr;', 'Core practical 1: the acceleration of free fall'),
         ],
     },
 }
