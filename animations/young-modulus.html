@@ -483,7 +483,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div class="stat up"><small>Young modulus E</small><strong id="ym-E"></strong></div>
       </div>
       <div class="rtable-wrap" id="ym-tablewrap" hidden><table class="rtable" id="ym-table"></table></div>
-      <p class="hint" id="ym-hint">The hanger is the first 100 g. On the graph, P is the limit of proportionality, EL the elastic limit and Y the yield point.</p>
+      <p class="hint" id="ym-hint">The hanger is the first 100 g; in Experiment it goes on first, as a starting load to keep the wire taut. On the graph, P is the limit of proportionality, EL the elastic limit and Y the yield point.</p>
       <details class="working" id="working">
         <summary>Show working</summary>
         <div class="eq" id="ym-eq"></div>
@@ -610,12 +610,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     // Experiment and measure mode: the marker is read to the nearest 0.5 mm. Each reading carries a small fixed error (this pattern, times a
     // quarter of a millimetre or less), so a reading never goes the wrong way and a reading taken again is the same.
     var ERR=[0,0.2,-0.4,0.3,0.6,0.4,-0.5,0.3,-0.2,0.1,-0.3];
-    // Fixed readings for the practical page (copper, 0.19 mm, x = 3.000 m, hanger and masses from 0 to 600 g): the marker's reading in mm, and the
+    // Fixed readings for the practical page (copper, 0.19 mm, x = 3.000 m): the marker's reading in mm with k hundred grams on (MEAS_R[k]; the hanger,
+    // 100 g, is the starting load, so the readings used are k = 1 to 6, 0 to 500 g added; 20 Dec 2026, TODO 5j), and the
     // micrometer's reading at three places along the wire. The practical page checks the student's table against the same numbers:
     // YM_R, YM_D and YM_X in tools/practical-gen/practicals/young-modulus/content.js must match MEAS_R, MEAS_D and MEAS_X.
-    var MEAS_X=3.00, MEAS_N=6, MEAS_R=[20.0,21.0,21.5,22.5,23.5,24.5,25.0], MEAS_D=[0.19,0.18,0.20];
+    var MEAS_X=3.00, MEAS_N=6, MEAS_R=[20.0,21.0,22.0,22.5,23.5,24.5,25.5], MEAS_D=[0.19,0.18,0.20];
     var mi=0, di=0, gi=0, n=0, from=0, f=0, sMax=0, broken=false, fall=0, unloading=false, complete=false, EXP=false, readings=[], newN=-1, lastRun=null, L=null,
-        running=false, raf=0, last=0, mic=0;
+        running=false, raf=0, last=0, mic=0, B0=20;
 
     function mat(){ return MATS[mi]; }
     function dmm(){ return DIAS[di]; }
@@ -641,6 +642,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       var step=0.1*G/A()/mat().E*X()*1000;
       return R0+r05(extAt(k)+ERR[k]*Math.min(0.25,0.4*step)); }
     function cap(){ return MEAS ? MEAS_N : NMAX; }
+    // Experiment and measure mode start with the hanger (100 g) on as a small starting load, to make the wire taut and straight: x and the
+    // first marker reading B0 are taken with it on, and F is the force added after it (WPH11 Jan 2026 Q16(a), Jan 2024 Q17(c); 20 Dec 2026)
+    function N0(){ return (EXP || MEAS) ? 1 : 0; }
     function atRest(){ return !running && f===n; }
     // where the marker stands on the rule now (mm). Explore: the true place. Experiment and measure mode: on the mark that is recorded.
     function shown(){ if(!(EXP || MEAS)) return R0+extAt(f);
@@ -790,14 +794,14 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     function pt(R,s,top){ var e=strain(R.m,s,top===undefined?s:top); return gi===0 || EXP ? {x:e*R.x*1000, y:s*area(R.d)} : {x:e*1e3, y:s/1e6}; }
     function reach(R){ return Math.min(NMAX*0.1*G/area(R.d), R.m.su); }
     function cross(cx,cy){ var q=4.5; return '<path d="M'+f1(cx-q)+','+f1(cy-q)+' L'+f1(cx+q)+','+f1(cy+q)+' M'+f1(cx+q)+','+f1(cy-q)+' L'+f1(cx-q)+','+f1(cy+q)+'" stroke="var(--ink)" stroke-width="1.8" fill="none"/>'; }
-    function linear(){ return readings.filter(function(r){ return r.k>=1 && r.up!==null && sig(r.k)<=mat().sp; }); }
+    function linear(){ return readings.filter(function(r){ return r.k>N0() && r.up!==null && sig(r.k)<=mat().sp; }); }
     // the best-fit line through the origin for the readings on the straight part: extension (mm) for each newton
-    function fit(){ var q=linear(), a=0, b=0; q.forEach(function(r){ a+=r.F*(r.up-R0); b+=r.F*r.F; }); return q.length>=2 && a>0 ? {mmPerN:a/b, n:q.length} : null; }
+    function fit(){ var q=linear(), a=0, b=0; q.forEach(function(r){ a+=r.F*(r.up-B0); b+=r.F*r.F; }); return q.length>=2 && a>0 ? {mmPerN:a/b, n:q.length} : null; }
     function graph(){
       var P=L.Gr, g='', R=cur(), i, xn, yn, xa, ya, xl, yl, title, pts=[], p, s, sNow=broken ? R.top : sig(f), m=R.m;
       xn=pt(R,Math.max(R.top,Math.min(reach(R),m.sy))).x; yn=pt(R,reach(R)).y;
       if(lastRun && !EXP){ xn=Math.max(xn,pt(lastRun,lastRun.top).x); yn=Math.max(yn,pt(lastRun,lastRun.top).y); }
-      if(EXP){ yn=NMAX*0.1*G; readings.forEach(function(r){ if(r.up!==null) xn=Math.max(xn,r.up-R0); if(r.dn!==null) xn=Math.max(xn,r.dn-R0); }); }
+      if(EXP){ yn=NMAX*0.1*G; readings.forEach(function(r){ if(r.up!==null) xn=Math.max(xn,r.up-B0); if(r.dn!==null) xn=Math.max(xn,r.dn-B0); }); }
       xa=niceAxis(xn*1.08); ya=niceAxis(gi===0 || EXP ? Math.max(yn,NMAX*0.1*G) : yn*1.04);
       if(gi===0 || EXP){ xl='extension Δx / mm'; yl='force F / N'; title='Force against extension'; }
       else { xl='strain ε / 10⁻³'; yl='stress σ / MPa'; title='Stress against strain'; }
@@ -809,10 +813,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       g+=txt(P.x+P.w/2,P.y+P.h+33,xl,{a:'middle',fs:12})+txt(P.x-40,P.y+P.h/2,yl,{a:'middle',fs:12,x:' transform="rotate(-90 '+f1(P.x-40)+' '+f1(P.y+P.h/2)+')"'});
       if(EXP){
         g+=txt(P.x+8,P.y+16,'× loading',{fs:11.5,halo:1})+txt(P.x+8,P.y+31,'○ unloading',{fs:11.5,halo:1});
-        if(complete){ var q=fit(), top; if(q){ top=Math.min(xa.max,ya.max*q.mmPerN,mat().sp*A()*q.mmPerN*1.12);
+        if(complete){ var q=fit(), top; if(q){ top=Math.min(xa.max,ya.max*q.mmPerN,(mat().sp*A()-N0()*0.1*G)*q.mmPerN*1.12);
           g+=ln(GX(0),GY(0),GX(top),GY(top/q.mmPerN),'var(--c)',2,' stroke-dasharray="6 4"'); } }
-        readings.forEach(function(r){ if(r.dn!==null) g+='<circle cx="'+f1(GX(r.dn-R0))+'" cy="'+f1(GY(r.F))+'" r="5.4" fill="none" stroke="var(--c)" stroke-width="1.7"/>'; });
-        readings.forEach(function(r){ if(r.up!==null) g+=cross(GX(r.up-R0),GY(r.F)); });
+        readings.forEach(function(r){ if(r.dn!==null) g+='<circle cx="'+f1(GX(r.dn-B0))+'" cy="'+f1(GY(r.F))+'" r="5.4" fill="none" stroke="var(--c)" stroke-width="1.7"/>'; });
+        readings.forEach(function(r){ if(r.up!==null) g+=cross(GX(r.up-B0),GY(r.F)); });
         return g;
       }
       if(lastRun){ pts=[]; for(i=0;i<=48;i++){ p=pt(lastRun,lastRun.top*i/48); pts.push([GX(p.x),GY(p.y)]); }
@@ -846,8 +850,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     }
     function table(){
       var wrap=$('#ym-tablewrap'); wrap.hidden=!EXP || MEAS; if(wrap.hidden) return;
-      var h='<thead><tr><th>mass / g</th><th>F / N</th><th>loading / mm</th><th>unloading / mm</th></tr></thead><tbody>';
-      readings.forEach(function(r){ h+='<tr'+(r.k===newN?' class="new"':'')+'><td>'+r.k*100+'</td><td>'+fx(r.F,2)+'</td><td>'+(r.up===null?'':fx(r.up,1))+'</td><td>'+(r.dn===null?'':fx(r.dn,1))+'</td></tr>'; });
+      var h='<thead><tr><th>mass added / g</th><th>F / N</th><th>loading / mm</th><th>unloading / mm</th></tr></thead><tbody>';
+      readings.forEach(function(r){ h+='<tr'+(r.k===newN?' class="new"':'')+'><td>'+(r.k-N0())*100+'</td><td>'+fx(r.F,2)+'</td><td>'+(r.up===null?'':fx(r.up,1))+'</td><td>'+(r.dn===null?'':fx(r.dn,1))+'</td></tr>'; });
       $('#ym-table').innerHTML=h+'</tbody>';
     }
     function eq(){
@@ -872,29 +876,29 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     }
     function conclusion(){
       var m=mat(), q=fit(), top=0, back=null, h, off;
-      readings.forEach(function(r){ if(r.up!==null) top=Math.max(top,r.up-R0); if(r.k===0 && r.dn!==null) back=r.dn-R0; });
+      readings.forEach(function(r){ if(r.up!==null) top=Math.max(top,r.up-B0); if(r.k===N0() && r.dn!==null) back=r.dn-B0; });
       if(top<1.5 && !broken) return 'Run complete. The largest extension was only '+fx(top,1)+' mm, read to the nearest 0.5 mm, so the percentage uncertainty is far too large to find E. Use a longer wire or a thinner wire to get a larger extension.';
-      off=readings.filter(function(r){ return r.k>=1 && r.up!==null && sig(r.k)>m.sp; }).length;
+      off=readings.filter(function(r){ return r.k>N0() && r.up!==null && sig(r.k)>m.sp; }).length;
       h=q ? 'The best-fit line through the straight part has a gradient of '+g3(1/q.mmPerN)+' N mm⁻¹, so E = gradient × x/A = '+sci(1000/q.mmPerN*X()/A(),3)+' Pa. ' : 'Too few readings lie on the straight part to find a gradient. ';
       if(off) h+='The last '+(off===1 ? 'reading lies' : off+' readings lie')+' off the line: the wire was past its limit of proportionality. ';
       if(broken) h+='The wire broke as the next mass went on.';
       else if(back>0) h+='With the masses off, the marker stayed '+fx(back,1)+' mm from where it started: a permanent extension, so the wire went past its elastic limit (plastic deformation).';
-      else h+='With the masses off, the marker went back to '+fx(R0,1)+' mm: the deformation was elastic.';
+      else h+='With the masses off, the marker went back to '+fx(B0,1)+' mm: the deformation was elastic.';
       return h;
     }
     function note(){
-      var m=mat(), h, p=perm(), load=n*100;
+      var m=mat(), h, p=perm(), load=n*100, add=(n-N0())*100;
       if(MEAS){
         h=running ? 'Wait for the marker to settle.'
-          : n===0 ? 'Read the marker against the rule with no load, to the nearest 0.5 mm. Read the micrometer at each of the three places and the tape at the marker. Then add the hanger (100 g) and read the marker again.'
-          : n>=MEAS_N ? 'Read the marker for '+load+' g. That is the largest load here. Take the masses off one at a time: does the marker go back to where it started?'
-          : 'Read the marker for '+load+' g, to the nearest 0.5 mm. Then add the next 100 g, or take one off to check a reading.';
+          : n===N0() ? 'The hanger (100 g) is already on as a small starting load: without it the wire is slack and not straight, so its length and the marker would not be true. Read the marker to the nearest 0.5 mm, the micrometer at each of the three places and the tape at the marker, all with the hanger on. Then add 100 g and read the marker again.'
+          : n>=MEAS_N ? 'Read the marker with '+add+' g added. That is the largest load here. Take the masses off one at a time: does the marker go back to its first reading?'
+          : 'Read the marker with '+add+' g added, to the nearest 0.5 mm. Then add the next 100 g, or take one off to check a reading.';
       } else if(EXP){
         if(running) h='Wait for the marker to settle before it is read.';
         else if(complete) h=conclusion();
-        else if(unloading) h='Unloading: each reading goes in the unloading column and is plotted as a circle. Take the masses off until the wire carries no load.';
-        else if(n===0) h='Experiment: the marker reads '+fx(R0,1)+' mm with no load. Add 100 g at a time: each reading of the marker (to 0.5 mm) goes into the table and is plotted. Stop when you choose, then take the masses off one at a time.';
-        else h=load+' g on: the marker reads '+fx(reading(n),1)+' mm. Add another 100 g, or start taking the masses off.'+(n>=cap() ? ' This is the largest load here.' : '');
+        else if(unloading) h='Unloading: each reading goes in the unloading column and is plotted as a circle. Take the masses off until only the hanger is left.';
+        else if(n===N0()) h='Experiment: the hanger (100 g) is on from the start as a small starting load, to make the wire taut and straight, so x and the first reading ('+fx(B0,1)+' mm) are taken with it on and Δx is measured from there. Add 100 g at a time: each reading of the marker (to 0.5 mm) goes into the table and is plotted against the force added. Stop when you choose, then take the masses off one at a time.';
+        else h=add+' g added: the marker reads '+fx(reading(n),1)+' mm. Add another 100 g, or start taking the masses off.'+(n>=cap() ? ' This is the largest load here.' : '');
       } else if(broken) h='The wire has broken. The stress when it broke, about '+g3(m.su/1e6)+' MPa, is the breaking stress of this '+m.lc+'.';
       else if(f<n-1e-9 || (running && n>from)) h='The wire stretches as the load goes on.';
       else if(sMax<=0) h='A long, thin wire is clamped at one end and pulled by the weight of the masses. Its extension is far too small to see, so a marker on the wire is read against a rule. Add masses, then try a thicker wire or a shorter one: what happens to the extension, and to the stress–strain graph?';
@@ -914,14 +918,14 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     function setBtns(){
       var add=$('#ym-go'), off=$('#ym-off');
       add.disabled=broken || n>=cap() || (EXP && (unloading || complete));
-      off.disabled=broken || n<=0 || (EXP && complete);
+      off.disabled=broken || n<=N0() || (EXP && complete);
     }
     function upd(){ stats(); table(); eq(); note(); setBtns(); draw(); }
     function stop(){ running=false; cancelAnimationFrame(raf); }
-    function rowOf(k){ var r=null; readings.forEach(function(q){ if(q.k===k) r=q; }); if(!r){ r={k:k, F:k*0.1*G, up:null, dn:null}; readings.push(r); readings.sort(function(a,b){ return a.k-b.k; }); } return r; }
-    function record(){ if(!EXP) return; var r=rowOf(n); if(unloading) r.dn=reading(n); else r.up=reading(n); newN=n; if(unloading && n===0) complete=true; }
+    function rowOf(k){ var r=null; readings.forEach(function(q){ if(q.k===k) r=q; }); if(!r){ r={k:k, F:(k-N0())*0.1*G, up:null, dn:null}; readings.push(r); readings.sort(function(a,b){ return a.k-b.k; }); } return r; }
+    function record(){ if(!EXP) return; var r=rowOf(n); if(unloading) r.dn=reading(n); else r.up=reading(n); newN=n; if(unloading && n===N0()) complete=true; }
     function keepLast(){ if(!EXP && !MEAS && sMax>0) lastRun=cur(); }
-    function reset(){ stop(); n=0; from=0; f=0; sMax=0; broken=false; fall=0; unloading=false; complete=false; readings=[]; newN=-1; L=lay(); if(EXP) record(); newN=-1; upd(); }
+    function reset(){ stop(); n=N0(); from=n; f=n; sMax=n ? sig(n) : 0; broken=false; fall=0; unloading=false; complete=false; readings=[]; newN=-1; L=lay(); B0=reading(n); if(EXP) record(); newN=-1; upd(); }
     function frame(now){ if(!running) return; var dt=Math.min(0.05,(now-last)/1000)*SPEED(), dir, nf, s; last=now;
       if(broken){ fall=Math.min(1,fall+dt/0.5); if(fall>=1) stop(); }
       else { dir=n>f?1:-1; nf=f+dir*dt/MOVE; if((dir>0 && nf>=n) || (dir<0 && nf<=n)) nf=n;
@@ -933,7 +937,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       upd(); if(running) raf=requestAnimationFrame(frame); }
     function move(to){ if(running || broken) return; from=n; n=to; newN=-1; running=true; last=performance.now(); raf=requestAnimationFrame(frame); upd(); }
     function addMass(){ if(running || broken || n>=cap() || (EXP && (unloading || complete))) return; move(n+1); }
-    function offMass(){ if(running || broken || n<=0 || (EXP && complete)) return; if(EXP) unloading=true; move(n-1); }
+    function offMass(){ if(running || broken || n<=N0() || (EXP && complete)) return; if(EXP) unloading=true; move(n-1); }
     function press(el,i){ Array.prototype.forEach.call(el.children,function(b){ b.setAttribute('aria-pressed',String(+b.dataset.i===i)); }); }
     function build(el,labels,i0){ el.innerHTML=labels.map(function(t,i){ return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===i0)+'">'+t+'</button>'; }).join(''); }
     function setExp(on){ EXP=on; expBtn.setAttribute('aria-pressed',String(on)); lastRun=null; $('#ym-stats').hidden=on; $('#ym-graphw').hidden=on; $('#ym-hint').hidden=on; reset(); }
@@ -961,10 +965,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(o.x!==undefined && !MEAS) xIn.value=(+o.x).toFixed(2);
       if(o.graph!==undefined){ gi=o.graph==='stress' ? 1 : 0; press(grEl,gi); }
       lastRun=null; reset(); to=Math.min(cap(),o.n||0);
-      for(k=1;k<=to && !broken;k++){
+      for(k=n+1;k<=to && !broken;k++){
         if(sig(k)>=mat().su){ from=n; n=k; sMax=mat().su; f=sMax*A()/(0.1*G); broken=true; fall=1; if(EXP) complete=true; }
         else { from=n; n=k; f=k; sMax=Math.max(sMax,sig(k)); record(); } }
-      if(o.back!==undefined && !broken) for(k=n-1;k>=Math.max(0,o.back);k--){ if(EXP) unloading=true; from=n; n=k; f=k; record(); }
+      if(o.back!==undefined && !broken) for(k=n-1;k>=Math.max(N0(),o.back);k--){ if(EXP) unloading=true; from=n; n=k; f=k; record(); }
       newN=-1; upd(); }
     function getState(){ return {mat:mat().id, d:dmm(), x:X(), n:n, F:n*0.1*G, area:A(), stress:broken?0:sig(f), top:sMax, ext:broken?null:extAt(f), perm:perm(), broken:broken,
       reading:broken?null:reading(n), exp:EXP, complete:complete, fit:EXP&&complete?fit():null, readings:readings.map(function(r){ return {k:r.k, F:r.F, up:r.up, dn:r.dn}; })}; }

@@ -55,8 +55,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [x] 5h **[Opus high]** IAL CP1 (nice to have) (done, School, 19 Dec 2026)
-- [?] 5j **[Opus high]** IAL CP3 (nice to have) (built, School, 20 Dec 2026: `young-modulus-practical.html` is live as a Draft)
-  - For Alex: two choices. **A. The starting load.** The mark schemes expect a small load first to make the wire taut (WPH11 Jan 2026 Q16(a), Jan 2024 Q17(c)), but the animation and the practical’s table start at 0 g with nothing on the wire. (1) Add it (recommended): the hanger goes on first, x and the first marker reading are taken with it on, and the readings run from 100 g to 600 g; a short Opus job changing `MEAS_R` in the animation and `YM_R`, the table, the line and the Method order in the practical. (2) Keep it as it is. **B. Questions on the animation** (`?show=predict`, the optional part (4) of 5j). (1) No (recommended: CP3 is not taught this year and the practical page already has the question kinds the papers ask). (2) Yes, an Opus job with kinds from the IAL index. Say e.g. “A1 B1” and each yes becomes a job.
+- [x] 5j **[Opus high]** IAL CP3 (nice to have) (done, School, 20 Dec 2026; Alex chose A1 and B1 on 20 Dec: the starting load is in, with its reason, and there are no questions on the animation)
 - [ ] 5o **[Opus high]** IAL CP10 (nice to have)
 - [ ] 5p **[Opus high]** IAL CP11 (nice to have)
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)

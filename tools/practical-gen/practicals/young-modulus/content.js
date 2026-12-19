@@ -2,8 +2,9 @@
    Built on the CP15 model (gamma-absorption), copied from the CP1 page (free-fall). E = stress/strain = Fx/(AΔx), so
    F = (EA/x)Δx: a graph of F against Δx is a straight line through the origin with gradient EA/x, and E = gradient × x/A.
    The Do the Experiment tab frames animations/young-modulus.html?show=measure (always copper, 0.19 mm, x = 3.000 m), whose fixed
-   readings must match YM_R, YM_D and YM_X below (MEAS_R, MEAS_D and MEAS_X in the animation; tools/CORE-PRACTICALS.md,
-   "Measure modes").
+   readings must match YM_R, YM_D and YM_X below (MEAS_R[1] to MEAS_R[6], MEAS_D and MEAS_X in the animation; tools/CORE-PRACTICALS.md,
+   "Measure modes"). The hanger (100 g) is a small starting load that makes the wire taut and straight: x and the first marker reading
+   are taken with it on, F is the force added after it, and Δx is measured from that first reading (Alex, 20 Dec 2026, from 5j).
    Written on 20 Dec 2026 (TODO 5j, Opus, school account). Question kinds and wording from the IAL Past Paper Index and these
    mark schemes: WPH11 Jun 2019 Q16 (diameter: micrometer, different orientations and positions, mean; E = gradient × l/A from
    the linear section; *long and thin: larger extension, extension ∝ length and ∝ 1/area, lower percentage uncertainty),
@@ -14,7 +15,7 @@
    resolution, so a smaller percentage uncertainty; deduce the metal from E), Jun 2024 Q16 (*measurements and analysis, IC1 to
    IC6: original length from the clamp to the marker, extension from the marker, W = mg, area from the diameter, stress and
    strain or a graph of F against extension, E from the gradient; extension of a wire from E), Jan 2026 Q16 (a small mass makes
-   the string taut; longer length or no parallax for a smaller uncertainty; deduce the material), Oct 2019 Q3 (mean diameter
+   the string taut, so a starting load; longer length or no parallax for a smaller uncertainty; deduce the material), Oct 2019 Q3 (mean diameter
    leaving out an anomalous reading), Oct 2020 Q19 and Jan 2021 Q16 (E from a stress–strain graph), Oct 2022 Q12 (breaking
    stress: can the wire hold the load?); 8PH0/02 Jun 2019 Q9 and Jun 2024 Q12 (derive E = gradient × x/A; a thinner wire needs
    smaller forces); 9PH0/03 Jun 2023 Q5 and Jun 2024 Q1 (long and thin; read the marker at eye level; load and unload).
@@ -45,7 +46,7 @@ const GF=9.81;
   const parts=[
     'A long, thin copper wire is clamped at one end and passes over a ',['b1','pulley'],' to a hanger of 100 g masses. Its diameter is measured with a ',['b2','micrometer'],
     ' at several places along the wire and in different directions, and the mean is used to find the cross-sectional area A. The original length x is measured from the clamp to a ',['b3','marker'],
-    ' on the wire. Each 100 g adds a force F = mg, and the extension Δx is read from the marker against a millimetre rule. Since E = [[stress|strain]] = [[Fx|AΔx]], a graph of F against Δx is a straight line through the origin with gradient [[EA|x]], so E = gradient × [[x|A]]. Only the straight part, below the limit of ',['b4','proportionality'],
+    ' on the wire, with the hanger already on as a small starting load to make the wire ',['b7','taut'],' and straight. Each 100 g added after it adds a force F = mg, and the extension Δx is read from the marker against a millimetre rule. Since E = [[stress|strain]] = [[Fx|AΔx]], a graph of F against Δx is a straight line through the origin with gradient [[EA|x]], so E = gradient × [[x|A]]. Only the straight part, below the limit of ',['b4','proportionality'],
     ', is used. The wire is long and thin so that the extension is large and its percentage ',['b5','uncertainty'],' is small. The masses are taken off again to check the wire returns to its original length, and ',['b6','goggles'],' are worn in case the wire snaps.'
   ];
   const cloze=mk('div','cloze'),slots=[],chips=[];
@@ -53,7 +54,7 @@ const GF=9.81;
     if(typeof p==='string')cloze.insertAdjacentHTML('beforeend',FR(p));
     else{const s=mk('span','blank');cloze.appendChild(s);slots.push({id:p[0],el:s,answer:p[1]});chips.push({id:'c-'+p[0],text:p[1]});}
   });
-  ['metre rule','clamp','error','gloves'].forEach((t,i)=>chips.push({id:'d'+i,text:t}));
+  ['metre rule','clamp','error','gloves','slack'].forEach((t,i)=>chips.push({id:'d'+i,text:t}));
   body.appendChild(cloze);
   body.appendChild(mk('div','pool-label','Word bank'));
   const pool=mk('div','chip-pool');body.appendChild(pool);
@@ -69,13 +70,14 @@ const GF=9.81;
   createReorder({host:body,steps:[
     {id:'a',text:'Clamp one end of a long copper wire between wooden blocks, pass it over a pulley at the end of the bench and fix a marker on the wire above a millimetre rule.'},
     {id:'b',text:'Measure the diameter with a micrometer at three places along the wire, turning it to a different direction each time, and find the mean.'},
+    {id:'h',text:'Hang the empty hanger on the wire as a small starting load, so the wire is taut and straight.'},
     {id:'c',text:'Measure the original length x from the clamp to the marker with a tape measure.'},
-    {id:'d',text:'Read the marker against the rule before any load is added, with your eye directly above the marker.'},
+    {id:'d',text:'Read the marker against the rule, with your eye directly above the marker.'},
     {id:'e',text:'Add 100 g masses one at a time, waiting for the marker to settle and reading it each time.'},
-    {id:'f',text:'Take the masses off one at a time and read the marker again, to check the wire goes back to its original length.'},
+    {id:'f',text:'Take the masses off one at a time and read the marker again, to check it goes back to its first reading.'},
     {id:'g',text:'Work out each force F = mg and extension Δx, plot F against Δx, and find E = gradient × [[x|A]] from the straight part.'}
-  ],constraints:[['a','c'],['a','d'],['b','e'],['c','e'],['d','e'],['e','f'],['f','g']],
-  why:'The diameter and the length can be measured in either order, but both before the wire is loaded. The marker must be read with no load before the masses go on, and the unloading readings come after the loading ones.'});
+  ],constraints:[['a','h'],['h','c'],['h','d'],['b','e'],['c','e'],['d','e'],['e','f'],['f','g']],
+  why:'The starting load goes on before x and the first marker reading are taken, because a slack wire is not straight, so its length and the marker reading would not be true. The diameter can be measured at any point before the masses go on, and the unloading readings come after the loading ones.'});
 }
 {
   const body=act('method','Match','What each piece of equipment is for','Pair each piece of equipment with its job. Drag one card onto the other, or tap one card and then the other.');
@@ -84,6 +86,7 @@ const GF=9.81;
     {id:'t',l:'Tape measure',r:'Measures the original length x from the clamp to the marker'},
     {id:'r',l:'Marker and millimetre rule',r:'Show how far the wire has stretched: the extension Δx'},
     {id:'p',l:'Pulley',r:'Turns the wire downwards so the weight of the masses pulls along it'},
+    {id:'h',l:'Hanger',r:'A small starting load that keeps the wire taut and straight'},
     {id:'w',l:'100 g masses',r:'Each one adds a known force, F = mg'},
     {id:'g',l:'Goggles',r:'Protect your eyes if the wire snaps'}
   ]});
@@ -94,13 +97,13 @@ const GF=9.81;
 // YM_R, YM_D and YM_X must match MEAS_R, MEAS_D and MEAS_X in animations/young-modulus.html.
 const YM_X=3.000;                                         // tape at the marker: 300.0 cm
 const YM_D=[0.19,0.18,0.20];                              // micrometer at places 1, 2 and 3, mm (mean 0.19 mm)
-const YM_R=[20.0,21.0,21.5,22.5,23.5,24.5,25.0];         // marker for 0 to 600 g, mm; the same readings when unloading
-const YM_M=[0,100,200,300,400,500,600];                   // load, g
-const YM_F=YM_M.map(m=>+(m/1000*GF).toFixed(3));          // 0.000, 0.981, 1.962, 2.943, 3.924, 4.905, 5.886 N
-const YM_E=YM_R.map(r=>+(r-YM_R[0]).toFixed(1));          // extension: 0, 1.0, 1.5, 2.5, 3.5, 4.5, 5.0 mm
+const YM_R=[21.0,22.0,22.5,23.5,24.5,25.5];              // marker with the hanger on and 0 to 500 g added, mm; the same when unloading
+const YM_M=[0,100,200,300,400,500];                       // mass added after the hanger, g
+const YM_F=YM_M.map(m=>+(m/1000*GF).toFixed(3));          // 0.000, 0.981, 1.962, 2.943, 3.924, 4.905 N
+const YM_E=YM_R.map(r=>+(r-YM_R[0]).toFixed(1));          // extension: 0, 1.0, 1.5, 2.5, 3.5, 4.5 mm
 let ymTable=null,ymPlotRows=()=>{};
 {
-  act('do','Your turn','Take your own readings','1. Read the tape at the marker, and the micrometer at each of the three places. 2. Read the marker with no load, then press Add 100 g and read it again, up to 600 g. Take the masses off one at a time and read it each time. 3. Fill in the table: F = mg with g = 9.81 N kg⁻¹, and Δx = the reading on loading minus the reading with no load.');
+  act('do','Your turn','Take your own readings','The hanger (100 g) is already on as a small starting load: a slack wire is not straight, so x and the marker would not be read true. 1. Read the tape at the marker, and the micrometer at each of the three places. 2. Read the marker, then press Add 100 g and read it again, up to 500 g added. Take the masses off one at a time and read it each time. 3. Fill in the table: F = mg for the mass added, with g = 9.81 N kg⁻¹, and Δx = each loading reading minus the first reading.');
 }
 frameAct('do','animations/young-modulus.html','measure','Young modulus experiment: read the tape, the micrometer and the marker against a millimetre rule as masses are added to a copper wire','young-modulus',false);
 {
@@ -111,7 +114,7 @@ frameAct('do','animations/young-modulus.html','measure','Young modulus experimen
   wire.innerHTML='<table class="units res-tbl ga-tbl ym-tbl"><thead><tr>'+WC.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody><tr>'+WC.map(c=>cell(c[0],0,c[2])).join('')+'</tr></tbody></table>';
   const wrap=mk('div','table-scroll');body.appendChild(wrap);
   const COLS=[['F','F (N)','Force'],['rl','Loading (mm)','Marker reading, loading'],['ru','Unloading (mm)','Marker reading, unloading'],['e','Δx (mm)','Extension']];
-  wrap.innerHTML='<table class="units res-tbl ga-tbl ym-tbl"><thead><tr><th>m (g)</th>'+COLS.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+
+  wrap.innerHTML='<table class="units res-tbl ga-tbl ym-tbl"><thead><tr><th>m added (g)</th>'+COLS.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+
     YM_M.map((m,k)=>'<tr><th scope="row">'+m+'</th>'+COLS.map(c=>cell(c[0],k,c[2]+', '+m+' g')).join('')+'</tr>').join('')+'</tbody></table>';
   const inp=(c,k)=>$('input[data-c="'+c+'"][data-k="'+k+'"]',body), all=()=>$$('input',body);
   const val=e=>{const t=e.value.trim().replace(/[−–]/g,'-').replace(',','.');return t===''||!/^-?(\d+\.?\d*|\.\d+)$/.test(t)?NaN:parseFloat(t);};
@@ -133,8 +136,8 @@ frameAct('do','animations/young-modulus.html','measure','Young modulus experimen
       else{bad++;e.classList.add('is-wrong');}
     });
     const n=all().length;
-    if(ok===n){b.say('All correct. The marker went back to '+YM_R[0].toFixed(1)+' mm, so the wire stayed elastic. Now plot F against Δx.','good');celebrate(b.msg);ans.off();}
-    else{b.say(ok+' of '+n+' correct'+(blank?', '+blank+' left blank':'')+'.'+(bad?' x in metres: 300.0 cm is 3.000 m. F = mg with m in kg: 100 g is 0.100 kg. Δx is each loading reading minus '+YM_R[0].toFixed(1)+' mm.':''),bad?'bad':'');ans.on();}
+    if(ok===n){b.say('All correct. The marker went back to its first reading, '+YM_R[0].toFixed(1)+' mm, so the wire stayed elastic. Now plot F against Δx.','good');celebrate(b.msg);ans.off();}
+    else{b.say(ok+' of '+n+' correct'+(blank?', '+blank+' left blank':'')+'.'+(bad?' x in metres: 300.0 cm is 3.000 m. F = mg with m in kg: 100 g is 0.100 kg. Δx is each loading reading minus the first reading, '+YM_R[0].toFixed(1)+' mm.':''),bad?'bad':'');ans.on();}
     ymPlotRows();
   }
   // Show answer is always there for this table (as on CP15), so students can skip it and go on to the plot
@@ -159,7 +162,7 @@ frameAct('do','animations/young-modulus.html','measure','Young modulus experimen
     '<p class="act-intro">In the order of y = mx + c:</p>'+
     '<div class="ln-match"><span>F</span><span>=</span><span>[[EA|x]]</span><span>Δx</span><span>+</span><span>0</span>'+
     '<span>y</span><span>=</span><span>m</span><span>x</span><span>+</span><span>c</span></div>'+
-    '<p class="act-intro">E, A and x stay the same, so F is directly proportional to Δx: F against Δx is a straight line through the origin with gradient = [[EA|x]], and E = gradient × [[x|A]]. A line through all the readings averages out the errors in single readings, and only its straight part, below the limit of proportionality, gives E.</p>'));
+    '<p class="act-intro">F is the force added after the starting load and Δx the extension it causes. E, A and x stay the same, so F is directly proportional to Δx: F against Δx is a straight line through the origin with gradient = [[EA|x]], and E = gradient × [[x|A]]. A line through all the readings averages out the errors in single readings, and only its straight part, below the limit of proportionality, gives E.</p>'));
 }
 {
   const body=act('do','Plot','Plot your results','Plot F against Δx from your table as small crosses. Click the graph paper, or click it and then use the arrow keys and Enter. Click a cross to take it off.');
@@ -167,8 +170,8 @@ frameAct('do','animations/young-modulus.html','measure','Young modulus experimen
   createPlot({host:body,next:' Now find E from the line of best fit below.',
     points:YM_E.map((e,k)=>({x:e,y:YM_F[k]})),
     rowText:p=>{const k=YM_F.indexOf(p.y);return rowLab(k);},
-    graph:{xMin:0,xMax:6,yMin:0,yMax:7,xTicks:[0,1,2,3,4,5,6],yTicks:[0,1,2,3,4,5,6,7],minor:[0.2,0.2],snap:[0.1,0.02],tol:[0.05,0.025],xLabel:'Δx (mm)',yLabel:'F (N)',W:560,H:340}});
-  function rowLab(k){const f=ymTable&&ymTable.F(k),e=ymTable&&ymTable.e(k);return YM_M[k]+' g: '+(e?'Δx = '+e+' mm':'your Δx')+', '+(f?'F = '+f+' N':'your F');}
+    graph:{xMin:0,xMax:5,yMin:0,yMax:6,xTicks:[0,1,2,3,4,5],yTicks:[0,1,2,3,4,5,6],minor:[0.2,0.2],snap:[0.1,0.02],tol:[0.05,0.025],xLabel:'Δx (mm)',yLabel:'F (N)',W:560,H:340}});
+  function rowLab(k){const f=ymTable&&ymTable.F(k),e=ymTable&&ymTable.e(k);return YM_M[k]+' g added: '+(e?'Δx = '+e+' mm':'your Δx')+', '+(f?'F = '+f+' N':'your F');}
   // the animation and the results table side by side, as on CP15
   {const fr=$('#panel-do .anim-wrap'),tb=$('#panel-do .ym-tbl').closest('.act'),yt=$('#panel-do .act[data-title="Take your own readings"]');
    if(fr&&tb){const sp=mk('div','hk-split'),left=mk('div','ga-left');fr.parentNode.insertBefore(sp,fr);sp.appendChild(left);if(yt)left.appendChild(yt);left.appendChild(fr);sp.appendChild(tb);}}
@@ -176,22 +179,22 @@ frameAct('do','animations/young-modulus.html','measure','Young modulus experimen
   ymPlotRows();
 }
 {
-  // best fit through the origin: gradient Σxy/Σx² = 76.52/67.00 = 1.142 N mm⁻¹; the line drawn through (1.00, 1.14) and (5.00, 5.70).
-  // A = π(0.19 × 10⁻³)²/4 = 2.835 × 10⁻⁸ m², E = 1140 × 3.000/2.835 × 10⁻⁸ = 1.21 × 10¹¹ Pa (the animation's copper: 1.20 × 10¹¹ Pa)
-  const body=act('do','Calculate','E from your line','A good line of best fit through your points passes through (1.00, 1.14) and (5.00, 5.70).');
+  // best fit through the origin: gradient Σxy/Σx² = 47.09/42.00 = 1.121 N mm⁻¹; the line drawn through (1.00, 1.12) and (5.00, 5.60).
+  // A = π(0.19 × 10⁻³)²/4 = 2.835 × 10⁻⁸ m², E = 1120 × 3.000/2.835 × 10⁻⁸ = 1.19 × 10¹¹ Pa (the animation's copper: 1.20 × 10¹¹ Pa)
+  const body=act('do','Calculate','E from your line','A good line of best fit through your points passes through (1.00, 1.12) and (5.00, 5.60).');
   createCalc({host:body,questions:[
     {q:'Use your mean diameter to calculate the cross-sectional area of the wire.',unit:'m²',answer:2.835e-8,working:'mean d = 0.19 mm<br>d = 0.19 × 10⁻³ m<br>A = ?||A = [[πd²|4]]<br>A = [[π × (0.19 × 10⁻³)²|4]]<br>A = 2.835 × 10⁻⁸ m²',
      hints:['Change the diameter to metres first: 1 mm = 10⁻³ m.','A = [[πd²|4]], which is the same as πr².']},
-    {q:'What is the gradient of the line, in N m⁻¹?',unit:'N m⁻¹',answer:1140,working:'first point = (1.00, 1.14)<br>second point = (5.00, 5.70)<br>gradient = ?||gradient = [[change in F|change in Δx]]<br>gradient = [[5.70 − 1.14|5.00 − 1.00]]<br>gradient = [[4.56|4.00]]<br>gradient = 1.14 N mm⁻¹<br>gradient = 1140 N m⁻¹',
-     hints:['Rise over run: the change in F divided by the change in Δx, read from the two points.','Δx is in mm: 1.14 N mm⁻¹ is 1140 N m⁻¹.']},
-    {q:'Calculate the Young modulus of the copper.',unit:'Pa',answer:1.21e11,working:'gradient = 1140 N m⁻¹<br>x = 3.000 m<br>A = 2.835 × 10⁻⁸ m²<br>E = ?||gradient = [[EA|x]]<br>1140 = [[2.835 × 10⁻⁸E|3.000]]<br>E = [[1140 × 3.000|2.835 × 10⁻⁸]]<br>E = 1.21 × 10¹¹ Pa',
+    {q:'What is the gradient of the line, in N m⁻¹?',unit:'N m⁻¹',answer:1120,working:'first point = (1.00, 1.12)<br>second point = (5.00, 5.60)<br>gradient = ?||gradient = [[change in F|change in Δx]]<br>gradient = [[5.60 − 1.12|5.00 − 1.00]]<br>gradient = [[4.48|4.00]]<br>gradient = 1.12 N mm⁻¹<br>gradient = 1120 N m⁻¹',
+     hints:['Rise over run: the change in F divided by the change in Δx, read from the two points.','Δx is in mm: 1.12 N mm⁻¹ is 1120 N m⁻¹.']},
+    {q:'Calculate the Young modulus of the copper.',unit:'Pa',answer:1.19e11,working:'gradient = 1120 N m⁻¹<br>x = 3.000 m<br>A = 2.835 × 10⁻⁸ m²<br>E = ?||gradient = [[EA|x]]<br>1120 = [[2.835 × 10⁻⁸E|3.000]]<br>E = [[1120 × 3.000|2.835 × 10⁻⁸]]<br>E = 1.19 × 10¹¹ Pa',
      hints:['F = [[EA|x]]Δx, so the gradient is [[EA|x]].','E = gradient × [[x|A]], with the gradient in N m⁻¹ and x in m.']}
   ]});
 }
 
 /* ================= WATCH: the readings plotted for you ================= */
 {
-  act('experiment','Your turn','Watch the readings','The Experiment is on. Add the masses 100 g at a time, then take them off: each marker reading goes into the table and onto the graph by itself (crosses loading, circles unloading), and the best-fit line gives E. Then go past 600 g: where does the graph stop being straight, and what is left when the masses come off? Try a steel wire, a thicker wire or a shorter one: which change the gradient, and which change E?');
+  act('experiment','Your turn','Watch the readings','The Experiment is on, with the hanger already on as a starting load to keep the wire taut. Add the masses 100 g at a time, then take them off: each marker reading goes into the table and onto the graph by itself (crosses loading, circles unloading), and the best-fit line gives E. Then go past 600 g: where does the graph stop being straight, and what is left when the masses come off? Try a steel wire, a thicker wire or a shorter one: which change the gradient, and which change E?');
 }
 frameAct('experiment','animations/young-modulus.html','exp&level=ial','Young modulus animation: a copper, steel or brass wire loaded over a pulley, with the marker readings, a table and the force–extension or stress–strain graph','young-modulus',false);
 
@@ -310,6 +313,7 @@ calcCards('calculate',[
     {id:'a',label:'Better results',hint:'Cuts the error or uncertainty in d, x, Δx or E',color:'--c1',soft:'--c1-soft'},
     {id:'s',label:'Keeps people safe',hint:'Stops an accident',color:'--c3',soft:'--c3-soft'}
   ],items:[
+    {id:'0',text:'Hang a small starting load on first, so the wire is taut and straight before x and the first reading are taken',cat:'a'},
     {id:'1',text:'Use a long wire, so the extension is larger and its percentage uncertainty smaller',cat:'a'},
     {id:'2',text:'Use a thin wire, so a small load gives a large stress and a large extension',cat:'a'},
     {id:'3',text:'Measure the diameter at several places and in different directions, and use the mean',cat:'a'},
@@ -334,7 +338,7 @@ calcCards('calculate',[
 /* ================= EXAM PRACTICE ================= */
 {
   // brass, E = 1.0 × 10¹¹ Pa, x = 2.80 m, d = 0.25 mm: gradient 1.753 N mm⁻¹, so Δx = 1.12 mm for each 0.20 kg
-  const body=act('exam','Exam style','The Young modulus of a brass wire','Sofia hangs masses on a brass wire 2.80 m long, passing over a pulley. She reads the extension Δx on a vernier scale, to 0.1 mm.');
+  const body=act('exam','Exam style','The Young modulus of a brass wire','Sofia hangs masses on a brass wire 2.80 m long, passing over a pulley. She first hangs a small starting load on the wire, then adds masses m and reads the extension Δx on a vernier scale, to 0.1 mm.');
   body.appendChild(resTable(['m (kg)','0','0.20','0.40','0.60','0.80'],[['F (N)','0','1.96','3.92','5.89','7.85'],['Δx (mm)','0','1.1','2.2',null,'4.5']]));
   body.appendChild(mk('p','sub','(a) 1 mark'));
   createCalc({host:body,questions:[
@@ -359,12 +363,15 @@ calcCards('calculate',[
     'The vernier scale has a better resolution (0.1 mm instead of 1 mm).',
     'So the (percentage) uncertainty in each extension is smaller.'
   ]);
-  examPart(body,'(f) 2 marks','After the last reading, Sofia takes the masses off one at a time and reads the scale again. Explain why.',[
-    'To check the wire goes back to its original length (zero extension).',
+  examPart(body,'(f) 1 mark','Explain why Sofia hangs a small starting load on the wire before she measures its length.',[
+    'To make the wire taut (straight), so its length and the first reading are measured accurately.'
+  ]);
+  examPart(body,'(g) 2 marks','After the last reading, Sofia takes the masses off one at a time and reads the scale again. Explain why.',[
+    'To check the scale goes back to its first reading (zero extension).',
     'This shows the wire has not gone past its elastic limit, so the readings used are in the straight, elastic part.'
   ]);
-  examPart(body,'(g) 6 marks','Describe the measurements Sofia makes, and how she uses them, to determine the Young modulus of the brass. Include one safety precaution.',[
-    'Measure the original length x of the wire, from the clamp to the marker, with a tape measure.',
+  examPart(body,'(h) 6 marks','Describe the measurements Sofia makes, and how she uses them, to determine the Young modulus of the brass. Include one safety precaution.',[
+    'Hang a small starting load on first so the wire is taut, then measure the original length x, from the clamp to the marker, with a tape measure.',
     'Measure the diameter with a micrometer at several places and orientations, find the mean and calculate the cross-sectional area, A = [[πd²|4]].',
     'Add masses one at a time and calculate each force (weight) from W = mg.',
     'Measure the distance the marker moves from its original position to find each extension Δx.',
