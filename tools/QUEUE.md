@@ -55,7 +55,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [x] 5h **[Opus high]** IAL CP1 (nice to have) (done, School, 19 Dec 2026)
-- [ ] 5j **[Opus high]** IAL CP3 (nice to have)
+- [>] 5j **[Opus high]** IAL CP3 (nice to have) (running, School, 20 Dec 2026)
 - [ ] 5o **[Opus high]** IAL CP10 (nice to have)
 - [ ] 5p **[Opus high]** IAL CP11 (nice to have)
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
