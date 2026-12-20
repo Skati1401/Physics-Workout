@@ -191,6 +191,26 @@
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bench-f:#566179;--bench-t:#6a7690;--bench-s:#3c4558;--case:#39425a;--rule:#c9a233;--rule-ink:#2c2203;--c2-grid:rgba(255,255,255,.14);} }
   :root[data-theme="dark"]{--bench-f:#566179;--bench-t:#6a7690;--bench-s:#3c4558;--case:#39425a;--rule:#c9a233;--rule-ink:#2c2203;--c2-grid:rgba(255,255,255,.14);}
   .meas-off{display:none !important;}
+  /* Questions (5o, 20 Dec 2026): the question card, copied from free-fall.html */
+  .qcard{display:flex;flex-direction:column;gap:10px;}
+  .qcard[hidden]{display:none;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .qprompt{font-size:14.5px;line-height:1.5;color:var(--ink);margin:0;}
+  .qprompt b{color:var(--momentum);}
+  .qgiven{font:13px/1.55 var(--font-mono);color:var(--ink);background:var(--bg);border-radius:8px;padding:6px 10px;margin:0;}
+  .qverdict{padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;color:var(--ink);margin:0;}
+  .qverdict.ok{background:var(--good-soft);border-left:3px solid var(--good);}
+  .qverdict.no{background:var(--bad-soft);border-left:3px solid var(--bad);}
+  .qopts{display:flex;flex-direction:column;gap:5px;}
+  .qopts button{text-align:left;font:13.5px var(--font-body);line-height:1.38;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qopts button[aria-pressed="true"]{border-color:var(--momentum);background:var(--momentum-soft);font-weight:600;}
+  .qopts button.is-right{border-color:var(--good);background:var(--good-soft);}
+  .qopts button.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .qopts button:disabled{cursor:default;color:var(--ink);}
+  .qchosen{font:600 13px var(--font-mono);color:var(--ink-soft);margin:0;}
+  .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qopts button{min-height:36px;padding-block:5px;font-size:13px;} .qverdict{font-size:13px;line-height:1.42;padding:6px 10px;} .qgiven{font-size:12.5px;line-height:1.45;padding:5px 10px;} .qcard{gap:8px;} }
   #c2-svg{touch-action:pan-y;}
   #c2-svg .grab{cursor:grab;} #c2-svg.dragging,#c2-svg.dragging .grab{cursor:grabbing;touch-action:none;}
   #c2-svg .pick{cursor:pointer;outline:none;} #c2-svg .pick:focus-visible .ring{stroke:var(--accent);stroke-width:2.5;}
@@ -473,6 +493,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="side">
       <div class="seg tabs mode" id="c2-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qcard" id="c2-q" hidden></div>
       <div class="cgrid" id="c2-setup">
         <div class="rowlab" id="c2-ma-lab">Ball A (moving)</div><div class="seg" id="c2-ma" role="group" aria-label="Mass of ball A, the moving ball"></div>
         <div class="rowlab" id="c2-mb-lab">Ball B (at rest)</div><div class="seg" id="c2-mb" role="group" aria-label="Mass of ball B, the ball at rest"></div>
@@ -907,7 +928,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     function buildMasses(){ [aEl,bEl].forEach(function(el){ el.innerHTML=MASS.map(function(m,i){ return '<button type="button" data-i="'+i+'">'+m+' g</button>'; }).join(''); }); seg(aEl,ia,'data-i'); seg(bEl,ib,'data-i'); }
     function setInst(){ seg(instEl,mi,'data-i'); }
     function setLevel(v){ level=v; seg(levelEl,v,'data-v'); $('#c2-eyebrow').innerHTML = v==='ib' ? 'Animations &middot; momentum &middot; HL' : 'Animations &middot; momentum &middot; core practical 10'; upd(); }
-    function setExp(on){ EXP=on; expBtn.setAttribute('aria-pressed',String(on)); $('#c2-hint').hidden=on; reset(); }
+    function setExp(on){ EXP=on; expBtn.setAttribute('aria-pressed',String(on)); $('#c2-hint').hidden=on; $('#c2-stats').hidden=on; reset(); }   // in Experiment the note gives the same totals once the video ends (5o: room for the Explore | Questions switch)
     function setStd(){ ia=STD.a; ib=STD.b; type=STD.type; uIn.value=STD.u.toFixed(2); kIn.value=STD.k.toFixed(2); seg(aEl,ia,'data-i'); seg(bEl,ib,'data-i'); seg(typeEl,type,'data-v'); }
     function clearQ(){ pick=-1; pickMark=null; }
 
@@ -1090,7 +1111,141 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   // ---- end of teach kit ----
   // teacher page: no workout frames this page yet, so there is no student version to link to. The measure mode is only ever framed.
-  if(!C2P.MEAS) teachPage({svg:document.getElementById('c2-svg'), mode:'c2-mode', strip:['c2-setup'], q:null});
+  // ================= Questions (?show=predict; TODO 5o, 20 Dec 2026, Opus) =================
+  // Kinds from the IAL Past Paper Index (statements 83, 85 and 86, CP10), not written from memory:
+  //   side:   which way A goes, given B's path (WPH14/01A Jun 2026 Q15(a): a predicted path is wrong because momentum is conserved
+  //           sideways and there is none sideways before; WPH14 Jun 2022 Q12(c), does the black ball head for the pocket);
+  //   comp:   B's angle or B's speed from the two component equations (WPH14 Jan 2021 Q17(b)(i), Jun 2024 Q15(b)(i), Oct 2023 Q19(a),
+  //           Jan 2026 Q14(b)(ii), Jun 2026A Q15(b); 9PH0/01 Jun 2019 Q14(b)(i));
+  //   ek:     elastic or inelastic from the kinetic energies, as momentum is conserved either way (WPH14 Jan 2021 Q17(b)(ii),
+  //           Jun 2024 Q15(b)(ii), Jun 2026A Q15(c), Oct 2021 Q2, Oct 2024 Q7; Jun 2022 Q12(a), the meaning of inelastic);
+  //   ninety: equal masses and elastic, so the paths are at 90° (WPH14 Jun 2024 Q15(b)(i), Jun 2021 Q7; Jun 2022 Q12(b), the velocity triangle).
+  // Feedback in the mark schemes' words: "momentum is conserved (in the sideways direction)", "initially there is no (component of)
+  // momentum sideways", "use of conservation of momentum", "kinetic energy is not conserved". No paper's scenario or numbers are used.
+  // Each question sets the collision up through window.C2 (locked), the student answers and presses Check, then the collision plays.
+  (function(){
+    var C2=window.C2, modeEl=document.getElementById('c2-mode'), qCard=document.getElementById('c2-q');
+    if(C2P.MEAS || !C2 || !modeEl || !qCard) return;
+    var QM=false, Q={order:[], n:0, done:0, right:0, pick:null, phase:'ask', F:null}, LET=['P','Q','R','S'], D2R=Math.PI/180;
+    function $(s){ return document.querySelector(s); }
+    function shuf(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+    function any(a){ return a[Math.floor(Math.random()*a.length)]; }
+    function s3(x){ return String((+x).toPrecision(3)); }
+    function s4(x){ return String(+(+x).toPrecision(4)); }   // working carries 4 significant figures; answers are given to 3
+    function mn(s){ return String(s).replace(/-/g,'−'); }
+    function dg(x){ return Math.round(x)+'°'; }
+    function sd(a){ return a>=0 ? 'above' : 'below'; }
+    function kg(m){ return (m/1000).toFixed(3); }
+    function mj(E){ return s3(E*1000)+' mJ'; }
+    function far(a,d){ for(var i=0;i<a.length;i++) for(var j=i+1;j<a.length;j++) if(Math.abs(a[i]-a[j])<d) return false; return true; }
+    function spread(a,f){ for(var i=0;i<a.length;i++) for(var j=i+1;j<a.length;j++) if(Math.abs(a[i]-a[j])<f*Math.max(Math.abs(a[i]),Math.abs(a[j]))) return false; return true; }
+    function deal(p,extra){ var o={mA:p.mA, mB:p.mB, u:p.u, k:p.k, type:p.type, lock:true, hide:{}, picks:null}; for(var x in extra) o[x]=extra[x]; return C2.set(o); }
+    var KS=[-0.8,-0.7,-0.6,-0.5,-0.4,0.4,0.5,0.6,0.7,0.8];
+    var KINDS={
+      side:function(){ var p, d, n=0;
+        do { p={mA:any([40,20]), mB:any([20,10]), u:any([0.40,0.50,0.60]), k:any(KS), type:any(['elastic','inelastic'])}; d=deal(p); }
+        while((Math.abs(d.thA)<12 || Math.abs(d.thB)<12) && ++n<40);
+        var a=Math.round(d.thA), angs=shuf([a,-a,0]), r=angs.indexOf(a);
+        return {t:'Which way does A go?', pick:true, right:r,
+          ask:'Ball B is hit off-centre and moves off at φ = '+dg(Math.abs(d.thB))+' '+sd(d.thB)+' A’s original direction. Which path could ball A take? Click a path, '+LET.slice(0,3).join(', ')+', on the video.',
+          why:angs.map(function(x){ return x===a ? '' : x===0 ? 'Straight on, A would have no momentum sideways, so B’s sideways momentum would not be balanced.' : 'Then both balls would have momentum '+sd(d.thB)+' the line, but there was none sideways before the collision.'; }),
+          explain:'Momentum is conserved in the sideways direction (at right angles to A’s original direction) as well as along it. Initially there is no momentum sideways, so the total sideways momentum after the collision must also be zero. B has a component of momentum '+sd(d.thB)+' the line, so A must have an equal and opposite component '+sd(-d.thB)+' it: path '+LET[r]+'.',
+          setup:function(){ deal(p,{picks:{from:'A', angles:angs}}); }}; },
+      comp:function(){ var p, d, n=0, F=null, spd=Math.random()<0.5;
+        while(!F && n++<60){
+          var pr=any([[40,20],[40,10],[20,10]]); p={mA:pr[0], mB:pr[1], u:any([0.40,0.50,0.60]), k:any(KS), type:any(['elastic','inelastic'])}; d=deal(p);
+          var mA=p.mA/1000, mB=p.mB/1000, vA=+s3(d.vA), th=Math.round(Math.abs(d.thA)), ph=Math.round(Math.abs(d.thB)), px0=mA*p.u, pAx=mA*vA*Math.cos(th*D2R), pAy=mA*vA*Math.sin(th*D2R), pBx=px0-pAx;
+          if(th<10 || ph<10 || pBx<=0) continue;
+          var given='m<sub>A</sub> = '+p.mA+' g, m<sub>B</sub> = '+p.mB+' g<br>A before: u = '+p.u.toFixed(2)+' m s⁻¹<br>A after: v<sub>A</sub> = '+s3(vA)+' m s⁻¹ at θ = '+th+'° '+sd(d.thA);
+          var mom='m<sub>A</sub>u = '+kg(p.mA)+' × '+p.u.toFixed(2)+' = '+s4(px0)+' kg m s⁻¹. A after: along x '+kg(p.mA)+' × '+s3(vA)+' × cos '+th+'° = '+s4(pAx)+', sideways '+kg(p.mA)+' × '+s3(vA)+' × sin '+th+'° = '+s4(pAy)+' kg m s⁻¹. ';
+          if(!spd){ var phi=Math.atan(pAy/pBx)/D2R, o=[phi, Math.atan(pAy/px0)/D2R, 90-th, th].map(Math.round);
+            if(!far(o,4)) continue;
+            F={t:'Find the angle', given:given, ask:'What angle φ does B’s path make with A’s original direction?',
+              opts:[[dg(o[0]),1],[dg(o[1]),0,'That uses all of A’s momentum before for B along x. B’s component along x is what is left after taking away A’s.'],
+                    [dg(o[2]),0,'The paths are at 90° only when the masses are equal and the collision is elastic. Here the masses are not equal.'],
+                    [dg(o[3]),0,'B’s sideways momentum is equal to A’s, but B’s momentum along x is not, so its angle is different.']],
+              explain:'Use of conservation of momentum in each direction. '+mom+'B along x: '+s4(px0)+' − '+s4(pAx)+' = '+s4(pBx)+'; B sideways: '+s4(pAy)+' kg m s⁻¹, the other way. tan φ = [['+s4(pAy)+'|'+s4(pBx)+']], so φ = '+dg(phi)+' '+sd(-d.thA)+' the line.'};
+          } else {
+            var vB=mA*vA*Math.sin(th*D2R)/(mB*Math.sin(ph*D2R)), o2=[vB, vA*Math.sin(th*D2R)/Math.sin(ph*D2R), mA*vA*Math.sin(th*D2R)/mB, mA*(p.u-vA)/mB];
+            if(!spread(o2,0.1) || o2[3]<=0) continue;
+            F={t:'Find the speed', given:given+'<br>B after: at φ = '+ph+'° '+sd(d.thB), ask:'What is the speed of ball B after the collision?',
+              opts:[[s3(o2[0])+' m s⁻¹',1],[s3(o2[1])+' m s⁻¹',0,'That leaves out the masses: it is momentum, mv, that is conserved, not velocity.'],
+                    [s3(o2[2])+' m s⁻¹',0,'That is B’s velocity component sideways. B’s speed along its path is that divided by sin φ.'],
+                    [s3(o2[3])+' m s⁻¹',0,'That treats the collision as head-on. Momentum is a vector: use its components along and at right angles to A’s original direction.']],
+              explain:'Use of conservation of momentum sideways: initially there is no momentum sideways, so B’s sideways momentum is equal and opposite to A’s. m<sub>B</sub>v<sub>B</sub> sin φ = m<sub>A</sub>v<sub>A</sub> sin θ, so '+kg(p.mB)+' × v<sub>B</sub> × sin '+ph+'° = '+kg(p.mA)+' × '+s3(vA)+' × sin '+th+'° = '+s4(pAy)+' kg m s⁻¹, and v<sub>B</sub> = [['+s4(pAy)+'|'+kg(p.mB)+' × sin '+ph+'°]] = '+s3(o2[0])+' m s⁻¹.'};
+          }
+        }
+        if(!F) return KINDS.side();
+        F.setup=function(){ deal(p); }; return F; },
+      ek:function(){ var pr=any([[40,20],[40,10],[20,10],[20,20],[40,40],[10,10]]), p={mA:pr[0], mB:pr[1], u:any([0.40,0.50,0.60]), k:any(KS), type:any(['elastic','inelastic'])}, d=deal(p);
+        var el=p.type==='elastic', vA=+s3(d.vA), vB=+s3(d.vB), E0=0.5*p.mA/1000*p.u*p.u, E1=0.5*p.mA/1000*vA*vA+0.5*p.mB/1000*vB*vB;
+        var opts=el ? [['Elastic: the total kinetic energy is '+mj(E0)+' before and '+mj(E1)+' after',1],
+                       ['Elastic: the total momentum is the same before and after',0,'Momentum is conserved in every collision, so it cannot tell you. Elastic means kinetic energy is conserved: compare the kinetic energies.'],
+                       ['Inelastic: A slows down, so kinetic energy is lost',0,'A loses kinetic energy, but B gains it. Add both balls’ kinetic energies after the collision.'],
+                       ['Inelastic: the balls move apart at an angle, so kinetic energy is lost',0,'The angle does not decide it. Compare the total kinetic energy before and after.']]
+                    : [['Inelastic: the total kinetic energy falls from '+mj(E0)+' to '+mj(E1),1],
+                       ['Elastic: the total momentum is the same before and after',0,'Momentum is conserved in every collision, so it cannot tell you. Elastic means kinetic energy is conserved: compare the kinetic energies.'],
+                       ['Inelastic: the total momentum after is less than before',0,'With no external force, momentum is conserved in every collision. It is kinetic energy that is not conserved here.'],
+                       ['Elastic: the balls move apart at an angle',0,'The angle does not decide it. Compare the total kinetic energy before and after.']];
+        return {t:'Elastic or inelastic?',
+          given:'m<sub>A</sub> = '+p.mA+' g, m<sub>B</sub> = '+p.mB+' g<br>A before: u = '+p.u.toFixed(2)+' m s⁻¹ (B at rest)<br>after: v<sub>A</sub> = '+s3(vA)+' m s⁻¹, v<sub>B</sub> = '+s3(vB)+' m s⁻¹',
+          ask:'Deduce whether the collision is elastic.', opts:opts,
+          explain:'Comparison of kinetic energy before and after: E<sub>k</sub> = ½mv² (or [[p²|2m]]). Before: ½ × '+kg(p.mA)+' × '+p.u.toFixed(2)+'² = '+mj(E0)+'. After: ½ × '+kg(p.mA)+' × '+s3(vA)+'² + ½ × '+kg(p.mB)+' × '+s3(vB)+'² = '+mj(E1)+'. '+
+            (el ? 'The same, allowing for rounding: kinetic energy is conserved, so the collision is elastic.' : 'Kinetic energy is not conserved, so the collision is inelastic. Momentum is still conserved.'),
+          setup:function(){ deal(p); }}; },
+      ninety:function(){ var m=any([10,20,40]), p={mA:m, mB:m, u:any([0.40,0.50,0.60]), k:any([-0.9,-0.8,-0.6,-0.5,-0.4,-0.3,0.3,0.4,0.5,0.6,0.8,0.9]), type:'elastic'}, d=deal(p);
+        var th=Math.round(Math.abs(d.thA)), ph=Math.round(Math.abs(d.thB)), s=d.thB>=0 ? 1 : -1, angs=shuf([s*ph, -s*ph, s*th, s*90]), r=angs.indexOf(s*ph);
+        return {t:'Equal masses', pick:true, right:r,
+          ask:'Balls A and B have equal mass and the collision is elastic. A moves off at θ = '+th+'° '+sd(d.thA)+' its original direction. Which path does B take? Click a path, '+LET.join(', ')+', on the video.',
+          why:angs.map(function(x){ return x===s*ph ? '' : x===-s*ph ? 'B must go '+sd(d.thB)+' the line: its sideways momentum is equal and opposite to A’s.' : x===s*th ? 'Equal angles would need θ = 45°. The paths are at 90° to each other, so φ = 90° − θ.' : 'Straight across, B would have no momentum along A’s original direction.'; }),
+          explain:'Equal masses, so p = mv makes each velocity proportional to its momentum, and the velocities form a closed triangle (vector sum of the velocities after = velocity before). Elastic: ½mu² = ½mv<sub>A</sub>² + ½mv<sub>B</sub>², so u² = v<sub>A</sub>² + v<sub>B</sub>². By Pythagoras the triangle has a right angle: the balls move apart at 90°, so φ = 90° − '+th+'° = '+(90-th)+'°, '+sd(d.thB)+' the line: path '+LET[r]+'.',
+          setup:function(){ deal(p,{picks:{from:'B', angles:angs}}); }}; }
+    };
+    function next(){
+      if(!Q.order.length) Q.order=shuf(Object.keys(KINDS));
+      var F=KINDS[Q.order.shift()]();
+      if(!F.pick){ var o=shuf(F.opts.map(function(x){ return {text:x[0], ok:!!x[1], why:x[2]||''}; })); F.opts=o; o.forEach(function(x,k){ if(x.ok) F.right=k; }); }
+      Q.F=F; Q.pick=null; Q.phase='ask'; Q.n++; F.setup(); render(); show(); }
+    function render(){ var F=Q.F, done=Q.phase==='done', h;
+      if(!F){ qCard.innerHTML=''; return; }
+      h='<div class="qhead"><span>Question '+Q.n+'</span><span class="score">'+Q.right+' of '+Q.done+' right</span></div>';
+      h+='<p class="qprompt"><b>'+F.t+(/[?.]$/.test(F.t) ? '' : '.')+'</b> '+FR(F.ask)+'</p>';
+      if(F.given) h+='<p class="qgiven">'+F.given+'</p>';
+      if(F.pick) h+='<p class="qchosen" aria-live="polite">'+(Q.pick==null ? 'No path chosen yet.' : 'Your choice: path '+LET[Q.pick]+'.')+'</p>';
+      else h+='<div class="qopts" role="group" aria-label="Your answer">'+F.opts.map(function(x,k){
+        if(done && k!==F.right && k!==Q.pick) return '';   // after Check only the right answer and the one chosen stay, so the card fits the screen
+        var c=done ? (k===F.right ? ' class="is-right"' : k===Q.pick ? ' class="is-wrong"' : '') : '';
+        return '<button type="button" data-k="'+k+'" aria-pressed="'+(Q.pick===k)+'"'+c+(done ? ' disabled' : '')+'>'+FR(x.text)+'</button>'; }).join('')+'</div>';
+      if(done){ var ok=Q.pick===F.right, w=F.pick ? F.why[Q.pick] : F.opts[Q.pick].why;
+        h+='<p class="qverdict '+(ok ? 'ok' : 'no')+'" aria-live="polite"><b>'+(ok ? 'Right.' : 'Not quite.')+'</b> '+(!ok && w ? FR(w)+' ' : '')+FR(F.explain)+'</p>'; }
+      h+='<div class="qbtns">'+(done ? '<button class="btn btn-primary" type="button" data-q="next">Next question</button><button class="btn" type="button" data-q="again">Watch again</button>'
+        : '<button class="btn btn-primary" type="button" data-q="check"'+(Q.pick==null ? ' disabled' : '')+'>Check</button>')+'</div>';
+      qCard.innerHTML=h; }
+    function reveal(){ var F=Q.F; F.setup(); if(F.pick) C2.mark(Q.pick, Q.pick===F.right); C2.play(); }
+    qCard.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b || b.disabled || !Q.F) return;
+      if(b.dataset.k!=null && Q.phase==='ask'){ Q.pick=+b.dataset.k; render(); var n=qCard.querySelector('[data-k="'+Q.pick+'"]'); if(n) n.focus(); return; }
+      var a=b.dataset.q;
+      if(a==='check'){ Q.phase='done'; Q.done++; if(Q.pick===Q.F.right) Q.right++; render(); reveal(); show(); var nx=qCard.querySelector('[data-q="next"]'); if(nx) nx.focus(); }
+      else if(a==='next'){ next(); var f=qCard.querySelector('.qopts button,[data-q="check"]'); if(f) f.focus(); }
+      else if(a==='again'){ reveal(); } });
+    C2.onPick(function(i){ if(!QM || !Q.F || !Q.F.pick || Q.phase!=='ask') return; Q.pick=i; render(); });
+    // while a question is open: no note, readings, working or set-up (the verdict and the vector diagram say what happened)
+    function show(){ var on=QM, ask=on && Q.phase==='ask';
+      qCard.hidden=!on;
+      ['#c2-note','#working'].forEach(function(q){ var el=$(q); if(el) el.hidden=on; });
+      $('#c2-stats').hidden=on; $('#c2-go').hidden=on; $('#c2-reset').hidden=on; }
+    function setMode(on){ QM=!!on;
+      Array.prototype.forEach.call(modeEl.children,function(b){ b.setAttribute('aria-pressed',String((b.dataset.v==='predict')===QM)); });
+      var eb=$('#c2-exp'); if(QM && eb.getAttribute('aria-pressed')==='true') eb.click();
+      if(QM){ Q.order=[]; Q.n=0; Q.done=0; Q.right=0; next(); }
+      else { Q.F=null; render(); C2.set({lock:false, hide:{}, picks:null}); }
+      show(); }
+    modeEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setMode(b.dataset.v==='predict'); });
+    modeEl.hidden=false;
+    if(/[?&]show=predict\b/.test(location.search)) setMode(true);
+  })();
+  if(!C2P.MEAS) teachPage({svg:document.getElementById('c2-svg'), mode:'c2-mode', strip:['c2-setup'],
+    q:PW_LEVEL==='ib' ? null : {href:'../collisions-2d-practical.html#experiment', label:'Student version: core practical &rarr;'}});
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
