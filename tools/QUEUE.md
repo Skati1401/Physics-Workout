@@ -123,6 +123,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12i **[Fable high]** ★ Tea Room Cold Case: design logic check *after 12e* (done, Home, 20 Dec 2026; Alex's answers recorded 20 Dec 2026)
 - [x] 12k **[Fable high]** ★ Tea Room Cold Case: pictures *after 12i* (done: part 1, the ChatGPT scenes and portraits, PC 20 Dec 2026; part 2, the three SVG diagrams, Fable, PC linked, 21 Dec 2026)
 - [x] 12j **[Opus high]** Tea Room Cold Case: write *after 12i* (done, PC linked, 21 Dec 2026: Master Map v2 and Student Text v2)
+- [ ] 12al **[Fable high]** ★ Tea Room Cold Case: independent check of the written design (12j and 12f docs), a session that wrote none of it *after 12f*
 - [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
 - [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
 - [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
@@ -130,10 +131,11 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
 - [ ] 12z **[Fable high]** ★ Space probe: pictures *after 12y*
 - [>] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (running, PC, 21 Dec 2026)
+  - Note from 12f (21 Dec 2026): Master Map v2 and Student Text v2 changed after this job was claimed (group of 3: the decay equations are on the Half-life device). Re-read "Group sizes" and "Three-player team" before building the group of 3.
 - [ ] 12m **[Opus medium]** Tea Room Cold Case: Word files *after 12l*
 - [ ] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat *after 12m*
-- [ ] 12f **[Opus high]** IAL and IB layer: write *after 12j*
-- [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f and 12l*
+- [x] 12f **[Opus high]** IAL and IB layer: write *after 12j* (done, PC linked, 21 Dec 2026: IAL and IB Layer and Student Text; group of 3 rebalanced at every level)
+- [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al and 12l*
 - [ ] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p*
 - [ ] 12u **[Opus high]** Roller Coaster: write *after 12s and 2r*
 - [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12u and 12t*
