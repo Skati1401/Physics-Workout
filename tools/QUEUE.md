@@ -170,7 +170,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: one chat in the Lesson Resources project to merge the six dated rule docs into House style (finding A11; start line in the 20b chat).
 - [x] 20c **[Fable high]** Group B: Questions to slides and packs (done, 16 Dec 2026)
 - [x] 20d **[Fable high]** Group C: Pages and apps (done, 16 Dec 2026)
-  - Done 20 Dec 2026: cards and .skill files saved (live skills match their zips). For Alex: say whether the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (question 7).
+  - Done 20 Dec 2026: cards and .skill files saved (live skills match their zips). Question 7 checked: the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (Alex, 20 Dec 2026).
 - [x] 20e **[Opus high]** Group D: Group tasks and games (done 16 Dec 2026)
 - [x] 20f **[Opus high]** Group E: Question indexes and usage (done, 16 Dec 2026)
   - Done 20 Dec 2026: every card saved, E17 included (live skills match their zips).
