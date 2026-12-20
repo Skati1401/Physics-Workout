@@ -133,7 +133,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12f **[Opus high, then Fable high]** Whodunnit IAL and IB layer
 - [ ] 12g **[Opus high, then Fable high]** Roller Coaster Load Test online (Y10 synoptic) *after 2r (Unit 2 Electricity deck review finished) and 12d* (queued by Alex, 20 Dec 2026)
 - [ ] 12h **[Opus high, then Fable high]** Deep-space probe investigation
-- [ ] 12b **[Opus high, then Fable high]** Riverside Bank Job rebuilt as a Unit 1 whodunnit *after 12e*
+- [ ] 12b **[Opus high, then Fable high]** Riverside Bank Job rebuilt as a Y11 forces whodunnit (Unit 1, a little Unit 4) *after 12e*
 
 **Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
 
