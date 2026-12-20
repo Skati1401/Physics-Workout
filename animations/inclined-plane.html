@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inclined Plane Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive physics animation. A block on a ramp: resolve its weight, compare static and dynamic friction, and watch it slide, stop or stay put, with a velocity–time graph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5;
+    --bg-grid:rgba(29,41,61,0.055);
+    --panel:#ffffff;
+    --panel-border:#d7dce4;
+    --ink:#182233;
+    --ink-soft:#4c5668;
+    --ink-faint:#8993a5;
+    --accent:#d9720c;
+    --accent-soft:#fdead2;
+    --good:#15803d;
+    --good-soft:#dcf5e3;
+    --bad:#c0311a;
+    --bad-soft:#fbe1db;
+    --shadow:0 10px 26px -14px rgba(24,34,51,0.28);
+    --forces:#c2560a;      --forces-soft:#fde8d6;
+    --fw:#6d38d6; --fr:#2158d1; --ff:#c0311a; --fn:#d9720c; --ramp:#b9a27c; --block:#e9eef5;
+    --font-display:'Big Shoulders',system-ui,sans-serif;
+    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+      --panel:#1b212e; --panel-border:#2c3444;
+      --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+      --accent:#ff9a3d; --accent-soft:#3a2712;
+      --good:#4ade80; --good-soft:#123321;
+      --bad:#f27159; --bad-soft:#3a1712;
+      --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+      --forces:#ff9f5c; --forces-soft:#3a2413;
+      --fw:#b392ff; --fr:#7da3ff; --ff:#f27159; --fn:#ff9a3d; --ramp:#7d6a4c; --block:#2c3444;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+    --panel:#1b212e; --panel-border:#2c3444;
+    --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+    --accent:#ff9a3d; --accent-soft:#3a2712;
+    --good:#4ade80; --good-soft:#123321;
+    --bad:#f27159; --bad-soft:#3a1712;
+    --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+    --forces:#ff9f5c; --forces-soft:#3a2413;
+    --fw:#b392ff; --fr:#7da3ff; --ff:#f27159; --fn:#ff9a3d; --ramp:#7d6a4c; --block:#2c3444;
+    color-scheme:dark;
+  }
+
+  /* solid kit colours (batch 12, 13 Nov 2026) */
+  :root{--ramp-t:#d9c8a6;--ramp-s:#93805e;--block-t:#f6f8fb;--block-s:#b9c2d0;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--ramp-t:#9a8562;--ramp-s:#5c4d36;--block-t:#3f4a5e;--block-s:#1f2633;} }
+  :root[data-theme="dark"]{--ramp-t:#9a8562;--ramp-s:#5c4d36;--block-t:#3f4a5e;--block-s:#1f2633;}
+  @media (max-height:640px) and (min-width:861px){ .side .seg button{min-height:38px;padding-block:4px;} .side{gap:9px;} }
+  :root{--steel:#66748c; --steel-hi:#c3ccda; --steel-sh:#3f4a5e; --case:#3f4a5e; --wood-f:#c99e6a; --wood-t:#e3c08f; --wood-s:#9c7444; --grass-t:#cfe8b4; --grass-f:#9cc47a; --grass-s:#6f9a52; --earth:#b9a27c; --earth-s:#8f7a58; --skin:#c99a6c; --hair:#3b2a1f; --jeans:#3d4c70; --jeans-hi:#7384a8; --shirt:#2f7a8c; --shirt-hi:#69b3c4; --thermo:#f4f6f9; --thread:#c0311a; --glass:#cfe6f7; --glass-in:#e8f3fb; --ice-t:#e4f1fb; --ice-f:#bcd6ea;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--steel:#8f9db3; --steel-hi:#dfe5ee; --steel-sh:#566179; --case:#56617a; --wood-f:#8a6a43; --wood-t:#a8855a; --wood-s:#644b2d; --grass-t:#2c4621; --grass-f:#22361a; --grass-s:#48693a; --earth:#7d6a4c; --earth-s:#5c4d36; --skin:#c29364; --hair:#7a563c; --jeans:#4a5b85; --jeans-hi:#8496bd; --shirt:#3a94a8; --shirt-hi:#7fc6d6; --thermo:#2a3242; --thread:#f27159; --glass:#35506a; --glass-in:#22303f; --ice-t:#2b3d52; --ice-f:#1f2e40;} }
+  :root[data-theme="dark"]{--steel:#8f9db3; --steel-hi:#dfe5ee; --steel-sh:#566179; --case:#56617a; --wood-f:#8a6a43; --wood-t:#a8855a; --wood-s:#644b2d; --grass-t:#2c4621; --grass-f:#22361a; --grass-s:#48693a; --earth:#7d6a4c; --earth-s:#5c4d36; --skin:#c29364; --hair:#7a563c; --jeans:#4a5b85; --jeans-hi:#8496bd; --shirt:#3a94a8; --shirt-hi:#7fc6d6; --thermo:#2a3242; --thread:#f27159; --glass:#35506a; --glass-in:#22303f; --ice-t:#2b3d52; --ice-f:#1f2e40;}
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/34px 100%,
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important;}
+  button{font:inherit;color:inherit;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  .page{max-width:1400px;margin-inline:auto;padding-inline:20px;padding-block:12px 40px;}
+  .embed .page{display:flow-root;padding-block:0;}
+  .embed .home-link,.embed .page-head{display:none;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:0.2px;text-wrap:balance;margin:0;}
+  p{margin:0;line-height:1.55;}
+
+  .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px var(--font-mono);color:var(--ink-soft);text-decoration:none;}
+  .home-link:hover{color:var(--accent);}
+  .page-head{margin-bottom:12px;}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:6px;}
+  .page-head h1{font-size:clamp(28px,5vw,38px);color:var(--ink);}
+
+  .card{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;box-shadow:var(--shadow);}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:9px;
+    padding:9px 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn:hover{border-color:var(--ink-faint);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .btn-primary:hover{opacity:.88;border-color:var(--ink);}
+  .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);}
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;}
+
+  /* picture on the left; controls, readings and working on the right */
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:18px 24px;align-items:start;padding:18px;}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr);} }
+  .view{display:block;width:100%;height:auto;max-height:max(260px,calc(100vh - 356px));}
+  .view text{font-family:var(--font-mono);}
+  .under{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
+  html[data-course="ib"] .al-only, html:not([data-course="ib"]) .ib-only{display:none !important;}
+  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 24px;}
+  .side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .lab{display:flex;justify-content:space-between;gap:8px;font:12.5px var(--font-mono);color:var(--ink-soft);margin-bottom:6px;}
+  .lab output{color:var(--ink);font-weight:600;text-align:right;}
+  input[type=range]{width:100%;accent-color:var(--forces);min-height:28px;}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;}
+  .seg button{font:12.5px var(--font-mono);padding:8px 12px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:var(--forces);border-color:var(--forces);color:var(--panel);}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;}
+  .stat{border:1px solid var(--panel-border);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;justify-content:space-between;}
+  .stat small{display:block;font:10.5px var(--font-mono);color:var(--ink-faint);}
+  .stat strong{font:600 15px var(--font-mono);color:var(--ink);white-space:nowrap;}
+  .stat.hi strong{color:var(--forces);}
+  .stat.hit strong{color:var(--good);}
+  .stat.miss strong{color:var(--bad);}
+  .note{font-size:15px;line-height:1.5;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--bg);min-height:6.2em;}
+
+  details.working summary{cursor:pointer;font:600 13px var(--font-mono);color:var(--forces);min-height:44px;display:flex;align-items:center;}
+  .eq{font-family:var(--font-mono);font-size:14px;line-height:1.75;padding:8px 12px;border-left:3px solid var(--forces);background:var(--forces-soft);border-radius:6px;color:var(--ink);}
+  .eq b{color:var(--forces);}
+  .eq + .eq{margin-top:8px;}
+  .eq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 14px;align-items:start;}
+  .eq-title{font:600 12px var(--font-mono);color:var(--ink-soft);margin:0 0 4px;}
+  .eqg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.45em;row-gap:.2em;align-items:center}
+  .eqg-l{justify-self:end;text-align:right}
+  .eqg-m{justify-self:center}
+  .eqg-r{justify-self:start;min-width:0}
+  .eqg-full{grid-column:1/-1}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25;}
+  .frac>span{padding:0 .25em;white-space:nowrap;}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor;}
+
+  @media (max-width:560px){ .stage{padding:12px;} .view{max-height:none;} .eq{font-size:12px;padding:6px 8px;} }
+  .graphs{padding:18px;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px 24px;align-items:start;}
+  .graphs svg{display:block;width:100%;height:auto;}
+  .graphs svg text{font-family:var(--font-mono);}
+  .tbl-wrap{overflow-x:auto;}
+  table.res{border-collapse:collapse;width:100%;font:13px var(--font-mono);}
+  table.res th,table.res td{padding:6px 10px;border-bottom:1px solid var(--panel-border);text-align:right;white-space:nowrap;}
+  table.res th{color:var(--ink-faint);font-weight:500;font-size:11.5px;}
+  table.res th:first-child,table.res td:first-child{text-align:left;}
+  .hint{font-size:12.5px;color:var(--ink-faint);margin-top:8px;}
+  .under .hint{margin:0;}
+  .grab{cursor:grab;touch-action:none;}
+  #ip-svg.dragging,#ip-svg.dragging *{cursor:grabbing;}
+  .key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+  .eq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px 14px;align-items:start;grid-column:1/-1;}
+  .eq-title{font:600 12px var(--font-mono);color:var(--ink-soft);margin:0 0 4px;}
+  details.working{grid-column:1/-1;}
+  /* compact layout so the stage card fits one laptop screen (1366×657) */
+  .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 28px;}
+  .topbar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;}
+  .topbar .seg button{font-size:13.5px;}
+  .embed .page-head.head-row{display:none;}   /* the Level switch is for the teacher: hidden in a frame, which sets ?level= (Alex, 20 Nov 2026) */
+  .under .btn{padding:9px 12px;}
+  .sliders.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px 18px;}
+  .lab output{white-space:nowrap;}
+  .sliders.two{grid-template-columns:1fr 1fr;}
+  .surf-row{grid-column:1/-1;}
+  .side .lab{margin-bottom:4px;}
+  /* teacher page: the strip in as few rows as it will go */
+  .teach #ip-surfbox{display:flex;flex-wrap:wrap;gap:6px 18px;flex:0 1 auto;align-items:flex-end;}
+  .teach #ip-surfbox>div{min-width:170px;}
+  .teach #ip-pre{display:flex;flex-wrap:wrap;gap:6px;}
+  .teach #ip-pre .row-lab{display:none;}
+  .teach #ip-axes{display:flex;}
+  .teach .tk-strip #ip-axes button{max-width:calc(13ch + 24px);}
+  .seg.two-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .seg.two-grid button{padding:5px 8px;line-height:1.2;}
+  .mode-grid button{padding:5px 4px;line-height:1.2;font-size:12px;}
+  .seg.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+  .mode-grid .row-lab{grid-column:1/-1;font:11.5px var(--font-mono);color:var(--ink-faint);margin-top:2px;}
+  .side .note{font-size:14px;min-height:5.1em;padding:8px 12px;}
+  .side .stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));}
+  .side .stat{padding:4px 7px;}
+  .side .stat small{font-size:10px;white-space:nowrap;}
+  .side .stat strong{font-size:14px;}
+</style>
+<style id="choice-kit">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
+.seg.pick{background:var(--bg);box-shadow:inset 0 0 0 1px var(--panel-border);border-radius:8px;}
+.seg.pick.fit{width:fit-content;max-width:100%;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on){background:var(--panel);border-color:var(--panel-border);box-shadow:0 1px 2px rgba(20,20,19,.1);}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{background:var(--topic-soft,var(--panel));border-color:var(--topic,var(--ink-faint));}
+.seg.mode{display:flex;flex-wrap:nowrap;align-self:stretch;flex-grow:1;background:var(--bg);box-shadow:0 0 0 1px var(--panel-border);border-radius:11px;padding:3px;gap:3px;}
+.seg.mode>button:nth-child(n){flex:1 1 0;min-height:38px;margin-left:0;padding:6px 12px;border-radius:8px;white-space:nowrap;font:600 14.5px var(--font-body,inherit);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]){background:transparent;border-color:transparent;color:var(--ink);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode>button:nth-child(n)[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel);}
+/* Choice rows (13 Nov 2026, Alex): in a .cgrid the label sits above its group, each group is only as wide as its
+   buttons, and short groups share a row, as on dc-motor.html. The script wraps each label and its control in a .cgroup. */
+.cgrid.kit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;}
+.cgrid.kit>.cgroup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;}
+/* a row of one group (e.g. Graph under the picture) keeps its label beside it, to save height */
+.cgrid.kit.one>.cgroup{flex-direction:row;align-items:center;gap:10px;}
+.cgrid.kit>.cgroup[hidden]{display:none;}
+.cgrid.kit>.cgroup>.rowlab{font:12.5px var(--font-mono,ui-monospace,monospace);color:var(--ink-soft);}
+.cgrid.kit>.cgroup>.seg{display:flex;flex-wrap:wrap;max-width:100%;}
+.cgrid.kit>.cgroup>.seg>button{flex:0 1 auto;}
+.to-q[hidden]{display:none!important;}
+.to-q:nth-child(n){border-style:dashed;border-color:var(--ink);font-weight:600;}
+/* One button look (Alex, 10 Dec 2026): every unselected button and option has the same fill and a clear border,
+   lighter than the panel in dark mode so it reads as a button. Selected options fill with the topic colour; Play is .btn-primary. */
+:root{--btn-bg:var(--panel);--btn-line:var(--panel-border);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-bg:#283042;--btn-line:#5a667e;}}
+:root[data-theme="dark"]{--btn-bg:#283042;--btn-line:#5a667e;}
+.btn:not(.btn-primary):not([aria-pressed="true"]),.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on){background:var(--btn-bg);border-color:var(--btn-line);}
+.to-q:nth-child(n){border-color:var(--ink);}
+.btn:not(.btn-primary):not([aria-pressed="true"]):not(:disabled):hover{border-color:var(--ink-soft);}
+.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{border-color:var(--topic);}
+</style>
+<script>
+  // Visit counter (GoatCounter: no cookies, no personal data). Skipped when a page is embedded in a workout, so a visit counts once.
+  // pwCountTab(tab, label): counts each workout tab once per visit as a GoatCounter event (path "page#tab"), skipped in frames the same way.
+  (function(){
+    var off = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var seen = {}, queue = [];
+    function send(e){ try { window.goatcounter.count(e); } catch (x) {} }
+    window.pwCountTab = function(tab, label){
+      if (off || !tab || seen[tab]) return;
+      seen[tab] = 1;
+      var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+      var e = { path: page + '#' + tab, title: (label || tab) + ' \u00b7 ' + document.title, event: true };
+      if (window.goatcounter && window.goatcounter.count) send(e); else queue.push(e);
+    };
+    if (off) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://physics-workout.goatcounter.com/count');
+    s.onload = function(){ var q = queue; queue = []; q.forEach(send); };
+    document.head.appendChild(s);
+  })();
+</script>
+<!-- pw-review -->
+<script>
+  // Draft tags and Alex's reviewer button (tools/review/drafts.py writes this block; edit tools/review/snippet.html, then run drafts.py sync).
+  // A page is Draft while its row in tools/REVIEW.md is not ✅: <meta name="pw-draft"> on the page, data-draft on its list cards.
+  // ?reviewer (once, on any page) turns on reviewer mode in this browser; ?reviewer=off turns it off.
+  (function(){
+    var on = false, embed = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var m = /[?&]reviewer(?:=([^&]*))?/.exec(location.search);
+    on = !!m && m[1] !== 'off';
+    try {
+      if (m) { if (m[1] === 'off') localStorage.removeItem('pw-reviewer'); else localStorage.setItem('pw-reviewer', '1'); }
+      else on = localStorage.getItem('pw-reviewer') === '1';
+    } catch (e) {}
+    // Teacher-only cards (Alex, 6 Dec 2026): anything marked data-teacher-only on a list is hidden
+    // unless reviewer mode is on. Added here, in <head>, so the cards never flash up for students.
+    var hide = document.createElement('style');
+    hide.textContent = on ? '[data-teacher-only]{outline:2px dashed #b54708;outline-offset:3px;border-radius:12px}'
+      : '[data-teacher-only]{display:none!important}';
+    document.head.appendChild(hide);
+    var CSS = '.pw-draft{display:inline-block;vertical-align:middle;margin-left:10px;font:600 11.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--bad,#b42318);border:1px dashed currentColor;border-radius:5px;padding:1px 7px;white-space:nowrap}'
+      + '.act-top .pw-draft{margin-left:auto;flex:none}.act-top .pw-draft~.cp-tag,.act-top .pw-draft~.ta-tag{margin-left:0}'
+      + 'a[data-draft]{position:relative}.pw-draft.pw-corner{position:absolute;top:10px;right:10px;margin:0;background:var(--panel,#fff)}'
+      + '.pw-check{display:inline-block;vertical-align:middle;margin-left:8px;font:600 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#1a7f37;border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}'
+      + '.pw-check:hover{background:#116329}.pw-check:focus-visible{outline:2px solid #1a7f37;outline-offset:2px}'
+      + '.pw-reviewer{position:fixed;left:10px;bottom:10px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:#1d2433;color:#fff;border-radius:6px;padding:4px 9px;opacity:.85}'
+      + '.pw-reviewer a{color:#ffc83d}';
+    function tag(){ var t = document.createElement('span'); t.className = 'pw-draft'; t.title = 'Not yet checked'; t.textContent = 'Draft'; return t; }
+    function go(){
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var meta = document.querySelector('meta[name="pw-draft"]'), h1 = document.querySelector('h1');
+      if (meta && h1 && !embed) {
+        h1.appendChild(tag());
+        if (on) {
+          var page = meta.getAttribute('content'), b = document.createElement('a');
+          b.className = 'pw-check'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = '✓ Checked';
+          b.title = 'Opens a GitHub issue. Submit it and the Draft tag goes in a minute or two.';
+          b.href = 'https://github.com/Skati1401/Physics-Workout/issues/new?title=' + encodeURIComponent('Checked: ' + page)
+            + '&body=' + encodeURIComponent('Submit this issue to mark `' + page + '` as checked. The Draft tag goes in a minute or two, and the issue closes itself.');
+          h1.appendChild(b);
+        }
+      }
+      document.querySelectorAll('a[data-draft]').forEach(function(a){
+        if (a.querySelector('.pw-draft')) return;
+        var t = tag(), top = a.querySelector('.act-top');
+        if (top) top.insertBefore(t, top.querySelector('.cp-tag,.ta-tag'));
+        else { t.className += ' pw-corner'; a.appendChild(t); }
+      });
+      if (on) document.querySelectorAll('[data-teacher-only]').forEach(function(el){
+        var t = document.createElement('span'); t.className = 'pw-draft pw-teacher'; t.textContent = 'Hidden from students';
+        t.style.color = '#b54708';
+        var h = el.matches('section') ? el.querySelector('h2') : el.querySelector('h3');
+        if (h && !h.querySelector('.pw-teacher')) h.appendChild(t);
+      });
+      // No tag on a unit or theme heading (Alex, 12 Nov 2026): only the pages and their cards.
+      if (on && !embed) {
+        // Carry ?reviewer in every link to another page of the site, so reviewer mode survives
+        // browsers that clear site storage (school Chromebooks) and pages cached from before.
+        var carry = function(a){
+          try {
+            var u = new URL(a.href, location.href);
+            if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || u.searchParams.has('reviewer')) return;
+            u.searchParams.set('reviewer', ''); a.href = u.href.replace('reviewer=', 'reviewer');
+          } catch (e) {}
+        };
+        document.querySelectorAll('a[href]').forEach(carry);
+        ['click', 'auxclick', 'contextmenu'].forEach(function(ev){
+          document.addEventListener(ev, function(e){ var a = e.target.closest && e.target.closest('a[href]'); if (a) carry(a); }, true);
+        });
+        var r = document.createElement('div'); r.className = 'pw-reviewer';
+        r.innerHTML = 'Reviewer mode · <a href="' + location.pathname + '?reviewer=off">turn off</a>';
+        document.body.appendChild(r);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  })();
+</script>
+<!-- /pw-review -->
+<meta name="pw-draft" content="animations/inclined-plane.html">
+<!-- pw-display -->
+<meta name="pw-dark" content="ok">
+<style>
+/* Aa · Display panel (tools/display/snippet.html, put in every page by tools/display/sync.py; never edit a page's copy) */
+html[data-pw-size=large] .page,html[data-pw-size=large] body.pw-nopage{zoom:1.125}
+html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.25}
+/* Phones (TODO 3p, Alex 11 Dec 2026): Extra large acts as Large, as a 390 px phone at 1.25 is too narrow for some pictures */
+@media (max-width:640px){html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.125}}
+.pw-disp-btn{flex:none;order:99;margin-left:auto;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--panel-border,#d0d5dd);background:var(--panel,#fff);color:var(--ink,#1a1a1a);font:600 14px/1.2 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pw-disp-btn.pw-float{position:absolute;top:10px;right:12px;z-index:30}
+.pw-disp-btn:focus-visible,.pw-disp button:focus-visible{outline:3px solid var(--accent,#0b6bcb);outline-offset:2px}
+.pw-disp{position:fixed;z-index:1000;top:56px;right:max(12px,2vw);width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 72px);overflow:auto;box-sizing:border-box;background:var(--panel,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--panel-border,#d0d5dd);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 18px 16px;font:15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:left;zoom:1}
+.pw-disp[hidden]{display:none}
+.pw-disp h2{font:800 26px/1.1 'Big Shoulders',system-ui,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:center;color:var(--ink,#1a1a1a)}
+.pw-disp h3{font:600 14px/1.3 'IBM Plex Sans',system-ui,sans-serif;margin:12px 0 6px;color:var(--ink-soft,#444)}
+.pw-disp .pw-opts{display:flex;flex-wrap:wrap;gap:6px}
+.pw-disp .pw-opt{min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:var(--bg,#f6f7f9);color:var(--ink,#1a1a1a);font-size:15px;cursor:pointer}
+.pw-disp .pw-opt[aria-pressed=true]{border-color:var(--accent,#0b6bcb);box-shadow:inset 0 0 0 1px var(--accent,#0b6bcb);font-weight:700}
+.pw-disp .pw-x{border:0;background:none;color:var(--ink,#1a1a1a);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+.pw-disp .pw-note{margin:10px 0 0;font-size:13px;color:var(--ink-soft,#444)}
+.pw-disp .pw-reset{margin-top:12px;min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:none;color:var(--ink-soft,#444);cursor:pointer;font:500 14px 'IBM Plex Sans',system-ui,sans-serif}
+@media print{.pw-disp-btn,.pw-disp{display:none!important}}
+</style>
+<script>
+/* Display settings: Light | Dark | Match my device, font, text size, saved per device under pw-display-v1.
+   Dark mode only where <meta name="pw-dark" content="ok"> (tools/display/dark-pages.txt); every other page stays light.
+   In a frame (?embed or an iframe) there is no button: the page follows the saved choice (theme and font; the parent's zoom already scales it). */
+(function(){
+var KEY='pw-display-v1', P="'IBM Plex Sans',system-ui,sans-serif", r=document.documentElement;
+var FONTS={
+ standard:{name:'Standard'},
+ atkinson:{name:'Atkinson Hyperlegible',f:"'Atkinson Hyperlegible Next',"+P,url:'family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800',note:'letters like I, l and 1 are easy to tell apart'},
+ lexend:{name:'Lexend',f:"Lexend,"+P,url:'family=Lexend:wght@400;500;600;700;800',note:'wide letter spacing, often preferred by dyslexic readers'},
+ andika:{name:'Andika',f:"Andika,"+P,url:'family=Andika:wght@400;700',note:'made for early readers'}
+};
+var SIZES={standard:'Standard',large:'Large',xl:'Extra large'};
+var THEMES={light:'Light',dark:'Dark',system:'Match my device'};
+var BODY=['--font-body','--f-body','--fb'], HEAD=['--font-display','--f-head','--fh','--font-head'];
+var DEF={theme:'system',font:'standard',size:'standard'}, d;
+var framed=/[?&]embed\b/.test(location.search); try{framed=framed||window.self!==window.top;}catch(e){framed=true;}
+var darkOK=!!document.querySelector('meta[name="pw-dark"][content="ok"]');
+function load(){d=Object.assign({},DEF);try{Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+  if(!THEMES[d.theme])d.theme='system';if(!FONTS[d.font])d.font='standard';if(!SIZES[d.size])d.size='standard';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+var loaded={};
+function loadFont(f){if(!f.url||loaded[f.url])return;loaded[f.url]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+f.url+'&display=swap';document.head.appendChild(l);}
+function apply(){
+  if(!darkOK)r.setAttribute('data-theme','light');
+  else if(d.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',d.theme);
+  var f=FONTS[d.font];loadFont(f);
+  BODY.concat(HEAD).forEach(function(v){if(f.f)r.style.setProperty(v,f.f);else r.style.removeProperty(v);});
+  if(framed||d.size==='standard')r.removeAttribute('data-pw-size');else r.setAttribute('data-pw-size',d.size);
+}
+load();apply();
+var btn,panel;
+/* For checks and other scripts: pwDisplay.set({theme,font,size}) applies and saves like the panel. */
+window.pwDisplay={get:function(){return Object.assign({},d);},set:function(o){Object.assign(d,o||{});changed();}};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function grp(k,opts,label){var h='<h3>'+label+'</h3><div class="pw-opts" role="group" aria-label="'+label+'">';
+  for(var v in opts){var o=opts[v],name=typeof o==='string'?o:o.name,st=k==='font'?' style="font-family:'+(o.f||P).replace(/"/g,"'")+'"':'';
+    h+='<button type="button" class="pw-opt" data-pwk="'+k+'" data-pwv="'+v+'" aria-pressed="'+(d[k]===v)+'"'+st+'>'+esc(name)+'</button>';}
+  return h+'</div>';}
+function render(){var f=FONTS[d.font];
+  panel.innerHTML='<h2>Display <button type="button" class="pw-x" data-pwclose aria-label="Close">×</button></h2>'+grp('theme',THEMES,'Light or dark')+
+  (darkOK?'':'<p class="pw-note" style="margin-top:4px">This page has no dark mode yet, so it stays light.</p>')+
+  grp('font',FONTS,'Font')+grp('size',SIZES,'Text size')+
+  '<button type="button" class="pw-reset" data-pwreset>Reset display</button><p class="pw-note" aria-live="polite">'+(f.note?esc(f.name)+': '+esc(f.note)+'. ':'')+(d.size==='xl'&&innerWidth<=640?'On a phone, Extra large shows as Large. ':'')+'Saved on this device only.</p>';}
+function place(){var b=btn.getBoundingClientRect();panel.style.top=Math.max(8,Math.min(b.bottom+8,innerHeight-120))+'px';}
+function toggle(open){if(open===undefined)open=panel.hidden;
+  if(open){for(var k in FONTS)loadFont(FONTS[k]);render();place();}
+  panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+  if(open){var a=panel.querySelector('.pw-opt[aria-pressed=true]');if(a)a.focus();}}
+function changed(){save();apply();if(panel)render();try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+function build(){
+  if(!document.querySelector('.page'))document.body.classList.add('pw-nopage');
+  if(framed)return;
+  btn=document.createElement('button');btn.type='button';btn.className='pw-disp-btn';btn.id='pwDispBtn';btn.textContent='Aa · Display';
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','pwDisp');
+  panel=document.createElement('div');panel.className='pw-disp';panel.id='pwDisp';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Display settings');
+  var h1=document.querySelector('.page-head h1, header h1, h1'), row=h1&&h1.parentElement, cs=row&&getComputedStyle(row);
+  if(row&&/flex/.test(cs.display)&&cs.flexDirection.indexOf('column')<0)row.appendChild(btn);
+  else{var host=document.querySelector('.page')||document.body;if(getComputedStyle(host).position==='static')host.style.position='relative';btn.classList.add('pw-float');host.insertBefore(btn,host.firstChild);}
+  document.body.appendChild(panel);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(b===btn)return toggle();
+    if(!b||!panel.contains(b)){if(!panel.hidden&&!panel.contains(e.target))toggle(false);return;}
+    if(b.hasAttribute('data-pwclose')){toggle(false);btn.focus();return;}
+    if(b.hasAttribute('data-pwreset')){d=Object.assign({},DEF);changed();return;}
+    if(b.dataset.pwk){d[b.dataset.pwk]=b.dataset.pwv;changed();var n=panel.querySelector('[data-pwk="'+b.dataset.pwk+'"][data-pwv="'+b.dataset.pwv+'"]');if(n)n.focus();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){toggle(false);btn.focus();}});
+  window.addEventListener('resize',function(){if(!panel.hidden)place();});
+}
+window.addEventListener('storage',function(e){if(e.key===KEY){load();apply();if(panel&&!panel.hidden)render();try{window.dispatchEvent(new Event('resize'));}catch(x){}}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /pw-display -->
+</head>
+<body>
+<div class="page" id="page">
+  <a class="home-link" href="ial.html">&larr; IAL animations</a>
+  <header class="page-head head-row">
+    <div class="titles">
+      <div class="eyebrow">Animations &middot; mechanics &middot; forces on a slope</div>
+      <h1>Inclined Plane</h1>
+    </div>
+    <div class="topbar">
+      <div>
+        <div class="lab">Level</div>
+        <div class="seg" id="ip-sym"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="card stage">
+    <div>
+      <svg class="view" id="ip-svg" viewBox="0 -12 640 384" role="img" aria-label="A block on a ramp with its weight, normal force and friction drawn as arrows, and the components of the weight along and perpendicular to the slope."></svg>
+      <div class="under">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="ip-play" type="button">&#9654; Play</button>
+          <button class="btn" id="ip-reset" type="button">&#8634; Reset</button>
+          <button class="btn" id="ip-slow" type="button" aria-pressed="false">Slow motion</button>
+          <button class="btn" id="ip-exp" type="button" aria-pressed="false" title="Hide the theory line and plot the velocity as the block moves">Experiment</button>
+          <button class="btn" id="ip-comp" type="button" aria-pressed="true">Weight components</button>
+          <button class="btn" id="ip-num" type="button" aria-pressed="true">Values on arrows</button>
+        </div>
+        <div class="sliders four">
+          <div>
+            <label class="lab" for="ip-th"><span>Slope angle &theta;</span> <output id="ip-tho"></output></label>
+            <input type="range" id="ip-th" min="0" max="60" step="1" value="30">
+          </div>
+          <div>
+            <label class="lab" for="ip-m"><span>Mass m</span> <output id="ip-mo"></output></label>
+            <input type="range" id="ip-m" min="0.5" max="10" step="0.5" value="2">
+          </div>
+          <div>
+            <label class="lab" for="ip-v"><span>Velocity u</span> <output id="ip-vo"></output></label>
+            <input type="range" id="ip-v" min="-8" max="12" step="0.5" value="0">
+          </div>
+          <div>
+            <label class="lab" for="ip-s"><span>Start position</span> <output id="ip-so"></output></label>
+            <input type="range" id="ip-s" min="0.5" max="9.5" step="0.5" value="5">
+          </div>
+        </div>
+        <p class="hint">Up the slope is positive. Drag the top of the slope to change θ, or the block to set its start.</p>
+      </div>
+    </div>
+    <div class="side">
+      <div id="ip-axesbox">
+        <div class="lab">Axes for resolving</div>
+        <div class="seg two-grid" id="ip-axes"><button type="button" data-a="tilt" aria-pressed="true">Along and perpendicular to the slope</button><button type="button" data-a="level" aria-pressed="false">Horizontal and vertical</button></div>
+      </div>
+      <div class="sliders two" id="ip-surfbox">
+        <div class="al-only surf-row">
+          <div class="lab"><span>Surface</span></div>
+          <div class="seg" id="ip-surf"><button type="button" data-f="0,0">Smooth</button><button type="button" data-f="0.5,0.4">Rough</button><button type="button" data-f="0.8,0.7">Very rough</button></div>
+        </div>
+        <div class="ib-only">
+          <label class="lab" for="ip-ms"><span>Static friction &mu;<sub>s</sub></span> <output id="ip-mso"></output></label>
+          <input type="range" id="ip-ms" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <div class="ib-only">
+          <label class="lab" for="ip-mk"><span>Dynamic friction &mu;<sub>d</sub></span> <output id="ip-mko"></output></label>
+          <input type="range" id="ip-mk" min="0" max="1" step="0.05" value="0.4">
+        </div>
+      </div>
+      <div id="ip-prebox">
+        <div class="lab">Try these</div>
+        <div class="seg mode-grid" id="ip-pre">
+          <span class="row-lab">Released at rest</span>
+          <button type="button" data-p="rest">Resting</button>
+          <button type="button" data-p="slide">Slides down</button>
+          <button type="button" data-p="smooth">Smooth slope</button>
+          <button type="button" data-p="holds">Friction just holds</button>
+          <span class="row-lab">Given a push</span>
+          <button type="button" data-p="nudge">Nudged: keeps sliding</button>
+          <button type="button" data-p="back">Up, then back down</button>
+          <button type="button" data-p="stays">Up, then stays</button>
+          <button type="button" data-p="floor">Level floor skid</button>
+        </div>
+      </div>
+      <p class="note" id="ip-note" aria-live="polite"></p>
+      <div class="stats">
+        <div class="stat"><small>Normal force <span data-sym="R"></span></small><strong id="ip-R">0 N</strong></div>
+        <div class="stat"><small>Friction <span data-sym="F"></span></small><strong id="ip-F">0 N</strong></div>
+        <div class="stat hi"><small>Acceleration a</small><strong id="ip-a">0</strong></div>
+        <div class="stat"><small>Velocity v</small><strong id="ip-vv">0</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card graphs">
+    <div>
+      <svg id="ip-graph" viewBox="0 0 520 220" role="img" aria-label="Velocity along the slope against time"></svg>
+      <p class="hint">Up the slope is positive. The gradient of this graph is the acceleration.</p>
+    </div>
+    <div>
+      <div class="tbl-wrap"><table class="res" id="ip-tbl"></table></div>
+      <p class="hint" id="ip-axhint"></p>
+    </div>
+    <details class="working" id="ip-working">
+      <summary>Show working</summary>
+      <div class="eq-grid" id="ip-eqs"></div>
+    </details>
+  </section>
+</div>
+<script>
+// Which list this page was opened from: ?level=igcse, ial or ib sets the back link (and, on two-level pages, the starting level).
+var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+(function(){
+  var hl=document.querySelector('.home-link'); if(!hl) return;
+  var lv=PW_LEVEL;
+  if(!lv && /ial\.html/.test(hl.getAttribute('href'))){ try{ if(localStorage.getItem('pw-symbols')==='ib') lv='ib'; }catch(e){} }
+  var L={igcse:['igcse.html','IGCSE animations'],ial:['ial.html','IAL animations'],ib:['ib.html','IB animations']}[lv];
+  if(L){ hl.href=L[0]; hl.innerHTML='&larr; '+L[1]; }
+})();
+(function(){
+
+  function $(sel){ return document.querySelector(sel); }
+  var EMBED = /[?&]embed\b/.test(location.search);
+  if(EMBED){ document.documentElement.classList.add('embed'); }
+
+  // 3 significant figures, with a real minus sign
+  function n3(x){
+    var a=Math.abs(x), s;
+    if(a===0) s='0';
+    else if(a>=99.95) s=a.toFixed(0);
+    else if(a>=9.995) s=a.toFixed(1);
+    else if(a>=0.9995) s=a.toFixed(2);
+    else s=a.toPrecision(3);
+    return (x<0?'−':'')+s;
+  }
+  function r3(x){ return x===0 ? 0 : +x.toPrecision(3); }
+  function FR(t){
+    return String(t).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+  }
+  // Each line of a working readout becomes left | = | right, so the = signs sit under each other.
+  function alignEquals(el){
+    if(el.querySelector('.eqg')) return;
+    var rows = el.innerHTML.split(/<br\s*\/?>/i).map(function(line){
+      var i = line.indexOf(' = ');
+      if(i<0) return '<span class="eqg-full">'+line+'</span>';
+      return '<span class="eqg-l">'+line.slice(0,i)+'</span><span class="eqg-m">=</span><span class="eqg-r">'+line.slice(i+3)+'</span>';
+    });
+    el.innerHTML = '<div class="eqg">'+rows.join('')+'</div>';
+  }
+  function watchEquals(el){ alignEquals(el); new MutationObserver(function(){ alignEquals(el); }).observe(el, {childList:true}); }
+
+
+  // ---- symbols: A Level or IB (remembered in this browser only, shared by every animation page)
+  var SYMS={
+    alevel:{W:'W',R:'R',T:'T',F:'F',D:'D',P:'P',Fmax:'F<sub>max</sub>',Wname:'weight',Rname:'normal reaction',Tname:'tension',Fname:'friction',Dname:'air resistance',Pname:'applied force'},
+    ib:{W:'F<sub>g</sub>',R:'F<sub>N</sub>',T:'F<sub>T</sub>',F:'F<sub>f</sub>',D:'F<sub>d</sub>',P:'F<sub>app</sub>',Fmax:'F<sub>f,max</sub>',Wname:'weight',Rname:'normal force',Tname:'tension',Fname:'friction',Dname:'drag',Pname:'applied force'}
+  };
+  var symSet='alevel'; try{ if(localStorage.getItem('pw-symbols')==='ib') symSet='ib'; }catch(e){}
+  if(PW_LEVEL==='ib') symSet='ib'; else if(PW_LEVEL==='ial') symSet='alevel';   // the list it was opened from wins
+  function S(k){ return SYMS[symSet][k]; }
+  function sy(t){ return String(t).replace(/\{(\w+)\}/g,function(m,k){ return SYMS[symSet][k]!==undefined ? SYMS[symSet][k] : m; }); }
+  function svgSub(t){ return String(t).replace(/<sub>(.*?)<\/sub>/g,'<tspan dy="3" font-size="0.78em">$1</tspan><tspan dy="-3">​</tspan>'); }
+  function fillSyms(){ Array.prototype.forEach.call(document.querySelectorAll('[data-sym]'),function(e){ e.innerHTML=S(e.dataset.sym); }); }
+  function symSeg(el, onChange){
+    el.innerHTML='<button type="button" data-s="alevel">IAL</button><button type="button" data-s="ib">IB</button>';
+    function mark(){ Array.prototype.forEach.call(el.children,function(b){ b.setAttribute('aria-pressed',String(b.dataset.s===symSet)); }); }
+    el.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; symSet=b.dataset.s; try{ localStorage.setItem('pw-symbols',symSet); }catch(err){} mark(); fillSyms(); onChange(); });
+    mark(); fillSyms();
+  }
+
+  function sn(x, dp){ var t=Math.abs(x).toFixed(dp); return (x<0 && +t!==0 ? '−' : '')+t; }
+  function br(s){ return s.charAt(0)==='−' ? '('+s+')' : s; }
+  function pressed(b){ return b.getAttribute('aria-pressed')==='true'; }
+  var G=9.81, L=10;   // ramp length in metres
+  var thIn=$('#ip-th'), mIn=$('#ip-m'), vIn=$('#ip-v'), sIn=$('#ip-s'), msIn=$('#ip-ms'), mkIn=$('#ip-mk'), playBtn=$('#ip-play'), slowBtn=$('#ip-slow');
+  var tilt=true;
+  function P(){ return {th:+thIn.value, m:+mIn.value, u:+vIn.value, s0:+sIn.value, ms:+msIn.value, mk:Math.min(+mkIn.value,+msIn.value)}; }
+
+  // ---- the physics, up the slope positive
+  // Moving: F = μd R against the motion. At rest: static friction holds if mg sin θ ≤ μs R, otherwise it starts sliding down.
+  function forcesAt(p, v){
+    var th=p.th*Math.PI/180, W=p.m*G, Wpar=W*Math.sin(th), Wperp=W*Math.cos(th), R=Wperp, F, state;
+    if(v>1e-6){ F=-p.mk*R; state='up'; }
+    else if(v<-1e-6){ F=p.mk*R; state='down'; }
+    else if(Wpar<=p.ms*R+1e-9){ F=Wpar; state='rest'; }
+    else { F=p.mk*R; state='start'; }
+    return {W:W, Wpar:Wpar, Wperp:Wperp, R:R, F:F, a:(-Wpar+F)/p.m, state:state};
+  }
+  var RUN=null;
+  function simulate(){
+    var p=P(), s=p.s0, v=p.u, t=0, dt=0.002, out=[{t:0,s:s,v:v}], restFor=0, end='time';
+    while(t<15){
+      var f=forcesAt(p,v), v2=v+f.a*dt;
+      if(f.state==='up' && v2<0) v2=0;          // stops at the top of its path; friction then changes
+      if(f.state==='down' && v2>0) v2=0;
+      if(f.state==='rest') v2=0;
+      s+=(v+v2)/2*dt; v=v2; t+=dt;
+      if(Math.abs(v)<1e-9) restFor+=dt; else restFor=0;
+      if(out.length===0 || t-out[out.length-1].t>=0.02-1e-9) out.push({t:t,s:s,v:v});
+      if(s<=0){ s=0; end='bottom'; break; }
+      if(s>=L){ s=L; end='top'; break; }
+      if(restFor>=1.5){ end='rest'; break; }
+    }
+    out.push({t:t,s:s,v:v});
+    RUN={p:p, pts:out, T:t, end:end};
+  }
+  function at(t){
+    var pts=RUN.pts; if(t<=0) return pts[0]; if(t>=RUN.T) return pts[pts.length-1];
+    var lo=0, hi=pts.length-1; while(hi-lo>1){ var m=(lo+hi)>>1; if(pts[m].t<=t) lo=m; else hi=m; }
+    var A=pts[lo], B=pts[hi], f=(t-A.t)/((B.t-A.t)||1);
+    return {t:t, s:A.s+(B.s-A.s)*f, v:A.v+(B.v-A.v)*f};
+  }
+  var t=0, running=false, started=false, last=0, raf=0;
+  function done(){ return started && t>=RUN.T-1e-9; }
+  function expOn(){ return pressed($('#ip-exp')); }
+
+  // ---- solid kit (master: tools/solid-kit/kit.js; copied by tools/kits.py, do not edit here; renames: arrow=solidArrow) ----
+  function f1(n){ return (+n).toFixed(1); }
+  function pts(list){ return list.map(function(p){ return f1(p[0])+','+f1(p[1]); }).join(' '); }
+  function pl(list,col,w,extra){ return '<polyline points="'+pts(list)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'/>'; }
+  function pg(list,fill,extra){ return '<polygon points="'+pts(list)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  function ln(x1,y1,x2,y2,col,w,extra){ return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+col+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'; }
+  function rect(x,y,w,h,fill,extra){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // text in clear space: halo:1 gives it a panel-coloured edge so a line passing behind never cuts a letter
+  function txt(x,y,s,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||12)+'" fill="'+(o.c||'var(--ink-soft)')+'"'+(o.w?' font-weight="'+o.w+'"':'')+(o.halo?' paint-order="stroke" stroke="var(--panel)" stroke-width="4" stroke-linejoin="round"':'')+(o.x||'')+'>'+s+'</text>'; }
+  // a solid block: front face at (x, y), w wide and h tall, going back by (dx, dy). Lit top, plain front, darker side.
+  function box(x,y,w,h,dx,dy,col,o){ o=o||{};
+    return pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],o.top||col)+(o.top?'':pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],'#fff',' opacity=".38"'))+
+      pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],o.side||col)+(o.side?'':pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],'#000',' opacity=".28"'))+
+      rect(x,y,w,h,col); }
+  // a round bar or post: a dark core with a lighter streak along it
+  function tube(x1,y1,x2,y2,w,col,hi){ var L=Math.hypot(x2-x1,y2-y1)||1, nx=-(y2-y1)/L*w*0.22, ny=(x2-x1)/L*w*0.22; if(ny>0){ nx=-nx; ny=-ny; }
+    return ln(x1,y1,x2,y2,col,w,' stroke-linecap="round"')+ln(x1+nx,y1+ny,x2+nx,y2+ny,hi,Math.max(0.8,w*0.3),' stroke-linecap="round"'); }
+  function wrapLines(s,n){ var out=[], cur=''; String(s).split(' ').forEach(function(w){ if(cur && (cur+' '+w).length>n){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); return out; }
+  function onPick(svg, fn){
+    svg.addEventListener('click', function(e){ var t=e.target.closest('.pick'); if(t){ fn(t.getAttribute('data-pick')); } });
+    svg.addEventListener('keydown', function(e){ if(e.key!=='Enter' && e.key!==' ') return; var t=e.target.closest('.pick'); if(t){ e.preventDefault(); fn(t.getAttribute('data-pick')); } });
+  }
+  function setKeepFocus(el, html){ var f=document.activeElement, k=f && el.contains(f) ? f.getAttribute('data-pick') : null; el.innerHTML=html;
+    if(k!==null){ var n=el.querySelector('.pick[data-pick="'+k+'"]'); if(n && n.focus) n.focus(); } }
+  function ell(cx,cy,rx,ry,fill,extra){ return '<ellipse cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // a solid arrow from (x1, y1) to its tip at (x2, y2)
+  function solidArrow(x1,y1,x2,y2,col,w,extra){ var a=Math.atan2(y2-y1,x2-x1), s=w*2.2, bx=x2-Math.cos(a)*s*1.5, by=y2-Math.sin(a)*s*1.5;
+    return '<g'+(extra||'')+'>'+ln(x1,y1,bx,by,col,w)+'<path d="M'+f1(x2)+','+f1(y2)+' L'+f1(bx-Math.sin(a)*s)+','+f1(by+Math.cos(a)*s)+' L'+f1(bx+Math.sin(a)*s)+','+f1(by-Math.cos(a)*s)+' z" fill="'+col+'"/></g>'; }
+  // an upright cylinder (a can, a beaker of liquid): top ellipse at yt, bottom at yb. o.top fills the top; o.hi adds a streak of light.
+  function cyl(cx,yt,yb,rx,ry,fill,o){ o=o||{};
+    return '<path d="M'+f1(cx-rx)+','+f1(yt)+' L'+f1(cx-rx)+','+f1(yb)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="'+fill+'"'+(o.extra||'')+'/>'+
+      '<path d="M'+f1(cx+rx*0.45)+','+f1(yt)+' L'+f1(cx+rx*0.45)+','+f1(yb+ry*0.85)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="#000" opacity="'+(o.shade==null?0.16:o.shade)+'"/>'+
+      (o.hi?ln(cx-rx*0.62,yt+ry+4,cx-rx*0.62,yb-2,o.hi,Math.max(1.6,rx*0.11),' stroke-linecap="round" opacity="'+(o.hiop||0.7)+'"'):'')+
+      ell(cx,yt,rx,ry,o.top||fill,o.topx||'')+(o.top?'':ell(cx,yt,rx,ry,'#fff',' opacity=".3"')); }
+  // a glass thermometer standing upright: bulb at (x, yb); the scale runs from t0 at y0 up to t1 at y1, and the thread stands at T.
+  // o.step: a tick every so many degrees; o.num: a number every so many; o.side: numbers on the right (1) or the left (-1); o.from: first tick;
+  // o.nobulb: the bulb is out of sight, inside a can or a cube
+  function thermo(x,yb,y0,t0,y1,t1,T,o){ o=o||{};
+    var w=o.w||7, yT=y1-9, sc=(y1-y0)/(t1-t0), yy=function(t){ return y0+(t-t0)*sc; }, side=o.side||1, fs=o.fs||11, g='', t;
+    g+=rect(x-w/2,yT,w,yb-yT,'var(--thermo)',' rx="'+f1(w/2)+'" stroke="var(--ink-faint)" stroke-width="1"');
+    g+=ln(x,yb,x,yy(Math.max(t0-4,Math.min(t1+2,T))),'var(--thread)',w*0.36,' stroke-linecap="round"');
+    if(!o.nobulb) g+='<circle cx="'+f1(x)+'" cy="'+f1(yb)+'" r="'+f1(w*0.9)+'" fill="var(--thread)" stroke="var(--ink-faint)" stroke-width="0.8"/>'+ell(x-w*0.3,yb-w*0.3,w*0.22,w*0.22,'#fff',' opacity=".7"');
+    for(t=(o.from==null?t0:o.from); t<=t1+1e-9; t+=(o.step||10)){ var big=!(Math.round(t)%(o.num||20));
+      g+=ln(x+side*w/2,yy(t),x+side*(w/2+(big?7:4)),yy(t),'var(--ink-soft)',big?1.3:0.9);
+      if(big && !o.nonum) g+=txt(x+side*(w/2+10),yy(t)+fs*0.36,String(Math.round(t)),{a:side>0?'start':'end',fs:fs,c:'var(--ink)'}); }
+    return g; }
+  // a stopwatch showing s (for example 1:37)
+  function stopwatch(x,y,s,k){ k=k||1; var w=78*k, h=40*k;
+    return rect(x+w/2-7*k,y-7*k,14*k,9*k,'var(--steel-sh,#3f4a5e)',' rx="2"')+rect(x,y,w,h,'var(--case,#3f4a5e)',' rx="'+f1(9*k)+'"')+rect(x+2,y+2,w-4,h*0.4,'#fff',' rx="'+f1(8*k)+'" opacity=".12"')+
+      rect(x+7*k,y+8*k,w-14*k,h-16*k,'var(--panel)',' rx="3"')+txt(x+w/2,y+h/2+5.5*k,s,{a:'middle',fs:15*k,c:'var(--ink)',w:600}); }
+  // ---- end of solid kit ----
+
+  // ---- the picture
+  function arrow(x1,y1,x2,y2,col,dash,w){
+    var dx=x2-x1, dy=y2-y1, Ln=Math.hypot(dx,dy); if(Ln<4) return '';
+    var ux=dx/Ln, uy=dy/Ln, hx=x2-ux*11, hy=y2-uy*11;
+    return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+hx.toFixed(1)+'" y2="'+hy.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||3.2)+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'
+      +'<path d="M'+x2.toFixed(1)+','+y2.toFixed(1)+' L'+(hx-uy*6).toFixed(1)+','+(hy+ux*6).toFixed(1)+' L'+(hx+uy*6).toFixed(1)+','+(hy-ux*6).toFixed(1)+' Z" fill="'+col+'"'+(dash?' opacity="0.75"':'')+'/>';
+  }
+  // one wide picture (640 wide); under 520 px wide the same draw() uses a narrower one (420 wide) with a shorter ramp, so the text stays readable on a phone
+  var VW=640, OX=60, narrowQ=window.matchMedia('(max-width:520px)');
+  function layout(){
+    var n=narrowQ.matches; VW=n?420:640; var el=$('#ip-svg'); el.setAttribute('viewBox','0 -12 '+VW+' 384'); el.classList.toggle('tall',n);
+    // a steep ramp is short, so it stands in the middle of the picture with room for the labels on both sides (not moved while it is being dragged)
+    if(!dragIp) OX=Math.max(n?78:84, (VW-lenPx()*Math.cos(+thIn.value*Math.PI/180))/2-(n?0:20));
+  }
+  if(narrowQ.addEventListener) narrowQ.addEventListener('change',function(){ draw(); });
+  function draw(){
+    layout();
+    var p=RUN.p, th=p.th*Math.PI/180, c=Math.cos(th), s=Math.sin(th), g='';
+    var Lp=lenPx(), ox=OX, oy=300;
+    var topX=ox+Lp*c, topY=oy-Lp*s;
+    // the bench (a lit top strip and a darker front edge) and the ramp, a solid wedge: lit slope, plain front, darker end
+    var DX=12, DY=-7, thBox=null;
+    g+=pg([[0,oy],[VW,oy],[VW,oy+DY],[DX,oy+DY]],'var(--wood-t)')+rect(0,oy,VW,9,'var(--wood-f)')+ln(0,oy,VW,oy,'var(--wood-s)',1.2);
+    g+=pg([[topX,oy],[topX,topY],[topX+DX,topY+DY],[topX+DX,oy+DY]],'var(--ramp-s)');
+    g+=pg([[ox,oy],[topX,topY],[topX+DX,topY+DY],[ox+DX,oy+DY]],'var(--ramp-t)');
+    g+=pg([[ox,oy],[topX,oy],[topX,topY]],'var(--ramp)')+pl([[ox,oy],[topX,topY]],'var(--ramp-s)',1.4);
+    if(p.th>0){
+      g+='<path d="M'+(ox+58)+','+oy+' A58,58 0 0 0 '+(ox+58*c).toFixed(1)+','+(oy-58*s).toFixed(1)+'" fill="none" stroke="var(--ink)" stroke-width="1.4"/>';
+      g+=txt(ox-8,oy-9,'θ = '+p.th+'°',{a:'end',fs:15,c:'var(--ink)',w:600});   // in clear space beside the foot of the ramp
+      thBox=[ox-8-('θ = '+p.th+'°').length*9.2, ox-4, oy-24, oy-4];
+    }
+    // tick marks every metre along the ramp
+    for(var i=0;i<=L;i++){ var tx=ox+Lp*i/L*c, ty=oy-Lp*i/L*s; g+='<line x1="'+tx.toFixed(1)+'" y1="'+ty.toFixed(1)+'" x2="'+(tx+6*s).toFixed(1)+'" y2="'+(ty+6*c).toFixed(1)+'" stroke="var(--ink-soft)" stroke-width="1.2"/>'; }
+    // the block: a solid block standing on the front edge of the slope. Its mass is written under the bench, clear of the arrows.
+    var st=at(t), B=36, bx=ox+Lp*st.s/L*c - (B/2)*s, by=oy-Lp*st.s/L*s - (B/2)*c;
+    g+='<g transform="translate('+bx.toFixed(1)+','+by.toFixed(1)+') rotate('+(-p.th)+')">'+box(-B/2,-B/2,B,B,7,-5,'var(--block)',{top:'var(--block-t)',side:'var(--block-s)'})+'<rect x="'+(-B/2)+'" y="'+(-B/2)+'" width="'+B+'" height="'+B+'" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.6"/></g>';
+    // forces from the centre of the block, to scale (W is 80 px)
+    var f=forcesAt(p, st.v), k=80/f.W, num=pressed($('#ip-num'));
+    var down=[0,1], perpOut=[-s,-c], upSlope=[c,-s];
+    function lab(x,y,text,col,anchor){
+      var w=String(sy(text)).replace(/<[^>]+>/g,'').length*9.2+4;   // about how wide the label is, so that it can be kept inside the picture
+      if(anchor==='end') x=Math.max(x,w+2); else x=Math.min(x,VW-w-2);
+      y=Math.max(4,Math.min(366,y));
+      var x0=anchor==='end'?x-w:x;
+      if(thBox && x0<thBox[1] && x0+w>thBox[0] && y-13<thBox[3] && y+3>thBox[2]) y=(y+3>thBox[3]-2 && thBox[3]+16<=366) ? thBox[3]+34 : thBox[2]-5;   // a force label never lies over the angle's label
+      return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="15" font-weight="600" fill="'+col+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' paint-order="stroke" stroke="var(--panel)" stroke-width="4.5" stroke-linejoin="round">'+svgSub(sy(text))+'</text>'; }
+    if(pressed($('#ip-comp')) && p.th>0){
+      var wpX=bx+(-upSlope[0])*f.Wpar*k, wpY=by+(-upSlope[1])*f.Wpar*k;
+      var wnX=bx+(-perpOut[0])*f.Wperp*k, wnY=by+(-perpOut[1])*f.Wperp*k;
+      g+=arrow(bx,by,wpX,wpY,'var(--fw)',true,2)+arrow(bx,by,wnX,wnY,'var(--fw)',true,2);
+      g+=lab(wpX-8,wpY+14,'{W} sin θ'+(num?' = '+n3(f.Wpar)+' N':''),'var(--fw)','end');
+      g+=lab(wnX+6,wnY+12,'{W} cos θ'+(num?' = '+n3(f.Wperp)+' N':''),'var(--fw)');
+    }
+    // on a steep slope W sin θ lies close to W, so W's label goes to the other side of its arrow
+    g+=arrow(bx,by,bx,by+f.W*k,'var(--fw)')+(p.th>=42 ? lab(bx+9,by+f.W*k+6,'{W}'+(num?' = '+n3(f.W)+' N':''),'var(--fw)') : lab(bx-6,by+f.W*k+4,'{W}'+(num?' = '+n3(f.W)+' N':''),'var(--fw)','end'));
+    var rx=bx+perpOut[0]*f.R*k, ry=by+perpOut[1]*f.R*k;
+    g+=arrow(bx,by,rx,ry,'var(--fr)')+lab(rx-4,ry-6,'{R}'+(num?' = '+n3(f.R)+' N':''),'var(--fr)','end');
+    if(Math.abs(f.F)>1e-6){
+      var fx=bx+upSlope[0]*f.F*k, fy=by+upSlope[1]*f.F*k;
+      g+=arrow(bx,by,fx,fy,'var(--ff)')+lab(fx+(f.F>0?6:-6),fy-6,'{F}'+(num?' = '+n3(Math.abs(f.F))+' N':''),'var(--ff)',f.F>0?'start':'end');
+    }
+    // the axes used for resolving
+    var ax=VW-80, ay=narrowQ.matches?64:60, e1=tilt?upSlope:[1,0], e2=tilt?perpOut:[0,-1];
+    g+=arrow(ax,ay,ax+e1[0]*44,ay+e1[1]*44,'var(--ink-soft)',false,1.8)+arrow(ax,ay,ax+e2[0]*44,ay+e2[1]*44,'var(--ink-soft)',false,1.8);
+    g+='<text x="'+(ax+e1[0]*54).toFixed(1)+'" y="'+(ay+e1[1]*54+5).toFixed(1)+'" font-size="15" fill="var(--ink)">x</text><text x="'+(ax+e2[0]*54-4).toFixed(1)+'" y="'+(ay+e2[1]*54).toFixed(1)+'" font-size="15" fill="var(--ink)">y</text>';
+    // resultant force, in its own box because it is not a separate force
+    var Fnet=f.a*p.m;
+    g+='<rect x="6" y="-8" width="226" height="74" rx="8" fill="var(--panel)" stroke="var(--panel-border)"/>';
+    g+='<text x="16" y="12" font-size="14" fill="var(--ink-soft)">mass of the block <tspan font-weight="600" fill="var(--ink)">'+n3(p.m)+' kg</tspan></text>';
+    g+='<text x="16" y="34" font-size="14" fill="var(--ink-soft)">resultant force</text>';
+    g+='<text x="16" y="54" font-size="15.5" font-weight="600" fill="var(--fn)">'+(Math.abs(Fnet)<0.005?'0 N':n3(Math.abs(Fnet))+' N '+(Fnet>0?'up':'down')+' the slope')+'</text>';
+    // grab areas (drawn last so they sit over the arrows): the top end of the ramp sets θ, the block sets its start
+    if(!running){
+      g+='<circle class="grab" data-drag="th" cx="'+topX.toFixed(1)+'" cy="'+topY.toFixed(1)+'" r="24" fill="transparent"/>';
+      g+='<rect class="grab" data-drag="s" x="'+(-B/2-6)+'" y="'+(-B/2-6)+'" width="'+(B+12)+'" height="'+(B+12)+'" fill="transparent" transform="translate('+bx.toFixed(1)+','+by.toFixed(1)+') rotate('+(-p.th)+')"/>';
+    }
+    if(running && pressed(slowBtn)) g+=txt(VW-10,oy+30,'slow motion',{a:'end',fs:14,c:'var(--accent)'});
+    $('#ip-svg').innerHTML=g;
+    graph(); table(f); readouts(f, st);
+  }
+
+  // ---- drag the top of the ramp to set θ, or the block along the ramp to set its start (the sliders do the same with the keyboard)
+  var dragIp=null, ipSvg=$('#ip-svg'), OY=300;
+  function svgPt(e){ var q=ipSvg.createSVGPoint(); q.x=e.clientX; q.y=e.clientY; return q.matrixTransform(ipSvg.getScreenCTM().inverse()); }
+  function setRange(el, v){ var st=+el.step; v=Math.round(v/st)*st; v=Math.max(+el.min, Math.min(+el.max, v)); v=+v.toFixed(2); if(+el.value!==v){ el.value=v; reset(); } }
+  function ptAngle(q){ return Math.atan2(OY-q.y, q.x-OX)*180/Math.PI; }
+  function lenPx(){ var s=Math.sin(+thIn.value*Math.PI/180); return Math.min(VW<500?240:520, 230/Math.max(s,1e-6)); }
+  function along(q){ var th=+thIn.value*Math.PI/180; return ((q.x-OX)*Math.cos(th)+(OY-q.y)*Math.sin(th))/lenPx()*L; }   // metres up the slope
+  ipSvg.addEventListener('pointerdown', function(e){
+    var h=e.target.closest('.grab'); if(!h || running) return;
+    var q=svgPt(e), shown=at(t).s;   // after a run, grab the block where it is now; the drag resets the run as the sliders do
+    if(h.dataset.drag==='th') dragIp={el:thIn, off:ptAngle(q)-(+thIn.value)};
+    else dragIp={el:sIn, off:along(q)-shown};
+    ipSvg.setPointerCapture(e.pointerId); ipSvg.classList.add('dragging'); e.preventDefault();
+  });
+  ipSvg.addEventListener('pointermove', function(e){
+    if(!dragIp) return; var q=svgPt(e);
+    if(dragIp.el===thIn) setRange(thIn, ptAngle(q)-dragIp.off);
+    else setRange(sIn, along(q)-dragIp.off);
+  });
+  function endIpDrag(){ if(!dragIp) return; dragIp=null; ipSvg.classList.remove('dragging'); draw(); }
+  ipSvg.addEventListener('pointerup', endIpDrag); ipSvg.addEventListener('pointercancel', endIpDrag);
+
+  // ---- velocity–time graph
+  var GL=52, GR=508, GT=14, GB=180;
+  function graph(){
+    var pts=RUN.pts, T=Math.max(RUN.T,1), lo=0, hi=0.5, g='';
+    pts.forEach(function(q){ lo=Math.min(lo,q.v); hi=Math.max(hi,q.v); });
+    var st=niceStep((hi-lo)/4||1); lo=Math.floor(lo/st)*st; hi=Math.ceil(hi/st)*st; if(hi===lo) hi=lo+st;
+    function gx(x){ return GL+x/T*(GR-GL); } function gy(v){ return GB-(v-lo)/(hi-lo)*(GB-GT); }
+    for(var v=lo; v<=hi+1e-9; v+=st) g+='<line x1="'+GL+'" x2="'+GR+'" y1="'+gy(v)+'" y2="'+gy(v)+'" stroke="var(--panel-border)"/><text x="'+(GL-5)+'" y="'+(gy(v)+4)+'" text-anchor="end" font-size="12" fill="var(--ink-soft)">'+sn(+v.toFixed(6),st<1?1:0)+'</text>';
+    var ts=niceStep(T/6);
+    for(var x=0; x<=T+1e-9; x+=ts) g+='<line x1="'+gx(x)+'" x2="'+gx(x)+'" y1="'+GT+'" y2="'+GB+'" stroke="var(--panel-border)"/><text x="'+gx(x)+'" y="'+(GB+15)+'" text-anchor="middle" font-size="12" fill="var(--ink-soft)">'+(+x.toFixed(6))+'</text>';
+    g+='<line x1="'+GL+'" x2="'+GR+'" y1="'+gy(0)+'" y2="'+gy(0)+'" stroke="var(--ink-soft)" stroke-width="1.5"/><line x1="'+GL+'" x2="'+GL+'" y1="'+GT+'" y2="'+GB+'" stroke="var(--ink-soft)" stroke-width="1.5"/>';
+    g+='<text x="'+((GL+GR)/2)+'" y="'+(GB+32)+'" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">t (s)</text><text x="14" y="'+((GT+GB)/2)+'" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)" transform="rotate(-90 14 '+((GT+GB)/2)+')">v (m s⁻¹)</text>';
+    if(!expOn()) g+='<polyline points="'+pts.map(function(q){ return gx(q.t).toFixed(1)+','+gy(q.v).toFixed(1); }).join(' ')+'" fill="none" stroke="var(--fn)" stroke-width="1.5" opacity="0.4"/>';
+    if(started){
+      if(expOn()){ for(var x2=0; x2<=t+1e-9; x2+=Math.max(0.05,RUN.T/80)) g+='<circle cx="'+gx(x2).toFixed(1)+'" cy="'+gy(at(x2).v).toFixed(1)+'" r="2.4" fill="var(--fn)"/>'; }
+      else g+='<polyline points="'+pts.filter(function(q){ return q.t<=t; }).concat([at(t)]).map(function(q){ return gx(q.t).toFixed(1)+','+gy(q.v).toFixed(1); }).join(' ')+'" fill="none" stroke="var(--fn)" stroke-width="2.6"/>';
+      g+='<circle cx="'+gx(t).toFixed(1)+'" cy="'+gy(at(t).v).toFixed(1)+'" r="4.5" fill="var(--fn)" stroke="var(--panel)" stroke-width="1.5"/>';
+    }
+    $('#ip-graph').innerHTML=g;
+  }
+  function niceStep(r){ var p=Math.pow(10,Math.floor(Math.log10(r))), f=r/p; return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p; }
+
+  // ---- force components in the chosen axes
+  function table(f){
+    var th=RUN.p.th*Math.PI/180, c=Math.cos(th), s=Math.sin(th);
+    // each force as (along-slope, perpendicular) then turned into the chosen axes
+    var list=[['{W}','var(--fw)','weight',-f.Wpar,-f.Wperp],['{R}','var(--fr)','{Rname}',0,f.R]];
+    if(Math.abs(f.F)>1e-6) list.push(['{F}','var(--ff)',symSet!=='ib'?'friction':f.state==='rest'?'static friction':'dynamic friction',f.F,0]);
+    var rows='<tr><th>Force</th><th>Size (N)</th><th>x-component (N)</th><th>y-component (N)</th></tr>', zero=0;
+    list.forEach(function(r){
+      var X=tilt?r[3]:r[3]*c-r[4]*s, Y=tilt?r[4]:r[3]*s+r[4]*c, mag=Math.hypot(r[3],r[4]);
+      if(Math.abs(X)<0.005) X=0; if(Math.abs(Y)<0.005) Y=0; if(X===0||Y===0) zero++;
+      rows+='<tr><td><span class="key" style="background:'+r[1]+'"></span>'+r[0]+' ('+r[2]+')</td><td>'+n3(mag)+'</td><td>'+n3(X)+'</td><td>'+n3(Y)+'</td></tr>';
+    });
+    $('#ip-tbl').innerHTML=sy(rows);
+    $('#ip-axhint').innerHTML = sy(tilt
+      ? 'With x along the slope, only {W} has two components and the acceleration is all in x, so the y-components add to zero.'
+      : 'With horizontal and vertical axes, {R} and {F} each split into two components, and the acceleration has both an x and a y part. Harder work.');
+  }
+
+  var lastNote='';
+  function readouts(f, st){
+    var p=RUN.p, hide=expOn() && !done();
+    $('#ip-tho').textContent=p.th+'°'; $('#ip-mo').textContent=n3(p.m)+' kg'; $('#ip-vo').textContent=sn(p.u,1)+' m s⁻¹';
+    $('#ip-so').textContent=n3(p.s0)+' m'; $('#ip-mso').textContent=(+msIn.value).toFixed(2); $('#ip-mko').textContent=(+mkIn.value).toFixed(2)+(+mkIn.value>+msIn.value?' (capped at static)':'');
+    Array.prototype.forEach.call($('#ip-surf').children,function(b){ var q=b.dataset.f.split(','); b.setAttribute('aria-pressed',String(+q[0]===+msIn.value && +q[1]===+mkIn.value)); });
+    $('#ip-R').textContent=n3(f.R)+' N'; $('#ip-F').textContent=n3(Math.abs(f.F))+' N';
+    $('#ip-a').textContent=hide?'?':(Math.abs(f.a)<0.005?'0':sn(f.a,2))+' m s⁻²'; $('#ip-vv').textContent=sn(st.v,2)+' m s⁻¹';
+    playBtn.innerHTML = running ? '&#10074;&#10074; Pause' : '&#9654; Play';
+    var note, tanTh=Math.tan(p.th*Math.PI/180);
+    var IB=symSet==='ib', Fm=n3(r3(p.ms*r3(f.R)));   // rounded the same way as the working
+    if(f.state==='rest' && !IB) note='At rest. Friction ('+n3(f.F)+' N up the slope) exactly balances {W} sin θ. The surface can give up to '+Fm+' N of friction, so it holds.';
+    else if(f.state==='rest') note='At rest. Static friction ('+n3(f.F)+' N up the slope) exactly balances {W} sin θ. It can reach up to μ<sub>s</sub>{R} = '+Fm+' N, so it holds'+(p.th>0?' (tan θ = '+tanTh.toFixed(2)+' ≤ μ<sub>s</sub>)':'')+'.';
+    else if(f.state==='up') note='Sliding up the slope. Friction and {W} sin θ both point down the slope, so it slows quickly: a = '+sn(f.a,2)+' m s⁻².';
+    else if(f.state==='down') note='Sliding down the slope. Friction now points up the slope, against the motion, but {W} sin θ is '+(f.Wpar>Math.abs(f.F)?'bigger, so it speeds up':'smaller, so it slows down')+'.';
+    else if(!IB) note='{W} sin θ ('+n3(f.Wpar)+' N) is more than the most friction the surface can give ('+Fm+' N), so it starts to slide down.';
+    else note='{W} sin θ ('+n3(f.Wpar)+' N) is more than the most static friction can give (μ<sub>s</sub>{R} = '+Fm+' N), so it starts to slide down.';
+    if(!started) note='Set the slope and friction, then press Play. '+note;
+    if(done()) note+= RUN.end==='bottom' ? ' It has reached the bottom of the slope.' : RUN.end==='top' ? ' It has reached the top of the slope.' : RUN.end==='rest' ? ' It stays at rest.' : '';
+    if(note!==lastNote){ $('#ip-note').innerHTML=sy(note); lastNote=note; }
+    working(f);
+  }
+
+  // ---- working for what is happening now: equation, substitute, rearrange
+  function working(f){
+    var box=$('#ip-eqs'), p=RUN.p, m=n3(p.m), th=p.th+'°', html='';
+    if(expOn() && !done()){ box.innerHTML='<div class="eq">Finish the run first, then find the acceleration from the gradient of your velocity–time graph.</div>'; return; }
+    function block(title, lines){ html+='<div><div class="eq-title">'+title+'</div><div class="eq">'+FR(lines)+'</div></div>'; }
+    var R=r3(f.R);
+    block('Perpendicular to the slope: no acceleration',
+      '{R} − mg cos θ = 0<br>{R} − '+m+' × 9.81 × cos '+th+' = 0<br>{R} − '+n3(R)+' = 0<br>{R} = <b>'+n3(R)+' N</b>');
+    var Wp=r3(f.Wpar);
+    if(f.state==='rest' || f.state==='start'){
+      var Fmax=r3(p.ms*R);
+      // IB uses the coefficients of friction; Edexcel IAL has no μ, so A Level gives the friction as a force
+      var IB=symSet==='ib';
+      block(IB?'At rest: can static friction hold it?':'At rest: can friction hold it?',
+        '{W} sin θ = mg sin θ<br>{W} sin θ = '+m+' × 9.81 × sin '+th+'<br>{W} sin θ = '+n3(Wp)+' N<br>'
+        +(IB ? '{Fmax} = μ<sub>s</sub>{R}<br>{Fmax} = '+p.ms.toFixed(2)+' × '+n3(R)+'<br>{Fmax} = '+n3(Fmax)+' N<br>' : 'The most friction this surface can give:<br>{Fmax} = '+n3(Fmax)+' N<br>')
+        +(f.state==='rest' ? n3(Wp)+' N ≤ '+n3(Fmax)+' N, so it holds: {F} = '+n3(Wp)+' N and a = 0.'
+          : n3(Wp)+' N > '+n3(Fmax)+' N, so it slips.'+(IB?' Moving down, friction is dynamic: {F} = μ<sub>d</sub>{R}.':' Friction acts up the slope as it slides.')));
+    }
+    if(f.state!=='rest'){
+      var Fk=r3(p.mk*R), sgnF=f.F>0, net=r3(-Wp+(sgnF?Fk:-Fk)), a=r3(net/p.m);
+      block('Along the slope, up positive ('+(f.state==='up'?'moving up':'moving down')+')',
+        (symSet==='ib' ? '{F} = μ<sub>d</sub>{R}<br>{F} = '+p.mk.toFixed(2)+' × '+n3(R)+'<br>{F} = '+n3(Fk)+' N' : 'Friction from the surface while it slides:<br>{F} = '+n3(Fk)+' N')
+        +'<br>resultant force = ma<br>−mg sin θ '+(sgnF?'+':'−')+' {F} = ma<br>−'+n3(Wp)+' '+(sgnF?'+':'−')+' '+n3(Fk)+' = '+m+' × a<br>'+n3(net)+' = '+m+' × a<br>a = [['+n3(net)+'|'+m+']]<br>a = <b>'+n3(a)+' m s⁻²</b>');
+    }
+    box.innerHTML=sy(html);
+    Array.prototype.forEach.call(box.querySelectorAll('.eq'),alignEquals);
+  }
+
+  // ---- the animation: it always ends (either end of the slope, or at rest for 1.5 s, or 15 s)
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+  function frame(now){
+    if(!running) return;
+    var real=Math.min(0.05,(now-last)/1000); last=now;
+    t=Math.min(RUN.T, t+real*(pressed(slowBtn)?0.3:1));
+    if(t>=RUN.T) stop();
+    draw(); if(running) raf=requestAnimationFrame(frame);
+  }
+  function run(){ if(done()) t=0; started=true; running=true; last=performance.now(); raf=requestAnimationFrame(frame); draw(); }
+  function reset(){ stop(); started=false; t=0; simulate(); draw(); }
+
+  [thIn,mIn,vIn,sIn,msIn,mkIn].forEach(function(el){ el.addEventListener('input',reset); });
+  $('#ip-axes').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; tilt=b.dataset.a==='tilt';
+    Array.prototype.forEach.call($('#ip-axes').children,function(x){ x.setAttribute('aria-pressed',String(x===b)); }); draw(); });
+  var PRE={ rest:[20,2,0,5,0.5,0.4], slide:[35,2,0,9,0.3,0.25], back:[30,2,8,1,0.3,0.2], stays:[15,2,6,1,0.5,0.4],
+    smooth:[25,2,0,9,0,0], holds:[28,2,0,9,0.55,0.3], nudge:[28,2,-0.5,9,0.55,0.3], floor:[0,2,6,0.5,0.4,0.3] };
+  $('#ip-pre').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var q=PRE[b.dataset.p];
+    thIn.value=q[0]; mIn.value=q[1]; vIn.value=q[2]; sIn.value=q[3]; msIn.value=q[4]; mkIn.value=q[5]; reset(); run(); });
+  playBtn.addEventListener('click',function(){ if(running){ stop(); draw(); } else run(); });
+  slowBtn.addEventListener('click',function(){ slowBtn.setAttribute('aria-pressed',String(!pressed(slowBtn))); draw(); });
+  ['#ip-exp','#ip-comp','#ip-num'].forEach(function(s){ $(s).addEventListener('click',function(){ var b=$(s); b.setAttribute('aria-pressed',String(!pressed(b))); if(s==='#ip-exp') reset(); else draw(); }); });
+  $('#ip-reset').addEventListener('click',reset);
+
+  $('#ip-surf').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var q=b.dataset.f.split(','); msIn.value=q[0]; mkIn.value=q[1]; reset(); });
+  function setCourse(){ document.documentElement.setAttribute('data-course', symSet); }
+  setCourse();
+  symSeg($('#ip-sym'), function(){ setCourse(); lastNote=''; draw(); });
+  reset();
+  // ---------- teacher page (not in a workout frame): the teach kit ----------
+  // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
+     showing it on a projector: they know the physics, so the picture is the main display and the controls are small.
+     teachPage() hides the Explore | Questions switch (the questions are for students, in the workout frame, which is not
+     changed), adds a "Student version with questions" link, puts the note, readings, hint and working behind a Notes
+     button (in a card under the stage), moves the choices into one strip under the picture (or onto it), and makes the
+     picture as big as the window allows with its controls still on screen.
+     o = {
+       svg:    the picture (svg.view),
+       mode:   id of the Explore | Questions switch (leave out on a page that has none),
+       strip:  ids of choice blocks for the strip under the picture, in order (a .cgrid, or a label and its buttons in a div),
+       pic:    ids of choice blocks the picture itself does in layout B,
+       pin:    'tr' | 'tl' | 'br' | 'bl': layout B lays the pic blocks over that corner of the picture;
+               'hide': layout B hides them, as the picture already does that job (e.g. click a bar or a planet),
+       q:      {href, label} for the student version, or null,
+       layout: 'a' | 'b' | 'c' (default 'b'); ?layout= overrides it,
+       trial:  true shows a "Layout A | B | C" picker on the title line (while Alex compares),
+       onLayout: function(L), called after each change of layout
+     }
+     A: all the choices in the strip. B: the pic blocks on the picture (or hidden), the rest in the strip. C: the choices in
+     a narrow column beside the picture. Returns {fit, layout} or null in a frame. */
+  function teachPage(o){
+    if(/[?&]embed\b/.test(location.search) || window.self!==window.top) return null;
+    var $=function(id){ return document.getElementById(id); };
+    var root=document.documentElement, svg=o.svg, stage=svg.closest('.stage'), left=svg.closest('.stage > *');
+    var under=left.querySelector('.under'), side=stage.querySelector('.side'), head=document.querySelector('.page-head');
+    var strip=(o.strip||[]).map($).filter(Boolean), pics=(o.pic||[]).map($).filter(Boolean), L='b';
+    root.classList.add('teach');
+    if(!$('teach-kit-css')){
+      var st=document.createElement('style'); st.id='teach-kit-css';
+      st.textContent=''
+        +'.teach .page{max-width:1900px;padding-block:6px 24px;}'
+        +'.teach .home-link{min-height:32px;margin:0;}'
+        +'.teach .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 16px;margin-bottom:8px;}'
+        +'.teach .page-head .eyebrow{display:none;}'
+        +'.teach .page-head h1{font-size:26px;}'
+        +'.tk-q{font:600 13px var(--font-mono,monospace);color:var(--topic,var(--accent));text-decoration:none;min-height:32px;display:inline-flex;align-items:center;}'
+        +'.tk-q:hover{text-decoration:underline;}'
+        +'.tk-lay{margin-left:auto;display:flex;align-items:center;gap:8px;font:12.5px var(--font-mono,monospace);color:var(--ink-soft);}'
+        +'.tk-lay .seg button{min-height:32px;padding:4px 12px;}'
+        +'.teach .stage{padding:12px;gap:12px 18px;grid-template-columns:minmax(0,1fr);}'
+        +'.teach .view{max-height:none;}'
+        +'.teach .side{display:none;}'
+        +'.teach .under{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:8px;gap:8px 18px;align-items:flex-end;}'
+        +'.teach .under .sliders{flex:1 1 340px;}'
+        // small controls: the picture is the display (Alex, 24 Nov 2026: zoomed in on a projector the full-size buttons were huge)
+        +'.teach .under .btn{min-height:36px;padding:5px 12px;font-size:14.5px;border-radius:8px;}'
+        +'.teach .under .btn-group{gap:6px;}'
+        // bigger text that may take two lines ("No / epicycles"), so a group stays narrow (Alex, 24 Nov 2026)
+        +'.teach .tk-strip .seg button,.teach .tk-strip .jumprow button{min-height:36px;padding:3px 9px;font-size:14.5px;line-height:1.15;white-space:normal;max-width:calc(10ch + 24px);text-align:center;flex:0 0 auto;}'
+        +'.teach .tk-strip .rowlab,.teach .under .lab{font-size:12.5px;margin-bottom:2px;}'
+        +'.teach .under input[type=range]{min-height:20px;}'
+        +'.tk-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;}'
+        +'.tk-strip:empty{display:none;}'
+        +'.tk-strip>*{margin:0;}'
+        +'.tk-pic{position:relative;margin-inline:auto;}'
+        +'.tk-on{position:absolute;display:flex;flex-direction:column;gap:4px;padding:3px;border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,transparent);max-width:calc(100% - 12px);}'
+        +'.tk-on:empty{display:none;}'
+        +'.tk-on.tr{top:6px;right:6px;align-items:flex-end;}.tk-on.tl{top:6px;left:6px;}.tk-on.br{bottom:6px;right:6px;align-items:flex-end;}.tk-on.bl{bottom:6px;left:6px;}'
+        +'.tk-on .rowlab{display:none;}'
+        +'.tk-on .cgrid.kit,.tk-on .cgrid.kit>.cgroup{gap:0;}'
+        +'.tk-on .seg button{min-height:26px;padding:2px 8px;font-size:11.5px;}'
+        +'.tk-on .seg{flex-wrap:wrap;justify-content:flex-end;}'
+        +'.tk-notes{margin-top:12px;padding:14px;}'
+        +'.tk-notes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 18px;align-items:start;}'
+        +'.tk-notes .note{min-height:0;}'
+        +'.lay-c .stage{grid-template-columns:minmax(0,1fr) 250px;}'
+        +'.lay-c .side{display:flex;}'
+        +'@media (max-width:860px){ .lay-c .stage{grid-template-columns:minmax(0,1fr);} }';
+      document.head.appendChild(st);
+    }
+    // the title line: back link, title, student version, layout picker
+    var home=document.querySelector('.home-link'); if(home && head) head.insertBefore(home, head.firstChild);
+    if(o.q && head){ var a=document.createElement('a'); a.className='tk-q'; a.href=o.q.href; a.innerHTML=o.q.label||'Student version with questions &rarr;'; head.appendChild(a); }
+    if(o.mode && $(o.mode)) $(o.mode).hidden=true;   // the Choice kit then hides "Try the questions" too
+    // Notes: everything left in the side column that is not a choice
+    var notes=document.createElement('div'); notes.className='card tk-notes'; notes.hidden=true;
+    var inner=document.createElement('div'); notes.appendChild(inner);
+    Array.prototype.slice.call(side.children).forEach(function(c){ if(c.id!==o.mode && strip.indexOf(c)<0 && pics.indexOf(c)<0) inner.appendChild(c); });
+    stage.parentNode.insertBefore(notes, stage.nextSibling);
+    // Notes goes in the main button row: the one with "Try the questions" if there is one (a page may have a hidden Questions row first)
+    var tq=under.querySelector('.btn-group .to-q'), bg=tq?tq.parentNode:under.querySelector('.btn-group'), nb=document.createElement('button');
+    nb.className='btn'; nb.type='button'; nb.textContent='Notes'; nb.setAttribute('aria-expanded','false');
+    var toq=bg.querySelector('.to-q'); bg.insertBefore(nb, toq||null);
+    nb.addEventListener('click',function(){ notes.hidden=!notes.hidden; nb.setAttribute('aria-expanded',notes.hidden?'false':'true'); if(!notes.hidden) notes.scrollIntoView({block:'nearest'}); });
+    // where the choices go
+    var row=document.createElement('div'); row.className='tk-strip'; under.insertBefore(row, under.firstChild);
+    var wrap=document.createElement('div'); wrap.className='tk-pic'; svg.parentNode.insertBefore(wrap, svg); wrap.appendChild(svg);
+    var on=document.createElement('div'); on.className='tk-on '+(o.pin||'tr'); wrap.appendChild(on);
+    function fit(){
+      svg.style.maxHeight=''; wrap.style.maxWidth='';
+      if(window.innerWidth<=560) return;
+      var r=stage.getBoundingClientRect(), sv=svg.getBoundingClientRect(), rest=r.height-sv.height;
+      if(L==='c') rest=Math.max(0, left.getBoundingClientRect().height-sv.height)+24;
+      var mh=Math.max(260, Math.floor(window.innerHeight-(r.top+window.scrollY)-rest-12));
+      svg.style.maxHeight=mh+'px';
+      // the box round the picture is only as wide as the picture drawn, so anything laid on a corner stays on it
+      var vb=svg.viewBox && svg.viewBox.baseVal;
+      if(vb && vb.height) wrap.style.maxWidth=Math.floor(mh*vb.width/vb.height)+'px';
+    }
+    function layout(x){
+      L=x; root.classList.remove('lay-a','lay-b','lay-c'); root.classList.add('lay-'+x);
+      var hide=x==='b' && o.pin==='hide';
+      if(x==='c'){ strip.concat(pics).forEach(function(e){ side.appendChild(e); }); }
+      else{
+        strip.forEach(function(e){ row.appendChild(e); });
+        pics.forEach(function(e){ (x==='b' && !hide ? on : row).appendChild(e); });
+      }
+      pics.forEach(function(e){ e.style.display=hide?'none':''; });
+      if(lp) Array.prototype.forEach.call(lp.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-l')===x?'true':'false'); });
+      if(o.trial){ try{ var u=new URL(location.href); u.searchParams.set('layout',x); history.replaceState(null,'',u.href); }catch(e){} }
+      if(o.onLayout) o.onLayout(x);
+      fit();
+    }
+    var lp=null;
+    if(o.trial && head){
+      lp=document.createElement('div'); lp.className='tk-lay';
+      lp.innerHTML='<span id="tk-lay-lab">Layout</span><div class="seg pick fit" role="group" aria-labelledby="tk-lay-lab"><button type="button" data-l="a">A</button><button type="button" data-l="b">B</button><button type="button" data-l="c">C</button></div>';
+      head.appendChild(lp);
+      lp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) layout(b.getAttribute('data-l')); });
+    }
+    layout((location.search.match(/[?&]layout=([abc])\b/)||[])[1]||o.layout||'b');
+    window.addEventListener('resize',fit); window.addEventListener('load',fit); setTimeout(fit,0);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if(window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(fit); }).observe(under);
+    return {fit:fit, layout:function(){ return L; }};
+  }
+  // ---- end of teach kit ----
+  if(teachPage({svg:$('#ip-svg'), strip:['ip-surfbox','ip-axesbox','ip-prebox'], q:PW_LEVEL==='ib'?null:{href:'../vectors-projectiles-ial.html#slope'}}))   // no Questions; the IAL Vectors and Projectiles Workout frames it (6m)
+    $('#ip-axes button[data-a="tilt"]').textContent='Parallel and perpendicular';   // shorter, for the strip
+
+  // in a workout frame, tell the parent page how tall this is
+  if(EMBED && window.parent!==window){
+    var pageEl=document.getElementById('page');
+    var post=function(){ parent.postMessage({animHeight: Math.ceil(pageEl.getBoundingClientRect().height)}, '*'); };
+    if(window.ResizeObserver) new ResizeObserver(post).observe(pageEl);
+    window.addEventListener('load', post);
+  }
+})();
+</script><script id="choice-kit-js">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
+   A group of choices with one chosen gets a track round it (class pick); a .to-q button opens the questions from Explore. */
+(function(){
+  function on(b){ return b.getAttribute('aria-pressed')==='true' || b.classList.contains('is-on'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function mark(s){
+    if(!s.classList.contains('pick')){
+      var n=0; Array.prototype.forEach.call(s.children, function(b){ if(b.tagName==='BUTTON' && on(b)) n++; });
+      if(n===1) s.classList.add('pick');
+    }
+    if(s.classList.contains('pick') && !s.hasAttribute('data-fit')){
+      var d=getComputedStyle(s).display;
+      if(d!=='none'){ s.setAttribute('data-fit','1'); if(d.indexOf('flex')>=0) s.classList.add('fit'); }
+    }
+  }
+  each('.seg:not(.tabs):not(.mode):not(.apps)', function(s){
+    mark(s);
+    if(window.MutationObserver) new MutationObserver(function(){ mark(s); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-pressed','class']});
+  });
+  // Choice rows: wrap each .rowlab and the control after it in a .cgroup (label above, groups side by side).
+  // A group is hidden when everything in it is hidden, so pages that hide a row's label and control still work.
+  function shown(e){ return !e.hidden && e.style.display!=='none'; }
+  each('.cgrid:not(.kit)', function(g){
+    var kids=Array.prototype.slice.call(g.children), groups=[];
+    for(var i=0;i<kids.length;i++){
+      var w=document.createElement('div'); w.className='cgroup';
+      g.insertBefore(w, kids[i]); w.appendChild(kids[i]);
+      if(kids[i].classList.contains('rowlab') && kids[i+1]){ w.appendChild(kids[i+1]); i++; }
+      groups.push(w);
+    }
+    g.classList.add('kit'); if(groups.length===1) g.classList.add('one');
+    groups.forEach(function(w){
+      function sync(){ var any=false; Array.prototype.forEach.call(w.children, function(c){ if(shown(c)) any=true; }); w.hidden=!any; }
+      sync();
+      if(window.MutationObserver) Array.prototype.forEach.call(w.children, function(c){ new MutationObserver(sync).observe(c, {attributes:true, attributeFilter:['hidden','style']}); });
+    });
+  });
+  each('.to-q[data-mode]', function(b){
+    var seg=document.getElementById(b.getAttribute('data-mode')); if(!seg) return;
+    var bs=seg.querySelectorAll('button');
+    function sync(){ b.hidden=!on(bs[0]) || !seg.getClientRects().length; }   // hidden too when the page hides its mode switch (e.g. at a level with no questions)
+    b.addEventListener('click', function(){ bs[1].click(); bs[1].focus(); });
+    if(window.MutationObserver) new MutationObserver(sync).observe(seg, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    document.addEventListener('click', function(){ setTimeout(sync, 0); });
+    sync(); setTimeout(sync, 0);
+  });
+})();
+</script>
+<footer class="pw-licence" style="max-width:1400px;margin:32px auto 0;padding:8px 20px 24px;font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-faint,#6b6b6b)">&copy; 2026 Physics Workout by Alexander Robson &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="color:inherit;display:inline-block;padding:12px 0">CC BY-NC-SA 4.0</a>: share and adapt with credit, not for sale.<script>if(/[?&]embed\b/.test(location.search)||window.self!==window.top)document.currentScript.parentNode.hidden=true;</script></footer>
+</body>
+</html>

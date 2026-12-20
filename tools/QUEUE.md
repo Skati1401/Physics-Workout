@@ -1,0 +1,224 @@
+# Job queue (holiday run, Dec 2026 to Jan 2027)
+
+The order the open items in [`TODO.md`](../TODO.md) are run in, split into lanes. Each job is an item ID: the task itself, with its detail, is that ID's entry in `TODO.md`, and its model is its `MODEL` entry in [`tools/todo.html`](todo.html) ([live to-do page](https://skati1401.github.io/Physics-Workout/tools/todo.html)). This file holds only the order and who runs it.
+
+## How to call a job
+
+Alex says one line in a new session with this repo attached:
+
+- **"School: next job"** on the school account
+- **"Home: next job"** on the personal account (cloud session)
+- **"Duet: next job"** in Claude Duet
+- **"PC: next job"** on the personal account with the home PC linked
+
+The session then:
+
+1. Pulls `main` and reads this file. It takes the first `[ ]` job in its lane that isn't waiting on anything (a job marked *after X* waits until X is `[x]`).
+2. Claims it straight away: changes `[ ]` to `[>]`, adds `(running, <lane>, <date>)`, commits and pushes. If the push clashes, it pulls and claims the next free job instead, so two sessions never take the same job.
+3. Reads that ID's entry in `TODO.md` and does it. Alex isn't watching, so it asks him nothing. It makes the reasonable call and lists its decisions at the top of its hand-off. It uses the model and effort in `MODEL`; if the session runs on a different model, it says so in its first line.
+4. When it's done, it ticks the item in `TODO.md` (and its row in `tools/todo.html`) and marks the job `[x]` here. If something needs Alex, it marks the job `[?]` and adds a "For Alex:" line under it here, saying exactly what to decide.
+   **Nothing it leaves may live only in its hand-off** (Alex, 16 Dec 2026: he doesn't read every summary). Every job ends in one of these, or a mix: (a) the task is complete; (b) the next step is a new open item in `TODO.md`, with a row in `tools/todo.html`, its `MODEL` entry and a line in the right lane here; (c) the leftover is added to an existing open item's text; (d) Alex's decisions go in one numbered list (recommendation first) in a "For Alex:" line here, which the to-do page shows at the top. Notes like "left for later", "still to do", "Alex to check" or "not yet checked" inside a ticked item don't count: use (b), (c) or (d).
+5. **Its last message says what to open next.** It names the next free job in the same lane, with the model and effort in square brackets on its line, for example: "Next School job: 9n, Opus high. Open a new session on Opus, set effort to high, and type 'School: next job'." Alex reads this on his phone, so it goes first in that message, on one line. If the lane is empty, or every remaining job is waiting, it says so.
+
+**Ced's card jobs (lanes Home and Duet).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
+
+Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins.
+
+Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
+
+## School lane (school account)
+
+**Running School jobs in parallel (Alex, 16 Dec 2026).** Two or three School sessions can run at once; the claim step stops two taking the same job. Limits:
+
+- 9o, 9p and 9s are separate animation pages and can run alongside anything.
+- 6l to 6r (IAL workouts): one at a time and in order, 6l first; they share `ial.html` and the build files.
+- A session that would break one of these rules skips to the next free job.
+
+- [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
+- [x] 9n **[Opus high]** Electric Fields: browser check, IB wording (done, PC, 16 Dec 2026)
+- [x] 9o **[Opus high]** Circular Motion questions (done, Duet, 16 Dec 2026; checked by Alex 16 Dec)
+- [x] 9p **[Opus high]** Greenhouse Effect questions (done, Duet, 16 Dec 2026)
+- [x] 9s **[Opus high]** Rotation questions (done, Duet, 16 Dec 2026; checked by Alex 16 Dec)
+- [x] 6l **[Opus high]** Motion Workout (IAL) (done, PC, 16 Dec 2026)
+- [x] 6m **[Opus high]** Vectors and Projectiles Workout (IAL) (done, School, 17 Dec 2026)
+- [x] 6n **[Opus high]** Forces and Newton's Laws Workout (IAL) (done, School, 18 Dec 2026)
+- [x] 6o **[Opus high]** Momentum and Moments Workout (IAL) (done, School, 18 Dec 2026)
+- [x] 6p **[Opus high]** Work, Energy and Power Workout (IAL) (done, School, 18 Dec 2026)
+- [x] 6q **[Opus high]** Fluids Workout (IAL) (done, School, 19 Dec 2026)
+- [x] 6r **[Opus high]** Materials Workout (IAL) (done, School, 19 Dec 2026: `materials-ial.html` is live as a Draft)
+  - Alex, 20 Dec 2026: option 2, a new animation framed as the first tab: jobs 9an (Home lane, Fable) and 9ao (this lane, after 9an).
+- [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
+- [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
+- [x] 9ad **[Opus high]** IB IA practice: Alex's DRAFT blocks (done, School, 20 Dec 2026; the rest split into 9ap and 9aq)
+- [x] 9ap **[Opus high]** Young's double slit IA practice (done, School, 20 Dec 2026)
+- [x] 9aq **[Opus high]** Pendulum practical tabs (no Do Experiment) (done, School, 20 Dec 2026)
+- [x] 9aj **[Opus high]** Which Isotope? rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
+- [x] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
+- [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
+- [x] 5h **[Opus high]** IAL CP1 (nice to have) (done, School, 19 Dec 2026)
+- [x] 5j **[Opus high]** IAL CP3 (nice to have) (done, School, 20 Dec 2026; Alex chose A1 and B1 on 20 Dec: the starting load is in, with its reason, and there are no questions on the animation)
+- [ ] 5o **[Opus high]** IAL CP10 (nice to have)
+- [ ] 5p **[Opus high]** IAL CP11 (nice to have)
+- [ ] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab (nice to have: Unit 1 taught, Alex 20 Dec 2026) *after 9al*
+- [ ] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) *after 9an*
+- [ ] 19e **[Sonnet medium]** command-words.html: match cards too wide at phone width
+- [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
+
+## Home lane (personal account, cloud, PC can be off)
+
+- [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
+- [x] 15b **[Opus medium]** D5 Smart materials, rebuild (done, Home, 16 Dec 2026)
+- [x] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes (done, Home, 16 Dec 2026)
+- [x] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes (done, Home, 16 Dec 2026)
+- [x] 15e **[Opus medium]** B6 Transport and excretion, fixes (done, Home, 16 Dec 2026)
+- [x] 15f **[Opus medium]** B7 Co-ordination and response, fixes (done, Home, 16 Dec 2026)
+- [x] 15g **[Opus medium]** B8 Reproduction, fixes (done, Home, 16 Dec 2026)
+- [x] 15h **[Opus medium]** B9 Inheritance and evolution, fixes (done, Home, 16 Dec 2026)
+- [x] 15i **[Opus medium]** B10 Ecology, fixes (done, Home, 16 Dec 2026)
+- [x] 15j **[Opus medium]** B11 Biological resources, fixes (done, Home, 16 Dec 2026)
+**Lesson resources run at home (Alex, 17 Dec 2026):** lesson decks, student notes and question packs are Home or PC jobs, never School. 2l, 2m and 2n (stage 1 deck reviews) run one at a time, never two at once.
+- [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
+- [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
+- [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
+- [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
+- [x] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes (done, Home, 20 Dec 2026)
+- [x] 15l **[Opus medium]** C4 Bonding, fixes (done, Home, 20 Dec 2026: Alex agreed all 5 decisions; cards 4, 7 and 8 changed; restyles and Word file are now 15as)
+- [?] 15m **[Opus medium]** C5 Air and reactivity series, fixes (check done, Home, 20 Dec 2026; waiting for Alex)
+  - For Alex: 0 errors; reply with 7 answers (recommend all as listed). 1 Card 2: cut "Volume stops decreasing" from Make it accurate (repeat of the method): Apply. 2 Card 9: cut the diagram caption "Zinc loses electrons instead of iron" (repeat of box 3): Apply. 3 Card 11: cut "Control the starting temperature" (repeat of Variables): Apply. 4 Card 1: cut "Oxygen is about 1/5 of air" (repeat of 21%): Apply. 5 Card 5: diagram label becomes "green -> black" (equation already in box 2): Apply. 6 Stage 1 flags 1-7: keep every card as drafted: Keep. 7 Nov 2025 and Jun 2026 mark schemes are web pages, not PDFs: leave. Full report: `2c 2d Chemistry Revision Cards - Air and the Reactivity Series - Duet check.md` in `D:\Claude\Ced\Chemistry\`. After the answers: apply (Home or PC, Opus medium), then C5 joins 15as.
+- [>] 15n **[Opus medium]** C6 Acids, salts and tests, fixes (running, Home, 20 Dec 2026)
+- [ ] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT)
+- [ ] 15t **[Opus medium]** CS4, fixes then step 2
+- [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
+- [x] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length) (done, PC, 20 Dec 2026)
+- [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
+- [x] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (done, PC, 16 Dec 2026: Alex answered, decisions recorded in the 7 reports; apply job 15av)
+- [ ] 15v **[Opus high]** C7 Energetics, rates and reversible reactions
+- [ ] 15w **[Opus high]** C8 Organic chemistry
+- [ ] 15x **[Opus high]** CS5
+- [ ] 15y **[Opus high]** CS6
+- [ ] 15z **[Opus high]** CS7
+- [ ] 15aa **[Opus high]** CS8
+- [ ] 15ab **[Opus high]** CS9
+- [ ] 15ac **[Opus high]** CS10
+- [ ] 15ad **[Opus high]** CS11
+- [ ] 15ae **[Opus high]** CS12
+- [ ] 15af **[Opus high]** CS13
+- [ ] 15ag **[Opus high]** CS14
+- [ ] 15ah **[Opus high]** D6b Making processes 2
+- [ ] 15ai **[Opus high]** D7 Commercial manufacturing
+- [ ] 15aj **[Opus high]** D8 Product analysis
+- [ ] 15ak **[Opus high]** D9 Structures
+- [ ] 15al **[Opus high]** D10 Mechanisms
+- [ ] 15am **[Opus high]** D11 Electronics
+- [ ] 15an **[Opus high]** D12 Designing and communicating
+- [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
+- [x] 15aq **[Opus medium]** English Language: decide the spec (R1 done) (decided by Alex, 20 Dec 2026: 4EA1)
+- [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
+- [x] 18c **[Opus high]** Site review IGCSE/KS3 step 3 (done, Duet, 16 Dec 2026)
+- [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
+- [x] 18e **[Opus high]** Site review IGCSE/KS3 step 5 (done, Duet, 16 Dec 2026)
+- [?] 18f **[Opus high]** Site review IGCSE/KS3 step 6 (decisions list done, Duet, 17 Dec 2026; the Sheet still to do)
+  - Alex answered the 34 decisions (18 Dec 2026; recorded on the 18f line in `TODO.md`): all as recommended except 6 (keep free electrons), 32 (later, as 10h), 33 (no equation practice) and 34 (only markable kinds: questions, ordering, cloze). Still to do: the Sheet.
+- [x] 18i **[Opus high]** Site review IB/IAL step 3 (done, Duet, 17 Dec 2026)
+- [x] 18j **[Opus high]** Site review IB/IAL step 4 (done, Duet, 17 Dec 2026)
+- [x] 18k **[Opus high]** Site review IB/IAL step 5 (done, School, 18 Dec 2026)
+- [ ] 12d **[Opus high]** Live teacher progress screen for the group tasks (queued by Alex, 20 Dec 2026; step 2's Apps Script is pasted and deployed by Alex at school, step 4 is his trial lesson)
+- [ ] 12e **[Opus high, then Fable high]** Radioactivity whodunnit (Fable pictures first)
+- [ ] 12f **[Opus high, then Fable high]** Whodunnit IAL and IB layer
+- [ ] 12g **[Opus high, then Fable high]** Roller Coaster Load Test online (Y10 synoptic) *after 2r (Unit 2 Electricity deck review finished) and 12d* (queued by Alex, 20 Dec 2026)
+- [ ] 12h **[Opus high, then Fable high]** Deep-space probe investigation
+- [ ] 12b **[Opus high]** Riverside Bank Job v3
+- [ ] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore (nice to have: Unit 1 taught)
+- [ ] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore (nice to have: Unit 1 taught)
+
+**Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
+
+- [ ] R-thermal **[Opus high]** Unit 5 Solids, Liquids and Gases (IG), then IAL Thermodynamics, then IB B.5
+- [ ] R-nuclear **[Opus high]** Unit 7 Lessons 1 to 5 (IG), then IAL Nuclear Decay
+- [ ] R-magnetism **[Opus high]** Unit 6 (IG)
+- [ ] R-oscillations **[Opus high]** 5.3 Oscillations (IAL)
+- [ ] R-quantum **[Opus high]** IB E.1 and E.2
+- [ ] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics
+- [ ] R-cards **[Opus high]** Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
+- [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last
+- [x] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project (done, Lesson Resources project, 20 Dec 2026)
+
+## Duet lane (Claude Duet, free credit)
+
+- [x] R1 (done, Duet, 15 Dec 2026; Alex ran the .bat 16 Dec 2026: 59 files in `Ced\English`) Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
+  - Done: Alex ran "Get Ced English specs and papers.bat" (now in Ced's card folder on Drive; read me beside it) on the home PC: it downloads the 4EA1, 4ET1 and 4EB1 specs and 59 public papers and mark schemes (Nov 2025, June 2025, Nov 2024, plus June 2024 R papers) into an English folder. Alex confirmed 15 Dec 2026 that Ced takes 4EA1 (R papers), so the 4EB1 files are not needed. Not found: June 2026 papers (centre login only). Maths 4MA1 spec and papers were already there.
+- [x] R2 (done, Duet, 15 Dec 2026) Independent fact check of each finished non-physics card set (repeat this job until none are left): take the oldest finished set with no check report, check every fact against the spec and mark schemes, and save "<set> - Duet check.md" beside it.
+  - Done for the 7 sets under 10 MB, each with a "Duet check" report beside it on Drive: Biology 2b Molecules and Enzymes; DT Polymers, Metals, Composites, Smart materials; CS1; CS2. The other 9 are over the Drive connector's 10 MB limit; Alex chose 15 Dec 2026 to check them on the home PC: PC lane job R2b.
+- [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
+
+## PC lane (personal account, home PC on)
+
+- [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
+- [ ] 2x **[Opus medium]** E2 Quantum housekeeping
+- [ ] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B2, B5 to B11 so far. Alex at hand for the first Chrome prompts
+- [x] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (done, School, 17 Dec 2026: 11 questions added)
+- [x] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a) (done, PC, 20 Dec 2026: two pages fixed, nothing for Alex)
+- [ ] 15at **[Opus medium]** Apply Alex's R2b decisions to the 9 PC-checked Ced card sets (incl. 3 redraws: Human Nutrition card 3, History Recovery G2.06, DT 2.1.2b quarter-sawn log), rebuild their Word files. Alex at hand for the first Chrome prompts
+- [ ] 15av **[Opus medium]** Apply Alex's R2 decisions to the 7 Duet-checked Ced card sets (Bio 2b, DT Polymers, Metals, Composites, Smart materials, CS1, CS2), rebuild their Word files. Alex at hand for the first Chrome prompts
+- [x] R2b **[Opus high]** (done, PC, 16 Dec 2026: 9 "Duet check" reports saved beside the sets; 10 errors, 30 to confirm) Fact check of the 9 finished Ced card sets too big for the Drive connector (R2 checked the other 7 in Duet). Oldest first, in `D:\Claude\Ced\<Subject>\`: History Recovery; Chemistry 1c 1d 2a 2b Atoms Periodic Table and Groups; History Weimar Republic 1918-23; History Rise of Hitler 1919-33; History Nazi Germany 1933-39; Biology 1 Cells and Transport; Biology Human Nutrition; Chemistry 1a 1b Principles of Chemistry; DT Timbers and Boards (each the "... Revision Cards.docx" Word file). For each: read the fronts (images in word/media) and the backs, check every fact, spec wording, card ID and back question against the sources, and save a NEW file "<Word file name without .docx> - Duet check.md" beside the set, laid out like the 7 R2 reports already there (e.g. "Biology 2b Molecules and Enzymes Revision Cards - Duet check.md": Summary, Errors to fix, To confirm, Card by card, Could not check). Sources: Biology and Chemistry spec checklists and revision guides (scanned; render pages) in the subject folder, mark schemes in each subject's past-paper folders (Biology 4BI1 1B; Chemistry 4CH1 1C, Double Award); History `int-gcse-history-specification.pdf`, the textbook `German Dictator (2).pdf` (dates and figures must match it) and the 4HI1 Paper 1 mark schemes in History\Resources; DT the CIE spec and cut-down spec, `CIE IGCSE Textbook - Section 3 Resistant Materials.pdf`, the school slides and the 0445 mark schemes in DT\Resources. Never edit, rename or delete a card set or any other file; new report files only. The `ced-revision-cards` skill has the check rules (section 5).
+- [ ] 13h **[Opus high]** Rebuild the E1 & E2 Topic Test HL (topic-test skill). Needs Alex's new Pack Builder order: paste it with "PC: next job"
+- [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
+- [ ] 21l **[Opus high]** Games engine split out of Battleships, then the classroom games skill *after 21j*
+- [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i*
+- [ ] 21m **[Opus high]** Territory game *after 21k and 21l*
+- [ ] 11j **[Opus medium]** Equipment slides: the first model slide *after Alex agrees what it looks like*
+- [ ] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made*
+- [x] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys) (done, PC, 20 Dec 2026: v12.3 written, not yet deployed)
+
+## Skills audit lane (personal account, Skills Audit project, home PC on)
+
+One chat per group, in this order. To run one, open a new chat in the claude.ai **Skills Audit** project on the model shown and say "start": the project's instructions make the chat read `Audit checklist.md` and `Findings.md` in `D:\Claude\Skills-audit` and name its group first. These chats can't push to the repo, so whoever ticks a group (Alex, or any session with the repo attached) marks it `[x]` here and in `TODO.md`. 20k waits for all the others.
+
+- [x] 20a **[Fable high]** Group H: PC workflow and housekeeping (done, 16 Dec 2026)
+- [x] 20b **[Fable high]** Group A: Deck review and formatting (done, 16 Dec 2026)
+  - Done 16 Dec 2026 as 11k (merge into House style, in the Lesson Resources project).
+- [x] 20c **[Fable high]** Group B: Questions to slides and packs (done, 16 Dec 2026)
+- [x] 20d **[Fable high]** Group C: Pages and apps (done, 16 Dec 2026)
+  - Done 20 Dec 2026: cards and .skill files saved (live skills match their zips). Question 7 checked: the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (Alex, 20 Dec 2026).
+- [x] 20e **[Opus high]** Group D: Group tasks and games (done 16 Dec 2026)
+- [x] 20f **[Opus high]** Group E: Question indexes and usage (done, 16 Dec 2026)
+  - Done 20 Dec 2026: every card saved, E17 included (live skills match their zips).
+- [x] 20g **[Opus high]** Group F: Tests and mock exams (done, 16 Dec 2026)
+  - Done 20 Dec 2026: all eight cards saved (live skills match their zips).
+- [x] 20h **[Opus high]** Group G: Marking, IA and reports (done, 16 Dec 2026)
+  - Done 20 Dec 2026: all nine cards and `physics-exam-marking.skill` saved (live skills match their zips).
+- [x] 20i **[Opus high]** Group I: Cedric's revision cards (done, 16 Dec 2026)
+  - Done 20 Dec 2026: all four cards saved (live skills match their zips).
+- [x] 20j **[Opus high]** Group J: Media (Jellyfin) (done, 17 Dec 2026)
+  - Done 20 Dec 2026: all four cards saved; the four zips refreshed from the live skills, which had later edition-tag and episode-naming changes (old zips backed up).
+- [x] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (done, 17 Dec 2026)
+- [x] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
+- [x] 20k **[Fable high]** Group K: Cross-group review and held fixes (done, 17 Dec 2026; the rewrites are 20n to 20q)
+- [x] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack (done, 17 Dec 2026)
+- [x] 20o **[Opus high]** Follow-on: one marking skill (done, 17 Dec 2026)
+  - Done 20 Dec 2026: exam-script-transcription deleted from the account.
+- [x] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting (done, 17 Dec 2026)
+- [x] 20q **[Fable high]** Follow-on: the three site skills, repo attached (done, PC, 17 Dec 2026)
+- [x] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026) (done, PC, 17 Dec 2026)
+- [x] 20s **[Opus medium]** Follow-on: MCQ Practice app notes file (no skill) (done, PC, 17 Dec 2026)
+- [x] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills* (done, 18 Dec 2026)
+  - Done 20 Dec 2026: both cards here and both school cards saved.
+- [x] 20v **[Opus high]** Follow-on: the deck skills against the merged House style, line by line (done, PC, 17 Dec 2026)
+- [x] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves (20n to 20q done) (done, PC, 17 Dec 2026)
+
+## Alex lane (one deck at a time, IG then IAL then IB within a topic)
+
+Finish each deck's stage 2, notes and close-off before opening the next.
+
+1. Nuclear: 2u Unit 7 L6 to 8, then 2k E3 sections 4 to 8 and notes, then 2l E4
+2. Close-offs: 2w 8L, 2f C1 SHM
+3. Astrophysics: 2v Unit 8, then 2q 5.4b, then 2m E5
+4. Energy: Unit 4 Lessons 10 to 12
+5. Waves: 2s Unit 3, then 2g C2, 2h C3, 2i C4, 2j C5
+6. Fields: 2p 5.4a
+7. Electricity: 2r Unit 2
+8. Relativity: 2n A5
+
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21a to 21g and 21i (Battleships setup, tests, question cull, first lesson); 12a (retire the Reactor Meltdown Forms once 12c has been played through).
+
+Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.

@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal Energy Transfer Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive physics animation. Pins drop off conducting rods, dye shows a convection current, and a Leslie cube compares the infrared from four surfaces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5; --bg-grid:rgba(29,41,61,0.055);
+    --panel:#ffffff; --panel-border:#d7dce4;
+    --ink:#182233; --ink-soft:#4c5668; --ink-faint:#8993a5;
+    --accent:#d9720c; --accent-soft:#fdead2;
+    --good:#15803d; --good-soft:#dcf5e3;
+    --bad:#c0311a; --bad-soft:#fbe1db;
+    --shadow:0 10px 26px -14px rgba(24,34,51,0.28);
+    --topic:#c62828;   --topic-soft:#fde3e1;
+    --water:#d6e9fb;   --ice:#eef6fd;   --ice-edge:#9cc3e6;   --water-ink:#3b82c4;
+    --water-top:#eaf4fd; --glass:#9fb4c8; --glass-in:#f4f8fb; --thermo:#f3f6fa; --thread:#d7261e;
+    --steel:#66748c; --steel-hi:#c3ccda; --steel-sh:#3f4a5e; --gauze:#b9c0cc; --hose:#8a3b2e;
+    --wood-f:#c99e6a; --wood-t:#e3c08f; --wood-s:#9c7444; --mat:#5d6470; --lid:#c5cbd5; --case:#3f4a5e;
+    --font-display:'Big Shoulders',system-ui,sans-serif;
+    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+      --panel:#1b212e; --panel-border:#2c3444;
+      --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+      --accent:#ff9a3d; --accent-soft:#3a2712;
+      --good:#4ade80; --good-soft:#123321;
+      --bad:#f27159; --bad-soft:#3a1712;
+      --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+      --topic:#ff7a6b; --topic-soft:#3d1714;
+      --water:#1c3a5a; --ice:#2a3d52; --ice-edge:#6f9bc4; --water-ink:#7fb4ea;
+      --water-top:#2b5682; --glass:#7f97ad; --glass-in:#202938; --thermo:#dfe6ee; --thread:#e5392f;
+      --steel:#8f9db3; --steel-hi:#dfe5ee; --steel-sh:#566179; --gauze:#6f7b8f; --hose:#a85546;
+      --wood-f:#8a6a43; --wood-t:#a8855a; --wood-s:#644b2d; --mat:#3b414c; --lid:#8792a3; --case:#56617a;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+    --panel:#1b212e; --panel-border:#2c3444;
+    --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+    --accent:#ff9a3d; --accent-soft:#3a2712;
+    --good:#4ade80; --good-soft:#123321;
+    --bad:#f27159; --bad-soft:#3a1712;
+    --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+    --topic:#ff7a6b; --topic-soft:#3d1714;
+      --water:#1c3a5a; --ice:#2a3d52; --ice-edge:#6f9bc4; --water-ink:#7fb4ea;
+      --water-top:#2b5682; --glass:#7f97ad; --glass-in:#202938; --thermo:#dfe6ee; --thread:#e5392f;
+      --steel:#8f9db3; --steel-hi:#dfe5ee; --steel-sh:#566179; --gauze:#6f7b8f; --hose:#a85546;
+      --wood-f:#8a6a43; --wood-t:#a8855a; --wood-s:#644b2d; --mat:#3b414c; --lid:#8792a3; --case:#56617a;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/34px 100%,
+      var(--bg);
+    color:var(--ink); font-family:var(--font-body); font-size:14px; -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important;}
+  button{font:inherit;color:inherit;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  .page{max-width:1400px;margin-inline:auto;padding-inline:20px;padding-block:12px 40px;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:0.2px;text-wrap:balance;margin:0;}
+  p{margin:0;line-height:1.55;}
+
+  .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px var(--font-mono);color:var(--ink-soft);text-decoration:none;}
+  .home-link:hover{color:var(--accent);}
+  .page-head{margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:6px;}
+  .page-head h1{font-size:clamp(28px,5vw,38px);color:var(--ink);}
+
+  .card{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;box-shadow:var(--shadow);}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:9px;
+    padding:9px 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn:hover{border-color:var(--ink-faint);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .btn-primary:hover{opacity:.88;border-color:var(--ink);}
+  .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);}
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;}
+  /* button rows fill their width (Alex, 2 Nov 2026) */
+  .btn-group>.btn,.exp-btns>.btn{flex:1 1 0;min-width:max-content;justify-content:center;}
+  .seg:not(.tabs){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));}
+  .seg:not(.tabs)>button{padding-inline:4px;white-space:nowrap;}
+
+  /* picture on the left with its buttons under it; choices, readings and working on the right */
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,410px);gap:18px 24px;align-items:start;padding:18px;}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr);} }
+  .view{display:block;width:100%;height:auto;max-height:max(260px,calc(100vh - 300px));}
+  .view text{font-family:var(--font-mono);}
+  .under{display:flex;flex-direction:column;gap:12px;margin-top:12px;}
+  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;}
+  .side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .lab{display:block;font:12.5px var(--font-mono);color:var(--ink-soft);margin-bottom:6px;}
+  .lab output{color:var(--ink);font-weight:600;white-space:nowrap;margin-left:6px;}
+  input[type=range]{width:100%;accent-color:var(--topic);min-height:28px;}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;}
+  .seg button{font:12.5px var(--font-mono);padding:8px 11px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:var(--topic);border-color:var(--topic);color:var(--panel);}
+  .seg button:disabled{opacity:.45;cursor:default;}
+  .seg.tabs{gap:0;flex-wrap:nowrap;}
+  .seg.tabs button{white-space:nowrap;border-radius:0;margin-left:-1px;}
+  .seg.tabs button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  .seg.tabs button:last-child{border-radius:0 8px 8px 0;}
+  .cgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;}
+  .rowlab{font:11.5px var(--font-mono);color:var(--ink-faint);}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;}
+  .stat{border:1px solid var(--panel-border);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;justify-content:space-between;}
+  .stat small{display:block;font:10.5px var(--font-mono);color:var(--ink-faint);}
+  .stat strong{font:600 15px var(--font-mono);color:var(--ink);white-space:nowrap;}
+  .stat.hi strong{color:var(--topic);}
+  .stats.two{grid-template-columns:1fr 1fr;}
+  .note{font-size:15px;line-height:1.5;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--bg);min-height:4.6em;}
+  .note b{color:var(--topic);}
+
+  details.working summary{cursor:pointer;font:600 13px var(--font-mono);color:var(--topic);min-height:44px;display:flex;align-items:center;}
+  .eq{font-family:var(--font-mono);font-size:14px;line-height:1.75;padding:8px 12px;border-left:3px solid var(--topic);background:var(--topic-soft);border-radius:6px;color:var(--ink);}
+  .eq b{color:var(--topic);}
+  .eq + .eq{margin-top:8px;}
+  .eqnote{font-size:13.5px;color:var(--ink-soft);margin-top:8px;}
+  .eqg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.45em;row-gap:.2em;align-items:center}
+  .eqg-l{justify-self:end;text-align:right}
+  .eqg-m{justify-self:center}
+  .eqg-r{justify-self:start;min-width:0}
+  .eqg-full{grid-column:1/-1}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25;}
+  .frac>span{padding:0 .25em;white-space:nowrap;}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor;}
+  @media (max-width:560px){ .stage{padding:12px;} .view{max-height:none;} .eq{font-size:12px;padding:6px 8px;} .note{font-size:14px;} }
+
+  /* ===== Experiment kit (tools/experiment-kit/kit.css) ===== */
+  .exp-btns{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;}
+  #ht-svg.dragging,#ht-svg.dragging *{cursor:grabbing;}
+  #ht-svg:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+  .rtable{width:100%;border-collapse:collapse;font:12.5px var(--font-mono);}
+  .rtable th{position:sticky;top:0;background:var(--panel);font-weight:600;font-size:11px;color:var(--ink-faint);text-align:right;padding:4px 6px;border-bottom:1px solid var(--panel-border);}
+  .rtable td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--panel-border);color:var(--ink);}
+  .rtable tr.new td{background:var(--cs, var(--accent-soft));}
+  .rtable-wrap{max-height:150px;overflow:auto;border:1px solid var(--panel-border);border-radius:8px;}
+  @media (prefers-reduced-motion: no-preference){ .rtable tr.new td{animation:rowin .35s ease-out;} }
+  @keyframes rowin{from{opacity:0}to{opacity:1}}
+  /* ===== end of Experiment kit ===== */
+
+  .seg button sub,.stat sub{font-size:.75em;}
+  #ht-det{cursor:grab;}
+  #ht-face{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #ht-heat button,#ht-face button,#ht-jump button{white-space:normal;line-height:1.2;}
+  .expl p{font-size:13.5px;color:var(--ink-soft);margin:0 0 8px;line-height:1.5;}
+  .expl b{color:var(--topic);}
+  .cgrid>[hidden]{display:none!important;}
+
+  /* measure mode (?show=measure): the practical page's Do Experiment tab. Nothing is read for the student. */
+  .meas-off{display:none !important;}
+  /* inside a workout tab (?embed): no page heading, no outer margins */
+  .embed body{background:transparent;}
+  .embed .page{padding:0;max-width:none;display:flow-root;}
+  .embed .home-link,.embed .page-head{display:none;}
+  .embed #ht-level,.measure #ht-level{display:none;}   /* the level switch is for the teacher: never in a frame */
+  .embed .view{max-height:460px;}
+  .view.tall,.embed .view.tall{max-height:none;}
+  .side>.seg.tabs{align-self:flex-start;}
+
+</style>
+<style id="choice-kit">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
+.seg.pick{background:var(--bg);box-shadow:inset 0 0 0 1px var(--panel-border);border-radius:8px;}
+.seg.pick.fit{width:fit-content;max-width:100%;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on){background:var(--panel);border-color:var(--panel-border);box-shadow:0 1px 2px rgba(20,20,19,.1);}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{background:var(--topic-soft,var(--panel));border-color:var(--topic,var(--ink-faint));}
+.seg.mode{display:flex;flex-wrap:nowrap;align-self:stretch;flex-grow:1;background:var(--bg);box-shadow:0 0 0 1px var(--panel-border);border-radius:11px;padding:3px;gap:3px;}
+.seg.mode>button:nth-child(n){flex:1 1 0;min-height:38px;margin-left:0;padding:6px 12px;border-radius:8px;white-space:nowrap;font:600 14.5px var(--font-body,inherit);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]){background:transparent;border-color:transparent;color:var(--ink);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode>button:nth-child(n)[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel);}
+/* Choice rows (13 Nov 2026, Alex): in a .cgrid the label sits above its group, each group is only as wide as its
+   buttons, and short groups share a row, as on dc-motor.html. The script wraps each label and its control in a .cgroup. */
+.cgrid.kit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;}
+.cgrid.kit>.cgroup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;}
+/* a row of one group (e.g. Graph under the picture) keeps its label beside it, to save height */
+.cgrid.kit.one>.cgroup{flex-direction:row;align-items:center;gap:10px;}
+.cgrid.kit>.cgroup[hidden]{display:none;}
+.cgrid.kit>.cgroup>.rowlab{font:12.5px var(--font-mono,ui-monospace,monospace);color:var(--ink-soft);}
+.cgrid.kit>.cgroup>.seg{display:flex;flex-wrap:wrap;max-width:100%;}
+.cgrid.kit>.cgroup>.seg>button{flex:0 1 auto;}
+.to-q[hidden]{display:none!important;}
+.to-q:nth-child(n){border-style:dashed;border-color:var(--ink);font-weight:600;}
+/* One button look (Alex, 10 Dec 2026): every unselected button and option has the same fill and a clear border,
+   lighter than the panel in dark mode so it reads as a button. Selected options fill with the topic colour; Play is .btn-primary. */
+:root{--btn-bg:var(--panel);--btn-line:var(--panel-border);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-bg:#283042;--btn-line:#5a667e;}}
+:root[data-theme="dark"]{--btn-bg:#283042;--btn-line:#5a667e;}
+.btn:not(.btn-primary):not([aria-pressed="true"]),.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on){background:var(--btn-bg);border-color:var(--btn-line);}
+.to-q:nth-child(n){border-color:var(--ink);}
+.btn:not(.btn-primary):not([aria-pressed="true"]):not(:disabled):hover{border-color:var(--ink-soft);}
+.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{border-color:var(--topic);}
+</style>
+<script>
+  // Visit counter (GoatCounter: no cookies, no personal data). Skipped when a page is embedded in a workout, so a visit counts once.
+  // pwCountTab(tab, label): counts each workout tab once per visit as a GoatCounter event (path "page#tab"), skipped in frames the same way.
+  (function(){
+    var off = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var seen = {}, queue = [];
+    function send(e){ try { window.goatcounter.count(e); } catch (x) {} }
+    window.pwCountTab = function(tab, label){
+      if (off || !tab || seen[tab]) return;
+      seen[tab] = 1;
+      var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+      var e = { path: page + '#' + tab, title: (label || tab) + ' · ' + document.title, event: true };
+      if (window.goatcounter && window.goatcounter.count) send(e); else queue.push(e);
+    };
+    if (off) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://physics-workout.goatcounter.com/count');
+    s.onload = function(){ var q = queue; queue = []; q.forEach(send); };
+    document.head.appendChild(s);
+  })();
+</script>
+<!-- pw-review -->
+<script>
+  // Draft tags and Alex's reviewer button (tools/review/drafts.py writes this block; edit tools/review/snippet.html, then run drafts.py sync).
+  // A page is Draft while its row in tools/REVIEW.md is not ✅: <meta name="pw-draft"> on the page, data-draft on its list cards.
+  // ?reviewer (once, on any page) turns on reviewer mode in this browser; ?reviewer=off turns it off.
+  (function(){
+    var on = false, embed = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var m = /[?&]reviewer(?:=([^&]*))?/.exec(location.search);
+    on = !!m && m[1] !== 'off';
+    try {
+      if (m) { if (m[1] === 'off') localStorage.removeItem('pw-reviewer'); else localStorage.setItem('pw-reviewer', '1'); }
+      else on = localStorage.getItem('pw-reviewer') === '1';
+    } catch (e) {}
+    // Teacher-only cards (Alex, 6 Dec 2026): anything marked data-teacher-only on a list is hidden
+    // unless reviewer mode is on. Added here, in <head>, so the cards never flash up for students.
+    var hide = document.createElement('style');
+    hide.textContent = on ? '[data-teacher-only]{outline:2px dashed #b54708;outline-offset:3px;border-radius:12px}'
+      : '[data-teacher-only]{display:none!important}';
+    document.head.appendChild(hide);
+    var CSS = '.pw-draft{display:inline-block;vertical-align:middle;margin-left:10px;font:600 11.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--bad,#b42318);border:1px dashed currentColor;border-radius:5px;padding:1px 7px;white-space:nowrap}'
+      + '.act-top .pw-draft{margin-left:auto;flex:none}.act-top .pw-draft~.cp-tag,.act-top .pw-draft~.ta-tag{margin-left:0}'
+      + 'a[data-draft]{position:relative}.pw-draft.pw-corner{position:absolute;top:10px;right:10px;margin:0;background:var(--panel,#fff)}'
+      + '.pw-check{display:inline-block;vertical-align:middle;margin-left:8px;font:600 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#1a7f37;border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}'
+      + '.pw-check:hover{background:#116329}.pw-check:focus-visible{outline:2px solid #1a7f37;outline-offset:2px}'
+      + '.pw-reviewer{position:fixed;left:10px;bottom:10px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:#1d2433;color:#fff;border-radius:6px;padding:4px 9px;opacity:.85}'
+      + '.pw-reviewer a{color:#ffc83d}';
+    function tag(){ var t = document.createElement('span'); t.className = 'pw-draft'; t.title = 'Not yet checked'; t.textContent = 'Draft'; return t; }
+    function go(){
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var meta = document.querySelector('meta[name="pw-draft"]'), h1 = document.querySelector('h1');
+      if (meta && h1 && !embed) {
+        h1.appendChild(tag());
+        if (on) {
+          var page = meta.getAttribute('content'), b = document.createElement('a');
+          b.className = 'pw-check'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = '✓ Checked';
+          b.title = 'Opens a GitHub issue. Submit it and the Draft tag goes in a minute or two.';
+          b.href = 'https://github.com/Skati1401/Physics-Workout/issues/new?title=' + encodeURIComponent('Checked: ' + page)
+            + '&body=' + encodeURIComponent('Submit this issue to mark `' + page + '` as checked. The Draft tag goes in a minute or two, and the issue closes itself.');
+          h1.appendChild(b);
+        }
+      }
+      document.querySelectorAll('a[data-draft]').forEach(function(a){
+        if (a.querySelector('.pw-draft')) return;
+        var t = tag(), top = a.querySelector('.act-top');
+        if (top) top.insertBefore(t, top.querySelector('.cp-tag,.ta-tag'));
+        else { t.className += ' pw-corner'; a.appendChild(t); }
+      });
+      if (on) document.querySelectorAll('[data-teacher-only]').forEach(function(el){
+        var t = document.createElement('span'); t.className = 'pw-draft pw-teacher'; t.textContent = 'Hidden from students';
+        t.style.color = '#b54708';
+        var h = el.matches('section') ? el.querySelector('h2') : el.querySelector('h3');
+        if (h && !h.querySelector('.pw-teacher')) h.appendChild(t);
+      });
+      // No tag on a unit or theme heading (Alex, 12 Nov 2026): only the pages and their cards.
+      if (on && !embed) {
+        // Carry ?reviewer in every link to another page of the site, so reviewer mode survives
+        // browsers that clear site storage (school Chromebooks) and pages cached from before.
+        var carry = function(a){
+          try {
+            var u = new URL(a.href, location.href);
+            if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || u.searchParams.has('reviewer')) return;
+            u.searchParams.set('reviewer', ''); a.href = u.href.replace('reviewer=', 'reviewer');
+          } catch (e) {}
+        };
+        document.querySelectorAll('a[href]').forEach(carry);
+        ['click', 'auxclick', 'contextmenu'].forEach(function(ev){
+          document.addEventListener(ev, function(e){ var a = e.target.closest && e.target.closest('a[href]'); if (a) carry(a); }, true);
+        });
+        var r = document.createElement('div'); r.className = 'pw-reviewer';
+        r.innerHTML = 'Reviewer mode · <a href="' + location.pathname + '?reviewer=off">turn off</a>';
+        document.body.appendChild(r);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  })();
+</script>
+<!-- /pw-review -->
+<meta name="pw-draft" content="animations/heat-transfer.html">
+<!-- pw-display -->
+<meta name="pw-dark" content="ok">
+<style>
+/* Aa · Display panel (tools/display/snippet.html, put in every page by tools/display/sync.py; never edit a page's copy) */
+html[data-pw-size=large] .page,html[data-pw-size=large] body.pw-nopage{zoom:1.125}
+html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.25}
+/* Phones (TODO 3p, Alex 11 Dec 2026): Extra large acts as Large, as a 390 px phone at 1.25 is too narrow for some pictures */
+@media (max-width:640px){html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.125}}
+.pw-disp-btn{flex:none;order:99;margin-left:auto;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--panel-border,#d0d5dd);background:var(--panel,#fff);color:var(--ink,#1a1a1a);font:600 14px/1.2 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pw-disp-btn.pw-float{position:absolute;top:10px;right:12px;z-index:30}
+.pw-disp-btn:focus-visible,.pw-disp button:focus-visible{outline:3px solid var(--accent,#0b6bcb);outline-offset:2px}
+.pw-disp{position:fixed;z-index:1000;top:56px;right:max(12px,2vw);width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 72px);overflow:auto;box-sizing:border-box;background:var(--panel,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--panel-border,#d0d5dd);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 18px 16px;font:15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:left;zoom:1}
+.pw-disp[hidden]{display:none}
+.pw-disp h2{font:800 26px/1.1 'Big Shoulders',system-ui,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:center;color:var(--ink,#1a1a1a)}
+.pw-disp h3{font:600 14px/1.3 'IBM Plex Sans',system-ui,sans-serif;margin:12px 0 6px;color:var(--ink-soft,#444)}
+.pw-disp .pw-opts{display:flex;flex-wrap:wrap;gap:6px}
+.pw-disp .pw-opt{min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:var(--bg,#f6f7f9);color:var(--ink,#1a1a1a);font-size:15px;cursor:pointer}
+.pw-disp .pw-opt[aria-pressed=true]{border-color:var(--accent,#0b6bcb);box-shadow:inset 0 0 0 1px var(--accent,#0b6bcb);font-weight:700}
+.pw-disp .pw-x{border:0;background:none;color:var(--ink,#1a1a1a);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+.pw-disp .pw-note{margin:10px 0 0;font-size:13px;color:var(--ink-soft,#444)}
+.pw-disp .pw-reset{margin-top:12px;min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:none;color:var(--ink-soft,#444);cursor:pointer;font:500 14px 'IBM Plex Sans',system-ui,sans-serif}
+@media print{.pw-disp-btn,.pw-disp{display:none!important}}
+</style>
+<script>
+/* Display settings: Light | Dark | Match my device, font, text size, saved per device under pw-display-v1.
+   Dark mode only where <meta name="pw-dark" content="ok"> (tools/display/dark-pages.txt); every other page stays light.
+   In a frame (?embed or an iframe) there is no button: the page follows the saved choice (theme and font; the parent's zoom already scales it). */
+(function(){
+var KEY='pw-display-v1', P="'IBM Plex Sans',system-ui,sans-serif", r=document.documentElement;
+var FONTS={
+ standard:{name:'Standard'},
+ atkinson:{name:'Atkinson Hyperlegible',f:"'Atkinson Hyperlegible Next',"+P,url:'family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800',note:'letters like I, l and 1 are easy to tell apart'},
+ lexend:{name:'Lexend',f:"Lexend,"+P,url:'family=Lexend:wght@400;500;600;700;800',note:'wide letter spacing, often preferred by dyslexic readers'},
+ andika:{name:'Andika',f:"Andika,"+P,url:'family=Andika:wght@400;700',note:'made for early readers'}
+};
+var SIZES={standard:'Standard',large:'Large',xl:'Extra large'};
+var THEMES={light:'Light',dark:'Dark',system:'Match my device'};
+var BODY=['--font-body','--f-body','--fb'], HEAD=['--font-display','--f-head','--fh','--font-head'];
+var DEF={theme:'system',font:'standard',size:'standard'}, d;
+var framed=/[?&]embed\b/.test(location.search); try{framed=framed||window.self!==window.top;}catch(e){framed=true;}
+var darkOK=!!document.querySelector('meta[name="pw-dark"][content="ok"]');
+function load(){d=Object.assign({},DEF);try{Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+  if(!THEMES[d.theme])d.theme='system';if(!FONTS[d.font])d.font='standard';if(!SIZES[d.size])d.size='standard';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+var loaded={};
+function loadFont(f){if(!f.url||loaded[f.url])return;loaded[f.url]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+f.url+'&display=swap';document.head.appendChild(l);}
+function apply(){
+  if(!darkOK)r.setAttribute('data-theme','light');
+  else if(d.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',d.theme);
+  var f=FONTS[d.font];loadFont(f);
+  BODY.concat(HEAD).forEach(function(v){if(f.f)r.style.setProperty(v,f.f);else r.style.removeProperty(v);});
+  if(framed||d.size==='standard')r.removeAttribute('data-pw-size');else r.setAttribute('data-pw-size',d.size);
+}
+load();apply();
+var btn,panel;
+/* For checks and other scripts: pwDisplay.set({theme,font,size}) applies and saves like the panel. */
+window.pwDisplay={get:function(){return Object.assign({},d);},set:function(o){Object.assign(d,o||{});changed();}};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function grp(k,opts,label){var h='<h3>'+label+'</h3><div class="pw-opts" role="group" aria-label="'+label+'">';
+  for(var v in opts){var o=opts[v],name=typeof o==='string'?o:o.name,st=k==='font'?' style="font-family:'+(o.f||P).replace(/"/g,"'")+'"':'';
+    h+='<button type="button" class="pw-opt" data-pwk="'+k+'" data-pwv="'+v+'" aria-pressed="'+(d[k]===v)+'"'+st+'>'+esc(name)+'</button>';}
+  return h+'</div>';}
+function render(){var f=FONTS[d.font];
+  panel.innerHTML='<h2>Display <button type="button" class="pw-x" data-pwclose aria-label="Close">×</button></h2>'+grp('theme',THEMES,'Light or dark')+
+  (darkOK?'':'<p class="pw-note" style="margin-top:4px">This page has no dark mode yet, so it stays light.</p>')+
+  grp('font',FONTS,'Font')+grp('size',SIZES,'Text size')+
+  '<button type="button" class="pw-reset" data-pwreset>Reset display</button><p class="pw-note" aria-live="polite">'+(f.note?esc(f.name)+': '+esc(f.note)+'. ':'')+(d.size==='xl'&&innerWidth<=640?'On a phone, Extra large shows as Large. ':'')+'Saved on this device only.</p>';}
+function place(){var b=btn.getBoundingClientRect();panel.style.top=Math.max(8,Math.min(b.bottom+8,innerHeight-120))+'px';}
+function toggle(open){if(open===undefined)open=panel.hidden;
+  if(open){for(var k in FONTS)loadFont(FONTS[k]);render();place();}
+  panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+  if(open){var a=panel.querySelector('.pw-opt[aria-pressed=true]');if(a)a.focus();}}
+function changed(){save();apply();if(panel)render();try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+function build(){
+  if(!document.querySelector('.page'))document.body.classList.add('pw-nopage');
+  if(framed)return;
+  btn=document.createElement('button');btn.type='button';btn.className='pw-disp-btn';btn.id='pwDispBtn';btn.textContent='Aa · Display';
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','pwDisp');
+  panel=document.createElement('div');panel.className='pw-disp';panel.id='pwDisp';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Display settings');
+  var h1=document.querySelector('.page-head h1, header h1, h1'), row=h1&&h1.parentElement, cs=row&&getComputedStyle(row);
+  if(row&&/flex/.test(cs.display)&&cs.flexDirection.indexOf('column')<0)row.appendChild(btn);
+  else{var host=document.querySelector('.page')||document.body;if(getComputedStyle(host).position==='static')host.style.position='relative';btn.classList.add('pw-float');host.insertBefore(btn,host.firstChild);}
+  document.body.appendChild(panel);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(b===btn)return toggle();
+    if(!b||!panel.contains(b)){if(!panel.hidden&&!panel.contains(e.target))toggle(false);return;}
+    if(b.hasAttribute('data-pwclose')){toggle(false);btn.focus();return;}
+    if(b.hasAttribute('data-pwreset')){d=Object.assign({},DEF);changed();return;}
+    if(b.dataset.pwk){d[b.dataset.pwk]=b.dataset.pwv;changed();var n=panel.querySelector('[data-pwk="'+b.dataset.pwk+'"][data-pwv="'+b.dataset.pwv+'"]');if(n)n.focus();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){toggle(false);btn.focus();}});
+  window.addEventListener('resize',function(){if(!panel.hidden)place();});
+}
+window.addEventListener('storage',function(e){if(e.key===KEY){load();apply();if(panel&&!panel.hidden)render();try{window.dispatchEvent(new Event('resize'));}catch(x){}}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /pw-display -->
+</head>
+<body>
+<div class="page" id="page">
+  <a class="home-link" href="igcse.html">&larr; IGCSE animations</a>
+  <header class="page-head">
+    <div>
+      <div class="eyebrow">Animations &middot; energy &middot; core practical 4.9</div>
+      <h1>Thermal Energy Transfer</h1>
+    </div>
+    <div class="seg tabs" id="ht-mode" role="group" aria-label="Part"><button type="button" data-v="cond" aria-pressed="true">Conduction</button><button type="button" data-v="conv" aria-pressed="false">Convection</button><button type="button" data-v="rad" aria-pressed="false">Radiation</button></div>
+    <div class="seg tabs" id="ht-level" role="group" aria-label="Level"><button type="button" data-v="igcse" aria-pressed="true">IGCSE</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
+  </header>
+
+  <section class="card stage">
+    <div>
+      <svg class="view" id="ht-svg" viewBox="0 0 860 352" role="img" aria-label=""></svg>
+      <div class="under">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="ht-play" type="button">&#9654; Play</button>
+          <button class="btn" id="ht-act" type="button" hidden>Mark the front</button>
+          <button class="btn" id="ht-cmp" type="button" hidden>Compare</button>
+          <button class="btn" id="ht-keep" type="button" hidden>Keep this</button>
+          <button class="btn" id="ht-reset" type="button">&#8634; Reset</button>
+          <button class="btn" id="ht-slow" type="button" aria-pressed="false">Slow motion</button>
+          <button class="btn" id="ht-exp" type="button" aria-pressed="false" title="Take your own readings">Experiment</button>
+          <button class="btn" id="ht-clear" type="button" hidden>Clear readings</button>
+        </div>
+        <div class="sliders" id="ht-rsl" hidden>
+          <div><label class="lab" for="ht-a">Area A <output id="ht-ao"></output></label><input type="range" id="ht-a" min="0" max="16" step="1" value="15"></div>
+          <div><label class="lab" for="ht-x">Thickness &Delta;x <output id="ht-xo"></output></label><input type="range" id="ht-x" min="0" max="20" step="1" value="3"></div>
+          <div><label class="lab" for="ht-dt">Temperature difference &Delta;T <output id="ht-dto"></output></label><input type="range" id="ht-dt" min="1" max="80" step="1" value="15"></div>
+        </div>
+        <div class="sliders" id="ht-sliders" hidden>
+          <div><label class="lab" for="ht-d">Detector distance <output id="ht-do"></output></label><input type="range" id="ht-d" min="5" max="40" step="1" value="10"></div>
+          <div><label class="lab" for="ht-tw">Water temperature <output id="ht-two"></output></label><input type="range" id="ht-tw" min="40" max="90" step="10" value="80"></div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="cgrid" id="ht-cgrid">
+        <span class="rowlab" id="ht-mlab" hidden>Material</span>
+        <div class="seg" id="ht-mat" hidden><button type="button" data-v="0" aria-pressed="false">Copper</button><button type="button" data-v="1" aria-pressed="false">Aluminium</button><button type="button" data-v="2" aria-pressed="false">Steel</button><button type="button" data-v="3" aria-pressed="true">Glass</button><button type="button" data-v="4" aria-pressed="false">Brick</button><button type="button" data-v="5" aria-pressed="false">Wood</button><button type="button" data-v="6" aria-pressed="false">Polystyrene</button></div>
+        <span class="rowlab" id="ht-elab" hidden>Examples</span>
+        <div class="seg" id="ht-ex" hidden><button type="button" data-v="win" aria-pressed="false">Window</button><button type="button" data-v="pan" aria-pressed="false">Pan base</button><button type="button" data-v="box" aria-pressed="false">Cool box</button></div>
+        <span class="rowlab" id="ht-jlab">Jump to</span>
+        <div class="seg" id="ht-jump"><button type="button" data-v="0" aria-pressed="false">Start</button><button type="button" data-v="cu" aria-pressed="false">Copper pin</button><button type="button" data-v="fe" aria-pressed="false">Iron pin</button><button type="button" data-v="end" aria-pressed="false">10 min</button></div>
+        <span class="rowlab" id="ht-hlab">Heat</span>
+        <div class="seg" id="ht-heat"><button type="button" data-v="under" aria-pressed="true">Under the crystal</button><button type="button" data-v="mid" aria-pressed="false">In the middle</button><button type="button" data-v="top" aria-pressed="false">At the top</button></div>
+        <span class="rowlab" id="ht-slab">Setup</span>
+        <div class="seg" id="ht-setup"><button type="button" data-v="cube" aria-pressed="true">Leslie cube</button><button type="button" data-v="cans" aria-pressed="false">Two cans</button></div>
+        <span class="rowlab" id="ht-flab">Face</span>
+        <div class="seg" id="ht-face"><button type="button" data-v="0" aria-pressed="true">Matt black</button><button type="button" data-v="1" aria-pressed="false">Shiny black</button><button type="button" data-v="2" aria-pressed="false">Matt white</button><button type="button" data-v="3" aria-pressed="false">Shiny silver</button></div>
+        <span class="rowlab" id="ht-ilab">Interval</span>
+        <div class="seg" id="ht-int"><button type="button" data-v="1" aria-pressed="true">1 min</button><button type="button" data-v="2" aria-pressed="false">2 min</button></div>
+      </div>
+      <p class="note" id="ht-note" aria-live="polite"></p>
+      <div class="rtable-wrap" id="ht-tablewrap" hidden><div id="ht-table"></div></div>
+      <div class="stats" id="ht-stats"></div>
+      <details class="working">
+        <summary id="ht-sum">Show explanation</summary>
+        <div class="expl" id="ht-expl"></div>
+      </details>
+    </div>
+  </section>
+</div>
+<script>
+// Which list this page was opened from: ?level=igcse, ial or ib sets the back link (and, on two-level pages, the starting level).
+var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+(function(){
+  var hl=document.querySelector('.home-link'); if(!hl) return;
+  var lv=PW_LEVEL;
+  if(!lv && /ial\.html/.test(hl.getAttribute('href'))){ try{ if(localStorage.getItem('pw-symbols')==='ib') lv='ib'; }catch(e){} }
+  var L={igcse:['igcse.html','IGCSE animations'],ial:['ial.html','IAL animations'],ib:['ib.html','IB animations']}[lv];
+  if(L){ hl.href=L[0]; hl.innerHTML='&larr; '+L[1]; }
+})();
+(function(){
+  // This page is the one copy of this animation. With ?embed it drops its heading so a workout tab
+  // can show it in a frame, and it tells that page its height.
+  var EMBED = /[?&]embed\b/.test(location.search);
+  if(EMBED){
+    document.documentElement.classList.add('embed');
+    var page = document.getElementById('page');
+    var sendHeight = function(){ try{ parent.postMessage({animHeight: Math.ceil(page.getBoundingClientRect().height)}, '*'); }catch(e){} };
+    if(window.ResizeObserver) new ResizeObserver(sendHeight).observe(page);
+    window.addEventListener('load', sendHeight);
+  }
+  function $(sel){ return document.querySelector(sel); }
+  var SUP = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function sci(x, dp){   // 4.97 × 10⁻¹⁹
+    if(x===0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(x))), m = x/Math.pow(10,e);
+    if(+Math.abs(m).toFixed(dp)>=10){ m/=10; e++; }
+    return sn(m,dp)+' × 10'+String(e).replace(/./g,function(c){ return SUP[c]; });
+  }
+  function sn(x, dp){ var t = Math.abs(x).toFixed(dp); return (x<0 && +t!==0 ? '−' : '')+t; }   // real minus sign
+  function sig(x, n){   // n significant figures, as text, real minus sign
+    if(x===0) return '0';
+    var dp = Math.max(0, n-1-Math.floor(Math.log10(Math.abs(x))));
+    return sn(x, dp);
+  }
+  function grp(t){ return String(t).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }   // 12 345
+  function FR(t){
+    return String(t).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+  }
+  // Each line of a working readout becomes left | = | right, so the = signs sit under each other.
+  function alignEquals(el){
+    if(el.querySelector('.eqg')) return;
+    var rows = el.innerHTML.split(/<br\s*\/?>/i).map(function(line){
+      var i = line.indexOf(' = ');
+      if(i<0) return '<span class="eqg-full">'+line+'</span>';
+      return '<span class="eqg-l">'+line.slice(0,i)+'</span><span class="eqg-m">=</span><span class="eqg-r">'+line.slice(i+3)+'</span>';
+    });
+    el.innerHTML = '<div class="eqg">'+rows.join('')+'</div>';
+  }
+  function watchEquals(el){ alignEquals(el); new MutationObserver(function(){ alignEquals(el); }).observe(el, {childList:true}); }
+  // a row of choice buttons that behaves like a radio group
+  function segGroup(el, onPick){
+    el.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b||b.disabled) return; pick(b.dataset.v); onPick(b.dataset.v); });
+    function pick(v){ Array.prototype.forEach.call(el.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x.dataset.v===v)); }); }
+    function value(){ var b=el.querySelector('[aria-pressed="true"]'); return b?b.dataset.v:null; }
+    return {pick:pick, value:value};
+  }
+  function pressed(b){ return b.getAttribute('aria-pressed')==='true'; }
+  // ---- solid kit (master: tools/solid-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  function f1(n){ return (+n).toFixed(1); }
+  function pts(list){ return list.map(function(p){ return f1(p[0])+','+f1(p[1]); }).join(' '); }
+  function pl(list,col,w,extra){ return '<polyline points="'+pts(list)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'/>'; }
+  function pg(list,fill,extra){ return '<polygon points="'+pts(list)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  function ln(x1,y1,x2,y2,col,w,extra){ return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+col+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'; }
+  function rect(x,y,w,h,fill,extra){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // text in clear space: halo:1 gives it a panel-coloured edge so a line passing behind never cuts a letter
+  function txt(x,y,s,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||12)+'" fill="'+(o.c||'var(--ink-soft)')+'"'+(o.w?' font-weight="'+o.w+'"':'')+(o.halo?' paint-order="stroke" stroke="var(--panel)" stroke-width="4" stroke-linejoin="round"':'')+(o.x||'')+'>'+s+'</text>'; }
+  // a solid block: front face at (x, y), w wide and h tall, going back by (dx, dy). Lit top, plain front, darker side.
+  function box(x,y,w,h,dx,dy,col,o){ o=o||{};
+    return pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],o.top||col)+(o.top?'':pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],'#fff',' opacity=".38"'))+
+      pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],o.side||col)+(o.side?'':pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],'#000',' opacity=".28"'))+
+      rect(x,y,w,h,col); }
+  // a round bar or post: a dark core with a lighter streak along it
+  function tube(x1,y1,x2,y2,w,col,hi){ var L=Math.hypot(x2-x1,y2-y1)||1, nx=-(y2-y1)/L*w*0.22, ny=(x2-x1)/L*w*0.22; if(ny>0){ nx=-nx; ny=-ny; }
+    return ln(x1,y1,x2,y2,col,w,' stroke-linecap="round"')+ln(x1+nx,y1+ny,x2+nx,y2+ny,hi,Math.max(0.8,w*0.3),' stroke-linecap="round"'); }
+  function wrapLines(s,n){ var out=[], cur=''; String(s).split(' ').forEach(function(w){ if(cur && (cur+' '+w).length>n){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); return out; }
+  function onPick(svg, fn){
+    svg.addEventListener('click', function(e){ var t=e.target.closest('.pick'); if(t){ fn(t.getAttribute('data-pick')); } });
+    svg.addEventListener('keydown', function(e){ if(e.key!=='Enter' && e.key!==' ') return; var t=e.target.closest('.pick'); if(t){ e.preventDefault(); fn(t.getAttribute('data-pick')); } });
+  }
+  function setKeepFocus(el, html){ var f=document.activeElement, k=f && el.contains(f) ? f.getAttribute('data-pick') : null; el.innerHTML=html;
+    if(k!==null){ var n=el.querySelector('.pick[data-pick="'+k+'"]'); if(n && n.focus) n.focus(); } }
+  function ell(cx,cy,rx,ry,fill,extra){ return '<ellipse cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // a solid arrow from (x1, y1) to its tip at (x2, y2)
+  function arrow(x1,y1,x2,y2,col,w,extra){ var a=Math.atan2(y2-y1,x2-x1), s=w*2.2, bx=x2-Math.cos(a)*s*1.5, by=y2-Math.sin(a)*s*1.5;
+    return '<g'+(extra||'')+'>'+ln(x1,y1,bx,by,col,w)+'<path d="M'+f1(x2)+','+f1(y2)+' L'+f1(bx-Math.sin(a)*s)+','+f1(by+Math.cos(a)*s)+' L'+f1(bx+Math.sin(a)*s)+','+f1(by-Math.cos(a)*s)+' z" fill="'+col+'"/></g>'; }
+  // an upright cylinder (a can, a beaker of liquid): top ellipse at yt, bottom at yb. o.top fills the top; o.hi adds a streak of light.
+  function cyl(cx,yt,yb,rx,ry,fill,o){ o=o||{};
+    return '<path d="M'+f1(cx-rx)+','+f1(yt)+' L'+f1(cx-rx)+','+f1(yb)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="'+fill+'"'+(o.extra||'')+'/>'+
+      '<path d="M'+f1(cx+rx*0.45)+','+f1(yt)+' L'+f1(cx+rx*0.45)+','+f1(yb+ry*0.85)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="#000" opacity="'+(o.shade==null?0.16:o.shade)+'"/>'+
+      (o.hi?ln(cx-rx*0.62,yt+ry+4,cx-rx*0.62,yb-2,o.hi,Math.max(1.6,rx*0.11),' stroke-linecap="round" opacity="'+(o.hiop||0.7)+'"'):'')+
+      ell(cx,yt,rx,ry,o.top||fill,o.topx||'')+(o.top?'':ell(cx,yt,rx,ry,'#fff',' opacity=".3"')); }
+  // a glass thermometer standing upright: bulb at (x, yb); the scale runs from t0 at y0 up to t1 at y1, and the thread stands at T.
+  // o.step: a tick every so many degrees; o.num: a number every so many; o.side: numbers on the right (1) or the left (-1); o.from: first tick;
+  // o.nobulb: the bulb is out of sight, inside a can or a cube
+  function thermo(x,yb,y0,t0,y1,t1,T,o){ o=o||{};
+    var w=o.w||7, yT=y1-9, sc=(y1-y0)/(t1-t0), yy=function(t){ return y0+(t-t0)*sc; }, side=o.side||1, fs=o.fs||11, g='', t;
+    g+=rect(x-w/2,yT,w,yb-yT,'var(--thermo)',' rx="'+f1(w/2)+'" stroke="var(--ink-faint)" stroke-width="1"');
+    g+=ln(x,yb,x,yy(Math.max(t0-4,Math.min(t1+2,T))),'var(--thread)',w*0.36,' stroke-linecap="round"');
+    if(!o.nobulb) g+='<circle cx="'+f1(x)+'" cy="'+f1(yb)+'" r="'+f1(w*0.9)+'" fill="var(--thread)" stroke="var(--ink-faint)" stroke-width="0.8"/>'+ell(x-w*0.3,yb-w*0.3,w*0.22,w*0.22,'#fff',' opacity=".7"');
+    for(t=(o.from==null?t0:o.from); t<=t1+1e-9; t+=(o.step||10)){ var big=!(Math.round(t)%(o.num||20));
+      g+=ln(x+side*w/2,yy(t),x+side*(w/2+(big?7:4)),yy(t),'var(--ink-soft)',big?1.3:0.9);
+      if(big && !o.nonum) g+=txt(x+side*(w/2+10),yy(t)+fs*0.36,String(Math.round(t)),{a:side>0?'start':'end',fs:fs,c:'var(--ink)'}); }
+    return g; }
+  // a stopwatch showing s (for example 1:37)
+  function stopwatch(x,y,s,k){ k=k||1; var w=78*k, h=40*k;
+    return rect(x+w/2-7*k,y-7*k,14*k,9*k,'var(--steel-sh,#3f4a5e)',' rx="2"')+rect(x,y,w,h,'var(--case,#3f4a5e)',' rx="'+f1(9*k)+'"')+rect(x+2,y+2,w-4,h*0.4,'#fff',' rx="'+f1(8*k)+'" opacity=".12"')+
+      rect(x+7*k,y+8*k,w-14*k,h-16*k,'var(--panel)',' rx="3"')+txt(x+w/2,y+h/2+5.5*k,s,{a:'middle',fs:15*k,c:'var(--ink)',w:600}); }
+  // ---- end of solid kit ----
+  // A small seeded random number generator (mulberry32), so the same setup gives the same readings.
+  function rng(seed){ var a = seed>>>0; return function(){ a=(a+0x6D2B79F5)>>>0; var t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+  // A Poisson count with mean m (Knuth for small m, a normal approximation for large m)
+  function poisson(m, r){
+    if(m<=0) return 0;
+    if(m<60){ var L=Math.exp(-m), k=0, p=1; do{ k++; p*=r(); }while(p>L); return k-1; }
+    var u=Math.max(1e-12,r()), v=r(), z=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+    return Math.max(0, Math.round(m+Math.sqrt(m)*z));
+  }
+  // Least-squares straight line through points [[x,y],…]: {m, c}
+  function fitLine(p){
+    var n=p.length, sx=0, sy=0, sxx=0, sxy=0;
+    p.forEach(function(q){ sx+=q[0]; sy+=q[1]; sxx+=q[0]*q[0]; sxy+=q[0]*q[1]; });
+    var d=n*sxx-sx*sx; if(n<2 || d===0) return null;
+    var m=(n*sxy-sx*sy)/d; return {m:m, c:(sy-m*sx)/n};
+  }
+
+/* ================= Experiment kit (copy this block into an animation page's <script>) =================
+   The reusable parts of an animation's Experiment mode, taken from animations/hookes-law.html:
+   - expRun():     the run itself: step the independent variable up one interval at a time, then
+                   (optionally) back down again, measuring at every step
+   - expReading(): a reading with a small, fixed pattern of reading error, rounded to the instrument's
+                   resolution, that never goes the wrong way
+   - expTable():   the results table (sticky header, newest row highlighted, a column per run)
+   - expCross(), expRing(), expKey(): SVG marks for plotted readings (× first run, ○ return run)
+   The page keeps its own picture, physics, graph axes and notes. See tools/experiment-kit/README.md.
+   Plain ES5 so it can sit inside any animation page's IIFE. */
+
+// A fixed pattern of reading errors, in units of the instrument's resolution. Fixed (not random) so a
+// teacher sees the same results as the class, and a re-run gives the same table.
+var EXP_ERR = [0, 1, -1, 0, 2, -1, 1, -2, 0, 1, -1, 0, 1, -1, 2, 0, -1, 1, 0, -2, 1];
+function expErr(i){ return EXP_ERR[((i % EXP_ERR.length) + EXP_ERR.length) % EXP_ERR.length]; }
+
+// What the student reads off the instrument.
+//   trueVal  the value the physics gives at this step
+//   prevVal  the reading taken at the step before (or the start value)
+//   res      the instrument's resolution (0.1 cm ruler, 0.05 mm vernier, 0.01 A ammeter, 1° protractor)
+//   i        the step number (picks the error from the pattern)
+//   scale    how big the error is, in resolutions (default 1; 0.5 for a fine instrument)
+// The error is never more than a quarter of the change since the last reading, so a reading never
+// goes the wrong way (an extension never falls as the load rises, a current never drops as V rises).
+function expReading(trueVal, prevVal, res, i, scale){
+  var gap = Math.abs(trueVal - prevVal);
+  var err = i > 0 ? expErr(i) * Math.min(res * (scale == null ? 1 : scale), gap / 4) : 0;
+  var r = Math.round((trueVal + err) / res) * res;
+  var dp = Math.max(0, Math.ceil(-Math.log10(res) - 1e-9));
+  return +r.toFixed(dp);
+}
+
+// The run. cfg = {
+//   start: 0,                 value of the independent variable before the first step
+//   max: 10,                  last value of the first run (the run stops there)
+//   step: 1,                  the interval (the page can change it with setStep, which resets the run)
+//   reverse: true,            allow a return run (unloading, turning the voltage back down)
+//   measure: function(v, phase, prevReading){ return reading },   phase is 'up' or 'down'
+//   onChange: function(run, what){}  what is 'up', 'down' or 'reset'
+// }
+// run.up and run.down are arrays of {v, r}. run.phase is 'up' until the first step back, then 'down'.
+function expRun(cfg){
+  var run = { up: [], down: [], phase: 'up', value: cfg.start || 0, peak: cfg.start || 0, step: cfg.step || 1 };
+  var r6 = function(x){ return Math.round(x * 1e6) / 1e6; };
+  run.upDone = function(){ return run.phase === 'down' || run.peak >= cfg.max - 1e-9; };
+  run.downDone = function(){ return run.phase === 'down' && run.value <= (cfg.start || 0) + 1e-9; };
+  run.last = function(){ var a = run.phase === 'down' && run.down.length ? run.down : run.up; return a[a.length - 1] || null; };
+  run.stepUp = function(){
+    if(run.phase !== 'up' || run.upDone()) return false;
+    var prev = run.up.length ? run.up[run.up.length - 1].r : null;
+    var v = r6(Math.min(cfg.max, run.value + run.step));
+    run.value = run.peak = v;
+    run.up.push({ v: v, r: cfg.measure(v, 'up', prev) });
+    if(cfg.onChange) cfg.onChange(run, 'up');
+    return true;
+  };
+  run.stepDown = function(){
+    if(!cfg.reverse || run.value <= (cfg.start || 0) + 1e-9 || !run.up.length) return false;
+    run.phase = 'down';
+    var prev = run.down.length ? run.down[run.down.length - 1].r : run.up[run.up.length - 1].r;
+    var v = r6(Math.max(cfg.start || 0, run.value - run.step));
+    run.value = v;
+    run.down.push({ v: v, r: cfg.measure(v, 'down', prev) });
+    if(cfg.onChange) cfg.onChange(run, 'down');
+    return true;
+  };
+  run.reset = function(){ run.up = []; run.down = []; run.phase = 'up'; run.value = run.peak = cfg.start || 0; if(cfg.onChange) cfg.onChange(run, 'reset'); };
+  run.setStep = function(s){ run.step = s; run.reset(); };
+  return run;
+}
+
+// The results table. cols = [{label:'Load (N)', key:'v', dp:0}, {label:'Extension loading (cm)', key:'up', dp:1}, ...]
+// rows = [{v:1, up:1.6, down:''}, ...]. newKey/newV highlight the reading just taken (fades in).
+// Wrap it in .rtable-wrap so a long table scrolls under its sticky header.
+function expTable(el, cols, rows, newV){
+  var fmt = function(x, dp){ return (x === '' || x == null) ? '' : (+x).toFixed(dp || 0); };
+  var h = '<table class="rtable"><thead><tr>' + cols.map(function(c){ return '<th>' + c.label + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function(row){
+    h += '<tr' + (newV != null && row.v === newV ? ' class="new"' : '') + '>' + cols.map(function(c){ return '<td>' + fmt(row[c.key], c.dp) + '</td>'; }).join('') + '</tr>';
+  });
+  el.innerHTML = h + '</tbody></table>';
+}
+
+// Plotted readings, as SVG strings. Size 5 suits a 300px-wide graph.
+function expCross(cx, cy, s){ s = s || 5; return '<path d="M' + (cx - s) + ',' + (cy - s) + ' L' + (cx + s) + ',' + (cy + s) + ' M' + (cx + s) + ',' + (cy - s) + ' L' + (cx - s) + ',' + (cy + s) + '" stroke="var(--ink)" stroke-width="2"/>'; }
+function expRing(cx, cy, r){ return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r || 4.5) + '" fill="none" stroke="var(--accent)" stroke-width="2"/>'; }
+// A two-line key in the bottom-right corner of a graph: expKey(rightX, bottomY, 'loading', 'unloading')
+function expKey(x, y, upLabel, downLabel){
+  return '<text x="' + x + '" y="' + (y - 14) + '" text-anchor="end" font-size="10.5" fill="var(--ink)">× ' + upLabel + '</text>' +
+         '<text x="' + x + '" y="' + y + '" text-anchor="end" font-size="10.5" fill="var(--accent)">○ ' + downLabel + '</text>';
+}
+/* ================= end of Experiment kit ================= */
+
+  /* ================= Thermal energy transfer (IGCSE 4.6–4.10, core practical 4.9) ================= */
+  var svg=$('#ht-svg'), playBtn=$('#ht-play'), actBtn=$('#ht-act'), cmpBtn=$('#ht-cmp'), slowBtn=$('#ht-slow'), expBtn=$('#ht-exp');
+  var noteEl=$('#ht-note'), statsEl=$('#ht-stats'), tableEl=$('#ht-table'), explEl=$('#ht-expl');
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function exp(){ return pressed(expBtn); }
+  function slowOn(){ return pressed(slowBtn); }
+  function mmss(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
+  function stat(lab, val, hi){ return '<div class="stat'+(hi?' hi':'')+'"><small>'+lab+'</small><strong>'+val+'</strong></div>'; }
+
+  var modeSeg=segGroup($('#ht-mode'), function(){ setMode(); });
+  var heatSeg=segGroup($('#ht-heat'), function(){ resetPart(); });
+  var setupSeg=segGroup($('#ht-setup'), function(){ resetPart(); });
+  var faceSeg=segGroup($('#ht-face'), function(v){ turnTo(+v); });
+  var intSeg=segGroup($('#ht-int'), function(){ resetPart(); });
+  var jumpSeg=segGroup($('#ht-jump'), function(v){ jumpTo(v); });
+  // Level (TODO 9d, 22 Nov 2026): IGCSE | IB. IB changes only the Conduction part, to the rate of conduction (part 'rate').
+  // The switch is for the teacher: hidden in a frame and in measure mode, which stay IGCSE.
+  var levelSeg=segGroup($('#ht-level'), function(){ expBtn.setAttribute('aria-pressed','false'); resetPart(); });
+  if(PW_LEVEL==='ib' && !/[?&]show=measure\b/.test(location.search)) levelSeg.pick('ib');
+  function ib(){ return levelSeg.value()==='ib'; }
+  // Measure mode (?show=measure, 13 Nov 2026): the 4.9 practical page's Do Experiment tab (TODO 8f). The student reads the
+  // instruments and writes the readings in a table on the practical page; nothing is read, recorded or explained for them
+  // (no results table, reading boxes, graph, Compare or explanation).
+  //   Conduction: the run goes in whole seconds and stops each time a pin drops, so the large stopwatch can be read.
+  //   Convection: no numbers. The student marks the front of the dye and draws its path; the exam diagram stays "?".
+  //   Leslie cube: the detector stays 10 cm from the cube with the water at 80 °C; the student turns the cube and reads the millivoltmeter.
+  //   Two cans: the heater runs 2 minutes at a time; a close-up of each thermometer (1 °C marks, read to 0.5 °C) replaces the graph.
+  // The readings are fixed, and the practical page checks against the same numbers (tools/CORE-PRACTICALS.md, "Measure modes").
+  // ?show=measure&part=cond|conv|rad shows one part (and hides the Part switch); &setup=cube|cans and &heat=under|mid|top fix those choices.
+  var MEAS=/[?&]show=measure\b/.test(location.search);
+  var showQ=location.search.match(/[?&]show=(cond|conv|rad)\b/);
+  if(MEAS){
+    var qp=function(k, re){ var m=location.search.match(new RegExp('[?&]'+k+'=('+re+')\\b')); return m?m[1]:null; };
+    var mp=qp('part','cond|conv|rad'), ms=qp('setup','cube|cans'), mh=qp('heat','under|mid|top');
+    if(mp){ modeSeg.pick(mp); $('#ht-mode').hidden=true; }
+    else if(EMBED){ svg.parentNode.insertBefore($('#ht-mode'), svg); $('#ht-mode').style.marginBottom='10px'; }
+    if(ms){ setupSeg.pick(ms); $('#ht-slab').classList.add('meas-off'); $('#ht-setup').classList.add('meas-off'); }
+    if(mh){ heatSeg.pick(mh); $('#ht-hlab').classList.add('meas-off'); $('#ht-heat').classList.add('meas-off'); }
+    intSeg.pick('2'); expBtn.setAttribute('aria-pressed','true');
+    ['#ht-exp','#ht-clear','#ht-cmp','#ht-slow','#ht-tablewrap','#ht-stats','details.working','#ht-jlab','#ht-jump','#ht-ilab','#ht-int','#ht-sliders'].forEach(function(q){ var e=$(q); if(e) e.classList.add('meas-off'); });
+    document.documentElement.classList.add('measure');
+  }
+  else if(showQ){ modeSeg.pick(showQ[1]); $('#ht-mode').hidden=true; }
+  else if(EMBED){ $('.side').insertBefore($('#ht-mode'), $('.side').firstChild); }
+  function part(){ var p=modeSeg.value(); return p==='cond' && ib() ? 'rate' : p; }
+
+  var raf=0, last=0, running=false;
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+  function loop(){ cancelAnimationFrame(raf); last=performance.now(); raf=requestAnimationFrame(frame); }
+  function frame(now){
+    // keep to clock time on a slow laptop: a long frame is worked through in steps of 0.05 s (up to 0.5 s)
+    var real=Math.min(0.5,(now-last)/1000); last=now;
+    var more=false, p=part();
+    do{
+      var chunk=Math.min(0.05,real), dt=chunk*(slowOn()?0.3:1); real-=chunk;
+      if(p==='cond') more=condTick(dt);
+      else if(p==='conv') more=convTick(dt);
+      else if(p==='rate') more=rateTick(dt);
+      else more=radTick(dt);
+    }while(more && real>1e-6);
+    draw();
+    if(more) raf=requestAnimationFrame(frame); else { running=false; draw(); }
+  }
+
+  /* ---------------- CONDUCTION ----------------
+     Four rods, 14 cm long, pushed through the side of a tank of hot water kept at 90 °C. A drawing pin is
+     stuck with wax 11 cm from the water on each. Each rod: dT/dt = D d²T/dx² − h(T − 20), with the
+     far end losing energy only to the air. Real diffusivities; h and the wax (melts at 50 °C) tuned so
+     the copper pin drops at about 0:55, aluminium 1:03, iron about 4:54, glass never in 10 min.
+     A run is 10 minutes at 30× speed: 20 s on the clock. */
+  var RODS=[
+    {k:'cu', name:'Copper',    D:1.11e-4, h:0.0008, col:'#c47a45'},
+    {k:'al', name:'Aluminium', D:9.7e-5,  h:0.0008, col:'#b9bec6'},
+    {k:'fe', name:'Iron',      D:2.3e-5,  h:0.0008, col:'#77777e'},
+    {k:'gl', name:'Glass',     D:3.4e-7,  h:0.0015, col:'#cfe6ee'}
+  ];
+  var RL=0.14, RN=28, RDX=RL/RN, PIN=0.11, PI_=Math.round(PIN/RDX), MELT=50, TW=90, TR=20, CEND=600, CSPEED=30;
+  var C={t:0, T:null, drop:[], rec:[]};
+  function condInit(){ C.t=0; C.T=RODS.map(function(){ var a=[]; for(var i=0;i<=RN;i++) a.push(TR); a[0]=TW; return a; }); C.drop=RODS.map(function(){ return null; }); C.rec=RODS.map(function(){ return null; }); C.acc=0; C.just=null; }
+  function condStep(ts){   // advance the physics by ts seconds
+    RODS.forEach(function(r,k){
+      var T=C.T[k], left=ts, sub=Math.min(0.4*RDX*RDX/r.D, 1);
+      while(left>1e-9){
+        var dt=Math.min(sub,left), n=T.slice();
+        for(var i=1;i<RN;i++) n[i]=T[i]+dt*(r.D*(T[i+1]-2*T[i]+T[i-1])/(RDX*RDX)-r.h*(T[i]-TR));
+        n[RN]=T[RN]+dt*(r.D*2*(T[RN-1]-T[RN])/(RDX*RDX)-r.h*(T[RN]-TR));
+        T=n; left-=dt;
+      }
+      C.T[k]=T;
+    });
+    C.t+=ts;
+    RODS.forEach(function(r,k){ if(C.drop[k]==null && C.T[k][PI_]>=MELT) C.drop[k]=C.t; });
+  }
+  function condTo(t){ condInit(); while(C.t<t-1e-9) condStep(Math.min(5,t-C.t)); }
+  // the standard run's drop times, for Jump to
+  condTo(CEND); var DROP=C.drop.slice(); condInit();
+  var nRec=0;
+  function condTick(dt){
+    if(!running) return false;
+    if(MEAS){   // whole seconds, so every run gives the same times; stop the stopwatch as each pin drops
+      C.acc+=dt*CSPEED;
+      while(C.acc>=1 && C.t<CEND-1e-9){
+        var was=C.drop.slice(); condStep(1); C.acc-=1; C.t=Math.round(C.t);
+        for(var q=0;q<RODS.length;q++) if(was[q]==null && C.drop[q]!=null){ C.drop[q]=C.t; C.just=q; C.acc=0; running=false; return false; }
+      }
+      if(C.t>=CEND-1e-9){ C.just=null; running=false; return false; }
+      return true;
+    }
+    var target=Math.min(CEND, C.t+dt*CSPEED);
+    while(C.t<target-1e-9) condStep(Math.min(1,target-C.t));
+    if(exp()) RODS.forEach(function(r,k){
+      if(C.drop[k]!=null && C.rec[k]==null){ C.rec[k]=Math.max(1,Math.round(C.drop[k]+expErr(nRec+2)*1.2)); nRec++; C.justAdded=k; }
+    });
+    if(C.t>=CEND-1e-9){ running=false; return false; }
+    return true;
+  }
+  function heatCol(T){
+    var st=[[20,[107,127,153]],[40,[214,170,74]],[60,[240,128,40]],[90,[214,38,30]]];
+    T=Math.max(20,Math.min(90,T));
+    for(var i=1;i<st.length;i++) if(T<=st[i][0]){
+      var a=st[i-1], b=st[i], f=(T-a[0])/(b[0]-a[0]);
+      return 'rgb('+[0,1,2].map(function(j){ return Math.round(a[1][j]+f*(b[1][j]-a[1][j])); }).join(',')+')';
+    }
+    return 'rgb(214,38,30)';
+  }
+  /* ================= the pictures =================
+     Each part is one wide picture of the apparatus as solid objects (viewBox about 860 wide); under 560px the
+     same function lays it out tall. The physics above works in its own units; these functions only draw it. */
+  function condLay(){ return narrow()
+    ? {W:430,H:384, tx:10,tw:76,ty:66,by:326, dx:24,dy:-13, X0:98, PX:17, RY:[112,172,232,292], sw:[346,8], key:[150,352], fs:12.5, tall:1}
+    : {W:860,H:352, tx:30,tw:118,ty:46,by:308, dx:36,dy:-20, X0:166, PX:36, RY:[98,154,210,266], sw:[772,8], key:[330,330], fs:13, tall:0}; }
+  function drawCond(){
+    var L=condLay(), ex=exp(), s='', x0=L.X0, cm=L.PX, xe=x0+RL*100*cm, pxn=x0+PIN*100*cm, by=L.by, r=5;
+    var tl=L.tx, tr=L.tx+L.tw, tt=L.ty, th=by-tt, wy=tt+16, dx_=L.dx, dy_=L.dy, hot='rgba(214,38,30,';
+    // the bench
+    s+=box(4,by,L.W-10-dx_,9,dx_,dy_,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+    // the glass tank: its back wall, then what is inside it, then the faces nearest to us
+    s+=rect(tl+dx_,tt+dy_,L.tw,th,'var(--glass-in)',' stroke="var(--glass)" stroke-width="1.5"');
+    RODS.forEach(function(rd,k){ var y=L.RY[k], xi=tl+L.tw*0.4+dx_/2; s+=rect(xi,y-r,x0-xi,2*r,ex?rd.col:heatCol(TW))+rect(xi,y-r,x0-xi,2*r*0.35,'#fff',' opacity=".28"'); });
+    s+=thermo(tl+22+dx_/2,by-12+dy_/2,by-40,0,tt-2,100,TW,{nonum:1,step:10,num:50});
+    s+=pg([[tl,wy],[tr,wy],[tr+dx_,wy+dy_],[tl+dx_,wy+dy_]],hot+'0.14)')+pg([[tr,wy],[tr+dx_,wy+dy_],[tr+dx_,by+dy_],[tr,by]],hot+'0.26)')+rect(tl,wy,L.tw,by-wy,hot+'0.17)');
+    s+=pg([[tl,tt],[tr,tt],[tr+dx_,tt+dy_],[tl+dx_,tt+dy_]],'none',' stroke="var(--glass)" stroke-width="2" stroke-linejoin="round"')+
+       pg([[tr,tt],[tr+dx_,tt+dy_],[tr+dx_,by+dy_],[tr,by]],'none',' stroke="var(--glass)" stroke-width="2" stroke-linejoin="round"')+
+       rect(tl,tt,L.tw,th,'none',' stroke="var(--glass)" stroke-width="2.4"')+ln(tl+9,tt+26,tl+9,by-16,'#fff',3,' stroke-linecap="round" opacity=".6"');
+    s+=txt(tl,tt-(L.tall?34:28),'hot water, '+TW+' °C',{fs:L.fs,c:'var(--ink)'});
+    // 11 cm from the water to each pin
+    var ya=L.RY[0]-30;
+    s+=ln(x0,ya,pxn,ya,'var(--ink-soft)',1.2)+'<path d="M'+f1(x0)+','+ya+' l7,-3.4 v6.8 z M'+f1(pxn)+','+ya+' l-7,-3.4 v6.8 z" fill="var(--ink-soft)"/>'+
+       ln(x0,ya-6,x0,ya+6,'var(--ink-soft)',1.2)+ln(pxn,ya-6,pxn,L.RY[3]+r,'var(--ink-faint)',1,' stroke-dasharray="3 4"')+txt((x0+pxn)/2,ya-7,'11 cm',{a:'middle',fs:L.fs-0.5});
+    // the rods: round bars pushed through bungs in the side of the tank
+    RODS.forEach(function(rd,k){
+      var y=L.RY[k], T=C.T[k], i, lastCol=rd.col;
+      for(i=0;i<RN;i++){ lastCol=ex?rd.col:heatCol((T[i]+T[i+1])/2); s+=rect(x0+i*RDX*100*cm,y-r,RDX*100*cm+0.6,2*r,lastCol); }
+      s+=rect(x0,y-r,xe-x0,2*r*0.36,'#fff',' opacity="'+(rd.k==='gl'?0.55:0.3)+'"')+rect(x0,y+r*0.35,xe-x0,r*0.65,'#000',' opacity=".16"');
+      if(rd.k==='gl') s+=rect(x0,y-r,xe-x0,2*r,'none',' stroke="var(--glass)" stroke-width="1"');
+      s+=ell(xe,y,2.6,r,lastCol)+ell(xe,y,2.6,r,'#fff',' opacity=".28"')+ell(x0,y,4.5,r+3.5,'#34343a')+ell(x0-0.8,y-1,2.2,r,'#fff',' opacity=".12"');
+      s+=txt(xe+10,y+4.5,rd.name,{fs:L.fs,c:'var(--ink)'});
+      // the wax and its drawing pin
+      var d=C.drop[k], fall=0;
+      if(d!=null) fall=RM?40:Math.min(40,(C.t-d)*6);
+      if(fall<40){
+        s+='<g opacity="'+(1-fall/40).toFixed(2)+'" transform="translate(0,'+fall.toFixed(1)+')">';
+        if(d==null) s+=ell(pxn,y+r+2,8,4.6,'#f3e3a6',' stroke="#b49a3c"')+ell(pxn-2.5,y+r+0.6,2.6,1.2,'#fff',' opacity=".6"');
+        s+=ln(pxn,y+r+8,pxn,y+r+25,'var(--steel)',1.8,' stroke-linecap="round"')+ell(pxn,y+r+8,6.5,2.5,'var(--steel)')+ell(pxn-1.5,y+r+7.4,3,1,'var(--steel-hi)')+'</g>';
+      }
+      if(d!=null) s+=txt(pxn+14,y+r+22,(ex?'pin dropped':'dropped at '+mmss(d)),{fs:L.fs-1,c:'var(--topic)'});
+    });
+    if(MEAS) s+=stopwatch(L.sw[0]-(L.tall?26:58),L.sw[1]+4,mmss(C.t),L.tall?1.3:1.7);
+    else s+=stopwatch(L.sw[0],L.sw[1],mmss(C.t));
+    if(!ex){
+      var gx_=L.key[0], gy_=L.key[1]; for(var j=0;j<=20;j++) s+=rect(gx_+j*7,gy_,7.5,9,heatCol(20+j*3.5));
+      s+=txt(gx_-7,gy_+9,'20 °C',{a:'end',fs:12})+txt(gx_+155,gy_+9,'90 °C',{fs:12});
+    }
+    return {s:s, W:L.W, H:L.H, tall:L.tall};
+  }
+  function condNote(){
+    var ex=exp(), done=C.t>=CEND-1e-9, order=RODS.map(function(r,k){ return [k,ex?C.rec[k]:C.drop[k]]; }).filter(function(a){ return a[1]!=null; }).sort(function(a,b){ return a[1]-b[1]; });
+    if(MEAS){
+      if(C.t===0) return 'Each rod has a pin stuck on with wax, 11 cm from the hot water. Press <b>Start</b> and watch the pins. The stopwatch stops each time a pin drops, so that you can read it.';
+      if(done) return 'The stopwatch has reached 10 minutes, and the run stops here. In your table, write “did not drop” for any pin that is still on.';
+      if(running) return 'Timing… watch the pins.';
+      if(C.just!=null) return 'A pin has dropped. Write the <b>time on the stopwatch</b> in your table, in the row for that rod. Then press <b>Carry on</b>.';
+      return 'Paused. Press <b>Carry on</b>.';
+    }
+    if(ex){
+      if(C.t===0) return 'Press <b>Start</b>. Each rod has a pin stuck on with wax, 11 cm from the hot water. Watch the pins and record the stopwatch time when each one drops.';
+      if(!done) return 'Timing… '+(order.length?order.length+' of 4 pins have dropped.':'no pins have dropped yet.')+' The run stops at 10 minutes.';
+      var best=RODS[order[0][0]].name.toLowerCase();
+      return 'Done. The '+best+' pin dropped first, so '+best+' is the <b>best conductor</b> here. The glass pin was still on after 10 minutes: glass is a poor conductor (an insulator).';
+    }
+    if(C.t===0) return 'Energy from the hot water is conducted along each rod. The colours show the temperature. Press <b>Play</b>.';
+    if(!order.length) return 'The ends in the water are hot. Energy is conducted along each rod, fastest along the metals.';
+    if(done) return 'After 10 minutes the copper and aluminium are hot all along. Iron is slower, and the glass is still cold just outside the water: glass is a poor conductor.';
+    var k=order[order.length-1][0];
+    return 'The '+RODS[k].name.toLowerCase()+' pin dropped at '+mmss(order[order.length-1][1])+': the wax there reached '+MELT+' °C and melted.';
+  }
+  function condStats(){
+    return RODS.map(function(r,k){ return stat(r.name+' at pin', Math.round(C.T[k][PI_])+' °C', C.drop[k]!=null); }).join('');
+  }
+  function condTable(){
+    var rows=RODS.map(function(r,k){ return '<tr'+(C.justAdded===k?' class="new"':'')+'><td style="text-align:left">'+r.name+'</td><td>'+(C.rec[k]!=null?mmss(C.rec[k]):(C.t>=CEND-1e-9?'still on':''))+'</td><td>'+(C.rec[k]!=null?C.rec[k]:'')+'</td></tr>'; }).join('');
+    tableEl.innerHTML='<table class="rtable"><thead><tr><th style="text-align:left">Rod</th><th>Pin dropped (min:s)</th><th>Time (s)</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  function jumpTo(v){
+    stop();
+    var t = v==='0' ? 0 : v==='end' ? CEND : v==='cu' ? DROP[0]+1 : DROP[2]+1;
+    condTo(t); draw();
+  }
+
+  /* ---------------- CONVECTION ----------------
+     Water in a beaker (inside 340 × 220 px). Heating the bottom at xh sets up one convection cell on each
+     side of xh, from the stream function ψ = s·A·sin(π(x − x0)/w)·sin(πy/H): water rises above the heat,
+     spreads across the top, sinks at the side and comes back along the bottom. Heating at the top gives no
+     current: the warm water is less dense and stays at the top. */
+  var BX=130, BY=40, BW=340, BH=220, VMAX=9, CVEND=240, CVSPEED=6, XC=75;
+  var V={t:0, dye:[], front:null, marks:[], cmp:false, emit:0};
+  function heatX(){ var h=heatSeg.value(); return h==='under' ? XC-6 : h==='mid' ? BW/2 : null; }
+  function vel(x,y,t){   // x across from the left wall, y up from the bottom (px); px per sim second
+    var xh=heatX(); if(xh==null) return [0,0];
+    var g=1-Math.exp(-t/15), x0, w, sg;
+    if(x<xh){ x0=0; w=xh; sg=1; } else { x0=xh; w=BW-xh; sg=-1; }
+    var A=VMAX*w/Math.PI*g;
+    var a=Math.PI*(x-x0)/w, b=Math.PI*y/BH;
+    return [sg*A*(Math.PI/BH)*Math.sin(a)*Math.cos(b), -sg*A*(Math.PI/w)*Math.cos(a)*Math.sin(b)];
+  }
+  function adv(p,dt,t){
+    var k1=vel(p.x,p.y,t), k2=vel(p.x+k1[0]*dt/2,p.y+k1[1]*dt/2,t);
+    p.x+=k2[0]*dt; p.y+=k2[1]*dt;
+  }
+  var seed=rng(7);
+  function convInit(){ V.t=0; V.dye=[]; V.front={x:XC,y:6}; V.marks=[]; V.cmp=false; V.emit=0; seed=rng(7); }
+  function convStep(ts){
+    var n=Math.max(1,Math.ceil(ts/0.5)), dt=ts/n;
+    for(var j=0;j<n;j++){
+      var t=V.t;
+      if(t<150){ V.emit+=dt*2.2; while(V.emit>=1 && V.dye.length<420){ V.emit--; V.dye.push({x:XC+(seed()-0.5)*8, y:3+seed()*5}); } }
+      var sd=Math.sqrt(2*1.6*dt);
+      V.dye.forEach(function(p){
+        adv(p,dt,t);
+        p.x+=(seed()-0.5)*2*sd; p.y+=(seed()-0.5)*2*sd;
+        p.x=Math.max(2,Math.min(BW-2,p.x)); p.y=Math.max(1,Math.min(BH-2,p.y));
+      });
+      adv(V.front,dt,t); V.front.x=Math.max(3,Math.min(BW-3,V.front.x)); V.front.y=Math.max(3,Math.min(BH-3,V.front.y));
+      V.t+=dt;
+    }
+  }
+  function convTick(dt){
+    if(!running) return false;
+    convStep(Math.min(CVEND-V.t, dt*CVSPEED));
+    if(V.t>=CVEND-1e-9){ running=false; return false; }
+    return true;
+  }
+  function where(p){
+    var v=vel(p.x,p.y,V.t), sp=Math.hypot(v[0],v[1]);
+    if(heatX()==null || sp<0.6) return 'at the bottom, by the crystal';
+    if(v[1]>Math.abs(v[0])) return 'rising above the heat';
+    if(-v[1]>Math.abs(v[0])) return 'sinking down the side';
+    return p.y>BH/2 ? 'moving across the top' : 'moving along the bottom';
+  }
+  function markFront(){
+    if(V.marks.length>=12) return;
+    V.marks.push({x:V.front.x, y:V.front.y, t:Math.round(V.t), w:where(V.front)});
+    draw();
+  }
+  // ---- convection: the beaker's water is BW × BH with its top left corner at (BX, BY)
+  var VL=null;
+  function convLay(){ var n=narrow(); BX=n?45:124; BY=n?84:58;
+    VL = n ? {W:430,H:642, dg:{x:115,y:452,w:200,h:110}, sw:[346,4], tall:1} : {W:860,H:380, dg:{x:616,y:96,w:204,h:130}, sw:[502,72], tall:0}; }
+  function cvx(x){ return BX+x; } function cvy(y){ return BY+BH-y; }
+  // a rounded loop inside one cell, with arrows showing the flow. M maps the water's own coordinates to the picture.
+  function loopPath(x0,w,dir,M){
+    M=M||{X:cvx,Y:cvy,r:30,w:2.5};
+    var ix=x0+w*0.22, iw=w*0.56, iy=BH*0.2, ih=BH*0.6;
+    var Lx=M.X(ix), Rx=M.X(ix+iw), T=M.Y(iy+ih), B=M.Y(iy), r=Math.min(M.r,(Rx-Lx)/2,(B-T)/2);
+    // dir 1: up on the right side (heat to the right); -1: up on the left side
+    var d = dir>0
+      ? 'M'+Rx+','+(B-r)+' L'+Rx+','+(T+r)+' Q'+Rx+','+T+' '+(Rx-r)+','+T+' L'+(Lx+r)+','+T+' Q'+Lx+','+T+' '+Lx+','+(T+r)+' L'+Lx+','+(B-r)+' Q'+Lx+','+B+' '+(Lx+r)+','+B+' L'+(Rx-r)+','+B+' Q'+Rx+','+B+' '+Rx+','+(B-r)
+      : 'M'+Lx+','+(B-r)+' L'+Lx+','+(T+r)+' Q'+Lx+','+T+' '+(Lx+r)+','+T+' L'+(Rx-r)+','+T+' Q'+Rx+','+T+' '+Rx+','+(T+r)+' L'+Rx+','+(B-r)+' Q'+Rx+','+B+' '+(Rx-r)+','+B+' L'+(Lx+r)+','+B+' Q'+Lx+','+B+' '+Lx+','+(B-r);
+    var s='<path d="'+d+'" fill="none" stroke="var(--topic)" stroke-width="'+M.w+'" stroke-dasharray="10 6"/>';
+    var mids = dir>0 ? [[Rx,(T+B)/2,0,-1],[(Lx+Rx)/2,T,-1,0],[Lx,(T+B)/2,0,1],[(Lx+Rx)/2,B,1,0]] : [[Lx,(T+B)/2,0,-1],[(Lx+Rx)/2,T,1,0],[Rx,(T+B)/2,0,1],[(Lx+Rx)/2,B,-1,0]];
+    mids.forEach(function(m){ s+=arrow(m[0]-m[2]*8,m[1]-m[3]*8,m[0]+m[2]*8,m[1]+m[3]*8,'var(--topic)',M.w+0.6); });
+    return s;
+  }
+  function bunsen(fx,bench,gz,on){
+    var ty=bench-52, g='';
+    g+='<path d="M'+f1(fx+20)+','+(bench-4)+' C'+f1(fx+70)+','+(bench-4)+' '+f1(fx+80)+','+(bench+3)+' '+f1(fx+128)+','+(bench+1)+'" fill="none" stroke="var(--hose)" stroke-width="6.5" stroke-linecap="round"/>';
+    g+=ell(fx,bench-2,25,6.5,'var(--steel-sh)')+ell(fx,bench-5.5,25,6.5,'var(--steel)')+ell(fx-4,bench-7,15,3.4,'var(--steel-hi)',' opacity=".5"');
+    g+=rect(fx-5.5,ty,11,bench-7-ty,'var(--steel)')+rect(fx-3.6,ty,2.6,bench-7-ty,'var(--steel-hi)',' opacity=".8"')+rect(fx+2.4,ty,3.1,bench-7-ty,'#000',' opacity=".2"')+
+       rect(fx-8.5,bench-27,17,10,'var(--steel-sh)',' rx="2"')+ell(fx,bench-22,2.6,2.6,'#000',' opacity=".55"')+ell(fx,ty,5.5,1.8,'var(--steel-sh)');
+    if(on){ var fh=ty-gz+1;
+      g+='<path d="M'+f1(fx-7)+','+ty+' Q'+f1(fx-11)+','+f1(ty-fh*0.5)+' '+f1(fx)+','+f1(ty-fh)+' Q'+f1(fx+11)+','+f1(ty-fh*0.5)+' '+f1(fx+7)+','+ty+' z" fill="#3b82f6" opacity=".78"/>'+
+         '<path d="M'+f1(fx-3.6)+','+ty+' Q'+f1(fx-4.6)+','+f1(ty-fh*0.3)+' '+f1(fx)+','+f1(ty-fh*0.55)+' Q'+f1(fx+4.6)+','+f1(ty-fh*0.3)+' '+f1(fx+3.6)+','+ty+' z" fill="#dbeafe" opacity=".95"/>'; }
+    return g;
+  }
+  function drawConv(){
+    convLay();
+    var ex=exp(), xh=heatX(), top=heatSeg.value()==='top', on=running||V.t>0, s='';
+    var cxm=BX+BW/2, yb=BY+BH, ry=9, rimY=BY-24, gz=yb+ry+5, bench=gz+82, R_=BW/2+26;
+    s+=box(VL.tall?6:10,bench,VL.tall?402:566,9,16,-9,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+    // the tripod's far leg, the back of its ring, and the gauze
+    s+=tube(cxm+14,gz-6,cxm+34,bench-7,4,'var(--steel-sh)','var(--steel)');
+    s+='<ellipse cx="'+cxm+'" cy="'+gz+'" rx="'+R_+'" ry="11" fill="none" stroke="var(--steel-sh)" stroke-width="4.5"/>'+ell(cxm,gz,BW/2+19,8.5,'var(--gauze)');
+    for(var gi=-4;gi<=4;gi++) s+=ln(cxm+gi*38-10,gz-7.5+Math.abs(gi)*0.9,cxm+gi*38+10,gz+7.5-Math.abs(gi)*0.9,'var(--steel-sh)',0.8,' opacity=".5"');
+    // the heat source
+    if(xh!=null){ s+=bunsen(cvx(xh),bench,gz,on); s+=txt(cvx(xh)+30,bench-30,'Bunsen burner',{fs:12.5,halo:1}); }
+    // the water in its beaker
+    s+='<path d="M'+BX+','+yb+' A'+(BW/2)+','+ry+' 0 0 0 '+(BX+BW)+','+yb+' z" fill="var(--water)"/>'+rect(BX,BY,BW,BH,'var(--water)')+ell(cxm,BY,BW/2,ry,'var(--water-top)');
+    if(on){   // a faint glow where the water is warmer
+      var gl=Math.min(1,V.t/90);
+      if(xh!=null) s+='<path d="M'+(cvx(xh)-18)+','+yb+' L'+(cvx(xh)+18)+','+yb+' L'+(cvx(xh)+40)+','+BY+' L'+(cvx(xh)-40)+','+BY+' z" fill="rgba(214,38,30,'+(0.10*gl).toFixed(3)+')"/>';
+      else s+=rect(BX,BY,BW,60,'rgba(214,38,30,'+(0.14*gl).toFixed(3)+')');
+    }
+    if(xh==null){   // an immersion heater just under the surface
+      var hy=cvy(BH-16), h1=BX+BW*0.3, h2=BX+BW*0.7;
+      s+=ln(h1,hy,h1,rimY-16,'var(--steel-sh)',3)+ln(h2,hy,h2,rimY-16,'var(--steel-sh)',3)+
+         '<path d="M'+h1+','+(rimY-16)+' H'+h2+' C'+(h2+60)+','+(rimY-16)+' '+(BX+BW+20)+','+(rimY-30)+' '+(BX+BW+(VL.tall?24:60))+','+(rimY-14)+'" fill="none" stroke="var(--ink-soft)" stroke-width="3" stroke-linecap="round"/>';
+      s+=ln(h1,hy,h2,hy,on?'#e5392f':'var(--steel)',7,' stroke-linecap="round"')+ln(h1+4,hy-1.6,h2-4,hy-1.6,'#fff',1.4,' stroke-linecap="round" opacity=".5"');
+      s+=txt(VL.tall?BX+BW*0.5:BX+BW+66,VL.tall?rimY-23:rimY-10,'heater',{a:VL.tall?'middle':'start',fs:12.5,halo:1});
+    }
+    // the crystal and its dye
+    s+=pg([[cvx(XC)-5,cvy(0)],[cvx(XC)-3,cvy(0)-6],[cvx(XC)+3,cvy(0)-7],[cvx(XC)+5,cvy(0)]],'#5b1a6e');
+    var dc='rgba(126,34,160,0.42)';
+    s+=V.dye.map(function(p){ return '<circle cx="'+cvx(p.x).toFixed(1)+'" cy="'+cvy(p.y).toFixed(1)+'" r="3.2" fill="'+dc+'"/>'; }).join('');
+    // the student's marks of the front
+    if(ex){
+      if(V.marks.length>1) s+='<polyline points="'+V.marks.map(function(m){ return cvx(m.x).toFixed(1)+','+cvy(m.y).toFixed(1); }).join(' ')+'" fill="none" stroke="var(--ink)" stroke-width="1.6"/>';
+      V.marks.forEach(function(m,i){ s+='<circle cx="'+cvx(m.x).toFixed(1)+'" cy="'+cvy(m.y).toFixed(1)+'" r="4" fill="var(--ink)"/>'+txt(cvx(m.x)+6,cvy(m.y)-5,String(i+1),{fs:11.5,c:'var(--ink)',w:600}); });
+      if(running || V.t>0) s+='<circle cx="'+cvx(V.front.x).toFixed(1)+'" cy="'+cvy(V.front.y).toFixed(1)+'" r="7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2"/>';
+    }
+    var show = ex ? V.cmp : V.t>20;
+    if(show && xh!=null){ if(xh>40) s+=loopPath(0,xh,1); s+=loopPath(xh,BW-xh,-1); }
+    // the glass: wall, rim, pouring lip, a streak of light and three graduations
+    s+='<path d="M'+(BX-5)+','+rimY+' L'+(BX-5)+','+yb+' A'+(BW/2+5)+','+(ry+3)+' 0 0 0 '+(BX+BW+5)+','+yb+' L'+(BX+BW+5)+','+rimY+'" fill="none" stroke="var(--glass)" stroke-width="3"/>'+
+       '<ellipse cx="'+cxm+'" cy="'+rimY+'" rx="'+(BW/2+5)+'" ry="'+(ry+1)+'" fill="none" stroke="var(--glass)" stroke-width="2.4"/>'+
+       ln(BX+9,rimY+18,BX+9,yb-12,'#fff',3.2,' stroke-linecap="round" opacity=".6"');
+    for(var k=1;k<=3;k++) s+=ln(BX+BW-24,BY+BH*(1-k/4),BX+BW-7,BY+BH*(1-k/4),'var(--glass)',1.6);
+    // the tripod's near legs and the front of its ring
+    s+='<path d="M'+(cxm-R_)+','+gz+' A'+R_+',11 0 0 0 '+(cxm+R_)+','+gz+'" fill="none" stroke="var(--steel)" stroke-width="4.5"/>'+
+       tube(cxm-R_+6,gz+4,cxm-R_-14,bench-1,4.5,'var(--steel)','var(--steel-hi)')+tube(cxm+R_-6,gz+4,cxm+R_+14,bench-1,4.5,'var(--steel)','var(--steel-hi)');
+    // labels in clear space
+    if(VL.tall){ s+=txt(BX,16,'potassium permanganate crystal',{fs:12.5})+ln(BX+70,21,cvx(XC),cvy(0)-9,'var(--ink-faint)',1,' stroke-dasharray="2 3"'); }
+    else { ['potassium','permanganate','crystal'].forEach(function(w,i){ s+=txt(BX-24,208+i*15,w,{a:'end',fs:12.5}); }); s+=ln(BX-20,236,cvx(XC)-6,cvy(0)-4,'var(--ink-faint)',1); }
+    s+=stopwatch(VL.sw[0],VL.sw[1],mmss(V.t));
+    // the exam diagram: the same beaker drawn flat, with the convection current
+    var d=VL.dg, MX=function(x){ return d.x+x/BW*d.w; }, MY=function(y){ return d.y+d.h-y/BH*(d.h-12); };
+    s+=txt(d.x+d.w/2,d.y-18,'Convection current',{a:'middle',fs:13.5,c:'var(--ink)',w:600});
+    s+=rect(d.x+1,d.y+12,d.w-2,d.h-12,'var(--water)')+ln(d.x,d.y+12,d.x+d.w,d.y+12,'var(--water-ink)',1.4)+
+       '<path d="M'+d.x+','+d.y+' V'+(d.y+d.h)+' H'+(d.x+d.w)+' V'+d.y+'" fill="none" stroke="var(--ink-soft)" stroke-width="2.4" stroke-linejoin="round"/>';
+    if(xh!=null) s+=arrow(MX(xh),d.y+d.h+32,MX(xh),d.y+d.h+6,'#e5392f',4)+txt(MX(xh)+12,d.y+d.h+28,'heat',{fs:12.5,c:'var(--topic)',w:600});
+    else s+=ln(d.x+d.w*0.3,d.y+24,d.x+d.w*0.7,d.y+24,'#e5392f',5,' stroke-linecap="round"')+txt(d.x+d.w/2,d.y+d.h+24,'heated at the top',{a:'middle',fs:12.5,c:'var(--topic)',w:600});
+    var cap;
+    if(!show){ s+=txt(d.x+d.w/2,d.y+d.h/2+20,'?',{a:'middle',fs:40,c:'var(--ink-faint)',w:600}); cap = MEAS ? ['Draw the path of the dye','on the diagram in your table.'] : ex ? ['Mark the front of the dye,','then press Compare.'] : ['Which way will the water move?','Press Play and watch the dye.']; }
+    else if(xh!=null){ var MM={X:MX,Y:MY,r:14,w:2}; if(xh>40) s+=loopPath(0,xh,1,MM); s+=loopPath(xh,BW-xh,-1,MM); cap=['Warm water is less dense: it rises.','Cooler, denser water sinks.']; }
+    else { s+=rect(d.x+2,d.y+13,d.w-4,26,'rgba(214,38,30,0.2)'); cap=['The warm water stays at the top:','no convection current.']; }
+    cap.forEach(function(c,i){ s+=txt(d.x+d.w/2,d.y+d.h+(xh!=null?52:44)+i*16,c,{a:'middle',fs:12.5}); });
+    return {s:s, W:VL.W, H:VL.H, tall:VL.tall};
+  }
+  function convTemps(){
+    var t=V.t, top=heatSeg.value()==='top';
+    if(top) return [20+25*(1-Math.exp(-t/150)), 20+0.6*(1-Math.exp(-t/300))];
+    return [20+18*(1-Math.exp(-t/150)), 20+10*(1-Math.exp(-t/200))];
+  }
+  function convNote(){
+    var ex=exp(), top=heatSeg.value()==='top', done=V.t>=CVEND-1e-9;
+    if(MEAS){
+      if(!V.t) return 'Press <b>Play</b> and watch the purple dye. Press <b>Mark the front</b> every so often, to mark where the front of the dye has got to.';
+      if(!done) return 'Keep marking the front of the dye as it moves ('+V.marks.length+' mark'+(V.marks.length===1?'':'s')+' so far).';
+      return 'Now draw the path of the dye on the diagram in your table. Add arrows to show which way the water moved, if it moved at all.';
+    }
+    if(ex){
+      if(V.cmp) return top ? 'Your marks stay near the bottom: <b>no convection current</b>. The warm water at the top is less dense, so it stays there, and the cold, denser water stays at the bottom.'
+        : 'Your marks follow the <b>convection current</b>: up above the heat, across the top, down the far side and back along the bottom.';
+      if(!V.t) return 'Press <b>Play</b>. Watch the front of the purple dye, and press <b>Mark the front</b> every so often to mark where it has got to.';
+      if(V.marks.length<5) return 'Mark the front of the dye as it moves ('+V.marks.length+' marks so far). Compare opens after 5 marks.';
+      return done ? 'Press <b>Compare</b> to check your marks against the convection current.' : 'Keep marking, or press <b>Compare</b>.';
+    }
+    if(!V.t) return top ? 'The water is heated at the top. Press <b>Play</b> and watch the purple dye.' : 'The crystal dissolves and colours the water. Press <b>Play</b> to heat the beaker.';
+    if(top) return 'The warm water is at the top already. It is <b>less dense</b>, so it stays there: no convection current, and the dye only spreads slowly at the bottom.';
+    return done ? 'Warm water rises above the flame, spreads across the top, cools and sinks on the far side: a <b>convection current</b>.' : 'Water above the flame is heated, expands and becomes <b>less dense</b>, so it rises. Cooler, denser water sinks to take its place.';
+  }
+  function convStats(){ var T=convTemps(), top=heatSeg.value()==='top'; return stat('Time',mmss(V.t))+stat(top?'Water at top':'Above the heat',T[0].toFixed(1)+' °C',true)+stat(top?'Water at bottom':'Far side',T[1].toFixed(1)+' °C'); }
+  function convTable(){
+    tableEl.innerHTML='<table class="rtable"><thead><tr><th>Mark</th><th>Time (s)</th><th style="text-align:left">Where the front is</th></tr></thead><tbody>'+
+      V.marks.map(function(m,i){ return '<tr'+(i===V.marks.length-1?' class="new"':'')+'><td>'+(i+1)+'</td><td>'+m.t+'</td><td style="text-align:left">'+(V.cmp?m.w:'…')+'</td></tr>'; }).join('')+'</tbody></table>';
+  }
+
+  /* ---------------- RADIATION ----------------
+     Leslie cube (seen from above): reading on the infrared detector = 4.0 mV for matt black at 80 °C and
+     10 cm, scaled by the surface's emissivity, by (T⁴ − Tr⁴) and by [[(10 + 2)²|(d + 2)²]].
+     Two cans: T = 20 + (A·a + B)(1 − e^(−t/25)) with absorptivity a (0.95 black, 0.15 shiny), A = 44.7 °C
+     and B = 8 °C for warming by the air: black ≈ 36.5 °C and shiny ≈ 25 °C after 10 minutes. */
+  var FACES=[{n:'Matt black',e:0.95,f:'#1f1f22',st:''},{n:'Shiny black',e:0.80,f:'#2b2b33',st:'#9aa3b5'},{n:'Matt white',e:0.65,f:'#f4f1ea',st:'#c8c3b6'},{n:'Shiny silver',e:0.10,f:'#d9dde3',st:'#ffffff'}];
+  var dSl=$('#ht-d'), twSl=$('#ht-tw');
+  var R={face:0, ang:0, angT:0, d:10, tw:80, rd:{}, t:0, auto:false, can:[], next:0, justAdded:null};
+  function K(c){ return c+273; }
+  function leslie(face,d,tw){ return 4.0*FACES[face].e/0.95*(Math.pow(K(tw),4)-Math.pow(K(20),4))/(Math.pow(K(80),4)-Math.pow(K(20),4))*144/Math.pow(d+2,2); }
+  function canT(a,t){ return 20+(44.7*a+8)*(1-Math.exp(-t/25)); }
+  function narrow(){ return window.innerWidth<=560; }
+  function cans(){ return setupSeg.value()==='cans'; }
+  function radInit(){ R.face=0; R.ang=R.angT=0; faceSeg.pick('0'); R.t=0; R.auto=false; R.rd={}; R.can=[]; R.justAdded=null; R.d=+dSl.value; R.tw=+twSl.value; }
+  function turnTo(f){ R.face=f; var d=((-90*f-R.angT)%360+540)%360-180; R.angT+=d; if(RM) R.ang=R.angT; if(!running){ loop(); } }
+  function radTick(dt){
+    var more=false;
+    if(Math.abs(R.ang-R.angT)>0.5){ var sgn=R.angT<R.ang?-1:1; R.ang+=sgn*Math.min(Math.abs(R.angT-R.ang),300*dt); more=true; } else R.ang=R.angT;
+    if(!cans()){
+      if(running && !exp()){
+        R.t+=dt;
+        if(R.t>=2.2){ R.t=0; if(R.face<3){ faceSeg.pick(String(R.face+1)); turnTo(R.face+1); } else { running=false; } }
+        more=more||running;
+      }
+      return more;
+    }
+    if(!running) return more;
+    var to = exp() ? R.next : 10;
+    R.t=Math.min(to, R.t+dt*0.5);
+    if(R.t>=to-1e-9){
+      if(exp()){ takeCan(); running=false; } else running=false;
+      return more;
+    }
+    return true;
+  }
+  function takeCan(){
+    var i=R.can.length, tm=R.next, p=R.can[i-1];
+    R.can.push({t:tm, b:expReading(canT(0.95,tm),p?p.b:20,0.5,i,1), s:expReading(canT(0.15,tm),p?p.s:20,0.5,i+4,1)});
+    R.justAdded=tm; R.t=tm;
+  }
+  function takeLeslie(){
+    var i=Object.keys(R.rd).length, v=leslie(R.face,R.d,R.tw);
+    R.rd[R.face]={d:R.d, tw:R.tw, r:Math.max(0,+(Math.round((v+expErr(i+R.face)*0.05*Math.min(1,v))/0.1)*0.1).toFixed(1))};
+    R.justAdded=R.face; draw();
+  }
+  // ---- radiation 1: the Leslie cube. World axes: x along the bench towards the detector, z away from us, height up.
+  var QL=null;
+  function cubeLay(){ var n=narrow();
+    QL = n ? {W:430,H:330,CX:60,h:38,yb:252,S:6.6,ex:0.55,ey:-0.33,bz:46, meter:[296,8,124,48], inset:[212,50,15], tall:1}
+           : {W:860,H:336,CX:122,h:46,yb:262,S:10,ex:0.55,ey:-0.33,bz:58, meter:[690,16,152,60], inset:[408,58,20], tall:0};
+    QL.X0=QL.CX+QL.h; }
+  function dx(d){ return QL.X0+d*QL.S; }   // the detector's opening, d cm from the cube's face
+  function drawWaves(x1,x2,y,n,amp,col,op){
+    var s='', dir=x2>=x1?1:-1;
+    for(var j=0;j<n;j++){
+      var yy=y+(j-(n-1)/2)*13, d='M'+f1(x1)+','+f1(yy), x, xl=x2-dir*9;
+      for(x=x1;dir*(xl-x)>=0;x+=3*dir) d+=' L'+f1(x)+','+(yy+amp*Math.sin((x-x1)/5)*Math.min(1,dir*(xl-x)/12)).toFixed(1);
+      s+='<g opacity="'+op+'"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.7"/><path d="M'+f1(x2)+','+f1(yy)+' l'+(-9*dir)+',-4 v8 z" fill="'+col+'"/></g>';
+    }
+    return s;
+  }
+  function drawCube(){
+    cubeLay();
+    var L=QL, ex=exp(), v=leslie(R.face,R.d,R.tw), s='', yb=L.yb, h=L.h, CX=L.CX, yc=yb-h, i;
+    function P3(x,up,z){ return [CX+x+L.ex*z, yb-up+L.ey*z]; }
+    // the bench, with a centimetre scale along its front edge
+    var bl=8-CX+L.ex*L.bz, br=L.W-12-CX-L.ex*L.bz, fy=P3(0,0,-L.bz)[1];
+    s+=pg([P3(bl,0,-L.bz),P3(br,0,-L.bz),P3(br,0,L.bz),P3(bl,0,L.bz)],'var(--wood-t)')+pg([P3(br,0,-L.bz),P3(br,0,L.bz),P3(br,-11,L.bz),P3(br,-11,-L.bz)],'var(--wood-s)')+
+       rect(P3(bl,0,-L.bz)[0],fy,br-bl,11,'var(--wood-f)');
+    for(var c=0;c<=40;c++){ var X=P3(h+c*L.S,0,-L.bz)[0]; s+=ln(X,fy,X,fy+(c%5?4:8),'var(--ink)',c%5?0.8:1.2); if(c%10===0) s+=txt(X,fy+25,String(c),{a:'middle',fs:12}); }
+    s+=txt(P3(h+40*L.S,0,-L.bz)[0]+6,fy+42,'distance from the cube (cm)',{a:'end',fs:12});
+    s+=ln(P3(h,0,-L.bz)[0],fy,P3(h,0,-h-6)[0],P3(h,0,-h-6)[1],'var(--ink-soft)',1,' stroke-dasharray="3 3"');
+    // a heatproof mat, then the cube: only the faces towards us are drawn, as the cube turns
+    var m=h*1.3; s+=pg([P3(-m,0,-m),P3(m,0,-m),P3(m,0,m),P3(-m,0,m)],'var(--mat)')+pg([P3(-m,0,-m),P3(m,0,-m),P3(m,-3,-m),P3(-m,-3,-m)],'#000',' opacity=".35"');
+    var rt=h*Math.SQRT2, faces=[];
+    FACES.forEach(function(F,k){
+      var th=(90*k+R.ang)*Math.PI/180, nx=Math.cos(th), nz=-Math.sin(th);
+      if(-L.ex*nx+nz >= -0.02) return;
+      var a1=th-Math.PI/4, a2=th+Math.PI/4, A=[rt*Math.cos(a1),-rt*Math.sin(a1)], B=[rt*Math.cos(a2),-rt*Math.sin(a2)];
+      function Q(u,w){ return P3(A[0]+(B[0]-A[0])*u, 2*h*w, A[1]+(B[1]-A[1])*u); }
+      var g=pg([Q(0,0),Q(1,0),Q(1,1),Q(0,1)],F.f,' stroke="'+(F.st||'var(--ink-faint)')+'" stroke-width="1.2" stroke-linejoin="round"');
+      g+=pg([Q(0,0),Q(1,0),Q(1,1),Q(0,1)],'#000',' opacity="'+(0.24*Math.max(0,nx)).toFixed(2)+'"');
+      if(k===1 || k===3){ var c1=k===1?'#fff':'#fff', o1=k===1?0.32:0.85;   // a shiny face catches the light
+        g+=pl([Q(0.18,0.12),Q(0.42,0.9)],c1,4,' opacity="'+o1+'"')+pl([Q(0.34,0.1),Q(0.54,0.78)],c1,2,' opacity="'+(o1*0.8).toFixed(2)+'"')+pl([Q(0.7,0.2),Q(0.82,0.62)],c1,1.6,' opacity="'+(o1*0.6).toFixed(2)+'"'); }
+      faces.push({z:nz, g:g});
+    });
+    faces.sort(function(a,b){ return b.z-a.z; }).forEach(function(f){ s+=f.g; });
+    var lid=[0,1,2,3].map(function(k){ var a=(45+90*k+R.ang)*Math.PI/180; return P3(rt*Math.cos(a),2*h,-rt*Math.sin(a)); });
+    s+=pg(lid,'var(--lid)',' stroke="var(--ink-faint)" stroke-width="1" stroke-linejoin="round"');
+    // the thermometer through the lid: read the water's temperature from its scale
+    var ly=yb-2*h, sc=L.tall?1.95:2.1;
+    s+=thermo(CX,ly+2,ly-10,30,ly-10-70*sc,100,R.tw,{step:5,num:10,side:-1,nobulb:1,fs:11.5,from:40})+txt(CX+9,ly-10-70*sc+4,'°C',{fs:11.5,c:'var(--ink)'})+ell(CX,ly+1,7.5,3.2,'#34343a');
+    // infrared from the face that is towards the detector
+    var settled=Math.abs(R.ang-R.angT)<0.5, n=Math.max(1,Math.round(FACES[R.face].e*4)), X0=dx(R.d);
+    if(settled) s+=drawWaves(CX+h+L.ex*h+10, X0-12, yc, n, 3, '#d7261e', (0.3+0.6*FACES[R.face].e).toFixed(2));
+    // the detector on its rider, with a pointer down to the scale (drag it along the bench)
+    var bw=L.tall?40:48;
+    s+='<g id="ht-det" class="drag" tabindex="-1">'+rect(X0-18,yc-44,bw+36,yb-yc+52,'transparent');
+    s+=pl([[X0,yb],[X0-L.ex*L.bz,fy]],'var(--topic)',2.2)+'<path d="M'+f1(X0-L.ex*L.bz)+','+f1(fy+1)+' l-4.5,-8 h9 z" fill="var(--topic)"/>';
+    s+=box(X0+4,yb-8,bw-8,8,13,-8,'var(--steel-sh)')+rect(X0+bw/2-3.5,yc+12,7,yb-yc-20,'var(--steel)')+rect(X0+bw/2-2,yc+12,2,yb-yc-20,'var(--steel-hi)',' opacity=".7"');
+    s+=pg([[X0,yc-8],[X0-11,yc-15],[X0-11,yc+15],[X0,yc+8]],'#1d2430')+ell(X0-11,yc,3,15,'#4a556a')+box(X0,yc-15,bw,30,11,-6.5,'var(--steel)')+rect(X0+5,yc-9,bw-10,5,'#fff',' rx="2" opacity=".3"');
+    s+=txt(X0+bw/2,yc-42,'IR detector',{a:'middle',fs:12.5,c:'var(--ink)',halo:1})+(MEAS?'':txt(X0+bw/2,yc-27,'← drag →',{a:'middle',fs:11.5,c:'var(--ink-faint)',halo:1}))+'</g>';
+    // the millivoltmeter and its lead
+    var M=L.meter, shown = settled ? (ex ? (Math.round(v/0.1)*0.1).toFixed(1) : v.toFixed(1)) : '…';
+    s+='<path d="M'+f1(X0+bw+8)+','+f1(yc-8)+' C'+f1(X0+bw+60)+','+f1(yc-30)+' '+f1(M[0]+M[2]*0.5-40)+','+f1(M[1]+M[3]+70)+' '+f1(M[0]+M[2]*0.5)+','+f1(M[1]+M[3])+'" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>';
+    s+=box(M[0],M[1],M[2],M[3],9,-5,'var(--case)')+rect(M[0]+9,M[1]+9,M[2]-18,M[3]-18,'var(--panel)',' rx="4"')+txt(M[0]+M[2]/2,M[1]+M[3]/2+6.5,shown+' mV',{a:'middle',fs:L.tall?17:19,c:'var(--ink)',w:600});
+    // the same thing seen from above, so the face towards the detector is easy to pick out
+    var ix=L.inset[0], iy=L.inset[1], hh=L.inset[2];
+    s+=txt(ix+10,iy-hh-13,'seen from above',{a:'middle',fs:12});
+    s+='<g transform="rotate('+R.ang.toFixed(1)+' '+ix+' '+iy+')">'+rect(ix-hh,iy-hh,2*hh,2*hh,'var(--lid)',' stroke="var(--ink-faint)"');
+    FACES.forEach(function(F,k){ s+='<g transform="rotate('+(90*k)+' '+ix+' '+iy+')">'+rect(ix+hh-2,iy-hh,6,2*hh,F.f,' stroke="'+(F.st||'var(--ink-faint)')+'" stroke-width="1"')+'</g>'; });
+    s+='</g>'+drawWaves(ix+hh+9,ix+hh+34,iy,1,2,'#d7261e',0.8)+pg([[ix+hh+38,iy-5],[ix+hh+33,iy-8],[ix+hh+33,iy+8],[ix+hh+38,iy+5]],'#1d2430')+rect(ix+hh+38,iy-8,16,16,'var(--steel)');
+    s+=txt(ix+10,iy+hh+24,'towards the detector:',{a:'middle',fs:12})+txt(ix+10,iy+hh+40,FACES[R.face].n.toLowerCase(),{a:'middle',fs:13,c:'var(--ink)',w:600});
+    return {s:s, W:L.W, H:L.H, tall:L.tall};
+  }
+
+  // ---- radiation 2: two cans beside a radiant heater, with the temperature against time graph
+  var GX0=540, GX1=836, GY0=292, GY1=44;
+  function gx(t){ return GX0+(t/10)*(GX1-GX0); } function gy(T){ return GY0-(T-15)/30*(GY0-GY1); }
+  function drawCans(){
+    var tall=narrow(), ox=tall?5:0, ex=exp(), t=R.t, on=running||t>0, s='', by=300, hx=210+ox;
+    if(tall){ GX0=62; GX1=404; GY0=636; GY1=400; } else { GX0=540; GX1=836; GY0=292; GY1=44; }
+    s+=box(14+ox,by,376,9,16,-9,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+    // the radiant heater, the same distance from each can
+    if(on) s+=ell(hx,222,34,88,'#ef4444',' opacity=".13"');
+    s+=box(hx-22,by-8,44,8,10,-6,'var(--steel-sh)')+rect(hx-9,150,18,143,on?'#e5392f':'var(--steel)',' rx="9"')+rect(hx-5,158,4,128,'#fff',' rx="2" opacity="'+(on?0.45:0.3)+'"');
+    s+=txt(hx,138,'radiant heater',{a:'middle',fs:12.5,c:'var(--ink)'});
+    [[96,'matt black',0.95],[324,'shiny',0.15]].forEach(function(cn,i){
+      var cx=cn[0]+ox, T=MEAS ? measCanT(i) : canT(cn[2],t), yt=198, rx=33, ry=9, yb=by-ry+2;
+      s+=ell(cx,by+2,rx+7,6,'#000',' opacity=".12"');
+      if(i===0) s+=cyl(cx,yt,yb,rx,ry,'#232327',{top:'#3b3b42',hi:'#77777f',hiop:0.3,shade:0.3});
+      else s+=cyl(cx,yt,yb,rx,ry,'#cdd3db',{top:'#edf0f4',hi:'#ffffff',hiop:0.95,shade:0.2})+ln(cx+rx*0.12,yt+14,cx+rx*0.12,yb,'#fff',2.2,' stroke-linecap="round" opacity=".7"')+ln(cx-rx*0.86,yt+10,cx-rx*0.86,yb-4,'#8f98a6',1.6,' opacity=".6"');
+      // a thermometer through the lid: its scale can be read, and the reading is repeated above it
+      s+=thermo(cx,yt+1,yt-12,15,yt-12-30*4.2,45,T,{step:5,num:10,side:i?1:-1,nobulb:1,fs:11.5,from:15})+ell(cx,yt,7,2.8,'#34343a');
+      if(!MEAS) s+=txt(cx,yt-160,(ex ? (Math.round(T*2)/2).toFixed(1) : T.toFixed(1))+' °C',{a:'middle',fs:14,c:'var(--ink)',w:600});
+      s+=txt(cx,by+30,cn[1]+' can',{a:'middle',fs:12.5,c:'var(--ink)'});
+      // the distance from the heater
+      var xa=i?hx+13:cx+rx+4, xb=i?cx-rx-4:hx-13;
+      s+=ln(xa,178,xb,178,'var(--ink-soft)',1.1)+'<path d="M'+f1(xa)+',178 l7,-3.4 v6.8 z M'+f1(xb)+',178 l-7,-3.4 v6.8 z" fill="var(--ink-soft)"/>';
+    });
+    if(on) s+=drawWaves(hx-14,96+ox+33+8,246,3,2.5,'#d7261e',0.65)+drawWaves(hx+14,324+ox-33-8,246,3,2.5,'#d7261e',0.65);
+    s+=txt(hx,by+30,'same distance',{a:'middle',fs:12,c:'var(--ink-faint)'});
+    if(MEAS) return {s:s+measCans(tall), W:tall?430:860, H:tall?684:352, tall:tall};
+    // the graph (on phones it goes under the cans)
+    s+=ln(GX0,GY0,GX1,GY0,'var(--ink-soft)',1.4)+ln(GX0,GY0,GX0,GY1,'var(--ink-soft)',1.4);
+    for(var m=0;m<=10;m+=2){ s+=ln(gx(m),GY0,gx(m),GY0+5,'var(--ink-soft)',1)+txt(gx(m),GY0+19,String(m),{a:'middle',fs:12}); if(m) s+=ln(gx(m),GY0,gx(m),GY1,'var(--panel-border)',0.8); }
+    for(var T2=15;T2<=45;T2+=5){ s+=ln(GX0-5,gy(T2),GX0,gy(T2),'var(--ink-soft)',1)+txt(GX0-8,gy(T2)+4,String(T2),{a:'end',fs:12}); if(T2>15) s+=ln(GX0,gy(T2),GX1,gy(T2),'var(--panel-border)',0.8); }
+    s+=txt((GX0+GX1)/2,GY0+38,'time (min)',{a:'middle',fs:12.5});
+    s+=txt(GX0-38,(GY0+GY1)/2,'temperature (°C)',{a:'middle',fs:12.5,x:' transform="rotate(-90 '+(GX0-38)+' '+((GY0+GY1)/2)+')"'});
+    if(ex){
+      R.can.forEach(function(r){ s+=expCross(gx(r.t),gy(r.b))+expRing(gx(r.t),gy(r.s)); });
+      s+=txt(GX1-6,GY0-28,'× matt black',{a:'end',fs:12,c:'var(--ink)'})+txt(GX1-6,GY0-11,'○ shiny',{a:'end',fs:12,c:'var(--accent)'});
+    } else {
+      if(t>0){ var pb='',ps='';
+        for(var k=0;k<=40;k++){ var tt=t*k/40; pb+=(k?' L':'M')+gx(tt).toFixed(1)+','+gy(canT(0.95,tt)).toFixed(1); ps+=(k?' L':'M')+gx(tt).toFixed(1)+','+gy(canT(0.15,tt)).toFixed(1); }
+        s+='<path d="'+pb+'" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="'+ps+'" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="6 4"/>'; }
+      s+=ln(GX1-116,GY0-32,GX1-94,GY0-32,'var(--ink)',2.2)+txt(GX1-6,GY0-28,'matt black',{a:'end',fs:12,c:'var(--ink)'})+
+         ln(GX1-116,GY0-15,GX1-94,GY0-15,'var(--accent)',2.2,' stroke-dasharray="6 4"')+txt(GX1-6,GY0-11,'shiny',{a:'end',fs:12,c:'var(--accent)'});
+    }
+    return {s:s, W:tall?430:860, H:tall?684:352, tall:tall};
+  }
+  // ---- measure mode, two cans: what each thermometer shows (the reading taken, once the heater has stopped), and the
+  // close-up of the two thermometers with a stopwatch, where the graph was
+  function measCanT(i){ var l=R.can[R.can.length-1]; return (!running && l) ? (i?l.s:l.b) : canT(i?0.15:0.95,R.t); }
+  function thermoClose(x,y,w,h,T,id,name){
+    var z=h/12, cy=y+h/2, sx=x+w*0.66, g='', d;
+    g+=rect(x,y,w,h,'var(--panel)',' stroke="var(--panel-border)" rx="10"');
+    g+='<clipPath id="ht-tc'+id+'"><rect x="'+f1(x+3)+'" y="'+f1(y+3)+'" width="'+f1(w-6)+'" height="'+f1(h-6)+'" rx="8"/></clipPath><g clip-path="url(#ht-tc'+id+')">';
+    g+=rect(sx-13,y-4,26,h+8,'var(--thermo)',' stroke="var(--ink-faint)" stroke-width="1.2"')+rect(sx-9,y-4,4,h+8,'#fff',' opacity=".6"');
+    g+=rect(sx-4.5,cy,9,y+h-cy+4,'var(--thread)');
+    for(d=Math.floor(T-7); d<=Math.ceil(T+7); d++){ var yy=cy-(d-T)*z, big=d%5===0;
+      g+=ln(sx-13-(big?24:13),yy,sx-13,yy,'var(--ink)',big?1.7:1.1);
+      if(big && yy>y+12 && yy<y+h-8) g+=txt(sx-13-29,yy+5,String(d),{a:'end',fs:14.5,c:'var(--ink)',w:600}); }
+    g+=ln(x+8,cy,sx+13,cy,'var(--accent)',1.2,' stroke-dasharray="4 3"')+'</g>';
+    return g+txt(x+w/2,y+h+18,name,{a:'middle',fs:12.5,c:'var(--ink)'});
+  }
+  function measCans(tall){
+    var g='', x1=tall?62:548, x2=tall?228:706, y=tall?452:100, h=tall?188:194, sx=tall?166:648, sy=tall?366:14;
+    g+=stopwatch(sx,sy,mmss(R.t*60),1.25)+txt(sx+108,sy+30,'min:s',{fs:12});
+    g+=txt((x1+x2+140)/2,y-10,'Close-up of the thermometers (°C)',{a:'middle',fs:13,c:'var(--ink)',w:600});
+    g+=thermoClose(x1,y,140,h,measCanT(0),'b','matt black can')+thermoClose(x2,y,140,h,measCanT(1),'s','shiny can');
+    return g;
+  }
+  function radNote(){
+    var ex=exp();
+    if(cans()){
+      var done=ex ? (R.can.length && R.can[R.can.length-1].t>=10) : R.t>=10;
+      if(MEAS){
+        var lm=R.can[R.can.length-1];
+        if(running) return 'Heating… both cans get the same radiation from the heater.';
+        if(lm.t===0) return 'Both cans hold the same volume of cold water, the same distance from the heater. Read both thermometers in the close-up, to the nearest 0.5 °C, and write the temperatures at 0 minutes in your table. Then press <b>Heat for 2 minutes</b>.';
+        return 'The stopwatch reads '+lm.t+' minutes. Read both thermometers, to the nearest 0.5 °C, and write the temperatures in your table. '+(done?'That was the last reading.':'Then heat for 2 minutes more.');
+      }
+      if(ex){
+        if(!R.can.length) return 'Both cans hold the same volume of cold water, the same distance from the heater. Press <b>First reading</b>.';
+        if(!done) return 'Press <b>Next reading</b> for the next readings, every '+intSeg.value()+' min. The run ends at 10 minutes.';
+        var L=R.can[R.can.length-1];
+        return 'Done. The matt black can warmed by '+(L.b-20).toFixed(1)+' °C and the shiny can by '+(L.s-20).toFixed(1)+' °C. <b>Matt black surfaces are better absorbers</b> of infrared radiation.';
+      }
+      if(!R.t) return 'The heater emits infrared radiation onto both cans. Press <b>Play</b>.';
+      return done ? 'After 10 minutes the matt black can is much warmer: dark, matt surfaces are <b>good absorbers</b>; shiny surfaces reflect most of the radiation.' : 'Both cans receive the same radiation. The matt black can absorbs more of it, so its water warms faster.';
+    }
+    var keys=Object.keys(R.rd);
+    if(MEAS) return Math.abs(R.ang-R.angT)>=0.5 ? 'Turning the cube…'
+      : 'The <b>'+FACES[R.face].n.toLowerCase()+'</b> face is towards the detector. Read the <b>millivoltmeter</b> and write the reading in your table. Then turn the cube to another face with the Face buttons. The detector stays 10 cm from the cube, and every face is at the temperature of the water.';
+    if(ex){
+      if(!keys.length) return 'Drag the detector to a distance, then press <b>Take reading</b>. Turn the cube with the Face buttons and read each face.';
+      var ds={}; keys.forEach(function(k){ ds[R.rd[k].d+'/'+R.rd[k].tw]=1; });
+      if(Object.keys(ds).length>1) return 'Not a fair test: some faces were read at a different distance or water temperature. Keep both the same and read that face again.';
+      if(keys.length<4) return keys.length+' of 4 faces read. Keep the detector where it is and turn the cube to the next face.';
+      var order=keys.map(Number).sort(function(a,b){ return R.rd[b].r-R.rd[a].r; });
+      return 'Done. Highest to lowest: '+order.map(function(k){ return FACES[k].n.toLowerCase(); }).join(', ')+'. <b>Matt black is the best emitter</b> of infrared; shiny silver is the worst.';
+    }
+    if(running) return 'Turning the cube to each face in turn. Every face is at the same temperature, so only the surface changes.';
+    return FACES[R.face].n+' face: '+(R.face===0?'the best emitter of infrared.':R.face===3?'the worst emitter: shiny surfaces emit little infrared.':'it emits less than matt black.')+' Move the detector or change the water temperature to see the reading change.';
+  }
+  function radStats(){
+    if(cans()) return stat('Time',mmss(R.t*60))+stat('Matt black',canT(0.95,R.t).toFixed(1)+' °C',true)+stat('Shiny',canT(0.15,R.t).toFixed(1)+' °C');
+    return stat('Face',FACES[R.face].n)+stat('Distance',R.d+' cm')+stat('Reading',leslie(R.face,R.d,R.tw).toFixed(1)+' mV',true);
+  }
+  function radTable(){
+    if(cans()){
+      expTable(tableEl,[{label:'Time (min)',key:'t',dp:0},{label:'Matt black (°C)',key:'b',dp:1},{label:'Shiny (°C)',key:'s',dp:1}],R.can.map(function(r){ return {v:r.t,t:r.t,b:r.b,s:r.s}; }),R.justAdded);
+      return;
+    }
+    tableEl.innerHTML='<table class="rtable"><thead><tr><th style="text-align:left">Face</th><th>Distance (cm)</th><th>Reading (mV)</th></tr></thead><tbody>'+
+      FACES.map(function(F,i){ var r=R.rd[i]; return '<tr'+(R.justAdded===i?' class="new"':'')+'><td style="text-align:left">'+F.n+'</td><td>'+(r?r.d:'')+'</td><td>'+(r?r.r.toFixed(1):'')+'</td></tr>'; }).join('')+'</tbody></table>';
+  }
+  // drag the detector along the bench
+  (function(){
+    var dragging=false;
+    var off=0;   // where on the detector it was picked up, so it does not jump to the pointer
+    function rawD(e){ var p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; var q=p.matrixTransform(svg.getScreenCTM().inverse()); return (q.x-QL.X0)/QL.S; }
+    svg.addEventListener('pointerdown', function(e){
+      if(MEAS || part()!=='rad' || cans() || !e.target.closest('#ht-det')) return;
+      dragging=true; off=rawD(e)-R.d; svg.setPointerCapture(e.pointerId); svg.classList.add('dragging'); e.preventDefault();
+    });
+    svg.addEventListener('pointermove', function(e){ if(!dragging) return; var d=Math.max(5,Math.min(40,Math.round(rawD(e)-off))); if(d!==R.d){ setD(d); } });
+    function end(){ if(!dragging) return; dragging=false; svg.classList.remove('dragging'); }
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    svg.addEventListener('keydown', function(e){
+      if(MEAS || part()!=='rad' || cans()) return;
+      if(e.key==='ArrowRight'||e.key==='ArrowUp'){ setD(Math.min(40,R.d+1)); e.preventDefault(); }
+      if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ setD(Math.max(5,R.d-1)); e.preventDefault(); }
+    });
+  })();
+  function setD(d){ R.d=d; dSl.value=d; draw(); }
+  dSl.addEventListener('input', function(){ setD(+dSl.value); });
+  twSl.addEventListener('input', function(){ R.tw=+twSl.value; draw(); });
+
+  /* ---------------- RATE OF CONDUCTION (IB B.1; TODO 9d, 22 Nov 2026) ----------------
+     The Conduction part at IB level (the Level switch). A slab of one material is the wall between hot water kept at
+     20 + ΔT °C and cold water kept at 20 °C. In the steady state the temperature falls in a straight line across the
+     slab, and ΔQ/Δt = kAΔT/Δx. Play runs 60 s at 6× speed and adds up ΔQ = (ΔQ/Δt) × Δt; Keep this stores a setup to
+     compare with. k values are typical ones (W m⁻¹ K⁻¹). The slab in the picture grows with A and Δx but is not to scale. */
+  var MATS=[
+    {name:'Copper',K:390,col:'#c47a45'}, {name:'Aluminium',K:240,col:'#b9bec6'}, {name:'Steel',K:50,col:'#8a8f98'},
+    {name:'Glass',K:0.80,col:'#cfe6ee'}, {name:'Brick',K:0.60,col:'#b5553a'}, {name:'Wood',K:0.15,col:'#b98a52'}, {name:'Polystyrene',K:0.035,col:'#ecece6'}
+  ];
+  var AV=[0.01,0.02,0.03,0.05,0.1,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.8,1.0,1.2,1.5,2.0];   // m²
+  var XV=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,120,150,200];                // mm
+  var EXAMPLES={win:{m:3,A:1.5,x:4,dT:15}, pan:{m:1,A:0.03,x:5,dT:1}, box:{m:6,A:0.5,x:30,dT:25}};
+  var RT_END=60, RT_SPEED=6;
+  var S={m:3,A:1.5,x:4,dT:15,t:0,keep:null};
+  var aSl=$('#ht-a'), xSl=$('#ht-x'), tSl=$('#ht-dt'), keepBtn=$('#ht-keep');
+  var matSeg=segGroup($('#ht-mat'), function(v){ S.m=+v; rateChanged(); });
+  var exSeg=segGroup($('#ht-ex'), function(v){ var e=EXAMPLES[v]; S.m=e.m; S.A=e.A; S.x=e.x; S.dT=e.dT; rateSync(); rateChanged(v); });
+  function rateSync(){ matSeg.pick(String(S.m)); aSl.value=AV.indexOf(S.A); xSl.value=XV.indexOf(S.x); tSl.value=S.dT; }
+  function rateChanged(ex){ stop(); S.t=0; exSeg.pick(ex||null); draw(); }
+  aSl.addEventListener('input', function(){ S.A=AV[+aSl.value]; rateChanged(); });
+  xSl.addEventListener('input', function(){ S.x=XV[+xSl.value]; rateChanged(); });
+  tSl.addEventListener('input', function(){ S.dT=+tSl.value; rateChanged(); });
+  keepBtn.addEventListener('click', function(){ S.keep={m:S.m,A:S.A,x:S.x,dT:S.dT,P:rateP()}; draw(); });
+  function tS(){ return Math.floor(S.t+1e-9); }   // whole seconds on the clock
+  function rateP(s){ s=s||S; return MATS[s.m].K*s.A*s.dT/(s.x/1000); }
+  function rateTick(dt){ if(!running) return false; S.t=Math.min(RT_END,S.t+dt*RT_SPEED); if(S.t>=RT_END-1e-9){ S.t=RT_END; running=false; return false; } return true; }
+  function num(v){ return (v>=1e5 || v<0.01) ? sci(v,2) : grp(sig(v,3)); }      // 3 significant figures
+  function kTxt(K){ return K>=10 ? String(K) : K>=0.1 ? K.toFixed(2) : String(K); }
+  function aTxt(A){ return A.toFixed(2); }
+  function mTxt(x){ return String(+(x/1000).toFixed(3)); }
+  function rateLay(){ return narrow() ? {W:430,H:610,k:430/540,gx:62,gy:262,fs:16,tall:1} : {W:860,H:352,k:1,gx:552,gy:0,fs:13,tall:0}; }
+  function drawRate(){
+    var L=rateLay(), fs=L.fs, s='', M=MATS[S.m], TH=20+S.dT, TC=20, P=rateP(), BY=300;
+    var side=56+124*Math.sqrt((S.A-0.01)/1.99), w=12+100*Math.sqrt((S.x-1)/199), ddx=side*0.5, ddy=-side*0.32, tw=118;
+    var tot=2*tw+w+ddx, hx=Math.round((540-tot)/2), xs=hx+tw, cx=xs+w, top=BY-side;
+    var hot='rgba(214,38,30,', cold='rgba(52,110,205,';
+    // ---- the picture, in its own 540 × 352 units ----
+    s+='<g transform="scale('+L.k+')">';
+    s+=box(8,BY,524-ddx-16,10,ddx+14,ddy-8,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+    // the hot water: back and top, then its front (the slab hides its right-hand side)
+    s+=pg([[hx,top],[xs,top],[xs+ddx,top+ddy],[hx+ddx,top+ddy]],hot+'0.20)')+rect(hx+ddx,top+ddy,tw,side,hot+'0.08)',' stroke="var(--glass)" stroke-width="1.2"');
+    s+=rect(hx,top,tw,side,hot+'0.22)',' stroke="var(--glass)" stroke-width="2.2"');
+    // the slab: its right-hand face (area A) is the cold face
+    s+=box(xs,top,w,side,ddx,ddy,M.col);
+    // the particles in the slab vibrate more where it is hotter
+    var sp=11, nc=Math.max(1,Math.floor(w/sp)), nr=Math.max(2,Math.floor(side/sp)), tt=RM?0:S.t;
+    for(var i=0;i<nc;i++){ var f=(i+0.5)/nc, T=TH-S.dT*f, a=0.3+2.4*(T-20)/80;
+      for(var j=0;j<nr;j++){ var ph=(i*7.13+j*3.71)%6.283, px=xs+f*w+a*Math.sin(tt*4.1+ph), py=top+(j+0.5)*side/nr+a*Math.cos(tt*3.3+ph*1.7);
+        s+='<circle cx="'+f1(px)+'" cy="'+f1(py)+'" r="'+(w<20?2:2.4)+'" fill="'+heatCol(T)+'" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>'; } }
+    // the cold water, in front of the slab's cold face
+    s+=pg([[cx,top],[cx+tw,top],[cx+tw+ddx,top+ddy],[cx+ddx,top+ddy]],cold+'0.18)')+pg([[cx+tw,top],[cx+tw+ddx,top+ddy],[cx+tw+ddx,BY+ddy],[cx+tw,BY]],cold+'0.26)');
+    s+=rect(cx,top,tw,side,cold+'0.14)');
+    s+=pg([[cx,top],[cx+ddx,top+ddy],[cx+ddx,BY+ddy],[cx,BY]],'none',' stroke="var(--topic)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"');
+    s+=pg([[cx,top],[cx+tw,top],[cx+tw+ddx,top+ddy],[cx+ddx,top+ddy]],'none',' stroke="var(--glass)" stroke-width="1.6" stroke-linejoin="round"')+
+       pg([[cx+tw,top],[cx+tw+ddx,top+ddy],[cx+tw+ddx,BY+ddy],[cx+tw,BY]],'none',' stroke="var(--glass)" stroke-width="1.6" stroke-linejoin="round"')+
+       rect(cx,top,tw,side,'none',' stroke="var(--glass)" stroke-width="2.2"');
+    // energy flows from the hot water through the slab to the cold water (thicker arrow for a larger rate)
+    var aw=Math.max(2.5,Math.min(9,2.5+0.9*Math.log10(Math.max(1,P))));
+    s+=arrow(hx+26,top+side*0.5,cx+tw-24,top+side*0.5,'var(--topic)',aw,' opacity=".85"');
+    // labels, in clear space
+    s+=txt(xs+(w+ddx)/2,top+ddy-46,M.name.toLowerCase(),{a:'middle',fs:fs,c:'var(--ink)',w:600});
+    s+=txt(hx,top+ddy-28,'hot water',{fs:fs,c:'var(--ink)'})+txt(hx,top+ddy-11,'kept at '+TH+' °C',{fs:fs,c:'var(--ink-soft)'});
+    s+=txt(cx+ddx*0.5+8,top+ddy-28,'cold water',{fs:fs,c:'var(--ink)'})+txt(cx+ddx*0.5+8,top+ddy-11,'kept at '+TC+' °C',{fs:fs,c:'var(--ink-soft)'});
+    var dy0=BY+20;
+    s+=ln(xs,BY+12,xs,dy0+6,'var(--ink-soft)',1.2)+ln(cx,BY+12,cx,dy0+6,'var(--ink-soft)',1.2)+ln(xs,dy0,cx,dy0,'var(--ink-soft)',1.2);
+    s+=txt(xs+w/2,dy0+20,'Δx = '+S.x+' mm',{a:'middle',fs:fs,c:'var(--ink)',halo:1});
+    var fx=cx+ddx*0.45, fy=top+side*0.82+ddy*0.45;
+    s+=ln(fx,fy,cx+50,dy0+2,'var(--topic)',1.2)+txt(cx+54,dy0+20,'area A = '+aTxt(S.A)+' m²',{fs:fs,c:'var(--topic)',halo:1});
+    s+='</g>';
+    // ---- the exam graph: temperature across the slab ----
+    var XR=Math.max(S.x,S.keep?S.keep.x:0), XR_=XR<=10?10:XR<=50?50:200, st=XR_===10?2:XR_===50?10:50;
+    var G0=48, G1=272, Y0=292, Y1=72, gfs=13;
+    function gX(x){ return G0+x/XR_*(G1-G0); } function gY(T){ return Y0-T/100*(Y0-Y1); }
+    var g='<g transform="translate('+L.gx+','+L.gy+')">';
+    g+=txt((G0+G1)/2,30,'temperature across the slab',{a:'middle',fs:gfs,c:'var(--ink)',w:600});
+    g+=rect(gX(0),Y1,gX(S.x)-gX(0),Y0-Y1,M.col,' opacity=".35"');
+    for(var T=0;T<=100;T+=20){ g+=ln(G0,gY(T),G1,gY(T),'var(--panel-border)',1)+txt(G0-6,gY(T)+4.5,String(T),{a:'end',fs:12}); }
+    for(var x=0;x<=XR_+1e-9;x+=st){ g+=ln(gX(x),Y0,gX(x),Y0+5,'var(--ink-soft)',1)+txt(gX(x),Y0+19,String(x),{a:'middle',fs:12}); }
+    g+=ln(G0,Y1-6,G0,Y0,'var(--ink-soft)',1.4)+ln(G0,Y0,G1+6,Y0,'var(--ink-soft)',1.4);
+    g+=txt(G0-6,Y1-14,'T / °C',{fs:12,c:'var(--ink)'})+txt(G1+4,Y0+36,'x / mm',{a:'end',fs:12,c:'var(--ink)'});
+    if(S.keep){ var K=S.keep; g+=pl([[gX(0),gY(20+K.dT)],[gX(K.x),gY(20)],[gX(XR_),gY(20)]],'var(--ink-faint)',2,' stroke-dasharray="6 5"'); }
+    g+=pl([[gX(S.x),gY(TC)],[gX(XR_),gY(TC)]],'var(--topic)',2,' stroke-dasharray="3 4"');
+    g+=pl([[gX(0),gY(TH)],[gX(S.x),gY(TC)]],'var(--topic)',3);
+    g+='<circle cx="'+f1(gX(0))+'" cy="'+f1(gY(TH))+'" r="4.5" fill="'+heatCol(TH)+'" stroke="var(--ink)"/><circle cx="'+f1(gX(S.x))+'" cy="'+f1(gY(TC))+'" r="4.5" fill="'+heatCol(TC)+'" stroke="var(--ink)"/>';
+    g+=txt(G1,Y1+14,'hot face '+TH+' °C',{a:'end',fs:12,c:'var(--ink)',halo:1})+txt(G1,Y1+30,'cold face '+TC+' °C',{a:'end',fs:12,c:'var(--ink)',halo:1});
+    if(S.keep) g+=txt(G1,Y1+46,'- - kept',{a:'end',fs:12,c:'var(--ink-faint)',halo:1});
+    g+='</g>';
+    return {s:s+g, W:L.W, H:L.H, tall:L.tall};
+  }
+  function rateNote(){
+    var M=MATS[S.m], P=rateP(), k='';
+    if(S.keep){ var r=P/S.keep.P;
+      k=' The kept setup ('+MATS[S.keep.m].name.toLowerCase()+', '+aTxt(S.keep.A)+' m², '+S.keep.x+' mm, '+S.keep.dT+' K) gave '+num(S.keep.P)+' W, so this rate is <b>'+(Math.abs(r-1)<5e-4?'the same':num(r)+' times')+'</b>'+(Math.abs(r-1)<5e-4?'.':' the kept rate.'); }
+    if(running) return 'Energy is conducted through the '+M.name.toLowerCase()+' at a steady <b>'+num(P)+' W</b>: '+num(P*tS())+' J so far.';
+    if(S.t>=RT_END) return 'In 60 s, ΔQ = '+num(P)+' W × 60 s = <b>'+num(P*RT_END)+' J</b> was conducted through the slab.'+k;
+    return '<b>'+M.name+'</b>, k = '+kTxt(M.K)+' W m⁻¹ K⁻¹. Energy is conducted through the slab from the hot water to the cold water at <b>'+num(P)+' W</b>.'+(k||' Change one thing at a time, or press <b>Keep this</b> to compare.');
+  }
+  function rateStats(){
+    var P=rateP();
+    return stat('ΔQ/Δt', num(P)+' W', true)+stat('ΔT/Δx', num(S.dT/(S.x/1000))+' K m⁻¹')+stat('Time', tS()+' s')+stat('Energy ΔQ', num(P*tS())+' J');
+  }
+  var lastExpl='';
+  function rateExpl(){
+    var M=MATS[S.m], P=rateP(), h='<div class="eq">Δx = '+S.x+' mm = '+mTxt(S.x)+' m<br>ΔT = '+(20+S.dT)+' − 20 = '+S.dT+' K<br>'+
+      '[[ΔQ|Δt]] = kA[[ΔT|Δx]]<br>[[ΔQ|Δt]] = '+kTxt(M.K)+' × '+aTxt(S.A)+' × [['+S.dT+'|'+mTxt(S.x)+']]<br>[[ΔQ|Δt]] = '+num(P)+' W</div>';
+    if(tS()>0) h+='<div class="eq">ΔQ = [[ΔQ|Δt]] × Δt<br>ΔQ = '+num(P)+' × '+tS()+'<br>ΔQ = '+num(P*tS())+' J</div>';
+    h+='<p>The rate of thermal energy transfer by conduction is <b>proportional to</b> the thermal conductivity k, the area A and the temperature difference ΔT, and <b>inversely proportional to</b> the thickness Δx. Double A or ΔT and the rate doubles; double Δx and it halves.</p>'+
+      '<p>[[ΔT|Δx]] is the <b>temperature gradient</b>. The temperature falls in a straight line across the slab (the graph) because it is in a <b>steady state</b>: the energy going in at the hot face each second equals the energy leaving at the cold face.</p>'+
+      '<p>Metals have a large k: <b>free electrons</b> carry energy through them, as well as the vibrating particles passing it on. Polystyrene is mostly trapped air, a very poor conductor.</p>'+
+      '<p>The values of k are typical ones. The slab is not drawn to scale.</p>';
+    return FR(h);
+  }
+
+  /* ---------------- explanations ---------------- */
+  var EXPL={
+    cond:'<p>In a solid, the particles at the hot end vibrate more. They pass energy on to their neighbours, so energy is <b>conducted</b> along the rod.</p><p>Metals also have <b>free electrons</b>, which carry energy quickly along the rod. That is why metals are good conductors and glass is a poor one.</p><p>Fair test: the rods are the same length and thickness, in the same hot water, with the same amount of wax at the same distance.</p>',
+    conv:'<p>The water above the heat warms up and <b>expands</b>. The same mass now takes up a bigger volume, so its <b>density</b> is lower and it rises.</p><p>Cooler, denser water sinks to take its place. This flow is a <b>convection current</b>. It happens in liquids and gases, not in solids.</p><p>Heating at the top makes no current: the warm, less dense water is already at the top.</p>',
+    rad:'<p>All objects emit and absorb <b>infrared radiation</b>. The hotter an object, the more it emits.</p><p><b>Dark, matt</b> surfaces are good emitters and good absorbers. <b>Light, shiny</b> surfaces are poor emitters and poor absorbers: they reflect most of the radiation.</p><p>Radiation needs no particles, so it can travel through a vacuum.</p>'
+  };
+
+  /* ---------------- shared wiring ---------------- */
+  function draw(){
+    var p=part(), ex=exp(), o;
+    if(p==='cond'){ o=drawCond(); noteEl.innerHTML=condNote(); statsEl.innerHTML=condStats(); if(ex) condTable(); }
+    else if(p==='conv'){ o=drawConv(); noteEl.innerHTML=convNote(); statsEl.innerHTML=convStats(); if(ex) convTable(); }
+    else if(p==='rate'){ o=drawRate(); noteEl.innerHTML=rateNote(); statsEl.innerHTML=rateStats();
+      var h=rateExpl(); if(h!==lastExpl){ lastExpl=h; explEl.innerHTML=h; Array.prototype.forEach.call(explEl.querySelectorAll('.eq'), alignEquals); }
+      $('#ht-ao').textContent=aTxt(S.A)+' m²'; $('#ht-xo').textContent=S.x+' mm'; $('#ht-dto').textContent=S.dT+' K'; }
+    else { o=cans()?drawCans():drawCube(); noteEl.innerHTML=radNote(); statsEl.innerHTML=radStats(); if(ex) radTable(); }
+    svg.setAttribute('viewBox','0 0 '+o.W+' '+o.H); svg.classList.toggle('tall',!!o.tall);
+    svg.innerHTML=o.s;
+    $('#ht-do').textContent=R.d+' cm'; $('#ht-two').textContent=R.tw+' °C';
+    setPlayLabel();
+    cmpBtn.disabled=!(V.marks.length>=5) || V.cmp;
+    actBtn.disabled=!(V.t>0) || V.marks.length>=12;
+  }
+  function setPlayLabel(){
+    var p=part(), ex=exp(), lab;
+    if(p==='rad' && !cans() && ex) lab='Take reading';
+    else if(p==='rad' && cans() && ex) lab = R.can.length ? 'Next reading' : 'First reading';
+    else lab = running ? '&#10074;&#10074; Pause' : (ex && p==='cond' ? (MEAS && C.t>0 && C.t<CEND-1e-9 ? '&#9654; Carry on' : '&#9654; Start') : '&#9654; Play');
+    if(MEAS && p==='rad' && cans()) lab='&#9654; Heat for 2 minutes';
+    playBtn.innerHTML=lab;
+    var d = p==='rad' && cans() && ex && R.can.length && R.can[R.can.length-1].t>=10;
+    playBtn.disabled = !!d || (p==='rad' && cans() && ex && running);
+  }
+  function setRows(){
+    var p=part(), ex=exp() && p!=='rate', cn=cans(), rt=p==='rate';
+    $('#ht-mlab').hidden=$('#ht-mat').hidden=$('#ht-elab').hidden=$('#ht-ex').hidden=$('#ht-rsl').hidden=!rt;
+    keepBtn.hidden=!rt; expBtn.hidden=rt; statsEl.classList.toggle('two',rt); $('#ht-sum').textContent=rt?'Show working':'Show explanation'; lastExpl='';
+    $('#ht-jlab').hidden=$('#ht-jump').hidden=!(p==='cond' && !ex);
+    $('#ht-hlab').hidden=$('#ht-heat').hidden=p!=='conv';
+    $('#ht-slab').hidden=$('#ht-setup').hidden=p!=='rad';
+    $('#ht-flab').hidden=$('#ht-face').hidden=!(p==='rad' && !cn);
+    $('#ht-ilab').hidden=$('#ht-int').hidden=!(p==='rad' && cn && ex);
+    $('#ht-sliders').hidden=!(p==='rad' && !cn);
+    actBtn.hidden=cmpBtn.hidden=!(p==='conv' && ex);
+    $('#ht-clear').hidden=!ex; $('#ht-tablewrap').hidden=!ex; statsEl.hidden=ex;
+    slowBtn.hidden = p==='rad' && !cn;
+    if(MEAS){ playBtn.hidden = p==='rad' && !cn; $('#ht-reset').hidden = p==='rad' && !cn; }
+    explEl.innerHTML=EXPL[p]||'';
+    svg.setAttribute('tabindex', p==='rad' && !cn ? '0' : '-1');
+    svg.setAttribute('aria-label', rt ? 'A slab of '+MATS[S.m].name.toLowerCase()+' is the wall between hot water and cold water. An arrow shows energy conducted through it, and its particles vibrate more on the hot side. Beside it, a graph of temperature against distance across the slab.'
+      : p==='cond' ? 'A tank of hot water with rods of copper, aluminium, iron and glass sticking out of its side. A drawing pin is stuck with wax to each rod, 11 cm from the water.'
+      : p==='conv' ? 'A beaker of water on a tripod with a potassium permanganate crystal at the bottom on the left, heated from below or at the top. Purple dye shows how the water moves.'
+      : cn ? 'A radiant heater between two cans of water, one matt black and one shiny, each with a thermometer. '+(MEAS?'A stopwatch and a close-up of each thermometer are beside them.':'A temperature against time graph is beside them.')
+      : 'A Leslie cube of hot water with a thermometer through its lid, and an infrared detector on a bench joined to a millivoltmeter. A small picture shows the cube from above. Use the arrow keys to move the detector.');
+  }
+  function resetPart(){
+    stop();
+    var p=part();
+    if(p==='cond'){ condInit(); jumpSeg.pick(null); }
+    else if(p==='conv') convInit();
+    else if(p==='rate'){ S.t=0; S.keep=null; }
+    else { radInit(); if(cans()){ R.next=0; if(MEAS) takeCan(); } }
+    setRows(); draw();
+  }
+  function setMode(){ resetPart(); }
+
+  playBtn.addEventListener('click', function(){
+    var p=part(), ex=exp();
+    if(p==='rad' && !cans()){
+      if(ex){ if(Math.abs(R.ang-R.angT)<0.5) takeLeslie(); return; }
+      if(running){ stop(); draw(); return; }
+      R.t=0; faceSeg.pick('0'); turnTo(0); running=true; loop(); draw(); return;
+    }
+    if(p==='rad' && cans() && ex){
+      if(running) return;
+      if(!R.can.length){ R.next=0; takeCan(); draw(); return; }
+      R.justAdded=null; R.next=Math.min(10,R.can[R.can.length-1].t+(+intSeg.value())); running=true; loop(); draw(); return;
+    }
+    if(running){ stop(); draw(); return; }
+    if(p==='cond'){ if(C.t>=CEND-1e-9) condInit(); jumpSeg.pick(null); }
+    if(p==='conv' && V.t>=CVEND-1e-9) convInit();
+    if(p==='rate' && S.t>=RT_END-1e-9) S.t=0;
+    if(p==='rad' && R.t>=10) radInit();
+    running=true; loop(); draw();
+  });
+  actBtn.addEventListener('click', markFront);
+  cmpBtn.addEventListener('click', function(){ V.cmp=true; draw(); });
+  slowBtn.addEventListener('click', function(){ slowBtn.setAttribute('aria-pressed', String(!slowOn())); draw(); });
+  expBtn.addEventListener('click', function(){ expBtn.setAttribute('aria-pressed', String(!exp())); resetPart(); });
+  $('#ht-reset').addEventListener('click', function(){ resetPart(); });
+  $('#ht-clear').addEventListener('click', function(){ resetPart(); });
+  window.addEventListener('pagehide', stop);
+  var wasNarrow=narrow(); window.addEventListener('resize', function(){ if(narrow()!==wasNarrow){ wasNarrow=narrow(); draw(); } });
+
+  // ---------- teacher page (not in a workout frame): the teach kit ----------
+  // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
+     showing it on a projector: they know the physics, so the picture is the main display and the controls are small.
+     teachPage() hides the Explore | Questions switch (the questions are for students, in the workout frame, which is not
+     changed), adds a "Student version with questions" link, puts the note, readings, hint and working behind a Notes
+     button (in a card under the stage), moves the choices into one strip under the picture (or onto it), and makes the
+     picture as big as the window allows with its controls still on screen.
+     o = {
+       svg:    the picture (svg.view),
+       mode:   id of the Explore | Questions switch (leave out on a page that has none),
+       strip:  ids of choice blocks for the strip under the picture, in order (a .cgrid, or a label and its buttons in a div),
+       pic:    ids of choice blocks the picture itself does in layout B,
+       pin:    'tr' | 'tl' | 'br' | 'bl': layout B lays the pic blocks over that corner of the picture;
+               'hide': layout B hides them, as the picture already does that job (e.g. click a bar or a planet),
+       q:      {href, label} for the student version, or null,
+       layout: 'a' | 'b' | 'c' (default 'b'); ?layout= overrides it,
+       trial:  true shows a "Layout A | B | C" picker on the title line (while Alex compares),
+       onLayout: function(L), called after each change of layout
+     }
+     A: all the choices in the strip. B: the pic blocks on the picture (or hidden), the rest in the strip. C: the choices in
+     a narrow column beside the picture. Returns {fit, layout} or null in a frame. */
+  function teachPage(o){
+    if(/[?&]embed\b/.test(location.search) || window.self!==window.top) return null;
+    var $=function(id){ return document.getElementById(id); };
+    var root=document.documentElement, svg=o.svg, stage=svg.closest('.stage'), left=svg.closest('.stage > *');
+    var under=left.querySelector('.under'), side=stage.querySelector('.side'), head=document.querySelector('.page-head');
+    var strip=(o.strip||[]).map($).filter(Boolean), pics=(o.pic||[]).map($).filter(Boolean), L='b';
+    root.classList.add('teach');
+    if(!$('teach-kit-css')){
+      var st=document.createElement('style'); st.id='teach-kit-css';
+      st.textContent=''
+        +'.teach .page{max-width:1900px;padding-block:6px 24px;}'
+        +'.teach .home-link{min-height:32px;margin:0;}'
+        +'.teach .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 16px;margin-bottom:8px;}'
+        +'.teach .page-head .eyebrow{display:none;}'
+        +'.teach .page-head h1{font-size:26px;}'
+        +'.tk-q{font:600 13px var(--font-mono,monospace);color:var(--topic,var(--accent));text-decoration:none;min-height:32px;display:inline-flex;align-items:center;}'
+        +'.tk-q:hover{text-decoration:underline;}'
+        +'.tk-lay{margin-left:auto;display:flex;align-items:center;gap:8px;font:12.5px var(--font-mono,monospace);color:var(--ink-soft);}'
+        +'.tk-lay .seg button{min-height:32px;padding:4px 12px;}'
+        +'.teach .stage{padding:12px;gap:12px 18px;grid-template-columns:minmax(0,1fr);}'
+        +'.teach .view{max-height:none;}'
+        +'.teach .side{display:none;}'
+        +'.teach .under{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:8px;gap:8px 18px;align-items:flex-end;}'
+        +'.teach .under .sliders{flex:1 1 340px;}'
+        // small controls: the picture is the display (Alex, 24 Nov 2026: zoomed in on a projector the full-size buttons were huge)
+        +'.teach .under .btn{min-height:36px;padding:5px 12px;font-size:14.5px;border-radius:8px;}'
+        +'.teach .under .btn-group{gap:6px;}'
+        // bigger text that may take two lines ("No / epicycles"), so a group stays narrow (Alex, 24 Nov 2026)
+        +'.teach .tk-strip .seg button,.teach .tk-strip .jumprow button{min-height:36px;padding:3px 9px;font-size:14.5px;line-height:1.15;white-space:normal;max-width:calc(10ch + 24px);text-align:center;flex:0 0 auto;}'
+        +'.teach .tk-strip .rowlab,.teach .under .lab{font-size:12.5px;margin-bottom:2px;}'
+        +'.teach .under input[type=range]{min-height:20px;}'
+        +'.tk-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;}'
+        +'.tk-strip:empty{display:none;}'
+        +'.tk-strip>*{margin:0;}'
+        +'.tk-pic{position:relative;margin-inline:auto;}'
+        +'.tk-on{position:absolute;display:flex;flex-direction:column;gap:4px;padding:3px;border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,transparent);max-width:calc(100% - 12px);}'
+        +'.tk-on:empty{display:none;}'
+        +'.tk-on.tr{top:6px;right:6px;align-items:flex-end;}.tk-on.tl{top:6px;left:6px;}.tk-on.br{bottom:6px;right:6px;align-items:flex-end;}.tk-on.bl{bottom:6px;left:6px;}'
+        +'.tk-on .rowlab{display:none;}'
+        +'.tk-on .cgrid.kit,.tk-on .cgrid.kit>.cgroup{gap:0;}'
+        +'.tk-on .seg button{min-height:26px;padding:2px 8px;font-size:11.5px;}'
+        +'.tk-on .seg{flex-wrap:wrap;justify-content:flex-end;}'
+        +'.tk-notes{margin-top:12px;padding:14px;}'
+        +'.tk-notes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 18px;align-items:start;}'
+        +'.tk-notes .note{min-height:0;}'
+        +'.lay-c .stage{grid-template-columns:minmax(0,1fr) 250px;}'
+        +'.lay-c .side{display:flex;}'
+        +'@media (max-width:860px){ .lay-c .stage{grid-template-columns:minmax(0,1fr);} }';
+      document.head.appendChild(st);
+    }
+    // the title line: back link, title, student version, layout picker
+    var home=document.querySelector('.home-link'); if(home && head) head.insertBefore(home, head.firstChild);
+    if(o.q && head){ var a=document.createElement('a'); a.className='tk-q'; a.href=o.q.href; a.innerHTML=o.q.label||'Student version with questions &rarr;'; head.appendChild(a); }
+    if(o.mode && $(o.mode)) $(o.mode).hidden=true;   // the Choice kit then hides "Try the questions" too
+    // Notes: everything left in the side column that is not a choice
+    var notes=document.createElement('div'); notes.className='card tk-notes'; notes.hidden=true;
+    var inner=document.createElement('div'); notes.appendChild(inner);
+    Array.prototype.slice.call(side.children).forEach(function(c){ if(c.id!==o.mode && strip.indexOf(c)<0 && pics.indexOf(c)<0) inner.appendChild(c); });
+    stage.parentNode.insertBefore(notes, stage.nextSibling);
+    // Notes goes in the main button row: the one with "Try the questions" if there is one (a page may have a hidden Questions row first)
+    var tq=under.querySelector('.btn-group .to-q'), bg=tq?tq.parentNode:under.querySelector('.btn-group'), nb=document.createElement('button');
+    nb.className='btn'; nb.type='button'; nb.textContent='Notes'; nb.setAttribute('aria-expanded','false');
+    var toq=bg.querySelector('.to-q'); bg.insertBefore(nb, toq||null);
+    nb.addEventListener('click',function(){ notes.hidden=!notes.hidden; nb.setAttribute('aria-expanded',notes.hidden?'false':'true'); if(!notes.hidden) notes.scrollIntoView({block:'nearest'}); });
+    // where the choices go
+    var row=document.createElement('div'); row.className='tk-strip'; under.insertBefore(row, under.firstChild);
+    var wrap=document.createElement('div'); wrap.className='tk-pic'; svg.parentNode.insertBefore(wrap, svg); wrap.appendChild(svg);
+    var on=document.createElement('div'); on.className='tk-on '+(o.pin||'tr'); wrap.appendChild(on);
+    function fit(){
+      svg.style.maxHeight=''; wrap.style.maxWidth='';
+      if(window.innerWidth<=560) return;
+      var r=stage.getBoundingClientRect(), sv=svg.getBoundingClientRect(), rest=r.height-sv.height;
+      if(L==='c') rest=Math.max(0, left.getBoundingClientRect().height-sv.height)+24;
+      var mh=Math.max(260, Math.floor(window.innerHeight-(r.top+window.scrollY)-rest-12));
+      svg.style.maxHeight=mh+'px';
+      // the box round the picture is only as wide as the picture drawn, so anything laid on a corner stays on it
+      var vb=svg.viewBox && svg.viewBox.baseVal;
+      if(vb && vb.height) wrap.style.maxWidth=Math.floor(mh*vb.width/vb.height)+'px';
+    }
+    function layout(x){
+      L=x; root.classList.remove('lay-a','lay-b','lay-c'); root.classList.add('lay-'+x);
+      var hide=x==='b' && o.pin==='hide';
+      if(x==='c'){ strip.concat(pics).forEach(function(e){ side.appendChild(e); }); }
+      else{
+        strip.forEach(function(e){ row.appendChild(e); });
+        pics.forEach(function(e){ (x==='b' && !hide ? on : row).appendChild(e); });
+      }
+      pics.forEach(function(e){ e.style.display=hide?'none':''; });
+      if(lp) Array.prototype.forEach.call(lp.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-l')===x?'true':'false'); });
+      if(o.trial){ try{ var u=new URL(location.href); u.searchParams.set('layout',x); history.replaceState(null,'',u.href); }catch(e){} }
+      if(o.onLayout) o.onLayout(x);
+      fit();
+    }
+    var lp=null;
+    if(o.trial && head){
+      lp=document.createElement('div'); lp.className='tk-lay';
+      lp.innerHTML='<span id="tk-lay-lab">Layout</span><div class="seg pick fit" role="group" aria-labelledby="tk-lay-lab"><button type="button" data-l="a">A</button><button type="button" data-l="b">B</button><button type="button" data-l="c">C</button></div>';
+      head.appendChild(lp);
+      lp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) layout(b.getAttribute('data-l')); });
+    }
+    layout((location.search.match(/[?&]layout=([abc])\b/)||[])[1]||o.layout||'b');
+    window.addEventListener('resize',fit); window.addEventListener('load',fit); setTimeout(fit,0);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if(window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(fit); }).observe(under);
+    return {fit:fit, layout:function(){ return L; }};
+  }
+  // ---- end of teach kit ----
+  if(!MEAS && !/[?&]embed\b/.test(location.search) && window.self===window.top){
+    document.querySelector('.stage .under').appendChild(document.getElementById('ht-tablewrap'));   // the Experiment readings stay under the picture, not behind Notes
+    teachPage({svg:document.getElementById('ht-svg'), strip:['ht-cgrid'],   // no Questions on this page
+      q:PW_LEVEL==='ib'?null:{href:'../heat-transfer-practical.html#experiment', label:'Student version: core practical &rarr;'}});
+  }
+  condInit(); convInit(); radInit(); R.next=0;
+  setMode();
+})();
+</script><script id="choice-kit-js">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
+   A group of choices with one chosen gets a track round it (class pick); a .to-q button opens the questions from Explore. */
+(function(){
+  function on(b){ return b.getAttribute('aria-pressed')==='true' || b.classList.contains('is-on'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function mark(s){
+    if(!s.classList.contains('pick')){
+      var n=0; Array.prototype.forEach.call(s.children, function(b){ if(b.tagName==='BUTTON' && on(b)) n++; });
+      if(n===1) s.classList.add('pick');
+    }
+    if(s.classList.contains('pick') && !s.hasAttribute('data-fit')){
+      var d=getComputedStyle(s).display;
+      if(d!=='none'){ s.setAttribute('data-fit','1'); if(d.indexOf('flex')>=0) s.classList.add('fit'); }
+    }
+  }
+  each('.seg:not(.tabs):not(.mode):not(.apps)', function(s){
+    mark(s);
+    if(window.MutationObserver) new MutationObserver(function(){ mark(s); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-pressed','class']});
+  });
+  // Choice rows: wrap each .rowlab and the control after it in a .cgroup (label above, groups side by side).
+  // A group is hidden when everything in it is hidden, so pages that hide a row's label and control still work.
+  function shown(e){ return !e.hidden && e.style.display!=='none'; }
+  each('.cgrid:not(.kit)', function(g){
+    var kids=Array.prototype.slice.call(g.children), groups=[];
+    for(var i=0;i<kids.length;i++){
+      var w=document.createElement('div'); w.className='cgroup';
+      g.insertBefore(w, kids[i]); w.appendChild(kids[i]);
+      if(kids[i].classList.contains('rowlab') && kids[i+1]){ w.appendChild(kids[i+1]); i++; }
+      groups.push(w);
+    }
+    g.classList.add('kit'); if(groups.length===1) g.classList.add('one');
+    groups.forEach(function(w){
+      function sync(){ var any=false; Array.prototype.forEach.call(w.children, function(c){ if(shown(c)) any=true; }); w.hidden=!any; }
+      sync();
+      if(window.MutationObserver) Array.prototype.forEach.call(w.children, function(c){ new MutationObserver(sync).observe(c, {attributes:true, attributeFilter:['hidden','style']}); });
+    });
+  });
+  each('.to-q[data-mode]', function(b){
+    var seg=document.getElementById(b.getAttribute('data-mode')); if(!seg) return;
+    var bs=seg.querySelectorAll('button');
+    function sync(){ b.hidden=!on(bs[0]) || !seg.getClientRects().length; }   // hidden too when the page hides its mode switch (e.g. at a level with no questions)
+    b.addEventListener('click', function(){ bs[1].click(); bs[1].focus(); });
+    if(window.MutationObserver) new MutationObserver(sync).observe(seg, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    document.addEventListener('click', function(){ setTimeout(sync, 0); });
+    sync(); setTimeout(sync, 0);
+  });
+})();
+</script>
+<footer class="pw-licence" style="max-width:1400px;margin:32px auto 0;padding:8px 20px 24px;font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-faint,#6b6b6b)">&copy; 2026 Physics Workout by Alexander Robson &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="color:inherit;display:inline-block;padding:12px 0">CC BY-NC-SA 4.0</a>: share and adapt with credit, not for sale.<script>if(/[?&]embed\b/.test(location.search)||window.self!==window.top)document.currentScript.parentNode.hidden=true;</script></footer>
+</body>
+</html>

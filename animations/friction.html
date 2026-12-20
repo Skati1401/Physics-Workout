@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friction Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive physics animation. Magnified surfaces rubbing over each other, dry and with a lubricant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5;
+    --bg-grid:rgba(29,41,61,0.055);
+    --panel:#ffffff;
+    --panel-border:#d7dce4;
+    --ink:#182233;
+    --ink-soft:#4c5668;
+    --ink-faint:#8993a5;
+    --accent:#d9720c;
+    --accent-soft:#fdead2;
+    --good:#15803d;
+    --good-soft:#dcf5e3;
+    --bad:#c0311a;
+    --bad-soft:#fbe1db;
+    --shadow:0 10px 26px -14px rgba(24,34,51,0.28);
+
+    --block:#c2560c;       --block-soft:#fbe4cd;
+    --floor:#5b6577;       --floor-soft:#dde2ea;
+    --oil:#d19a06;         --oil-soft:rgba(240,190,40,0.45);
+    --push:#2158d1;
+    --spark:#ff7a1a;
+
+    --font-display:'Big Shoulders',system-ui,sans-serif;
+    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+      --panel:#1b212e; --panel-border:#2c3444;
+      --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+      --accent:#ff9a3d; --accent-soft:#3a2712;
+      --good:#4ade80; --good-soft:#123321;
+      --bad:#f27159; --bad-soft:#3a1712;
+      --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+      --block:#ff9f5c; --block-soft:#3a2413;
+      --floor:#9aa5b8; --floor-soft:#2a3240;
+      --oil:#f5c542; --oil-soft:rgba(240,190,40,0.32);
+      --push:#7da3ff;
+      --spark:#ffb15c;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+    --panel:#1b212e; --panel-border:#2c3444;
+    --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+    --accent:#ff9a3d; --accent-soft:#3a2712;
+    --good:#4ade80; --good-soft:#123321;
+    --bad:#f27159; --bad-soft:#3a1712;
+    --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+    --block:#ff9f5c; --block-soft:#3a2413;
+    --floor:#9aa5b8; --floor-soft:#2a3240;
+    --oil:#f5c542; --oil-soft:rgba(240,190,40,0.32);
+    --push:#7da3ff;
+    --spark:#ffb15c;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/34px 100%,
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important;}
+  button{font:inherit;color:inherit;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  .page{max-width:1400px;margin-inline:auto;padding-inline:20px;padding-block:20px 60px;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:0.2px;text-wrap:balance;margin:0;}
+  p{margin:0;line-height:1.55;}
+
+  .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px var(--font-mono);color:var(--ink-soft);text-decoration:none;}
+  .home-link:hover{color:var(--accent);}
+  .page-head{margin-bottom:18px;}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:6px;}
+  .page-head h1{font-size:clamp(28px,5vw,38px);color:var(--ink);}
+
+  .card{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;box-shadow:var(--shadow);}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:9px;
+    padding:9px 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn:hover{border-color:var(--ink-faint);}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .btn-primary:hover{opacity:.88;border-color:var(--ink);}
+  .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);}
+
+  /* control bar: zoom-in picture, buttons, status */
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:12px 16px;margin-bottom:16px;}
+  .zoom-pic{width:130px;height:auto;flex:none;}
+  .zoom-note{font-size:14px;color:var(--ink-soft);flex:1 1 260px;}
+  .zoom-note b{color:var(--ink);}
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;}
+  .status{font:500 13px var(--font-mono);color:var(--ink-soft);min-height:1.4em;flex-basis:100%;}
+
+  /* one row per case: picture left, readings right */
+  .case{padding:16px 18px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px 22px;align-items:start;}
+  .case-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;}
+  .case-head h2{font-size:30px;line-height:1;}
+  .tag{font:500 11.5px var(--font-mono);color:var(--ink-soft);background:var(--bg);border:1px solid var(--panel-border);border-radius:4px;padding:1px 6px;}
+  .view{width:100%;height:auto;display:block;border-radius:10px;background:var(--bg);border:1px solid var(--panel-border);}
+  @media (max-width:860px){ .case{grid-template-columns:1fr;} }
+
+  .meters{display:grid;gap:12px;}
+  .meter-label{display:flex;justify-content:space-between;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);margin-bottom:4px;}
+  .meter-label span:last-child{color:var(--ink);}
+  .bar{height:14px;border-radius:999px;background:var(--bg);border:1px solid var(--panel-border);overflow:hidden;}
+  .bar i{display:block;height:100%;width:100%;border-radius:999px;transform-origin:left center;transform:scaleX(0);}
+  .bar.push i{background:var(--push);}
+  .bar.heat i{background:linear-gradient(90deg,#f5c542,var(--bad));}
+  .notes{margin:4px 0 0;padding-left:18px;line-height:1.5;color:var(--ink-soft);font-size:14px;}
+  .notes li{margin-bottom:5px;}
+  .notes b{color:var(--ink);}
+
+  /* svg parts */
+  .s-floor{fill:var(--floor-soft);stroke:var(--floor);stroke-width:2;stroke-linejoin:round;}
+  .s-block{fill:var(--block-soft);stroke:var(--block);stroke-width:2;stroke-linejoin:round;}
+  .s-oil{fill:var(--oil-soft);stroke:var(--oil);stroke-width:1.5;}
+  .s-mol{fill:var(--oil);}
+  .s-spark{fill:var(--spark);}
+  .s-label{font:600 15px var(--font-mono);fill:var(--ink-soft);}
+  .s-label.block{fill:var(--block);}
+  .s-label.oil{fill:var(--oil);}
+  .s-arrow{stroke-width:6;stroke-linecap:round;}
+  .s-arrow.push{stroke:var(--push);}
+  .s-arrow.fric{stroke:var(--bad);}
+  .s-head.push{fill:var(--push);}
+  .s-head.fric{fill:var(--bad);}
+  .s-flabel{font:600 15px var(--font-mono);}
+  .s-flabel.push{fill:var(--push);}
+  .s-flabel.fric{fill:var(--bad);}
+  .s-lead{stroke:var(--ink-faint);stroke-width:1.5;}
+  .s-touch{fill:none;stroke:var(--bad);stroke-width:2.5;}
+  .s-thumb-block{fill:var(--block-soft);stroke:var(--block);stroke-width:2;}
+  .s-thumb-floor{fill:var(--floor-soft);stroke:var(--floor);stroke-width:2;}
+  .s-thumb-lens{fill:none;stroke:var(--ink);stroke-width:2.5;}
+  /* level switch on the title line */
+  .title-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+  .seg{display:inline-flex;flex-wrap:nowrap;}
+  .seg button{font:600 12.5px var(--font-mono);padding:8px 12px;min-height:44px;border:1px solid var(--panel-border);background:var(--panel);color:var(--ink);cursor:pointer;margin-left:-1px;}
+  .seg button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  .seg button:last-child{border-radius:0 8px 8px 0;}
+  .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .seg.wrap{flex-wrap:wrap;gap:6px;}
+  .seg.wrap button{border-radius:8px;margin-left:0;}
+
+  /* IB: static and dynamic friction */
+  .case.mu{grid-template-columns:minmax(0,1fr) 390px;}
+  @media (max-width:860px){ .case.mu{grid-template-columns:1fr;} }
+  .mu-left{display:grid;gap:10px;min-width:0;}
+  .mu-right{display:grid;gap:12px;align-content:start;min-width:0;}
+  .ctl-label{font:600 12px var(--font-mono);color:var(--ink-soft);margin-bottom:5px;}
+  .slider-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font:600 13px var(--font-mono);}
+  .slider-row input{width:100%;min-height:44px;accent-color:var(--block);}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .stat{background:var(--bg);border:1px solid var(--panel-border);border-radius:9px;padding:6px 10px;display:flex;flex-direction:column;justify-content:space-between;}
+  .stat .k{font:600 12px var(--font-mono);color:var(--ink-soft);}
+  .stat .v{font:600 18px var(--font-mono);color:var(--ink);}
+  .wk{display:grid;grid-template-columns:auto auto 1fr;gap:3px 6px;align-items:center;font:500 13.5px var(--font-mono);margin-top:6px;}
+  .wk .l{text-align:right;}
+  .wk .gap{grid-column:1/-1;height:6px;}
+  details.work summary{cursor:pointer;font:600 13px var(--font-mono);min-height:30px;}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25;}
+  .frac>span{padding:0 .25em;white-space:nowrap;}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor;}
+  .mu-note{font-size:14px;color:var(--ink-soft);min-height:2.6em;}
+  .g-axis{stroke:var(--ink-soft);stroke-width:2;}
+  .g-grid{stroke:var(--panel-border);stroke-width:1;}
+  .g-tick{font:500 17px var(--font-mono);fill:var(--ink-soft);}
+  .g-title{font:600 19px var(--font-mono);fill:var(--ink);}
+  .g-theory{fill:none;stroke:var(--ink-faint);stroke-width:2.5;stroke-dasharray:8 6;}
+  .g-guide{stroke:var(--ink-faint);stroke-width:1.5;stroke-dasharray:3 5;}
+  .g-data{fill:none;stroke:var(--bad);stroke-width:3.5;stroke-linejoin:round;}
+  .g-dot{fill:var(--bad);}
+  .s-arrow.vert{stroke:var(--ink-soft);}
+  .s-head.vert{fill:var(--ink-soft);}
+  .s-flabel.vert{fill:var(--ink-soft);}
+  .s-tickm{stroke:var(--floor);stroke-width:2;}
+  .s-tickt{font:500 14px var(--font-mono);fill:var(--ink-faint);}
+  .s-ground{fill:var(--floor-soft);stroke:var(--floor);stroke-width:2;}
+  .s-solid{fill:var(--block-soft);stroke:var(--block);stroke-width:2.5;}
+  /* batch 4 (11 Nov 2026): the block and the floor are solid objects, with a lit top and a darker side */
+  :root{--block-f:#f1c08d;--block-t:#f9dcba;--block-s:#c98a4c;--block-ink:#43210a;--floor-f:#c3cad6;--floor-t:#dde2ea;--floor-s:#8f99aa;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--block-f:#8a4f22;--block-t:#a96a38;--block-s:#5f3414;--block-ink:#fff3e6;--floor-f:#3a4254;--floor-t:#4c566b;--floor-s:#262c39;} }
+  :root[data-theme="dark"]{--block-f:#8a4f22;--block-t:#a96a38;--block-s:#5f3414;--block-ink:#fff3e6;--floor-f:#3a4254;--floor-t:#4c566b;--floor-s:#262c39;}
+  .s-floor{fill:var(--floor-f);stroke:var(--floor-s);}
+  .s-block{fill:var(--block-f);stroke:var(--block-s);}
+  .s-label.block{fill:var(--block-ink);}
+  .s-lite{fill:#fff;opacity:.3;pointer-events:none;}
+  .s-shade{fill:#000;opacity:.13;pointer-events:none;}
+  .s-thumb-block{fill:var(--block-f);stroke:none;} .s-thumb-block-t{fill:var(--block-t);} .s-thumb-block-s{fill:var(--block-s);}
+  .s-thumb-floor{fill:var(--floor-f);stroke:none;} .s-thumb-floor-t{fill:var(--floor-t);} .s-thumb-floor-s{fill:var(--floor-s);}
+  .s-ground{fill:var(--floor-f);stroke:none;} .s-ground-t{fill:var(--floor-t);}
+  .s-solid{fill:var(--block-f);stroke:none;} .s-solid-t{fill:var(--block-t);} .s-solid-s{fill:var(--block-s);}
+  .s-tickm{stroke:var(--ink-soft);} .s-tickt{fill:var(--ink);}
+  .s-flabel{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;}
+  #view-dry .s-flabel.fric,#view-oil .s-flabel.fric{stroke:var(--block-f);}
+</style>
+<style id="choice-kit">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
+.seg.pick{background:var(--bg);box-shadow:inset 0 0 0 1px var(--panel-border);border-radius:8px;}
+.seg.pick.fit{width:fit-content;max-width:100%;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on){background:var(--panel);border-color:var(--panel-border);box-shadow:0 1px 2px rgba(20,20,19,.1);}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{background:var(--topic-soft,var(--panel));border-color:var(--topic,var(--ink-faint));}
+.seg.mode{display:flex;flex-wrap:nowrap;align-self:stretch;flex-grow:1;background:var(--bg);box-shadow:0 0 0 1px var(--panel-border);border-radius:11px;padding:3px;gap:3px;}
+.seg.mode>button:nth-child(n){flex:1 1 0;min-height:38px;margin-left:0;padding:6px 12px;border-radius:8px;white-space:nowrap;font:600 14.5px var(--font-body,inherit);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]){background:transparent;border-color:transparent;color:var(--ink);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode>button:nth-child(n)[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel);}
+/* Choice rows (13 Nov 2026, Alex): in a .cgrid the label sits above its group, each group is only as wide as its
+   buttons, and short groups share a row, as on dc-motor.html. The script wraps each label and its control in a .cgroup. */
+.cgrid.kit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;}
+.cgrid.kit>.cgroup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;}
+/* a row of one group (e.g. Graph under the picture) keeps its label beside it, to save height */
+.cgrid.kit.one>.cgroup{flex-direction:row;align-items:center;gap:10px;}
+.cgrid.kit>.cgroup[hidden]{display:none;}
+.cgrid.kit>.cgroup>.rowlab{font:12.5px var(--font-mono,ui-monospace,monospace);color:var(--ink-soft);}
+.cgrid.kit>.cgroup>.seg{display:flex;flex-wrap:wrap;max-width:100%;}
+.cgrid.kit>.cgroup>.seg>button{flex:0 1 auto;}
+.to-q[hidden]{display:none!important;}
+.to-q:nth-child(n){border-style:dashed;border-color:var(--ink);font-weight:600;}
+/* One button look (Alex, 10 Dec 2026): every unselected button and option has the same fill and a clear border,
+   lighter than the panel in dark mode so it reads as a button. Selected options fill with the topic colour; Play is .btn-primary. */
+:root{--btn-bg:var(--panel);--btn-line:var(--panel-border);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-bg:#283042;--btn-line:#5a667e;}}
+:root[data-theme="dark"]{--btn-bg:#283042;--btn-line:#5a667e;}
+.btn:not(.btn-primary):not([aria-pressed="true"]),.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on){background:var(--btn-bg);border-color:var(--btn-line);}
+.to-q:nth-child(n){border-color:var(--ink);}
+.btn:not(.btn-primary):not([aria-pressed="true"]):not(:disabled):hover{border-color:var(--ink-soft);}
+.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{border-color:var(--topic);}
+</style>
+<script>
+  // Visit counter (GoatCounter: no cookies, no personal data). Skipped when a page is embedded in a workout, so a visit counts once.
+  // pwCountTab(tab, label): counts each workout tab once per visit as a GoatCounter event (path "page#tab"), skipped in frames the same way.
+  (function(){
+    var off = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var seen = {}, queue = [];
+    function send(e){ try { window.goatcounter.count(e); } catch (x) {} }
+    window.pwCountTab = function(tab, label){
+      if (off || !tab || seen[tab]) return;
+      seen[tab] = 1;
+      var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+      var e = { path: page + '#' + tab, title: (label || tab) + ' \u00b7 ' + document.title, event: true };
+      if (window.goatcounter && window.goatcounter.count) send(e); else queue.push(e);
+    };
+    if (off) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://physics-workout.goatcounter.com/count');
+    s.onload = function(){ var q = queue; queue = []; q.forEach(send); };
+    document.head.appendChild(s);
+  })();
+</script>
+<!-- pw-review -->
+<script>
+  // Draft tags and Alex's reviewer button (tools/review/drafts.py writes this block; edit tools/review/snippet.html, then run drafts.py sync).
+  // A page is Draft while its row in tools/REVIEW.md is not ✅: <meta name="pw-draft"> on the page, data-draft on its list cards.
+  // ?reviewer (once, on any page) turns on reviewer mode in this browser; ?reviewer=off turns it off.
+  (function(){
+    var on = false, embed = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var m = /[?&]reviewer(?:=([^&]*))?/.exec(location.search);
+    on = !!m && m[1] !== 'off';
+    try {
+      if (m) { if (m[1] === 'off') localStorage.removeItem('pw-reviewer'); else localStorage.setItem('pw-reviewer', '1'); }
+      else on = localStorage.getItem('pw-reviewer') === '1';
+    } catch (e) {}
+    // Teacher-only cards (Alex, 6 Dec 2026): anything marked data-teacher-only on a list is hidden
+    // unless reviewer mode is on. Added here, in <head>, so the cards never flash up for students.
+    var hide = document.createElement('style');
+    hide.textContent = on ? '[data-teacher-only]{outline:2px dashed #b54708;outline-offset:3px;border-radius:12px}'
+      : '[data-teacher-only]{display:none!important}';
+    document.head.appendChild(hide);
+    var CSS = '.pw-draft{display:inline-block;vertical-align:middle;margin-left:10px;font:600 11.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--bad,#b42318);border:1px dashed currentColor;border-radius:5px;padding:1px 7px;white-space:nowrap}'
+      + '.act-top .pw-draft{margin-left:auto;flex:none}.act-top .pw-draft~.cp-tag,.act-top .pw-draft~.ta-tag{margin-left:0}'
+      + 'a[data-draft]{position:relative}.pw-draft.pw-corner{position:absolute;top:10px;right:10px;margin:0;background:var(--panel,#fff)}'
+      + '.pw-check{display:inline-block;vertical-align:middle;margin-left:8px;font:600 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#1a7f37;border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}'
+      + '.pw-check:hover{background:#116329}.pw-check:focus-visible{outline:2px solid #1a7f37;outline-offset:2px}'
+      + '.pw-reviewer{position:fixed;left:10px;bottom:10px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:#1d2433;color:#fff;border-radius:6px;padding:4px 9px;opacity:.85}'
+      + '.pw-reviewer a{color:#ffc83d}';
+    function tag(){ var t = document.createElement('span'); t.className = 'pw-draft'; t.title = 'Not yet checked'; t.textContent = 'Draft'; return t; }
+    function go(){
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var meta = document.querySelector('meta[name="pw-draft"]'), h1 = document.querySelector('h1');
+      if (meta && h1 && !embed) {
+        h1.appendChild(tag());
+        if (on) {
+          var page = meta.getAttribute('content'), b = document.createElement('a');
+          b.className = 'pw-check'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = '✓ Checked';
+          b.title = 'Opens a GitHub issue. Submit it and the Draft tag goes in a minute or two.';
+          b.href = 'https://github.com/Skati1401/Physics-Workout/issues/new?title=' + encodeURIComponent('Checked: ' + page)
+            + '&body=' + encodeURIComponent('Submit this issue to mark `' + page + '` as checked. The Draft tag goes in a minute or two, and the issue closes itself.');
+          h1.appendChild(b);
+        }
+      }
+      document.querySelectorAll('a[data-draft]').forEach(function(a){
+        if (a.querySelector('.pw-draft')) return;
+        var t = tag(), top = a.querySelector('.act-top');
+        if (top) top.insertBefore(t, top.querySelector('.cp-tag,.ta-tag'));
+        else { t.className += ' pw-corner'; a.appendChild(t); }
+      });
+      if (on) document.querySelectorAll('[data-teacher-only]').forEach(function(el){
+        var t = document.createElement('span'); t.className = 'pw-draft pw-teacher'; t.textContent = 'Hidden from students';
+        t.style.color = '#b54708';
+        var h = el.matches('section') ? el.querySelector('h2') : el.querySelector('h3');
+        if (h && !h.querySelector('.pw-teacher')) h.appendChild(t);
+      });
+      // No tag on a unit or theme heading (Alex, 12 Nov 2026): only the pages and their cards.
+      if (on && !embed) {
+        // Carry ?reviewer in every link to another page of the site, so reviewer mode survives
+        // browsers that clear site storage (school Chromebooks) and pages cached from before.
+        var carry = function(a){
+          try {
+            var u = new URL(a.href, location.href);
+            if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || u.searchParams.has('reviewer')) return;
+            u.searchParams.set('reviewer', ''); a.href = u.href.replace('reviewer=', 'reviewer');
+          } catch (e) {}
+        };
+        document.querySelectorAll('a[href]').forEach(carry);
+        ['click', 'auxclick', 'contextmenu'].forEach(function(ev){
+          document.addEventListener(ev, function(e){ var a = e.target.closest && e.target.closest('a[href]'); if (a) carry(a); }, true);
+        });
+        var r = document.createElement('div'); r.className = 'pw-reviewer';
+        r.innerHTML = 'Reviewer mode · <a href="' + location.pathname + '?reviewer=off">turn off</a>';
+        document.body.appendChild(r);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  })();
+</script>
+<!-- /pw-review -->
+<meta name="pw-draft" content="animations/friction.html">
+<!-- pw-display -->
+<meta name="pw-dark" content="ok">
+<style>
+/* Aa · Display panel (tools/display/snippet.html, put in every page by tools/display/sync.py; never edit a page's copy) */
+html[data-pw-size=large] .page,html[data-pw-size=large] body.pw-nopage{zoom:1.125}
+html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.25}
+/* Phones (TODO 3p, Alex 11 Dec 2026): Extra large acts as Large, as a 390 px phone at 1.25 is too narrow for some pictures */
+@media (max-width:640px){html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.125}}
+.pw-disp-btn{flex:none;order:99;margin-left:auto;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--panel-border,#d0d5dd);background:var(--panel,#fff);color:var(--ink,#1a1a1a);font:600 14px/1.2 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pw-disp-btn.pw-float{position:absolute;top:10px;right:12px;z-index:30}
+.pw-disp-btn:focus-visible,.pw-disp button:focus-visible{outline:3px solid var(--accent,#0b6bcb);outline-offset:2px}
+.pw-disp{position:fixed;z-index:1000;top:56px;right:max(12px,2vw);width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 72px);overflow:auto;box-sizing:border-box;background:var(--panel,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--panel-border,#d0d5dd);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 18px 16px;font:15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:left;zoom:1}
+.pw-disp[hidden]{display:none}
+.pw-disp h2{font:800 26px/1.1 'Big Shoulders',system-ui,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:center;color:var(--ink,#1a1a1a)}
+.pw-disp h3{font:600 14px/1.3 'IBM Plex Sans',system-ui,sans-serif;margin:12px 0 6px;color:var(--ink-soft,#444)}
+.pw-disp .pw-opts{display:flex;flex-wrap:wrap;gap:6px}
+.pw-disp .pw-opt{min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:var(--bg,#f6f7f9);color:var(--ink,#1a1a1a);font-size:15px;cursor:pointer}
+.pw-disp .pw-opt[aria-pressed=true]{border-color:var(--accent,#0b6bcb);box-shadow:inset 0 0 0 1px var(--accent,#0b6bcb);font-weight:700}
+.pw-disp .pw-x{border:0;background:none;color:var(--ink,#1a1a1a);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+.pw-disp .pw-note{margin:10px 0 0;font-size:13px;color:var(--ink-soft,#444)}
+.pw-disp .pw-reset{margin-top:12px;min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:none;color:var(--ink-soft,#444);cursor:pointer;font:500 14px 'IBM Plex Sans',system-ui,sans-serif}
+@media print{.pw-disp-btn,.pw-disp{display:none!important}}
+</style>
+<script>
+/* Display settings: Light | Dark | Match my device, font, text size, saved per device under pw-display-v1.
+   Dark mode only where <meta name="pw-dark" content="ok"> (tools/display/dark-pages.txt); every other page stays light.
+   In a frame (?embed or an iframe) there is no button: the page follows the saved choice (theme and font; the parent's zoom already scales it). */
+(function(){
+var KEY='pw-display-v1', P="'IBM Plex Sans',system-ui,sans-serif", r=document.documentElement;
+var FONTS={
+ standard:{name:'Standard'},
+ atkinson:{name:'Atkinson Hyperlegible',f:"'Atkinson Hyperlegible Next',"+P,url:'family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800',note:'letters like I, l and 1 are easy to tell apart'},
+ lexend:{name:'Lexend',f:"Lexend,"+P,url:'family=Lexend:wght@400;500;600;700;800',note:'wide letter spacing, often preferred by dyslexic readers'},
+ andika:{name:'Andika',f:"Andika,"+P,url:'family=Andika:wght@400;700',note:'made for early readers'}
+};
+var SIZES={standard:'Standard',large:'Large',xl:'Extra large'};
+var THEMES={light:'Light',dark:'Dark',system:'Match my device'};
+var BODY=['--font-body','--f-body','--fb'], HEAD=['--font-display','--f-head','--fh','--font-head'];
+var DEF={theme:'system',font:'standard',size:'standard'}, d;
+var framed=/[?&]embed\b/.test(location.search); try{framed=framed||window.self!==window.top;}catch(e){framed=true;}
+var darkOK=!!document.querySelector('meta[name="pw-dark"][content="ok"]');
+function load(){d=Object.assign({},DEF);try{Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+  if(!THEMES[d.theme])d.theme='system';if(!FONTS[d.font])d.font='standard';if(!SIZES[d.size])d.size='standard';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+var loaded={};
+function loadFont(f){if(!f.url||loaded[f.url])return;loaded[f.url]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+f.url+'&display=swap';document.head.appendChild(l);}
+function apply(){
+  if(!darkOK)r.setAttribute('data-theme','light');
+  else if(d.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',d.theme);
+  var f=FONTS[d.font];loadFont(f);
+  BODY.concat(HEAD).forEach(function(v){if(f.f)r.style.setProperty(v,f.f);else r.style.removeProperty(v);});
+  if(framed||d.size==='standard')r.removeAttribute('data-pw-size');else r.setAttribute('data-pw-size',d.size);
+}
+load();apply();
+var btn,panel;
+/* For checks and other scripts: pwDisplay.set({theme,font,size}) applies and saves like the panel. */
+window.pwDisplay={get:function(){return Object.assign({},d);},set:function(o){Object.assign(d,o||{});changed();}};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function grp(k,opts,label){var h='<h3>'+label+'</h3><div class="pw-opts" role="group" aria-label="'+label+'">';
+  for(var v in opts){var o=opts[v],name=typeof o==='string'?o:o.name,st=k==='font'?' style="font-family:'+(o.f||P).replace(/"/g,"'")+'"':'';
+    h+='<button type="button" class="pw-opt" data-pwk="'+k+'" data-pwv="'+v+'" aria-pressed="'+(d[k]===v)+'"'+st+'>'+esc(name)+'</button>';}
+  return h+'</div>';}
+function render(){var f=FONTS[d.font];
+  panel.innerHTML='<h2>Display <button type="button" class="pw-x" data-pwclose aria-label="Close">×</button></h2>'+grp('theme',THEMES,'Light or dark')+
+  (darkOK?'':'<p class="pw-note" style="margin-top:4px">This page has no dark mode yet, so it stays light.</p>')+
+  grp('font',FONTS,'Font')+grp('size',SIZES,'Text size')+
+  '<button type="button" class="pw-reset" data-pwreset>Reset display</button><p class="pw-note" aria-live="polite">'+(f.note?esc(f.name)+': '+esc(f.note)+'. ':'')+(d.size==='xl'&&innerWidth<=640?'On a phone, Extra large shows as Large. ':'')+'Saved on this device only.</p>';}
+function place(){var b=btn.getBoundingClientRect();panel.style.top=Math.max(8,Math.min(b.bottom+8,innerHeight-120))+'px';}
+function toggle(open){if(open===undefined)open=panel.hidden;
+  if(open){for(var k in FONTS)loadFont(FONTS[k]);render();place();}
+  panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+  if(open){var a=panel.querySelector('.pw-opt[aria-pressed=true]');if(a)a.focus();}}
+function changed(){save();apply();if(panel)render();try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+function build(){
+  if(!document.querySelector('.page'))document.body.classList.add('pw-nopage');
+  if(framed)return;
+  btn=document.createElement('button');btn.type='button';btn.className='pw-disp-btn';btn.id='pwDispBtn';btn.textContent='Aa · Display';
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','pwDisp');
+  panel=document.createElement('div');panel.className='pw-disp';panel.id='pwDisp';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Display settings');
+  var h1=document.querySelector('.page-head h1, header h1, h1'), row=h1&&h1.parentElement, cs=row&&getComputedStyle(row);
+  if(row&&/flex/.test(cs.display)&&cs.flexDirection.indexOf('column')<0)row.appendChild(btn);
+  else{var host=document.querySelector('.page')||document.body;if(getComputedStyle(host).position==='static')host.style.position='relative';btn.classList.add('pw-float');host.insertBefore(btn,host.firstChild);}
+  document.body.appendChild(panel);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(b===btn)return toggle();
+    if(!b||!panel.contains(b)){if(!panel.hidden&&!panel.contains(e.target))toggle(false);return;}
+    if(b.hasAttribute('data-pwclose')){toggle(false);btn.focus();return;}
+    if(b.hasAttribute('data-pwreset')){d=Object.assign({},DEF);changed();return;}
+    if(b.dataset.pwk){d[b.dataset.pwk]=b.dataset.pwv;changed();var n=panel.querySelector('[data-pwk="'+b.dataset.pwk+'"][data-pwv="'+b.dataset.pwv+'"]');if(n)n.focus();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){toggle(false);btn.focus();}});
+  window.addEventListener('resize',function(){if(!panel.hidden)place();});
+}
+window.addEventListener('storage',function(e){if(e.key===KEY){load();apply();if(panel&&!panel.hidden)render();try{window.dispatchEvent(new Event('resize'));}catch(x){}}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /pw-display -->
+</head>
+<body>
+<div class="page">
+  <a class="home-link" href="igcse.html">&larr; IGCSE animations</a>
+  <header class="page-head">
+    <div class="eyebrow">Animations &middot; forces</div>
+    <div class="title-row">
+      <h1>Friction</h1>
+      <div class="seg" id="lvl" role="group" aria-label="Level"><button type="button" data-v="igcse" aria-pressed="true">IGCSE</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
+    </div>
+  </header>
+
+  <div class="card controls">
+    <svg class="zoom-pic" viewBox="0 0 130 80" aria-hidden="true">
+      <polygon class="s-thumb-floor-t" points="4,54 118,54 127,47 13,47"/>
+      <rect class="s-thumb-floor" x="4" y="54" width="114" height="18"/>
+      <polygon class="s-thumb-floor-s" points="118,54 127,47 127,65 118,72"/>
+      <polygon class="s-thumb-block-t" points="22,27 70,27 77,21 29,21"/>
+      <rect class="s-thumb-block" x="22" y="27" width="48" height="24"/>
+      <polygon class="s-thumb-block-s" points="70,27 77,21 77,45 70,51"/>
+      <circle class="s-thumb-lens" cx="76" cy="52" r="15"/>
+      <line class="s-thumb-lens" x1="87" y1="63" x2="104" y2="76"/>
+    </svg>
+    <p class="zoom-note">A block is pushed along the floor at a <b>steady speed</b>. Below, the place where they touch is <b>magnified many thousands of times</b>: surfaces that look smooth are covered in bumps.</p>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="play" type="button">&#9654; Play</button>
+      <button class="btn" id="reset" type="button">&#8634; Reset</button>
+      <button class="btn" id="slow" type="button" aria-pressed="false">Slow motion</button>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+  </div>
+
+  <section class="card case" id="case-dry" aria-labelledby="dry-title">
+    <div class="case-head"><h2 id="dry-title">Dry Surfaces</h2><span class="tag">Magnified view</span></div>
+    <svg class="view" id="view-dry" viewBox="0 0 1000 300" role="img" aria-label="Two rough surfaces: the bumps on the block catch on the bumps on the floor, so the block jolts up and over them."></svg>
+    <div>
+      <div class="meters">
+        <div><div class="meter-label"><span>Push needed</span><span>large</span></div><div class="bar push"><i id="push-dry"></i></div></div>
+        <div><div class="meter-label"><span>Temperature rise</span><span id="heat-dry-txt">0 &deg;C</span></div><div class="bar heat"><i id="heat-dry"></i></div></div>
+        <div class="meter-label"><span>Bumps touching now</span><span id="touch-dry">0</span></div>
+      </div>
+      <ul class="notes">
+        <li>The bumps <b>catch on each other</b>, so the block has to be lifted up and over them. It moves in jolts.</li>
+        <li><b>Friction</b> acts on the block in the <b>opposite direction to its motion</b>. At a steady speed the push balances it.</li>
+        <li>Work done against friction <b>heats the surfaces</b> and wears the bumps away.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card case" id="case-oil" aria-labelledby="oil-title">
+    <div class="case-head"><h2 id="oil-title">With a Lubricant</h2><span class="tag">Magnified view</span></div>
+    <svg class="view" id="view-oil" viewBox="0 0 1000 300" role="img" aria-label="The same surfaces with a layer of oil between them: the bumps no longer touch and the block glides smoothly."></svg>
+    <div>
+      <div class="meters">
+        <div><div class="meter-label"><span>Push needed</span><span>small</span></div><div class="bar push"><i id="push-oil"></i></div></div>
+        <div><div class="meter-label"><span>Temperature rise</span><span id="heat-oil-txt">0 &deg;C</span></div><div class="bar heat"><i id="heat-oil"></i></div></div>
+        <div class="meter-label"><span>Bumps touching now</span><span id="touch-oil">0</span></div>
+      </div>
+      <ul class="notes">
+        <li>A layer of <b>oil keeps the surfaces apart</b>, so the bumps no longer catch on each other.</li>
+        <li>The oil layers slide over each other easily, so <b>friction is much smaller</b> and a smaller push keeps the block moving.</li>
+        <li><b>Less heating and less wear</b>: why engines and bike chains are oiled.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="card case mu" id="case-mu" aria-labelledby="mu-title" hidden>
+    <div class="case-head"><h2 id="mu-title">Static and Dynamic Friction</h2><span class="tag">IB A.2</span><span class="tag">F<sub>f</sub> &le; &mu;<sub>s</sub>F<sub>N</sub> &middot; F<sub>f</sub> = &mu;<sub>d</sub>F<sub>N</sub></span></div>
+    <div class="mu-left">
+      <svg class="view" id="mu-scene" viewBox="0 0 1000 200" role="img" aria-label="A block on a horizontal floor pulled to the right by a force that rises steadily from zero. Friction acts to the left."></svg>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="mu-go" type="button">&#9654; Pull</button>
+        <button class="btn" id="mu-reset" type="button">&#8634; Reset</button>
+        <button class="btn" id="mu-slow" type="button" aria-pressed="false">Slow motion</button>
+        <button class="btn" id="mu-exp" type="button" aria-pressed="false">Experiment</button>
+      </div>
+      <svg class="view" id="mu-graph" viewBox="0 0 1000 330" role="img" aria-label="Graph of the friction force on the block against the applied force."></svg>
+    </div>
+    <div class="mu-right">
+      <div>
+        <div class="ctl-label">Surfaces</div>
+        <div class="seg wrap" id="mu-surf" role="group" aria-label="Surfaces">
+          <button type="button" data-v="0" aria-pressed="true">Wood on wood</button>
+          <button type="button" data-v="1" aria-pressed="false">Rubber on concrete</button>
+          <button type="button" data-v="2" aria-pressed="false">Steel on steel</button>
+          <button type="button" data-v="3" aria-pressed="false">Ice on ice</button>
+        </div>
+      </div>
+      <label class="slider-row"><span>Mass</span><input type="range" id="mu-mass" min="0.5" max="5" step="0.5" value="2"><span id="mu-mass-v">2.0 kg</span></label>
+      <div class="stats">
+        <div class="stat"><div class="k">F<sub>N</sub></div><div class="v" id="mu-fn">&ndash;</div></div>
+        <div class="stat"><div class="k">F<sub>app</sub></div><div class="v" id="mu-fa">&ndash;</div></div>
+        <div class="stat"><div class="k">F<sub>f</sub></div><div class="v" id="mu-ff">&ndash;</div></div>
+        <div class="stat"><div class="k">a</div><div class="v" id="mu-a">&ndash;</div></div>
+      </div>
+      <p class="mu-note" id="mu-note" aria-live="polite"></p>
+      <details class="work" id="mu-work-box"><summary>Show working</summary><div class="wk" id="mu-work"></div></details>
+    </div>
+  </section>
+</div>
+
+<script>
+var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+(function(){
+  var hl=document.querySelector('.home-link'); if(!hl) return;
+  var L={igcse:['igcse.html','IGCSE animations'],ial:['ial.html','IAL animations'],ib:['ib.html','IB animations']}[PW_LEVEL];
+  if(L){ hl.href=L[0]; hl.innerHTML='&larr; '+L[1]; }
+})();
+(function(){
+  'use strict';
+  var SVGNS='http://www.w3.org/2000/svg';
+  function $(id){ return document.getElementById(id); }
+  function el(tag, attrs, parent){
+    var e=document.createElementNS(SVGNS,tag);
+    for(var k in attrs) e.setAttribute(k, attrs[k]);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+
+  // ---- the two rough surfaces (same for both cases, so the only difference is the oil) ----
+  function rng(seed){ return function(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
+  function profile(seed, from, to, step){
+    var r=rng(seed), pts=[];
+    for(var i=0, x=from; x<=to; i++, x+=step){
+      var peak=i%2===1;
+      pts.push([x+(r()-0.5)*step*0.5, peak? 20+r()*26 : r()*8]);
+    }
+    return pts;
+  }
+  function heightAt(pts, x){
+    if(x<=pts[0][0]) return pts[0][1];
+    for(var i=1;i<pts.length;i++){
+      if(x<=pts[i][0]){ var a=pts[i-1], b=pts[i], t=(x-a[0])/(b[0]-a[0]); return a[1]+(b[1]-a[1])*t; }
+    }
+    return pts[pts.length-1][1];
+  }
+
+  var FLOOR_Y=250, BLOCK_W=380, BLOCK_H=100, X0=150, X1=590, RUN_S=11;
+  var floorPts=profile(7, -20, 1020, 23);
+  var blockPts=profile(31, 0, BLOCK_W, 23);
+  blockPts[0][0]=0; blockPts[blockPts.length-1][0]=BLOCK_W;
+  var MAX_H=0, MAX_D=0;
+  floorPts.forEach(function(p){ MAX_H=Math.max(MAX_H,p[1]); });
+  blockPts.forEach(function(p){ MAX_D=Math.max(MAX_D,p[1]); });
+
+  function floorPath(){
+    var d='M-20 300 L-20 '+(FLOOR_Y-floorPts[0][1]);
+    floorPts.forEach(function(p){ d+=' L'+p[0].toFixed(1)+' '+(FLOOR_Y-p[1]).toFixed(1); });
+    return d+' L1020 300 Z';
+  }
+  function blockPath(){   // local coordinates: x 0..BLOCK_W, bottom baseline at y=0, bumps hang below
+    var d='M0 '+(-BLOCK_H)+' L'+BLOCK_W+' '+(-BLOCK_H);
+    for(var i=blockPts.length-1;i>=0;i--) d+=' L'+blockPts[i][0].toFixed(1)+' '+blockPts[i][1].toFixed(1);
+    return d+' Z';
+  }
+
+  // where the block's bottom baseline must sit to rest on the floor bumps
+  function restY(x){
+    var best=1e9;
+    for(var u=0;u<=BLOCK_W;u+=2){
+      var y=FLOOR_Y-heightAt(floorPts,x+u)-heightAt(blockPts,u);
+      if(y<best) best=y;
+    }
+    return best;
+  }
+  function contacts(x, yb){
+    var list=[], last=-99;
+    for(var u=0;u<=BLOCK_W;u+=2){
+      var gap=FLOOR_Y-heightAt(floorPts,x+u)-heightAt(blockPts,u)-yb;
+      if(gap<1.2){ if(u-last>10) list.push([x+u, yb+heightAt(blockPts,u)]); last=u; }
+    }
+    return list;
+  }
+
+  function arrow(parent, cls, label){
+    var g=el('g',{},parent);
+    var line=el('line',{'class':'s-arrow '+cls},g);
+    var head=el('path',{'class':'s-head '+cls},g);
+    var text=el('text',{'class':'s-flabel '+cls,'text-anchor':'middle'},g);
+    text.textContent=label;
+    return function(xFrom, xTo, y){
+      var dir=xTo>xFrom?1:-1;
+      line.setAttribute('x1',xFrom); line.setAttribute('y1',y);
+      line.setAttribute('x2',xTo-dir*12); line.setAttribute('y2',y);
+      head.setAttribute('d','M'+xTo+' '+y+' L'+(xTo-dir*20)+' '+(y-11)+' L'+(xTo-dir*20)+' '+(y+11)+' Z');
+      text.setAttribute('x',(xFrom+xTo)/2); text.setAttribute('y',y-14);
+    };
+  }
+
+  function buildCase(svg, oiled){
+    var c={svg:svg, oiled:oiled, sparks:[], mols:[]};
+    var filmTop=FLOOR_Y-MAX_H-18;            // oil film keeps the bumps this far apart
+    c.oilY=filmTop-MAX_D;                    // block baseline when floating on the oil
+    if(oiled){
+      // a pool of oil sitting on the floor bumps, up to the underside of the block
+      var top=c.oilY+5;
+      var d='M-20 '+top+' L1020 '+top+' L1020 '+(FLOOR_Y-floorPts[floorPts.length-1][1]);
+      for(var i=floorPts.length-1;i>=0;i--) d+=' L'+floorPts[i][0].toFixed(1)+' '+(FLOOR_Y-floorPts[i][1]).toFixed(1);
+      el('path',{'class':'s-oil',d:d+' Z'},svg);
+    }
+    el('path',{'class':'s-floor',d:floorPath()},svg);
+    el('rect',{'class':'s-shade',x:-20,y:292,width:1040,height:8},svg);   // the floor gets darker lower down, so it reads as a solid slab
+    if(oiled){
+      var r=rng(99);
+      for(var m=0;m<46;m++){
+        var mol={u:r()*BLOCK_W, f:r()};       // f: 0 at the floor, 1 at the block
+        mol.c=el('circle',{'class':'s-mol',r:3.2},svg);
+        c.mols.push(mol);
+      }
+    }
+    c.block=el('g',{},svg);
+    el('path',{'class':'s-block',d:blockPath()},c.block);
+    el('rect',{'class':'s-lite',x:1,y:-BLOCK_H+1,width:BLOCK_W-2,height:9},c.block);                // a lit top edge and a darker right-hand side
+    el('rect',{'class':'s-shade',x:BLOCK_W-18,y:-BLOCK_H+1,width:17,height:BLOCK_H-1},c.block);
+    var bl=el('text',{'class':'s-label block',x:BLOCK_W/2,y:-BLOCK_H+26,'text-anchor':'middle'},c.block);
+    bl.textContent='Block';
+    c.touchG=el('g',{},svg);
+    c.sparkG=el('g',{},svg);
+    var fl=el('text',{'class':'s-label',x:24,y:288},svg); fl.textContent='Floor';
+    if(oiled){ var ol=el('text',{'class':'s-label oil',x:24,y:c.oilY+26},svg); ol.textContent='Oil'; }
+    c.push=arrow(svg,'push','Push');
+    c.fric=arrow(svg,'fric','Friction');
+    c.pushLen=oiled?40:150;
+    return c;
+  }
+
+  var dry=buildCase($('view-dry'), false);
+  var oil=buildCase($('view-oil'), true);
+  $('push-dry').style.transform='scaleX(0.92)';
+  $('push-oil').style.transform='scaleX(0.25)';
+
+  var state={x:X0, playing:false, last:0, raf:0, heatDry:0, heatOil:0};
+  dry.yb=restY(X0); dry.vy=0;
+
+  function draw(c, x){
+    var yb=c.oiled? c.oilY : c.yb;
+    c.block.setAttribute('transform','translate('+x+' '+yb+')');
+    var yMid=yb-BLOCK_H/2;
+    c.push(x-c.pushLen-8, x-8, yMid);                         // push acts on the back of the block
+    c.fric(x+BLOCK_W/2+c.pushLen/2, x+BLOCK_W/2-c.pushLen/2, yb-20);   // friction acts on the block's underside, against the motion
+    // contact points
+    while(c.touchG.firstChild) c.touchG.removeChild(c.touchG.firstChild);
+    var n=0;
+    if(!c.oiled){
+      var list=contacts(x, yb); n=list.length;
+      list.forEach(function(p){ el('circle',{'class':'s-touch',cx:p[0],cy:p[1],r:7},c.touchG); });
+    }else{
+      var bottom=yb, film=FLOOR_Y-MAX_H;
+      c.mols.forEach(function(m){
+        var y=film-4-m.f*(film-8-(bottom+MAX_D));
+        m.c.setAttribute('cx',(x+m.u).toFixed(1)); m.c.setAttribute('cy',y.toFixed(1));
+      });
+    }
+    c.touching=n;
+    // sparks
+    c.sparks.forEach(function(s){
+      s.c.setAttribute('cx',s.x.toFixed(1)); s.c.setAttribute('cy',s.y.toFixed(1));
+      s.c.setAttribute('opacity',Math.max(0,s.life/0.45).toFixed(2));
+    });
+  }
+
+  function render(){
+    draw(dry, state.x); draw(oil, state.x);
+    $('touch-dry').textContent=dry.touching;
+    $('touch-oil').textContent='0';
+    $('heat-dry').style.transform='scaleX('+Math.min(1,state.heatDry/24)+')';
+    $('heat-oil').style.transform='scaleX('+Math.min(1,state.heatOil/24)+')';
+    $('heat-dry-txt').textContent=Math.round(state.heatDry)+' °C';
+    $('heat-oil-txt').textContent=Math.round(state.heatOil)+' °C';
+  }
+
+  function step(now){
+    var dt=Math.min(0.05,(now-state.last)/1000); state.last=now;
+    if($('slow').getAttribute('aria-pressed')==='true') dt*=0.25;
+    var v=(X1-X0)/RUN_S;
+    var prevX=state.x;
+    state.x=Math.min(X1, state.x+v*dt);
+    // oiled block floats at a steady height; oil layers shear (faster near the block)
+    oil.mols.forEach(function(m){
+      m.u+=v*dt*(m.f-1);                    // relative to the block: top layer moves with it, bottom layer stays still
+      if(m.u<0) m.u+=BLOCK_W;
+    });
+    // dry block: pushed up by bumps, falls back under gravity
+    var target=restY(state.x);
+    if(target<dry.yb){ dry.yb=target; dry.vy=0; }
+    else{
+      dry.vy+=1600*dt; dry.yb+=dry.vy*dt;
+      if(dry.yb>=target){ if(dry.vy>60) burst(target); dry.yb=target; dry.vy=0; }
+    }
+    // sparks from rubbing contacts
+    if(state.x>prevX){
+      contacts(state.x, dry.yb).forEach(function(p){ if(Math.random()<dt*7) spark(p[0],p[1]); });
+    }
+    for(var i=dry.sparks.length-1;i>=0;i--){
+      var s=dry.sparks[i]; s.life-=dt; s.x+=s.vx*dt; s.y+=s.vy*dt; s.vy+=300*dt;
+      if(s.life<=0){ dry.sparkG.removeChild(s.c); dry.sparks.splice(i,1); }
+    }
+    state.heatDry+=dt*2.0*(RUN_S/11); state.heatOil+=dt*0.25;
+    render();
+    if(state.x>=X1 && !dry.sparks.length){ finish(); return; }
+    state.raf=requestAnimationFrame(step);
+  }
+  function spark(x,y){
+    if(dry.sparks.length>40) return;
+    var s={x:x,y:y,vx:(Math.random()-0.6)*120,vy:-60-Math.random()*90,life:0.45};
+    s.c=el('circle',{'class':'s-spark',r:3},dry.sparkG);
+    dry.sparks.push(s);
+  }
+  function burst(yb){ contacts(state.x, yb).forEach(function(p){ spark(p[0],p[1]); spark(p[0],p[1]); }); }
+
+  function setPlayLabel(){ $('play').innerHTML=state.playing?'&#10074;&#10074; Pause':'&#9654; Play'; }
+  function play(){
+    if(state.x>=X1) reset();
+    state.playing=true; state.last=performance.now(); setPlayLabel();
+    $('status').textContent='Running: both blocks are pushed at the same steady speed.';
+    state.raf=requestAnimationFrame(step);
+  }
+  function pause(){
+    state.playing=false; cancelAnimationFrame(state.raf); setPlayLabel();
+    $('status').textContent='Paused.';
+  }
+  function finish(){
+    state.playing=false; setPlayLabel();
+    $('status').textContent='Finished. Same speed, but the dry surfaces needed a much bigger push and got much hotter.';
+  }
+  function reset(){
+    cancelAnimationFrame(state.raf);
+    state.playing=false; state.x=X0; state.heatDry=0; state.heatOil=0;
+    dry.yb=restY(X0); dry.vy=0;
+    dry.sparks.forEach(function(s){ dry.sparkG.removeChild(s.c); }); dry.sparks=[];
+    setPlayLabel(); $('status').textContent='';
+    render();
+  }
+
+  $('play').addEventListener('click',function(){ state.playing?pause():play(); });
+  $('reset').addEventListener('click',reset);
+  $('slow').addEventListener('click',function(){
+    var on=this.getAttribute('aria-pressed')!=='true';
+    this.setAttribute('aria-pressed',on?'true':'false');
+  });
+  render();
+})();
+// ---- level switch and the IB static / dynamic friction experiment ----
+(function(){
+  'use strict';
+  var SVGNS='http://www.w3.org/2000/svg';
+  function $(id){ return document.getElementById(id); }
+  function el(tag, attrs, parent){ var e=document.createElementNS(SVGNS,tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function pressed(b){ return b.getAttribute('aria-pressed')==='true'; }
+  function segPick(box, v){ Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.v===v)); }); }
+  // SVG text with subscripts: 'F_app' -> F<sub>app</sub>
+  function svgText(parent, str, attrs){
+    var t=el('text', attrs, parent);
+    str.split(/(_(?:[a-z0-9,]+|[A-Z]))/).forEach(function(part){
+      if(!part) return;
+      var sub=part[0]==='_', ts=el('tspan', sub ? {'baseline-shift':'sub','font-size':'75%'} : {}, t);
+      ts.textContent = sub ? part.slice(1) : part;
+    });
+    return t;
+  }
+  function FR(top,bot){ return '<span class="frac" role="math" aria-label="'+top.replace(/<[^>]+>/g,'')+' over '+bot.replace(/<[^>]+>/g,'')+'"><span>'+top+'</span><span>'+bot+'</span></span>'; }
+  function n4(x){ return Number(x.toPrecision(4)).toString().length<5 && Math.abs(x)>=1 ? x.toPrecision(4) : x.toPrecision(4); }
+  function n3(x){ return x.toPrecision(3); }
+
+  var FN='F<sub>N</sub>', FG='F<sub>g</sub>', FF='F<sub>f</sub>', FA='F<sub>app</sub>', MS='&mu;<sub>s</sub>', MD='&mu;<sub>d</sub>';
+  var FFMAX='F<sub>f,max</sub>';
+  var SURF=[{n:'wood on wood',s:0.50,d:0.30},{n:'rubber on concrete',s:1.00,d:0.80},{n:'steel on steel',s:0.74,d:0.57},{n:'ice on ice',s:0.10,d:0.03}];
+  var G=9.81, RAMP_S=6, PX_PER_M=120, X0=120, XEND=600, BW=130, BH=64, GROUND=150;
+
+  // ---- level ----
+  var lvl=$('lvl'), caseMu=$('case-mu');
+  function setLevel(v){
+    segPick(lvl, v); caseMu.hidden = v!=='ib';
+    if(v==='ib') resize();
+  }
+  lvl.addEventListener('click', function(e){ var b=e.target.closest('button'); if(b) setLevel(b.dataset.v); });
+
+  // ---- scene ----
+  var scene=$('mu-scene');
+  el('rect',{'class':'s-ground-t',x:-10,y:GROUND-12,width:1020,height:12},scene);   // the bench: a lit top face and its front
+  el('rect',{'class':'s-ground',x:-10,y:GROUND,width:1020,height:60},scene);
+  for(var m=0;m<=7;m++){
+    var tx=X0+m*PX_PER_M; if(tx>990) break;
+    el('line',{'class':'s-tickm',x1:tx,y1:GROUND,x2:tx,y2:GROUND+10},scene);
+    var tt=el('text',{'class':'s-tickt',x:tx,y:GROUND+28,'text-anchor':'middle'},scene); tt.textContent=m+' m';
+  }
+  var blockG=el('g',{},scene);
+  el('polygon',{'class':'s-solid-t',points:'0,'+(-BH)+' '+BW+','+(-BH)+' '+(BW+12)+','+(-BH-9)+' 12,'+(-BH-9)},blockG);   // a solid block: lit top, darker side
+  el('polygon',{'class':'s-solid-s',points:BW+','+(-BH)+' '+(BW+12)+','+(-BH-9)+' '+(BW+12)+',-9 '+BW+',0'},blockG);
+  el('rect',{'class':'s-solid',x:0,y:-BH,width:BW,height:BH},blockG);
+  var mLbl=el('text',{'class':'s-label block',x:BW/2,y:-BH/2+6,'text-anchor':'middle'},blockG);
+  function mkArrow(cls, label){
+    var g=el('g',{},scene), line=el('line',{'class':'s-arrow '+cls},g), head=el('path',{'class':'s-head '+cls},g);
+    var txt=svgText(g, label, {'class':'s-flabel '+cls});
+    return function(x1,y1,x2,y2,lx,ly,anchor){
+      var len=Math.hypot(x2-x1,y2-y1); g.style.display = len<3 ? 'none' : '';
+      if(len<3) return;
+      var ux=(x2-x1)/len, uy=(y2-y1)/len, hl=Math.min(18,len*0.6);
+      line.setAttribute('x1',x1); line.setAttribute('y1',y1); line.setAttribute('x2',x2-ux*hl*0.6); line.setAttribute('y2',y2-uy*hl*0.6);
+      head.setAttribute('d','M'+x2+' '+y2+' L'+(x2-ux*hl-uy*9)+' '+(y2-uy*hl+ux*9)+' L'+(x2-ux*hl+uy*9)+' '+(y2-uy*hl-ux*9)+' Z');
+      txt.setAttribute('x',lx); txt.setAttribute('y',ly); txt.setAttribute('text-anchor',anchor||'middle');
+    };
+  }
+  var aApp=mkArrow('push','F_app'), aFric=mkArrow('fric','F_f'), aN=mkArrow('vert','F_N'), aG=mkArrow('vert','F_g');
+
+  // ---- graph ----
+  var graph=$('mu-graph'), GL=90, GR=975, GT=22, GB=256;
+  var gStatic=el('g',{},graph), gTheory=el('g',{},graph), dataLine=el('polyline',{'class':'g-data',points:''},graph), dataDot=el('circle',{'class':'g-dot',r:6},graph);
+  function nice(x){ var p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p; }
+  var gx, gy, xMax, yMax;
+
+  // ---- state ----
+  var st={surf:0, m:2, t:0, x:0, v:0, slipped:false, done:false, playing:false, raf:0, last:0, pts:[], fmax:0, slideSum:0, slideN:0};
+  function S(){ return SURF[st.surf]; }
+  function Fn(){ return st.m*G; }
+  function Fend(){ return 1.5*S().s*Fn(); }
+  function Fapp(){ return Fend()*Math.min(1,st.t/RAMP_S); }
+  function Ff(){
+    if(!st.slipped) return Math.min(Fapp(), S().s*Fn());
+    return S().d*Fn();
+  }
+  function accel(){ return st.slipped ? (Fapp()-S().d*Fn())/st.m : 0; }
+  function exp(){ return pressed($('mu-exp')); }
+
+  function drawAxes(){
+    while(gStatic.firstChild) gStatic.removeChild(gStatic.firstChild);
+    while(gTheory.firstChild) gTheory.removeChild(gTheory.firstChild);
+    xMax=nice(Fend()); yMax=nice(S().s*Fn()*1.15);
+    gx=function(f){ return GL+(GR-GL)*f/xMax; }; gy=function(f){ return GB-(GB-GT)*f/yMax; };
+    for(var i=0;i<=5;i++){
+      var fx=xMax*i/5, fy=yMax*i/5;
+      el('line',{'class':'g-grid',x1:gx(fx),y1:GT,x2:gx(fx),y2:GB},gStatic);
+      el('line',{'class':'g-grid',x1:GL,y1:gy(fy),x2:GR,y2:gy(fy)},gStatic);
+      var a=el('text',{'class':'g-tick',x:gx(fx),y:GB+22,'text-anchor':'middle'},gStatic); a.textContent=+fx.toPrecision(3);
+      var b=el('text',{'class':'g-tick',x:GL-10,y:gy(fy)+6,'text-anchor':'end'},gStatic); b.textContent=+fy.toPrecision(3);
+    }
+    el('line',{'class':'g-axis',x1:GL,y1:GB,x2:GR,y2:GB},gStatic);
+    el('line',{'class':'g-axis',x1:GL,y1:GT,x2:GL,y2:GB},gStatic);
+    svgText(gStatic,'F_app / N',{'class':'g-title',x:(GL+GR)/2,y:GB+50,'text-anchor':'middle'});
+    svgText(gStatic,'F_f / N',{'class':'g-title',x:22,y:(GT+GB)/2,'text-anchor':'middle',transform:'rotate(-90 22 '+((GT+GB)/2)+')'});
+    // theory: F_f = F_app up to mu_s F_N, then mu_d F_N
+    var fs=S().s*Fn(), fd=S().d*Fn();
+    el('path',{'class':'g-theory',d:'M'+gx(0)+' '+gy(0)+' L'+gx(fs)+' '+gy(fs)+' L'+gx(fs)+' '+gy(fd)+' L'+gx(xMax*0.999)+' '+gy(fd)},gTheory);
+    el('line',{'class':'g-guide',x1:GL,y1:gy(fs),x2:gx(fs),y2:gy(fs)},gTheory);
+    svgText(gTheory,'μ_sF_N',{'class':'g-tick',x:gx(fs)+10,y:gy(fs)+4});
+    svgText(gTheory,'μ_dF_N',{'class':'g-tick',x:GR-6,y:gy(fd)-10,'text-anchor':'end'});
+    gTheory.style.display = exp() ? 'none' : '';
+  }
+  function drawScene(){
+    var bx=X0+st.x*PX_PER_M;
+    blockG.setAttribute('transform','translate('+bx+' '+GROUND+')');
+    mLbl.textContent=st.m.toFixed(1)+' kg';
+    var my=GROUND-BH/2, sc=230/xMax, fa=Fapp(), ff=Ff();
+    aApp(bx+BW, my, bx+BW+fa*sc, my, bx+BW+Math.max(fa*sc,30)/2, my-14);
+    aFric(bx, GROUND-6, bx-ff*sc, GROUND-6, bx-Math.max(ff*sc,30)/2, GROUND-20);
+    var cx=bx+BW/2;
+    aN(cx, GROUND-BH, cx, GROUND-BH-52, cx+10, GROUND-BH-30, 'start');
+    aG(cx, GROUND, cx, GROUND+42, cx+10, GROUND+36, 'start');
+  }
+  function drawData(){
+    dataLine.setAttribute('points', st.pts.map(function(p){ return gx(p[0]).toFixed(1)+','+gy(p[1]).toFixed(1); }).join(' '));
+    var shown=st.pts.length>0;
+    dataDot.style.display = shown ? '' : 'none';
+    if(shown){ var p=st.pts[st.pts.length-1]; dataDot.setAttribute('cx',gx(p[0])); dataDot.setAttribute('cy',gy(p[1])); }
+  }
+
+  function row(l,r){ return '<span class="l">'+l+'</span><span>=</span><span>'+r+'</span>'; }
+  var GAP='<span class="gap"></span>';
+  function working(){
+    var s=S(), fn=Fn(), fs=s.s*fn, fd=s.d*fn, w='';
+    w+=row(FN,FG)+row(FN,'mg')+row(FN, st.m.toFixed(1)+' &times; 9.81')+row(FN, n4(fn)+' N')+GAP;
+    if(!exp()){
+      w+=row(FFMAX, MS+FN)+row(FFMAX, s.s.toFixed(2)+' &times; '+n4(fn))+row(FFMAX, n4(fs)+' N')+GAP;
+      w+=row(FF+' (sliding)', MD+FN)+row(FF+' (sliding)', s.d.toFixed(2)+' &times; '+n4(fn))+row(FF+' (sliding)', n4(fd)+' N');
+      if(st.slipped){
+        var fa=Fapp(), fnet=fa-fd, a=fnet/st.m;
+        w+=GAP+row('F<sub>net</sub>', FA+' &minus; '+FF)+row('F<sub>net</sub>', n4(fa)+' &minus; '+n4(fd))+row('F<sub>net</sub>', n4(fnet)+' N')
+          +row('a', FR('F<sub>net</sub>','m'))+row('a', FR(n4(fnet), st.m.toFixed(1)))+row('a', n3(a)+' m s<sup>&minus;2</sup>');
+      }
+    }else{
+      var fin=st.done && st.slipped;
+      var mfs=st.fmax, mfd=st.slideN? st.slideSum/st.slideN : 0;
+      w+=row(MS, FR(FFMAX, FN))+row(MS, fin? FR(n4(mfs), n4(fn)) : '?')+row(MS, fin? (mfs/fn).toFixed(2) : '?')+GAP;
+      w+=row(MD, FR(FF+' (sliding)', FN))+row(MD, fin? FR(n4(mfd), n4(fn)) : '?')+row(MD, fin? (mfd/fn).toFixed(2) : '?');
+    }
+    $('mu-work').innerHTML=w;
+  }
+  function readings(){
+    $('mu-fn').textContent=n3(Fn())+' N';
+    $('mu-fa').textContent=n3(Fapp())+' N';
+    $('mu-ff').innerHTML=n3(Ff())+' N';
+    $('mu-a').innerHTML=(st.slipped? n3(accel()) : '0.00')+' m s<sup>&minus;2</sup>';
+  }
+  function note(){
+    var s=S(), fn=Fn(), msg;
+    if(st.done){
+      msg = exp()
+        ? 'Read the highest friction force and the steady sliding value off the graph, then divide each by '+FN+'.'
+        : 'Static friction grew with the pull up to '+MS+FN+' = '+n3(s.s*fn)+' N. Once the block slid, friction dropped to '+MD+FN+' = '+n3(s.d*fn)+' N: '+MD+' &lt; '+MS+'.';
+    }else if(st.t===0){
+      msg='Press Pull: the pull '+FA+' rises steadily from zero.';
+    }else if(!st.slipped){
+      msg = exp() ? 'Not moving yet: the friction force matches the pull.' : 'Not moving: static friction matches the pull, '+FF+' = '+FA+' &le; '+MS+FN+'.';
+    }else{
+      msg = exp() ? 'Sliding: watch what the friction force does now.' : 'Sliding: friction has dropped to '+MD+FN+' and stays the same however hard it is pulled.';
+    }
+    $('mu-note').innerHTML=msg;
+  }
+  function render(){ drawScene(); drawData(); readings(); working(); note(); }
+
+  function step(now){
+    var dt=Math.min(0.05,(now-st.last)/1000); st.last=now;
+    if(pressed($('mu-slow'))) dt*=0.25;
+    st.t=Math.min(RAMP_S, st.t+dt);
+    var s=S(), fn=Fn();
+    if(!st.slipped && Fapp()>s.s*fn){ st.slipped=true; st.pts.push([s.s*fn, s.s*fn]); st.fmax=s.s*fn; }
+    if(st.slipped){ var a=accel(); st.v+=a*dt; st.x+=st.v*dt; st.slideSum+=s.d*fn; st.slideN++; }
+    else st.fmax=Math.max(st.fmax, Ff());
+    st.pts.push([Fapp(), Ff()]);
+    var end = st.t>=RAMP_S || X0+st.x*PX_PER_M+BW>=XEND+BW;
+    if(X0+st.x*PX_PER_M>XEND) st.x=(XEND-X0)/PX_PER_M;
+    if(end){ st.done=true; st.playing=false; setGo(); }
+    render();
+    if(!end) st.raf=requestAnimationFrame(step);
+  }
+  function setGo(){ $('mu-go').innerHTML=st.playing?'&#10074;&#10074; Pause':'&#9654; Pull'; }
+  function reset(){
+    cancelAnimationFrame(st.raf);
+    st.t=0; st.x=0; st.v=0; st.slipped=false; st.done=false; st.playing=false; st.pts=[]; st.fmax=0; st.slideSum=0; st.slideN=0;
+    setGo(); drawAxes(); render();
+  }
+  $('mu-go').addEventListener('click', function(){
+    if(st.playing){ st.playing=false; cancelAnimationFrame(st.raf); setGo(); return; }
+    if(st.done) reset();
+    st.playing=true; st.last=performance.now(); setGo(); st.raf=requestAnimationFrame(step);
+  });
+  $('mu-reset').addEventListener('click', reset);
+  $('mu-slow').addEventListener('click', function(){ this.setAttribute('aria-pressed', String(!pressed(this))); });
+  $('mu-exp').addEventListener('click', function(){ this.setAttribute('aria-pressed', String(!pressed(this))); reset(); });
+  $('mu-surf').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; segPick(this,b.dataset.v); st.surf=+b.dataset.v; reset(); });
+  $('mu-mass').addEventListener('input', function(){ st.m=+this.value; $('mu-mass-v').textContent=st.m.toFixed(1)+' kg'; reset(); });
+  function resize(){}
+
+  reset();
+  setLevel(PW_LEVEL==='ib' ? 'ib' : 'igcse');
+})();
+</script><script id="choice-kit-js">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
+   A group of choices with one chosen gets a track round it (class pick); a .to-q button opens the questions from Explore. */
+(function(){
+  function on(b){ return b.getAttribute('aria-pressed')==='true' || b.classList.contains('is-on'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function mark(s){
+    if(!s.classList.contains('pick')){
+      var n=0; Array.prototype.forEach.call(s.children, function(b){ if(b.tagName==='BUTTON' && on(b)) n++; });
+      if(n===1) s.classList.add('pick');
+    }
+    if(s.classList.contains('pick') && !s.hasAttribute('data-fit')){
+      var d=getComputedStyle(s).display;
+      if(d!=='none'){ s.setAttribute('data-fit','1'); if(d.indexOf('flex')>=0) s.classList.add('fit'); }
+    }
+  }
+  each('.seg:not(.tabs):not(.mode):not(.apps)', function(s){
+    mark(s);
+    if(window.MutationObserver) new MutationObserver(function(){ mark(s); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-pressed','class']});
+  });
+  // Choice rows: wrap each .rowlab and the control after it in a .cgroup (label above, groups side by side).
+  // A group is hidden when everything in it is hidden, so pages that hide a row's label and control still work.
+  function shown(e){ return !e.hidden && e.style.display!=='none'; }
+  each('.cgrid:not(.kit)', function(g){
+    var kids=Array.prototype.slice.call(g.children), groups=[];
+    for(var i=0;i<kids.length;i++){
+      var w=document.createElement('div'); w.className='cgroup';
+      g.insertBefore(w, kids[i]); w.appendChild(kids[i]);
+      if(kids[i].classList.contains('rowlab') && kids[i+1]){ w.appendChild(kids[i+1]); i++; }
+      groups.push(w);
+    }
+    g.classList.add('kit'); if(groups.length===1) g.classList.add('one');
+    groups.forEach(function(w){
+      function sync(){ var any=false; Array.prototype.forEach.call(w.children, function(c){ if(shown(c)) any=true; }); w.hidden=!any; }
+      sync();
+      if(window.MutationObserver) Array.prototype.forEach.call(w.children, function(c){ new MutationObserver(sync).observe(c, {attributes:true, attributeFilter:['hidden','style']}); });
+    });
+  });
+  each('.to-q[data-mode]', function(b){
+    var seg=document.getElementById(b.getAttribute('data-mode')); if(!seg) return;
+    var bs=seg.querySelectorAll('button');
+    function sync(){ b.hidden=!on(bs[0]) || !seg.getClientRects().length; }   // hidden too when the page hides its mode switch (e.g. at a level with no questions)
+    b.addEventListener('click', function(){ bs[1].click(); bs[1].focus(); });
+    if(window.MutationObserver) new MutationObserver(sync).observe(seg, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    document.addEventListener('click', function(){ setTimeout(sync, 0); });
+    sync(); setTimeout(sync, 0);
+  });
+})();
+</script>
+<footer class="pw-licence" style="max-width:1400px;margin:32px auto 0;padding:8px 20px 24px;font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-faint,#6b6b6b)">&copy; 2026 Physics Workout by Alexander Robson &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="color:inherit;display:inline-block;padding:12px 0">CC BY-NC-SA 4.0</a>: share and adapt with credit, not for sale.<script>if(/[?&]embed\b/.test(location.search)||window.self!==window.top)document.currentScript.parentNode.hidden=true;</script></footer>
+</body>
+</html>

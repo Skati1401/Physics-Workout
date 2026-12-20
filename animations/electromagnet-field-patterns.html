@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fields Around Wires and Coils</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive physics animation. Sprinkle iron filings round a straight wire, one loop, a flat coil and a solenoid, then reverse the current and check with a plotting compass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5; --bg-grid:rgba(29,41,61,0.055);
+    --panel:#ffffff; --panel-border:#d7dce4;
+    --ink:#182233; --ink-soft:#4c5668; --ink-faint:#8993a5;
+    --accent:#d9720c; --accent-soft:#fdead2;
+    --good:#15803d; --good-soft:#dcf5e3;
+    --bad:#c0311a; --bad-soft:#fbe1db;
+    --shadow:0 10px 26px -14px rgba(24,34,51,0.28);
+    --topic:#0f7a86;   --topic-soft:#d6f1f3;
+    --north:#d23b3b;   --north-soft:#fbdede;
+    --south:#2f62d6;   --south-soft:#dde7fb;
+    --copper:#b8651b;  --filing:#3b4352;
+    --north-f:#d94444; --north-t:#ec8585; --north-s:#b23030;
+    --south-f:#3d6bd9; --south-t:#7f9eee; --south-s:#2a50ae;
+    --copper-hi:#e6a25c; --cur:#7c3aed; --insul:#262d3a;
+    --brush-t:#687385; --brush-f:#4a5464; --brush-s:#343c4a; --case:#3f4a5e;
+    --card:#fdfcf7; --card-edge:#d9d4c4; --brass:#b8913a; --brass-hi:#e2c47a; --dial:#f7f4ea;
+
+    --font-display:'Big Shoulders',system-ui,sans-serif;
+    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+      --panel:#1b212e; --panel-border:#2c3444;
+      --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+      --accent:#ff9a3d; --accent-soft:#3a2712;
+      --good:#4ade80; --good-soft:#123321;
+      --bad:#f27159; --bad-soft:#3a1712;
+      --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+      --topic:#4fd1dc; --topic-soft:#123236;
+      --north:#ff7a7a; --north-soft:#3d1a1a;
+      --south:#7da3ff; --south-soft:#1a2440;
+      --copper:#f0a35e; --filing:#c3cad6;
+      --north-f:#d95252; --north-t:#ee9090; --north-s:#a83636;
+      --south-f:#4a78e0; --south-t:#8aa9f3; --south-s:#3157b5;
+      --copper-hi:#ffd0a0; --cur:#c4a1ff; --insul:#0c1017;
+      --brush-t:#8a94a6; --brush-f:#667083; --brush-s:#4a5364; --case:#56617a;
+      --card:#262d3a; --card-edge:#3a4354; --brass:#a5843a; --brass-hi:#d8bc72; --dial:#2c3342;
+
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+    --panel:#1b212e; --panel-border:#2c3444;
+    --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+    --accent:#ff9a3d; --accent-soft:#3a2712;
+    --good:#4ade80; --good-soft:#123321;
+    --bad:#f27159; --bad-soft:#3a1712;
+    --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+    --topic:#4fd1dc; --topic-soft:#123236;
+    --north:#ff7a7a; --north-soft:#3d1a1a;
+    --south:#7da3ff; --south-soft:#1a2440;
+    --copper:#f0a35e; --filing:#c3cad6;
+      --north-f:#d95252; --north-t:#ee9090; --north-s:#a83636;
+      --south-f:#4a78e0; --south-t:#8aa9f3; --south-s:#3157b5;
+      --copper-hi:#ffd0a0; --cur:#c4a1ff; --insul:#0c1017;
+      --brush-t:#8a94a6; --brush-f:#667083; --brush-s:#4a5364; --case:#56617a;
+      --card:#262d3a; --card-edge:#3a4354; --brass:#a5843a; --brass-hi:#d8bc72; --dial:#2c3342;
+
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/34px 100%,
+      var(--bg);
+    color:var(--ink); font-family:var(--font-body); font-size:14px; -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important;}
+  button{font:inherit;color:inherit;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  .page{max-width:1400px;margin-inline:auto;padding-inline:20px;padding-block:12px 40px;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:0.2px;text-wrap:balance;margin:0;}
+  p{margin:0;line-height:1.55;}
+
+  .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px var(--font-mono);color:var(--ink-soft);text-decoration:none;}
+  .home-link:hover{color:var(--accent);}
+  .page-head{margin-bottom:12px;}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:6px;}
+  .page-head h1{font-size:clamp(28px,5vw,38px);color:var(--ink);}
+
+  .card{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;box-shadow:var(--shadow);}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:9px;
+    padding:9px 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn:hover{border-color:var(--ink-faint);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .btn-primary:hover{opacity:.88;border-color:var(--ink);}
+  .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);}
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;}
+
+  /* picture on the left; controls, readings and working on the right */
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:18px 24px;align-items:start;padding:18px;}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr);} }
+  .view-wrap{position:relative;}
+  .view{display:block;width:100%;height:auto;max-height:max(260px,calc(100vh - 290px));touch-action:pan-y;}
+  .view-wrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .embed .view{max-height:460px;}
+  .under{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-top:12px;}
+  .under .btn-group{flex:0 1 auto;}
+  .sliders{flex:1 1 300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px 20px;min-width:0;}
+  .view text{font-family:var(--font-mono);}
+  .side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .lab{display:flex;justify-content:space-between;gap:8px;font:12.5px var(--font-mono);color:var(--ink-soft);margin-bottom:6px;}
+  .lab output{color:var(--ink);font-weight:600;}
+  input[type=range]{width:100%;accent-color:var(--topic);min-height:28px;}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;}
+  .seg button{font:12.5px var(--font-mono);padding:8px 12px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:var(--topic);border-color:var(--topic);color:var(--panel);}
+  .seg button:disabled{opacity:.45;cursor:default;}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;}
+  .stat{border:1px solid var(--panel-border);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;justify-content:space-between;}
+  .stat small{display:block;font:10.5px var(--font-mono);color:var(--ink-faint);}
+  .stat strong{font:600 15px var(--font-mono);color:var(--ink);white-space:nowrap;}
+  .stat.hi strong{color:var(--accent);}
+  .note{font-size:15px;line-height:1.5;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--bg);min-height:4.6em;}
+  .note b{color:var(--topic);}
+  .hint{font-size:12.5px;color:var(--ink-soft);}
+
+  details.working summary{cursor:pointer;font:600 13px var(--font-mono);color:var(--topic);min-height:44px;display:flex;align-items:center;}
+  .eq{font-family:var(--font-mono);font-size:14px;line-height:1.75;padding:8px 12px;border-left:3px solid var(--topic);background:var(--topic-soft);border-radius:6px;color:var(--ink);}
+  .eq b{color:var(--topic);}
+  .eqg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.45em;row-gap:.2em;align-items:center}
+  .eqg-l{justify-self:end;text-align:right}
+  .eqg-m{justify-self:center}
+  .eqg-r{justify-self:start;min-width:0}
+  .eqg-full{grid-column:1/-1}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25;}
+  .frac>span{padding:0 .25em;white-space:nowrap;}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor;}
+  .dragme{cursor:grab;}
+  .dragme:focus{outline:none;}
+  .dragme:focus-visible .focus-ring{stroke:var(--accent);stroke-width:3;}
+  @media (max-width:560px){ .stage{padding:12px;} .eq{font-size:12.5px;padding:6px 8px;} .note{font-size:14px;} }
+
+  .hint b{color:var(--ink);}
+
+  .embed body{background:transparent;}
+  .embed .page{padding:0;max-width:none;display:flow-root;}
+  .embed .home-link,.embed .page-head{display:none;}
+  .embed .hint{display:none;}
+  .view{max-height:max(240px,calc(100vh - 300px));}
+  .view.tall,.embed .view.tall{max-height:none;}
+  .toprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;}
+  .seg.tabs{gap:0;flex-wrap:nowrap;}
+  .seg.tabs button{font-size:12.5px;padding:8px 12px;white-space:nowrap;border-radius:0;margin-left:-1px;}
+  .seg.tabs button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  .seg.tabs button:last-child{border-radius:0 8px 8px 0;}
+  /* things in the picture that are clicked to answer a question */
+  .pick{cursor:pointer;}
+  .pick:focus{outline:none;}
+  .pick .ring{stroke:transparent;}
+  .pick:focus-visible .ring{stroke:var(--accent);}
+  html:not(.pred) .pr-only{display:none!important;}
+  .pred .ex-only{display:none!important;}
+  @media (prefers-reduced-motion: no-preference){ .view-wrap.jolt{animation:jolt .28s ease-out;} }
+  @keyframes jolt{0%{transform:translate(0,0)}25%{transform:translate(0,-3px)}55%{transform:translate(0,2px)}100%{transform:translate(0,0)}}
+  .cgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;}
+  .rowlab{font:12px var(--font-mono);color:var(--ink-soft);}
+</style>
+<style id="choice-kit">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
+.seg.pick{background:var(--bg);box-shadow:inset 0 0 0 1px var(--panel-border);border-radius:8px;}
+.seg.pick.fit{width:fit-content;max-width:100%;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on){background:var(--panel);border-color:var(--panel-border);box-shadow:0 1px 2px rgba(20,20,19,.1);}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{background:var(--topic-soft,var(--panel));border-color:var(--topic,var(--ink-faint));}
+.seg.mode{display:flex;flex-wrap:nowrap;align-self:stretch;flex-grow:1;background:var(--bg);box-shadow:0 0 0 1px var(--panel-border);border-radius:11px;padding:3px;gap:3px;}
+.seg.mode>button:nth-child(n){flex:1 1 0;min-height:38px;margin-left:0;padding:6px 12px;border-radius:8px;white-space:nowrap;font:600 14.5px var(--font-body,inherit);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]){background:transparent;border-color:transparent;color:var(--ink);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode>button:nth-child(n)[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel);}
+/* Choice rows (13 Nov 2026, Alex): in a .cgrid the label sits above its group, each group is only as wide as its
+   buttons, and short groups share a row, as on dc-motor.html. The script wraps each label and its control in a .cgroup. */
+.cgrid.kit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;}
+.cgrid.kit>.cgroup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;}
+/* a row of one group (e.g. Graph under the picture) keeps its label beside it, to save height */
+.cgrid.kit.one>.cgroup{flex-direction:row;align-items:center;gap:10px;}
+.cgrid.kit>.cgroup[hidden]{display:none;}
+.cgrid.kit>.cgroup>.rowlab{font:12.5px var(--font-mono,ui-monospace,monospace);color:var(--ink-soft);}
+.cgrid.kit>.cgroup>.seg{display:flex;flex-wrap:wrap;max-width:100%;}
+.cgrid.kit>.cgroup>.seg>button{flex:0 1 auto;}
+.to-q[hidden]{display:none!important;}
+.to-q:nth-child(n){border-style:dashed;border-color:var(--ink);font-weight:600;}
+/* One button look (Alex, 10 Dec 2026): every unselected button and option has the same fill and a clear border,
+   lighter than the panel in dark mode so it reads as a button. Selected options fill with the topic colour; Play is .btn-primary. */
+:root{--btn-bg:var(--panel);--btn-line:var(--panel-border);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-bg:#283042;--btn-line:#5a667e;}}
+:root[data-theme="dark"]{--btn-bg:#283042;--btn-line:#5a667e;}
+.btn:not(.btn-primary):not([aria-pressed="true"]),.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on){background:var(--btn-bg);border-color:var(--btn-line);}
+.to-q:nth-child(n){border-color:var(--ink);}
+.btn:not(.btn-primary):not([aria-pressed="true"]):not(:disabled):hover{border-color:var(--ink-soft);}
+.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{border-color:var(--topic);}
+</style>
+<script>
+  // Visit counter (GoatCounter: no cookies, no personal data). Skipped when a page is embedded in a workout, so a visit counts once.
+  // pwCountTab(tab, label): counts each workout tab once per visit as a GoatCounter event (path "page#tab"), skipped in frames the same way.
+  (function(){
+    var off = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var seen = {}, queue = [];
+    function send(e){ try { window.goatcounter.count(e); } catch (x) {} }
+    window.pwCountTab = function(tab, label){
+      if (off || !tab || seen[tab]) return;
+      seen[tab] = 1;
+      var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+      var e = { path: page + '#' + tab, title: (label || tab) + ' \u00b7 ' + document.title, event: true };
+      if (window.goatcounter && window.goatcounter.count) send(e); else queue.push(e);
+    };
+    if (off) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://physics-workout.goatcounter.com/count');
+    s.onload = function(){ var q = queue; queue = []; q.forEach(send); };
+    document.head.appendChild(s);
+  })();
+</script>
+<!-- pw-review -->
+<script>
+  // Draft tags and Alex's reviewer button (tools/review/drafts.py writes this block; edit tools/review/snippet.html, then run drafts.py sync).
+  // A page is Draft while its row in tools/REVIEW.md is not ✅: <meta name="pw-draft"> on the page, data-draft on its list cards.
+  // ?reviewer (once, on any page) turns on reviewer mode in this browser; ?reviewer=off turns it off.
+  (function(){
+    var on = false, embed = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var m = /[?&]reviewer(?:=([^&]*))?/.exec(location.search);
+    on = !!m && m[1] !== 'off';
+    try {
+      if (m) { if (m[1] === 'off') localStorage.removeItem('pw-reviewer'); else localStorage.setItem('pw-reviewer', '1'); }
+      else on = localStorage.getItem('pw-reviewer') === '1';
+    } catch (e) {}
+    // Teacher-only cards (Alex, 6 Dec 2026): anything marked data-teacher-only on a list is hidden
+    // unless reviewer mode is on. Added here, in <head>, so the cards never flash up for students.
+    var hide = document.createElement('style');
+    hide.textContent = on ? '[data-teacher-only]{outline:2px dashed #b54708;outline-offset:3px;border-radius:12px}'
+      : '[data-teacher-only]{display:none!important}';
+    document.head.appendChild(hide);
+    var CSS = '.pw-draft{display:inline-block;vertical-align:middle;margin-left:10px;font:600 11.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--bad,#b42318);border:1px dashed currentColor;border-radius:5px;padding:1px 7px;white-space:nowrap}'
+      + '.act-top .pw-draft{margin-left:auto;flex:none}.act-top .pw-draft~.cp-tag,.act-top .pw-draft~.ta-tag{margin-left:0}'
+      + 'a[data-draft]{position:relative}.pw-draft.pw-corner{position:absolute;top:10px;right:10px;margin:0;background:var(--panel,#fff)}'
+      + '.pw-check{display:inline-block;vertical-align:middle;margin-left:8px;font:600 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#1a7f37;border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}'
+      + '.pw-check:hover{background:#116329}.pw-check:focus-visible{outline:2px solid #1a7f37;outline-offset:2px}'
+      + '.pw-reviewer{position:fixed;left:10px;bottom:10px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:#1d2433;color:#fff;border-radius:6px;padding:4px 9px;opacity:.85}'
+      + '.pw-reviewer a{color:#ffc83d}';
+    function tag(){ var t = document.createElement('span'); t.className = 'pw-draft'; t.title = 'Not yet checked'; t.textContent = 'Draft'; return t; }
+    function go(){
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var meta = document.querySelector('meta[name="pw-draft"]'), h1 = document.querySelector('h1');
+      if (meta && h1 && !embed) {
+        h1.appendChild(tag());
+        if (on) {
+          var page = meta.getAttribute('content'), b = document.createElement('a');
+          b.className = 'pw-check'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = '✓ Checked';
+          b.title = 'Opens a GitHub issue. Submit it and the Draft tag goes in a minute or two.';
+          b.href = 'https://github.com/Skati1401/Physics-Workout/issues/new?title=' + encodeURIComponent('Checked: ' + page)
+            + '&body=' + encodeURIComponent('Submit this issue to mark `' + page + '` as checked. The Draft tag goes in a minute or two, and the issue closes itself.');
+          h1.appendChild(b);
+        }
+      }
+      document.querySelectorAll('a[data-draft]').forEach(function(a){
+        if (a.querySelector('.pw-draft')) return;
+        var t = tag(), top = a.querySelector('.act-top');
+        if (top) top.insertBefore(t, top.querySelector('.cp-tag,.ta-tag'));
+        else { t.className += ' pw-corner'; a.appendChild(t); }
+      });
+      if (on) document.querySelectorAll('[data-teacher-only]').forEach(function(el){
+        var t = document.createElement('span'); t.className = 'pw-draft pw-teacher'; t.textContent = 'Hidden from students';
+        t.style.color = '#b54708';
+        var h = el.matches('section') ? el.querySelector('h2') : el.querySelector('h3');
+        if (h && !h.querySelector('.pw-teacher')) h.appendChild(t);
+      });
+      // No tag on a unit or theme heading (Alex, 12 Nov 2026): only the pages and their cards.
+      if (on && !embed) {
+        // Carry ?reviewer in every link to another page of the site, so reviewer mode survives
+        // browsers that clear site storage (school Chromebooks) and pages cached from before.
+        var carry = function(a){
+          try {
+            var u = new URL(a.href, location.href);
+            if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || u.searchParams.has('reviewer')) return;
+            u.searchParams.set('reviewer', ''); a.href = u.href.replace('reviewer=', 'reviewer');
+          } catch (e) {}
+        };
+        document.querySelectorAll('a[href]').forEach(carry);
+        ['click', 'auxclick', 'contextmenu'].forEach(function(ev){
+          document.addEventListener(ev, function(e){ var a = e.target.closest && e.target.closest('a[href]'); if (a) carry(a); }, true);
+        });
+        var r = document.createElement('div'); r.className = 'pw-reviewer';
+        r.innerHTML = 'Reviewer mode · <a href="' + location.pathname + '?reviewer=off">turn off</a>';
+        document.body.appendChild(r);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  })();
+</script>
+<!-- /pw-review -->
+<meta name="pw-draft" content="animations/electromagnet-field-patterns.html">
+<!-- pw-display -->
+<meta name="pw-dark" content="ok">
+<style>
+/* Aa · Display panel (tools/display/snippet.html, put in every page by tools/display/sync.py; never edit a page's copy) */
+html[data-pw-size=large] .page,html[data-pw-size=large] body.pw-nopage{zoom:1.125}
+html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.25}
+/* Phones (TODO 3p, Alex 11 Dec 2026): Extra large acts as Large, as a 390 px phone at 1.25 is too narrow for some pictures */
+@media (max-width:640px){html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.125}}
+.pw-disp-btn{flex:none;order:99;margin-left:auto;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--panel-border,#d0d5dd);background:var(--panel,#fff);color:var(--ink,#1a1a1a);font:600 14px/1.2 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pw-disp-btn.pw-float{position:absolute;top:10px;right:12px;z-index:30}
+.pw-disp-btn:focus-visible,.pw-disp button:focus-visible{outline:3px solid var(--accent,#0b6bcb);outline-offset:2px}
+.pw-disp{position:fixed;z-index:1000;top:56px;right:max(12px,2vw);width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 72px);overflow:auto;box-sizing:border-box;background:var(--panel,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--panel-border,#d0d5dd);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 18px 16px;font:15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:left;zoom:1}
+.pw-disp[hidden]{display:none}
+.pw-disp h2{font:800 26px/1.1 'Big Shoulders',system-ui,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:center;color:var(--ink,#1a1a1a)}
+.pw-disp h3{font:600 14px/1.3 'IBM Plex Sans',system-ui,sans-serif;margin:12px 0 6px;color:var(--ink-soft,#444)}
+.pw-disp .pw-opts{display:flex;flex-wrap:wrap;gap:6px}
+.pw-disp .pw-opt{min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:var(--bg,#f6f7f9);color:var(--ink,#1a1a1a);font-size:15px;cursor:pointer}
+.pw-disp .pw-opt[aria-pressed=true]{border-color:var(--accent,#0b6bcb);box-shadow:inset 0 0 0 1px var(--accent,#0b6bcb);font-weight:700}
+.pw-disp .pw-x{border:0;background:none;color:var(--ink,#1a1a1a);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+.pw-disp .pw-note{margin:10px 0 0;font-size:13px;color:var(--ink-soft,#444)}
+.pw-disp .pw-reset{margin-top:12px;min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:none;color:var(--ink-soft,#444);cursor:pointer;font:500 14px 'IBM Plex Sans',system-ui,sans-serif}
+@media print{.pw-disp-btn,.pw-disp{display:none!important}}
+</style>
+<script>
+/* Display settings: Light | Dark | Match my device, font, text size, saved per device under pw-display-v1.
+   Dark mode only where <meta name="pw-dark" content="ok"> (tools/display/dark-pages.txt); every other page stays light.
+   In a frame (?embed or an iframe) there is no button: the page follows the saved choice (theme and font; the parent's zoom already scales it). */
+(function(){
+var KEY='pw-display-v1', P="'IBM Plex Sans',system-ui,sans-serif", r=document.documentElement;
+var FONTS={
+ standard:{name:'Standard'},
+ atkinson:{name:'Atkinson Hyperlegible',f:"'Atkinson Hyperlegible Next',"+P,url:'family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800',note:'letters like I, l and 1 are easy to tell apart'},
+ lexend:{name:'Lexend',f:"Lexend,"+P,url:'family=Lexend:wght@400;500;600;700;800',note:'wide letter spacing, often preferred by dyslexic readers'},
+ andika:{name:'Andika',f:"Andika,"+P,url:'family=Andika:wght@400;700',note:'made for early readers'}
+};
+var SIZES={standard:'Standard',large:'Large',xl:'Extra large'};
+var THEMES={light:'Light',dark:'Dark',system:'Match my device'};
+var BODY=['--font-body','--f-body','--fb'], HEAD=['--font-display','--f-head','--fh','--font-head'];
+var DEF={theme:'system',font:'standard',size:'standard'}, d;
+var framed=/[?&]embed\b/.test(location.search); try{framed=framed||window.self!==window.top;}catch(e){framed=true;}
+var darkOK=!!document.querySelector('meta[name="pw-dark"][content="ok"]');
+function load(){d=Object.assign({},DEF);try{Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+  if(!THEMES[d.theme])d.theme='system';if(!FONTS[d.font])d.font='standard';if(!SIZES[d.size])d.size='standard';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+var loaded={};
+function loadFont(f){if(!f.url||loaded[f.url])return;loaded[f.url]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+f.url+'&display=swap';document.head.appendChild(l);}
+function apply(){
+  if(!darkOK)r.setAttribute('data-theme','light');
+  else if(d.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',d.theme);
+  var f=FONTS[d.font];loadFont(f);
+  BODY.concat(HEAD).forEach(function(v){if(f.f)r.style.setProperty(v,f.f);else r.style.removeProperty(v);});
+  if(framed||d.size==='standard')r.removeAttribute('data-pw-size');else r.setAttribute('data-pw-size',d.size);
+}
+load();apply();
+var btn,panel;
+/* For checks and other scripts: pwDisplay.set({theme,font,size}) applies and saves like the panel. */
+window.pwDisplay={get:function(){return Object.assign({},d);},set:function(o){Object.assign(d,o||{});changed();}};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function grp(k,opts,label){var h='<h3>'+label+'</h3><div class="pw-opts" role="group" aria-label="'+label+'">';
+  for(var v in opts){var o=opts[v],name=typeof o==='string'?o:o.name,st=k==='font'?' style="font-family:'+(o.f||P).replace(/"/g,"'")+'"':'';
+    h+='<button type="button" class="pw-opt" data-pwk="'+k+'" data-pwv="'+v+'" aria-pressed="'+(d[k]===v)+'"'+st+'>'+esc(name)+'</button>';}
+  return h+'</div>';}
+function render(){var f=FONTS[d.font];
+  panel.innerHTML='<h2>Display <button type="button" class="pw-x" data-pwclose aria-label="Close">×</button></h2>'+grp('theme',THEMES,'Light or dark')+
+  (darkOK?'':'<p class="pw-note" style="margin-top:4px">This page has no dark mode yet, so it stays light.</p>')+
+  grp('font',FONTS,'Font')+grp('size',SIZES,'Text size')+
+  '<button type="button" class="pw-reset" data-pwreset>Reset display</button><p class="pw-note" aria-live="polite">'+(f.note?esc(f.name)+': '+esc(f.note)+'. ':'')+(d.size==='xl'&&innerWidth<=640?'On a phone, Extra large shows as Large. ':'')+'Saved on this device only.</p>';}
+function place(){var b=btn.getBoundingClientRect();panel.style.top=Math.max(8,Math.min(b.bottom+8,innerHeight-120))+'px';}
+function toggle(open){if(open===undefined)open=panel.hidden;
+  if(open){for(var k in FONTS)loadFont(FONTS[k]);render();place();}
+  panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+  if(open){var a=panel.querySelector('.pw-opt[aria-pressed=true]');if(a)a.focus();}}
+function changed(){save();apply();if(panel)render();try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+function build(){
+  if(!document.querySelector('.page'))document.body.classList.add('pw-nopage');
+  if(framed)return;
+  btn=document.createElement('button');btn.type='button';btn.className='pw-disp-btn';btn.id='pwDispBtn';btn.textContent='Aa · Display';
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','pwDisp');
+  panel=document.createElement('div');panel.className='pw-disp';panel.id='pwDisp';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Display settings');
+  var h1=document.querySelector('.page-head h1, header h1, h1'), row=h1&&h1.parentElement, cs=row&&getComputedStyle(row);
+  if(row&&/flex/.test(cs.display)&&cs.flexDirection.indexOf('column')<0)row.appendChild(btn);
+  else{var host=document.querySelector('.page')||document.body;if(getComputedStyle(host).position==='static')host.style.position='relative';btn.classList.add('pw-float');host.insertBefore(btn,host.firstChild);}
+  document.body.appendChild(panel);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(b===btn)return toggle();
+    if(!b||!panel.contains(b)){if(!panel.hidden&&!panel.contains(e.target))toggle(false);return;}
+    if(b.hasAttribute('data-pwclose')){toggle(false);btn.focus();return;}
+    if(b.hasAttribute('data-pwreset')){d=Object.assign({},DEF);changed();return;}
+    if(b.dataset.pwk){d[b.dataset.pwk]=b.dataset.pwv;changed();var n=panel.querySelector('[data-pwk="'+b.dataset.pwk+'"][data-pwv="'+b.dataset.pwv+'"]');if(n)n.focus();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){toggle(false);btn.focus();}});
+  window.addEventListener('resize',function(){if(!panel.hidden)place();});
+}
+window.addEventListener('storage',function(e){if(e.key===KEY){load();apply();if(panel&&!panel.hidden)render();try{window.dispatchEvent(new Event('resize'));}catch(x){}}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /pw-display -->
+</head>
+<body>
+<div class="page" id="page">
+  <a class="home-link" href="igcse.html">&larr; IGCSE animations</a>
+  <header class="page-head">
+    <div class="eyebrow">Animations &middot; magnetism</div>
+    <h1>Fields Around Wires and Coils</h1>
+  </header>
+  <section class="card stage">
+    <div>
+      <div class="view-wrap" id="ec-wrap">
+        <svg class="view" id="ec-svg" viewBox="0 0 860 372" role="img" aria-label="A wire or coil carrying a current passes through a horizontal card. Beside it, the card seen from above, with iron filings, field lines and a plotting compass."></svg>
+        <canvas id="ec-canvas" aria-hidden="true"></canvas>
+        <svg class="view" id="ec-top" viewBox="0 0 860 372" style="position:absolute;inset:0;"></svg>
+      </div>
+      <div class="under">
+        <div class="btn-group">
+          <button class="btn btn-primary ex-only" id="ec-go" type="button">&#9654; Sprinkle filings</button>
+          <button class="btn btn-primary pr-only" id="pq-go" type="button" disabled>&#9654; Go</button><button class="btn pr-only" id="pq-new" type="button">New question</button>
+          <button class="btn ex-only" id="ec-lines" type="button" aria-pressed="false">Field lines</button>
+          <button class="btn ex-only" id="ec-compass" type="button" aria-pressed="false">Plotting compass</button>
+          <button class="btn ex-only" id="ec-reset" type="button">&#8634; Reset</button>
+          <button class="btn to-q" type="button" data-mode="ec-mode" hidden>Try the questions &rarr;</button>
+        </div>
+      </div>
+      <p class="hint ex-only" style="margin-top:8px">Drag the compass round the card seen from above (or select it and use the arrow keys).</p><p class="hint pr-only" style="margin-top:8px">Click your answer on the card (or Tab to it and press Enter), then press Go.</p>
+    </div>
+    <div class="side">
+      <div class="toprow">
+        <div class="seg tabs mode" id="ec-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      </div>
+      <div class="ex-only" id="ec-setupbox">
+        <div class="lab">Set-up</div>
+        <div class="seg" id="ec-setup" role="group" aria-label="Set-up"><button type="button" data-v="wire" aria-pressed="true">Wire</button><button type="button" data-v="loop" aria-pressed="false">One loop</button><button type="button" data-v="flat" aria-pressed="false">Flat coil</button><button type="button" data-v="sol" aria-pressed="false">Solenoid</button></div>
+      </div>
+      <div class="cgrid ex-only" id="ec-cur">
+        <span class="rowlab">Current</span>
+        <div class="seg" id="ec-size" role="group" aria-label="Size of the current"><button type="button" data-v="0" aria-pressed="false">Off</button><button type="button" data-v="1" aria-pressed="true">Small</button><button type="button" data-v="2" aria-pressed="false">Big</button></div>
+        <span class="rowlab">Direction</span>
+        <div class="seg" id="ec-dirn" role="group" aria-label="Direction of the current"><button type="button" data-v="1" aria-pressed="true">Normal</button><button type="button" data-v="-1" aria-pressed="false">Reversed</button></div>
+      </div>
+      <p class="note" id="ec-note" aria-live="polite"></p>
+      <div class="stats ex-only">
+        <div class="stat"><small>Field at compass</small><strong id="ec-str">&ndash;</strong></div>
+        <div class="stat"><small>Needle&rsquo;s north end points</small><strong id="ec-dir">&ndash;</strong></div>
+      </div>
+      <div class="stats pr-only">
+        <div class="stat"><small>Right so far</small><strong id="pq-score">0 of 0</strong></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+(function(){
+  // electromagnet-field-patterns.html is the one copy of this animation.
+  // With ?embed the page drops its heading so a workout tab can show it in a frame, and tells that page its height.
+  var EMBED = /[?&]embed\b/.test(location.search);
+  if(EMBED){
+    document.documentElement.classList.add('embed');
+    var page = document.getElementById('page');
+    var sendHeight = function(){ try{ parent.postMessage({animHeight: Math.ceil(page.getBoundingClientRect().height)}, '*'); }catch(e){} };
+    if(window.ResizeObserver) new ResizeObserver(sendHeight).observe(page);
+    window.addEventListener('load', sendHeight);
+  }
+  function $(sel){ return document.querySelector(sel); }
+  function pressed(b){ return b.getAttribute('aria-pressed')==='true'; }
+  function toggle(b){ b.setAttribute('aria-pressed', String(!pressed(b))); }
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function segGroup(el, onPick){
+    el.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b||b.disabled) return; pick(b.dataset.v); onPick(b.dataset.v); });
+    function pick(v){ Array.prototype.forEach.call(el.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x.dataset.v===String(v))); }); }
+    function value(){ var b=el.querySelector('[aria-pressed="true"]'); return b?b.dataset.v:null; }
+    return {pick:pick, value:value};
+  }
+
+  // ---- solid kit (the same block is in roller-coaster-energy.html, heat-transfer.html, density.html and liquid-pressure.html) ----
+  function f1(n){ return (+n).toFixed(1); }
+  function pts(list){ return list.map(function(p){ return f1(p[0])+','+f1(p[1]); }).join(' '); }
+  function pl(list,col,w,extra){ return '<polyline points="'+pts(list)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'/>'; }
+  function pg(list,fill,extra){ return '<polygon points="'+pts(list)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  function ln(x1,y1,x2,y2,col,w,extra){ return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+col+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'; }
+  function rect(x,y,w,h,fill,extra){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  function txt(x,y,s,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||12)+'" fill="'+(o.c||'var(--ink-soft)')+'"'+(o.w?' font-weight="'+o.w+'"':'')+(o.halo?' paint-order="stroke" stroke="'+(o.hc||'var(--panel)')+'" stroke-width="4" stroke-linejoin="round"':'')+(o.x||'')+'>'+s+'</text>'; }
+  function box(x,y,w,h,dx,dy,col,o){ o=o||{};
+    return pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],o.top||col)+(o.top?'':pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],'#fff',' opacity=".38"'))+
+      pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],o.side||col)+(o.side?'':pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],'#000',' opacity=".28"'))+
+      rect(x,y,w,h,col); }
+  function wrapLines(s,n){ var out=[], cur=''; String(s).split(' ').forEach(function(w){ if(cur && (cur+' '+w).length>n){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); return out; }
+  function onPick(svg, fn){
+    svg.addEventListener('click', function(e){ var t=e.target.closest('.pick'); if(t){ fn(t.getAttribute('data-pick')); } });
+    svg.addEventListener('keydown', function(e){ if(e.key!=='Enter' && e.key!==' ') return; var t=e.target.closest('.pick'); if(t){ e.preventDefault(); fn(t.getAttribute('data-pick')); } });
+  }
+  // ---- end of solid kit ----
+  // ---- from the 3D kit: tri and flowMarks (the whole block is in dc-motor.html and ac-generator.html) ----
+  function tri(x,y,ang,size,col,extra){ return '<path d="M0,0 L'+(-size*1.7).toFixed(1)+','+(size*0.8).toFixed(1)+' L'+(-size*1.7).toFixed(1)+','+(-size*0.8).toFixed(1)+' z" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+ang.toFixed(1)+')" fill="'+col+'"'+(extra||'')+'/>'; }
+  function flowMarks(pts, phase, gap, size){
+    var g='', d=[], tot=0, i;
+    for(i=1;i<pts.length;i++){ var l=Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]); d.push(l); tot+=l; }
+    for(var s=((phase%gap)+gap)%gap; s<tot; s+=gap){
+      var acc=0; for(i=0;i<d.length;i++){ if(s<=acc+d[i]) break; acc+=d[i]; }
+      if(i>=d.length || d[i]<0.5) continue;
+      var u=(s-acc)/d[i], a=pts[i], b=pts[i+1];
+      g+=tri(a[0]+(b[0]-a[0])*u+0, a[1]+(b[1]-a[1])*u+0, Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI, size, 'var(--cur)', ' stroke="var(--panel)" stroke-width="0.8" stroke-linejoin="round"');
+    }
+    return g;
+  }
+  function pathLen(p){ var t=0; for(var j=1;j<p.length;j++) t+=Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]); return t; }
+
+  var W=560, H=340, CX=280, CY=170;   // the card, in its own units (the physics and the filings use these)
+  var base=$('#ec-svg'), top=$('#ec-top'), cv=$('#ec-canvas'), wrap=$('#ec-wrap');
+  top.style.height='100%';
+  var linesBtn=$('#ec-lines'), compBtn=$('#ec-compass'), goBtn=$('#ec-go');
+
+  // The picture: the apparatus in 3D (left; on a phone, on top) and the card seen from above (right; below), which is the exam diagram.
+  var L=null;
+  function layout(){
+    var w=wrap.getBoundingClientRect().width, tall=w>0 && w<520;
+    L = tall ? {n:1, VW:430, VH:676, ax:55, ay:0, cx:5, cy:345, cs:420/W, ty:620}
+             : {n:0, VW:860, VH:372, ax:0, ay:0, cx:342, cy:6, cs:0.9, ty:330};
+    var vb='0 0 '+L.VW+' '+L.VH;
+    [base,top].forEach(function(s){ if(s.getAttribute('viewBox')!==vb){ s.setAttribute('viewBox',vb); s.classList.toggle('tall',!!L.n); } });
+  }
+  function cardG(inner){ return '<g transform="translate('+L.cx+','+L.cy+') scale('+L.cs.toFixed(4)+')">'+inner+'</g>'; }
+  function cardPoint(e){ var r=top.getBoundingClientRect(), vb=top.viewBox.baseVal, sc=Math.min(r.width/vb.width, r.height/vb.height),
+      ox=(r.width-vb.width*sc)/2, oy=(r.height-vb.height*sc)/2, x=(e.clientX-r.left-ox)/sc, y=(e.clientY-r.top-oy)/sc;
+    return {x:(x-L.cx)/L.cs, y:(y-L.cy)/L.cs}; }
+
+  // Each set-up is a list of wires crossing the card (s = +1 out of the card, that is upwards; −1 into it).
+  // The field of each wire is that of a long straight wire; added together they give the pattern on the card.
+  var FLAT=[[-8,-5],[0,-5],[8,-5],[-4,4],[4,4]];
+  function wiresFor(v){
+    var w=[];
+    if(v==='wire') w.push({x:CX,y:CY,s:1,r:9});
+    if(v==='loop'){ w.push({x:CX,y:CY-60,s:1,r:8}); w.push({x:CX,y:CY+60,s:-1,r:8}); }
+    if(v==='flat') FLAT.forEach(function(o){ w.push({x:CX+o[0],y:CY-60+o[1],s:1,r:4.5}); w.push({x:CX+o[0],y:CY+60-o[1],s:-1,r:4.5}); });
+    if(v==='sol') for(var i=0;i<9;i++){ var x=152+32*i; w.push({x:x,y:CY-60,s:1,r:7}); w.push({x:x,y:CY+60,s:-1,r:7}); }
+    return w;
+  }
+  var SEEDS={
+    wire:{n:[26,44,70,108,160], b:[22,32,44,58,76,98,126,162,210]},
+    loop:{n:[0,8,18,30,44], b:[0,4,9,15,22,30,39,48]},
+    flat:{n:[0,4,8,13,19,26,34,43], b:[0,2.5,5,8,11,15,19,24,29,35,42,48]},
+    sol: {n:[0,10,20,30], b:[0,5.5,11,16.5,22,27.5,33]}
+  };
+  var setup='wire', cur=1, dirn=1, wires=[], fieldLines=[], filings=[], comp={x:CX,y:90};
+  var COMP0={wire:{x:CX,y:96}, loop:{x:400,y:CY}, flat:{x:400,y:CY}, sol:{x:480,y:CY}};
+  var REF=1/40;   // field 40 px from one wire with the normal current: "strong"
+
+  function field(x,y){
+    var bx=0, by=0;
+    for(var i=0;i<wires.length;i++){ var w=wires[i], dx=x-w.x, dy=y-w.y, r2=Math.max(dx*dx+dy*dy, w.r*w.r); bx+=w.s*dy/r2; by-=w.s*dx/r2; }
+    var k=cur*dirn; return [bx*k, by*k];
+  }
+  // the pattern's shape (the field lines) is worked out with the current on, even when it is off
+  function shapeField(x,y){ var c=cur; if(!cur) cur=1; var b=field(x,y); cur=c; return b; }
+  function nearWire(x,y,pad){ for(var i=0;i<wires.length;i++){ var w=wires[i]; if(Math.hypot(x-w.x,y-w.y)<w.r+pad) return true; } return false; }
+  function unit(x,y,sg){ var b=shapeField(x,y), l=Math.hypot(b[0],b[1]); return l<1e-12?null:[sg*b[0]/l, sg*b[1]/l]; }
+  // follow a field line (RK4) until it closes on itself or leaves the picture
+  function trace(x0,y0,sg){
+    var pts=[[x0,y0]], x=x0, y=y0, ds=2.2, closed=false;
+    for(var i=0;i<4000;i++){
+      var k1=unit(x,y,sg); if(!k1) break;
+      var k2=unit(x+k1[0]*ds/2,y+k1[1]*ds/2,sg); if(!k2) break;
+      var k3=unit(x+k2[0]*ds/2,y+k2[1]*ds/2,sg); if(!k3) break;
+      var k4=unit(x+k3[0]*ds,y+k3[1]*ds,sg); if(!k4) break;
+      x+=ds*(k1[0]+2*k2[0]+2*k3[0]+k4[0])/6; y+=ds*(k1[1]+2*k2[1]+2*k3[1]+k4[1])/6; pts.push([x,y]);
+      if(i>30 && Math.hypot(x-x0,y-y0)<ds*1.4){ pts.push([x0,y0]); closed=true; break; }
+      if(x<-60||x>W+60||y<-60||y>H+60) break;
+    }
+    return {pts:pts, closed:closed};
+  }
+  function makeLines(){
+    fieldLines=[];
+    var list=SEEDS[setup][cur>1?'b':'n'], seeds=[];
+    if(setup==='wire') list.forEach(function(r,i){ var a=(-90+i*47)*Math.PI/180; seeds.push([CX+r*Math.cos(a), CY+r*Math.sin(a)]); });
+    else list.forEach(function(o){ seeds.push([CX,CY+o]); if(o) seeds.push([CX,CY-o]); });
+    seeds.forEach(function(s){
+      var f=trace(s[0],s[1],1), p=f.pts;
+      if(!f.closed){ var b=trace(s[0],s[1],-1).pts; p=b.reverse().concat(p.slice(1)); }
+      if(p.length>4) fieldLines.push(p);
+    });
+  }
+  // Iron filings. Each tap lets a filing turn part of the way towards the field (k of what is left); with no current there is no field, so they stay put.
+  function makeFilings(){
+    filings=[]; var n=window.innerWidth<600?650:950, tries=0;
+    while(filings.length<n && tries<n*6){ tries++;
+      var x=6+Math.random()*(W-12), y=6+Math.random()*(H-12); if(nearWire(x,y,4)) continue;
+      filings.push({x:x,y:y,a0:Math.random()*Math.PI,delay:Math.random()*0.5,jit:(Math.random()*2-1),e:0,e0:0,e1:0,jx:0,jy:0});
+    }
+    aimFilings();
+  }
+  // where each filing would end up with the current as it is now (called again when the current changes)
+  function aimFilings(){
+    var ref=REF*0.22;   // judged against the same field every time, so a bigger current lines the filings up further out
+    filings.forEach(function(f){
+      var cur0=f.cur; f.cur=cur;
+      // a filing turned by the old field starts from where it is now
+      if(cur0!==undefined){ f.a0=f.a0+(f.af-f.a0)*f.e; f.e=0; f.e0=0; f.e1=0; }
+      if(!cur){ f.af=f.a0; f.k=0; return; }
+      var b=field(f.x,f.y), s=Math.hypot(b[0],b[1]), a=s/(s+ref);
+      f.af=Math.atan2(b[1],b[0])+(1-a)*f.jit*1.3;
+      var d=((f.af-f.a0)%Math.PI+Math.PI*1.5)%Math.PI-Math.PI/2; f.af=f.a0+d;   // a filing has no direction: turn the short way
+      f.k=0.2+0.8*a*a;
+    });
+  }
+
+  /* ---- the apparatus in 3D ----
+     World axes: X to the right, Y away from you, Z up; the card is the plane Z = 0, and card point (x, y) is X = x − 280, Y = 170 − y,
+     so the card seen from above (right) has X to the right and Y up the page, and "out of the card" is up (+Z).
+     The current goes the way the path is listed: + terminal, lead A, the wire or coil, lead B, − terminal (reversed: the other way). */
+  var K3=0.75, O3=[160,165];
+  function p3(X,Y,Z){ return [L.ax+O3[0]+K3*(X+0.6*Y), L.ay+O3[1]-K3*(0.95*Z+0.45*Y)]; }
+  var CARD3=[[-150,-110],[150,-110],[150,110],[-150,110]];
+  function onCard3(q){   // is a screen point inside the card's outline?
+    var c=CARD3.map(function(v){ return p3(v[0],v[1],0); }), ins=false;
+    for(var i=0,j=c.length-1;i<c.length;j=i++){ if(((c[i][1]>q[1])!==(c[j][1]>q[1])) && (q[0]<(c[j][0]-c[i][0])*(q[1]-c[i][1])/(c[j][1]-c[i][1])+c[i][0])) ins=!ins; }
+    return ins;
+  }
+  // the conductor: points [X, Y, Z] in the order the current flows (normal direction)
+  function conductor(){
+    var p=[], t, n, R=60, a0=Math.PI/2+0.16, a1;
+    if(setup==='wire'){ for(t=-100;t<=110;t+=10) p.push([0,0,t]); return p; }
+    if(setup==='loop' || setup==='flat'){
+      var turns=setup==='loop'?1:5; a1=a0+turns*2*Math.PI-0.32;
+      for(t=a0;t<=a1+1e-6;t+=0.08){ var X=setup==='flat'?-8+16*(t-a0)/(a1-a0):0; p.push([X,R*Math.cos(t),R*Math.sin(t)]); }
+    } else {
+      a1=a0+9*2*Math.PI-0.32;
+      for(t=a0;t<=a1+1e-6;t+=0.08) p.push([-152+32*(t-Math.PI/2)/(2*Math.PI),R*Math.cos(t),R*Math.sin(t)]);
+    }
+    // leads straight up from the two ends of the coil, to just above it
+    var s=p[0], e=p[p.length-1];
+    return [[s[0],s[1],100]].concat(p).concat([[e[0],e[1],100]]);
+  }
+  var TERM=[[70,262],[132,262]];   // the supply's left and right terminals (screen, before L.ax)
+  function circuit(){
+    var c=conductor().map(function(q){ var s=p3(q[0],q[1],q[2]); s.under=q[2]<0 && onCard3(s); return s; });
+    var A=c[0], B=c[c.length-1], tl=[L.ax+TERM[0][0],L.ay+TERM[0][1]], tr=[L.ax+TERM[1][0],L.ay+TERM[1][1]];
+    var leftX=L.ax+10, rightX=L.ax+318, busY=L.ay+252;
+    // the straight wire's bottom end is below the card's front edge: lead A goes straight up from the terminal and across to it
+    var la=A[1]>L.ay+215 ? [tl,[tl[0],A[1]]] : [tl,[tl[0],busY],[leftX,busY],[leftX,A[1]]], lb=[[rightX,B[1]],[rightX,busY],[tr[0],busY],tr];
+    return la.concat(c).concat(lb);
+  }
+  var phase=0;
+  function draw3d(show){
+    var g='', path=circuit(), i;
+    if(dirn<0) path=path.slice().reverse();
+    var card=CARD3.map(function(v){ return p3(v[0],v[1],0); }), th=[0,5];
+    // the supply on the bench, with + on the terminal the current leaves from
+    var sx=L.ax+46, sy=L.ay+268;
+    g+=box(sx,sy,110,40,12,-10,'var(--case)',{top:'var(--brush-t)',side:'var(--brush-s)'});
+    g+=rect(sx+10,sy+10,90,18,'var(--panel)',' rx="3" opacity=".9"')+txt(sx+55,sy+24,'d.c. supply',{a:'middle',fs:12,c:'var(--ink)'});
+    var plusLeft=dirn>0;
+    [[TERM[0],plusLeft],[TERM[1],!plusLeft]].forEach(function(e){ var x=L.ax+e[0][0], y=L.ay+e[0][1];
+      g+=rect(x-5,y-1,10,9,e[1]?'var(--north-f)':'var(--insul)',' rx="2"')+'<ellipse cx="'+f1(x)+'" cy="'+f1(y-1)+'" rx="5" ry="2.4" fill="var(--brush-t)"/>'+
+         txt(x+(e[0]===TERM[0]?-10:10),y+5,e[1]?'+':'−',{a:e[0]===TERM[0]?'end':'start',fs:15,c:'var(--ink)',w:700}); });
+    // wire under the card first (the card hides it), then the card, then the wire above it
+    function runs(under){ var out=[], curR=null, acc=0;
+      for(i=0;i<path.length;i++){ var u=!!path[i].under;
+        if(u===under){ if(!curR){ curR={p:[],off:acc}; out.push(curR); if(i>0) curR.p.push(path[i-1]); } curR.p.push(path[i]); }
+        else if(curR){ curR.p.push(path[i]); curR=null; }
+        if(i>0) acc+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
+      }
+      if(curR && i>0){} return out; }
+    var below=runs(true), above=runs(false);
+    function wireRuns(rs){ var s=''; rs.forEach(function(r){ s+=pl(r.p,'var(--copper)',4.2)+pl(r.p.map(function(q){ return [q[0]-0.8,q[1]-1]; }),'var(--copper-hi)',1.4); }); return s; }
+    g+=wireRuns(below);
+    g+=pg(card.map(function(q){ return [q[0]+3,q[1]+6]; }),'#000',' opacity=".12"');
+    g+=pg([card[0],card[1],[card[1][0],card[1][1]+th[1]],[card[0][0],card[0][1]+th[1]]],'var(--card-edge)')+pg([card[1],card[2],[card[2][0],card[2][1]+th[1]],[card[1][0],card[1][1]+th[1]]],'var(--card-edge)');
+    g+=pg(card,'var(--card)',' fill-opacity=".9" stroke="var(--card-edge)" stroke-width="1.2" stroke-linejoin="round"');
+    if(show){
+      var clip='<clipPath id="ec-c3"><polygon points="'+pts(card)+'"/></clipPath>';
+      g+='<defs>'+clip+'</defs><g clip-path="url(#ec-c3)">';
+      fieldLines.forEach(function(p){ g+=pl(p.map(function(q){ return p3(q[0]-CX,CY-q[1],0); }),'var(--topic)',1.2,' opacity=".85"'); });
+      g+='</g>';
+    }
+    // where the wire goes through the card: a small hole
+    wires.forEach(function(w){ if(setup==='flat' && w!==wires[0] && w!==wires[1]) return; var h=p3(w.x-CX,CY-w.y,0); g+='<ellipse cx="'+f1(h[0])+'" cy="'+f1(h[1])+'" rx="'+(setup==='flat'?6:3.6)+'" ry="2" fill="var(--ink)" opacity=".5"/>'; });
+    g+=wireRuns(above);
+    if(cur>0) above.forEach(function(r){ g+=flowMarks(r.p, phase-r.off, 26, 4.4); });
+    // labels in clear space
+    // "card" sits just right of the left-hand lead, under the card's front corner, so no wire runs through it
+    var c0=p3(-150,-110,0);
+    g+=txt(L.ax+22,c0[1]+22,'card',{fs:12.5,halo:1});
+    g+=tri(L.ax+190,L.ay+300,0,4.6,'var(--cur)')+txt(L.ax+198,L.ay+305,'current, + to −',{fs:12});
+    g+=txt(L.ax+190,L.ay+324,cur>0?(cur>1?'big current':'small current'):'switched off',{fs:12,c:'var(--ink-soft)'});
+    return g;
+  }
+
+  // ---- the card seen from above ----
+  // a wire seen end-on: dot = current out of the card (up), cross = into it (down)
+  function wireEnd(x,y,r,dir){
+    var g='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="var(--copper)"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*0.72)+'" fill="var(--card)"/>';
+    if(!cur) return g;
+    if(dir>0) g+='<circle cx="'+x+'" cy="'+y+'" r="'+(r*0.3)+'" fill="var(--ink)"/>';
+    else { var d=r*0.5; g+='<path d="M'+(x-d)+','+(y-d)+' L'+(x+d)+','+(y+d)+' M'+(x+d)+','+(y-d)+' L'+(x-d)+','+(y+d)+'" stroke="var(--ink)" stroke-width="'+(r<6?1.8:2.5)+'" stroke-linecap="round"/>'; }
+    return g;
+  }
+  function compassSvg(x,y,deg,o){ o=o||{}; var r=20;
+    return '<g'+(o.attrs||'')+' transform="translate('+f1(x)+','+f1(y)+')">'+
+      '<circle cx="2.5" cy="3.5" r="'+(r+1)+'" fill="#000" opacity=".2"/>'+
+      '<circle class="focus-ring" r="'+(r+1)+'" fill="var(--brass)" stroke="var(--ink-soft)" stroke-width="1"/>'+
+      '<circle r="'+(r-2.5)+'" fill="var(--dial)" stroke="var(--brass-hi)" stroke-width="1"/>'+
+      [0,90,180,270].map(function(a){ var c=Math.cos(a*Math.PI/180), s=Math.sin(a*Math.PI/180); return ln(c*(r-6),s*(r-6),c*(r-3),s*(r-3),'var(--ink-faint)',1.2); }).join('')+
+      '<g'+(o.nid?' id="'+o.nid+'"':'')+' transform="rotate('+f1(deg)+')"><path d="M-0.5,-4.4 L15.5,0 L-0.5,4.4 Z" fill="var(--north-f)"/><path d="M0.5,-4.4 L-15.5,0 L0.5,4.4 Z" fill="var(--south-f)"/></g>'+
+      '<circle r="2.2" fill="var(--brass)" stroke="var(--ink)" stroke-width=".6"/>'+
+      '<ellipse cx="-5" cy="-7" rx="6" ry="2.6" transform="rotate(-30 -5 -7)" fill="#fff" opacity=".45"/></g>';
+  }
+  function cardLines(){
+    var g='';
+    fieldLines.forEach(function(p){
+      g+='<polyline points="'+pts(p)+'" fill="none" stroke="var(--topic)" stroke-width="1.7" opacity="0.92"/>';
+      var run=0, best=0, bestEnd=-1; p.forEach(function(q,j){ if(q[0]>8&&q[0]<W-8&&q[1]>8&&q[1]<H-8){ run++; if(run>best){ best=run; bestEnd=j; } } else run=0; });
+      var i=bestEnd-Math.floor(best/2); if(best>4 && i>1 && i<p.length-2){ var a=p[i-2], b=p[i+2]; g+=tri(p[i][0],p[i][1],Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,4.4,'var(--topic)'); }
+    });
+    return g;
+  }
+  function solPoles(){ var nR=dirn>0;
+    return txt(112,CY+7,nR?'S':'N',{a:'middle',fs:22,c:nR?'var(--south)':'var(--north)',w:700,halo:1,hc:'var(--card)'})+txt(452,CY+7,nR?'N':'S',{a:'middle',fs:22,c:nR?'var(--north)':'var(--south)',w:700,halo:1,hc:'var(--card)'}); }
+  function cardLayer(show){
+    var c='<defs><clipPath id="ec-clip"><rect x="0" y="0" width="'+W+'" height="'+H+'" rx="8"/></clipPath></defs><g clip-path="url(#ec-clip)">';
+    if(setup==='loop'||setup==='flat') c+=ln(CX,CY-60,CX,CY+60,'var(--copper)',setup==='flat'?5:3,' stroke-dasharray="5 6" opacity="0.35"');
+    if(setup==='sol') for(var i=0;i<9;i++){ var x=152+32*i; c+=ln(x,CY-60,x+16,CY+60,'var(--copper)',3,' stroke-dasharray="5 6" opacity="0.25"'); }
+    if(show) c+=cardLines();
+    c+='</g>';
+    wires.forEach(function(w){ c+=wireEnd(w.x,w.y,w.r,w.s*dirn); });
+    if(setup==='flat') c+=txt(CX+40,CY-56,'5 turns',{fs:12,halo:1,hc:'var(--card)'});
+    if(show && setup==='sol' && cur) c+=solPoles();
+    return c;
+  }
+  function caption(){
+    return txt(L.cx+W*L.cs/2,L.cy+H*L.cs+(L.n?20:18),'the card seen from above: the exam diagram',{a:'middle',fs:12.5})+
+      txt(L.cx+W*L.cs/2,L.cy+H*L.cs+(L.n?38:36),'• current out of the card (up)    × current into it (down)',{a:'middle',fs:12,c:'var(--ink-soft)'});
+  }
+  function drawBase(){
+    base.innerHTML=cardG(rect(4,6,W,H,'#000',' rx="8" opacity=".14"')+rect(0,0,W,H,'var(--card)',' rx="8" stroke="var(--card-edge)" stroke-width="1.5"'));
+  }
+  var focusComp=false, cAng=-90, cVel=0, cRaf=0, cLast=0;
+  function shown(){ return PRED ? (q && q.phase==='done') : pressed(linesBtn); }
+  function drawTop(){
+    if(PRED){ drawPred(); return; }
+    var c=cardLayer(shown());
+    if(pressed(compBtn)) c+=compassSvg(comp.x,comp.y,cAng,{nid:'ec-needle',attrs:' class="dragme" id="ec-comp" tabindex="0" role="button" aria-label="Plotting compass. Use the arrow keys to move it."'});
+    top.innerHTML='<g id="ec-3d">'+draw3d(shown())+'</g>'+cardG(c)+caption();
+    var el=$('#ec-comp'); if(el){ hookCompass(el); if(focusComp) el.focus(); }
+    readings(); swing(); flow();
+  }
+  function readings(){
+    if(!pressed(compBtn)){ $('#ec-str').textContent='–'; $('#ec-dir').textContent='–'; return; }
+    var b=field(comp.x,comp.y), r=Math.hypot(b[0],b[1])/REF;
+    $('#ec-str').textContent = !cur ? 'none' : (r>1.5?'very strong':(r>0.6?'strong':(r>0.25?'medium':(r>0.08?'weak':'very weak'))));
+    $('#ec-dir').textContent = !cur ? 'north (Earth)' : DIRS[dirIndex(b)];
+  }
+  var DIRS=['right','up and right','up','up and left','left','down and left','down','down and right'];
+  function dirIndex(b){ var ang=Math.atan2(-b[1],b[0])*180/Math.PI; return ((Math.round(ang/45)%8)+8)%8; }
+
+  // the compass needle swings to line up with the field and settles; with no current it turns back to point up the card (north, from the Earth's field)
+  function needleTarget(){ var p=PRED?q:comp, b=field(p.x,p.y); return cur ? Math.atan2(b[1],b[0])*180/Math.PI : -90; }
+  function swing(){
+    var el=$('#ec-needle'); if(!el){ cancelAnimationFrame(cRaf); cRaf=0; return; }
+    if(REDUCE){ cAng=needleTarget(); cVel=0; el.setAttribute('transform','rotate('+f1(cAng)+')'); return; }
+    if(cRaf) return;
+    cLast=performance.now(); cRaf=requestAnimationFrame(cFrame);
+  }
+  function cFrame(now){
+    var el=$('#ec-needle'); if(!el){ cRaf=0; return; }
+    var dt=Math.min(0.04,(now-cLast)/1000); cLast=now;
+    var err=((needleTarget()-cAng)%360+540)%360-180;
+    cVel+=(60*err-5.5*cVel)*dt; cAng+=cVel*dt;
+    el.setAttribute('transform','rotate('+f1(cAng)+')');
+    if(Math.abs(err)<0.3 && Math.abs(cVel)<2){ cAng=needleTarget(); cVel=0; el.setAttribute('transform','rotate('+f1(cAng)+')'); cRaf=0; return; }
+    cRaf=requestAnimationFrame(cFrame);
+  }
+  // the current arrows travel round the circuit while the current is on (they stand still with reduced motion)
+  var fRaf=0, fLast=0;
+  function flow(){ if(fRaf || REDUCE || !cur) return; fLast=performance.now(); fRaf=requestAnimationFrame(fFrame); }
+  function fFrame(now){
+    fRaf=0; if(!cur) return;
+    phase+=Math.min(0.05,(now-fLast)/1000)*(cur>1?70:40); fLast=now;
+    var g=$('#ec-3d'); if(g) g.innerHTML=draw3d(shown());
+    fRaf=requestAnimationFrame(fFrame);
+  }
+
+  // ---- the filings: a canvas between the card and the wires ----
+  var ctx=cv.getContext('2d');
+  function fitCanvas(){
+    var r=wrap.getBoundingClientRect(), d=window.devicePixelRatio||1;
+    cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d);
+    var n=L&&L.n; layout(); if(L.n!==n){ drawBase(); drawTop(); }
+    drawFilings();
+  }
+  var fallT=1, tapT=1, taps=0, running=false, raf=0, last=0;
+  function drawFilings(){
+    var r=wrap.getBoundingClientRect(), d=window.devicePixelRatio||1, sc=Math.min(r.width/L.VW, r.height/L.VH), ox=(r.width-L.VW*sc)/2, oy=(r.height-L.VH*sc)/2;
+    ctx.setTransform(d,0,0,d,0,0); ctx.clearRect(0,0,r.width,r.height);
+    if(!filings.length) return;
+    var s=sc*L.cs;
+    ctx.setTransform(d*s,0,0,d*s,d*(ox+L.cx*sc),d*(oy+L.cy*sc));
+    ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--filing').trim()||'#3b4352';
+    ctx.lineWidth=1.35; ctx.lineCap='round';
+    var u=Math.min(1,tapT), bump=Math.sin(Math.PI*Math.min(1,u*2.2))*(1-u);
+    for(var i=0;i<filings.length;i++){
+      var f=filings[i], since=fallT-f.delay; if(since<0) continue;
+      var fall=Math.min(1,since/0.3), e=f.e0+(f.e1-f.e0)*(1-Math.pow(1-u,3));
+      var a=f.a0+(f.af-f.a0)*e, x=f.x+f.jx*bump*1.6, y=f.y-(1-fall)*14+f.jy*bump*1.6, c=Math.cos(a)*3.6, sn=Math.sin(a)*3.6;
+      ctx.globalAlpha=fall*0.9;
+      ctx.beginPath(); ctx.moveTo(x-c,y-sn); ctx.lineTo(x+c,y+sn); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  function setupText(){
+    var out=dirn>0;
+    if(setup==='wire') return 'The field lines are <b>circles</b> centred on the wire. They get <b>further apart</b> further from the wire, because the field is weaker there. With the current going <b>'+(out?'up through':'down through')+' the card</b>, the field goes <b>'+(out?'anticlockwise':'clockwise')+'</b> seen from above. Right-hand grip rule: point your thumb along the current, and your fingers curl the way the field goes.';
+    var s;
+    if(setup==='loop') s='Close to each side of the loop the lines are <b>circles round the wire</b>, like a straight wire. In the middle the fields from the two sides <b>add together</b>, so the lines through the centre are nearly <b>straight</b> and closest together: the field is strongest there.';
+    if(setup==='flat') s='A flat coil is several loops wound close together (5 turns here). The pattern is the <b>same shape as one loop</b>, but every turn adds its own field, so the field is about <b>5 times stronger</b>: the lines are closer and the filings line up further from the coil.';
+    if(setup==='sol') s='Inside the solenoid the lines are <b>straight, parallel and evenly spaced</b>: a strong, <b>uniform field</b>. Outside, the field is the <b>same shape as a bar magnet&rsquo;s</b>. The end the lines come out of is the <b>north pole</b>: here the <b>'+(out?'right':'left')+'</b> end.';
+    if(!out) s+=' <b>Current reversed</b>: the same pattern, but every field line points the other way'+(setup==='sol'?', so the poles swap':'')+'.';
+    return s;
+  }
+  function note(){
+    if(PRED){ predNote(); return; }
+    var s, what=({wire:'wire',loop:'loop',flat:'coil',sol:'solenoid'})[setup];
+    if(!filings.length && !pressed(linesBtn)) s=cur ? 'Predict the pattern the iron filings will make round the '+what+', then press <b>Sprinkle filings</b>.' : 'The current is <b>off</b>. Switch it on, or sprinkle the filings first and see what tapping does with no current.';
+    else if(running && fallT<0.8) s='The filings land on the card facing every way.';
+    else if(filings.length && !cur && taps>0) s='<b>No current, no magnetic field</b>: tapping the card does not line the filings up. Switch the current on and tap again.';
+    else if(filings.length && taps===0) s='The filings lie facing every way. Press <b>Tap the card</b>: each tap frees them for a moment, so they can turn to line up with the magnetic field.';
+    else if(filings.length && taps===1) s='One tap: close to the '+what+', where the field is strong, the filings have lined up. Further out the field is weaker: <b>tap</b> again.';
+    else s=setupText()+(cur>1?' <b>Big current</b>: the same shape, but the field is stronger everywhere, so the lines are closer together and the filings line up further out.':'');
+    $('#ec-note').innerHTML=s;
+  }
+  function goLabel(){ goBtn.innerHTML = !filings.length ? '&#9654; Sprinkle filings' : (taps<4 ? '&#9654; Tap the card' : '&#9654; Sprinkle again'); }
+  function stop(){ running=false; cancelAnimationFrame(raf); goLabel(); goBtn.disabled=false; }
+  function frame(now){ if(!running) return; var dt=Math.min(0.05,(now-last)/1000); last=now;
+    if(fallT<0.8) fallT+=dt; else tapT+=dt/0.6;
+    if(fallT>=0.8 && tapT>=1){ fallT=Math.max(fallT,1); tapT=1; filings.forEach(function(f){ f.e=f.e1; f.e0=f.e1; }); drawFilings(); stop(); note(); return; }
+    drawFilings(); note(); raf=requestAnimationFrame(frame); }
+  function run(){ running=true; goBtn.disabled=true; last=performance.now(); note(); raf=requestAnimationFrame(frame); }
+  function sprinkle(){ stop(); makeFilings(); fallT=0; tapT=1; taps=0; run(); }
+  function tap(){
+    if(running) return;
+    taps++; tapT=0;
+    filings.forEach(function(f){ f.e0=f.e; f.e1=f.e+(1-f.e)*f.k; f.jx=Math.random()*2-1; f.jy=Math.random()*2-1; });
+    wrap.classList.remove('jolt'); void wrap.offsetWidth; wrap.classList.add('jolt');
+    run();
+  }
+  function goPressed(){ if(!filings.length || taps>=4) sprinkle(); else tap(); }
+  function reset(){ stop(); filings=[]; taps=0; fallT=1; tapT=1; linesBtn.setAttribute('aria-pressed','false'); goLabel(); drawFilings(); drawTop(); note(); }
+  function newSetup(v){ setup=v; wires=wiresFor(v); comp={x:COMP0[v].x,y:COMP0[v].y}; makeLines(); reset(); }
+  // a change of current keeps the filings where they are; the next tap lines them up with the new field
+  function currentChanged(){ makeLines(); if(filings.length){ aimFilings(); taps=Math.min(taps,1); } drawTop(); goLabel(); note(); }
+
+  // dragging the compass (mouse, touch and keyboard)
+  var dragging=false;
+  function hookCompass(c){
+    c.addEventListener('pointerdown',function(e){ e.preventDefault(); c.setPointerCapture(e.pointerId); dragging=true; });
+    c.addEventListener('pointermove',function(e){ if(!dragging) return; var p=cardPoint(e); moveComp(p.x,p.y); });
+    c.addEventListener('pointerup',function(){ dragging=false; });
+    c.addEventListener('keydown',function(e){ var k={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key]; if(!k) return; e.preventDefault(); focusComp=true; moveComp(comp.x+k[0],comp.y+k[1]); });
+    c.addEventListener('blur',function(){ focusComp=false; });
+  }
+  function moveComp(x,y){
+    x=Math.max(20,Math.min(W-20,x)); y=Math.max(20,Math.min(H-20,y));
+    if(nearWire(x,y,16)) return;   // the compass can't sit on top of the wire
+    comp.x=x; comp.y=y;
+    var c=$('#ec-comp'); if(!c) return;
+    c.setAttribute('transform','translate('+f1(x)+','+f1(y)+')');
+    readings(); swing();
+  }
+
+  /* ===== Predict: the current is shown in the 3D picture and by the dots and crosses; the student answers on the card.
+     "dir": which way the north end of a plotting compass points at a spot (eight arrows; right-hand grip rule).
+     "pole": which end of the solenoid is its north pole. ===== */
+  var PRED=false, q=null, score=[0,0], lastKey='';
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  function deal(){
+    var kind, s, tries=0;
+    do { kind=Math.random()<0.7?'dir':'pole'; s=kind==='pole'?'sol':['wire','loop','sol'][Math.floor(Math.random()*3)]; } while(kind+s===lastKey && ++tries<10);
+    lastKey=kind+s;
+    setup=s; wires=wiresFor(s); cur=1; dirn=Math.random()<0.5?1:-1; makeLines();
+    q={kind:kind, pick:null, phase:'ask', x:CX, y:CY};
+    if(kind==='dir'){
+      var ok=false; tries=0;
+      while(!ok && tries<5000){ tries++;
+        var x=rnd(70,490), y=rnd(60,280); if(nearWire(x,y,40)) continue;
+        if(s!=='wire' && x>CX-30 && x<CX+30 && s==='loop' && Math.random()<0.5) continue;
+        var b=field(x,y), m=Math.hypot(b[0],b[1]); if(m<REF*0.12) continue;
+        var ang=Math.atan2(-b[1],b[0])*180/Math.PI, off=Math.abs(((ang-Math.round(ang/45)*45)%360+540)%360-180);
+        if(off>8) continue;
+        q.x=x; q.y=y; q.ans=dirIndex(b); ok=true;
+      }
+    } else q.ans = dirn>0 ? 1 : 0;   // 0 left end, 1 right end (see setupText: N is on the right with the normal current)
+    reset();
+    if(window.pwCountTab) pwCountTab('predict','Predict');
+  }
+  function pickAnswer(v){ if(!q || q.phase!=='ask') return; q.pick=+v; drawPred(); predUi(); }
+  function goPred(){ if(!q || q.phase!=='ask' || q.pick===null) return; q.phase='done'; q.ok=q.pick===q.ans; score[1]++; if(q.ok) score[0]++; cAng=-90; cVel=0; drawPred(); predUi(); }
+  function questionText(){ return q.kind==='dir' ? 'Which way will the north end of the compass needle point?' : 'Which end of the solenoid is its north pole?'; }
+  function explain(){
+    if(q.kind==='pole') return 'Grip the solenoid with your right hand, fingers curling the way the current goes round: your thumb points to the north pole. The field lines come out of that end.';
+    return 'Right-hand grip rule: thumb along the current, fingers curl the way the field goes. The needle lines up with the field line through the spot.';
+  }
+  function drawPred(){
+    var done=q.phase==='done', c=cardLayer(done), i;
+    function st(v){ return done ? (v===q.ans?'good':(v===q.pick?'bad':'')) : (v===q.pick?'on':''); }
+    function col(v){ var s=st(v); return s==='good'?'var(--good)':s==='bad'?'var(--bad)':s==='on'?'var(--accent)':'var(--ink-soft)'; }
+    if(q.kind==='dir'){
+      if(done) c+=compassSvg(q.x,q.y,cAng,{nid:'ec-needle'});
+      else c+='<circle cx="'+f1(q.x)+'" cy="'+f1(q.y)+'" r="19" fill="var(--card)" stroke="var(--ink-soft)" stroke-width="1.6" stroke-dasharray="4 3"/>'+txt(q.x,q.y+5,'?',{a:'middle',fs:15,c:'var(--ink-soft)',w:700});
+      for(i=0;i<8;i++){
+        if(done && i!==q.ans && i!==q.pick) continue;
+        var a=i*45*Math.PI/180, ux=Math.cos(a), uy=-Math.sin(a), r0=24, r1=54, cc=col(i), sel=q.pick===i;
+        var x0=q.x+ux*r0, y0=q.y+uy*r0, x1=q.x+ux*r1, y1=q.y+uy*r1;
+        c+='<g class="pick" data-pick="'+i+'" tabindex="'+(done?-1:0)+'" role="button" aria-label="Points '+DIRS[i]+'" aria-pressed="'+sel+'">'+
+          ln(x0,y0,x1,y1,'transparent',16)+'<circle class="ring" cx="'+f1((x0+x1)/2)+'" cy="'+f1((y0+y1)/2)+'" r="18" fill="none" stroke-width="2.5"/>'+
+          ln(x0,y0,x1-ux*7,y1-uy*7,cc,sel||done?3:2,(sel||done)?'':' stroke-dasharray="4 3"')+tri(x1,y1,Math.atan2(uy,ux)*180/Math.PI,4.4,cc)+'</g>';
+      }
+    } else {
+      [[112,0],[452,1]].forEach(function(e){ var v=e[1], cc=col(v), sel=q.pick===v;
+        if(done && v!==q.ans && v!==q.pick) return;
+        c+='<g class="pick" data-pick="'+v+'" tabindex="'+(done?-1:0)+'" role="button" aria-label="The '+(v?'right':'left')+' end" aria-pressed="'+sel+'">'+
+          '<circle class="ring" cx="'+e[0]+'" cy="'+CY+'" r="27" fill="none" stroke-width="2.5"/>'+
+          '<circle cx="'+e[0]+'" cy="'+CY+'" r="22" fill="var(--card)" fill-opacity="'+(done?0:0.9)+'" stroke="'+cc+'" stroke-width="'+(sel||done?2.6:1.8)+'"'+(sel||done?'':' stroke-dasharray="4 3"')+'/>'+
+          (done?'':txt(e[0],CY+6,'N?',{a:'middle',fs:15,c:cc,w:700}))+'</g>';
+      });
+    }
+    var g='<g id="ec-3d">'+draw3d(done)+'</g>'+cardG(c), lines=done?wrapLines((q.ok?'✓ Right. ':'✗ Not this time. ')+explain(),L.n?52:66):wrapLines(questionText()+(q.kind==='dir'?' Click an arrow round the spot, then press Go.':' Click an end, then press Go.'),L.n?52:66);
+    lines.slice(0,3).forEach(function(s,k){ g+=txt(L.cx+W*L.cs/2,L.cy+H*L.cs+18+k*17,s,{a:'middle',fs:12.5,c:k===0?(done?(q.ok?'var(--good)':'var(--bad)'):'var(--ink)'):'var(--ink)',w:k===0?600:null}); });
+    var f=document.activeElement, k=f && top.contains(f) ? f.getAttribute('data-pick') : null;
+    top.innerHTML=g;
+    if(k!==null){ var n=top.querySelector('.pick[data-pick="'+k+'"]'); if(n && n.focus) n.focus(); }
+    swing(); flow();
+  }
+  function predNote(){
+    var s;
+    if(q.phase==='ask') s=q.kind==='dir' ? 'A plotting compass is about to go on the dashed spot. Look at which way the current goes (the moving arrows, the dots and crosses), then use the <b>right-hand grip rule</b>.'
+                                         : 'Look at which way the current goes round the turns. Which end will the field lines come out of?';
+    else s=(q.ok?'<b>Right.</b> ':'<b>Not quite.</b> ')+'The field lines are drawn now. Press <b>New question</b> for another.';
+    $('#ec-note').innerHTML=s;
+  }
+  function predUi(){ $('#pq-go').disabled=!(q && q.phase==='ask' && q.pick!==null); $('#pq-score').textContent=score[0]+' of '+score[1]; predNote(); }
+  onPick(top, function(v){ if(PRED) pickAnswer(v); });
+  $('#pq-go').addEventListener('click', goPred);
+  $('#pq-new').addEventListener('click', function(){ deal(); });
+  function setMode(v){
+    var on=v==='predict'; if(on===PRED) return;
+    PRED=on; document.documentElement.classList.toggle('pred',on);
+    if(on){ deal(); predUi(); }
+    else { cur=+sizeSeg.value(); dirn=+dirnSeg.value(); newSetup(setupSeg.value()); }
+  }
+
+  var setupSeg=segGroup($('#ec-setup'), newSetup);
+  var sizeSeg=segGroup($('#ec-size'), function(v){ cur=+v; currentChanged(); });
+  var dirnSeg=segGroup($('#ec-dirn'), function(v){ dirn=+v; currentChanged(); });
+  segGroup($('#ec-mode'), setMode);
+  goBtn.addEventListener('click',goPressed);
+  linesBtn.addEventListener('click',function(){ toggle(linesBtn); drawTop(); note(); });
+  compBtn.addEventListener('click',function(){ toggle(compBtn); if(pressed(compBtn)){ cAng=-90; cVel=0; } drawTop(); });
+  $('#ec-reset').addEventListener('click',reset);
+  layout();
+  if(window.ResizeObserver) new ResizeObserver(fitCanvas).observe(wrap); else window.addEventListener('resize',fitCanvas);
+  if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawFilings);
+  drawBase(); newSetup('wire'); fitCanvas();
+  // ---------- teacher page (not in a workout frame): the teach kit ----------
+  // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
+     showing it on a projector: they know the physics, so the picture is the main display and the controls are small.
+     teachPage() hides the Explore | Questions switch (the questions are for students, in the workout frame, which is not
+     changed), adds a "Student version with questions" link, puts the note, readings, hint and working behind a Notes
+     button (in a card under the stage), moves the choices into one strip under the picture (or onto it), and makes the
+     picture as big as the window allows with its controls still on screen.
+     o = {
+       svg:    the picture (svg.view),
+       mode:   id of the Explore | Questions switch (leave out on a page that has none),
+       strip:  ids of choice blocks for the strip under the picture, in order (a .cgrid, or a label and its buttons in a div),
+       pic:    ids of choice blocks the picture itself does in layout B,
+       pin:    'tr' | 'tl' | 'br' | 'bl': layout B lays the pic blocks over that corner of the picture;
+               'hide': layout B hides them, as the picture already does that job (e.g. click a bar or a planet),
+       q:      {href, label} for the student version, or null,
+       layout: 'a' | 'b' | 'c' (default 'b'); ?layout= overrides it,
+       trial:  true shows a "Layout A | B | C" picker on the title line (while Alex compares),
+       onLayout: function(L), called after each change of layout
+     }
+     A: all the choices in the strip. B: the pic blocks on the picture (or hidden), the rest in the strip. C: the choices in
+     a narrow column beside the picture. Returns {fit, layout} or null in a frame. */
+  function teachPage(o){
+    if(/[?&]embed\b/.test(location.search) || window.self!==window.top) return null;
+    var $=function(id){ return document.getElementById(id); };
+    var root=document.documentElement, svg=o.svg, stage=svg.closest('.stage'), left=svg.closest('.stage > *');
+    var under=left.querySelector('.under'), side=stage.querySelector('.side'), head=document.querySelector('.page-head');
+    var strip=(o.strip||[]).map($).filter(Boolean), pics=(o.pic||[]).map($).filter(Boolean), L='b';
+    root.classList.add('teach');
+    if(!$('teach-kit-css')){
+      var st=document.createElement('style'); st.id='teach-kit-css';
+      st.textContent=''
+        +'.teach .page{max-width:1900px;padding-block:6px 24px;}'
+        +'.teach .home-link{min-height:32px;margin:0;}'
+        +'.teach .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 16px;margin-bottom:8px;}'
+        +'.teach .page-head .eyebrow{display:none;}'
+        +'.teach .page-head h1{font-size:26px;}'
+        +'.tk-q{font:600 13px var(--font-mono,monospace);color:var(--topic,var(--accent));text-decoration:none;min-height:32px;display:inline-flex;align-items:center;}'
+        +'.tk-q:hover{text-decoration:underline;}'
+        +'.tk-lay{margin-left:auto;display:flex;align-items:center;gap:8px;font:12.5px var(--font-mono,monospace);color:var(--ink-soft);}'
+        +'.tk-lay .seg button{min-height:32px;padding:4px 12px;}'
+        +'.teach .stage{padding:12px;gap:12px 18px;grid-template-columns:minmax(0,1fr);}'
+        +'.teach .view{max-height:none;}'
+        +'.teach .side{display:none;}'
+        +'.teach .under{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:8px;gap:8px 18px;align-items:flex-end;}'
+        +'.teach .under .sliders{flex:1 1 340px;}'
+        // small controls: the picture is the display (Alex, 24 Nov 2026: zoomed in on a projector the full-size buttons were huge)
+        +'.teach .under .btn{min-height:36px;padding:5px 12px;font-size:14.5px;border-radius:8px;}'
+        +'.teach .under .btn-group{gap:6px;}'
+        // bigger text that may take two lines ("No / epicycles"), so a group stays narrow (Alex, 24 Nov 2026)
+        +'.teach .tk-strip .seg button,.teach .tk-strip .jumprow button{min-height:36px;padding:3px 9px;font-size:14.5px;line-height:1.15;white-space:normal;max-width:calc(10ch + 24px);text-align:center;flex:0 0 auto;}'
+        +'.teach .tk-strip .rowlab,.teach .under .lab{font-size:12.5px;margin-bottom:2px;}'
+        +'.teach .under input[type=range]{min-height:20px;}'
+        +'.tk-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;}'
+        +'.tk-strip:empty{display:none;}'
+        +'.tk-strip>*{margin:0;}'
+        +'.tk-pic{position:relative;margin-inline:auto;}'
+        +'.tk-on{position:absolute;display:flex;flex-direction:column;gap:4px;padding:3px;border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,transparent);max-width:calc(100% - 12px);}'
+        +'.tk-on:empty{display:none;}'
+        +'.tk-on.tr{top:6px;right:6px;align-items:flex-end;}.tk-on.tl{top:6px;left:6px;}.tk-on.br{bottom:6px;right:6px;align-items:flex-end;}.tk-on.bl{bottom:6px;left:6px;}'
+        +'.tk-on .rowlab{display:none;}'
+        +'.tk-on .cgrid.kit,.tk-on .cgrid.kit>.cgroup{gap:0;}'
+        +'.tk-on .seg button{min-height:26px;padding:2px 8px;font-size:11.5px;}'
+        +'.tk-on .seg{flex-wrap:wrap;justify-content:flex-end;}'
+        +'.tk-notes{margin-top:12px;padding:14px;}'
+        +'.tk-notes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 18px;align-items:start;}'
+        +'.tk-notes .note{min-height:0;}'
+        +'.lay-c .stage{grid-template-columns:minmax(0,1fr) 250px;}'
+        +'.lay-c .side{display:flex;}'
+        +'@media (max-width:860px){ .lay-c .stage{grid-template-columns:minmax(0,1fr);} }';
+      document.head.appendChild(st);
+    }
+    // the title line: back link, title, student version, layout picker
+    var home=document.querySelector('.home-link'); if(home && head) head.insertBefore(home, head.firstChild);
+    if(o.q && head){ var a=document.createElement('a'); a.className='tk-q'; a.href=o.q.href; a.innerHTML=o.q.label||'Student version with questions &rarr;'; head.appendChild(a); }
+    if(o.mode && $(o.mode)) $(o.mode).hidden=true;   // the Choice kit then hides "Try the questions" too
+    // Notes: everything left in the side column that is not a choice
+    var notes=document.createElement('div'); notes.className='card tk-notes'; notes.hidden=true;
+    var inner=document.createElement('div'); notes.appendChild(inner);
+    Array.prototype.slice.call(side.children).forEach(function(c){ if(c.id!==o.mode && strip.indexOf(c)<0 && pics.indexOf(c)<0) inner.appendChild(c); });
+    stage.parentNode.insertBefore(notes, stage.nextSibling);
+    // Notes goes in the main button row: the one with "Try the questions" if there is one (a page may have a hidden Questions row first)
+    var tq=under.querySelector('.btn-group .to-q'), bg=tq?tq.parentNode:under.querySelector('.btn-group'), nb=document.createElement('button');
+    nb.className='btn'; nb.type='button'; nb.textContent='Notes'; nb.setAttribute('aria-expanded','false');
+    var toq=bg.querySelector('.to-q'); bg.insertBefore(nb, toq||null);
+    nb.addEventListener('click',function(){ notes.hidden=!notes.hidden; nb.setAttribute('aria-expanded',notes.hidden?'false':'true'); if(!notes.hidden) notes.scrollIntoView({block:'nearest'}); });
+    // where the choices go
+    var row=document.createElement('div'); row.className='tk-strip'; under.insertBefore(row, under.firstChild);
+    var wrap=document.createElement('div'); wrap.className='tk-pic'; svg.parentNode.insertBefore(wrap, svg); wrap.appendChild(svg);
+    var on=document.createElement('div'); on.className='tk-on '+(o.pin||'tr'); wrap.appendChild(on);
+    function fit(){
+      svg.style.maxHeight=''; wrap.style.maxWidth='';
+      if(window.innerWidth<=560) return;
+      var r=stage.getBoundingClientRect(), sv=svg.getBoundingClientRect(), rest=r.height-sv.height;
+      if(L==='c') rest=Math.max(0, left.getBoundingClientRect().height-sv.height)+24;
+      var mh=Math.max(260, Math.floor(window.innerHeight-(r.top+window.scrollY)-rest-12));
+      svg.style.maxHeight=mh+'px';
+      // the box round the picture is only as wide as the picture drawn, so anything laid on a corner stays on it
+      var vb=svg.viewBox && svg.viewBox.baseVal;
+      if(vb && vb.height) wrap.style.maxWidth=Math.floor(mh*vb.width/vb.height)+'px';
+    }
+    function layout(x){
+      L=x; root.classList.remove('lay-a','lay-b','lay-c'); root.classList.add('lay-'+x);
+      var hide=x==='b' && o.pin==='hide';
+      if(x==='c'){ strip.concat(pics).forEach(function(e){ side.appendChild(e); }); }
+      else{
+        strip.forEach(function(e){ row.appendChild(e); });
+        pics.forEach(function(e){ (x==='b' && !hide ? on : row).appendChild(e); });
+      }
+      pics.forEach(function(e){ e.style.display=hide?'none':''; });
+      if(lp) Array.prototype.forEach.call(lp.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-l')===x?'true':'false'); });
+      if(o.trial){ try{ var u=new URL(location.href); u.searchParams.set('layout',x); history.replaceState(null,'',u.href); }catch(e){} }
+      if(o.onLayout) o.onLayout(x);
+      fit();
+    }
+    var lp=null;
+    if(o.trial && head){
+      lp=document.createElement('div'); lp.className='tk-lay';
+      lp.innerHTML='<span id="tk-lay-lab">Layout</span><div class="seg pick fit" role="group" aria-labelledby="tk-lay-lab"><button type="button" data-l="a">A</button><button type="button" data-l="b">B</button><button type="button" data-l="c">C</button></div>';
+      head.appendChild(lp);
+      lp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) layout(b.getAttribute('data-l')); });
+    }
+    layout((location.search.match(/[?&]layout=([abc])\b/)||[])[1]||o.layout||'b');
+    window.addEventListener('resize',fit); window.addEventListener('load',fit); setTimeout(fit,0);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if(window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(fit); }).observe(under);
+    return {fit:fit, layout:function(){ return L; }};
+  }
+  // ---- end of teach kit ----
+  if(!EMBED && window.self===window.top)
+    teachPage({svg:document.getElementById('ec-svg'), mode:'ec-mode', strip:['ec-setupbox','ec-cur'], q:{href:'../magnetism-and-motor-effect.html#wires'}});
+
+})();
+</script><script id="choice-kit-js">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
+   A group of choices with one chosen gets a track round it (class pick); a .to-q button opens the questions from Explore. */
+(function(){
+  function on(b){ return b.getAttribute('aria-pressed')==='true' || b.classList.contains('is-on'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function mark(s){
+    if(!s.classList.contains('pick')){
+      var n=0; Array.prototype.forEach.call(s.children, function(b){ if(b.tagName==='BUTTON' && on(b)) n++; });
+      if(n===1) s.classList.add('pick');
+    }
+    if(s.classList.contains('pick') && !s.hasAttribute('data-fit')){
+      var d=getComputedStyle(s).display;
+      if(d!=='none'){ s.setAttribute('data-fit','1'); if(d.indexOf('flex')>=0) s.classList.add('fit'); }
+    }
+  }
+  each('.seg:not(.tabs):not(.mode):not(.apps)', function(s){
+    mark(s);
+    if(window.MutationObserver) new MutationObserver(function(){ mark(s); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-pressed','class']});
+  });
+  // Choice rows: wrap each .rowlab and the control after it in a .cgroup (label above, groups side by side).
+  // A group is hidden when everything in it is hidden, so pages that hide a row's label and control still work.
+  function shown(e){ return !e.hidden && e.style.display!=='none'; }
+  each('.cgrid:not(.kit)', function(g){
+    var kids=Array.prototype.slice.call(g.children), groups=[];
+    for(var i=0;i<kids.length;i++){
+      var w=document.createElement('div'); w.className='cgroup';
+      g.insertBefore(w, kids[i]); w.appendChild(kids[i]);
+      if(kids[i].classList.contains('rowlab') && kids[i+1]){ w.appendChild(kids[i+1]); i++; }
+      groups.push(w);
+    }
+    g.classList.add('kit'); if(groups.length===1) g.classList.add('one');
+    groups.forEach(function(w){
+      function sync(){ var any=false; Array.prototype.forEach.call(w.children, function(c){ if(shown(c)) any=true; }); w.hidden=!any; }
+      sync();
+      if(window.MutationObserver) Array.prototype.forEach.call(w.children, function(c){ new MutationObserver(sync).observe(c, {attributes:true, attributeFilter:['hidden','style']}); });
+    });
+  });
+  each('.to-q[data-mode]', function(b){
+    var seg=document.getElementById(b.getAttribute('data-mode')); if(!seg) return;
+    var bs=seg.querySelectorAll('button');
+    function sync(){ b.hidden=!on(bs[0]) || !seg.getClientRects().length; }   // hidden too when the page hides its mode switch (e.g. at a level with no questions)
+    b.addEventListener('click', function(){ bs[1].click(); bs[1].focus(); });
+    if(window.MutationObserver) new MutationObserver(sync).observe(seg, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    document.addEventListener('click', function(){ setTimeout(sync, 0); });
+    sync(); setTimeout(sync, 0);
+  });
+})();
+</script>
+<footer class="pw-licence" style="max-width:1400px;margin:32px auto 0;padding:8px 20px 24px;font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-faint,#6b6b6b)">&copy; 2026 Physics Workout by Alexander Robson &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="color:inherit;display:inline-block;padding:12px 0">CC BY-NC-SA 4.0</a>: share and adapt with credit, not for sale.<script>if(/[?&]embed\b/.test(location.search)||window.self!==window.top)document.currentScript.parentNode.hidden=true;</script></footer>
+</body>
+</html>

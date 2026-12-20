@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooke’s Law Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive physics animation for Edexcel IGCSE, IAL and IB. Load a spring, a metal wire or a rubber band and watch the force–extension graph, past the limit of proportionality. IAL and IB add the stiffness k from the gradient and the energy stored as the area under the graph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5;
+    --bg-grid:rgba(29,41,61,0.055);
+    --panel:#ffffff;
+    --panel-border:#d7dce4;
+    --ink:#182233;
+    --ink-soft:#4c5668;
+    --ink-faint:#8993a5;
+    --accent:#d9720c;
+    --accent-soft:#fdead2;
+    --good:#15803d;
+    --good-soft:#dcf5e3;
+    --bad:#c0311a;
+    --bad-soft:#fbe1db;
+    --shadow:0 10px 26px -14px rgba(24,34,51,0.28);
+
+    --motion:#2158d1;      --motion-soft:#dfe8fc;
+    --elastic:#0c8a76;     --elastic-soft:#d6f3ee;
+    --momentum:#b8267a;    --momentum-soft:#fbdeee;
+    --newton:#3d3aa8;      --newton-soft:#e3e2f8;
+    --moments:#6d3bce;     --moments-soft:#e9e0fb;
+    --units:#96660b;       --units-soft:#f6e8ca;
+
+    --font-display:'Big Shoulders',system-ui,sans-serif;
+    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+      --panel:#1b212e; --panel-border:#2c3444;
+      --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+      --accent:#ff9a3d; --accent-soft:#3a2712;
+      --good:#4ade80; --good-soft:#123321;
+      --bad:#f27159; --bad-soft:#3a1712;
+      --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+      --motion:#7da3ff; --motion-soft:#1a2440;
+      --elastic:#4fd6bd; --elastic-soft:#0f2e29;
+      --momentum:#ef83bd; --momentum-soft:#3a1c2c;
+      --newton:#9d9af0; --newton-soft:#242259;
+      --moments:#b393f5; --moments-soft:#2a2148;
+      --units:#e0b64a; --units-soft:#332a10;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161f; --bg-grid:rgba(255,255,255,0.045);
+    --panel:#1b212e; --panel-border:#2c3444;
+    --ink:#eef1f6; --ink-soft:#b1bacb; --ink-faint:#707a8d;
+    --accent:#ff9a3d; --accent-soft:#3a2712;
+    --good:#4ade80; --good-soft:#123321;
+    --bad:#f27159; --bad-soft:#3a1712;
+    --shadow:0 14px 30px -14px rgba(0,0,0,0.55);
+    --motion:#7da3ff; --motion-soft:#1a2440;
+    --elastic:#4fd6bd; --elastic-soft:#0f2e29;
+    --momentum:#ef83bd; --momentum-soft:#3a1c2c;
+    --newton:#9d9af0; --newton-soft:#242259;
+    --moments:#b393f5; --moments-soft:#2a2148;
+    --units:#e0b64a; --units-soft:#332a10;
+    color-scheme:dark;
+  }
+
+  :root{--c:var(--elastic);--cs:var(--elastic-soft);}
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/34px 100%,
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:14px;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important;}
+  button{font:inherit;color:inherit;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  .page{max-width:1400px;margin-inline:auto;padding-inline:20px;padding-block:12px 40px;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:0.2px;text-wrap:balance;margin:0;}
+  p{margin:0;line-height:1.55;}
+
+  .home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:4px;font:600 13px var(--font-mono);color:var(--ink-soft);text-decoration:none;}
+  .home-link:hover{color:var(--accent);}
+  .page-head{margin-bottom:12px;}
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:6px;}
+  .page-head h1{font-size:clamp(28px,5vw,38px);color:var(--ink);}
+
+  .card{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;box-shadow:var(--shadow);}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:13.5px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--panel-border);border-radius:9px;
+    padding:9px 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn:hover{border-color:var(--ink-faint);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .btn-primary:hover{opacity:.88;border-color:var(--ink);}
+  .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);}
+  .btn-group{display:flex;flex-wrap:wrap;gap:10px;}
+
+  /* picture on the left; controls, readings and working on the right */
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:18px 24px;align-items:start;padding:18px;}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr);} }
+  /* the picture shrinks on short screens so the whole box fits in the window */
+  .view{display:block;width:100%;height:auto;max-height:max(260px,calc(100vh - 290px));}
+  .embed .view{max-height:460px;}
+  .under{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-top:12px;}
+  .under .btn-group{flex:0 1 auto;}
+  .mass{flex:1 1 220px;min-width:0;}
+  .sliders{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px;}
+  .eq .why{font-family:var(--font-body);font-size:11.5px;color:var(--ink-faint);margin-left:.8em;}
+  .view text{font-family:var(--font-mono);}
+  #hk-svg [data-grab]{cursor:grab;touch-action:none;}
+  #hk-svg.dragging,#hk-svg.dragging *{cursor:grabbing;}
+  .side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .lab{display:flex;justify-content:space-between;font:12.5px var(--font-mono);color:var(--ink-soft);margin-bottom:6px;}
+  .lab output{color:var(--ink);font-weight:600;}
+  input[type=range]{width:100%;accent-color:var(--c);min-height:28px;}
+  .choices{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center;}
+  .choices .row{display:contents;}
+  .choices .lab{margin:0;}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;}
+  .seg button{font:12.5px var(--font-mono);padding:8px 12px;min-height:44px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .seg button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--panel);}
+  /* level switch on the title line (IGCSE | IAL | IB): IAL and IB add the stiffness k and the energy stored (the area under the graph) */
+  .head-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;}
+  .seg.tabs{gap:0;flex-wrap:nowrap;}
+  .seg.tabs button{font-size:12.5px;padding:8px 10px;white-space:nowrap;border-radius:0;margin-left:-1px;}
+  .seg.tabs button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  .seg.tabs button:last-child{border-radius:0 8px 8px 0;}
+  .seg.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .eq .why{display:inline-block;font-family:var(--font-body);font-size:11.5px;line-height:1.4;color:var(--ink-faint);}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;}
+  .stat strong{white-space:nowrap;}
+  .stat{border:1px solid var(--panel-border);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;justify-content:space-between;}
+  .stat small{display:block;font:10.5px var(--font-mono);color:var(--ink-faint);}
+  .stat strong{font:600 15px var(--font-mono);color:var(--ink);}
+  .stat.up strong{color:var(--accent);}
+  .exp-btns{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;}
+  .rtable{width:100%;border-collapse:collapse;font:12.5px var(--font-mono);}
+  .rtable th{position:sticky;top:0;background:var(--panel);font-weight:600;font-size:11px;color:var(--ink-faint);text-align:right;padding:4px 6px;border-bottom:1px solid var(--panel-border);}
+  .rtable td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--panel-border);color:var(--ink);}
+  .rtable tr.new td{background:var(--cs);}
+  .rtable-wrap{max-height:150px;overflow:auto;border:1px solid var(--panel-border);border-radius:8px;}
+  .rtable-wrap p{font-size:13px;color:var(--ink-faint);padding:8px 10px;}
+  @media (prefers-reduced-motion: no-preference){ .rtable tr.new td{animation:rowin .35s ease-out;} }
+  @keyframes rowin{from{opacity:0}to{opacity:1}}
+  .note{font-size:15px;line-height:1.5;color:var(--ink);padding:10px 12px;border-radius:8px;background:var(--bg);min-height:4.6em;}
+
+  details.working summary{cursor:pointer;font:600 13px var(--font-mono);color:var(--c);min-height:44px;display:flex;align-items:center;}
+  .eq{font-family:var(--font-mono);font-size:14px;line-height:1.75;padding:8px 12px;border-left:3px solid var(--c);background:var(--cs);border-radius:6px;color:var(--ink);}
+  .eq b{color:var(--c);}
+  .eqg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.45em;row-gap:.2em;align-items:center}
+  .eqg-l{justify-self:end;text-align:right}
+  .eqg-m{justify-self:center}
+  .eqg-r{justify-self:start;min-width:0}
+  .eqg-full{grid-column:1/-1}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.25;}
+  .frac>span{padding:0 .25em;white-space:nowrap;}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor;}
+  @media (max-width:560px){ .stage{padding:12px;} .eq{font-size:12.5px;padding:6px 8px;} }
+
+  /* inside a workout tab (skydiver.html?embed): no page heading, no outer margins */
+  .embed body{background:transparent;}
+  .embed .page{padding:0;max-width:none;}
+  .embed .home-link,.embed .page-head{display:none;}
+  :root{--steel:#66748c;--steel-hi:#c3ccda;--steel-sh:#3f4a5e;--wood-f:#c99e6a;--wood-t:#e3c08f;--wood-s:#9c7444;--brass:#b98f2e;--rule:#f3dfae;--coil-sh:#086454;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--steel:#8f9db3;--steel-hi:#dfe5ee;--steel-sh:#566179;--wood-f:#8a6a43;--wood-t:#a8855a;--wood-s:#644b2d;--brass:#c9a24a;--rule:#4a3d1c;--coil-sh:#2b8f7e;} }
+  :root[data-theme="dark"]{--steel:#8f9db3;--steel-hi:#dfe5ee;--steel-sh:#566179;--wood-f:#8a6a43;--wood-t:#a8855a;--wood-s:#644b2d;--brass:#c9a24a;--rule:#4a3d1c;--coil-sh:#2b8f7e;}
+</style>
+<style id="choice-kit">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
+.seg.pick{background:var(--bg);box-shadow:inset 0 0 0 1px var(--panel-border);border-radius:8px;}
+.seg.pick.fit{width:fit-content;max-width:100%;}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on){background:var(--panel);border-color:var(--panel-border);box-shadow:0 1px 2px rgba(20,20,19,.1);}
+.seg.pick>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{background:var(--topic-soft,var(--panel));border-color:var(--topic,var(--ink-faint));}
+.seg.mode{display:flex;flex-wrap:nowrap;align-self:stretch;flex-grow:1;background:var(--bg);box-shadow:0 0 0 1px var(--panel-border);border-radius:11px;padding:3px;gap:3px;}
+.seg.mode>button:nth-child(n){flex:1 1 0;min-height:38px;margin-left:0;padding:6px 12px;border-radius:8px;white-space:nowrap;font:600 14.5px var(--font-body,inherit);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]){background:transparent;border-color:transparent;color:var(--ink);}
+.seg.mode>button:nth-child(n):not([aria-pressed="true"]):hover{background:var(--panel);border-color:var(--panel-border);}
+.seg.mode>button:nth-child(n)[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel);}
+/* Choice rows (13 Nov 2026, Alex): in a .cgrid the label sits above its group, each group is only as wide as its
+   buttons, and short groups share a row, as on dc-motor.html. The script wraps each label and its control in a .cgroup. */
+.cgrid.kit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;}
+.cgrid.kit>.cgroup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;}
+/* a row of one group (e.g. Graph under the picture) keeps its label beside it, to save height */
+.cgrid.kit.one>.cgroup{flex-direction:row;align-items:center;gap:10px;}
+.cgrid.kit>.cgroup[hidden]{display:none;}
+.cgrid.kit>.cgroup>.rowlab{font:12.5px var(--font-mono,ui-monospace,monospace);color:var(--ink-soft);}
+.cgrid.kit>.cgroup>.seg{display:flex;flex-wrap:wrap;max-width:100%;}
+.cgrid.kit>.cgroup>.seg>button{flex:0 1 auto;}
+.to-q[hidden]{display:none!important;}
+.to-q:nth-child(n){border-style:dashed;border-color:var(--ink);font-weight:600;}
+/* One button look (Alex, 10 Dec 2026): every unselected button and option has the same fill and a clear border,
+   lighter than the panel in dark mode so it reads as a button. Selected options fill with the topic colour; Play is .btn-primary. */
+:root{--btn-bg:var(--panel);--btn-line:var(--panel-border);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-bg:#283042;--btn-line:#5a667e;}}
+:root[data-theme="dark"]{--btn-bg:#283042;--btn-line:#5a667e;}
+.btn:not(.btn-primary):not([aria-pressed="true"]),.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on){background:var(--btn-bg);border-color:var(--btn-line);}
+.to-q:nth-child(n){border-color:var(--ink);}
+.btn:not(.btn-primary):not([aria-pressed="true"]):not(:disabled):hover{border-color:var(--ink-soft);}
+.seg:not(.mode)>button:not([aria-pressed="true"]):not(.is-on):not(:disabled):hover{border-color:var(--topic);}
+</style>
+<script>
+  // Visit counter (GoatCounter: no cookies, no personal data). Skipped when a page is embedded in a workout, so a visit counts once.
+  // pwCountTab(tab, label): counts each workout tab once per visit as a GoatCounter event (path "page#tab"), skipped in frames the same way.
+  (function(){
+    var off = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var seen = {}, queue = [];
+    function send(e){ try { window.goatcounter.count(e); } catch (x) {} }
+    window.pwCountTab = function(tab, label){
+      if (off || !tab || seen[tab]) return;
+      seen[tab] = 1;
+      var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+      var e = { path: page + '#' + tab, title: (label || tab) + ' \u00b7 ' + document.title, event: true };
+      if (window.goatcounter && window.goatcounter.count) send(e); else queue.push(e);
+    };
+    if (off) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://physics-workout.goatcounter.com/count');
+    s.onload = function(){ var q = queue; queue = []; q.forEach(send); };
+    document.head.appendChild(s);
+  })();
+</script>
+<!-- pw-review -->
+<script>
+  // Draft tags and Alex's reviewer button (tools/review/drafts.py writes this block; edit tools/review/snippet.html, then run drafts.py sync).
+  // A page is Draft while its row in tools/REVIEW.md is not ✅: <meta name="pw-draft"> on the page, data-draft on its list cards.
+  // ?reviewer (once, on any page) turns on reviewer mode in this browser; ?reviewer=off turns it off.
+  (function(){
+    var on = false, embed = /[?&]embed\b/.test(location.search) || window.self !== window.top;
+    var m = /[?&]reviewer(?:=([^&]*))?/.exec(location.search);
+    on = !!m && m[1] !== 'off';
+    try {
+      if (m) { if (m[1] === 'off') localStorage.removeItem('pw-reviewer'); else localStorage.setItem('pw-reviewer', '1'); }
+      else on = localStorage.getItem('pw-reviewer') === '1';
+    } catch (e) {}
+    // Teacher-only cards (Alex, 6 Dec 2026): anything marked data-teacher-only on a list is hidden
+    // unless reviewer mode is on. Added here, in <head>, so the cards never flash up for students.
+    var hide = document.createElement('style');
+    hide.textContent = on ? '[data-teacher-only]{outline:2px dashed #b54708;outline-offset:3px;border-radius:12px}'
+      : '[data-teacher-only]{display:none!important}';
+    document.head.appendChild(hide);
+    var CSS = '.pw-draft{display:inline-block;vertical-align:middle;margin-left:10px;font:600 11.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:0;color:var(--bad,#b42318);border:1px dashed currentColor;border-radius:5px;padding:1px 7px;white-space:nowrap}'
+      + '.act-top .pw-draft{margin-left:auto;flex:none}.act-top .pw-draft~.cp-tag,.act-top .pw-draft~.ta-tag{margin-left:0}'
+      + 'a[data-draft]{position:relative}.pw-draft.pw-corner{position:absolute;top:10px;right:10px;margin:0;background:var(--panel,#fff)}'
+      + '.pw-check{display:inline-block;vertical-align:middle;margin-left:8px;font:600 13px/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:#1a7f37;border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap}'
+      + '.pw-check:hover{background:#116329}.pw-check:focus-visible{outline:2px solid #1a7f37;outline-offset:2px}'
+      + '.pw-reviewer{position:fixed;left:10px;bottom:10px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;background:#1d2433;color:#fff;border-radius:6px;padding:4px 9px;opacity:.85}'
+      + '.pw-reviewer a{color:#ffc83d}';
+    function tag(){ var t = document.createElement('span'); t.className = 'pw-draft'; t.title = 'Not yet checked'; t.textContent = 'Draft'; return t; }
+    function go(){
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var meta = document.querySelector('meta[name="pw-draft"]'), h1 = document.querySelector('h1');
+      if (meta && h1 && !embed) {
+        h1.appendChild(tag());
+        if (on) {
+          var page = meta.getAttribute('content'), b = document.createElement('a');
+          b.className = 'pw-check'; b.target = '_blank'; b.rel = 'noopener'; b.textContent = '✓ Checked';
+          b.title = 'Opens a GitHub issue. Submit it and the Draft tag goes in a minute or two.';
+          b.href = 'https://github.com/Skati1401/Physics-Workout/issues/new?title=' + encodeURIComponent('Checked: ' + page)
+            + '&body=' + encodeURIComponent('Submit this issue to mark `' + page + '` as checked. The Draft tag goes in a minute or two, and the issue closes itself.');
+          h1.appendChild(b);
+        }
+      }
+      document.querySelectorAll('a[data-draft]').forEach(function(a){
+        if (a.querySelector('.pw-draft')) return;
+        var t = tag(), top = a.querySelector('.act-top');
+        if (top) top.insertBefore(t, top.querySelector('.cp-tag,.ta-tag'));
+        else { t.className += ' pw-corner'; a.appendChild(t); }
+      });
+      if (on) document.querySelectorAll('[data-teacher-only]').forEach(function(el){
+        var t = document.createElement('span'); t.className = 'pw-draft pw-teacher'; t.textContent = 'Hidden from students';
+        t.style.color = '#b54708';
+        var h = el.matches('section') ? el.querySelector('h2') : el.querySelector('h3');
+        if (h && !h.querySelector('.pw-teacher')) h.appendChild(t);
+      });
+      // No tag on a unit or theme heading (Alex, 12 Nov 2026): only the pages and their cards.
+      if (on && !embed) {
+        // Carry ?reviewer in every link to another page of the site, so reviewer mode survives
+        // browsers that clear site storage (school Chromebooks) and pages cached from before.
+        var carry = function(a){
+          try {
+            var u = new URL(a.href, location.href);
+            if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || u.searchParams.has('reviewer')) return;
+            u.searchParams.set('reviewer', ''); a.href = u.href.replace('reviewer=', 'reviewer');
+          } catch (e) {}
+        };
+        document.querySelectorAll('a[href]').forEach(carry);
+        ['click', 'auxclick', 'contextmenu'].forEach(function(ev){
+          document.addEventListener(ev, function(e){ var a = e.target.closest && e.target.closest('a[href]'); if (a) carry(a); }, true);
+        });
+        var r = document.createElement('div'); r.className = 'pw-reviewer';
+        r.innerHTML = 'Reviewer mode · <a href="' + location.pathname + '?reviewer=off">turn off</a>';
+        document.body.appendChild(r);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  })();
+</script>
+<!-- /pw-review -->
+<meta name="pw-draft" content="animations/hookes-law.html">
+<!-- pw-display -->
+<meta name="pw-dark" content="ok">
+<style>
+/* Aa · Display panel (tools/display/snippet.html, put in every page by tools/display/sync.py; never edit a page's copy) */
+html[data-pw-size=large] .page,html[data-pw-size=large] body.pw-nopage{zoom:1.125}
+html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.25}
+/* Phones (TODO 3p, Alex 11 Dec 2026): Extra large acts as Large, as a 390 px phone at 1.25 is too narrow for some pictures */
+@media (max-width:640px){html[data-pw-size=xl] .page,html[data-pw-size=xl] body.pw-nopage{zoom:1.125}}
+.pw-disp-btn{flex:none;order:99;margin-left:auto;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--panel-border,#d0d5dd);background:var(--panel,#fff);color:var(--ink,#1a1a1a);font:600 14px/1.2 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pw-disp-btn.pw-float{position:absolute;top:10px;right:12px;z-index:30}
+.pw-disp-btn:focus-visible,.pw-disp button:focus-visible{outline:3px solid var(--accent,#0b6bcb);outline-offset:2px}
+.pw-disp{position:fixed;z-index:1000;top:56px;right:max(12px,2vw);width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 72px);overflow:auto;box-sizing:border-box;background:var(--panel,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--panel-border,#d0d5dd);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 18px 16px;font:15px/1.4 'IBM Plex Sans',system-ui,sans-serif;text-align:left;zoom:1}
+.pw-disp[hidden]{display:none}
+.pw-disp h2{font:800 26px/1.1 'Big Shoulders',system-ui,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:center;color:var(--ink,#1a1a1a)}
+.pw-disp h3{font:600 14px/1.3 'IBM Plex Sans',system-ui,sans-serif;margin:12px 0 6px;color:var(--ink-soft,#444)}
+.pw-disp .pw-opts{display:flex;flex-wrap:wrap;gap:6px}
+.pw-disp .pw-opt{min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:var(--bg,#f6f7f9);color:var(--ink,#1a1a1a);font-size:15px;cursor:pointer}
+.pw-disp .pw-opt[aria-pressed=true]{border-color:var(--accent,#0b6bcb);box-shadow:inset 0 0 0 1px var(--accent,#0b6bcb);font-weight:700}
+.pw-disp .pw-x{border:0;background:none;color:var(--ink,#1a1a1a);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+.pw-disp .pw-note{margin:10px 0 0;font-size:13px;color:var(--ink-soft,#444)}
+.pw-disp .pw-reset{margin-top:12px;min-height:44px;padding:6px 12px;border-radius:6px;border:1px solid var(--panel-border,#d0d5dd);background:none;color:var(--ink-soft,#444);cursor:pointer;font:500 14px 'IBM Plex Sans',system-ui,sans-serif}
+@media print{.pw-disp-btn,.pw-disp{display:none!important}}
+</style>
+<script>
+/* Display settings: Light | Dark | Match my device, font, text size, saved per device under pw-display-v1.
+   Dark mode only where <meta name="pw-dark" content="ok"> (tools/display/dark-pages.txt); every other page stays light.
+   In a frame (?embed or an iframe) there is no button: the page follows the saved choice (theme and font; the parent's zoom already scales it). */
+(function(){
+var KEY='pw-display-v1', P="'IBM Plex Sans',system-ui,sans-serif", r=document.documentElement;
+var FONTS={
+ standard:{name:'Standard'},
+ atkinson:{name:'Atkinson Hyperlegible',f:"'Atkinson Hyperlegible Next',"+P,url:'family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800',note:'letters like I, l and 1 are easy to tell apart'},
+ lexend:{name:'Lexend',f:"Lexend,"+P,url:'family=Lexend:wght@400;500;600;700;800',note:'wide letter spacing, often preferred by dyslexic readers'},
+ andika:{name:'Andika',f:"Andika,"+P,url:'family=Andika:wght@400;700',note:'made for early readers'}
+};
+var SIZES={standard:'Standard',large:'Large',xl:'Extra large'};
+var THEMES={light:'Light',dark:'Dark',system:'Match my device'};
+var BODY=['--font-body','--f-body','--fb'], HEAD=['--font-display','--f-head','--fh','--font-head'];
+var DEF={theme:'system',font:'standard',size:'standard'}, d;
+var framed=/[?&]embed\b/.test(location.search); try{framed=framed||window.self!==window.top;}catch(e){framed=true;}
+var darkOK=!!document.querySelector('meta[name="pw-dark"][content="ok"]');
+function load(){d=Object.assign({},DEF);try{Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+  if(!THEMES[d.theme])d.theme='system';if(!FONTS[d.font])d.font='standard';if(!SIZES[d.size])d.size='standard';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+var loaded={};
+function loadFont(f){if(!f.url||loaded[f.url])return;loaded[f.url]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+f.url+'&display=swap';document.head.appendChild(l);}
+function apply(){
+  if(!darkOK)r.setAttribute('data-theme','light');
+  else if(d.theme==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',d.theme);
+  var f=FONTS[d.font];loadFont(f);
+  BODY.concat(HEAD).forEach(function(v){if(f.f)r.style.setProperty(v,f.f);else r.style.removeProperty(v);});
+  if(framed||d.size==='standard')r.removeAttribute('data-pw-size');else r.setAttribute('data-pw-size',d.size);
+}
+load();apply();
+var btn,panel;
+/* For checks and other scripts: pwDisplay.set({theme,font,size}) applies and saves like the panel. */
+window.pwDisplay={get:function(){return Object.assign({},d);},set:function(o){Object.assign(d,o||{});changed();}};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function grp(k,opts,label){var h='<h3>'+label+'</h3><div class="pw-opts" role="group" aria-label="'+label+'">';
+  for(var v in opts){var o=opts[v],name=typeof o==='string'?o:o.name,st=k==='font'?' style="font-family:'+(o.f||P).replace(/"/g,"'")+'"':'';
+    h+='<button type="button" class="pw-opt" data-pwk="'+k+'" data-pwv="'+v+'" aria-pressed="'+(d[k]===v)+'"'+st+'>'+esc(name)+'</button>';}
+  return h+'</div>';}
+function render(){var f=FONTS[d.font];
+  panel.innerHTML='<h2>Display <button type="button" class="pw-x" data-pwclose aria-label="Close">×</button></h2>'+grp('theme',THEMES,'Light or dark')+
+  (darkOK?'':'<p class="pw-note" style="margin-top:4px">This page has no dark mode yet, so it stays light.</p>')+
+  grp('font',FONTS,'Font')+grp('size',SIZES,'Text size')+
+  '<button type="button" class="pw-reset" data-pwreset>Reset display</button><p class="pw-note" aria-live="polite">'+(f.note?esc(f.name)+': '+esc(f.note)+'. ':'')+(d.size==='xl'&&innerWidth<=640?'On a phone, Extra large shows as Large. ':'')+'Saved on this device only.</p>';}
+function place(){var b=btn.getBoundingClientRect();panel.style.top=Math.max(8,Math.min(b.bottom+8,innerHeight-120))+'px';}
+function toggle(open){if(open===undefined)open=panel.hidden;
+  if(open){for(var k in FONTS)loadFont(FONTS[k]);render();place();}
+  panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+  if(open){var a=panel.querySelector('.pw-opt[aria-pressed=true]');if(a)a.focus();}}
+function changed(){save();apply();if(panel)render();try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+function build(){
+  if(!document.querySelector('.page'))document.body.classList.add('pw-nopage');
+  if(framed)return;
+  btn=document.createElement('button');btn.type='button';btn.className='pw-disp-btn';btn.id='pwDispBtn';btn.textContent='Aa · Display';
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','pwDisp');
+  panel=document.createElement('div');panel.className='pw-disp';panel.id='pwDisp';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Display settings');
+  var h1=document.querySelector('.page-head h1, header h1, h1'), row=h1&&h1.parentElement, cs=row&&getComputedStyle(row);
+  if(row&&/flex/.test(cs.display)&&cs.flexDirection.indexOf('column')<0)row.appendChild(btn);
+  else{var host=document.querySelector('.page')||document.body;if(getComputedStyle(host).position==='static')host.style.position='relative';btn.classList.add('pw-float');host.insertBefore(btn,host.firstChild);}
+  document.body.appendChild(panel);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(b===btn)return toggle();
+    if(!b||!panel.contains(b)){if(!panel.hidden&&!panel.contains(e.target))toggle(false);return;}
+    if(b.hasAttribute('data-pwclose')){toggle(false);btn.focus();return;}
+    if(b.hasAttribute('data-pwreset')){d=Object.assign({},DEF);changed();return;}
+    if(b.dataset.pwk){d[b.dataset.pwk]=b.dataset.pwv;changed();var n=panel.querySelector('[data-pwk="'+b.dataset.pwk+'"][data-pwv="'+b.dataset.pwv+'"]');if(n)n.focus();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){toggle(false);btn.focus();}});
+  window.addEventListener('resize',function(){if(!panel.hidden)place();});
+}
+window.addEventListener('storage',function(e){if(e.key===KEY){load();apply();if(panel&&!panel.hidden)render();try{window.dispatchEvent(new Event('resize'));}catch(x){}}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- /pw-display -->
+</head>
+<body>
+<div class="page" id="page">
+  <a class="home-link" href="igcse.html">&larr; IGCSE animations</a>
+  <header class="page-head">
+    <div class="eyebrow">Animations &middot; forces</div>
+    <div class="head-line">
+      <h1>Hooke’s Law</h1>
+      <div class="seg tabs" id="hk-level" role="group" aria-label="Level"><button type="button" data-v="ks4" aria-pressed="true">IGCSE</button><button type="button" data-v="ial" aria-pressed="false">IAL</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
+    </div>
+  </header>
+
+  <section class="card stage">
+    <div>
+      <svg class="view" id="hk-svg" viewBox="0 0 600 300" role="img" aria-label="A stretched sample with a mass hanger, a stock of slotted masses to drag onto the hanger, and the force-extension graph"><g id="hk-scene"></g><g id="hk-ghost" pointer-events="none"></g></svg>
+      <div class="under">
+        <div class="btn-group">
+          <button type="button" class="btn" data-action="reset">&#8634; Reset</button>
+          <button type="button" class="btn" id="slow" aria-pressed="false">Slow motion</button>
+          <button type="button" class="btn" id="hk-exp" aria-pressed="false">Experiment</button>
+        </div>
+        <div class="mass" id="hk-slider"><label class="lab" for="hk-f">Load (force) <output id="hk-fo"></output></label><input type="range" id="hk-f" min="0" max="10" step="0.5" value="0"></div>
+        <div class="exp-btns" id="hk-exp-btns" hidden>
+          <button type="button" class="btn btn-primary" data-action="add">Add a mass</button>
+          <button type="button" class="btn" data-action="remove">Take one off</button>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="choices" id="hk-choices">
+        <div class="row"><div class="lab">Material</div><div class="seg" id="hk-mat"></div></div>
+        <div class="row" id="hk-msize-wrap" hidden><div class="lab">Each mass</div><div class="seg" id="hk-msize"></div></div>
+      </div>
+      <p class="note" id="hk-note" aria-live="polite"></p>
+      <div class="stats" id="hk-stats" hidden>
+        <div class="stat"><small id="hk-kl">Stiffness k</small><strong id="hk-k"></strong></div>
+        <div class="stat"><small id="hk-el">Energy stored</small><strong id="hk-e"></strong></div>
+      </div>
+      <div id="hk-results" hidden><div class="lab">Results</div><div class="rtable-wrap" id="hk-table"></div></div>
+      <details class="working" id="working">
+        <summary>Show working</summary>
+        <div class="eq" id="hk-eq"></div>
+      </details>
+    </div>
+  </section>
+</div>
+<script>
+var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+(function(){
+  var hl=document.querySelector('.home-link'); if(!hl) return;
+  var L={igcse:['igcse.html','IGCSE animations'],ial:['ial.html','IAL animations'],ib:['ib.html','IB animations']}[PW_LEVEL];
+  if(L){ hl.href=L[0]; hl.innerHTML='&larr; '+L[1]; }
+})();
+(function(){
+  // This page is the one copy of this animation. On its own it is the lesson version;
+  // with ?embed it drops its heading so a workout tab can show it in a frame, and it tells that page its height.
+  var EMBED = /[?&]embed\b/.test(location.search);
+  if(EMBED){
+    document.documentElement.classList.add('embed');
+    var page = document.getElementById('page');
+    var sendHeight = function(){ try{ parent.postMessage({animHeight: Math.ceil(page.getBoundingClientRect().height)}, '*'); }catch(e){} };
+    if(window.ResizeObserver) new ResizeObserver(sendHeight).observe(page);
+    window.addEventListener('load', sendHeight);
+  }
+  function $(sel){ return document.querySelector(sel); }
+  function bindRange(id, fn){ var el=$('#'+id); el.addEventListener('input', fn); return el; }
+  function onAction(name, fn){ var b=$('[data-action="'+name+'"]'); if(b) b.addEventListener('click', fn); }
+  var REDUCED_MOTION=false;   // runs start only when pressed and always end, so they play even with reduced motion on
+  // Slow motion: every run multiplies its time step by SPEED()
+  function SPEED(){ var b=document.getElementById('slow'); return b && b.getAttribute('aria-pressed')==='true' ? 0.3 : 1; }
+  (function(){ var b=document.getElementById('slow'); if(b) b.addEventListener('click',function(){ b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed')!=='true')); }); })();
+  function num(n, dp){   // round, drop trailing zeros, group thousands with a space from 10 000
+    var f = Math.pow(10, dp||0), r = Math.round(n*f)/f, t = String(r);
+    if(Math.abs(r)>=10000) t = t.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    return t;
+  }
+  function FR(t){
+    return String(t).replace(/(\d) (?=\d{3}\b)/g,'$1 ')
+      .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+  }
+  function arrowHead(id, col){ return '<marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+col+'"/></marker>'; }
+  function alignEquals(el){
+    if(el.querySelector('.eqg')) return;
+    var rows = el.innerHTML.split(/<br\s*\/?>/i).map(function(line){
+      var i = line.indexOf(' = ');
+      if(i<0) return '<span class="eqg-full">'+line+'</span>';
+      return '<span class="eqg-l">'+line.slice(0,i)+'</span><span class="eqg-m">=</span><span class="eqg-r">'+line.slice(i+3)+'</span>';
+    });
+    el.innerHTML = '<div class="eqg">'+rows.join('')+'</div>';
+  }
+  function watchEquals(sel){ Array.prototype.forEach.call(document.querySelectorAll(sel), function(el){ alignEquals(el); new MutationObserver(function(){ alignEquals(el); }).observe(el, {childList:true}); }); }
+
+  // ---- solid kit (master: tools/solid-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  function f1(n){ return (+n).toFixed(1); }
+  function pts(list){ return list.map(function(p){ return f1(p[0])+','+f1(p[1]); }).join(' '); }
+  function pl(list,col,w,extra){ return '<polyline points="'+pts(list)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'/>'; }
+  function pg(list,fill,extra){ return '<polygon points="'+pts(list)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  function ln(x1,y1,x2,y2,col,w,extra){ return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+col+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'; }
+  function rect(x,y,w,h,fill,extra){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // text in clear space: halo:1 gives it a panel-coloured edge so a line passing behind never cuts a letter
+  function txt(x,y,s,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' font-size="'+(o.fs||12)+'" fill="'+(o.c||'var(--ink-soft)')+'"'+(o.w?' font-weight="'+o.w+'"':'')+(o.halo?' paint-order="stroke" stroke="var(--panel)" stroke-width="4" stroke-linejoin="round"':'')+(o.x||'')+'>'+s+'</text>'; }
+  // a solid block: front face at (x, y), w wide and h tall, going back by (dx, dy). Lit top, plain front, darker side.
+  function box(x,y,w,h,dx,dy,col,o){ o=o||{};
+    return pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],o.top||col)+(o.top?'':pg([[x,y],[x+w,y],[x+w+dx,y+dy],[x+dx,y+dy]],'#fff',' opacity=".38"'))+
+      pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],o.side||col)+(o.side?'':pg([[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],'#000',' opacity=".28"'))+
+      rect(x,y,w,h,col); }
+  // a round bar or post: a dark core with a lighter streak along it
+  function tube(x1,y1,x2,y2,w,col,hi){ var L=Math.hypot(x2-x1,y2-y1)||1, nx=-(y2-y1)/L*w*0.22, ny=(x2-x1)/L*w*0.22; if(ny>0){ nx=-nx; ny=-ny; }
+    return ln(x1,y1,x2,y2,col,w,' stroke-linecap="round"')+ln(x1+nx,y1+ny,x2+nx,y2+ny,hi,Math.max(0.8,w*0.3),' stroke-linecap="round"'); }
+  function wrapLines(s,n){ var out=[], cur=''; String(s).split(' ').forEach(function(w){ if(cur && (cur+' '+w).length>n){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); return out; }
+  function onPick(svg, fn){
+    svg.addEventListener('click', function(e){ var t=e.target.closest('.pick'); if(t){ fn(t.getAttribute('data-pick')); } });
+    svg.addEventListener('keydown', function(e){ if(e.key!=='Enter' && e.key!==' ') return; var t=e.target.closest('.pick'); if(t){ e.preventDefault(); fn(t.getAttribute('data-pick')); } });
+  }
+  function setKeepFocus(el, html){ var f=document.activeElement, k=f && el.contains(f) ? f.getAttribute('data-pick') : null; el.innerHTML=html;
+    if(k!==null){ var n=el.querySelector('.pick[data-pick="'+k+'"]'); if(n && n.focus) n.focus(); } }
+  function ell(cx,cy,rx,ry,fill,extra){ return '<ellipse cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" fill="'+fill+'"'+(extra||'')+'/>'; }
+  // a solid arrow from (x1, y1) to its tip at (x2, y2)
+  function arrow(x1,y1,x2,y2,col,w,extra){ var a=Math.atan2(y2-y1,x2-x1), s=w*2.2, bx=x2-Math.cos(a)*s*1.5, by=y2-Math.sin(a)*s*1.5;
+    return '<g'+(extra||'')+'>'+ln(x1,y1,bx,by,col,w)+'<path d="M'+f1(x2)+','+f1(y2)+' L'+f1(bx-Math.sin(a)*s)+','+f1(by+Math.cos(a)*s)+' L'+f1(bx+Math.sin(a)*s)+','+f1(by-Math.cos(a)*s)+' z" fill="'+col+'"/></g>'; }
+  // an upright cylinder (a can, a beaker of liquid): top ellipse at yt, bottom at yb. o.top fills the top; o.hi adds a streak of light.
+  function cyl(cx,yt,yb,rx,ry,fill,o){ o=o||{};
+    return '<path d="M'+f1(cx-rx)+','+f1(yt)+' L'+f1(cx-rx)+','+f1(yb)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="'+fill+'"'+(o.extra||'')+'/>'+
+      '<path d="M'+f1(cx+rx*0.45)+','+f1(yt)+' L'+f1(cx+rx*0.45)+','+f1(yb+ry*0.85)+' A'+f1(rx)+','+f1(ry)+' 0 0 0 '+f1(cx+rx)+','+f1(yb)+' L'+f1(cx+rx)+','+f1(yt)+' z" fill="#000" opacity="'+(o.shade==null?0.16:o.shade)+'"/>'+
+      (o.hi?ln(cx-rx*0.62,yt+ry+4,cx-rx*0.62,yb-2,o.hi,Math.max(1.6,rx*0.11),' stroke-linecap="round" opacity="'+(o.hiop||0.7)+'"'):'')+
+      ell(cx,yt,rx,ry,o.top||fill,o.topx||'')+(o.top?'':ell(cx,yt,rx,ry,'#fff',' opacity=".3"')); }
+  // a glass thermometer standing upright: bulb at (x, yb); the scale runs from t0 at y0 up to t1 at y1, and the thread stands at T.
+  // o.step: a tick every so many degrees; o.num: a number every so many; o.side: numbers on the right (1) or the left (-1); o.from: first tick;
+  // o.nobulb: the bulb is out of sight, inside a can or a cube
+  function thermo(x,yb,y0,t0,y1,t1,T,o){ o=o||{};
+    var w=o.w||7, yT=y1-9, sc=(y1-y0)/(t1-t0), yy=function(t){ return y0+(t-t0)*sc; }, side=o.side||1, fs=o.fs||11, g='', t;
+    g+=rect(x-w/2,yT,w,yb-yT,'var(--thermo)',' rx="'+f1(w/2)+'" stroke="var(--ink-faint)" stroke-width="1"');
+    g+=ln(x,yb,x,yy(Math.max(t0-4,Math.min(t1+2,T))),'var(--thread)',w*0.36,' stroke-linecap="round"');
+    if(!o.nobulb) g+='<circle cx="'+f1(x)+'" cy="'+f1(yb)+'" r="'+f1(w*0.9)+'" fill="var(--thread)" stroke="var(--ink-faint)" stroke-width="0.8"/>'+ell(x-w*0.3,yb-w*0.3,w*0.22,w*0.22,'#fff',' opacity=".7"');
+    for(t=(o.from==null?t0:o.from); t<=t1+1e-9; t+=(o.step||10)){ var big=!(Math.round(t)%(o.num||20));
+      g+=ln(x+side*w/2,yy(t),x+side*(w/2+(big?7:4)),yy(t),'var(--ink-soft)',big?1.3:0.9);
+      if(big && !o.nonum) g+=txt(x+side*(w/2+10),yy(t)+fs*0.36,String(Math.round(t)),{a:side>0?'start':'end',fs:fs,c:'var(--ink)'}); }
+    return g; }
+  // a stopwatch showing s (for example 1:37)
+  function stopwatch(x,y,s,k){ k=k||1; var w=78*k, h=40*k;
+    return rect(x+w/2-7*k,y-7*k,14*k,9*k,'var(--steel-sh,#3f4a5e)',' rx="2"')+rect(x,y,w,h,'var(--case,#3f4a5e)',' rx="'+f1(9*k)+'"')+rect(x+2,y+2,w-4,h*0.4,'#fff',' rx="'+f1(8*k)+'" opacity=".12"')+
+      rect(x+7*k,y+8*k,w-14*k,h-16*k,'var(--panel)',' rx="3"')+txt(x+w/2,y+h/2+5.5*k,s,{a:'middle',fs:15*k,c:'var(--ink)',w:600}); }
+  // ---- end of solid kit ----
+
+  function initHookeSim(){
+    var fIn=$('#hk-f'), mat='spring', svg=$('#hk-svg'), scene=$('#hk-scene'), ghost=$('#hk-ghost');
+    // Experiment mode: no theory line. Masses go on one at a time (50 g, 100 g or 200 g each: the student picks the interval)
+    // and each reading is plotted like a data logger. Once loading stops (10 N, or the first mass taken off),
+    // the masses come off one at a time and the unloading readings are plotted too, so the page shows whether
+    // the sample is elastic (back to its original length) or permanently stretched.
+    // phase and Fpeak are also tracked outside Experiment mode, so the rubber band's unloading line shows there too.
+    var EXP=false, step=1, phase='load', Fpeak=0, loadR=[], unloadR=[];
+    // Measure mode (?show=measure, Alex 5 Nov 2026): the practical page's "Do the experiment" tab. One spring, 100 g
+    // masses, loading only to 8 N. Nothing is read for the student: a magnified view of the ruler at the pointer
+    // replaces the graph, and the student writes each length in the table on the practical page and plots it there.
+    // The spring's true lengths (cm) at 0–8 N are MEAS_L; the practical page checks against the same numbers.
+    var MEAS=/[?&]show=measure\b/.test(location.search), MMAX=8;
+    var MEAS_D=[0,0.1,-0.1,0,0.1,-0.1,0,0.1,0];   // a small fixed scatter, so the points are not perfectly in line
+    var stack=[];      // slotted masses on the hanger (grams), bottom first; outside Experiment mode
+    var Fcur=0;        // the load now (N)
+    // the picture eases to each new load: Fd is the load the picture shows, off a short-lived offset so it never jumps
+    var Fd=0, anim=null, looping=false, lastT=null, ANIM_T=0.6;
+    var expBtn=$('#hk-exp');
+    expBtn.addEventListener('click',function(){ EXP=!EXP; expBtn.setAttribute('aria-pressed',String(EXP)); clearRun(); });
+    var MSIZES=[{g:50,N:0.5},{g:100,N:1},{g:200,N:2}], msEl=$('#hk-msize');
+    msEl.innerHTML=MSIZES.map(function(m){ return '<button type="button" data-n="'+m.N+'" aria-pressed="'+(m.N===step)+'">'+m.g+' g</button>'; }).join('');
+    msEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; step=+b.dataset.n;
+      Array.prototype.forEach.call(msEl.children,function(x){ x.setAttribute('aria-pressed',String(x===b)); }); clearRun(); });
+    if(MEAS){ EXP=true; expBtn.setAttribute('aria-pressed','true'); }
+    function clearRun(){ loadR=[]; unloadR=[]; phase='load'; Fpeak=0; fIn.value=0; Fcur=0; Fd=0; anim=null; stack=[];
+      $('#hk-slider').hidden=EXP; $('#hk-exp-btns').hidden=!EXP; $('#hk-results').hidden=!EXP||MEAS; $('#hk-msize-wrap').hidden=!EXP||MEAS; draw(); }
+    function noise(F){ return [0,1,-1,0,2,-1,1,-2,0,1,-1,0,1,-1,2,0,-1,1,0,-2,1][Math.round(F*2)%21]; }
+    // Rubber band hysteresis: on the way down the extension at each load is larger than on the way up,
+    // and at 0 N it is back at its original length (elastic), so the loading and unloading lines form a loop.
+    var SET=0, HYS=3;   // returns to its original length, as the practical page and mark schemes say
+    function rubberDown(F, Fp){ var M=MATS.rubber, u=F/Fp; return M.ext(F)+HYS*(Fp/10)*6.75*u*(1-u)*(1-u)+SET*(Fp/10)*(1-u); }
+    // The true extension now: on the way down an overloaded spring or wire comes back along a line parallel to
+    // its straight-line region (so it keeps a permanent extension); a rubber band comes back on a different curve.
+    // Outside Experiment mode the spring and wire simply follow their loading curve, as before.
+    function xNow(F){
+      var M=MATS[mat];
+      if(MEAS) return M.ext(F)+(MEAS_D[Math.round(F)]||0)*Math.min(1,F);
+      if(phase!=='unload' || F>=Fpeak) return M.ext(F);
+      if(mat==='rubber') return rubberDown(F, Fpeak);
+      if(!EXP || Fpeak<=M.lop) return M.ext(F);
+      return M.ext(Fpeak)-M.k0*(Fpeak-F);
+    }
+    function ease(p){ return 1-Math.pow(1-p,3); }
+    function dispX(){ var x=xNow(Fd); return anim ? x+anim.off*(1-ease(anim.p)) : x; }
+    // every change of load: note where the picture is, change the state, then ease the picture to the new load
+    function change(fn, tag){
+      var before=dispX(); fn(); Fcur=+fIn.value;
+      var F0=Fd; anim={F0:F0, F1:Fcur, p:0, off:0}; anim.off=before-xNow(F0);
+      draw(tag);
+      if(!looping){ looping=true; lastT=null; requestAnimationFrame(tick); }
+    }
+    function tick(t){
+      if(!anim){ looping=false; return; }
+      var dt=lastT===null?0.016:Math.min(0.05,(t-lastT)/1000); lastT=t;
+      anim.p+=dt*SPEED()/ANIM_T;
+      if(anim.p>=1){ Fd=anim.F1; anim=null; looping=false; render(); return; }
+      Fd=anim.F0+(anim.F1-anim.F0)*ease(anim.p);
+      render(); requestAnimationFrame(tick);
+    }
+    function reading(F, prev){   // what the student reads off the scale, to the scale's precision
+      var M=MATS[mat], res=M.res, x=xNow(F), gap=Math.abs(x-prev);
+      if(F>0) x+=noise(F)*Math.min(res*(mat==='wire'?0.5:1), gap/4);   // the error never makes a reading go the wrong way
+      return Math.max(0, Math.round(x/res)*res);
+    }
+    var FMAX=MEAS?MMAX:10;
+    function canAdd(){ return EXP ? (phase==='load' && Fpeak<FMAX-1e-9) : Fcur<10-1e-9; }
+    function addMass(){
+      if(phase!=='load' || Fpeak>=FMAX-1e-9) return;
+      change(function(){
+        var prev=loadR.length?loadR[loadR.length-1].x:0, F=Math.round((Fpeak+step)*2)/2;
+        Fpeak=F; fIn.value=F; loadR.push({F:F, x:reading(F, prev)});
+      },'load');
+    }
+    function removeMass(){
+      var F=+fIn.value; if(MEAS || F<=0 || Fpeak<=0) return;
+      change(function(){
+        if(phase==='load'){ phase='unload'; }
+        var prev=unloadR.length?unloadR[unloadR.length-1].x:loadR[loadR.length-1].x;
+        F=Math.round((F-step)*2)/2; if(F<0) F=0;
+        fIn.value=F; unloadR.push({F:F, x:reading(F, prev)});
+      },'unload');
+    }
+    onAction('add',addMass);
+    onAction('remove',removeMass);
+    onAction('reset',function(){ clearRun(); });
+    // outside Experiment mode: going up past the last peak is loading; going down is unloading (back up again
+    // retraces the unloading line until the old peak); a new load after reaching 0 N starts a fresh cycle
+    function setLoad(Fn){
+      var Fo=Fcur;
+      if(Fn>Fo){ if(phase==='unload' && Fo<=1e-9){ phase='load'; Fpeak=Fn; } else if(phase==='unload' && Fn<=Fpeak){} else { phase='load'; Fpeak=Math.max(Fpeak,Fn); } }
+      else if(Fn<Fo && Fpeak>0) phase='unload';
+      fIn.value=Fn;
+    }
+    function canonical(F){ var a=[], n=Math.floor(F+1e-9); for(var i=0;i<n;i++) a.push(100); if(F-n>0.25) a.push(50); return a; }
+    fIn.addEventListener('input',function(){ var Fn=+fIn.value; change(function(){ setLoad(Fn); stack=canonical(Fn); }); });
+    function addExplore(g){
+      if(Fcur+g/100>10+1e-9){ $('#hk-note').textContent='The load can go up to 10 N here: take a mass off first.'; return; }
+      change(function(){ stack.push(g); setLoad(Math.round((Fcur+g/100)*2)/2); });
+    }
+    function removeExplore(){ if(!stack.length) return; change(function(){ var g=stack.pop(); setLoad(Math.max(0,Math.round((Fcur-g/100)*2)/2)); }); }
+    function onHanger(){ if(!EXP) return stack; var a=[], n=Math.round(Fcur/step); for(var i=0;i<n;i++) a.push(step*100); return a; }
+    function piles(){   // the stock of masses on the bench, with how many are left
+      if(EXP) return [{g:step*100, n:Math.round((FMAX-Fcur)/step)}];
+      var n100=stack.filter(function(g){ return g===100; }).length, n50=stack.length-n100;
+      return [{g:100, n:10-n100}, {g:50, n:Math.max(0,2-n50)}];
+    }
+    var MATS={
+      spring:{name:'Spring', unit:'cm', res:0.1, k0:1.5, orig:10, xmax:30, lop:6, ext:function(F){ return F<=6?1.5*F:9+1.5*(F-6)+0.5*(F-6)*(F-6); }, px:4},
+      wire:{name:'Metal wire', unit:'mm', res:0.05, k0:0.25, orig:2000, xmax:8, lop:7, ext:function(F){ return F<=7?0.25*F:1.75+0.25*(F-7)+0.6*(F-7)*(F-7); }, px:15},
+      rubber:{name:'Rubber band', unit:'cm', res:0.1, orig:8, xmax:25, lop:null, ext:function(F){ var L=function(f){ return 1/(1+Math.exp(-(f-4)/1.4)); }; return 20*(L(F)-L(0))/(L(10)-L(0)); }, px:4}
+    };
+    var segEl=$('#hk-mat');
+    segEl.innerHTML=Object.keys(MATS).map(function(k){ return '<button type="button" data-k="'+k+'" aria-pressed="'+(k===mat)+'">'+MATS[k].name+'</button>'; }).join('');
+    segEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; mat=b.dataset.k;
+      Array.prototype.forEach.call(segEl.children,function(x){ x.setAttribute('aria-pressed',String(x===b)); });
+      if(EXP) clearRun(); else { phase='load'; Fpeak=Fcur; Fd=Fcur; anim=null; draw(); } });
+
+    // ---- level (Alex, 11 Nov 2026): IGCSE is the default and is unchanged. IAL and IB add the stiffness k (the gradient of the
+    // straight-line region) and the energy stored (the area under the force–extension graph), shaded on the graph.
+    // IAL (27, 32): ΔF = kΔx, stiffness, elastic strain energy ΔE_el = ½FΔx. IB (A.2, A.3): F_H = −kx, spring constant, E_H = ½k(Δx)².
+    var level='ks4', levelEl=$('#hk-level');
+    function ks5(){ return level!=='ks4' && !MEAS; }
+    function ib(){ return level==='ib'; }
+    function toM(M){ return M.unit==='cm' ? 0.01 : 0.001; }                 // the page's extension unit in metres
+    function sg(v,n){ return Math.abs(v)<1e-12 ? '0' : String(+(+v).toPrecision(n||3)); }
+    // area under a force–extension curve x(f) between two loads, in joules (trapezium strips of 0.02 N)
+    function areaJ(fn, f0, f1, M){ var A=0, f, d=0.02; for(f=f0; f<f1-1e-9; f+=d){ var g2=Math.min(f1,f+d); A+=(f+g2)/2*(fn(g2)-fn(f)); } return A*toM(M); }
+    function kOf(M){ return 1/(M.k0*toM(M)); }                                // N m⁻¹, from the straight-line region
+    function WHY(t){ return '<span class="why">'+t+'</span>'; }
+    function Esym(){ return ib() ? 'E<sub>H</sub>' : 'ΔE<sub>el</sub>'; }
+    // the extra working at IAL and IB for a load F on the loading line (x: extension in the page's unit)
+    function ks5Lines(M, F, x){
+      var m=toM(M), xm=x*m, out='', kname=ib()?'spring constant':'stiffness', ename=ib()?'elastic potential energy':'elastic strain energy';
+      if(mat==='rubber') return '<br>'+WHY('A rubber band has no single '+kname+': its graph is a curve.')+(F>0?'<br>work done stretching it = area under the loading curve<br> = <b>'+sg(areaJ(M.ext,0,F,M))+' J</b>':'');
+      if(F<=0) return '<br>'+WHY('Add a load to find the '+kname+' k and the '+ename+'.');
+      var Fk=Math.min(F,M.lop), xk=M.ext(Fk)*m;
+      out+='<br>'+WHY((F>M.lop?'The '+kname+' k comes from the straight-line region only, here up to '+M.lop+' N':'The '+kname+' k is the gradient of the straight-line region')+' (extension in metres: '+num(M.ext(Fk),2)+' '+M.unit+'\u00a0=\u00a0'+sg(xk,4)+' m)');
+      out+=(ib() ? '<br>F<sub>H</sub> = −kx'+'<br>'+WHY('The minus sign: the spring pulls back, opposite to the extension. For sizes:') : '')+'<br>'+(ib()?'F = kx':'ΔF = kΔx')+'<br>'+num(Fk,1)+' = '+sg(xk,4)+'k<br>k = [['+num(Fk,1)+'|'+sg(xk,4)+']]<br>k = <b>'+sg(kOf(M))+' N m⁻¹</b>';
+      if(F<=M.lop) out+='<br>'+WHY('The '+ename+' is the area under the graph: a triangle')+'<br>'+(ib()
+        ? 'E<sub>H</sub> = ½k(Δx)²<br>E<sub>H</sub> = ½ × '+sg(kOf(M),4)+' × '+sg(xm,4)+'²'
+        : 'ΔE<sub>el</sub> = ½FΔx<br>ΔE<sub>el</sub> = ½ × '+num(F,1)+' × '+sg(xm,4))+'<br>'+Esym()+' = <b>'+sg(0.5*F*xm)+' J</b>';
+      else out+='<br>'+WHY('Past the limit of proportionality the graph curves, so '+(ib()?'½k(Δx)²':'½FΔx')+' no longer works. Estimate the area under the graph (count squares):')+'<br>work done = area under the graph<br> = <b>'+sg(areaJ(M.ext,0,F,M))+' J</b>';
+      return out;
+    }
+    function setStats(M, F, x){
+      $('#hk-stats').hidden=!ks5() || EXP;
+      if(!ks5()) return;
+      $('#hk-kl').textContent=ib()?'Spring constant k':'Stiffness k';
+      $('#hk-el').textContent = mat==='rubber' || F>(M.lop||0) ? 'Work done (area)' : (ib()?'Elastic potential energy':'Elastic strain energy');
+      $('#hk-k').textContent = mat==='rubber' ? 'none (curve)' : sg(kOf(M))+' N m⁻¹';
+      $('#hk-e').textContent = (mat!=='rubber' && F<=M.lop ? sg(0.5*F*x*toM(M)) : sg(areaJ(M.ext,0,Math.max(F, mat==='rubber'&&phase==='unload'?Fpeak:F),M)))+' J';
+    }
+    function setLevel(v){ level=v; Array.prototype.forEach.call(levelEl.children,function(x){ x.setAttribute('aria-pressed',String(x.dataset.v===v)); }); draw(); }
+    levelEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setLevel(b.dataset.v); });
+    // no level switch in a workout or practical frame (IGCSE pages), or when opened from the IGCSE list with ?level=igcse
+    if(MEAS || EMBED) levelEl.hidden=true;
+
+    // ---- picture geometry ----
+    var TOP=24, X0=70, STEM=64, PILE_Y=270, PILE_X={0:222}, PILES2=[204,244], DISC_W=30;
+    var GX=290, GY=24, GW=290, GH=226;
+    function th(g){ return g*0.06; }   // slotted mass thickness: 100 g = 6 px
+    function disc(cx, yb, g){
+      var t=th(g), c=g<100?'var(--steel)':'var(--brass)', x=cx-DISC_W/2;   // 50 g masses are steel, the others brass
+      return rect(x,yb-t,DISC_W,t,c,' rx="1.5"')+rect(x+DISC_W*0.68,yb-t,DISC_W*0.32,t,'#000',' rx="1.5" opacity=".2"')+rect(x+1,yb-t+0.6,DISC_W-2,Math.min(1.4,t*0.3),'#fff',' rx=".6" opacity=".45"')+
+        rect(cx-1.6,yb-t,3.2,t,'#000',' opacity=".38"')+rect(x,yb-t,DISC_W,t,'none',' rx="1.5" stroke="var(--panel)" stroke-width="0.8"');
+    }
+    function sampleEnd(x){ var M=MATS[mat], baseLen=mat==='wire'?60:M.orig*M.px; return TOP+14+baseLen+x*M.px; }
+    var drag=null;   // {from:'pile'|'hanger', g, sx, sy, moved, q}
+    function inHangerZone(q, y1){ return Math.abs(q.x-X0)<48 && q.y>TOP+12 && q.y<y1+STEM+28; }
+
+    // Measure mode: the ruler magnified about the pointer, with millimetre marks, so the length can be read to 0.1 cm
+    var MG={x:330, y:22, w:240, h:236, z:60};   // z = px per cm in the magnified view
+    function magnifier(M, Lp){
+      var cy=MG.y+MG.h/2, RX=MG.x+70, g='', RXs=X0+44, py=TOP+14+Lp*M.px, half=MG.h/2/MG.z;
+      // where the magnified piece is on the real ruler
+      g+='<rect x="'+(RXs-3)+'" y="'+(py-half*M.px)+'" width="28" height="'+(2*half*M.px)+'" fill="none" stroke="var(--ink-soft)" stroke-dasharray="3 2"/>';
+      g+='<line x1="'+(RXs+25)+'" x2="'+MG.x+'" y1="'+(py-half*M.px)+'" y2="'+MG.y+'" stroke="var(--ink-faint)" stroke-dasharray="3 2"/><line x1="'+(RXs+25)+'" x2="'+MG.x+'" y1="'+(py+half*M.px)+'" y2="'+(MG.y+MG.h)+'" stroke="var(--ink-faint)" stroke-dasharray="3 2"/>';
+      g+='<defs><clipPath id="hk-mclip"><rect x="'+MG.x+'" y="'+MG.y+'" width="'+MG.w+'" height="'+MG.h+'" rx="10"/></clipPath></defs>';
+      g+='<rect x="'+MG.x+'" y="'+MG.y+'" width="'+MG.w+'" height="'+MG.h+'" rx="10" fill="var(--panel)" stroke="var(--ink-soft)" stroke-width="1.5"/>';
+      g+='<g clip-path="url(#hk-mclip)"><rect x="'+RX+'" y="'+MG.y+'" width="70" height="'+MG.h+'" fill="var(--rule)" stroke="var(--units)"/>'+rect(RX+62,MG.y,8,MG.h,'#000',' opacity=".12"');
+      var m0=Math.floor((Lp-half)*10)-1, m1=Math.ceil((Lp+half)*10)+1;
+      for(var mm=Math.max(0,m0); mm<=m1; mm++){
+        var y=cy+(mm/10-Lp)*MG.z, w=mm%10===0?30:mm%5===0?20:11;
+        g+='<line x1="'+RX+'" x2="'+(RX+w)+'" y1="'+y+'" y2="'+y+'" stroke="var(--units)" stroke-width="'+(mm%10===0?1.6:1)+'"/>';
+        if(mm%10===0 && y>MG.y+2 && y<MG.y+MG.h-2) g+='<text x="'+(RX+36)+'" y="'+(y+5)+'" font-size="15" fill="var(--ink)">'+(mm/10)+'</text>';
+      }
+      g+='<line x1="'+(MG.x+6)+'" x2="'+(RX+2)+'" y1="'+cy+'" y2="'+cy+'" stroke="var(--accent)" stroke-width="2.5"/><path d="M'+(RX+2)+','+cy+' l-9,-6 v12 z" fill="var(--accent)"/></g>';
+      g+='<text x="'+(MG.x+MG.w/2)+'" y="'+(MG.y+MG.h+15)+'" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">ruler at the pointer, magnified (cm)</text>';
+      return g;
+    }
+    function render(){
+      var M=MATS[mat], F=Fd, x=dispX(), g='', top=TOP, i;
+      var baseLen = mat==='wire'?60:M.orig*M.px, len=baseLen+x*M.px, y1=top+14+len;
+      // a clamp stand: base on the bench, an upright rod at the left and the clamp arm the sample hangs from
+      g+=box(0,PILE_Y,46,5,5,-3,'var(--steel-sh)')+tube(3,PILE_Y-1,3,top-8,4.5,'var(--steel)','var(--steel-hi)');
+      g+=tube(3,top+6,X0+22,top+6,6,'var(--steel)','var(--steel-hi)')+box(0,top-1,9,14,3,-2,'var(--steel-sh)')+box(X0-9,top,18,12,3,-2,'var(--steel-sh)');
+      if(mat==='spring'){ var n=14, pth='M'+X0+','+(top+12); var pv=[X0,top+12], back='', front='', pn;
+        // a coil spring: the turns at the back are thinner and darker, the turns at the front brighter with a streak of light
+        for(i=1;i<=n+1;i++){ pn=i>n?[X0,y1]:[X0+(i%2?10:-10),top+12+len*i/(n+1)]; if(i%2) back+='M'+f1(pv[0])+','+f1(pv[1])+' L'+f1(pn[0])+','+f1(pn[1])+' '; else front+='M'+f1(pv[0])+','+f1(pv[1])+' L'+f1(pn[0])+','+f1(pn[1])+' '; pv=pn; }
+        g+='<path d="'+back+'" fill="none" stroke="var(--coil-sh)" stroke-width="2.2" stroke-linecap="round"/><path d="'+front+'" fill="none" stroke="var(--elastic)" stroke-width="3.2" stroke-linecap="round"/><path d="'+front+'" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round" opacity=".45" transform="translate(0 -0.7)"/>'; }
+      else if(mat==='wire'){ g+=tube(X0,top+12,X0,y1,2.4,'var(--elastic)','var(--panel)')+'<text x="'+(X0+8)+'" y="'+(top+40)+'" font-size="10.5" fill="var(--ink-faint)">2 m wire</text><text x="'+(X0+8)+'" y="'+(top+54)+'" font-size="10.5" fill="var(--ink-faint)">(stretch magnified)</text>'; }
+      else { g+='<rect x="'+(X0-6.5)+'" y="'+(top+9)+'" width="13" height="'+f1(y1-top-6)+'" rx="6.5" fill="none" stroke="var(--elastic)" stroke-width="'+f1(Math.max(1.8,3.4-x*0.06))+'"/><line x1="'+(X0-7.3)+'" x2="'+(X0-7.3)+'" y1="'+(top+18)+'" y2="'+f1(y1-6)+'" stroke="#fff" stroke-width="0.8" opacity=".45"/>'; }   // a loop of rubber: it gets thinner as it stretches
+      g+='<line x1="'+(X0-30)+'" x2="'+(X0+30)+'" y1="'+(top+14+baseLen)+'" y2="'+(top+14+baseLen)+'" stroke="var(--ink-faint)" stroke-dasharray="4 3"/><text x="'+(X0-31)+'" y="'+(top+17.5+baseLen)+'" text-anchor="end" font-size="10" fill="var(--ink-faint)">start</text>';
+      // mass hanger: hook on the end of the sample, stem, base; the slotted masses sit on the base
+      var yb=y1+8+STEM, hs=onHanger().slice();
+      if(drag && drag.from==='hanger' && drag.moved) hs.pop();
+      g+='<path d="M'+X0+','+f1(y1-1)+' a3.4,3.4 0 1 1 -3.4,4.6" stroke="var(--steel-sh)" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+tube(X0,y1+7,X0,yb,3,'var(--steel-sh)','var(--steel-hi)')+rect(X0-17,yb,34,4.5,'var(--steel-sh)',' rx="1.5"')+rect(X0-16,yb+0.5,32,1.2,'#fff',' rx=".6" opacity=".4"');
+      var sy=yb; hs.forEach(function(m){ g+=disc(X0, sy, m); sy-=th(m); });
+      if(drag && drag.from==='pile' && drag.moved && drag.over) g+='<rect x="'+(X0-22)+'" y="'+(y1+4)+'" width="44" height="'+(STEM+10)+'" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      g+='<text x="'+(X0-22)+'" y="'+(yb+3)+'" text-anchor="end" font-size="11" fill="var(--ink)">'+num(Fcur,1)+' N</text>';
+      if(hs.length && !EXP || hs.length && EXP && !MEAS && Fpeak>0) g+='<rect data-grab="hanger" x="'+(X0-20)+'" y="'+(sy-6)+'" width="40" height="'+(yb-sy+10)+'" fill="transparent"/>';
+      if(EXP && mat==='wire'){   // a marker on the wire, read against a vernier scale
+        g+='<rect x="'+(X0+14)+'" y="'+(y1-26)+'" width="16" height="40" fill="var(--units-soft)" stroke="var(--units)"/>';
+        for(var vt=0; vt<=8; vt++) g+='<line x1="'+(X0+14)+'" x2="'+(X0+(vt%4?20:24))+'" y1="'+(y1-22+vt*4)+'" y2="'+(y1-22+vt*4)+'" stroke="var(--units)"/>';
+        g+='<line x1="'+(X0-6)+'" x2="'+(X0+14)+'" y1="'+(y1-6)+'" y2="'+(y1-6)+'" stroke="var(--accent)" stroke-width="2"/><text x="'+(X0+34)+'" y="'+(y1-12)+'" font-size="9.5" fill="var(--ink-soft)">marker and</text><text x="'+(X0+34)+'" y="'+(y1-1)+'" font-size="9.5" fill="var(--ink-soft)">vernier scale</text>';
+      }
+      if(EXP && mat!=='wire'){   // clamped vertical ruler with a pointer on the bottom of the sample
+        var RX=X0+44;
+        g+='<rect x="'+RX+'" y="'+(top+14)+'" width="22" height="'+(250-top)+'" fill="var(--rule)" stroke="var(--units)" stroke-width="1"/>'+rect(RX+19,top+14.5,2.5,249-top,'#000',' opacity=".14"')+rect(RX-3,top+4,28,9,'var(--steel-sh)',' rx="2"')+rect(RX-2,top+5,26,1.4,'#fff',' rx=".7" opacity=".35"');
+        for(var cm=0; top+14+cm*M.px<=264; cm++){ var ty=top+14+cm*M.px; g+='<line x1="'+RX+'" x2="'+(RX+(cm%5?6:11))+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--units)" stroke-width="1"/>'; if(cm%10===0) g+='<text x="'+(RX+13)+'" y="'+(ty+3.5)+'" font-size="8.5" fill="var(--ink-soft)">'+cm+'</text>'; }
+        g+='<line x1="'+(X0+8)+'" x2="'+(RX-1)+'" y1="'+y1+'" y2="'+y1+'" stroke="var(--accent)" stroke-width="2"/><path d="M'+(RX-1)+','+y1+' l-6,-4 v8 z" fill="var(--accent)"/>';
+        g+='<text x="'+(RX+11)+'" y="'+(top+14+(250-top)+13)+'" text-anchor="middle" font-size="9.5" fill="var(--ink-soft)">ruler (cm)</text>';
+      }
+      // the stock of slotted masses on the bench: drag one onto the hanger
+      var P=piles(), xs=P.length===1?[PILE_X[0]]:PILES2, addOK=canAdd();
+      g+=box(xs[0]-26,PILE_Y,xs[xs.length-1]-xs[0]+52,4,5,-3,'var(--wood-f)',{top:'var(--wood-t)',side:'var(--wood-s)'});
+      P.forEach(function(p,k){
+        var cx=xs[k], n=p.n-(drag && drag.from==='pile' && drag.moved && drag.g===p.g ? 1 : 0), yy=PILE_Y-1;
+        for(var j=0;j<n;j++){ g+=disc(cx, yy, p.g); yy-=th(p.g); }
+        if(!n) g+='<rect x="'+(cx-DISC_W/2)+'" y="'+(PILE_Y-7)+'" width="'+DISC_W+'" height="6" rx="1.5" fill="none" stroke="var(--ink-faint)" stroke-dasharray="3 2"/>';
+        g+='<text x="'+cx+'" y="'+(PILE_Y+15)+'" text-anchor="middle" font-size="10" fill="var(--ink-soft)">'+p.g+' g</text>';
+        if(n && addOK) g+='<rect data-grab="pile" data-g="'+p.g+'" x="'+(cx-DISC_W/2-4)+'" y="'+Math.min(yy-6, PILE_Y-26)+'" width="'+(DISC_W+8)+'" height="'+(PILE_Y+4-Math.min(yy-6, PILE_Y-26))+'" fill="transparent"/>';
+      });
+      g+='<text x="'+((xs[0]+xs[xs.length-1])/2)+'" y="'+(PILE_Y+27)+'" text-anchor="middle" font-size="9.5" fill="var(--accent)">'+(addOK||!EXP?'drag onto the hanger':Fcur>0&&!MEAS?'drag masses off the hanger':'')+'</text>';
+      if(MEAS){ scene.innerHTML=g+magnifier(M, M.orig+x); ghost.innerHTML = drag && drag.moved ? disc(drag.q.x, drag.q.y+th(drag.g)/2, drag.g) : ''; return; }
+
+      // force-extension graph: extension across, force up (same as Task 1)
+      function gx(e){ return GX+Math.min(e,M.xmax)/M.xmax*GW; } function gy(f){ return GY+GH-f/10*GH; }
+      for(i=0;i<=10;i+=2) g+='<line x1="'+GX+'" x2="'+(GX+GW)+'" y1="'+gy(i)+'" y2="'+gy(i)+'" stroke="var(--panel-border)"/><text x="'+(GX-6)+'" y="'+(gy(i)+4)+'" text-anchor="end" font-size="10.5" fill="var(--ink-faint)">'+i+'</text>';
+      var stepX=M.xmax/5; for(i=0;i<=5;i++){ var ev=i*stepX; g+='<line x1="'+gx(ev)+'" x2="'+gx(ev)+'" y1="'+GY+'" y2="'+(GY+GH)+'" stroke="var(--panel-border)"/><text x="'+gx(ev)+'" y="'+(GY+GH+15)+'" text-anchor="middle" font-size="10.5" fill="var(--ink-faint)">'+num(ev,1)+'</text>'; }
+      g+='<line x1="'+GX+'" x2="'+GX+'" y1="'+GY+'" y2="'+(GY+GH)+'" stroke="var(--ink-soft)" stroke-width="2"/><line x1="'+GX+'" x2="'+(GX+GW)+'" y1="'+(GY+GH)+'" y2="'+(GY+GH)+'" stroke="var(--ink-soft)" stroke-width="2"/>';
+      g+='<text x="'+(GX+GW/2)+'" y="'+(GY+GH+32)+'" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">extension ('+M.unit+')</text><text x="'+GX+'" y="'+(GY-8)+'" font-size="11.5" fill="var(--ink-soft)">force (N)</text>';
+      var loadDone = EXP && (phase==='unload' || Fpeak>=10-1e-9), unloadDone = EXP && phase==='unload' && Fcur<=0;
+      function curve(fn, f0, f1, col, dash){ var tr=[], f; for(f=f0; f<=f1+1e-9; f+=0.1) tr.push(gx(fn(f))+','+gy(f)); if(f-0.1<f1-1e-6) tr.push(gx(fn(f1))+','+gy(f1));
+        return tr.length>1?'<polyline points="'+tr.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.5"'+(dash?' stroke-dasharray="7 5" opacity=".8"':'')+'/>':''; }
+      var rubberDownNow = !EXP && mat==='rubber' && phase==='unload';
+      // IAL and IB: the area under the line is the work done (the energy stored while the line is straight); for a rubber band
+      // being unloaded, the loop between the two curves is the energy that heats the band
+      function areaPoly(fn, f0, f1, back){ var a=[], f; for(f=f0; f<f1-1e-9; f+=0.1) a.push(gx(fn(f))+','+gy(f)); a.push(gx(fn(f1))+','+gy(f1)); if(back){ for(f=f1; f>f0+1e-9; f-=0.1) a.push(gx(back(f))+','+gy(f)); a.push(gx(back(f0))+','+gy(f0)); } else a.push(gx(fn(f1))+','+gy(0), gx(fn(f0))+','+gy(0)); return a.join(' '); }
+      if(ks5() && !EXP && F>0 && !rubberDownNow){
+        g+='<polygon points="'+areaPoly(M.ext,0,F)+'" fill="var(--elastic)" opacity=".2"/>';
+        var ax=gx(M.ext(F)*0.62), ay=gy(F*0.2);
+        if(gx(M.ext(F))-GX>70 && F>=2) g+='<text x="'+ax+'" y="'+ay+'" text-anchor="middle" font-size="10.5" fill="var(--ink)" paint-order="stroke" stroke="var(--panel)" stroke-width="3" stroke-linejoin="round">area = '+(mat==='rubber'||F>M.lop?'work done':'energy stored')+'</text>';
+      }
+      if(ks5() && rubberDownNow && Fpeak>0) g+='<polygon points="'+areaPoly(M.ext,0,Fpeak,function(f){ return rubberDown(f,Fpeak); })+'" fill="var(--accent)" opacity=".2"/>';
+      if(!EXP && !rubberDownNow) g+=curve(M.ext,0,F,'var(--elastic)',false);
+      if(rubberDownNow){   // loading line up to the peak, then the unloading line down to where the load is now
+        g+=curve(M.ext,0,Fpeak,'var(--elastic)',false)+curve(function(f){ return rubberDown(f,Fpeak); },F,Fpeak,'var(--accent)',false);
+        var fm=Fpeak*0.45, fl=Fpeak*0.75;
+        g+='<text x="'+(gx(M.ext(fl))-8)+'" y="'+(gy(fl)+4)+'" text-anchor="end" font-size="10.5" fill="var(--elastic)">Loading</text>';
+        if(F<fm+0.3) g+='<text x="'+(gx(rubberDown(fm,Fpeak))+8)+'" y="'+(gy(fm)+4)+'" font-size="10.5" fill="var(--accent)">Unloading</text>';
+        else g+='<text x="'+(gx(rubberDown(F,Fpeak))+8)+'" y="'+(gy(F)+14)+'" font-size="10.5" fill="var(--accent)">Unloading</text>';
+      }
+      if(loadDone) g+=curve(M.ext,0,Fpeak,'var(--elastic)',true);
+      if(unloadDone && !(mat!=='rubber' && Fpeak<=M.lop)) g+=curve(function(f){ return xNow(f); },0,Fpeak,'var(--accent)',true);
+      if(EXP){
+        loadR.forEach(function(r){ var cx=gx(r.x), cy=gy(r.F); g+='<path d="M'+(cx-5)+','+(cy-5)+' L'+(cx+5)+','+(cy+5)+' M'+(cx+5)+','+(cy-5)+' L'+(cx-5)+','+(cy+5)+'" stroke="var(--ink)" stroke-width="2"/>'; });
+        unloadR.forEach(function(r){ g+='<circle cx="'+gx(r.x)+'" cy="'+gy(r.F)+'" r="4.5" fill="none" stroke="var(--accent)" stroke-width="2"/>'; });
+        if(unloadR.length) g+='<text x="'+(GX+GW-4)+'" y="'+(GY+GH-26)+'" text-anchor="end" font-size="10.5" fill="var(--ink)">× Loading</text><text x="'+(GX+GW-4)+'" y="'+(GY+GH-12)+'" text-anchor="end" font-size="10.5" fill="var(--accent)">○ Unloading</text>';
+      }
+      if(M.lop!==null && (EXP ? (loadDone && Fpeak>M.lop) : F>M.lop)){ var le=M.ext(M.lop); g+='<circle cx="'+gx(le)+'" cy="'+gy(M.lop)+'" r="4.5" fill="var(--panel)" stroke="var(--accent)" stroke-width="2"/><text x="'+(gx(le)+8)+'" y="'+(gy(M.lop)+14)+'" font-size="10.5" fill="var(--accent)">limit of proportionality</text>'; }
+      if(!EXP) g+='<circle cx="'+gx(x)+'" cy="'+gy(F)+'" r="5.5" fill="'+(rubberDownNow?'var(--accent)':'var(--elastic)')+'" stroke="var(--panel)" stroke-width="2"/>';
+      scene.innerHTML=g;
+      // the mass being dragged
+      ghost.innerHTML = drag && drag.moved ? disc(drag.q.x, drag.q.y+th(drag.g)/2, drag.g) : '';
+    }
+
+    // ---- drag a slotted mass from the bench onto the hanger, or off the hanger (pointer events; buttons and the slider for keyboard users) ----
+    function svgPt(e){ var p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+    svg.addEventListener('pointerdown',function(e){
+      var t=e.target.closest && e.target.closest('[data-grab]'); if(!t || e.button>0) return;
+      var from=t.getAttribute('data-grab'), hs=onHanger();
+      var g=from==='pile' ? +t.getAttribute('data-g') : hs[hs.length-1];
+      drag={from:from, g:g, sx:e.clientX, sy:e.clientY, moved:false, q:svgPt(e), over:false};
+      svg.setPointerCapture(e.pointerId); svg.classList.add('dragging'); e.preventDefault();
+    });
+    svg.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      if(!drag.moved && Math.hypot(e.clientX-drag.sx, e.clientY-drag.sy)<6) return;
+      drag.moved=true; drag.q=svgPt(e); drag.over=inHangerZone(drag.q, sampleEnd(dispX()));
+      render();
+    });
+    function endDrag(e, cancel){
+      if(!drag) return;
+      var d=drag; drag=null; svg.classList.remove('dragging');
+      if(cancel){ render(); return; }
+      var over = d.moved ? inHangerZone(svgPt(e), sampleEnd(dispX())) : null;
+      // a tap (under 6 px) on the bench adds a mass; a tap on the hanger takes the top one off
+      if(d.from==='pile' && (!d.moved || over)){ if(EXP) addMass(); else addExplore(d.g); return; }
+      if(d.from==='hanger' && (!d.moved || !over)){ if(EXP) removeMass(); else removeExplore(); return; }
+      render();
+    }
+    svg.addEventListener('pointerup',function(e){ endDrag(e,false); });
+    svg.addEventListener('pointercancel',function(e){ endDrag(e,true); });
+
+    function draw(isNew){
+      var M=MATS[mat], F=Fcur, x=xNow(F), loadDone = EXP && (phase==='unload' || Fpeak>=10-1e-9);
+      render();
+      var dp=mat==='wire'?2:1, newL=M.orig+x;
+      $('#hk-fo').textContent=F+' N';
+      setStats(M, F, x);
+      if(MEAS){
+        var nm=Math.round(F);
+        $('#hk-note').textContent = nm===0 ? 'Start with no masses on the hanger. Read the length of the spring at the pointer in the magnified ruler, with your eye level with the pointer, and write it in your table below. Then drag a 100 g mass onto the hanger (or press Add a mass).'
+          : nm<MMAX ? 'Load: '+nm+' N. Read the length at the pointer and write it in your table. Then add the next 100 g mass.'
+          : 'Load: '+nm+' N, the last reading. Read the length, then work out every extension in your table and plot your graph.';
+        return;
+      }
+      if(EXP){
+        var dpx=mat==='wire'?2:1, wire=mat==='wire', fx=function(v){ return v.toFixed(dpx); };
+        var last=phase==='unload'&&unloadR.length?unloadR[unloadR.length-1]:loadR[loadR.length-1];
+        var head='<table class="rtable"><thead><tr><th>Load (N)</th>'+(wire?'':'<th>Length ('+M.unit+')</th>')+'<th>Extension loading ('+M.unit+')</th><th>Extension unloading ('+M.unit+')</th></tr></thead><tbody>';
+        var loads=[0].concat(loadR.map(function(r){ return r.F; })), rows='';
+        loads.forEach(function(Fv){
+          var l=Fv===0?{x:0}:loadR.filter(function(r){ return r.F===Fv; })[0], u=unloadR.filter(function(r){ return r.F===Fv; })[0];
+          if(Fv===Fpeak && phase==='unload') u=l;
+          var isNewRow=(isNew==='load'&&l===loadR[loadR.length-1])||(isNew==='unload'&&u===unloadR[unloadR.length-1]);
+          rows+='<tr'+(isNewRow?' class="new"':'')+'><td>'+Fv+'</td>'+(wire?'':'<td>'+(M.orig+l.x).toFixed(1)+'</td>')+'<td>'+fx(l.x)+'</td><td>'+(u?fx(u.x):'')+'</td></tr>';
+        });
+        $('#hk-table').innerHTML=head+rows+'</tbody></table>';
+        var tw=$('#hk-table'); if(isNew!=='unload') tw.scrollTop=tw.scrollHeight;
+        if(last && !wire) $('#hk-eq').innerHTML='extension = new length − original length<br>extension = '+(M.orig+last.x).toFixed(1)+' − '+num(M.orig)+' = <b>'+last.x.toFixed(1)+' '+M.unit+'</b>';
+        else if(last) $('#hk-eq').innerHTML='Read the vernier scale at the marker on the wire.<br>extension = <b>'+last.x.toFixed(2)+' mm</b>';
+        else $('#hk-eq').innerHTML='Original length = '+num(M.orig)+' '+M.unit+(wire?' (2 m)':'');
+        if(ks5() && loadDone && mat!=='rubber'){   // IAL and IB: k and the energy from the largest reading still on the straight line
+          var rs=loadR.filter(function(r){ return r.F<=M.lop+1e-9; }), rk=rs[rs.length-1];
+          if(rk){ var xm=rk.x*toM(M), kk=rk.F/xm;
+            $('#hk-eq').innerHTML+=FR('<br>'+WHY('From your graph: the gradient of the straight-line region, using the origin and your reading at '+rk.F+' N ('+fx(rk.x)+' '+M.unit+'\u00a0=\u00a0'+sg(xm,4)+' m)')+
+              '<br>k = [[ΔF|Δx]]<br>k = [['+rk.F+'|'+sg(xm,4)+']]<br>k = <b>'+sg(kk)+' N m⁻¹</b><br>'+WHY('Energy stored at '+rk.F+' N: the area under the straight line')+'<br>'+
+              (ib() ? 'E<sub>H</sub> = ½k(Δx)²<br>E<sub>H</sub> = ½ × '+sg(kk,4)+' × '+sg(xm,4)+'²' : 'ΔE<sub>el</sub> = ½FΔx<br>ΔE<sub>el</sub> = ½ × '+rk.F+' × '+sg(xm,4))+'<br>'+Esym()+' = <b>'+sg(0.5*rk.F*xm)+' J</b>'); }
+        }
+        var nt, mg=Math.round(step*100)+' g', sample=mat==='spring'?'spring':mat==='wire'?'wire':'band';
+        if(!last) nt='Experiment: choose a mass size (each 100 g adds 1 N), then drag the masses onto the hanger one at a time (or press Add a mass). Read the '+(wire?'vernier scale at the marker on the wire':'ruler at the pointer, with your eye level with it')+'.';
+        else if(phase==='load' && !loadDone) nt='Reading: load '+last.F+' N, extension '+fx(last.x)+' '+M.unit+'. Add another '+mg+' mass, or take one off to start unloading.';
+        else if(phase==='load') nt=(mat==='rubber'?'Loading done. The points do not lie on a straight line, so a rubber band does not obey Hooke’s law.':'Loading done. The points lie on a straight line through the origin up to about '+M.lop+' N, then curve: that is the limit of proportionality.')+' Now take the masses off one at a time.';
+        else if(F>0) nt='Unloading: load '+F+' N, extension '+fx(last.x)+' '+M.unit+'. Take the next mass off.';
+        else if(mat==='rubber') nt=(last.x>=M.res/2?'Back at 0 N the band is only '+fx(last.x)+' cm longer than at the start, and it creeps back to its original length within a minute or so, so it is elastic.':'Back at 0 N the band is at its original length, so it is elastic.')+' But the unloading points lie on a different curve: at each load the extension is larger than when loading.';
+        else if(last.x>M.res*1.5) nt='Back at 0 N the '+sample+' is still '+fx(last.x)+' '+M.unit+' longer than at the start. It was loaded past its elastic limit, so it is permanently stretched.';
+        else nt='Back at 0 N the '+sample+' is at its original length: it was only loaded in its straight-line region, so it shows elastic behaviour.';
+        $('#hk-note').textContent=nt;
+        return;
+      }
+      $('#hk-eq').innerHTML='extension = new length − original length<br>extension = '+num(newL,dp)+' − '+num(M.orig)+' = <b>'+num(x,dp)+' '+M.unit+'</b>';
+      if(ks5()){
+        if(mat==='rubber' && phase==='unload'){ var Wl=areaJ(M.ext,0,Fpeak,M), Wu=areaJ(function(f){ return rubberDown(f,Fpeak); },0,Fpeak,M);
+          $('#hk-eq').innerHTML+='<br>'+WHY('Each area under a curve is an energy.')+'<br>work done stretching = area under the loading curve<br> = <b>'+sg(Wl)+' J</b><br>energy given back = area under the unloading curve<br> = <b>'+sg(Wu)+' J</b><br>difference = '+sg(Wl)+' − '+sg(Wu)+'<br> = <b>'+sg(Wl-Wu)+' J</b><br>'+WHY('The shaded loop between the curves: this energy heats the band.'); }
+        else $('#hk-eq').innerHTML+=FR(ks5Lines(M, F, x));
+      }
+      var note;
+      if(mat==='rubber' && phase==='unload' && F>0) note='Unloading: at each load the band is longer than it was on the way up, so the unloading line is a different curve from the loading line.';
+      else if(mat==='rubber' && phase==='unload') note=(x>=0.05?'Back at 0 N the band is only '+num(x,1)+' cm longer than at the start, and it creeps back within a minute or so: it':'Back at 0 N the band is at its original length: it')+' is elastic, but it came back on a different curve.';
+      else if(mat==='rubber') note='A rubber band does not obey Hooke’s law: its graph is never a straight line. It stretches easily in the middle, then gets stiffer. Take masses off to see the unloading line.';
+      else if(F===0) note='Drag masses onto the hanger (or use the slider). In the straight-line region, doubling the force doubles the extension.';
+      else if(F<=M.lop) note='Straight-line region: extension is directly proportional to force, so it obeys Hooke’s law.';
+      else note='Past the limit of proportionality: the line curves, so extension is no longer proportional to force.';
+      if(ks5()){   // IAL and IB notes: the same physics, with k and the area
+        var kn=ib()?'spring constant':'stiffness', en=ib()?'elastic potential energy':'elastic strain energy';
+        if(mat==='rubber' && phase==='unload') note='Unloading: the band comes back on a different curve. The area under the unloading curve (energy given back) is smaller than the area under the loading curve (work done stretching it); the shaded loop is the energy that heats the band.';
+        else if(mat==='rubber') note='A rubber band does not obey Hooke’s law: its graph is a curve, so it has no single '+kn+'. The shaded area is the work done stretching it. Take masses off to see the unloading curve.';
+        else if(F===0) note='Drag masses onto the hanger (or use the slider). The gradient of the straight-line region is the '+kn+' k, and the area under the line is the '+en+'.';
+        else if(F<=M.lop) note='Straight-line region: force is directly proportional to extension (Hooke’s law). The gradient is the '+kn+' k, and the shaded triangle is the '+en+' stored.';
+        else note='Past the limit of proportionality the line curves. The shaded area is still the work done, but '+(ib()?'½k(Δx)²':'½FΔx')+' no longer gives it.'+(ib()?'':' Loaded beyond its elastic limit the '+(mat==='wire'?'wire':'spring')+' deforms plastically: it does not go back to its original length.');
+      }
+      $('#hk-note').textContent=note;
+    }
+    if(PW_LEVEL==='ial' || PW_LEVEL==='ib') level=PW_LEVEL, Array.prototype.forEach.call(levelEl.children,function(x){ x.setAttribute('aria-pressed',String(x.dataset.v===PW_LEVEL)); });
+    if(MEAS) clearRun(); else draw();
+  }
+  watchEquals('.eq');
+  if(/[?&]show=measure\b/.test(location.search)){   // measure mode: hide everything the student does not need
+    ['#hk-exp','#working','[data-action="remove"]'].forEach(function(s){ var e=$(s); if(e) e.hidden=true; });
+    var mr=$('#hk-mat'); if(mr) mr.closest('.row').hidden=true;
+    document.documentElement.classList.add('measure');
+  }
+  initHookeSim();
+  // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
+  /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
+     showing it on a projector: they know the physics, so the picture is the main display and the controls are small.
+     teachPage() hides the Explore | Questions switch (the questions are for students, in the workout frame, which is not
+     changed), adds a "Student version with questions" link, puts the note, readings, hint and working behind a Notes
+     button (in a card under the stage), moves the choices into one strip under the picture (or onto it), and makes the
+     picture as big as the window allows with its controls still on screen.
+     o = {
+       svg:    the picture (svg.view),
+       mode:   id of the Explore | Questions switch (leave out on a page that has none),
+       strip:  ids of choice blocks for the strip under the picture, in order (a .cgrid, or a label and its buttons in a div),
+       pic:    ids of choice blocks the picture itself does in layout B,
+       pin:    'tr' | 'tl' | 'br' | 'bl': layout B lays the pic blocks over that corner of the picture;
+               'hide': layout B hides them, as the picture already does that job (e.g. click a bar or a planet),
+       q:      {href, label} for the student version, or null,
+       layout: 'a' | 'b' | 'c' (default 'b'); ?layout= overrides it,
+       trial:  true shows a "Layout A | B | C" picker on the title line (while Alex compares),
+       onLayout: function(L), called after each change of layout
+     }
+     A: all the choices in the strip. B: the pic blocks on the picture (or hidden), the rest in the strip. C: the choices in
+     a narrow column beside the picture. Returns {fit, layout} or null in a frame. */
+  function teachPage(o){
+    if(/[?&]embed\b/.test(location.search) || window.self!==window.top) return null;
+    var $=function(id){ return document.getElementById(id); };
+    var root=document.documentElement, svg=o.svg, stage=svg.closest('.stage'), left=svg.closest('.stage > *');
+    var under=left.querySelector('.under'), side=stage.querySelector('.side'), head=document.querySelector('.page-head');
+    var strip=(o.strip||[]).map($).filter(Boolean), pics=(o.pic||[]).map($).filter(Boolean), L='b';
+    root.classList.add('teach');
+    if(!$('teach-kit-css')){
+      var st=document.createElement('style'); st.id='teach-kit-css';
+      st.textContent=''
+        +'.teach .page{max-width:1900px;padding-block:6px 24px;}'
+        +'.teach .home-link{min-height:32px;margin:0;}'
+        +'.teach .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 16px;margin-bottom:8px;}'
+        +'.teach .page-head .eyebrow{display:none;}'
+        +'.teach .page-head h1{font-size:26px;}'
+        +'.tk-q{font:600 13px var(--font-mono,monospace);color:var(--topic,var(--accent));text-decoration:none;min-height:32px;display:inline-flex;align-items:center;}'
+        +'.tk-q:hover{text-decoration:underline;}'
+        +'.tk-lay{margin-left:auto;display:flex;align-items:center;gap:8px;font:12.5px var(--font-mono,monospace);color:var(--ink-soft);}'
+        +'.tk-lay .seg button{min-height:32px;padding:4px 12px;}'
+        +'.teach .stage{padding:12px;gap:12px 18px;grid-template-columns:minmax(0,1fr);}'
+        +'.teach .view{max-height:none;}'
+        +'.teach .side{display:none;}'
+        +'.teach .under{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:8px;gap:8px 18px;align-items:flex-end;}'
+        +'.teach .under .sliders{flex:1 1 340px;}'
+        // small controls: the picture is the display (Alex, 24 Nov 2026: zoomed in on a projector the full-size buttons were huge)
+        +'.teach .under .btn{min-height:36px;padding:5px 12px;font-size:14.5px;border-radius:8px;}'
+        +'.teach .under .btn-group{gap:6px;}'
+        // bigger text that may take two lines ("No / epicycles"), so a group stays narrow (Alex, 24 Nov 2026)
+        +'.teach .tk-strip .seg button,.teach .tk-strip .jumprow button{min-height:36px;padding:3px 9px;font-size:14.5px;line-height:1.15;white-space:normal;max-width:calc(10ch + 24px);text-align:center;flex:0 0 auto;}'
+        +'.teach .tk-strip .rowlab,.teach .under .lab{font-size:12.5px;margin-bottom:2px;}'
+        +'.teach .under input[type=range]{min-height:20px;}'
+        +'.tk-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;}'
+        +'.tk-strip:empty{display:none;}'
+        +'.tk-strip>*{margin:0;}'
+        +'.tk-pic{position:relative;margin-inline:auto;}'
+        +'.tk-on{position:absolute;display:flex;flex-direction:column;gap:4px;padding:3px;border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,transparent);max-width:calc(100% - 12px);}'
+        +'.tk-on:empty{display:none;}'
+        +'.tk-on.tr{top:6px;right:6px;align-items:flex-end;}.tk-on.tl{top:6px;left:6px;}.tk-on.br{bottom:6px;right:6px;align-items:flex-end;}.tk-on.bl{bottom:6px;left:6px;}'
+        +'.tk-on .rowlab{display:none;}'
+        +'.tk-on .cgrid.kit,.tk-on .cgrid.kit>.cgroup{gap:0;}'
+        +'.tk-on .seg button{min-height:26px;padding:2px 8px;font-size:11.5px;}'
+        +'.tk-on .seg{flex-wrap:wrap;justify-content:flex-end;}'
+        +'.tk-notes{margin-top:12px;padding:14px;}'
+        +'.tk-notes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 18px;align-items:start;}'
+        +'.tk-notes .note{min-height:0;}'
+        +'.lay-c .stage{grid-template-columns:minmax(0,1fr) 250px;}'
+        +'.lay-c .side{display:flex;}'
+        +'@media (max-width:860px){ .lay-c .stage{grid-template-columns:minmax(0,1fr);} }';
+      document.head.appendChild(st);
+    }
+    // the title line: back link, title, student version, layout picker
+    var home=document.querySelector('.home-link'); if(home && head) head.insertBefore(home, head.firstChild);
+    if(o.q && head){ var a=document.createElement('a'); a.className='tk-q'; a.href=o.q.href; a.innerHTML=o.q.label||'Student version with questions &rarr;'; head.appendChild(a); }
+    if(o.mode && $(o.mode)) $(o.mode).hidden=true;   // the Choice kit then hides "Try the questions" too
+    // Notes: everything left in the side column that is not a choice
+    var notes=document.createElement('div'); notes.className='card tk-notes'; notes.hidden=true;
+    var inner=document.createElement('div'); notes.appendChild(inner);
+    Array.prototype.slice.call(side.children).forEach(function(c){ if(c.id!==o.mode && strip.indexOf(c)<0 && pics.indexOf(c)<0) inner.appendChild(c); });
+    stage.parentNode.insertBefore(notes, stage.nextSibling);
+    // Notes goes in the main button row: the one with "Try the questions" if there is one (a page may have a hidden Questions row first)
+    var tq=under.querySelector('.btn-group .to-q'), bg=tq?tq.parentNode:under.querySelector('.btn-group'), nb=document.createElement('button');
+    nb.className='btn'; nb.type='button'; nb.textContent='Notes'; nb.setAttribute('aria-expanded','false');
+    var toq=bg.querySelector('.to-q'); bg.insertBefore(nb, toq||null);
+    nb.addEventListener('click',function(){ notes.hidden=!notes.hidden; nb.setAttribute('aria-expanded',notes.hidden?'false':'true'); if(!notes.hidden) notes.scrollIntoView({block:'nearest'}); });
+    // where the choices go
+    var row=document.createElement('div'); row.className='tk-strip'; under.insertBefore(row, under.firstChild);
+    var wrap=document.createElement('div'); wrap.className='tk-pic'; svg.parentNode.insertBefore(wrap, svg); wrap.appendChild(svg);
+    var on=document.createElement('div'); on.className='tk-on '+(o.pin||'tr'); wrap.appendChild(on);
+    function fit(){
+      svg.style.maxHeight=''; wrap.style.maxWidth='';
+      if(window.innerWidth<=560) return;
+      var r=stage.getBoundingClientRect(), sv=svg.getBoundingClientRect(), rest=r.height-sv.height;
+      if(L==='c') rest=Math.max(0, left.getBoundingClientRect().height-sv.height)+24;
+      var mh=Math.max(260, Math.floor(window.innerHeight-(r.top+window.scrollY)-rest-12));
+      svg.style.maxHeight=mh+'px';
+      // the box round the picture is only as wide as the picture drawn, so anything laid on a corner stays on it
+      var vb=svg.viewBox && svg.viewBox.baseVal;
+      if(vb && vb.height) wrap.style.maxWidth=Math.floor(mh*vb.width/vb.height)+'px';
+    }
+    function layout(x){
+      L=x; root.classList.remove('lay-a','lay-b','lay-c'); root.classList.add('lay-'+x);
+      var hide=x==='b' && o.pin==='hide';
+      if(x==='c'){ strip.concat(pics).forEach(function(e){ side.appendChild(e); }); }
+      else{
+        strip.forEach(function(e){ row.appendChild(e); });
+        pics.forEach(function(e){ (x==='b' && !hide ? on : row).appendChild(e); });
+      }
+      pics.forEach(function(e){ e.style.display=hide?'none':''; });
+      if(lp) Array.prototype.forEach.call(lp.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-l')===x?'true':'false'); });
+      if(o.trial){ try{ var u=new URL(location.href); u.searchParams.set('layout',x); history.replaceState(null,'',u.href); }catch(e){} }
+      if(o.onLayout) o.onLayout(x);
+      fit();
+    }
+    var lp=null;
+    if(o.trial && head){
+      lp=document.createElement('div'); lp.className='tk-lay';
+      lp.innerHTML='<span id="tk-lay-lab">Layout</span><div class="seg pick fit" role="group" aria-labelledby="tk-lay-lab"><button type="button" data-l="a">A</button><button type="button" data-l="b">B</button><button type="button" data-l="c">C</button></div>';
+      head.appendChild(lp);
+      lp.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) layout(b.getAttribute('data-l')); });
+    }
+    layout((location.search.match(/[?&]layout=([abc])\b/)||[])[1]||o.layout||'b');
+    window.addEventListener('resize',fit); window.addEventListener('load',fit); setTimeout(fit,0);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if(window.ResizeObserver) new ResizeObserver(function(){ requestAnimationFrame(fit); }).observe(under);
+    return {fit:fit, layout:function(){ return L; }};
+  }
+  // ---- end of teach kit ----
+  // teacher page; never in measure mode (the practical's Do Experiment tab) or a frame
+  if(!/[?&]show=measure\b/.test(location.search) && !/[?&]embed\b/.test(location.search) && window.self===window.top)
+    teachPage({svg:document.getElementById('hk-svg'), strip:['hk-choices'], q:(PW_LEVEL==='ial'||PW_LEVEL==='ib')?null:{href:'../hookes-law-practical.html#experiment', label:'Student version: core practical &rarr;'}});
+})();
+</script><script id="choice-kit-js">
+/* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".
+   A group of choices with one chosen gets a track round it (class pick); a .to-q button opens the questions from Explore. */
+(function(){
+  function on(b){ return b.getAttribute('aria-pressed')==='true' || b.classList.contains('is-on'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function mark(s){
+    if(!s.classList.contains('pick')){
+      var n=0; Array.prototype.forEach.call(s.children, function(b){ if(b.tagName==='BUTTON' && on(b)) n++; });
+      if(n===1) s.classList.add('pick');
+    }
+    if(s.classList.contains('pick') && !s.hasAttribute('data-fit')){
+      var d=getComputedStyle(s).display;
+      if(d!=='none'){ s.setAttribute('data-fit','1'); if(d.indexOf('flex')>=0) s.classList.add('fit'); }
+    }
+  }
+  each('.seg:not(.tabs):not(.mode):not(.apps)', function(s){
+    mark(s);
+    if(window.MutationObserver) new MutationObserver(function(){ mark(s); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-pressed','class']});
+  });
+  // Choice rows: wrap each .rowlab and the control after it in a .cgroup (label above, groups side by side).
+  // A group is hidden when everything in it is hidden, so pages that hide a row's label and control still work.
+  function shown(e){ return !e.hidden && e.style.display!=='none'; }
+  each('.cgrid:not(.kit)', function(g){
+    var kids=Array.prototype.slice.call(g.children), groups=[];
+    for(var i=0;i<kids.length;i++){
+      var w=document.createElement('div'); w.className='cgroup';
+      g.insertBefore(w, kids[i]); w.appendChild(kids[i]);
+      if(kids[i].classList.contains('rowlab') && kids[i+1]){ w.appendChild(kids[i+1]); i++; }
+      groups.push(w);
+    }
+    g.classList.add('kit'); if(groups.length===1) g.classList.add('one');
+    groups.forEach(function(w){
+      function sync(){ var any=false; Array.prototype.forEach.call(w.children, function(c){ if(shown(c)) any=true; }); w.hidden=!any; }
+      sync();
+      if(window.MutationObserver) Array.prototype.forEach.call(w.children, function(c){ new MutationObserver(sync).observe(c, {attributes:true, attributeFilter:['hidden','style']}); });
+    });
+  });
+  each('.to-q[data-mode]', function(b){
+    var seg=document.getElementById(b.getAttribute('data-mode')); if(!seg) return;
+    var bs=seg.querySelectorAll('button');
+    function sync(){ b.hidden=!on(bs[0]) || !seg.getClientRects().length; }   // hidden too when the page hides its mode switch (e.g. at a level with no questions)
+    b.addEventListener('click', function(){ bs[1].click(); bs[1].focus(); });
+    if(window.MutationObserver) new MutationObserver(sync).observe(seg, {subtree:true, attributes:true, attributeFilter:['aria-pressed']});
+    document.addEventListener('click', function(){ setTimeout(sync, 0); });
+    sync(); setTimeout(sync, 0);
+  });
+})();
+</script>
+<footer class="pw-licence" style="max-width:1400px;margin:32px auto 0;padding:8px 20px 24px;font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-faint,#6b6b6b)">&copy; 2026 Physics Workout by Alexander Robson &middot; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" style="color:inherit;display:inline-block;padding:12px 0">CC BY-NC-SA 4.0</a>: share and adapt with credit, not for sale.<script>if(/[?&]embed\b/.test(location.search)||window.self!==window.top)document.currentScript.parentNode.hidden=true;</script></footer>
+</body>
+</html>
