@@ -145,7 +145,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last
 - [x] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project (done, Lesson Resources project, 20 Dec 2026)
 - [ ] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore (nice to have: Unit 1 taught)
-- [ ] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore (nice to have: Unit 1 taught)
+- [>] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore (nice to have: Unit 1 taught) (running, PC, 20 Dec 2026)
 
 ## Duet lane (Claude Duet, free credit)
 
