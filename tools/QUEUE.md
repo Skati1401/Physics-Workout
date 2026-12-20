@@ -198,9 +198,9 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15by **[Opus medium]** C8a, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
 - [ ] 15ca **[Opus medium]** C8b, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
 - [ ] 15bu **[Opus medium]** CS7: add its 8 Draft v1 rows to the card index (Duet can't edit it)
-- [ ] 15cc **[Opus medium]** B5 Respiration and gas exchange, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15ax)
+- [ ] 15cc **[Opus medium]** B5 Respiration and gas exchange, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15ax)
 - [ ] 15cd **[Opus medium]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15ay)
-- [ ] 15ce **[Opus medium]** B7 Co-ordination and response, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15az)
+- [ ] 15ce **[Opus medium]** B7 Co-ordination and response, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15az)
 - [ ] 15cf **[Opus medium]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15ba)
 - [ ] 15cg **[Opus medium]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bb)
 - [ ] 15ch **[Opus medium]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bc)
