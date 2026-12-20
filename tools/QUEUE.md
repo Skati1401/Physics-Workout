@@ -20,7 +20,7 @@ The session then:
    **Nothing it leaves may live only in its hand-off** (Alex, 16 Dec 2026: he doesn't read every summary). Every job ends in one of these, or a mix: (a) the task is complete; (b) the next step is a new open item in `TODO.md`, with a row in `tools/todo.html`, its `MODEL` entry and a line in the right lane here; (c) the leftover is added to an existing open item's text; (d) Alex's decisions go in one numbered list (recommendation first) in a "For Alex:" line here, which the to-do page shows at the top. Notes like "left for later", "still to do", "Alex to check" or "not yet checked" inside a ticked item don't count: use (b), (c) or (d).
 5. **Its last message says what to open next.** It names the next free job in the same lane, with the model and effort in square brackets on its line, for example: "Next School job: 9n, Opus high. Open a new session on Opus, set effort to high, and type 'School: next job'." Alex reads this on his phone, so it goes first in that message, on one line. If the lane is empty, or every remaining job is waiting, it says so.
 
-**Ced's card jobs (lanes Home and Duet).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
+**Ced's card jobs (lanes Home and Duet).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (the stage 1 ChatGPT check, which is always run (Alex, 21 Dec 2026), then a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
 
 Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins.
 
@@ -165,7 +165,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## Duet lane (Claude Duet, free credit)
 
-**Running Duet jobs in parallel (Alex, 20 Dec 2026).** Up to 3 Duet jobs at once; the claim step stops two taking the same job. They share Alex's usage limits, so more than 3 mostly means hitting the limit sooner. Duet has no PC: it reads the synced Claude folder on the school Drive (10 MB per file) and saves only new files there. So only card jobs whose sources are all under 10 MB are in this lane; C7, C8, D6b to D12 and the Maths plan stay in the Home lane, as the Chemistry guide (93 MB), DT textbook (81 MB) and CGP Maths guide (211 MB) are too big. Index rows, renames, Word builds and anything that overwrites a file go into the set's next open item (or a new PC-lane item), never only into the hand-off. First runs here skip the stage 1 ChatGPT check: the step 2 chat runs it.
+**Running Duet jobs in parallel (Alex, 20 Dec 2026).** Up to 3 Duet jobs at once; the claim step stops two taking the same job. They share Alex's usage limits, so more than 3 mostly means hitting the limit sooner. Duet has no PC: it reads the synced Claude folder on the school Drive (10 MB per file) and saves only new files there. So only card jobs whose sources are all under 10 MB are in this lane; C7, C8, D6b to D12 and the Maths plan stay in the Home lane, as the Chemistry guide (93 MB), DT textbook (81 MB) and CGP Maths guide (211 MB) are too big. Index rows, renames, Word builds and anything that overwrites a file go into the set's next open item (or a new PC-lane item), never only into the hand-off. Every set gets the stage 1 ChatGPT check (advice only, skill section 6b) after its 1 Build and before its 1b check (Alex, 21 Dec 2026: it is always run). Duet has no Chrome, so a Duet build adds a PC-lane job for that ChatGPT check (Claude in Chrome, `ced-cards-chatgpt-helper`) and marks the set's 1b check *after* it.
 
 
 - [x] R1 (done, Duet, 15 Dec 2026; Alex ran the .bat 16 Dec 2026: 59 files in `Ced\English`) Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
@@ -174,7 +174,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
   - Done for the 7 sets under 10 MB, each with a "Duet check" report beside it on Drive: Biology 2b Molecules and Enzymes; DT Polymers, Metals, Composites, Smart materials; CS1; CS2. The other 9 are over the Drive connector's 10 MB limit; Alex chose 15 Dec 2026 to check them on the home PC: PC lane job R2b.
 - [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
 - [x] 15aw **[Opus medium]** CS6, 1b (done, Duet, 20 Dec 2026: no fact errors, 10 decisions; Alex answered all as recommended 21 Dec)
-- [ ] 15bt **[Opus medium]** CS7, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (PC lane) (ready now: CS7 was built 20 Dec; frees 15bv)
+- [ ] 15bt **[Opus medium]** CS7, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (PC lane) *after 15ck* (waits for the CS7 ChatGPT check, PC lane; frees 15bv)
 - [x] 15z **[Opus high]** CS7 (done, Duet, 20 Dec 2026: 8 cards, Draft v1, drafts on Drive; 1b is 15bt)
 - [ ] 15aa **[Opus high]** CS8
 - [ ] 15ab **[Opus high]** CS9
@@ -195,24 +195,25 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
 
 *Ced's cards: 1b checks and index, ready now, no Chrome except 15cc and 15ce (they free the step 2 jobs that wait on them)*
-- [ ] 15by **[Opus medium]** C8a, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
-- [ ] 15ca **[Opus medium]** C8b, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
+- [ ] 15by **[Opus medium]** C8a, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
+- [ ] 15ca **[Opus medium]** C8b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
+- [ ] 15ck **[Opus medium]** CS7, stage 1 ChatGPT check in Chrome (none was run at the Duet build; counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts); frees 15bt
 - [ ] 15bu **[Opus medium]** CS7: add its 8 Draft v1 rows to the card index (Duet can't edit it)
 - [ ] 15cc **[Opus medium]** B5 Respiration and gas exchange, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15ax)
-- [ ] 15cd **[Opus medium]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15ay)
+- [ ] 15cd **[Opus medium]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ay)
 - [ ] 15ce **[Opus medium]** B7 Co-ordination and response, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15az)
-- [ ] 15cf **[Opus medium]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15ba)
-- [ ] 15cg **[Opus medium]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bb)
-- [ ] 15ch **[Opus medium]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bc)
-- [ ] 15ci **[Opus medium]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bd)
+- [ ] 15cf **[Opus medium]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ba)
+- [ ] 15cg **[Opus medium]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bb)
+- [ ] 15ch **[Opus medium]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bc)
+- [ ] 15ci **[Opus medium]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd)
 - [ ] 15cj **[Opus medium]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk)
 
 *Ced's cards: ready for step 2 now (every earlier step done; Chrome, at most 2 at once)*
-- [ ] 15be **[Opus medium]** C3 Formulae, equations and moles, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
-- [ ] 15bf **[Opus medium]** C4 Ionic and covalent bonding, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
-- [ ] 15bg **[Opus medium]** C5 Air and the reactivity series, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
-- [ ] 15bh **[Opus medium]** C6 Acids, salts and chemical tests, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
-- [ ] 15bx **[Opus medium]** C7: apply your answers to the 15bw decisions, then step 2 Rebuild *after 15bw* (ready for step 2: 1b done 21 Dec in 15bw)
+- [ ] 15be **[Opus medium]** C3 Formulae, equations and moles, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec)
+- [ ] 15bf **[Opus medium]** C4 Ionic and covalent bonding, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec)
+- [ ] 15bg **[Opus medium]** C5 Air and the reactivity series, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec)
+- [ ] 15bh **[Opus medium]** C6 Acids, salts and chemical tests, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec)
+- [ ] 15bx **[Opus medium]** C7: apply your answers to the 15bw decisions, then step 2 Rebuild (no ChatGPT check was run at the build: run it first and weigh its points before restyling) *after 15bw* (ready for step 2: 1b done 21 Dec in 15bw)
 - [ ] 15bi **[Opus medium]** CS4 Data structures and strings, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
 - [ ] 15bj **[Opus medium]** CS5 Subroutines, robust programming and testing, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
 
