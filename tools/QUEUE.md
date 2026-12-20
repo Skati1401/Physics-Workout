@@ -170,30 +170,30 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
   - For Alex: one chat in the Lesson Resources project to merge the six dated rule docs into House style (finding A11; start line in the 20b chat).
 - [x] 20c **[Fable high]** Group B: Questions to slides and packs (done, 16 Dec 2026)
 - [x] 20d **[Fable high]** Group C: Pages and apps (done, 16 Dec 2026)
-  - For Alex: in the 20d chat, (1) save the five update cards and the two .skill files (interactive-revision-lab, class-name-trainer); (2) say whether the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (question 7).
+  - Done 20 Dec 2026: cards and .skill files saved (live skills match their zips). For Alex: say whether the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (question 7).
 - [x] 20e **[Opus high]** Group D: Group tasks and games (done 16 Dec 2026)
 - [x] 20f **[Opus high]** Group E: Question indexes and usage (done, 16 Dec 2026)
-  - For Alex: both rounds of cards are saved; save the one last card (question-usage-recording, E17) in the 20f chat. The project-doc follow-up is job 20l.
+  - Done 20 Dec 2026: every card saved, E17 included (live skills match their zips).
 - [x] 20g **[Opus high]** Group F: Tests and mock exams (done, 16 Dec 2026)
-  - For Alex: save the eight update cards in the 20g chat (round 1: four Low-fix cards; round 2: topic-test, ial-mock-exam, ib-mock-exam, revision-test-and-menu-pack).
+  - Done 20 Dec 2026: all eight cards saved (live skills match their zips).
 - [x] 20h **[Opus high]** Group G: Marking, IA and reports (done, 16 Dec 2026)
-  - For Alex: in the 20h chat, (1) save the nine update cards (round 1: physics-exam-marking, student-report-writing, ia-draft-feedback, parents-evening-summaries; round 2: exam-script-transcription, ia-marking, ia-draft-feedback, student-report-writing, parents-evening-summaries) and the `physics-exam-marking.skill` file, which replaces that skill whole (so its round 1 card is optional).
+  - Done 20 Dec 2026: all nine cards and `physics-exam-marking.skill` saved (live skills match their zips).
 - [x] 20i **[Opus high]** Group I: Cedric's revision cards (done, 16 Dec 2026)
-  - For Alex: save the four update cards in the 20i chat (round 1 and round 2, for ced-revision-cards and ced-cards-chatgpt-helper; any order).
+  - Done 20 Dec 2026: all four cards saved (live skills match their zips).
 - [x] 20j **[Opus high]** Group J: Media (Jellyfin) (done, 17 Dec 2026)
-  - For Alex: save the four round 2 update cards in the 20j chat (torrent-intake, movie-intake, series-intake, jellyfin-match-check); they include the Low fixes, so skip the three earlier cards.
+  - Done 20 Dec 2026: all four cards saved; the four zips refreshed from the live skills, which had later edition-tag and episode-naming changes (old zips backed up).
 - [x] 20m **[Opus medium]** Media follow-up: database notes copy and leftover tidy, in the media project (done, 17 Dec 2026)
 - [x] 20l **[Sonnet low]** Index state docs after 20f: two short chats, one in the IB and one in the IAL Spec Analysis project; the text to paste is in `TODO.md` 20l
 - [x] 20k **[Fable high]** Group K: Cross-group review and held fixes (done, 17 Dec 2026; the rewrites are 20n to 20q)
 - [x] 20n **[Fable high]** Follow-on: rewrite mcq-exam-to-slides, retire structured-questions-pack (done, 17 Dec 2026)
 - [x] 20o **[Opus high]** Follow-on: one marking skill (done, 17 Dec 2026)
-  - For Alex: delete exam-script-transcription from the personal account's skills (its zips are already in `Skills\Retired\`).
+  - Done 20 Dec 2026: exam-script-transcription deleted from the account.
 - [x] 20p **[Fable high]** Follow-on: deck fix mechanics into lesson-deck-formatting (done, 17 Dec 2026)
 - [x] 20q **[Fable high]** Follow-on: the three site skills, repo attached (done, PC, 17 Dec 2026)
 - [x] 20r **[Opus medium]** Follow-on: jellyfin-match-check database notes reference (unblocked: `Media DB notes.md` saved 17 Dec 2026) (done, PC, 17 Dec 2026)
 - [x] 20s **[Opus medium]** Follow-on: MCQ Practice app notes file (no skill) (done, PC, 17 Dec 2026)
 - [x] 20t **[Opus medium]** Follow-on: audit the two school-only skills *when they are in Claude/Skills* (done, 18 Dec 2026)
-  - For Alex: save the apply-school-handovers and skill-updates cards (personal account; then say "saved" in the Skills Audit project) and the two update cards the school chat offers from `to school\2026-12-17 school skills updated by the audit.md`.
+  - Done 20 Dec 2026: both cards here and both school cards saved.
 - [x] 20v **[Opus high]** Follow-on: the deck skills against the merged House style, line by line (done, PC, 17 Dec 2026)
 - [x] 20u **[Sonnet medium]** Clean-up: old backups and `_to_delete` folders, from a list Alex approves (20n to 20q done) (done, PC, 17 Dec 2026)
 
