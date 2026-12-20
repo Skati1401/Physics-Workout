@@ -51,7 +51,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
 - [x] 9ad **[Opus high]** IB IA practice: Alex's DRAFT blocks (done, School, 20 Dec 2026; the rest split into 9ap and 9aq)
 - [>] 9ap **[Opus high]** Young's double slit IA practice (running, School, 20 Dec 2026)
-- [ ] 9aq **[Opus high]** Pendulum practical tabs (no Do Experiment)
+- [x] 9aq **[Opus high]** Pendulum practical tabs (no Do Experiment) (done, School, 20 Dec 2026)
 - [x] 9aj **[Opus high]** Which Isotope? rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [x] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
