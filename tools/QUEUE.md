@@ -96,7 +96,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
 - [x] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (done, PC, 16 Dec 2026: Alex answered, decisions recorded in the 7 reports; apply job 15av)
 - [x] 15v **[Opus high]** C7 Energetics, rates and reversible reactions (done, Home with PC, 21 Dec 2026: 1 Build, 11 cards, Draft v1; 1b is 15bw, apply + step 2 is 15bx, both PC lane)
-- [ ] 15w **[Opus high]** C8 Organic chemistry
+- [>] 15w **[Opus high]** C8 Organic chemistry (running, PC, 21 Dec 2026)
 - [x] 15y **[Opus high]** CS6 (done, PC, 20 Dec 2026: 1 Build, 7 cards, Draft v1; 1b is now 15aw)
 - [ ] 15ah **[Opus high]** D6b Making processes 2
 - [ ] 15ai **[Opus high]** D7 Commercial manufacturing
