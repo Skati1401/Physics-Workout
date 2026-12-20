@@ -160,6 +160,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 21m **[Opus high]** Territory game *after 21k and 21l*
 - [ ] 11j **[Opus medium]** Equipment slides: the first model slide *after Alex agrees what it looks like*
 - [ ] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made*
+- [ ] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys)
 
 ## Skills audit lane (personal account, Skills Audit project, home PC on)
 
