@@ -129,7 +129,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12t **[Fable high]** ★ Roller Coaster: pictures *after 12s*
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
 - [ ] 12z **[Fable high]** ★ Space probe: pictures *after 12y*
-- [ ] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k*
+- [>] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (running, PC, 21 Dec 2026)
 - [ ] 12m **[Opus medium]** Tea Room Cold Case: Word files *after 12l*
 - [ ] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat *after 12m*
 - [ ] 12f **[Opus high]** IAL and IB layer: write *after 12j*
