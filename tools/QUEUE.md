@@ -84,7 +84,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [>] 15l **[Opus medium]** C4 Bonding, fixes (running, Home, 20 Dec 2026)
 - [ ] 15m **[Opus medium]** C5 Air and reactivity series, fixes
 - [ ] 15n **[Opus medium]** C6 Acids, salts and tests, fixes
-- [>] 15s **[Opus medium]** CS3, fixes then step 2 (running, Home, 20 Dec 2026)
+- [?] 15s **[Opus medium]** CS3, fixes then step 2 (Duet check done, Home, 20 Dec 2026)
+  - For Alex: 7 decisions in `Ced\Computer Science\CS3 Programming basics Revision Cards - Duet check.md` (end of file). In short: 1 card 2 `constant` → `CONSTANT` (AQA pseudo-code guide; recommend yes); 2 cut card 2 reason "cannot be changed by mistake" (recommend cut); 3–6 four small wording fixes on cards 1 and 6 (recommend yes); 7 then step 2 in a new chat (recommend yes). Reply with the numbers you change.
 - [ ] 15t **[Opus medium]** CS4, fixes then step 2
 - [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
 - [x] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length) (done, PC, 20 Dec 2026)
