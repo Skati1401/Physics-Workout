@@ -186,7 +186,21 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
-- [ ] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B5 to B11, C3 to C6, CS4, CS5, D6a so far (B2 done, PC, 20 Dec 2026). One set per chat; Alex at hand for the first Chrome prompts
+- [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat
+- [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
+- [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat
+- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
+- [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
+- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
+- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
+- [ ] 15be **[Opus medium]** C3 Formulae, equations and moles, step 2 Rebuild (restyles, Word file), one chat
+- [ ] 15bf **[Opus medium]** C4 Ionic and covalent bonding, step 2 Rebuild (restyles, Word file), one chat
+- [ ] 15bg **[Opus medium]** C5 Air and the reactivity series, step 2 Rebuild (restyles, Word file), one chat
+- [ ] 15bh **[Opus medium]** C6 Acids, salts and chemical tests, step 2 Rebuild (restyles, Word file), one chat
+- [ ] 15bi **[Opus medium]** CS4 Data structures and strings, step 2 Rebuild (restyles, Word file), one chat
+- [ ] 15bj **[Opus medium]** CS5 Subroutines, robust programming and testing, step 2 Rebuild (restyles, Word file), one chat
+- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat
+- [x] 15as **[Opus medium]** Ced cards step 2 Rebuild (done for B2, PC, 20 Dec 2026; split into 15ax to 15bk, one set each)
 - [x] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (done, School, 17 Dec 2026: 11 questions added)
 - [x] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a) (done, PC, 20 Dec 2026: two pages fixed, nothing for Alex)
 - [ ] 15at **[Opus medium]** Apply Alex's R2b decisions to the 9 PC-checked Ced card sets (incl. 3 redraws: Human Nutrition card 3, History Recovery G2.06, DT 2.1.2b quarter-sawn log), rebuild their Word files. Alex at hand for the first Chrome prompts
