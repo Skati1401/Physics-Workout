@@ -45,9 +45,10 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 6o **[Opus high]** Momentum and Moments Workout (IAL) (done, School, 18 Dec 2026)
 - [x] 6p **[Opus high]** Work, Energy and Power Workout (IAL) (done, School, 18 Dec 2026)
 - [x] 6q **[Opus high]** Fluids Workout (IAL) (done, School, 19 Dec 2026)
-- [?] 6r **[Opus high]** Materials Workout (IAL) (built, School, 19 Dec 2026: `materials-ial.html` is live as a Draft)
-  - For Alex: the workout has no animation tab, because the handoff’s frame, `animations/hookes-law.html`, is IGCSE core practical 1.22’s animation (the rule 6q followed). Choose one: (1) frame `hookes-law.html?embed&level=ial` anyway as the first tab (recommended: it is not an IAL practical, its IAL view already shows the stiffness from the gradient and the energy as the area, for springs, a wire past its limit of proportionality and a rubber band; a short Opus job); (2) a new Fable animation of a wire stretched to breaking with its stress–strain graph and the Young modulus, framed as the first tab (like 9al for fluids); (3) no animation tab. Say the number and it becomes a job.
+- [x] 6r **[Opus high]** Materials Workout (IAL) (done, School, 19 Dec 2026: `materials-ial.html` is live as a Draft)
+  - Alex, 20 Dec 2026: option 2, a new animation framed as the first tab: jobs 9an (Home lane, Fable) and 9ao (this lane, after 9an).
 - [ ] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab *after 9al*
+- [ ] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab *after 9an*
 - [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
 - [ ] 9ad **[Opus high]** IB IA practice *waiting: Alex replaces the DRAFT blocks in the pendulum `data.js` first*
@@ -107,7 +108,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15am **[Opus high]** D11 Electronics
 - [ ] 15an **[Opus high]** D12 Designing and communicating
 - [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
-- [ ] 15aq **[Opus medium]** English Language: decide the spec (R1 done)
+- [x] 15aq **[Opus medium]** English Language: decide the spec (R1 done) (decided by Alex, 20 Dec 2026: 4EA1)
 - [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 - [x] 18c **[Opus high]** Site review IGCSE/KS3 step 3 (done, Duet, 16 Dec 2026)
 - [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
@@ -122,6 +123,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12h **[Opus high, then Fable high]** Deep-space probe investigation
 - [ ] 12b **[Opus high]** Riverside Bank Job v3
 - [ ] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore
+- [ ] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore
 
 **Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
 
@@ -133,7 +135,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics
 - [ ] R-cards **[Opus high]** Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last
-- [ ] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project
+- [x] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project (done, Lesson Resources project, 20 Dec 2026)
 
 ## Duet lane (Claude Duet, free credit)
 
@@ -168,7 +170,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 
 - [x] 20a **[Fable high]** Group H: PC workflow and housekeeping (done, 16 Dec 2026)
 - [x] 20b **[Fable high]** Group A: Deck review and formatting (done, 16 Dec 2026)
-  - For Alex: one chat in the Lesson Resources project to merge the six dated rule docs into House style (finding A11; start line in the 20b chat).
+  - Done 16 Dec 2026 as 11k (merge into House style, in the Lesson Resources project).
 - [x] 20c **[Fable high]** Group B: Questions to slides and packs (done, 16 Dec 2026)
 - [x] 20d **[Fable high]** Group C: Pages and apps (done, 16 Dec 2026)
   - Done 20 Dec 2026: cards and .skill files saved (live skills match their zips). Question 7 checked: the seven almost-white photo files in the 10D, 10Z and 9U folders are "no photo" placeholders (Alex, 20 Dec 2026).
