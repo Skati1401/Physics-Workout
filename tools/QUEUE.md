@@ -173,8 +173,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] R2 (done, Duet, 15 Dec 2026) Independent fact check of each finished non-physics card set (repeat this job until none are left): take the oldest finished set with no check report, check every fact against the spec and mark schemes, and save "<set> - Duet check.md" beside it.
   - Done for the 7 sets under 10 MB, each with a "Duet check" report beside it on Drive: Biology 2b Molecules and Enzymes; DT Polymers, Metals, Composites, Smart materials; CS1; CS2. The other 9 are over the Drive connector's 10 MB limit; Alex chose 15 Dec 2026 to check them on the home PC: PC lane job R2b.
 - [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
-- [?] 15aw **[Opus medium]** CS6, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–9); applying his answers and step 2 are 15bs (PC lane) (check done, Duet, 20 Dec 2026: no fact errors; waiting for your answers)
-  - For Alex: answer the 10 decisions at the end of `CS6 Number bases, units and binary arithmetic Revision Cards - Duet check.md` (in `Ced\Computer Science\`), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. 1 card 3: cut ": 1 hex digit = 4 bits" (repeat of box 1), cut; 2 card 4: add a first line "16s in 200: 12" to example (b), add; 3 to 10 are stage 1 flags 1 to 8: keep 7 cards, keep nibble, keep the 16s method and "through binary", keep 1024 off (the June 2022 mark scheme rejects 1024), leave off overflow and 16/32-bit maximums, leave off MSB/LSB, keep "switches: on = 1, off = 0", no change for the source errors. Your answers then go to 15bs (PC lane), which applies them and runs step 2.
+- [x] 15aw **[Opus medium]** CS6, 1b (done, Duet, 20 Dec 2026: no fact errors, 10 decisions; Alex answered all as recommended 21 Dec)
 - [ ] 15bt **[Opus medium]** CS7, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (PC lane)
 - [x] 15z **[Opus high]** CS7 (done, Duet, 20 Dec 2026: 8 cards, Draft v1, drafts on Drive; 1b is 15bt)
 - [ ] 15aa **[Opus high]** CS8
@@ -220,7 +219,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15bq **[Opus medium]** Apply R2 decisions: DT Polymers, Metals, Composites, Smart materials, rebuild Word files. Alex at hand for the first Chrome prompts
 - [ ] 15br **[Opus medium]** Apply R2 decisions: CS1, CS2, rebuild Word files. Alex at hand for the first Chrome prompts
 - [x] 15av **[Opus medium]** Apply Alex's R2 decisions (split 20 Dec 2026 into 15bp, 15bq, 15br)
-- [ ] 15bs **[Opus medium]** CS6: apply your answers to the 15aw decisions, then step 2 Rebuild *after 15aw*
+- [x] 15bs **[Opus medium]** CS6 (done, PC, 21 Dec 2026: decisions applied, step 2 Rebuild, Word file, index Final)
 - [ ] 15bu **[Opus medium]** CS7: add its 8 Draft v1 rows to the card index (Duet can't edit it)
 - [ ] 15bv **[Opus medium]** CS7: apply your answers to the 15bt decisions, then step 2 Rebuild *after 15bt and 15bu*
 - [ ] 15bw **[Opus medium]** C7, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15bx
