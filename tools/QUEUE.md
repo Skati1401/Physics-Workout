@@ -130,9 +130,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12t **[Fable high]** ★ Roller Coaster: pictures *after 12s*
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
 - [ ] 12z **[Fable high]** ★ Space probe: pictures *after 12y*
-- [>] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (running, PC, 21 Dec 2026)
-  - Note from 12f (21 Dec 2026): Master Map v2 and Student Text v2 changed after this job was claimed (group of 3: the decay equations are on the Half-life device). Re-read "Group sizes" and "Three-player team" before building the group of 3.
-- [ ] 12m **[Opus medium]** Tea Room Cold Case: Word files *after 12l*
+- [x] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (done, PC, 21 Dec 2026; built with the 12f group-of-3 change)
+- [ ] 12m **[Opus medium]** Tea Room Cold Case: Word files *after 12l and 12al*
 - [ ] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat *after 12m*
 - [x] 12f **[Opus high]** IAL and IB layer: write *after 12j* (done, PC linked, 21 Dec 2026: IAL and IB Layer and Student Text; group of 3 rebalanced at every level)
 - [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al and 12l*

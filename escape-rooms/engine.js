@@ -482,25 +482,25 @@
 
     /* ---- where things are ---- */
     function CASE() { return R.byCase[S.caseLetter]; }
-    function experts() { return R.players[String(S.size)][S.player - 1]; }
-    function expert(en) { return R.experts[en - 1]; }
-    function card(en) { return CASE().cards[String(en)]; }
+    // a player's device shows one or two cards ("views"); a view lists its steps by lock id, numbered 1, 2, ... on screen
+    function views() { return CASE().views[String(S.size)][S.player - 1]; }
+    function view(key) { return views().filter(function (v) { return v.key === key; })[0]; }
+    function vsteps(v) { return v.steps.map(function (id) { return CASE().locks[id]; }); }
     function fin() { return CASE().finale; }
     function ls(id) { return S.locks[id] || {}; }
     function isOpen(id) { return !!ls(id).ok; }
-    function cardDone(en) { return card(en).steps.every(function (s) { return isOpen(s.id); }); }
-    function allCards() { return experts().every(cardDone); }
+    function cardDone(v) { return v.steps.every(isOpen); }
+    function allCards() { return views().every(cardDone); }
     function caseDone() { return fin().steps.every(function (s) { return s.optional || isOpen(s.id); }); }
     function stepById(id) {
-      var C = CASE(), out = null;
-      Object.keys(C.cards).forEach(function (k) { C.cards[k].steps.forEach(function (s) { if (s.id === id) out = s; }); });
+      var C = CASE(), out = C.locks[id] || null;
       C.finale.steps.forEach(function (s) { if (s.id === id) out = s; });
       return out;
     }
-    function screens() { return ['file'].concat(experts().map(function (en) { return 'e' + en; }), ['case', 'report']); }
+    function screens() { return ['file'].concat(views().map(function (v) { return v.key; }), ['case', 'report']); }
     function canGo(sc) {
       if (sc === 'file') return true;
-      if (/^e\d$/.test(sc)) return !!S.hunch;
+      if (/^e\d$/.test(sc)) return !!S.hunch && !!view(sc);
       if (sc === 'case') return !!S.hunch && allCards();
       if (sc === 'report') return !!S.finished;
       return false;
@@ -517,8 +517,8 @@
         else if (sc === 'case') { label = t('stripCase'); done = caseDone(); }
         else if (sc === 'report') { label = t('report'); done = !!S.finished; }
         else {
-          var en = +sc.slice(1), c = card(en), k = c.steps.filter(function (s) { return isOpen(s.id); }).length;
-          label = expert(en).short; done = k === c.steps.length; n = ' ' + k + '/' + c.steps.length;
+          var v = view(sc), k = v.steps.filter(isOpen).length;
+          label = v.short; done = k === v.steps.length; n = ' ' + k + '/' + v.steps.length;
         }
         var ok = canGo(sc), cur = S.screen === sc;
         var cls = done && sc !== 'report' ? 'done' : (ok ? 'now' : 'locked');
@@ -609,7 +609,7 @@
           if (!r) { app.querySelector('.form-msg').textContent = t('hunchNeed'); app.querySelector('input[name=hunch]').focus(); return; }
           S.hunch = r.value; creport('hunch');
         }
-        go('e' + (experts().filter(function (en) { return !cardDone(en); })[0] || experts()[0]));
+        go((views().filter(function (v) { return !cardDone(v); })[0] || views()[0]).key);
       });
     }
     function resumeHTML() {
@@ -749,25 +749,25 @@
     }
 
     /* ---- an evidence card ---- */
-    function renderCard(en) {
-      var c = card(en), E = expert(en), prevOpen = true;
-      var steps = c.steps.map(function (L, i) {
-        var waiting = prevOpen ? null : t('stepWaits', { p: c.steps[i - 1].n });
+    function renderCard(key) {
+      var v = view(key), Ls = vsteps(v), prevOpen = true;
+      var steps = Ls.map(function (L, i) {
+        var waiting = prevOpen ? null : t('stepWaits', { p: i });
         prevOpen = prevOpen && isOpen(L.id);
-        return stepHTML(L, waiting, t('step', { n: L.n }));
+        return stepHTML(L, waiting, t('step', { n: i + 1 }));
       }).join('');
       var next = '';
-      if (cardDone(en)) {
-        var other = experts().filter(function (x) { return x !== en && !cardDone(x); })[0];
-        next = other ? '<button type="button" class="btn btn-go" data-next data-to="e' + other + '">' + esc(t('next')) + ': ' + esc(expert(other).name) + '</button>'
+      if (cardDone(v)) {
+        var other = views().filter(function (x) { return x !== v && !cardDone(x); })[0];
+        next = other ? '<button type="button" class="btn btn-go" data-next data-to="' + other.key + '">' + esc(t('next')) + ': ' + esc(other.title) + '</button>'
           : (allCards() ? '<button type="button" class="btn btn-go" data-next data-to="case">' + esc(t('toCase')) + '</button>' : '');
       }
       app.innerHTML = '<section class="screen question" aria-labelledby="q-title">' + resumeHTML() +
-        '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(E.name) + '</h2>' +
-        '<div class="cols"><div class="briefing">' + '<p>' + c.intro + '</p>' + richC(c.body, c.tables, c.figures) + '</div>' +
+        '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(v.title) + '</h2>' +
+        '<div class="cols"><div class="briefing">' + '<p>' + v.intro + '</p>' + richC(v.body, v.tables, v.figures) + '</div>' +
         '<div class="console"><h3 class="console-head">' + esc(t('yourEvidence')) + '</h3>' + steps + '<div class="next-row">' + next + '</div></div></div>' +
-        (cardDone(en) ? '' : teacherBox()) + '</section>';
-      wireSteps(); wireNext(); wireTeacher(c.steps);
+        (cardDone(v) ? '' : teacherBox()) + '</section>';
+      wireSteps(); wireNext(); wireTeacher(Ls);
     }
 
     /* ---- the team's case ---- */
@@ -827,13 +827,15 @@
 
     /* ---- the Mission report ---- */
     function stepName(id) {
-      var p = id.split('-');
-      if (p[1] === 'F') { var L = stepById(id); return L ? L.title : id; }
-      return expert(+p[1]).short + ' ' + p[2];
+      var out = id;
+      if (id.split('-')[1] === 'F') { var L = stepById(id); return L ? L.title : id; }
+      views().forEach(function (v) { var i = v.steps.indexOf(id); if (i >= 0) out = v.short + ' ' + (i + 1); });
+      return out;
     }
+    function myLocks() { var o = []; views().forEach(function (v) { o = o.concat(vsteps(v)); }); return o; }
     function codeCanons() {
       var out = [];
-      experts().forEach(function (en) { card(en).steps.forEach(function (L) { if (L.chk) out.push(ls(L.id).canon || 'T'); }); });
+      myLocks().forEach(function (L) { if (L.chk) out.push(ls(L.id).canon || 'T'); });
       fin().steps.forEach(function (L) { if (L.chk) out.push(ls(L.id).canon || 'T'); });
       return out;
     }
@@ -845,27 +847,25 @@
     }
     function answersHTML() {
       var lines = [];
-      experts().forEach(function (en) {
-        card(en).steps.forEach(function (L) {
-          var s = ls(L.id), bits = [];
-          if (!s.ok) return;
-          if (s.teacher) { lines.push('<li><b>' + esc(stepName(L.id)) + '</b> ' + esc(t('openedByTeacher')) + '</li>'); return; }
-          L.parts.forEach(function (p, pi) {
-            var v = (s.entry || [])[pi];
-            if (p.kind === 'number') bits.push(esc(v));
-            else if (p.kind === 'ticks') bits.push(esc(v.map(function (k) { return NAMES[k]; }).join(', ')));
-          });
-          if (bits.length) lines.push('<li><b>' + esc(stepName(L.id)) + '</b> ' + bits.join(' · ') + '</li>');
+      myLocks().forEach(function (L) {
+        var s = ls(L.id), bits = [];
+        if (!s.ok) return;
+        if (s.teacher) { lines.push('<li><b>' + esc(stepName(L.id)) + '</b> ' + esc(t('openedByTeacher')) + '</li>'); return; }
+        L.parts.forEach(function (p, pi) {
+          var v = (s.entry || [])[pi];
+          if (p.kind === 'number') bits.push(esc(v));
+          else if (p.kind === 'ticks') bits.push(esc(v.map(function (k) { return NAMES[k]; }).join(', ')));
         });
+        if (bits.length) lines.push('<li><b>' + esc(stepName(L.id)) + '</b> ' + bits.join(' · ') + '</li>');
       });
       return lines.length ? '<ul class="answers">' + lines.join('') + '</ul>' : esc(t('none'));
     }
     function renderReport() {
       var F = fin(), acc = ls(F.steps[1].id), bonus = F.steps[F.steps.length - 1];
       var ticks = 0, accuse = S.tries[F.steps[1].id] || 0, rows = [];
-      experts().forEach(function (en) { card(en).steps.forEach(function (L) { if (L.parts.some(function (p) { return p.kind === 'ticks'; })) ticks += S.tries[L.id] || 0; }); });
+      myLocks().forEach(function (L) { if (L.parts.some(function (p) { return p.kind === 'ticks'; })) ticks += S.tries[L.id] || 0; });
       var tries = [];
-      experts().forEach(function (en) { card(en).steps.forEach(function (L) { tries.push('<span class="try"><b>' + esc(stepName(L.id)) + '</b> ' + (S.tries[L.id] || 0) + '</span>'); }); });
+      myLocks().forEach(function (L) { tries.push('<span class="try"><b>' + esc(stepName(L.id)) + '</b> ' + (S.tries[L.id] || 0) + '</span>'); });
       F.steps.forEach(function (L) { tries.push('<span class="try"><b>' + esc(L.title) + '</b> ' + (S.tries[L.id] || 0) + '</span>'); });
       var row = function (k, v, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(t(k)) + '</th><td>' + v + '</td></tr>'; };
       var who = acc.who ? NAMES[acc.who] : t('none');
@@ -917,18 +917,20 @@
       dlg.querySelector('[data-close]').focus();
     }
 
-    /* ---- live progress to the teacher screen (12d): stages 1 to 4 are the evidence steps, 5 the accusation ---- */
+    /* ---- live progress to the teacher screen (12d): stage k (1 to 4) is every one of this player's locks from
+       step k of a 4-player card (the lock id's last number), stage 5 the accusation ---- */
     function stages() {
       var done = [], tries = {}, teach = [];
       for (var k = 1; k <= 4; k++) {
-        var all = true;
-        experts().forEach(function (en) {
-          var L = card(en).steps[k - 1];
+        var all = true, any = false;
+        myLocks().forEach(function (L) {
+          if (+L.id.split('-')[2] !== k) return;
+          any = true;
           if (!isOpen(L.id)) all = false;
           tries[k] = (tries[k] || 0) + (S.tries[L.id] || 0);
           if (ls(L.id).teacher && teach.indexOf(k) < 0) teach.push(k);
         });
-        if (all) done.push(k);
+        if (all && any) done.push(k);
       }
       fin().steps.forEach(function (L) { tries[5] = (tries[5] || 0) + (S.tries[L.id] || 0); if (ls(L.id).teacher && teach.indexOf(5) < 0) teach.push(5); });
       if (isOpen(fin().steps[1].id)) done.push(5);
@@ -955,7 +957,7 @@
       else if (S.screen === 'file') renderFile();
       else if (S.screen === 'case') renderCase();
       else if (S.screen === 'report') renderReport();
-      else renderCard(+S.screen.slice(1));
+      else renderCard(S.screen);
       var tools = document.getElementById('room-tools');
       tools.hidden = !S.player;
       if (focus) {
