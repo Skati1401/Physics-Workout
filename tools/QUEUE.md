@@ -98,7 +98,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (done, PC, 16 Dec 2026: Alex answered, decisions recorded in the 7 reports; apply job 15av)
 - [ ] 15v **[Opus high]** C7 Energetics, rates and reversible reactions
 - [ ] 15w **[Opus high]** C8 Organic chemistry
-- [ ] 15y **[Opus high]** CS6
+- [>] 15y **[Opus high]** CS6 (running, PC, 20 Dec 2026)
 - [ ] 15z **[Opus high]** CS7
 - [ ] 15aa **[Opus high]** CS8
 - [ ] 15ab **[Opus high]** CS9
