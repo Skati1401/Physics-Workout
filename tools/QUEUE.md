@@ -173,7 +173,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 21l **[Opus high]** Games engine split out of Battleships, then the classroom games skill *after 21j*
 - [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i*
 - [ ] 21m **[Opus high]** Territory game *after 21k and 21l*
-- [ ] 11j **[Opus medium]** Equipment slides: the first model slide *after Alex agrees what it looks like*
+- [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [ ] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made*
 - [x] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys) (done, PC, 20 Dec 2026: v12.3 written, not yet deployed)
 
