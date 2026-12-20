@@ -118,10 +118,10 @@ const decayPts=(a,h,xMax,floor)=>{const p=[];for(let i=0;i<=80;i++){const x=xMax
 {
   const body=act('variables','Multiple choice','How often to count','');
   createPredict({host:body,q:'The half-life of the sample is about a minute. Why does Sofia take a count every 20 s, and not every 2 minutes?',options:[
-    {text:'The activity changes quickly, so she needs more points for an accurate curve',correct:true},
-    {text:'The counter switches itself off after 20 s',why:'The counter runs for as long as it is left on. The reason is the number of points on the graph.'},
-    {text:'Counting more often slows down the decay',why:'Nothing she does changes how fast the sample decays. The reason is the number of points on the graph.'},
-    {text:'The background changes every 20 seconds',why:'The background stays about the same all the time. The reason is the number of points on the graph.'}
+    {text:'The rate falls fast, so she needs more points',correct:true},
+    {text:'The counter switches itself off after 20 seconds',why:'The counter runs for as long as it is left on. The reason is the number of points on the graph.'},
+    {text:'Counting more often slows down the sample’s decay',why:'Nothing she does changes how fast the sample decays. The reason is the number of points on the graph.'},
+    {text:'The background count changes every 20 seconds',why:'The background stays about the same all the time. The reason is the number of points on the graph.'}
   ],explain:'The sample has a short half-life, so its activity changes quickly: in 2 minutes the count rate falls to about a quarter, and counts every 2 minutes would give only two or three points before the sample was almost gone. A count every 20 s gives more points to plot, so the curve is smoother and more accurate, and the half-life can be read from it.'});
 }
 
