@@ -84,7 +84,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [>] 15l **[Opus medium]** C4 Bonding, fixes (running, Home, 20 Dec 2026)
 - [ ] 15m **[Opus medium]** C5 Air and reactivity series, fixes
 - [ ] 15n **[Opus medium]** C6 Acids, salts and tests, fixes
-- [ ] 15s **[Opus medium]** CS3, fixes then step 2
+- [>] 15s **[Opus medium]** CS3, fixes then step 2 (running, Home, 20 Dec 2026)
 - [ ] 15t **[Opus medium]** CS4, fixes then step 2
 - [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
 - [x] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length) (done, PC, 20 Dec 2026)
