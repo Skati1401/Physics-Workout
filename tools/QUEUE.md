@@ -65,7 +65,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
   - For Alex: (1) Questions on the capacitor animation (5p part 4): 1. leave them out this year (recommended: CP11 is not taught and no workout frames the animation) 2. build them (`?show=predict` through `window.CD`: curve when R or C doubles, time constant from a discharge curve, C from an ln V graph, p.d. after one RC). (2) The CP11 plot accepts a cross within half a small square of ln V: 1. keep it (recommended: it is how an exam marks a plot, and ln 6.00 V cannot be moved off half a snap step) 2. change the readings instead (the supply would no longer be 6.0 V).
 - [ ] 10i **[Opus high]** Practical Paper trainer, IAL and IB: merge Data Skills and Uncertainties, add the missing kinds (18l)
 - [>] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab (nice to have: Unit 1 taught, Alex 20 Dec 2026) *after 9al* (running, School, 20 Dec 2026)
-- [ ] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) *after 9an*
+- [>] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) *after 9an* (running, School, 20 Dec 2026)
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
 
 ## Home lane (personal account, cloud, PC can be off)
