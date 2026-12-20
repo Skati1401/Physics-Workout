@@ -90,7 +90,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15m **[Opus medium]** C5 Air and reactivity series, fixes (done, Home, 20 Dec 2026: Alex agreed all 7; 5 cuts applied, Draft v3; restyles and Word file are now 15as)
 - [x] 15n **[Opus medium]** C6 Acids, salts and tests, fixes (done, Home, 20 Dec 2026: Alex agreed all 4 cuts and kept flags 1–7; cards 2, 6, 10, 11 changed; restyles and Word file are now 15as)
 - [x] 15t **[Opus medium]** CS4, fixes (session check, flags 1–7 + 6 ChatGPT points) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed both cuts, cards 4 and 6 changed, Draft v2; restyles and Word file are now 15as)
-- [ ] 15x **[Opus medium]** CS5, fixes (session check, flags 1–10) then step 2 (built 30 Nov 2026, Draft v1; found 20 Dec 2026)
+- [>] 15x **[Opus medium]** CS5, fixes (session check, flags 1–10) then step 2 (built 30 Nov 2026, Draft v1; found 20 Dec 2026) (running, PC, 20 Dec 2026)
 - [ ] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT)
 - [x] 15u **[Opus medium]** D6a Making processes 1, fixes (found done 20 Dec 2026: finished 6 Dec, flags kept by Alex, ChatGPT check run; restyles and Word file are now 15as)
 - [x] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length) (done, PC, 20 Dec 2026)
