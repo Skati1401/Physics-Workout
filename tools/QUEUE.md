@@ -213,6 +213,6 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 7. Electricity: 2r Unit 2
 8. Relativity: 2n A5
 
-Also yours: 19c (MCQ app paste, setup and deploy steps), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 12d (live progress screen) when you want it queued; 21a to 21g, 21i and 21k (Battleships setup, tests, question cull, first lesson, Territory steal rule); 12a (retire the Reactor Meltdown Forms once 12c has been played through); 12g (queue it when Y10 have done Unit 2).
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 12d (live progress screen) when you want it queued; 21a to 21g, 21i and 21k (Battleships setup, tests, question cull, first lesson, Territory steal rule); 12a (retire the Reactor Meltdown Forms once 12c has been played through); 12g (queue it when Y10 have done Unit 2).
 
 Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
