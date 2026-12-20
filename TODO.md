@@ -249,7 +249,7 @@ IGCSE revision cards. The procedure (the steps, who checks, working with or with
 - [ ] **15p** **P7** Magnetism and electromagnetism (8 cards, Draft v2): Alex's corrections (flags 1–7) (added 11 Dec 2026)
 - [ ] **15q** **P8** Radioactivity and particles (12 cards, Draft v2): Alex's corrections (flags 1–7) (added 11 Dec 2026)
 - [ ] **15r** **P9** Astrophysics (5 cards, Draft v2): Alex's corrections (flags 1–5) (added 11 Dec 2026)
-- [ ] **15s** **CS3** Data types, operators, sequence, selection, iteration (7 cards, Draft v1): Duet check done 20 Dec 2026 (flags and ChatGPT points settled); next: Alex answers the 7 decisions at the end of `Computer Science\CS3 Programming basics Revision Cards - Duet check.md`, then apply them and step 2 in a new chat (added 11 Dec 2026)
+- [ ] **15s** **CS3** Data types, operators, sequence, selection, iteration (7 cards, Draft v1): Duet check done and Alex's 7 decisions applied 20 Dec 2026 (cards 1, 2, 6 re-rendered); next: step 2 (ChatGPT restyles, proofread, Word file) in a new chat (added 11 Dec 2026)
 - [ ] **15t** **CS4** Data structures, input/output, strings, random numbers (6 cards, Draft v1): Alex's corrections (flags 1–7 + 6 ChatGPT points to weigh), then step 2 in the same chat (added 11 Dec 2026)
 - [ ] **15u** **D6a** Making processes 1: measuring, marking out and cutting (6 cards, Draft v1): Alex's corrections (flags 1–7) (added 11 Dec 2026)
 - [ ] **15v** **C7** Energetics, rates and reversible reactions: first run (next science build, Run 13) (added 11 Dec 2026)

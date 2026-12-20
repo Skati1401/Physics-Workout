@@ -86,8 +86,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
   - For Alex: C4 Bonding cards, 5 decisions (answer by number). 1 Card 8: drop the Watch out box (both lines repeat cards 6 and 7), bigger diagrams (recommend: apply). 2 Card 7: cut "Never an odd number of electrons" (card 6 already says electrons come in pairs) (recommend: apply). 3 Card 4: drop the Watch out box (repeat of card 1's "never say shared") (recommend: apply). 4 The Nov stage 1 flags 1-5 (11 cards, full shells on ionic diagrams, graphite "weak forces between layers", C60 soft/poor conductor, the general-knowledge lines): keep all as drafted (recommend: keep). 5 Nov 2025 and Jun 2026 mark schemes in the folder are web pages, not PDFs, so unchecked (recommend: leave; or re-download them).
 - [ ] 15m **[Opus medium]** C5 Air and reactivity series, fixes
 - [ ] 15n **[Opus medium]** C6 Acids, salts and tests, fixes
-- [?] 15s **[Opus medium]** CS3, fixes then step 2 (Duet check done, Home, 20 Dec 2026)
-  - For Alex: 7 decisions in `Ced\Computer Science\CS3 Programming basics Revision Cards - Duet check.md` (end of file). In short: 1 card 2 `constant` → `CONSTANT` (AQA pseudo-code guide; recommend yes); 2 cut card 2 reason "cannot be changed by mistake" (recommend cut); 3–6 four small wording fixes on cards 1 and 6 (recommend yes); 7 then step 2 in a new chat (recommend yes). Reply with the numbers you change.
+- [ ] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT)
 - [ ] 15t **[Opus medium]** CS4, fixes then step 2
 - [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
 - [x] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length) (done, PC, 20 Dec 2026)
