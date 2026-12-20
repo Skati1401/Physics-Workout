@@ -83,7 +83,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
 - [x] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes (done, Home, 20 Dec 2026)
 - [x] 15l **[Opus medium]** C4 Bonding, fixes (done, Home, 20 Dec 2026: Alex agreed all 5 decisions; cards 4, 7 and 8 changed; restyles and Word file are now 15as)
-- [>] 15m **[Opus medium]** C5 Air and reactivity series, fixes (running, Home, 20 Dec 2026)
+- [?] 15m **[Opus medium]** C5 Air and reactivity series, fixes (check done, Home, 20 Dec 2026; waiting for Alex)
+  - For Alex: 0 errors; reply with 7 answers (recommend all as listed). 1 Card 2: cut "Volume stops decreasing" from Make it accurate (repeat of the method): Apply. 2 Card 9: cut the diagram caption "Zinc loses electrons instead of iron" (repeat of box 3): Apply. 3 Card 11: cut "Control the starting temperature" (repeat of Variables): Apply. 4 Card 1: cut "Oxygen is about 1/5 of air" (repeat of 21%): Apply. 5 Card 5: diagram label becomes "green -> black" (equation already in box 2): Apply. 6 Stage 1 flags 1-7: keep every card as drafted: Keep. 7 Nov 2025 and Jun 2026 mark schemes are web pages, not PDFs: leave. Full report: `2c 2d Chemistry Revision Cards - Air and the Reactivity Series - Duet check.md` in `D:\Claude\Ced\Chemistry\`. After the answers: apply (Home or PC, Opus medium), then C5 joins 15as.
 - [>] 15n **[Opus medium]** C6 Acids, salts and tests, fixes (running, Home, 20 Dec 2026)
 - [ ] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT)
 - [ ] 15t **[Opus medium]** CS4, fixes then step 2
