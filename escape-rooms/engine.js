@@ -143,6 +143,36 @@
     return text ? '<div class="alarm" role="alert"><span class="alarm-dot" aria-hidden="true"></span><span>' + text + '</span></div>' : '';
   }
 
+  /* ---------- live progress to the teacher screen (TODO 12d, 20 Dec 2026) ----------
+   Only when the page was opened with ?lesson=CODE (the teacher's link; remembered on this device for 6 hours)
+   and progress-config.js gives a script URL. Each report is a snapshot of this player's own state (group name,
+   player number, system, how far, wrong tries; never the student's name and never an answer), so a lost report
+   costs nothing: the next one carries the same facts. Sent fire-and-forget; the room never waits for it. */
+  var PURL = window.PW_PROGRESS_URL || '';
+  var LKEY = 'pw-lesson';
+  function lessonCode() {
+    var m = location.search.match(/[?&]lesson=([A-Za-z0-9]{3,12})/);
+    if (m) {
+      if (m[1].toLowerCase() === 'off') { try { localStorage.removeItem(LKEY); } catch (e) {} return ''; }
+      try { localStorage.setItem(LKEY, JSON.stringify({ c: m[1].toUpperCase(), t: Date.now() })); } catch (e) {}
+      return m[1].toUpperCase();
+    }
+    try { var s = JSON.parse(localStorage.getItem(LKEY)); if (s && s.c && Date.now() - s.t < 6 * 3600e3) return s.c; } catch (e) {}
+    return '';
+  }
+  var LESSON = PURL ? lessonCode() : '';
+  function report(ev) {
+    if (!LESSON || !st.player) return;
+    var body = JSON.stringify({
+      lesson: LESSON, room: R.room, ev: ev, team: st.team, size: st.size, player: st.player,
+      system: (R.systems[sizeKey()] || [])[st.player - 1] || '', at: st.at,
+      done: QS.filter(qDone).map(function (q) { return q.n; }), tries: st.tries, teacher: st.teacher,
+      started: st.started || 0, finished: st.finished || 0
+    });
+    try { fetch(PURL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body }).catch(function () {}); } catch (e) {}
+  }
+  if (LESSON) setInterval(function () { if (!document.hidden) report('beat'); }, 30000);
+
   /* ---------- progress strip ---------- */
   function renderStrip() {
     if (!st.player) { strip.hidden = true; return; }
@@ -207,7 +237,7 @@
       }
       st = fresh();
       st.team = team; st.name = name; st.size = size; st.player = +p.value; st.started = Date.now();
-      save(); render(true);
+      save(); render(true); report('start');
     });
   }
 
@@ -275,7 +305,7 @@
     if (nx) nx.addEventListener('click', function () {
       st.at = i + 1; st.view = null;
       if (st.at >= QS.length && !st.finished) st.finished = Date.now();
-      save(); render(true);
+      save(); render(true); report(st.finished && st.at >= QS.length ? 'finish' : 'next');
     });
     var bk = app.querySelector('[data-back]');
     if (bk) bk.addEventListener('click', function () { st.view = null; save(); render(true); });
@@ -292,7 +322,7 @@
           if (!(st.locks[id] || {}).ok) st.locks[id] = { ok: true, teacher: true, canon: 'T' };
         });
         if (st.teacher.indexOf(q.n) < 0) st.teacher.push(q.n);
-        save(); render(false);
+        save(); render(false); report('teacher');
         var n = app.querySelector('[data-next]'); if (n) n.focus();
       };
       tb.addEventListener('click', go);
@@ -320,14 +350,14 @@
     if (L.hashes.indexOf(hsh(R.salt, id, c).slice(0, 16)) >= 0) {
       s.ok = true; s.canon = c; delete s.hint;
       st.locks[id] = s; save();
-      render(false);
+      render(false); report('ok');
       var next = app.querySelector('.lock:not(.is-open) input:not([disabled]), [data-next]');
       var open = app.querySelector('.lock[data-li="' + li + '"]');
       if (open) open.classList.add('just-opened');
       if (next) next.focus();
     } else {
       s.hint = true; st.locks[id] = s;
-      st.tries[q.n] = (st.tries[q.n] || 0) + 1; save();
+      st.tries[q.n] = (st.tries[q.n] || 0) + 1; save(); report('wrong');
       msg.className = 'lock-msg bad'; msg.textContent = L.hint;
       box.classList.remove('wrong'); void box.offsetWidth; box.classList.add('wrong');
     }
@@ -388,7 +418,8 @@
 
   (function wireRestart() {
     var tools = document.getElementById('room-tools');
-    tools.innerHTML = '<button type="button" class="btn btn-small btn-ghost" data-restart>' + esc(t('restart')) + '</button>' +
+    tools.innerHTML = (LESSON ? '<span class="lesson-tag" title="This game is reporting to your teacher\'s screen">Lesson ' + esc(LESSON) + '</span>' : '') +
+      '<button type="button" class="btn btn-small btn-ghost" data-restart>' + esc(t('restart')) + '</button>' +
       '<div class="confirm" hidden><p>' + esc(t('restartConfirm')) + '</p><button type="button" class="btn btn-small btn-danger" data-yes>' + esc(t('confirmRestart')) +
       '</button><button type="button" class="btn btn-small btn-ghost" data-no>' + esc(t('cancel')) + '</button></div>';
     var box = tools.querySelector('.confirm'), rb = tools.querySelector('[data-restart]');
@@ -405,5 +436,6 @@
   if (st.player && st.at < QS.length && st.at + Object.keys(st.locks).length > 0) st.resumed = true;
   st.view = null;
   render(false);
+  report('resume');
   window.__room = { state: function () { return st; }, sha256hex: sha256hex };
 })();

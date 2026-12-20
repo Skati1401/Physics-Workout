@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher screen · Escape Rooms</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<meta name="description" content="Teacher screen for the Physics Workout escape rooms: every group's progress in one lesson, live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="engine.css">
+<style>
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;background:var(--panel);border:1px solid var(--panel-border);border-radius:10px}
+  .bar label{font:500 13px var(--font-mono);color:var(--ink-faint)}
+  .bar select,.bar input{font:500 15px var(--font-body);color:var(--ink);background:var(--panel-2);border:1px solid var(--panel-border);border-radius:8px;min-height:40px;padding:0 10px}
+  .bar .grow{flex:1 1 auto}
+  .link-box{font:500 14px var(--font-mono);color:var(--readout);word-break:break-all}
+  .sum{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+  .sum .stat{background:var(--panel);border:1px solid var(--panel-border);border-radius:10px;padding:8px 14px;min-width:120px}
+  .sum .stat b{display:block;font:800 30px/1.1 var(--font-display);color:var(--ink)}
+  .sum .stat span{font:500 12px var(--font-mono);color:var(--ink-faint)}
+  table.groups{width:100%;border-collapse:separate;border-spacing:0 8px}
+  table.groups th{font:500 12px var(--font-mono);color:var(--ink-faint);text-align:left;padding:0 12px}
+  table.groups td{background:var(--panel);border-top:1px solid var(--panel-border);border-bottom:1px solid var(--panel-border);padding:10px 12px;vertical-align:middle}
+  table.groups td:first-child{border-left:1px solid var(--panel-border);border-radius:10px 0 0 10px}
+  table.groups td:last-child{border-right:1px solid var(--panel-border);border-radius:0 10px 10px 0}
+  tr.help td{border-color:var(--alarm);background:var(--alarm-soft)}
+  tr.fin td{border-color:var(--good)}
+  .team{font:800 22px/1.1 var(--font-display);color:var(--ink)}
+  .team small{display:block;font:500 12px var(--font-mono);color:var(--ink-faint)}
+  .pl{display:flex;align-items:center;gap:10px;margin:3px 0}
+  .pl .who{font:500 12px var(--font-mono);color:var(--ink-soft);min-width:84px}
+  .pips{display:flex;gap:4px}
+  .pip{width:22px;height:22px;border-radius:6px;border:1px solid var(--panel-border);background:var(--panel-2);font:600 11px/20px var(--font-mono);color:var(--ink-faint);text-align:center}
+  .pip.done{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .pip.teacher{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .pip.now{border-color:var(--readout);color:var(--readout);box-shadow:0 0 0 2px rgba(111,211,255,.25)}
+  .pl .tr{font:500 12px var(--font-mono);color:var(--ink-faint)}
+  .pl .tr.many{color:var(--bad);font-weight:600}
+  .status{font:600 14px var(--font-body)}
+  .status.ok{color:var(--good)} .status.quiet{color:var(--bad)} .status.off{color:var(--ink-faint)} .status.work{color:var(--ink-soft)}
+  .status small{display:block;font:500 12px var(--font-mono);color:var(--ink-faint)}
+  .msg{margin:10px 0;font:500 14px var(--font-mono);color:var(--ink-soft)}
+  .msg.bad{color:var(--bad)}
+  .empty{padding:30px;text-align:center;color:var(--ink-faint);border:1px dashed var(--panel-border);border-radius:10px}
+  .btn-line{display:inline-flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <nav class="eyebrow crumbs" aria-label="Breadcrumb"><a href="../index.html">Workouts</a><span class="sep" aria-hidden="true">›</span><a href="index.html">Challenges</a><span class="sep" aria-hidden="true">›</span></nav>
+    <h1>Teacher screen</h1>
+  </header>
+  <main id="app"></main>
+</div>
+<script src="progress-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var URL_ = window.PW_PROGRESS_URL || '';
+  var ROOMS = { 'reactor-meltdown': { title: 'Reactor Meltdown', questions: 6 } };   // add a line for each new room
+  var KEYK = 'pw-teacher-key', LESK = 'pw-teacher-lesson';
+  var STUCK_MIN = 5, OFFLINE_S = 90, MANY_TRIES = 6;
+  var app = document.getElementById('app');
+  var key = ls(KEYK), lesson = ls(LESK), timer = null, last = null, lessons = [], note = '', noteBad = false;
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ''; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var jid = 0;
+  function call(params, cb) {   // JSONP: the script reply calls a function we make up
+    var name = '__pw' + (++jid) + '_' + Date.now(), s = document.createElement('script'), done = false;
+    var q = Object.keys(params).concat(['key', 'callback']).map(function (k) {
+      var v = k === 'key' ? key : k === 'callback' ? name : params[k];
+      return encodeURIComponent(k) + '=' + encodeURIComponent(v);
+    }).join('&');
+    var fin = function (r) { if (done) return; done = true; clearTimeout(to); delete window[name]; s.remove(); cb(r); };
+    window[name] = fin;
+    var to = setTimeout(function () { fin(null); }, 15000);
+    s.onerror = function () { fin(null); };
+    s.src = URL_ + (URL_.indexOf('?') < 0 ? '?' : '&') + q;
+    document.head.appendChild(s);
+  }
+  function ago(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    return s < 60 ? s + ' s' : s < 3600 ? Math.floor(s / 60) + ' min' : Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min';
+  }
+  function studentLink(l) {
+    var base = location.href.replace(/teacher\.html.*$/, '').replace(/[?#].*$/, '');
+    return base + (l.room || 'reactor-meltdown') + '/?lesson=' + l.code;
+  }
+
+  /* ---------- setup screens ---------- */
+  function shell(inner) { app.innerHTML = inner; }
+  function showSetup() {
+    stop();
+    if (!URL_) {
+      shell('<p class="empty">The live screen is not switched on yet. Paste the web app address into <code>escape-rooms/progress-config.js</code> (steps in <code>escape-rooms/progress/README.md</code>).</p>');
+      return;
+    }
+    shell('<form class="bar" id="kf"><label for="k">Teacher key</label><input id="k" type="password" autocomplete="off" class="grow" required>' +
+      '<button class="btn" type="submit">Open</button></form><p class="msg' + (noteBad ? ' bad' : '') + '">' + esc(note) + '</p>');
+    document.getElementById('kf').addEventListener('submit', function (e) {
+      e.preventDefault();
+      key = document.getElementById('k').value.trim();
+      note = 'Checking…'; noteBad = false; showSetup();
+      call({ action: 'lessons' }, function (r) {
+        if (r && r.ok) { ls(KEYK, key); note = ''; lessons = r.lessons; showMain(); }
+        else { key = ''; note = r ? 'That key is not right.' : 'Could not reach the script. Check the network and the address.'; noteBad = true; showSetup(); }
+      });
+    });
+  }
+  function showMain() {
+    var open = lessons.filter(function (l) { return l.status === 'open'; });
+    if (!lesson || !lessons.some(function (l) { return l.code === lesson; })) lesson = open.length ? open[0].code : '';
+    ls(LESK, lesson || null);
+    var opts = lessons.map(function (l) {
+      return '<option value="' + esc(l.code) + '"' + (l.code === lesson ? ' selected' : '') + '>' + esc(l.label || l.code) + ' (' + esc(l.code) + (l.status === 'open' ? '' : ', ended') + ')</option>';
+    }).join('');
+    var roomOpts = Object.keys(ROOMS).map(function (k) { return '<option value="' + k + '">' + esc(ROOMS[k].title) + '</option>'; }).join('');
+    var cur = lessons.filter(function (l) { return l.code === lesson; })[0];
+    shell(
+      '<div class="bar"><label for="ls">Lesson</label><select id="ls">' + (opts || '<option value="">No lessons yet</option>') + '</select>' +
+      (cur ? '<span class="btn-line"><button class="btn btn-small btn-ghost" id="end">' + (cur.status === 'open' ? 'End lesson' : 'Reopen') + '</button><button class="btn btn-small btn-ghost" id="clr">Clear groups</button></span>' : '') + '</div>' +
+      '<form class="bar" id="nf"><label for="nl">New lesson</label><input id="nl" class="grow" maxlength="40" placeholder="Class and date, e.g. 11A2 Mon P3" required>' +
+      '<select id="nr" aria-label="Room">' + roomOpts + '</select><button class="btn btn-small" type="submit">Start lesson</button></form>' +
+      (cur ? '<div class="bar"><label>Give students this link</label><span class="link-box grow" id="lnk">' + esc(studentLink(cur)) + '</span><button class="btn btn-small btn-ghost" id="cp">Copy</button></div>' : '') +
+      '<p class="msg' + (noteBad ? ' bad' : '') + '" id="note">' + esc(note) + '</p><div id="live"></div>');
+    document.getElementById('ls').addEventListener('change', function (e) { lesson = e.target.value; ls(LESK, lesson || null); showMain(); });
+    document.getElementById('nf').addEventListener('submit', function (e) {
+      e.preventDefault();
+      call({ action: 'new', label: document.getElementById('nl').value.trim(), room: document.getElementById('nr').value }, function (r) {
+        if (r && r.ok) { lesson = r.code; ls(LESK, lesson); refreshLessons(); } else flash('Could not start the lesson.', true);
+      });
+    });
+    var cp = document.getElementById('cp');
+    if (cp) cp.addEventListener('click', function () {
+      var t = document.getElementById('lnk').textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { flash('Link copied.'); }, function () { flash('Select the link and copy it.', true); });
+    });
+    var en = document.getElementById('end');
+    if (en) en.addEventListener('click', function () { call({ action: cur.status === 'open' ? 'end' : 'reopen', lesson: lesson }, function () { refreshLessons(); }); });
+    var cl = document.getElementById('clr');
+    if (cl) cl.addEventListener('click', function () {
+      if (confirm('Clear every group from this lesson’s screen? (The history stays in the Sheet’s Log tab.)')) call({ action: 'clear', lesson: lesson }, function () { poll(); });
+    });
+    if (lesson) { poll(); timer = setInterval(poll, 10000); } else stop();
+  }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  function flash(t, bad) { note = t; noteBad = !!bad; var n = document.getElementById('note'); if (n) { n.textContent = t; n.className = 'msg' + (bad ? ' bad' : ''); } }
+  function refreshLessons() {
+    stop();
+    call({ action: 'lessons' }, function (r) { if (r && r.ok) { lessons = r.lessons; note = ''; showMain(); } else flash('Could not reach the script.', true); });
+  }
+
+  /* ---------- the live table ---------- */
+  function poll() {
+    if (!lesson) return;
+    call({ action: 'view', lesson: lesson }, function (r) {
+      if (!r) { flash('No answer from the script (network?). Showing the last update.', true); return; }
+      if (!r.ok) { if (r.why === 'key') { ls(KEYK, null); key = ''; note = 'The key was changed. Enter it again.'; noteBad = true; showSetup(); } return; }
+      note = ''; flash('Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      last = r; draw(r);
+    });
+  }
+  function draw(r) {
+    var live = document.getElementById('live');
+    if (!live) return;
+    var off = Date.now() - r.now;   // server time to this computer's clock; used only to keep "ago" honest
+    var teams = {}, order = [];
+    r.rows.forEach(function (p) {
+      var k = (p.room || '') + '|' + String(p.team).toLowerCase();
+      if (!teams[k]) { teams[k] = { team: p.team, room: p.room, size: p.size, players: [] }; order.push(k); }
+      teams[k].players.push(p);
+    });
+    var groups = order.map(function (k) {
+      var g = teams[k], N = (ROOMS[g.room] || { questions: 6 }).questions, quiet = false, online = false, allDone = g.players.length > 0, tries = 0, minAt = N, ago_ = Infinity;
+      g.players.sort(function (a, b) { return a.player - b.player; });
+      g.players.forEach(function (p) {
+        var since = r.now - p.updated, still = r.now - (p.moved || p.updated), fin = p.at >= N;
+        p.fin = fin; p.online = since < OFFLINE_S * 1000; p.quiet = !fin && p.online && still > STUCK_MIN * 60000; p.still = still;
+        if (p.online) online = true;
+        if (p.quiet) quiet = true;
+        if (!fin) allDone = false;
+        Object.keys(p.tries || {}).forEach(function (q) { tries += p.tries[q]; });
+        minAt = Math.min(minAt, p.at); ago_ = Math.min(ago_, since);
+      });
+      g.N = N; g.quiet = quiet; g.online = online; g.fin = allDone && g.players.length >= g.size; g.tries = tries; g.minAt = minAt; g.since = ago_;
+      g.help = quiet || (!g.fin && !online);
+      return g;
+    });
+    groups.sort(function (a, b) { return (b.help - a.help) || (a.fin - b.fin) || (a.minAt - b.minAt) || a.team.localeCompare(b.team); });
+    var nFin = groups.filter(function (g) { return g.fin; }).length, nQuiet = groups.filter(function (g) { return g.quiet; }).length, nOn = groups.filter(function (g) { return g.online; }).length;
+    var dist = {};
+    groups.forEach(function (g) { if (!g.fin) dist[g.minAt + 1] = (dist[g.minAt + 1] || 0) + 1; });
+    var modal = Object.keys(dist).sort(function (a, b) { return dist[b] - dist[a]; })[0];
+    var h = '<div class="sum"><div class="stat"><b>' + groups.length + '</b><span>groups</span></div>' +
+      '<div class="stat"><b>' + nOn + '</b><span>online now</span></div>' +
+      '<div class="stat"><b>' + nFin + '</b><span>finished</span></div>' +
+      '<div class="stat"><b' + (nQuiet ? ' style="color:var(--bad)"' : '') + '>' + nQuiet + '</b><span>quiet for ' + STUCK_MIN + '+ min</span></div>' +
+      (modal ? '<div class="stat"><b>Q' + modal + '</b><span>where most groups are</span></div>' : '') + '</div>';
+    if (!groups.length) h += '<p class="empty">No groups yet. They appear here as soon as a student starts, on a page opened with this lesson’s link.</p>';
+    else {
+      h += '<table class="groups"><thead><tr><th>Group</th><th>Players: questions unlocked (green), opened by you (amber), working on (blue)</th><th>Status</th></tr></thead><tbody>';
+      groups.forEach(function (g) {
+        var rows = g.players.map(function (p) {
+          var pips = '';
+          for (var q = 1; q <= g.N; q++) {
+            var cls = (p.done || []).indexOf(q) >= 0 ? ((p.teacher || []).indexOf(q) >= 0 ? 'teacher' : 'done') : (q === p.at + 1 ? 'now' : '');
+            pips += '<span class="pip ' + cls + '" title="Question ' + q + '">' + q + '</span>';
+          }
+          var tr = 0; Object.keys(p.tries || {}).forEach(function (q) { tr += p.tries[q]; });
+          return '<div class="pl"><span class="who">P' + p.player + (p.system ? ' · ' + esc(p.system) : '') + '</span><span class="pips">' + pips + '</span>' +
+            '<span class="tr' + (tr >= MANY_TRIES ? ' many' : '') + '">' + tr + ' wrong</span></div>';
+        }).join('');
+        var st, cls;
+        if (g.fin) { st = 'Finished'; cls = 'ok'; }
+        else if (g.quiet) { st = 'Quiet ' + ago(Math.max.apply(null, g.players.filter(function (p) { return p.quiet; }).map(function (p) { return p.still; }))); cls = 'quiet'; }
+        else if (!g.online) { st = 'Offline'; cls = 'off'; }
+        else { st = 'Working'; cls = 'work'; }
+        var missing = g.size - g.players.length;
+        h += '<tr class="' + (g.help ? 'help' : g.fin ? 'fin' : '') + '"><td><span class="team">' + esc(g.team) + '<small>' + g.size + ' players' + (missing > 0 ? ' · ' + missing + ' not started' : '') + '</small></span></td><td>' + rows +
+          '</td><td><span class="status ' + cls + '">' + st + '<small>seen ' + ago(g.since) + ' ago</small></span></td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    live.innerHTML = h;
+  }
+
+  if (!URL_ || !key) showSetup();
+  else call({ action: 'lessons' }, function (r) {
+    if (r && r.ok) { lessons = r.lessons; showMain(); }
+    else { if (r) { key = ''; ls(KEYK, null); } note = r ? 'The key was changed. Enter it again.' : 'Could not reach the script.'; noteBad = true; showSetup(); }
+  });
+})();
+</script>
+</body>
+</html>
