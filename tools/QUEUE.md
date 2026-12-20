@@ -194,19 +194,20 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
 
-*Ced's cards: 1b checks and index, no Chrome, ready now (they free 15bz, 15cb and 15bv)*
+*Ced's cards: 1b checks and index, no Chrome, ready now (they free the step 2 jobs that wait on them)*
 - [ ] 15by **[Opus medium]** C8a, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
 - [ ] 15ca **[Opus medium]** C8b, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
 - [ ] 15bu **[Opus medium]** CS7: add its 8 Draft v1 rows to the card index (Duet can't edit it)
+- [ ] 15cc **[Opus medium]** B5 Respiration and gas exchange, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15ax)
+- [ ] 15cd **[Opus medium]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15ay)
+- [ ] 15ce **[Opus medium]** B7 Co-ordination and response, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15az)
+- [ ] 15cf **[Opus medium]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15ba)
+- [ ] 15cg **[Opus medium]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bb)
+- [ ] 15ch **[Opus medium]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bc)
+- [ ] 15ci **[Opus medium]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bd)
+- [ ] 15cj **[Opus medium]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk)
 
 *Ced's cards: ready for step 2 now (every earlier step done; Chrome, at most 2 at once)*
-- [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 16 Dec)
-- [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
-- [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 16 Dec)
-- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
-- [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
-- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
-- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
 - [ ] 15be **[Opus medium]** C3 Formulae, equations and moles, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
 - [ ] 15bf **[Opus medium]** C4 Ionic and covalent bonding, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
 - [ ] 15bg **[Opus medium]** C5 Air and the reactivity series, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
@@ -214,7 +215,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15bx **[Opus medium]** C7: apply your answers to the 15bw decisions, then step 2 Rebuild *after 15bw* (ready for step 2: 1b done 21 Dec in 15bw)
 - [ ] 15bi **[Opus medium]** CS4 Data structures and strings, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
 - [ ] 15bj **[Opus medium]** CS5 Subroutines, robust programming and testing, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
-- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 6 Dec)
 
 *Ced's cards: apply your decisions to Final sets, ready now (your answers recorded 16 Dec; Chrome, counts toward the 2)*
 - [ ] 15bl **[Opus medium]** Apply R2b decisions: History (Recovery, Weimar, Rise of Hitler, Nazi Germany; G2.06 redraw), rebuild Word files. Alex at hand for the first Chrome prompts
@@ -226,6 +226,14 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15br **[Opus medium]** Apply R2 decisions: CS1, CS2, rebuild Word files. Alex at hand for the first Chrome prompts
 
 *Ced's cards: waiting*
+- [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat *after 15cc* (waits for the fresh check 15cc and your answers to its decisions list)
+- [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cd* (waits for the fresh check 15cd and your answers to its decisions list)
+- [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat *after 15ce* (waits for the fresh check 15ce and your answers to its decisions list)
+- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cf* (waits for the fresh check 15cf and your answers to its decisions list)
+- [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cg* (waits for the fresh check 15cg and your answers to its decisions list)
+- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ch* (waits for the fresh check 15ch and your answers to its decisions list)
+- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ci* (waits for the fresh check 15ci and your answers to its decisions list)
+- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat *after 15cj* (waits for the fresh check 15cj and your answers to its decisions list)
 - [ ] 15bv **[Opus medium]** CS7: apply your answers to the 15bt decisions, then step 2 Rebuild *after 15bt and 15bu* (waits for the 15bt Duet check in the Duet lane, your answers to its decisions list, and the 15bu index rows)
 - [ ] 15bz **[Opus medium]** C8a: apply your answers to the 15by decisions, then step 2 Rebuild *after 15by* (waits for the 15by check and your answers to its decisions list)
 - [ ] 15cb **[Opus medium]** C8b: apply your answers to the 15ca decisions, then step 2 Rebuild *after 15ca* (waits for the 15ca check and your answers to its decisions list)
