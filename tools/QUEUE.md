@@ -174,7 +174,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
   - Done for the 7 sets under 10 MB, each with a "Duet check" report beside it on Drive: Biology 2b Molecules and Enzymes; DT Polymers, Metals, Composites, Smart materials; CS1; CS2. The other 9 are over the Drive connector's 10 MB limit; Alex chose 15 Dec 2026 to check them on the home PC: PC lane job R2b.
 - [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
 - [x] 15aw **[Opus medium]** CS6, 1b (done, Duet, 20 Dec 2026: no fact errors, 10 decisions; Alex answered all as recommended 21 Dec)
-- [ ] 15bt **[Opus medium]** CS7, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (PC lane)
+- [ ] 15bt **[Opus medium]** CS7, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (PC lane) (ready now: CS7 was built 20 Dec; frees 15bv)
 - [x] 15z **[Opus high]** CS7 (done, Duet, 20 Dec 2026: 8 cards, Draft v1, drafts on Drive; 1b is 15bt)
 - [ ] 15aa **[Opus high]** CS8
 - [ ] 15ab **[Opus high]** CS9
@@ -189,46 +189,59 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 **Running PC jobs in parallel (Alex, 20 Dec 2026).** At most 2 Chrome/ChatGPT jobs (step 2 rebuilds, apply jobs) at once: they share one Chrome and one ChatGPT Go account, whose image limit is the likely ceiling. Each chat uses its own ChatGPT tab and its own private upload page, names every download with its set code first (e.g. `B5 03_name chatgpt.png`) because all downloads land in `D:\Users\alexg\Downloads`, and re-reads `Ced\Revision Card Index.xlsx` just before every save. PC jobs with no Chrome step can run alongside them.
 
+**Ced's card jobs (sorted 21 Dec 2026).** Each group below says whether its jobs can start. "Ready" means every earlier step for that set is done (1 Build, 1b check, and Alex's decisions where the check asked for them). Chrome jobs (step 2 rebuilds and the apply jobs) run at most 2 at once; the 1b checks and the index job use no Chrome, so they can run beside them.
 
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
-- [x] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT) (done, Home, 20 Dec 2026; ticked 21 Dec)
-- [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat
-- [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
-- [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat
-- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
-- [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
-- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
-- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
-- [ ] 15be **[Opus medium]** C3 Formulae, equations and moles, step 2 Rebuild (restyles, Word file), one chat
-- [ ] 15bf **[Opus medium]** C4 Ionic and covalent bonding, step 2 Rebuild (restyles, Word file), one chat
-- [ ] 15bg **[Opus medium]** C5 Air and the reactivity series, step 2 Rebuild (restyles, Word file), one chat
-- [ ] 15bh **[Opus medium]** C6 Acids, salts and chemical tests, step 2 Rebuild (restyles, Word file), one chat
-- [ ] 15bi **[Opus medium]** CS4 Data structures and strings, step 2 Rebuild (restyles, Word file), one chat
-- [ ] 15bj **[Opus medium]** CS5 Subroutines, robust programming and testing, step 2 Rebuild (restyles, Word file), one chat
-- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat
-- [x] 15as **[Opus medium]** Ced cards step 2 Rebuild (done for B2, PC, 20 Dec 2026; split into 15ax to 15bk, one set each)
-- [x] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (done, School, 17 Dec 2026: 11 questions added)
-- [x] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a) (done, PC, 20 Dec 2026: two pages fixed, nothing for Alex)
+
+*Ced's cards: 1b checks and index, no Chrome, ready now (they free 15bz, 15cb and 15bv)*
+- [ ] 15by **[Opus medium]** C8a, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
+- [ ] 15ca **[Opus medium]** C8b, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
+- [ ] 15bu **[Opus medium]** CS7: add its 8 Draft v1 rows to the card index (Duet can't edit it)
+
+*Ced's cards: ready for step 2 now (every earlier step done; Chrome, at most 2 at once)*
+- [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 16 Dec)
+- [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
+- [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 16 Dec)
+- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
+- [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
+- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
+- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first (ready for step 2: 1b done 16 Dec)
+- [ ] 15be **[Opus medium]** C3 Formulae, equations and moles, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
+- [ ] 15bf **[Opus medium]** C4 Ionic and covalent bonding, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
+- [ ] 15bg **[Opus medium]** C5 Air and the reactivity series, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
+- [ ] 15bh **[Opus medium]** C6 Acids, salts and chemical tests, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
+- [ ] 15bx **[Opus medium]** C7: apply your answers to the 15bw decisions, then step 2 Rebuild *after 15bw* (ready for step 2: 1b done 21 Dec in 15bw)
+- [ ] 15bi **[Opus medium]** CS4 Data structures and strings, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
+- [ ] 15bj **[Opus medium]** CS5 Subroutines, robust programming and testing, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
+- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 6 Dec)
+
+*Ced's cards: apply your decisions to Final sets, ready now (your answers recorded 16 Dec; Chrome, counts toward the 2)*
 - [ ] 15bl **[Opus medium]** Apply R2b decisions: History (Recovery, Weimar, Rise of Hitler, Nazi Germany; G2.06 redraw), rebuild Word files. Alex at hand for the first Chrome prompts
 - [ ] 15bm **[Opus medium]** Apply R2b decisions: Chemistry 1a 1b Principles, 1c 1d 2a 2b Atoms, rebuild Word files. Alex at hand for the first Chrome prompts
 - [ ] 15bn **[Opus medium]** Apply R2b decisions: Biology 1, Human Nutrition (card 3 redraw), rebuild Word files. Alex at hand for the first Chrome prompts
 - [ ] 15bo **[Opus medium]** Apply R2b decisions: DT Timbers and Boards (2.1.2b quarter-sawn log redraw), rebuild Word file. Alex at hand for the first Chrome prompts
-- [x] 15at **[Opus medium]** Apply Alex's R2b decisions (split 20 Dec 2026 into 15bl, 15bm, 15bn, 15bo)
 - [ ] 15bp **[Opus medium]** Apply R2 decisions: Biology 2b Molecules and Enzymes, rebuild Word file. Alex at hand for the first Chrome prompts
 - [ ] 15bq **[Opus medium]** Apply R2 decisions: DT Polymers, Metals, Composites, Smart materials, rebuild Word files. Alex at hand for the first Chrome prompts
 - [ ] 15br **[Opus medium]** Apply R2 decisions: CS1, CS2, rebuild Word files. Alex at hand for the first Chrome prompts
+
+*Ced's cards: waiting*
+- [ ] 15bv **[Opus medium]** CS7: apply your answers to the 15bt decisions, then step 2 Rebuild *after 15bt and 15bu* (waits for the 15bt Duet check in the Duet lane, your answers to its decisions list, and the 15bu index rows)
+- [ ] 15bz **[Opus medium]** C8a: apply your answers to the 15by decisions, then step 2 Rebuild *after 15by* (waits for the 15by check and your answers to its decisions list)
+- [ ] 15cb **[Opus medium]** C8b: apply your answers to the 15ca decisions, then step 2 Rebuild *after 15ca* (waits for the 15ca check and your answers to its decisions list)
+
+*Ced's cards: done*
+- [x] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT) (done, Home, 20 Dec 2026; ticked 21 Dec)
+- [x] 15as **[Opus medium]** Ced cards step 2 Rebuild (done for B2, PC, 20 Dec 2026; split into 15ax to 15bk, one set each)
+- [x] 15at **[Opus medium]** Apply Alex's R2b decisions (split 20 Dec 2026 into 15bl, 15bm, 15bn, 15bo)
 - [x] 15av **[Opus medium]** Apply Alex's R2 decisions (split 20 Dec 2026 into 15bp, 15bq, 15br)
 - [x] 15bs **[Opus medium]** CS6 (done, PC, 21 Dec 2026: decisions applied, step 2 Rebuild, Word file, index Final)
-- [ ] 15bu **[Opus medium]** CS7: add its 8 Draft v1 rows to the card index (Duet can't edit it)
-- [ ] 15bv **[Opus medium]** CS7: apply your answers to the 15bt decisions, then step 2 Rebuild *after 15bt and 15bu*
 - [x] 15bw **[Opus medium]** C7, 1b (done, PC, 21 Dec 2026: no fact errors; Alex approved all 3 changes and flags 1–7; applied in 15bx)
-- [ ] 15bx **[Opus medium]** C7: apply your answers to the 15bw decisions, then step 2 Rebuild *after 15bw*
-- [ ] 15by **[Opus medium]** C8a, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
-- [ ] 15bz **[Opus medium]** C8a: apply your answers to the 15by decisions, then step 2 Rebuild *after 15by*
-- [ ] 15ca **[Opus medium]** C8b, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
-- [ ] 15cb **[Opus medium]** C8b: apply your answers to the 15ca decisions, then step 2 Rebuild *after 15ca*
 - [x] R2b **[Opus high]** (done, PC, 16 Dec 2026: 9 "Duet check" reports saved beside the sets; 10 errors, 30 to confirm) Fact check of the 9 finished Ced card sets too big for the Drive connector (R2 checked the other 7 in Duet). Oldest first, in `D:\Claude\Ced\<Subject>\`: History Recovery; Chemistry 1c 1d 2a 2b Atoms Periodic Table and Groups; History Weimar Republic 1918-23; History Rise of Hitler 1919-33; History Nazi Germany 1933-39; Biology 1 Cells and Transport; Biology Human Nutrition; Chemistry 1a 1b Principles of Chemistry; DT Timbers and Boards (each the "... Revision Cards.docx" Word file). For each: read the fronts (images in word/media) and the backs, check every fact, spec wording, card ID and back question against the sources, and save a NEW file "<Word file name without .docx> - Duet check.md" beside the set, laid out like the 7 R2 reports already there (e.g. "Biology 2b Molecules and Enzymes Revision Cards - Duet check.md": Summary, Errors to fix, To confirm, Card by card, Could not check). Sources: Biology and Chemistry spec checklists and revision guides (scanned; render pages) in the subject folder, mark schemes in each subject's past-paper folders (Biology 4BI1 1B; Chemistry 4CH1 1C, Double Award); History `int-gcse-history-specification.pdf`, the textbook `German Dictator (2).pdf` (dates and figures must match it) and the 4HI1 Paper 1 mark schemes in History\Resources; DT the CIE spec and cut-down spec, `CIE IGCSE Textbook - Section 3 Resistant Materials.pdf`, the school slides and the 0445 mark schemes in DT\Resources. Never edit, rename or delete a card set or any other file; new report files only. The `ced-revision-cards` skill has the check rules (section 5).
+
+*Other PC jobs*
+- [x] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (done, School, 17 Dec 2026: 11 questions added)
+- [x] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a) (done, PC, 20 Dec 2026: two pages fixed, nothing for Alex)
 - [ ] 13h **[Opus high]** Rebuild the E1 & E2 Topic Test HL (topic-test skill). Needs Alex's new Pack Builder order: paste it with "PC: next job"
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 - [ ] 21l **[Opus high]** Games engine split out of Battleships, then the classroom games skill *after 21j*
