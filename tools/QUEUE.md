@@ -121,7 +121,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
   - For Alex: 1. Do README steps 1 to 4 in `escape-rooms/progress/README.md` at school (new Sheet, paste `Code.gs`, run `setup`, deploy as a web app, Anyone). 2. Give the web app URL to a session (\"12d: the script URL is ...\") so it goes in `escape-rooms/progress-config.js`; if the school account refuses \"Anyone\", say so and we deploy from the personal account. 3. Trial it in one lesson (section 4) with `teacher.html`.
 - Group tasks, split into one job per step (Alex, 20 Dec 2026; detail in `TODO.md` section 12, "How these tasks run"). **★ = Fable, must be done by 31 Dec 2026** (no Fable from January), so the Fable steps and the designs they need come first. Logic checks run in the Escape Rooms and Group Work project.
 - [x] 12i **[Fable high]** ★ Tea Room Cold Case: design logic check *after 12e* (done, Home, 20 Dec 2026; Alex's answers recorded 20 Dec 2026)
-- [>] 12k **[Fable high]** ★ Tea Room Cold Case: pictures *after 12i* (part 1, the ChatGPT scenes and portraits, running, PC, 20 Dec 2026; part 2, the three SVG diagrams, still needs Fable by 31 Dec)
+- [ ] 12k **[Fable high]** ★ Tea Room Cold Case: pictures, part 2: the three SVG diagrams *after 12i* (part 1, the ChatGPT scenes and portraits, done PC 20 Dec 2026)
 - [ ] 12j **[Opus high]** Tea Room Cold Case: write *after 12i*
 - [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
 - [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
