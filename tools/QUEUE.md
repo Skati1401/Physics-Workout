@@ -61,7 +61,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [>] 5o **[Opus high]** IAL CP10 (nice to have) (running, School, 20 Dec 2026)
-- [ ] 5p **[Opus high]** IAL CP11 (nice to have)
+- [>] 5p **[Opus high]** IAL CP11 (nice to have) (running, School, 20 Dec 2026)
 - [ ] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab (nice to have: Unit 1 taught, Alex 20 Dec 2026) *after 9al*
 - [ ] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) *after 9an*
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
