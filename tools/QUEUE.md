@@ -174,7 +174,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] R2 (done, Duet, 15 Dec 2026) Independent fact check of each finished non-physics card set (repeat this job until none are left): take the oldest finished set with no check report, check every fact against the spec and mark schemes, and save "<set> - Duet check.md" beside it.
   - Done for the 7 sets under 10 MB, each with a "Duet check" report beside it on Drive: Biology 2b Molecules and Enzymes; DT Polymers, Metals, Composites, Smart materials; CS1; CS2. The other 9 are over the Drive connector's 10 MB limit; Alex chose 15 Dec 2026 to check them on the home PC: PC lane job R2b.
 - [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
-- [ ] 15aw **[Opus medium]** CS6, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–9); applying his answers and step 2 are 15bs (PC lane)
+- [>] 15aw **[Opus medium]** CS6, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–9); applying his answers and step 2 are 15bs (PC lane) (running, Duet, 20 Dec 2026)
 - [>] 15z **[Opus high]** CS7 (running, Duet, 20 Dec 2026)
 - [ ] 15aa **[Opus high]** CS8
 - [ ] 15ab **[Opus high]** CS9
