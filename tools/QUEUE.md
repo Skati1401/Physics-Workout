@@ -194,7 +194,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
 
-*Ced's cards: 1b checks and index, no Chrome, ready now (they free the step 2 jobs that wait on them)*
+*Ced's cards: 1b checks and index, ready now, no Chrome except 15cc and 15ce (they free the step 2 jobs that wait on them)*
 - [ ] 15by **[Opus medium]** C8a, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
 - [ ] 15ca **[Opus medium]** C8b, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
 - [ ] 15bu **[Opus medium]** CS7: add its 8 Draft v1 rows to the card index (Duet can't edit it)
