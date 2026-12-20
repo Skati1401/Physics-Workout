@@ -1,13 +1,13 @@
 /* ================= IA practice: the simple pendulum (everything about this experiment) =================
-   The engine (tools/ia-gen/engine.js) reads only X. Blocks marked DRAFT are Alex's to replace; while X.draft is true
-   each shows a "DRAFT — replace" tag on the page and a note in the Word report:
+   The engine (tools/ia-gen/engine.js) reads only X. Alex checked and replaced the DRAFT blocks on 20 Dec 2026 (draft:false);
+   while X.draft is true each shows a "DRAFT — replace" tag on the page and a note in the Word report:
      1. X.model     research question, apparatus and method steps (the steps keep their tags: the step 1 questions find them by tag)
      2. X.diagram() Figure 1
      3. X.ck        the eight checklists (one per report section); every item must be asked about (iaCoverage() checks on load)
      4. X.sources   the sources of error step 8 recognises in what students type
    Young's double slit will be a second folder beside this one with its own data.js. */
 const X={
-  draft:true,
+  draft:false,
   name:'Simple pendulum',
   file:'Pendulum IA',                      // file names: "Pendulum IA results.xlsx", "Pendulum IA report.docx"
   model:{
@@ -22,14 +22,14 @@ const X={
       {tags:['fiducial'],text:'Place the fiducial marker at the equilibrium position of the bob and look at it at eye level, so that the stopwatch is always started and stopped as the bob crosses the same point.'},
       {tags:['amplitude'],text:'Pull the bob aside to the marked card, which gives an angle of about 5° (less than 10°), and release it without pushing.'},
       {tags:['nosc'],text:'Time 10 complete oscillations, starting and stopping the stopwatch as the bob passes the marker moving in the same direction. Timing 10 oscillations instead of one makes reaction time a much smaller fraction of the reading. Record the time t to 0.01 s.'},
-      {tags:['repeats'],text:'Repeat the timing three times at each length and record all three values. If one value is far from the other two, time it again.'}
+      {tags:['repeats'],text:'After taking the times at each length, repeat the whole experiment two more times, recording all three values. If one value is far from the other two, time it again.'}
     ]
   },
   accepted:{v:9.81,text:'9.81 m s⁻²'},
   secs:[['meth','Method and diagram'],['var','Variables'],['raw','Raw data'],['proc','Processed data'],['graph','Graph'],['an','Max and min lines'],['cc','Conclusion'],['ev','Evaluation']],
   givenCk:['M1','M2','M3','M5'],   // met by the model method itself: ticked without a question
   stepSecs:{s1:'meth',s2:'var',s3:'raw',s4:'proc',s5:'graph',s6:'an',s7:'cc',s8:'ev'},
-  // DRAFT checklists, from Alex's Physics IA Checklist, cut down to what this practice asks.
+  // checklists, from Alex's Physics IA Checklist, cut down to what this practice asks (checked by Alex, 20 Dec 2026).
   ck:{
     meth:[
       ['M1','The range of the independent variable (with units) and how the dependent variable is measured are stated.'],
@@ -213,9 +213,9 @@ const X={
       pos:'T² is larger than expected for every length, as if each true length were longer than the one measured: l may have been measured to a point above the centre of the bob (e.g. its top), or the thread slips at the pivot',
       neg:'T² is smaller than expected for every length, as if each true length were shorter than the one measured: l may have been measured to a point below the centre of the bob (e.g. its bottom)'}},
 
-  /* ---------- step 8: the sources of error the evaluation table recognises (DRAFT) ---------- */
+  /* ---------- step 8: the sources of error the evaluation table recognises (checked by Alex, 20 Dec 2026; 'catch' added) ---------- */
   // step 8: students type the source; it is matched to the first source whose name fits, in srcOrder
-  srcOrder:['pivot','amp','react','count','draught','lmeas'],
+  srcOrder:['catch','pivot','amp','react','count','draught','lmeas'],
   sources:[
     {id:'react',t:'R',ev:'scatter',name:/reaction|start(ing)? and stop|stopwatch|human timing|timing by hand/i,label:'Reaction time when starting and stopping the stopwatch',
       imp:/video|slow.?motion|phone|camera|light.?gate|photogate|data.?logger|sensor|automatic|more oscillations|20 oscillations|longer|stopwatch in (the )?frame/i},
@@ -223,6 +223,8 @@ const X={
       imp:/marker|fiducial|pointer|light.?gate|photogate|counter|tally|video|pin|clicker/i},
     {id:'draught',t:'R',ev:'scatter',name:/draught|draft|air (current|movement|flow)|wind|breeze|fan/i,label:'Draughts disturbing the swing',
       imp:/shield|screen|window|door|cardboard|enclos|draught.?free|box|still air/i},
+    {id:'catch',t:'R',ev:'scatter',name:/snag|caught|catch(es|ing)? on|(touch|hit|rub|knock|bang|bump)(s|es|ed|ing)?( on| against| into)? (the |a )?(clamp|stand|apparatus|boss|rod|retort)/i,label:'The thread catching on the clamp or stand during a run',
+      imp:/clear|away from|parallel|plane|watch|check|repeat|redo|re-?time|discard|ignore|stick(s|ing)? out|overhang|further|longer arm|move the (clamp|stand)/i},
     {id:'lmeas',t:'S',ev:'intercept',name:/length|centre|center|top of the bob|bottom of the bob|metre rule|meter rule|ruler|parallax|\bl\b/i,label:'Measuring l: the centre of the bob judged by eye, or to its top or bottom',
       imp:/vernier|calliper|caliper|micrometer|set.?square|diameter|radius|half|centre of mass|center of mass|measure the bob/i},
     {id:'pivot',t:'S',ev:'intercept',name:/slip|pivot|clamp|stretch/i,label:'The thread slipping at the pivot, so l is longer than measured',
@@ -377,7 +379,7 @@ const X={
   }
 };
 
-/* the diagram (Figure 1). DRAFT. Fixed colours on white, so it looks the same on the page and in the Word report. */
+/* the diagram (Figure 1), kept by Alex 20 Dec 2026. Fixed colours on white, so it looks the same on the page and in the Word report. */
 X.diagram=function(){
   const f='font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#222"';
   let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img" aria-label="A simple pendulum: a bob on a thread clamped to a retort stand, with a metre rule, a fiducial marker at the equilibrium position, a stopwatch, and an eye looking across at the bob. The length l is measured from the pivot to the centre of the bob, and the release angle is less than 10 degrees.">';
