@@ -84,7 +84,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes (done, Home, 20 Dec 2026)
 - [x] 15l **[Opus medium]** C4 Bonding, fixes (done, Home, 20 Dec 2026: Alex agreed all 5 decisions; cards 4, 7 and 8 changed; restyles and Word file are now 15as)
 - [>] 15m **[Opus medium]** C5 Air and reactivity series, fixes (running, Home, 20 Dec 2026)
-- [ ] 15n **[Opus medium]** C6 Acids, salts and tests, fixes
+- [>] 15n **[Opus medium]** C6 Acids, salts and tests, fixes (running, Home, 20 Dec 2026)
 - [ ] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT)
 - [ ] 15t **[Opus medium]** CS4, fixes then step 2
 - [ ] 15u **[Opus medium]** D6a Making processes 1, fixes
