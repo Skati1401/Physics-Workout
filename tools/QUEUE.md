@@ -222,7 +222,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15bs **[Opus medium]** CS6 (done, PC, 21 Dec 2026: decisions applied, step 2 Rebuild, Word file, index Final)
 - [ ] 15bu **[Opus medium]** CS7: add its 8 Draft v1 rows to the card index (Duet can't edit it)
 - [ ] 15bv **[Opus medium]** CS7: apply your answers to the 15bt decisions, then step 2 Rebuild *after 15bt and 15bu*
-- [>] 15bw **[Opus medium]** C7, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15bx (running, PC, 21 Dec 2026)
+- [x] 15bw **[Opus medium]** C7, 1b (done, PC, 21 Dec 2026: no fact errors; Alex approved all 3 changes and flags 1–7; applied in 15bx)
 - [ ] 15bx **[Opus medium]** C7: apply your answers to the 15bw decisions, then step 2 Rebuild *after 15bw*
 - [ ] 15by **[Opus medium]** C8a, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
 - [ ] 15bz **[Opus medium]** C8a: apply your answers to the 15by decisions, then step 2 Rebuild *after 15by*
