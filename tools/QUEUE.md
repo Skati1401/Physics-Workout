@@ -57,7 +57,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [x] 5h **[Opus high]** IAL CP1 (nice to have) (done, School, 19 Dec 2026)
 - [x] 5j **[Opus high]** IAL CP3 (nice to have) (done, School, 20 Dec 2026; Alex chose A1 and B1 on 20 Dec: the starting load is in, with its reason, and there are no questions on the animation)
-- [ ] 19e **[Sonnet medium]** command-words.html: match cards too wide at phone width
+- [>] 19e **[Sonnet medium]** command-words.html: match cards too wide at phone width (running, School, 20 Dec 2026)
 - [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [ ] 5o **[Opus high]** IAL CP10 (nice to have)
