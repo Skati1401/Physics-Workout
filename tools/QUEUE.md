@@ -91,8 +91,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15n **[Opus medium]** C6 Acids, salts and tests, fixes (done, Home, 20 Dec 2026: Alex agreed all 4 cuts and kept flags 1–7; cards 2, 6, 10, 11 changed; restyles and Word file are now 15as)
 - [x] 15t **[Opus medium]** CS4, fixes (session check, flags 1–7 + 6 ChatGPT points) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed both cuts, cards 4 and 6 changed, Draft v2; restyles and Word file are now 15as)
 - [x] 15x **[Opus medium]** CS5, fixes (session check, flags 1–10) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed all 4 fixes, cards 3 and 6 Draft v2; restyles and Word file are now 15as)
-- [ ] 15aw **[Opus medium]** CS6, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–9); applying his answers and step 2 are 15bs (PC lane)
-- [ ] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT)
 - [x] 15u **[Opus medium]** D6a Making processes 1, fixes (found done 20 Dec 2026: finished 6 Dec, flags kept by Alex, ChatGPT check run; restyles and Word file are now 15as)
 - [x] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length) (done, PC, 20 Dec 2026)
 - [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
@@ -100,14 +98,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15v **[Opus high]** C7 Energetics, rates and reversible reactions
 - [ ] 15w **[Opus high]** C8 Organic chemistry
 - [x] 15y **[Opus high]** CS6 (done, PC, 20 Dec 2026: 1 Build, 7 cards, Draft v1; 1b is now 15aw)
-- [ ] 15z **[Opus high]** CS7
-- [ ] 15aa **[Opus high]** CS8
-- [ ] 15ab **[Opus high]** CS9
-- [ ] 15ac **[Opus high]** CS10
-- [ ] 15ad **[Opus high]** CS11
-- [ ] 15ae **[Opus high]** CS12
-- [ ] 15af **[Opus high]** CS13
-- [ ] 15ag **[Opus high]** CS14
 - [ ] 15ah **[Opus high]** D6b Making processes 2
 - [ ] 15ai **[Opus high]** D7 Commercial manufacturing
 - [ ] 15aj **[Opus high]** D8 Product analysis
@@ -117,7 +107,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15an **[Opus high]** D12 Designing and communicating
 - [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
 - [x] 15aq **[Opus medium]** English Language: decide the spec (R1 done) (decided by Alex, 20 Dec 2026: 4EA1)
-- [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 - [x] 18c **[Opus high]** Site review IGCSE/KS3 step 3 (done, Duet, 16 Dec 2026)
 - [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
 - [x] 18e **[Opus high]** Site review IGCSE/KS3 step 5 (done, Duet, 16 Dec 2026)
@@ -176,16 +165,33 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## Duet lane (Claude Duet, free credit)
 
+**Running Duet jobs in parallel (Alex, 20 Dec 2026).** Up to 3 Duet jobs at once; the claim step stops two taking the same job. They share Alex's usage limits, so more than 3 mostly means hitting the limit sooner. Duet has no PC: it reads the synced Claude folder on the school Drive (10 MB per file) and saves only new files there. So only card jobs whose sources are all under 10 MB are in this lane; C7, C8, D6b to D12 and the Maths plan stay in the Home lane, as the Chemistry guide (93 MB), DT textbook (81 MB) and CGP Maths guide (211 MB) are too big. Index rows, renames, Word builds and anything that overwrites a file go into the set's next open item (or a new PC-lane item), never only into the hand-off. First runs here skip the stage 1 ChatGPT check: the step 2 chat runs it.
+
+
 - [x] R1 (done, Duet, 15 Dec 2026; Alex ran the .bat 16 Dec 2026: 59 files in `Ced\English`) Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
   - Done: Alex ran "Get Ced English specs and papers.bat" (now in Ced's card folder on Drive; read me beside it) on the home PC: it downloads the 4EA1, 4ET1 and 4EB1 specs and 59 public papers and mark schemes (Nov 2025, June 2025, Nov 2024, plus June 2024 R papers) into an English folder. Alex confirmed 15 Dec 2026 that Ced takes 4EA1 (R papers), so the 4EB1 files are not needed. Not found: June 2026 papers (centre login only). Maths 4MA1 spec and papers were already there.
 - [x] R2 (done, Duet, 15 Dec 2026) Independent fact check of each finished non-physics card set (repeat this job until none are left): take the oldest finished set with no check report, check every fact against the spec and mark schemes, and save "<set> - Duet check.md" beside it.
   - Done for the 7 sets under 10 MB, each with a "Duet check" report beside it on Drive: Biology 2b Molecules and Enzymes; DT Polymers, Metals, Composites, Smart materials; CS1; CS2. The other 9 are over the Drive connector's 10 MB limit; Alex chose 15 Dec 2026 to check them on the home PC: PC lane job R2b.
 - [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
+- [ ] 15aw **[Opus medium]** CS6, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–9); applying his answers and step 2 are 15bs (PC lane)
+- [ ] 15z **[Opus high]** CS7
+- [ ] 15aa **[Opus high]** CS8
+- [ ] 15ab **[Opus high]** CS9
+- [ ] 15ac **[Opus high]** CS10
+- [ ] 15ad **[Opus high]** CS11
+- [ ] 15ae **[Opus high]** CS12
+- [ ] 15af **[Opus high]** CS13
+- [ ] 15ag **[Opus high]** CS14
+- [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 
 ## PC lane (personal account, home PC on)
 
+**Running PC jobs in parallel (Alex, 20 Dec 2026).** At most 2 Chrome/ChatGPT jobs (step 2 rebuilds, apply jobs) at once: they share one Chrome and one ChatGPT Go account, whose image limit is the likely ceiling. Each chat uses its own ChatGPT tab and its own private upload page, names every download with its set code first (e.g. `B5 03_name chatgpt.png`) because all downloads land in `D:\Users\alexg\Downloads`, and re-reads `Ced\Revision Card Index.xlsx` just before every save. PC jobs with no Chrome step can run alongside them.
+
+
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
+- [ ] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT)
 - [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat
 - [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first
 - [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat
