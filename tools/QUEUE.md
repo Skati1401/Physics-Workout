@@ -119,7 +119,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
   - For Alex: answer the 18 decisions in `18l step 6 - findings list.md` (Site review folder), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. Real choices: 2 (IB/IAL workout size: 20 to 45 min, 9 tabs, split radioactive-decay), 8 (frame radiation-in-fields; new IAL Unit 4 workouts item), 9 (cut the Bridge Game from resonance-practical), 14 (max/min lines: cut the Data Skills tab), 16 (Graphs at IAL/IB: untick Plot and Spot an Anomaly). Decision 17 answered (20 Dec 2026): the Part 1 fixes for groups 2 to 8 are all OK as written. Alex answered the rest on 20 Dec 2026 (recorded in the findings list, "Answers to Part 2"): 1, 9 to 13, 15 as recommended; 2 IB/IAL workouts 20 to 40 min and up to 9 tabs, never remove equations from a Calculations tab, count it as 3 cards (about 4.5 min) in the time estimate, so nothing is split or trimmed, and radioactive-decay keeps its 10 tabs; 3 becomes SI base-units items, 4 dropped (new papers checked; Alex confirmed); 5 no; 8 no (no Unit 2 or 4 workouts, no radiation-in-fields frame; practicals fine); 16 yes; 18 yes if radioactive-decay stays within 40 min. Then 6: yes, swap one Which expression? MCQ into each of the 7 workouts; 7/14: merge data-skills and uncertainties into one Practical Paper trainer, now TODO 10i. All 18 answered; R-site acts on them.
 - [?] 12d **[Opus high]** Live teacher progress screen for the group tasks (queued by Alex, 20 Dec 2026; step 2's Apps Script is pasted and deployed by Alex at school, step 4 is his trial lesson) (sections 1 to 3 done, Home, 20 Dec 2026: waiting for Alex to deploy the script)
   - For Alex: 1. Do README steps 1 to 4 in `escape-rooms/progress/README.md` at school (new Sheet, paste `Code.gs`, run `setup`, deploy as a web app, Anyone). 2. Give the web app URL to a session (\"12d: the script URL is ...\") so it goes in `escape-rooms/progress-config.js`; if the school account refuses \"Anyone\", say so and we deploy from the personal account. 3. Trial it in one lesson (section 4) with `teacher.html`.
-- Group tasks, split into one job per step (Alex, 20 Dec 2026; detail in `TODO.md` section 12, "How these tasks run"). **★ = Fable, must be done by 31 Dec 2026** (no Fable from January), so the Fable steps and the designs they need come first. Logic checks run in the Escape Rooms and Group Work project.
+- Group tasks, split into one job per step (Alex, 20 Dec 2026; detail in `TODO.md` section 12, "How these tasks run"). **★ = Fable, must be done by 9 Jan 2027** (no Fable from 10 Jan 2027), so the Fable steps and the designs they need come first. Logic checks run in the Escape Rooms and Group Work project.
 - [x] 12i **[Fable high]** ★ Tea Room Cold Case: design logic check *after 12e* (done, Home, 20 Dec 2026; Alex's answers recorded 20 Dec 2026)
 - [x] 12k **[Fable high]** ★ Tea Room Cold Case: pictures *after 12i* (done: part 1, the ChatGPT scenes and portraits, PC 20 Dec 2026; part 2, the three SVG diagrams, Fable, PC linked, 21 Dec 2026)
 - [x] 12j **[Opus high]** Tea Room Cold Case: write *after 12i* (done, PC linked, 21 Dec 2026: Master Map v2 and Student Text v2)
@@ -127,9 +127,9 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
 - [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
 - [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
-- [ ] 12t **[Fable high]** ★ Roller Coaster: pictures *after 12s*
+- [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s*
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
-- [ ] 12z **[Fable high]** ★ Space probe: pictures *after 12y*
+- [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [x] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (done, PC, 21 Dec 2026; built with the 12f group-of-3 change)
 - [ ] 12m **[Opus medium]** Tea Room Cold Case: Word files *after 12l and 12al*
 - [ ] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat *after 12m*
@@ -137,16 +137,19 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al and 12l*
 - [ ] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p*
 - [ ] 12u **[Opus high]** Roller Coaster: write *after 12s and 2r*
-- [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12u and 12t*
+- [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
+- [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12u, 12am and 12t*
 - [ ] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat *after 12v*
 - [ ] 12aa **[Opus high]** Space probe: write *after 12y*
-- [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa and 12z*
+- [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
+- [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
 - [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12ab*
 - [ ] 12b **[Opus high]** Riverside (nice to have): design sign-off (in December if its Fable steps are wanted)
 - [ ] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b*
-- [ ] 12af **[Fable high]** ★ Riverside: pictures *after 12ae*
+- [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
 - [ ] 12ag **[Opus high]** Riverside: write *after 12ae*
-- [ ] 12ah **[Opus high]** Riverside: build and tests *after 12ag, 12af and 12l*
+- [ ] 12ao **[Fable high / Opus high]** Riverside: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12ag*
+- [ ] 12ah **[Opus high]** Riverside: build and tests *after 12ag, 12ao, 12af and 12l*
 - [ ] 12ai **[Opus medium]** Riverside: Word files *after 12ah*
 - [ ] 12aj **[Opus high]** Riverside: integrity check, fresh chat *after 12ai*
 
