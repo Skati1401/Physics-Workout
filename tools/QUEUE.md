@@ -123,6 +123,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 18i **[Opus high]** Site review IB/IAL step 3 (done, Duet, 17 Dec 2026)
 - [x] 18j **[Opus high]** Site review IB/IAL step 4 (done, Duet, 17 Dec 2026)
 - [x] 18k **[Opus high]** Site review IB/IAL step 5 (done, School, 18 Dec 2026)
+- [?] 18l **[Opus high]** Site review IB/IAL step 6 (done, PC, 20 Dec 2026: the Sheet and the findings list)
+  - For Alex: answer the 18 decisions in `18l step 6 - findings list.md` (Site review folder), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. Real choices: 2 (IB/IAL workout size: 20 to 45 min, 9 tabs, split radioactive-decay), 8 (frame radiation-in-fields; new IAL Unit 4 workouts item), 9 (cut the Bridge Game from resonance-practical), 14 (max/min lines: cut the Data Skills tab), 16 (Graphs at IAL/IB: untick Plot and Spot an Anomaly). Decision 17: check the Part 1 fixes for groups 2 to 8, which no file had written down.
 - [ ] 12d **[Opus high]** Live teacher progress screen for the group tasks (queued by Alex, 20 Dec 2026; step 2's Apps Script is pasted and deployed by Alex at school, step 4 is his trial lesson)
 - [ ] 12e **[Opus high, then Fable high]** Radioactivity whodunnit (Fable pictures first)
 - [ ] 12f **[Opus high, then Fable high]** Whodunnit IAL and IB layer
