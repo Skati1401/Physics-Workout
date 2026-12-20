@@ -175,7 +175,7 @@ def page_kind(path, card, listkind):
     if path.endswith('-practical.html'): return 'practical'
     if path.startswith('ia-') or path == 'ia.html': return 'ia'
     if 'units-and-terms' in path: return 'workout (units and terms)'
-    if re.search(r'trainer|generator|calculations|multi-step|graphs\.html|data-skills|uncertainties|command-words|six-mark|6-mark|show-that', path): return 'exam skills'
+    if re.search(r'trainer|generator|calculations|multi-step|graphs\.html|data-skills|uncertainties|practical-paper|command-words|six-mark|6-mark|show-that', path): return 'exam skills'
     return 'workout'
 
 def main():
