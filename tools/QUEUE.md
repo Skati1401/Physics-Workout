@@ -90,7 +90,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15m **[Opus medium]** C5 Air and reactivity series, fixes (done, Home, 20 Dec 2026: Alex agreed all 7; 5 cuts applied, Draft v3; restyles and Word file are now 15as)
 - [x] 15n **[Opus medium]** C6 Acids, salts and tests, fixes (done, Home, 20 Dec 2026: Alex agreed all 4 cuts and kept flags 1–7; cards 2, 6, 10, 11 changed; restyles and Word file are now 15as)
 - [x] 15t **[Opus medium]** CS4, fixes (session check, flags 1–7 + 6 ChatGPT points) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed both cuts, cards 4 and 6 changed, Draft v2; restyles and Word file are now 15as)
-- [>] 15x **[Opus medium]** CS5, fixes (session check, flags 1–10) then step 2 (built 30 Nov 2026, Draft v1; found 20 Dec 2026) (running, PC, 20 Dec 2026)
+- [x] 15x **[Opus medium]** CS5, fixes (session check, flags 1–10) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed all 4 fixes, cards 3 and 6 Draft v2; restyles and Word file are now 15as)
 - [ ] 15aw **[Opus medium]** CS6, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–9), then step 2 after his answers
 - [ ] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT)
 - [x] 15u **[Opus medium]** D6a Making processes 1, fixes (found done 20 Dec 2026: finished 6 Dec, flags kept by Alex, ChatGPT check run; restyles and Word file are now 15as)
@@ -161,7 +161,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
-- [>] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B2, B5 to B11, C3 to C6, CS4, D6a so far. Alex at hand for the first Chrome prompts (running, PC, 20 Dec 2026)
+- [>] 15as **[Opus medium]** Ced cards step 2 Rebuild (restyles, Word file) for sets whose fixes are done: B2, B5 to B11, C3 to C6, CS4, CS5, D6a so far. Alex at hand for the first Chrome prompts (running, PC, 20 Dec 2026)
 - [x] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (done, School, 17 Dec 2026: 11 questions added)
 - [x] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a) (done, PC, 20 Dec 2026: two pages fixed, nothing for Alex)
 - [ ] 15at **[Opus medium]** Apply Alex's R2b decisions to the 9 PC-checked Ced card sets (incl. 3 redraws: Human Nutrition card 3, History Recovery G2.06, DT 2.1.2b quarter-sawn log), rebuild their Word files. Alex at hand for the first Chrome prompts
