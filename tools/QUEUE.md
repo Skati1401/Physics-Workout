@@ -63,7 +63,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 5o **[Opus high]** IAL CP10 (nice to have) (done, School, 20 Dec 2026)
 - [x] 5p **[Opus high]** IAL CP11 (nice to have) (done, School, 20 Dec 2026; Alex chose 1.1 and 2.1 on 20 Dec: no questions on the animation this year, and the plot keeps its half-a-small-square tolerance)
 - [ ] 10i **[Opus high]** Practical Paper trainer, IAL and IB: merge Data Skills and Uncertainties, add the missing kinds (18l)
-- [ ] 9ar **[Opus medium]** Drag written F_D at IAL on free-body-diagrams, inclined-plane and newtons-laws (from 9am, Alex 20 Dec 2026)
+- [x] 9ar **[Opus medium]** Drag written F_D at IAL on free-body-diagrams, inclined-plane and newtons-laws (from 9am, Alex 20 Dec 2026) (done, School, 21 Dec 2026)
 - [x] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab (nice to have: Unit 1 taught, Alex 20 Dec 2026) (done, School, 20 Dec 2026)
 - [x] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) (done, School, 20 Dec 2026; to check: the two rows in `tools/REVIEW.md`)
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
