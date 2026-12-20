@@ -118,8 +118,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 18c **[Opus high]** Site review IGCSE/KS3 step 3 (done, Duet, 16 Dec 2026)
 - [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
 - [x] 18e **[Opus high]** Site review IGCSE/KS3 step 5 (done, Duet, 16 Dec 2026)
-- [?] 18f **[Opus high]** Site review IGCSE/KS3 step 6 (decisions list done, Duet, 17 Dec 2026; the Sheet still to do)
-  - Alex answered the 34 decisions (18 Dec 2026; recorded on the 18f line in `TODO.md`): all as recommended except 6 (keep free electrons), 32 (later, as 10h), 33 (no equation practice) and 34 (only markable kinds: questions, ordering, cloze). Still to do: the Sheet.
+- [x] 18f **[Opus high]** Site review IGCSE/KS3 step 6 (done: decisions list Duet 17 Dec 2026, Sheet personal account 20 Dec 2026)
+  - Alex answered the 34 decisions (18 Dec 2026; recorded on the 18f line in `TODO.md`): all as recommended except 6 (keep free electrons), 32 (later, as 10h), 33 (no equation practice) and 34 (only markable kinds: questions, ordering, cloze).
 - [x] 18i **[Opus high]** Site review IB/IAL step 3 (done, Duet, 17 Dec 2026)
 - [x] 18j **[Opus high]** Site review IB/IAL step 4 (done, Duet, 17 Dec 2026)
 - [x] 18k **[Opus high]** Site review IB/IAL step 5 (done, School, 18 Dec 2026)
