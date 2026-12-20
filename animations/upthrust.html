@@ -157,7 +157,7 @@
   .jump button{min-height:34px;padding-block:4px;}
   #up-eq{font-size:12.5px;}
   .embed .side>.pickers{order:-1;}
-  .qmode #up-btns>button:not(.to-q), .qmode #up-sliders, .qmode .cgrid, .qmode .jumpwrap, .qmode #up-note, .qmode #up-work, .qmode #up-stats{display:none;}
+  .qmode #up-btns>button:not(.to-q), .qmode #up-sliders, .qmode #up-cgrid1, .qmode #up-cgrid2, .qmode .jumpwrap, .qmode #up-note, .qmode #up-work, .qmode #up-stats{display:none;}
   @media (max-width:560px){ .sliders{grid-template-columns:1fr;} .stats .stat.hi{grid-column:auto;} }
   @media (max-height:700px) and (min-width:861px){ .note{min-height:108px;} .stat{padding:3px 8px;} .btn{min-height:40px;padding-block:6px;} }
   .note .slowed{color:var(--ink-soft);font-size:.92em;}
@@ -194,7 +194,14 @@
   .qsum b{font-family:var(--font-mono);}
   .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
   .qcard [hidden]{display:none!important;}
-  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button{min-height:34px;padding-block:4px;font-size:13px;} }
+  .qdata{font:12.5px/1.5 var(--font-mono);color:var(--ink-soft);margin:0;display:flex;flex-wrap:wrap;gap:0 14px;}
+  .qdata span{white-space:nowrap;}
+  .qrows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:5px 10px;align-items:center;}
+  .qrows .qrl{font-size:13.5px;color:var(--ink);}
+  .qrows .qopts.two button{text-align:center;}
+  .qhint summary{cursor:pointer;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhint div{font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:4px;}
+  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button{min-height:34px;padding-block:4px;font-size:13px;} .qcard{gap:6px;} .qnum input{min-height:34px;padding-block:3px;} .qdata{font-size:12px;} .qrows{gap:3px 10px;} }
   @media (prefers-reduced-motion: no-preference){
     .qhead .score.pop{animation:qpop .25s ease-out;}
     @keyframes qpop{50%{transform:scale(1.08);}}
@@ -491,7 +498,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </div>
     <div class="side" id="up-side">
-      <div class="seg tabs mode" id="up-mode" role="group" aria-label="Mode" hidden><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="seg tabs mode" id="up-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
       <div class="qcard" id="up-q" hidden>
         <div class="qhead"><span id="up-q-round"></span><span class="score" id="up-q-score" aria-live="polite"></span></div>
         <div id="up-q-body"></div>
@@ -557,8 +564,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   //   The flow pane draws Stokes' streamlines; above Re = 1 they are stretched downstream, from Re = 24 two eddies stand
   //   behind the sphere, and from Re = 150 the wake is turbulent. The cylinder shows the sphere M2.rate times faster or
   //   slower than real, so that a fall takes a few seconds; the note and the caption say so.
-  // No Questions yet (TODO.md 9am, the Opus step): the Explore | Questions switch and the question card are in the markup,
-  // hidden; setMode is a stub. window.UP (near the end) sets the page up and reads it, for the Questions and for a frame.
+  // Questions (?show=predict, TODO.md 9am, 20 Dec 2026): eight kinds from the papers, listed where they are built, dealt for the
+  // part on show. window.UP (near the end) sets the page up and reads it, for the Questions and for a frame.
   // With ?embed the page drops its heading so a workout tab can show it in a frame, and tells that page its height; the
   // Part switch then sits at the top of the right-hand column (or is hidden when ?show= names the part).
   var QS=location.search, EMBED=/[?&]embed\b/.test(QS);
@@ -659,6 +666,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function lab(x,y,s,o){ o=o||{}; o.halo=1; if(!o.c) o.c='var(--ink)'; return txt(x,y,s,o); }
   function tri(x,y,a,s,col,extra){ var c=Math.cos(a), n=Math.sin(a); return '<path d="M'+f1(x+c*s)+','+f1(y+n*s)+' L'+f1(x-c*s*0.6-n*s*0.75)+','+f1(y-n*s*0.6+c*s*0.75)+' L'+f1(x-c*s*0.6+n*s*0.75)+','+f1(y-n*s*0.6-c*s*0.75)+' z" fill="'+col+'"'+(extra||'')+'/>'; }
   function hash(i){ var x=Math.sin(i*127.1+11.7)*43758.5453; return x-Math.floor(x); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function pickOne(a){ return a[Math.floor(Math.random()*a.length)]; }
   function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
   function at(P,html){ return '<g transform="translate('+P[0]+','+P[1]+')">'+html+'</g>'; }
   function svgPoint(e){ var p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
@@ -691,8 +700,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function p1(){ return S.part==='upthrust'; }
   function g(){ return ib()?9.8:9.81; }
   var IBS={W:'g', U:'b', D:'d', T:'T'};
-  function sy(k){ return ib()?'F<sub>'+IBS[k]+'</sub>':k; }
-  function sv(k){ return ib()?'F<tspan dy="3" font-size="0.78em">'+IBS[k]+'</tspan><tspan dy="-3">\u200b</tspan>':k; }
+  // IAL writes the drag F_D (Alex, 20 Dec 2026), the other forces W, U and T
+  function sy(k){ return ib()?'F<sub>'+IBS[k]+'</sub>':k==='D'?'F<sub>D</sub>':k; }
+  function sv(k){ var s=ib()?IBS[k]:k==='D'?'D':''; return s?'F<tspan dy="3" font-size="0.78em">'+s+'</tspan><tspan dy="-3">\u200b</tspan>':k; }
   function upName(){ return ib()?'buoyancy force':'upthrust'; }
   function tvName(){ return ib()?'terminal speed':'terminal velocity'; }
   function fire(ev){ listeners.forEach(function(f){ try{ f(ev); }catch(e){} }); }
@@ -734,8 +744,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function step(dt){
     if(p1()){
       if(RUN.pour>0) RUN.pour=Math.max(0,RUN.pour-dt);
-      if(RUN.playing){ var m=sMax(), o=S.out; S.s=Math.min(m,S.s+LOWER*dt*rate()); sIn.value=S.s; model(); if(S.out>o+1e-6) RUN.pour=0.3;
-        if(S.s>=m-1e-9){ RUN.playing=false; buttons(); fire({type:'end'}); } }
+      if(RUN.playing){ var m=RUN.to!=null?Math.min(RUN.to,sMax()):sMax(), o=S.out; S.s=Math.min(m,S.s+LOWER*dt*rate()*(RUN.to!=null?2.5:1)); sIn.value=S.s; model(); if(S.out>o+1e-6) RUN.pour=0.3;
+        if(S.s>=m-1e-9){ RUN.playing=false; RUN.to=null; buttons(); fire({type:'end'}); var f=Q.after; Q.after=null; if(f) f(); } }
     } else if(RUN.playing){ var d=dt*rate();
       RUN.phase+=d*70;
       if(RUN.wait>0){ RUN.wait-=d; if(RUN.wait<=0) RUN.u=0; }
@@ -998,7 +1008,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function setS(s){ var o=S.out; S.s=clamp(Math.round(s*10)/10,0,sMax()); model(); if(S.out>o+1e-6){ RUN.pour=0.3; kick(); } }
   function setR(r){ S.r=clamp(Math.round(r*2)/2,0.5,4); }
   function changed(){ draw(); fire({type:'change'}); }
-  function play(on){ RUN.playing=on==null?!RUN.playing:!!on;
+  function play(on){ RUN.playing=on==null?!RUN.playing:!!on; if(!RUN.playing){ RUN.to=null; Q.after=null; }
     if(RUN.playing){ if(p1() && S.s>=sMax()-1e-9) refill(); kick(); } else if(!(RUN.pour>0)) stop();
     buttons(); draw(); }
   function jump(v){ var d, h=hOf(), fl=floats();
@@ -1011,10 +1021,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(p1()){ S.liq='water'; S.obj='alu'; S.V=50; liqSeg.pick('water'); objSeg.pick('alu'); refill(); }
     else { S.sph='steel'; S.liq2='gly'; S.r=1; sphSeg.pick('steel'); liq2Seg.pick('gly'); RUN.u=0.35; RUN.wait=0; RUN.phase=0; }
     changed(); }
-  function setPart(v){ if(v!=='upthrust' && v!=='balance') return; play(false); stop(); RUN.pour=0; S.part=v; partSeg.pick(v); lastNote=lastStats=lastEq=''; jumpPick(null); changed(); }
+  function setPart(v){ if(v!=='upthrust' && v!=='balance') return; play(false); stop(); RUN.pour=0; S.part=v; partSeg.pick(v); lastNote=lastStats=lastEq=''; jumpPick(null); changed(); if(Q.on) qStart(); }
   function setLevel(){ var b=$('#up-part').querySelectorAll('button')[1]; b.textContent=cap(tvName());
     try{ if(!EMBED) localStorage.setItem('pw-symbols', ib()?'ib':'alevel'); }catch(e){}
-    lastNote=lastStats=lastEq=''; draw(); }
+    lastNote=lastStats=lastEq=''; draw(); if(Q.on) qStart(); }
 
   levelSeg=segGroup($('#up-level'), setLevel);
   partSeg=segGroup($('#up-part'), setPart);
@@ -1045,11 +1055,192 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
   })();
 
-  // ================= Questions (?show=predict): the Opus step of TODO 9am =================
-  // The Explore | Questions switch #up-mode and the question card #up-q are in the markup, hidden. Fill in setMode, unhide the
-  // switch and the "Try the questions" button, and drive the picture through window.UP (set, hide, overlay).
-  function setMode(m){ var on=m==='predict'; if(on===Q.on) return; Q.on=on; stage.classList.toggle('qmode',on); $('#up-q').hidden=!on; play(false);
-    if(!on){ overlay=null; Q.hide={}; lastNote=lastStats=lastEq=''; draw(); } }
+  // ================= Questions (?show=predict; TODO.md 9am, 20 Dec 2026, the Opus step) =================
+  // The question kinds come from the papers (CLAUDE.md, "Question kinds come from the papers"): the IAL Past Paper Index and the
+  // WPH11 mark schemes, and the IB Physics Question Index (A.2), read from the school Drive on 20 Dec 2026. R = reserved: the
+  // kind and the mark scheme's words only, never the scenario or its numbers. Each kind deals its own set-up, with new numbers.
+  //   reading   the newtonmeter reading when the object is completely under (WPH01 Jan 2017 Q7; WPH11 Jun 2021 Q13(a) R; WPH11 Jan
+  //             2020 Q19 R; IB P1B 25 Nov TZ3 Q1(b): the apparent mass in air and in the liquid)
+  //   deeper    lowered further when already completely under (WPH11 Jan 2020 Q10 R; WPH01 Oct 2018 Q13 and WPH11 Jan 2025 Q18(b)
+  //             R: the cable tension as a cylinder or a submarine is lifted out) - IAL only
+  //   liquid    the liquid replaced by a less or more dense one (WPH11 Jan 2020 Q19(b)(iii) R, Oct 2025 A Q19(b)(iii) R; WPH01 Jan
+  //             2018 Q16(c); WPH11 Jun 2021 Q13(b)(i) R) - IAL only
+  //   float     a floating block moved into a less or more dense liquid: higher or lower? (WPH11 Jun 2024 Q12(b) R; WPH01 Oct 2016
+  //             Q17(a)(ii); WPH11 Oct 2024 Q16(b)(i) R, Jun 2026 A Q19(b) R; IB P2 25 May TZ3 Q7(a)(ii))
+  //   floatmass the weight of a floating object from the liquid it displaces, read off the balance (6PH01 Jun 2013 R Q11; WPH11
+  //             Jan 2022 Q15(b)(i) R, Jun 2024 Q12(a) R; IB P2 25 May TZ3 Q7)
+  //   fbd       the forces at terminal velocity: which way each acts, and the equation (6PH01 Jun 2009 Q17(a); WPH01 Jan 2016
+  //             Q17(a)(ii), Jun 2014 Q18(a); WPH11 Oct 2019 Q15(b)(i), Jan 2021 Q18(a) R, Jan 2024 Q15(b)(i) R; IB P1A 26 May TZ1 Q2)
+  //   stokes    deduce whether Stokes' law applies: W − U against 6πηrv (WPH11 Jan 2020 Q12(b) R, Jan 2021 Q18(c)(ii) R, Jun 2022
+  //             Q19(b)(ii) R, Jun 2023 Q16(b)(ii) R, Jun 2024 Q14(b) R, Oct 2024 Q19(a)(ii) R, Oct 2025 A Q13(b) R) - IAL only: the
+  //             IB index has no such question. Two verdicts here, applies or does not apply, as the papers ask (Alex, 20 Dec 2026);
+  //             Explore keeps its three. Only cases where 6πηrv is 98% or more, or 60% or less, of W − U are dealt.
+  //   radius    the radius doubled: the new terminal velocity (WPH11 Oct 2019 Q15(a)(ii): "terminal velocity is proportional to
+  //             r²"; 6PH01 Jun 2012 Q17(c); WPH01 Oct 2018 Q16(a); IB P1A 25 May TZ2 Q5)
+  // Feedback in the mark schemes' words: "upthrust = weight of fluid displaced" (WPH11 Oct 2021 Q17(b)(ii)); "upthrust less in oil
+  // ... balance reading less" (Jan 2020 Q19(b)(iii)); "the upthrust depends on the density of the fluid and the volume of the
+  // sphere, neither of which changes" (Jan 2020 Q10); "a greater volume of water must be displaced" (Jun 2024 Q12(b)); "W = U + D",
+  // "comparison of F with W − U and conclusion consistent with student's values" (Jan 2020 Q12(b), Jun 2022 Q19(b)(ii)).
+  var qBody=$('#up-q-body'), qChk=$('#up-q-check'), qNx=$('#up-q-next'), qCard=$('#up-q');
+  function kinds(){ return p1()?(ib()?['reading','float','floatmass']:['reading','deeper','liquid','float','floatmass']):(ib()?['fbd','radius']:['fbd','stokes','radius']); }
+  function score(){ var s=$('#up-q-score'); s.textContent=Q.right+' / '+Q.tried; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); }
+  function verdict(ok, html){ return '<div class="qverdict '+(ok===null?'wait':ok?'ok':'no')+'">'+(ok===null?'':ok?'<b>✓ Correct.</b> ':'<b>✗ Not quite.</b> ')+html+'</div>'; }
+  function body(prompt, extra){ qBody.innerHTML='<p class="qprompt">'+prompt+'</p>'+(extra||'')+'<div id="up-q-v" aria-live="polite"></div>'; }
+  function say(html){ $('#up-q-v').innerHTML=html; }
+  function opts(list,two){ return '<div class="qopts'+(two?' two':'')+'" id="up-q-opts">'+list.map(function(o,i){ return '<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+(two?'':'<b>'+'ABCD'[i]+'</b>&nbsp; ')+o[1]+'</button>'; }).join('')+'</div>'; }
+  function markOpts(right){ each(qBody.querySelectorAll('#up-q-opts button'), function(b){ b.disabled=true; if(b.dataset.v===right) b.classList.add('is-right'); else if(pressed(b)) b.classList.add('is-wrong'); }); }
+  function numIn(id,label,unit){ return '<label class="qnum"><span>'+label+'</span><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off"><span>'+unit+'</span></label>'; }
+  function hint(s){ return '<details class="qhint"><summary>Hint</summary><div>'+FR(s)+'</div></details>'; }
+  // a typed number: 0.83, 2.7e-4, 2.7 × 10^-4, 2.7x10-4 or 2.7 × 10⁻⁴; null if empty, NaN if it can't be read
+  function num(id){ var s=$('#'+id).value.trim(); if(!s) return null;
+    s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,function(c){ return c==='⁻'?'-':String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)); }).replace(/[−–]/g,'-').replace(/,/g,'.').replace(/\s+/g,'');
+    var m=s.match(/^([-+]?\d*\.?\d+)(?:(?:[x×*]10\^?|e)([-+]?\d+))?$/i); if(!m) return NaN; return +m[1]*(m[2]!=null?Math.pow(10,+m[2]):1); }
+  function lock(){ each(qBody.querySelectorAll('input'), function(i){ i.disabled=true; }); each(qBody.querySelectorAll('#up-q-rows button'), function(b){ b.disabled=true; }); }
+  function tick(ok,s){ return '<span class="v '+(ok?'ok':'no')+'"><i>'+(ok?'✓':'✗')+'</i>'+s+'</span>'; }
+  function eqBox(s){ var d=document.createElement('div'); d.className='eq'; d.innerHTML=FR(s); alignEquals(d); return '<details class="working"><summary>Show working</summary>'+d.outerHTML+'</details>'; }
+  function near(a,b,f,abs){ return Math.abs(a-b)<=Math.max(f*Math.abs(b),abs||0); }
+  function gT(){ return ib()?'9.8':'9.81'; }
+  function dens(k,L){ return '<span>Density of '+L[k].name+' '+L[k].rho+' kg m⁻³</span>'; }
+  function dat(s){ return '<span>'+s+'</span>'; }
+  qBody.addEventListener('click', function(e){ var b=e.target.closest('#up-q-opts button, #up-q-rows button'); if(!b||b.disabled||Q.done) return;
+    if(b.closest('#up-q-rows')){ each(b.parentNode.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed',String(x===b)); }); Q.pick[b.dataset.f]=b.dataset.v; drawDyn(); return; }
+    each(qBody.querySelectorAll('#up-q-opts button'), function(x){ x.setAttribute('aria-pressed',String(x===b)); }); Q.sel=b.dataset.v; });
+  listeners.push(function(ev){ if(Q.on && ev.type==='lap' && ++Q.laps>=2) play(false); });   // in Questions the sphere goes down the cylinder twice, then stops
+  // set-ups: part 1 (an object on the newtonmeter) and part 2 (a sphere at its terminal velocity)
+  function sFull(){ return Math.min(sMax(),sFor(hOf())+0.02); }
+  function sFloat(){ return Math.min(sMax(),sFor(dFloat())+0.4); }
+  function scene1(o){ play(false); overlay=null; Q.sel=null; Q.hide=o.hide||{};
+    S.liq=o.liq; liqSeg.pick(o.liq); S.obj=o.obj; objSeg.pick(o.obj); S.V=o.V; refill(); S.s=o.s==='full'?sFull():o.s==='float'?sFloat():o.s||0;
+    lastNote=lastStats=lastEq=''; draw(); }
+  function scene2(o){ play(false); overlay=o.overlay||null; Q.sel=null; Q.hide=o.hide||{}; Q.laps=0;
+    S.sph=o.sph; sphSeg.pick(o.sph); S.liq2=o.liq2; liq2Seg.pick(o.liq2); S.r=o.r; RUN.u=0; RUN.wait=0;
+    lastNote=lastStats=lastEq=''; draw(); play(true); }
+  function glide(to, after){ RUN.to=to; Q.after=after||null; play(true); }   // lower the object to s = to, then call after
+  function reveal(){ Q.hide={}; overlay=null; lastNote=lastStats=lastEq=''; draw(); }
+  function upW(){ return ib()?'the buoyancy force':'the upthrust'; }
+  // the working for the reading: the equation as learnt, the numbers in, then the rearranging (CLAUDE.md, "Equations")
+  function readWork(c,U,T){ var Vm=sci(c.V*1e-6,3), W=sy('W'), Us=sy('U'), Ts=sy('T'), m=c.rho*c.V*1e-6;
+    return 'Volume of '+LIQ1[c.liq].name+' displaced:<br>V = '+c.V+' cm³<br>V = '+Vm+' m³'+
+      (ib()?'<br>Buoyancy force:<br>'+Us+' = ρVg<br>'+Us+' = '+c.rho+' × '+Vm+' × '+gT()+'<br>'+Us+' = '+sig(U,4)+' N'
+        :'<br>Mass of liquid displaced:<br>m = ρV<br>m = '+c.rho+' × '+Vm+'<br>m = '+sig(m,4)+' kg<br>Upthrust, the weight of liquid displaced:<br>'+Us+' = mg<br>'+Us+' = '+sig(m,4)+' × '+gT()+'<br>'+Us+' = '+sig(U,4)+' N')+
+      '<br>At rest, so the forces balance:<br>'+Ts+' + '+Us+' = '+W+'<br>'+Ts+' + '+sig(U,4)+' = '+c.W+'<br>'+Ts+' = '+c.W+' − '+sig(U,4)+'<br>'+Ts+' = '+sig(T,3)+' N'; }
+  var CHG={less:'less than', same:'the same as', more:'greater than'};
+  var KIND={
+    reading:{title:'The newtonmeter reading', deal:function(){ var obj=pickOne(['alu','steel']), liq=pickOne(['water','sea','oil']), V=pickOne([20,25,30,35,40,45,50,55,60]);
+        scene1({obj:obj, liq:liq, V:V, s:0});
+        Q.c={W:sig(M1.W,3), V:V, rho:LIQ1[liq].rho, liq:liq};
+        body('With the '+OBJ[obj].name+' object hanging in air, the newtonmeter reads <b>'+Q.c.W+' N</b>. The object has a volume of <b>'+V+' cm³</b>. It is lowered until it is completely under the '+LIQ1[liq].name+'.',
+          '<p class="qdata">'+dens(liq,LIQ1)+dat('g = '+gT()+' N kg⁻¹')+'</p><p class="qsub">What will the newtonmeter read then? Check lowers it.</p>'+numIn('up-a1','Reading =','N')+
+          hint((ib()?'Buoyancy force, F<sub>b</sub> = ρVg':'Upthrust = weight of fluid displaced')+'. At rest, the forces on the object balance: '+sy('T')+' + '+sy('U')+' = '+sy('W')+'.')); },
+      check:function(){ var a=num('up-a1'); if(a===null||isNaN(a)){ say(verdict(null,a===null?'Type the reading first.':'Type the reading as a number, for example 0.85.')); return null; }
+        var c=Q.c, U=c.rho*c.V*1e-6*g(), T=+c.W-U, ok=near(a,T,0.02,0.01); lock(); glide(sFull());
+        say(verdict(ok,cap(upW())+' is equal to the weight of '+LIQ1[c.liq].name+' displaced, '+sig(U,3)+' N, so the newtonmeter reads '+sig(U,3)+' N less than in air: <b>'+sig(T,3)+' N</b>.'+eqBox(readWork(c,U,T))));
+        return ok; }},
+    deeper:{title:'Lowered further', deal:function(){ var obj=pickOne(['alu','steel']), liq=pickOne(['water','sea','oil']), V=pickOne([30,35,40,45,50]);
+        scene1({obj:obj, liq:liq, V:V, s:'full'});
+        body('The '+OBJ[obj].name+' object is completely under the '+LIQ1[liq].name+', and the newtonmeter reads <b>'+sig(M1.T,3)+' N</b>. It is lowered further, deeper into the '+LIQ1[liq].name+', without touching the bottom of the can.',
+          '<p class="qsub">What happens to the newtonmeter reading?</p>'+opts([['down','It decreases'],['same','It stays the same'],['up','It increases']])); },
+      check:function(){ if(!Q.sel){ say(verdict(null,'Choose an answer first.')); return null; }
+        var ok=Q.sel==='same'; markOpts('same'); glide(sMax());
+        say(verdict(ok,'The reading <b>stays the same</b>. '+cap(upW())+' is equal to the weight of liquid displaced: it depends on the density of the fluid and the volume of the object, <b>neither of which changes</b> as it goes deeper. So '+sy('T')+' = '+sy('W')+' − '+sy('U')+' does not change.'));
+        return ok; }},
+    liquid:{title:'A different liquid', deal:function(){ var pr=pickOne([['water','oil'],['water','sea'],['sea','water'],['oil','water']]), obj=pickOne(['alu','steel']), V=pickOne([30,35,40,45,50,55,60]);
+        scene1({obj:obj, liq:pr[0], V:V, s:'full'}); Q.c={to:pr[1], T:sig(M1.T,3)};
+        body('The '+OBJ[obj].name+' object is completely under the '+LIQ1[pr[0]].name+', and the newtonmeter reads <b>'+Q.c.T+' N</b>. The '+LIQ1[pr[0]].name+' is replaced by '+LIQ1[pr[1]].name+', and the object is lowered until it is completely under again.',
+          '<p class="qdata">'+dens(pr[0],LIQ1)+dens(pr[1],LIQ1)+'</p><p class="qsub">The newtonmeter reading in the '+LIQ1[pr[1]].name+' will be</p>'+opts([['less','less than '+Q.c.T+' N'],['same','equal to '+Q.c.T+' N'],['more','greater than '+Q.c.T+' N']])); },
+      check:function(){ if(!Q.sel){ say(verdict(null,'Choose an answer first.')); return null; }
+        var c=Q.c, a=LIQ1[S.liq], b=LIQ1[c.to], want=b.rho<a.rho?'more':'less', ok=Q.sel===want; markOpts(want);
+        S.liq=c.to; liqSeg.pick(c.to); refill(); lastNote=lastStats=lastEq=''; draw(); glide(sFull());
+        say(verdict(ok,'The '+b.name+' is '+(b.rho<a.rho?'less':'more')+' dense, so the weight of '+b.name+' displaced is '+(b.rho<a.rho?'less':'greater')+': '+upW()+' is <b>'+(b.rho<a.rho?'less':'greater')+'</b> in the '+b.name+'. The weight has not changed, so the newtonmeter reading is <b>'+CHG[want]+' '+c.T+' N</b>.'));
+        return ok; }},
+    float:{title:'Floating higher or lower?', deal:function(){ var pr=pickOne([['sea','water'],['water','oil'],['oil','water'],['water','sea']]), V=pickOne([30,35,40,45,50,55,60]);
+        scene1({obj:'wood', liq:pr[0], V:V, s:'float', hide:{vals:true}}); Q.c={to:pr[1], from:pr[0]};
+        var a=LIQ1[pr[0]], b=LIQ1[pr[1]];
+        body('The wooden block floats in '+a.name+'. It is lifted out and put into '+b.name+', which is '+(b.rho<a.rho?'less':'more')+' dense than '+a.name+'.',
+          '<p class="qdata">'+dens(pr[0],LIQ1)+dens(pr[1],LIQ1)+'</p><p class="qsub">How does the block float in the '+b.name+'?</p>'+opts([['higher','Higher: less of it is under the surface'],['same','At the same level'],['lower','Lower: more of it is under the surface']])); },
+      check:function(){ if(!Q.sel){ say(verdict(null,'Choose an answer first.')); return null; }
+        var c=Q.c, a=LIQ1[c.from], b=LIQ1[c.to], want=b.rho<a.rho?'lower':'higher', ok=Q.sel===want, w=OBJ.wood.rho; markOpts(want);
+        S.liq=c.to; liqSeg.pick(c.to); refill(); Q.hide={}; lastNote=lastStats=lastEq=''; draw(); glide(sFloat());
+        say(verdict(ok,'Floating at rest, '+upW()+' is equal to the weight of the block, and '+upW()+' is equal to the weight of liquid displaced. The weight has not changed, so the block displaces the same <b>weight</b> of liquid. In '+(b.rho<a.rho?'less':'more')+' dense '+b.name+', a <b>'+(b.rho<a.rho?'greater':'smaller')+' volume</b> must be displaced, so it floats <b>'+want+'</b>: the fraction under the surface goes from [['+w+'|'+a.rho+']] = '+sig(w/a.rho,3)+' to [['+w+'|'+b.rho+']] = '+sig(w/b.rho,3)+'.'));
+        $('#up-q-v').innerHTML=FR($('#up-q-v').innerHTML);
+        return ok; }},
+    floatmass:{title:'Read the balance', deal:function(){ var liq=pickOne(['water','sea','oil']), V=pickOne([30,35,40,45,50,55,60]);
+        scene1({obj:'wood', liq:liq, V:V, s:'float', hide:{vals:true}}); Q.c={m:(M1.mOut*1000).toFixed(1), liq:liq};
+        body('The wooden block floats in the overflow can of '+LIQ1[liq].name+', so the thread is slack. The '+LIQ1[liq].name+' it pushed out of the full can is in the beaker on the balance.',
+          '<p class="qsub">Read the balance. What is the <b>weight</b> of the block? (g = '+gT()+' N kg⁻¹)</p>'+numIn('up-a1','Weight =','N')+
+          hint('It floats, so '+upW()+' equals its weight. '+cap(upW())+' = weight of fluid displaced.')); },
+      check:function(){ var a=num('up-a1'); if(a===null||isNaN(a)){ say(verdict(null,a===null?'Type the weight first.':'Type the weight as a number, for example 0.35.')); return null; }
+        var c=Q.c, mk=+c.m/1000, W=mk*g(), ok=near(a,W,0.02,0.003), Ws=sy('W'); lock(); reveal();
+        say(verdict(ok,'The block floats, so '+upW()+' is equal to its weight, and '+upW()+' is equal to the weight of liquid displaced. The balance shows the mass displaced, '+c.m+' g: <b>a floating object displaces its own weight</b>, so its weight is <b>'+sig(W,3)+' N</b>.'+
+          eqBox('Mass of liquid displaced:<br>m = '+c.m+' g<br>m = '+sig(mk,3)+' kg<br>Weight of the block, the weight of liquid displaced:<br>'+Ws+' = mg<br>'+Ws+' = '+sig(mk,3)+' × '+gT()+'<br>'+Ws+' = '+sig(W,3)+' N')));
+        return ok; }},
+    fbd:{title:'Forces at '+'terminal velocity', deal:function(){ var cs=pickOne([['air','oil',1],['air','gly',2],['steel','gly',1],['glass','oil',0.5],['steel','oil',0.5],['glass','gly',2]]);
+        Q.pick={W:null,U:null,D:null};
+        scene2({sph:cs[0], liq2:cs[1], r:cs[2], hide:{fbd:true, stokes:true}, overlay:fbdPicks}); Q.c={up:M2.up};
+        var P=SPH[cs[0]], nm={W:'Weight, '+sy('W'), U:cap(upName())+', '+sy('U'), D:'Viscous drag, '+sy('D')};
+        body('The '+P.name+' '+(M2.up?'rises':'falls')+' through '+LIQ2[cs[1]].name+' at its '+tvName()+'.',
+          '<p class="qsub">(a) Which way does each force act on the '+P.short+'? Your arrows go on the diagram.</p><div class="qrows" id="up-q-rows">'+
+          ['W','U','D'].map(function(k){ return '<span class="qrl">'+nm[k]+'</span><div class="qopts two"><button type="button" data-f="'+k+'" data-v="up" aria-pressed="false">Up</button><button type="button" data-f="'+k+'" data-v="down" aria-pressed="false">Down</button></div>'; }).join('')+'</div>'+
+          '<p class="qsub">(b) Which equation is correct for the forces on it?</p>'+opts(shuffle([['wud',sy('W')+' = '+sy('U')+' + '+sy('D')],['uwd',sy('U')+' = '+sy('W')+' + '+sy('D')],['dwu',sy('D')+' = '+sy('W')+' + '+sy('U')]]))); },
+      check:function(){ var p=Q.pick, c=Q.c; if(!p.W||!p.U||!p.D||!Q.sel){ say(verdict(null,'Choose a direction for each force, and an equation, first.')); return null; }
+        var A={W:'down', U:'up', D:c.up?'down':'up'}, eq=c.up?'uwd':'wud', bad=[];
+        ['W','U','D'].forEach(function(k){ if(p[k]!==A[k]) bad.push(k); });
+        each(qBody.querySelectorAll('#up-q-rows button'), function(b){ b.disabled=true; if(pressed(b)) b.classList.add(b.dataset.v===A[b.dataset.f]?'is-right':'is-wrong'); else if(b.dataset.v===A[b.dataset.f]) b.classList.add('is-right'); });
+        var ok=!bad.length && Q.sel===eq; markOpts(eq); reveal();
+        say(verdict(ok,'The weight acts <b>down</b> and '+upW()+' acts <b>up</b>, whichever way it moves. The viscous drag opposes the motion: it '+(c.up?'rises, so the drag acts <b>down</b>':'falls, so the drag acts <b>up</b>')+'. At '+tvName()+' the resultant force is zero, so <b>'+(c.up?sy('U')+' = '+sy('W')+' + '+sy('D'):sy('W')+' = '+sy('U')+' + '+sy('D'))+'</b>.'));
+        return ok; }},
+    stokes:{title:'Does Stokes&rsquo; law apply?', deal:function(){
+        var yes=[['steel','gly',0.5],['steel','gly',1],['glass','gly',1],['glass','gly',2],['air','gly',1],['air','gly',2]],
+            no=[['steel','oil',1.5],['steel','oil',2],['steel','oil',3],['steel','water',0.5],['steel','water',1],['glass','water',1],['glass','oil',3],['air','water',1],['air','oil',4]],
+            cs=pickOne(Math.random()<0.5?yes:no), P=SPH[cs[0]], L=LIQ2[cs[1]];
+        scene2({sph:cs[0], liq2:cs[1], r:cs[2], hide:{stokes:true, D:true, vals:true, flow:true}});
+        Q.c={up:M2.up, v:sig(M2.v,3), r:cs[2], P:P, L:L, sph:cs[0]};
+        body('A '+P.name+' of radius <b>'+cs[2].toFixed(1)+' mm</b> '+(M2.up?'rises':'falls')+' through '+L.name+' at a constant velocity of <b>'+Q.c.v+' m s⁻¹</b>. Deduce whether Stokes&rsquo; law applies to it.',
+          '<p class="qdata">'+dat('Density of '+(cs[0]==='air'?'air':P.name.split(' ')[0])+' '+P.rho+' kg m⁻³')+dat('density of '+L.name+' '+L.rho+' kg m⁻³')+dat('viscosity of '+L.name+' '+L.etaT+' Pa s')+dat('g = 9.81 N kg⁻¹')+dat('volume of a sphere = [[4|3]]πr³')+'</p>'+
+          '<p class="qsub">Type standard form as 2.7e-4 or 2.7 × 10^-4.</p>'+numIn('up-a1','(a) '+(M2.up?sy('U')+' − '+sy('W'):sy('W')+' − '+sy('U'))+' =','N')+numIn('up-a2','(b) 6πηrv =','N')+
+          '<p class="qsub">(c) Stokes&rsquo; law</p>'+opts([['yes','applies'],['no','does not apply']],true)+
+          hint('Weight = ρ<sub>sphere</sub>Vg; upthrust = weight of fluid displaced = ρ<sub>liquid</sub>Vg. At terminal velocity the drag is '+(M2.up?'U − W':'W − U')+'. Compare it with 6πηrv.'));
+        qBody.innerHTML=FR(qBody.innerHTML); },
+      check:function(){ var a=num('up-a1'), b=num('up-a2'), c=Q.c;
+        if(a===null||b===null||!Q.sel){ say(verdict(null,'Type both forces and choose applies or does not apply first.')); return null; }
+        if(isNaN(a)||isNaN(b)){ say(verdict(null,'Type each force as a number, for example 2.7e-4.')); return null; }
+        var r=c.r/1000, V=4/3*Math.PI*r*r*r, W=c.P.rho*V*9.81, U=c.L.rho*V*9.81, D=Math.abs(W-U), F=6*Math.PI*c.L.eta*r*(+c.v),
+          okA=near(a,D,0.02), okB=near(b,F,0.02), theirs=Math.abs(b-a)<=0.1*Math.abs(a)?'yes':'no', okC=Q.sel===theirs, truth=F>=0.9*D?'yes':'no', ok=okA&&okB&&okC;
+        lock(); markOpts(truth); if(okC) each(qBody.querySelectorAll('#up-q-opts button.is-wrong'), function(x){ x.classList.remove('is-wrong'); }); reveal();
+        var Vt=sci(V,4), Ws=sy('W'), Us=sy('U'), rT=sig(c.r,2)+' × 10⁻³';
+        say(verdict(ok,tick(okA,'(a) '+(c.up?'U − W':'W − U')+' = '+sci(D,3)+' N: at '+tvName()+' this is the drag')+tick(okB,'(b) 6πηrv = '+sci(F,3)+' N')+
+          tick(okC,'(c) '+(okA&&okB?'':okC?'Your conclusion follows from your own values. With the right values: ':'Your conclusion must agree with your own values. With the right values: ')+(truth==='yes'?'these are equal (within 2%), so <b>Stokes&rsquo; law applies</b>: a small sphere at low speed, with laminar flow.':'6πηrv is much less than the drag, so <b>Stokes&rsquo; law does not apply</b>: the sphere is too large or too fast, and the flow is not laminar.'))+
+          eqBox('Volume of the sphere:<br>V = [[4|3]]πr³<br>V = [[4|3]]π × ('+rT+')³<br>V = '+Vt+' m³<br>Weight:<br>'+Ws+' = ρVg<br>'+Ws+' = '+c.P.rho+' × '+Vt+' × 9.81<br>'+Ws+' = '+sci(W,4)+' N<br>Upthrust, the weight of liquid displaced:<br>'+Us+' = ρVg<br>'+Us+' = '+c.L.rho+' × '+Vt+' × 9.81<br>'+Us+' = '+sci(U,4)+' N<br>'+
+            (c.up?Us+' − '+Ws+' = '+sci(D,3)+' N':Ws+' − '+Us+' = '+sci(D,3)+' N')+'<br>What Stokes’ law gives:<br>F = 6πηrv<br>F = 6π × '+c.L.etaT+' × '+rT+' × '+c.v+'<br>F = '+sci(F,3)+' N')));
+        return ok; }},
+    radius:{title:'Twice the radius', deal:function(){ var cs=pickOne([['steel','gly',0.5],['steel','gly',1],['glass','gly',1],['glass','gly',2],['air','gly',1],['air','gly',2]]), P=SPH[cs[0]];
+        scene2({sph:cs[0], liq2:cs[1], r:cs[2]}); Q.c={r:cs[2], v:M2.v, P:P};
+        body('The '+P.name+' of radius '+cs[2].toFixed(1)+' mm '+(M2.up?'rises':'falls')+' through '+LIQ2[cs[1]].name+' at its '+tvName()+', v. Stokes&rsquo; law applies. It is replaced by a '+P.name+' of <b>twice the radius</b>, made of the same '+(cs[0]==='air'?'gas':'material')+'. Stokes&rsquo; law still applies.',
+          '<p class="qsub">What is its '+tvName()+' now? Check shows it.</p>'+opts([['1','v'],['2','2v'],['4','4v'],['8','8v']])); },
+      check:function(){ if(!Q.sel){ say(verdict(null,'Choose an answer first.')); return null; }
+        var c=Q.c, ok=Q.sel==='4'; markOpts('4');
+        S.r=c.r*2; RUN.u=0; RUN.wait=0; Q.laps=0; lastNote=lastStats=lastEq=''; draw(); play(true);
+        say(verdict(ok,'At '+tvName()+' the drag balances '+(M2.up?sy('U')+' − '+sy('W'):sy('W')+' − '+sy('U'))+', which is proportional to the volume, so to r³: it is <b>8 times</b> bigger. The drag 6πηrv is proportional to r and to v. So 6πηrv = 8 × (the old drag) needs r × v to be 8 times bigger: with r doubled, v is <b>4 times</b> bigger. The '+tvName()+' is proportional to r². (Here: '+sig(c.v,3)+' m s⁻¹ to '+sig(M2.v,3)+' m s⁻¹.)'));
+        return ok; }}
+  };
+  // the student's arrows on the free-body diagram (pane C of part 2), before Check
+  function fbdPicks(L){ var p=Q.pick, x=84, y=172, R=18, g='', col={W:'var(--fw)',U:'var(--fu)',D:'var(--fd)'}, dx={W:-16,U:0,D:16};
+    if(!p||Q.done||Q.kind!=='fbd') return '';
+    g+='<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="url(#'+SPH[S.sph].grad+')" stroke="'+SPH[S.sph].edge+'" stroke-width="1.4"/>';
+    ['W','U','D'].forEach(function(k){ if(!p[k]) return; var d=p[k]==='up'?-1:1, x0=x+dx[k], y0=y+d*R, y1=y0+d*46;
+      g+=farrow(x0,y0,y1,col[k])+lab(x0+(k==='W'?-6:k==='U'?0:6),y1+(d<0?-8:18),sv(k),{a:k==='W'?'end':k==='U'?'middle':'start',fs:13.5,c:col[k],w:600}); });
+    if(!p.W&&!p.U&&!p.D) g+=txt(x+80,y+5,'Your arrows go here',{a:'middle',fs:12,c:'var(--ink-faint)'});
+    return at(L.C,g); }
+  function qDeal(){ var K=kinds(); Q.kind=K[Q.n%K.length]; Q.done=false; KIND[Q.kind].deal();
+    $('#up-q-round').textContent='Question '+(Q.n+1)+' · '+KIND[Q.kind].title.replace('&rsquo;','’').replace('terminal velocity',tvName()); qChk.hidden=false; qNx.hidden=true; }
+  function qStart(){ Q.n=0; Q.right=Q.tried=0; $('#up-q-score').textContent='0 / 0'; qDeal(); }
+  qChk.addEventListener('click', function(){ if(Q.done) return; var r=KIND[Q.kind].check(); if(r===null) return;
+    Q.done=true; Q.tried++; if(r) Q.right++; score(); qChk.hidden=true; qNx.hidden=false; drawDyn(); qNx.focus(); });
+  qNx.addEventListener('click', function(){ Q.n++; qDeal(); });
+  function studentHref(){ return 'upthrust.html?show=predict&level='+(ib()?'ib':'ial'); }
+  function setMode(m){ var on=m==='predict'; if(on===Q.on) return; Q.on=on; stage.classList.toggle('qmode',on); qCard.hidden=!on; play(false);
+    if(on) qStart();
+    else { overlay=null; Q.hide={}; Q.sel=null; Q.c=null; Q.pick=null; reset(); lastNote=lastStats=lastEq=''; draw(); } }
 
   // For a page that frames this one, and for the Questions: set it up, and read what happened.
   //   UP.set({part:'upthrust'|'balance', level:'ial'|'ib', liq, obj, V, s, d, out, sph, liq2, r, u, play, hide:{...}})
@@ -1215,8 +1406,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   $('#up-part').querySelectorAll('button')[1].textContent=cap(tvName());
   if(SHOW){ S.part=SHOW; partSeg.pick(SHOW); }
   if(EMBED){ var pk=$('#up-pickers'); $('#up-side').insertBefore(pk,$('#up-side').firstChild); $('#up-levellab').hidden=true; $('#up-level').hidden=true; if(SHOW) pk.hidden=true; }
-  if(!EMBED && window.self===window.top) teachPage({svg:svg, mode:'up-mode', strip:['up-cgrid1','up-cgrid2','up-jump1-wrap','up-jump2-wrap'], q:null});
+  var PRED=/[?&]show=predict\b/.test(QS);
+  // the student version: the Fluids Workout's first tab at IAL; at IB (no workout yet) this page's own Questions
+  if(!EMBED && window.self===window.top && !PRED) teachPage({svg:svg, mode:'up-mode', strip:['up-cgrid1','up-cgrid2','up-jump1-wrap','up-jump2-wrap'], q:{href:ib()?studentHref():'../fluids-ial.html#anim'}});
   draw();
+  if(PRED){ modeSeg.pick('predict'); setMode('predict'); }
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".

@@ -1,6 +1,6 @@
-"""Build the Fluids Workout (TODO 6q, 19 Dec 2026), IAL 23-26, in the IAL/IB format of 6 Dec 2026: Calculations, three
-multiple-choice tabs and the CP2 practical link. No animation tab: the only fluids animation, viscosity.html, is CP2's, and a
-workout never frames a practical's animation (CLAUDE.md, "Core practicals"); the handoff's other frame, density.html, is IGCSE CP 5.3's.
+"""Build the Fluids Workout (TODO 6q, 19 Dec 2026), IAL 23-26, in the IAL/IB format of 6 Dec 2026: the upthrust animation
+(animations/upthrust.html, first tab since TODO 9am, 20 Dec 2026), Calculations, three multiple-choice tabs and the CP2 practical
+link. viscosity.html is CP2's animation, and a workout never frames a practical's animation (CLAUDE.md, "Core practicals").
 
     python3 tools/fluids-ial/build.py
 
@@ -21,12 +21,13 @@ LEVELS = {
         'file': 'fluids-ial.html',
         'title': 'Fluids Workout',
         'store': 'ial-23-fluids-v1',
-        'desc': 'Edexcel International A Level Physics Unit 1 revision (spec 23 to 26) with calculations and exam-style multiple-choice questions: '
+        'desc': 'Edexcel International A Level Physics Unit 1 revision (spec 23 to 26) with the upthrust and Stokes&rsquo; law animation and its questions, calculations and exam-style multiple-choice questions: '
                 'density ρ = m/V, upthrust = weight of fluid displaced, floating, viscous drag and Stokes&rsquo; law F = 6πηrv, laminar and turbulent flow, '
                 'how temperature changes viscosity, and weight = upthrust + viscous drag at terminal velocity. Links to core practical 2.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-1">Unit 1</a>' + SEP,
         'note': '',
         'tabs': [
+            ('anim', 'Upthrust and Drag', 'Upthrust and Stokes&rsquo; Law', '<b>24</b><b>25</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>23</b><b>24</b><b>25</b>', False),
             ('upthrust', 'Upthrust MCQs', 'Density and Upthrust', '<b>23</b><b>24</b>', False),
             ('forces', 'Forces in a Fluid MCQs', 'Forces in a Fluid', '<b>24</b><b>25</b>', False),
