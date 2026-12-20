@@ -26,6 +26,8 @@ Each job's model and effort is in square brackets on its line, copied from `MODE
 
 Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
+**Order within a lane (Alex, 20 Dec 2026).** Nice-to-have jobs always go last in their lane: needed jobs first, then the Battleships and other games jobs, then nice to have (the lowest priority, such as Units 2 and 4, at the very end). When you add a job, put it in the right group.
+
 ## School lane (school account)
 
 **Running School jobs in parallel (Alex, 16 Dec 2026).** Two or three School sessions can run at once; the claim step stops two taking the same job. Limits:
@@ -47,21 +49,21 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 6q **[Opus high]** Fluids Workout (IAL) (done, School, 19 Dec 2026)
 - [x] 6r **[Opus high]** Materials Workout (IAL) (done, School, 19 Dec 2026: `materials-ial.html` is live as a Draft)
   - Alex, 20 Dec 2026: option 2, a new animation framed as the first tab: jobs 9an (Home lane, Fable) and 9ao (this lane, after 9an).
-- [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
 - [x] 11f **[Sonnet medium]** mcq-exam-to-slides years fix (done 16 Dec 2026)
 - [x] 9ad **[Opus high]** IB IA practice: Alex's DRAFT blocks (done, School, 20 Dec 2026; the rest split into 9ap and 9aq)
 - [x] 9ap **[Opus high]** Young's double slit IA practice (done, School, 20 Dec 2026)
 - [x] 9aq **[Opus high]** Pendulum practical tabs (no Do Experiment) (done, School, 20 Dec 2026)
 - [x] 9aj **[Opus high]** Which Isotope? rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
 - [x] 9ak **[Opus medium]** Bridge game rebuild (round list agreed 17 Dec 2026) (done, School, 17 Dec 2026)
-- [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [x] 5h **[Opus high]** IAL CP1 (nice to have) (done, School, 19 Dec 2026)
 - [x] 5j **[Opus high]** IAL CP3 (nice to have) (done, School, 20 Dec 2026; Alex chose A1 and B1 on 20 Dec: the starting load is in, with its reason, and there are no questions on the animation)
+- [ ] 19e **[Sonnet medium]** command-words.html: match cards too wide at phone width
+- [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
+- [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [ ] 5o **[Opus high]** IAL CP10 (nice to have)
 - [ ] 5p **[Opus high]** IAL CP11 (nice to have)
 - [ ] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab (nice to have: Unit 1 taught, Alex 20 Dec 2026) *after 9al*
 - [ ] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) *after 9an*
-- [ ] 19e **[Sonnet medium]** command-words.html: match cards too wide at phone width
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
 
 ## Home lane (personal account, cloud, PC can be off)
@@ -127,8 +129,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12g **[Opus high, then Fable high]** Roller Coaster Load Test online (Y10 synoptic) *after 2r (Unit 2 Electricity deck review finished) and 12d* (queued by Alex, 20 Dec 2026)
 - [ ] 12h **[Opus high, then Fable high]** Deep-space probe investigation
 - [ ] 12b **[Opus high]** Riverside Bank Job v3
-- [ ] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore (nice to have: Unit 1 taught)
-- [ ] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore (nice to have: Unit 1 taught)
 
 **Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
 
@@ -141,6 +141,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] R-cards **[Opus high]** Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last
 - [x] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project (done, Lesson Resources project, 20 Dec 2026)
+- [ ] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore (nice to have: Unit 1 taught)
+- [ ] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore (nice to have: Unit 1 taught)
 
 ## Duet lane (Claude Duet, free credit)
 
