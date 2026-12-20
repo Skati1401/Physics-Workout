@@ -122,7 +122,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - Group tasks, split into one job per step (Alex, 20 Dec 2026; detail in `TODO.md` section 12, "How these tasks run"). **★ = Fable, must be done by 31 Dec 2026** (no Fable from January), so the Fable steps and the designs they need come first. Logic checks run in the Escape Rooms and Group Work project.
 - [x] 12i **[Fable high]** ★ Tea Room Cold Case: design logic check *after 12e* (done, Home, 20 Dec 2026; Alex's answers recorded 20 Dec 2026)
 - [x] 12k **[Fable high]** ★ Tea Room Cold Case: pictures *after 12i* (done: part 1, the ChatGPT scenes and portraits, PC 20 Dec 2026; part 2, the three SVG diagrams, Fable, PC linked, 21 Dec 2026)
-- [ ] 12j **[Opus high]** Tea Room Cold Case: write *after 12i*
+- [x] 12j **[Opus high]** Tea Room Cold Case: write *after 12i* (done, PC linked, 21 Dec 2026: Master Map v2 and Student Text v2)
 - [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
 - [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
 - [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
