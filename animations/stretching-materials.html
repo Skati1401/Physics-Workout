@@ -198,6 +198,40 @@
   @media (min-width:861px){ #sm-sliders{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;} }
   #sm-jump button{padding-inline:10px;}
   .teach .under #sm-sliders{flex:1 1 640px;}
+  /* Questions (TODO 9ao, 20 Dec 2026): the question card, copied from damping.html */
+  .qcard{--topic:var(--c);--topic-soft:color-mix(in srgb,var(--c) 14%,var(--panel));display:flex;flex-direction:column;gap:9px;}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qhead .score{color:var(--ink);background:var(--bg);border:1px solid var(--panel-border);border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .qprompt{font-size:14.5px;line-height:1.5;color:var(--ink);margin:0;}
+  .qprompt b{color:var(--topic);}
+  .qsub{font-size:13px;color:var(--ink-soft);margin:0;}
+  .qverdict{padding:8px 12px;border-radius:8px;font-size:13.5px;line-height:1.5;color:var(--ink);}
+  .qverdict.ok{background:var(--good-soft);border-left:3px solid var(--good);}
+  .qverdict.no{background:var(--bad-soft);border-left:3px solid var(--bad);}
+  .qverdict.wait{background:var(--bg);border-left:3px solid var(--ink-faint);color:var(--ink-soft);}
+  .qverdict .model{display:block;margin-top:6px;color:var(--ink-soft);}
+  .qverdict .eq{margin-top:8px;}
+  .qchips{display:flex;flex-direction:column;gap:5px;}
+  .qchips button,.qopts button{text-align:left;font:13.5px var(--font-body);line-height:1.38;padding:7px 11px;min-height:40px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;}
+  .qopts{display:flex;gap:5px;flex-wrap:wrap;} .qopts button{flex:1 1 0;text-align:center;padding-inline:6px;}
+  .qrow{display:flex;flex-direction:column;gap:3px;margin-top:3px;} .qrow .lab{font:600 12.5px var(--font-mono);color:var(--ink-soft);}
+  .qchips button[aria-pressed="true"],.qopts button[aria-pressed="true"]{border-color:var(--topic);background:var(--topic-soft);font-weight:600;}
+  .qchips button.is-right,.qopts button.is-right{border-color:var(--good);background:var(--good-soft);}
+  .qchips button.is-wrong,.qopts button.is-wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .qchips button.is-missed,.qopts button.is-missed{border-style:dashed;border-color:var(--good);}
+  .qchips button:disabled,.qopts button:disabled{cursor:default;color:var(--ink);}
+  .qnum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .qnum input{font:600 15px var(--font-mono);width:9.5em;min-height:42px;padding:6px 10px;border:1px solid var(--panel-border);border-radius:8px;background:var(--panel);color:var(--ink);}
+  .qnum span{font:600 14px var(--font-mono);}
+  .qbtns{display:flex;flex-wrap:wrap;gap:8px;}
+  .qcard [hidden]{display:none!important;}
+  @media (max-height:700px) and (min-width:861px){ .qprompt{font-size:14px;line-height:1.42;} .qchips button,.qopts button{min-height:34px;padding-block:4px;font-size:13px;} }
+  @media (prefers-reduced-motion: no-preference){
+    .qhead .score.pop{animation:qpop .25s ease-out;}
+    @keyframes qpop{50%{transform:scale(1.08);}}
+    .qverdict{animation:qin .25s ease-out;}
+    @keyframes qin{from{opacity:0;}to{opacity:1;}}
+  }
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -454,6 +488,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <button class="btn" id="slow" type="button" aria-pressed="false">Slow motion</button>
           <button class="btn" id="sm-area" type="button" aria-pressed="false">Area under graph</button>
           <button class="btn" id="sm-zoom" type="button">Whole graph</button>
+          <button class="btn to-q" type="button" data-mode="sm-mode" hidden>Try the questions &rarr;</button>
         </div>
         <div class="sliders" id="sm-sliders">
           <div><label class="lab" for="sm-force"><span id="sm-forcelab">Force F on the wire</span> <output id="sm-fo"></output></label><input type="range" id="sm-force" min="0" max="1000" step="1" value="0" aria-label="Force on the sample"></div>
@@ -463,6 +498,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
     </div>
     <div class="side">
+      <div class="seg tabs mode" id="sm-mode" role="group" aria-label="Mode"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
+      <div class="qcard" id="sm-q" hidden>
+        <div class="qhead"><span id="sm-q-round"></span><span class="score" id="sm-q-score" aria-live="polite"></span></div>
+        <div id="sm-q-body"></div>
+        <div class="qbtns"><button class="btn btn-primary" id="sm-q-check" type="button">Check</button><button class="btn" id="sm-q-next" type="button">Next &rarr;</button></div>
+      </div>
       <div id="sm-setup">
         <div id="sm-samw"><div class="lab">Sample</div><div class="seg" id="sm-sam" role="group" aria-label="Sample"></div></div>
         <div id="sm-jumpw"><div class="lab">Jump to</div><div class="seg" id="sm-jump" role="group" aria-label="Jump to a point"></div></div>
@@ -593,7 +634,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
      done stretching (½FΔx while force is proportional to extension) and the energy returned on unloading. The last run stays dashed, so a
      thicker or a shorter wire gives another force–extension graph and the same stress–strain graph.
      Not core practical 3: that is young-modulus.html (the long wire over a pulley, its marker, micrometer and readings). IAL only.
-     No Questions mode yet (TODO 9ao adds ?show=predict). ?show=copper|steel|glass|spring|rubber opens on that sample.
+     Questions (?show=predict, TODO 9ao): after initStretching. ?show=copper|steel|glass|spring|rubber opens on that sample.
      Terms and wording from the WPH11 mark schemes (Oct 2020 Q16, Oct 2021 Q14, Jun 2022 Q12, Jun 2023 Q20, Jan 2024 Q11) and WPH01 Jun 2019 Q16. ---- */
   function initStretching(){
     var svg=$('#sm-svg'), xIn=$('#sm-x'), fIn=$('#sm-force'), samEl=$('#sm-sam'), diaEl=$('#sm-dia'), jumpEl=$('#sm-jump'), noteEl=$('#sm-note'),
@@ -613,6 +654,10 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var SHOW={copper:0, steel:1, glass:2, spring:3, rubber:4};
     var DIAS=[0.20,0.28,0.40];
     var si=0, di=0, F=0, top=0, broken=false, fall=0, AREA=false, zoomForce=null, lastRun=null, L=null, running=null, raf=0, last=0;
+    // QV: how a question shows the graphs (TODO 9ao). noLetters, noKey: no P, EL, Y or key; only: show just that point, lettered X;
+    // anon: the sample unnamed and drawn in ink; lastLab, curLab: labels for the dashed and the solid line; legend: a line of text on
+    // each graph; nozoom: no Zoom button; overlay(): extra drawing on top. Explore uses {}.
+    var QV={};
 
     function sam(){ return SAMS[si]; }
     function wire(m){ return m.kind==='wire'; }
@@ -701,6 +746,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     function scene(){
       var m=sam(), R=cur(), o=L.ox, g='', S=scale(m), yT=24, cx=o+104, L0=len0(R), e=ext(R,F,top), y0=yT+S*L0, yB=yT+S*(L0+e), i, y, st, nu, rl, cm=S/100,
           FB=Fbreak(R), drop, yp, ms, up, lam=1+e/L0, al, trayY=320;
+      if(QV.anon) m=Object.assign({},m,{col:'var(--ink-soft)', name:'Sample'});
       // the floor, and a tray of sand to catch the masses
       g+=box(o+2,334,204,7,6,-4,'var(--bench-f)',{top:'var(--bench-t)',side:'var(--bench-s)'});
       g+=box(o+66,trayY,76,11,6,-4,'var(--wood-f)',{top:'var(--sand)',side:'var(--wood-s)'});
@@ -761,7 +807,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       return {1:{x:niceAxis(x1), y:niceAxis(y1)}, 2:{x:niceAxis(x2), y:niceAxis(y2)}}; }
     function cross(cx,cy,col){ var q=4.5; return '<path d="M'+f1(cx-q)+','+f1(cy-q)+' L'+f1(cx+q)+','+f1(cy+q)+' M'+f1(cx+q)+','+f1(cy-q)+' L'+f1(cx-q)+','+f1(cy+q)+'" stroke="'+(col||'var(--ink)')+'" stroke-width="1.8" fill="none"/>'; }
     function graph(P,which,ax){
-      var R=cur(), m=R.m, map=which===1?p1:p2, g='', i, a, p, q, id='sm-clip'+which, pk, col=m.col, lr=null, xl, yl, colm, bx, by;
+      var R=cur(), m=R.m, map=which===1?p1:p2, g='', i, a, p, q, id='sm-clip'+which, pk, col=QV.anon?'var(--ink)':m.col, lr=null, xl, yl, colm, bx, by;
       function GX(v){ return P.x+v/ax.x.max*P.w; } function GY(v){ return P.y+P.h-v/ax.y.max*P.h; }
       function path(Rr,fs,tp){ return fs.map(function(f){ var z=map(Rr,f,tp===undefined?f:tp); return [GX(z.x),GY(z.y)]; }); }
       function inside(X,Y){ return X<=P.x+P.w+0.5 && Y>=P.y-0.5; }
@@ -781,28 +827,29 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       if(R.top>0){ a=path(R,Fs(R,R.top)); g+=pl(a,col,2.6);
         if(!broken && F<R.top-1e-9){ a=path(R,Fdown(F,R.top),R.top); g+=pl(a,col,2,' stroke-dasharray="2 4"'); } }
       g+='</g>';
-      if(lr && inside(lr[0],lr[1])) g+=txt(Math.max(P.x+56,lr[0]-6),lr[1]+15,'last run',{a:'end',fs:11,c:'var(--ink-faint)',halo:1});
+      if(lr && inside(lr[0],lr[1])) g+=txt(Math.max(P.x+56,lr[0]-6),lr[1]+15,QV.lastLab||'last run',{a:'end',fs:11,c:'var(--ink-faint)',halo:1});
       // the points an exam question names, each shown once the sample has passed it
-      pk=keyPts(R).filter(function(k){ return R.top>=k.F-1e-9; }).map(function(k){ var z=map(R,k.F); return {id:k.id, X:GX(z.x), Y:GY(z.y)}; }).filter(function(k){ return inside(k.X,k.Y); });
+      pk=(QV.noLetters?[]:keyPts(R)).filter(function(k){ return R.top>=k.F-1e-9 && (!QV.only || k.id===QV.only); }).map(function(k){ var z=map(R,k.F); return {id:k.id, lab:QV.only?'X':k.id, X:GX(z.x), Y:GY(z.y)}; }).filter(function(k){ return inside(k.X,k.Y); });
       colm=pk.length>0 && (pk[pk.length-1].X-pk[0].X<34 && pk.length>1 || pk[0].X-P.x<40);
       if(colm){ bx=pk[pk.length-1].X+18; by=pk[pk.length-1].Y+17; }
       pk.forEach(function(k,n){ var off={P:[-9,4,'end'],EL:[-13,-9,'end'],Y:[8,15,'start']}[k.id], j=pk.length-1-n;
-        if(colm) g+=ln(k.X,k.Y,bx-3,by+15*j-4,'var(--ink-faint)',1)+txt(bx,by+15*j,k.id,{fs:12.5,c:'var(--ink)',w:700,halo:1});
-        else g+=txt(k.X+off[0],k.Y+off[1],k.id,{a:off[2],fs:12.5,c:'var(--ink)',w:700,halo:1}); });
+        if(colm) g+=ln(k.X,k.Y,bx-3,by+15*j-4,'var(--ink-faint)',1)+txt(bx,by+15*j,k.lab,{fs:12.5,c:'var(--ink)',w:700,halo:1});
+        else g+=txt(k.X+off[0],k.Y+off[1],k.lab,{a:off[2],fs:12.5,c:'var(--ink)',w:700,halo:1}); });
       pk.forEach(function(k){ g+='<circle cx="'+f1(k.X)+'" cy="'+f1(k.Y)+'" r="3.2" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>'; });
       if(R.top>0){ q=map(R,broken?R.top:F,R.top); p=[GX(q.x),GY(q.y)];
         if(inside(p[0],p[1])){
-          if(broken) g+=cross(p[0],p[1])+(p[0]-P.x<64 ? txt(p[0]+9,p[1]-8,'breaks',{fs:12,c:'var(--bad)',w:600,halo:1}) : txt(p[0]-9,p[1]-8,'breaks',{a:'end',fs:12,c:'var(--bad)',w:600,halo:1}));
+          if(broken) g+=cross(p[0],p[1])+(p[0]-P.x<64 ? txt(p[0]+9,p[1]-8,QV.curLab||'breaks',{fs:12,c:QV.curLab?'var(--ink)':'var(--bad)',w:600,halo:1}) : txt(p[0]-9,p[1]-8,QV.curLab||'breaks',{a:'end',fs:12,c:QV.curLab?'var(--ink)':'var(--bad)',w:600,halo:1}));
           else g+='<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="4.6" fill="'+col+'" stroke="var(--panel)" stroke-width="1.5"/>'; } }
       // what the letters stand for, in the clear space under the line
-      if(which===1) keyPts(R).filter(function(k){ return R.top>=k.F-1e-9; }).reverse().forEach(function(k,n){
+      if(QV.legend) g+=txt(P.x+8,P.y+16,QV.legend,{fs:11.5,c:'var(--ink)',halo:1});
+      if(which===1 && !QV.noKey && !QV.noLetters && !QV.only) keyPts(R).filter(function(k){ return R.top>=k.F-1e-9; }).reverse().forEach(function(k,n){
         g+=txt(P.x+P.w-6,P.y+P.h-9-14*n,k.id+': '+k.name,{a:'end',fs:11,halo:1}); });
       return g;
     }
     function draw(){
       var ax=axes();
       svg.setAttribute('viewBox','0 0 '+L.W+' '+L.H); svg.classList.toggle('tall', !!L.tall);
-      svg.innerHTML=scene()+graph(L.G1,1,ax[1])+(L.G2 ? graph(L.G2,2,ax[2]) : '');
+      svg.innerHTML=scene()+graph(L.G1,1,ax[1])+(L.G2 ? graph(L.G2,2,ax[2]) : '')+(QV.overlay ? QV.overlay() : '');
     }
 
     // ---- the words: readings, working and note ----
@@ -897,7 +944,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       goBtn.disabled=broken || (full && running!=='load'); unBtn.disabled=broken || F<=1e-9 || running==='unload';
       fIn.disabled=broken;
       $('#sm-xw').hidden=!wire(m); $('#sm-diaw').hidden=!wire(m);
-      zoomBtn.hidden=!wire(m) || (m.brittle && !lastRun); zoomBtn.textContent=z==='start' ? 'Whole graph' : 'Zoom in';
+      zoomBtn.hidden=!!QV.nozoom || !wire(m) || (m.brittle && !lastRun); zoomBtn.textContent=z==='start' ? 'Whole graph' : 'Zoom in';
       fIn.value=String(broken ? 1000 : Math.round(Math.min(1,F/Fmax(R))*1000)); fIn.setAttribute('aria-valuetext',(broken ? 0 : +g3(F))+' newtons'); }
     function upd(){ L=lay(); stats(); eq(); note(); setBtns(); draw(); }
     function stop(){ running=null; cancelAnimationFrame(raf); }
@@ -955,16 +1002,275 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
       R=cur(); FB=Fbreak(R); buildJump();
       top=Math.min(FB,Math.max(o.top||0,o.F||0)); F=o.F===undefined ? top : Math.min(o.F,FB);
       if(snaps(R.m) && top>=FB){ F=FB; broken=true; fall=1; }
+      if(o.last){ lastRun={m:SAMS.filter(function(q){ return q.id===(o.last.sample||R.m.id); })[0], d:o.last.d===undefined?R.d:o.last.d, x:o.last.x===undefined?R.x:o.last.x};
+        lastRun.top=Math.min(Fbreak(lastRun), o.last.top===undefined?Infinity:o.last.top); lastRun.broken=snaps(lastRun.m) && lastRun.top>=Fbreak(lastRun)-1e-9; }
       zoomForce=o.zoom||null; upd(); }
+    // a graph's scale, for drawing on it and reading a click: X(v), Y(v) from graph units to the picture's, vx(X), vy(Y) back
+    function gmap(which){ var ax=axes()[which], P=which===1?L.G1:L.G2;
+      return P ? {P:P, ax:ax, X:function(v){ return P.x+v/ax.x.max*P.w; }, Y:function(v){ return P.y+P.h-v/ax.y.max*P.h; },
+        vx:function(X){ return (X-P.x)/P.w*ax.x.max; }, vy:function(Y){ return (P.y+P.h-Y)/P.h*ax.y.max; }} : null; }
     function getState(){ var R=cur(), m=R.m, e=ext(R,F,top), A=area(R.d);
       return {sample:m.id, d:R.d, x:R.x, F:broken?0:F, top:top, Fbreak:Fbreak(R), broken:broken, ext:broken?null:e, perm:perm(R), area:wire(m)?A:null,
         stress:wire(m)&&!broken?F/A:null, strain:wire(m)&&!broken?e/R.x:null, work:top>0?work(R):0, returned:broken||atTop()?null:back(R,F), zoom:zoomNow(), running:running,
         points:keyPts(R).map(function(k){ return {id:k.id, F:k.F, ext:ext(R,k.F)}; })}; }
-    return {set:setState, get:getState, sams:SAMS, dias:DIAS, ext:function(f,tp){ return ext(cur(),f,tp); }};
+    return {set:setState, get:getState, sams:SAMS, dias:DIAS, ext:function(f,tp){ return ext(cur(),f,tp); },
+      view:function(o){ QV=o||{}; upd(); }, gmap:gmap, unit:function(){ return unit1(sam()); }, U:function(){ return U1(sam()); },
+      load:function(){ if(!broken){ start('load'); upd(); } }, unload:function(){ if(!broken && F>1e-9){ start('unload'); upd(); } }, stop:function(){ stop(); upd(); },
+      zoom:function(z){ zoomForce=z||null; upd(); }, redraw:function(){ upd(); }};
   }
 
   watchEquals('.eq');
   var SM=initStretching(); window.SM=SM;
+
+  // ---------- Questions (?show=predict; TODO 9ao, 20 Dec 2026): six kinds in turn, each about the picture, then Check runs the animation ----------
+  /* Kinds from the IAL Past Paper Index (spec 27 to 32) and the papers; feedback in their mark schemes' words (R = reserved: the kind and
+     the wording only, never the scenario or its numbers):
+     1 point: what a lettered point X on the graphs means (limit of proportionality, elastic limit, yield point). WPH11 Oct 2020 Q16(a)(i)
+       and (ii) R, Oct 2021 Q14(a) R, Jun 2022 Q12(a) R, Jun 2023 Q20(a) R; WPH01 Jan 2014 Q16(c); 6PH01 Jan 2009 Q12(b).
+     2 unload: the force is removed: where the line meets the extension axis, and elastic or plastic. 6PH01 Jun 2014 R Q18(c)(i), Jan 2012
+       Q19(d); WPH11 Oct 2020 Q16(a)(ii) R, Jan 2024 Q11(a) R (a rubber band), Jun 2025 Q15(b) R.
+     3 grad: the stiffness from the force–extension graph, or the Young modulus from the stress–strain graph. WPH11 Oct 2022 Q12(b)(i) R,
+       Oct 2021 Q14(b)(i) R, Jun 2025 Q17(a) R, Oct 2020 Q19(b)(i) R, Jan 2021 Q16(b)(i) R, Jan 2023 Q14(b)(i) R; 6PH01 Jun 2010 Q19(b).
+     4 energy: the elastic strain energy from the force–extension graph. WPH11 Jun 2026 Q19(c) R, Jun 2021 Q17(b)(iii) R; 6PH01 Jan 2009
+       Q19(c)(i), Jun 2015 Q16(a)(ii).
+     5 wire: a thicker, thinner, shorter or longer wire of the same metal: its force–extension and stress–strain graphs and its breaking
+       force. WPH11 Jan 2020 Q18(b)(iii) R, Oct 2025 A Q15(b)(iii) R, Jun 2021 Q17(a) R, Jun 2026 Q19(a) R; 6PH01 Jun 2013 Q15(d).
+     6 compare: two wires' stress–strain graphs to breaking: which row. WPH11 Jan 2024 Q9 R, Jun 2026 A Q15(a) R; WPH01 Jan 2015 Q16(a)(ii),
+       Jun 2014 Q17(b)(ii); 9PH0/02 Specimen Q5; 6PH01 Jan 2010 Q8.
+     Mark-scheme wording used: WPH11 Oct 2020 Q16 (K, L, the unloading line), Oct 2021 Q14(a), Jan 2020 Q17(b) and Q18(b)(iii), Jun 2021
+     Q17(a), Jan 2021 Q16(b)(i), Jun 2025 Q15 and Q17(a), Jan 2024 Q11(a), Jun 2026 A Q15(a), Jun 2019 Q17(b). The workout MCQs these now
+     ask were taken out of materials-ial.html (the yield point, past the elastic limit, a longer wire, the Young modulus from the
+     gradient, two materials). */
+  var Q={on:false, n:0, right:0, tried:0, kind:null, click:null, check:null};
+  var KINDS=['point','unload','grad','energy','wire','compare'];
+  var qBody=$('#sm-q-body'), qChk=$('#sm-q-check'), qNx=$('#sm-q-next'), qSvg=$('#sm-svg');
+  var NAME={cu:'copper wire', st:'steel wire', gl:'glass fibre', sp:'spring', rb:'rubber band'}, METAL={cu:'copper', st:'steel', gl:'glass'};
+  var WH={cu:'wire', st:'wire', gl:'fibre', sp:'spring', rb:'rubber band'};
+  var DIAS=[0.20,0.28,0.40];
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function qSet(o){ o.area=!!o.area; SM.set(o); }   // every question starts with Area under graph off
+  function pickOne(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  var SUPC={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function sciT(v,sf){ var e=Math.floor(Math.log10(Math.abs(v))), m=(v/Math.pow(10,e)).toPrecision(sf);
+    if(+m>=10){ e++; m=(v/Math.pow(10,e)).toPrecision(sf); } return m+' × 10'+String(e).split('').map(function(c){ return SUPC[c]; }).join(''); }
+  function n3(v,sf){ sf=sf||3; return (Math.abs(v)>=1e5 || (v!==0 && Math.abs(v)<1e-3)) ? sciT(v,sf) : String(+(+v).toPrecision(sf)); }
+  function nm(v){ return v<0.01 ? sciT(v,3) : n3(v); }   // a length in metres, as the working writes it
+  // a typed number: 3700, 3.7e3, 3.7 × 10^3, 3.7x10³, 1.2 × 10¹¹
+  function parseNum(t){ t=String(t||'').trim().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'');
+    var SD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+    t=t.replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207b]+/g,function(r){ return '^'+r.split('').map(function(c){ return SD[c]; }).join(''); });
+    t=t.replace(/[×xX*]10\^?/,'e').replace(/\^/g,'');
+    return t==='' || !/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? NaN : Number(t); }
+  function score(){ var s=$('#sm-q-score'); s.textContent=Q.right+' / '+Q.tried; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); }
+  function verdict(ok, html){ return '<div class="qverdict '+(ok===null?'wait':ok?'ok':'no')+'">'+html+'</div>'; }
+  function body(prompt, extra){ qBody.innerHTML='<p class="qprompt">'+prompt+'</p>'+(extra||'')+'<div id="sm-q-v"></div>'; }
+  function setV(html){ var v=$('#sm-q-v'); v.innerHTML=FR(html); Array.prototype.forEach.call(v.querySelectorAll('.eq'), alignEquals); }
+  function row(id, lab, opts){ return '<div class="qrow"><span class="lab" id="'+id+'-l">'+lab+'</span><div class="qopts" id="'+id+'" role="group" aria-labelledby="'+id+'-l">'+
+    opts.map(function(o){ return '<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'; }).join('')+'</div></div>'; }
+  function chips(id, opts){ return '<div class="qchips" id="'+id+'" role="group">'+opts.map(function(o){ return '<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'; }).join('')+'</div>'; }
+  function picked(id){ var b=$('#'+id+' button[aria-pressed="true"]'); return b ? b.getAttribute('data-v') : null; }
+  function markRow(id, right){ Array.prototype.forEach.call($('#'+id).querySelectorAll('button'), function(b){ var v=b.getAttribute('data-v'), on=b.getAttribute('aria-pressed')==='true'; b.disabled=true;
+      if(v===right) b.classList.add(on?'is-right':'is-missed'); else if(on) b.classList.add('is-wrong'); }); return picked(id)===right; }
+  function numBox(unit){ return '<div class="qnum"><input id="sm-q-in" type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer, in '+unit+'"><span>'+unit+'</span></div>'; }
+  function tick(ok){ return ok ? '&#10003; ' : '&#10007; '; }
+  // one choice in each group of buttons in the card
+  qBody.addEventListener('click', function(e){ var b=e.target.closest('.qopts button, .qchips button'); if(!b || b.disabled) return;
+    Array.prototype.forEach.call(b.parentNode.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x===b)); }); });
+  qBody.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='sm-q-in'){ e.preventDefault(); if(Q.check) Q.check(); } });
+  function svgPt(e){ var p=qSvg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(qSvg.getScreenCTM().inverse()); }
+  qSvg.addEventListener('click', function(e){ if(Q.on && Q.click) Q.click(svgPt(e)); });
+  // the triangle for rise over run, from the origin to (x, y) in graph units, on graph which
+  function triangle(which, x, y, lx, ly){ var gm=SM.gmap(which), X0=gm.X(0), Y0=gm.Y(0), X=gm.X(x), Y=gm.Y(y), c='var(--frc)';
+    return ln(X0,Y0,X,Y,c,2.2)+ln(X0,Y0,X,Y0,c,1.6,' stroke-dasharray="4 3"')+ln(X,Y0,X,Y,c,1.6,' stroke-dasharray="4 3"')+
+      txt((X0+X)/2,Y0-6,lx,{a:'middle',fs:12,c:c,w:600,halo:1})+txt(X+6,(Y0+Y)/2+4,ly,{fs:12,c:c,w:600,halo:1}); }
+
+  // 1. What is point X? A spring, or a copper or steel wire, loaded past its elastic limit; one of its points lettered X.
+  function qPoint(){
+    var s=pickOne(['sp','cu','st']), w=WH[s], ids=s==='sp' ? ['P','EL'] : ['P','EL','Y'], id=pickOne(ids), o={sample:s}, g, top, X;
+    if(s!=='sp'){ o.d=pickOne(DIAS); o.zoom='start'; }
+    qSet(o); g=SM.get(); X=g.points.filter(function(p){ return p.id===id; })[0];
+    top = s==='sp' ? g.Fbreak : g.points[2].F*(s==='cu' ? 1.02 : 1.003);
+    o.top=top; qSet(o); SM.view({only:id, nozoom:true});
+    var OPT={P:'Limit of proportionality: beyond X, force is no longer proportional to extension.',
+      EL:'Elastic limit: beyond X, the '+w+' will no longer return to its original length when the force is removed.',
+      Y:'Yield point: at X, a sudden, large plastic deformation for little increase in force.',
+      B:'Breaking point: the greatest force the '+w+' can take before it breaks.'};
+    body('A '+NAME[s]+' is loaded until it is past its elastic limit. Its graph'+(s==='sp'?' is':'s are')+' drawn as far as it went. <b>What is point X?</b>',
+      chips('sm-q-c', shuffle(['P','EL','Y','B']).map(function(k){ return [k, OPT[k]]; })));
+    Q.check=function(){
+      var p=picked('sm-q-c'); if(!p){ setV(verdict(null,'Choose one of the statements first.')); return; }
+      var ok=markRow('sm-q-c', id); Q.tried++; if(ok) Q.right++; score(); qChk.hidden=true;
+      var WHY={P:'X is the limit of proportionality: up to X, force is proportional to extension (Hooke’s law obeyed); beyond X it is not.',
+        EL:'X is the elastic limit: beyond X the '+w+' behaves plastically and will no longer return to its original length once the deforming force is removed.',
+        Y:'X is the yield point: the stress at which the material undergoes a sudden, large plastic deformation.'};
+      var NOT={P:'', EL:'', Y:'', B:' X is not where it breaks: the graph carries on past X.'};
+      setV(verdict(ok,(ok?'Yes. ':'Not that one.'+NOT[p]+' ')+WHY[id]+'<span class="model">Watch: loaded to X, then unloaded. '+
+        (id==='Y' ? 'It comes back parallel to the straight part and keeps a permanent extension.' : 'It comes back down the same line to its original length.')+'</span>'));
+      SM.view({nozoom:true}); o.top=X.F; o.F=X.F; qSet(o); setTimeout(function(){ if(Q.kind==='point') SM.unload(); }, 500);
+    };
+  }
+
+  // 2. Take the force off. Click where the line will meet the extension axis, then elastic or plastic.
+  function qUnload(){
+    var c=pickOne(['sp-el','sp-pl','cu-pl','st-pl','w-el','rb']), o, g, s, top, past=false;
+    if(c==='sp-el'){ o={sample:'sp'}; top=rnd(3,5.4); }
+    else if(c==='sp-pl'){ o={sample:'sp'}; top=rnd(6.4,7); }
+    else if(c==='rb'){ o={sample:'rb'}; qSet(o); top=SM.get().Fbreak*rnd(0.55,0.9); }
+    else if(c==='w-el'){ o={sample:pickOne(['cu','st']), d:pickOne(DIAS), zoom:'start'}; qSet(o); g=SM.get().points; top=rnd(g[0].F*0.6, g[1].F); past=top>g[0].F; }
+    else { o={sample:c.slice(0,2), d:pickOne(DIAS)}; qSet(o); g=SM.get(); top=g.points[2].F+(g.Fbreak-g.points[2].F)*rnd(0.55,0.88); }
+    o.top=top; qSet(o); s=o.sample;
+    var G=SM.get(), U=SM.U(), unit=SM.unit(), perm=G.perm*U, elastic=G.perm<1e-9, w=WH[s];
+    Q.ex=null; Q.done=false; Q.okx=false;
+    SM.view({nozoom:true, overlay:function(){ var gm=SM.gmap(1), h='', Y0=gm.Y(0), X;
+      if(Q.ex!==null){ X=gm.X(Q.ex); var col=Q.done ? (Q.okx?'var(--good)':'var(--bad)') : 'var(--frc)';
+        h+=ln(X,Y0-36,X,Y0-12,col,2,' stroke-dasharray="3 3"')+'<path d="M'+f1(X)+','+f1(Y0-1)+' l-6,-11 h12 z" fill="'+col+'"/>'; }
+      if(Q.done) h+='<circle cx="'+f1(gm.X(perm))+'" cy="'+f1(Y0)+'" r="7.5" fill="none" stroke="var(--good)" stroke-width="2.4"/>';
+      return h; }});
+    body('The '+NAME[s]+' has been loaded as far as the dot on its force–extension graph. Now the force is taken off. <b>Click on the extension axis</b> of the force–extension graph where the line will end, and say what kind of deformation this is.',
+      row('sm-q-o1','The deformation is',[['el','Elastic'],['pl','Plastic']]));
+    Q.click=function(pt){ if(Q.done) return; var gm=SM.gmap(1), P=gm.P;
+      if(pt.x<P.x-14 || pt.x>P.x+P.w+14 || pt.y<P.y || pt.y>P.y+P.h+30) return;
+      Q.ex=Math.max(0,Math.min(gm.ax.x.max,gm.vx(pt.x))); SM.redraw(); };
+    Q.check=function(){
+      var k=picked('sm-q-o1');
+      if(Q.ex===null || !k){ setV(verdict(null, Q.ex===null ? 'Click on the extension axis of the force–extension graph first.' : 'Choose elastic or plastic first.')); return; }
+      var gm=SM.gmap(1), tol=Math.max(0.05*gm.ax.x.max, 0.15*perm);
+      Q.okx=Math.abs(Q.ex-perm)<=tol; var okk=markRow('sm-q-o1', elastic?'el':'pl'), ok=Q.okx && okk;
+      Q.done=true; Q.tried++; if(ok) Q.right++; score(); qChk.hidden=true;
+      var why;
+      if(s==='rb') why='When the force is removed the rubber band returns to its original length: the decreasing-force line returns to the origin, below the increasing-force line. That is elastic deformation, even though force is not proportional to extension.';
+      else if(elastic) why=(past ? 'It is past the limit of proportionality (P), so force is no longer proportional to extension, but it has not reached its elastic limit (EL). ' : 'It has not reached its elastic limit. ')+'So the '+w+' returns to its original length when the force is removed: elastic deformation. It comes back down the same line to the origin.';
+      else why='It has gone past its elastic limit (EL), so it behaves plastically: it will no longer return to its original length once the deforming force is removed. It is permanently deformed. The unloading line is parallel to the straight part of the graph, so it meets the extension axis at about '+n3(perm,2)+' '+unit+': the permanent extension.';
+      setV(verdict(ok, tick(Q.okx)+(Q.okx ? 'Where it ends: right.' : 'Where it ends: the ring shows where the line meets the axis.')+'<br>'+tick(okk)+'The deformation is '+(elastic?'elastic':'plastic')+'.<span class="model">'+why+'</span>'));
+      SM.unload();
+    };
+  }
+
+  // 3. Rise over run: the stiffness of a spring or a wire, or the Young modulus of a wire or fibre, from its graph
+  function qGrad(){
+    var c=pickOne(['sp','wk','wE']), o, g, s, top;
+    if(c==='sp'){ o={sample:'sp'}; top=rnd(3,4.8); }
+    else { s=pickOne(c==='wE' ? ['cu','st','gl'] : ['cu','st']); o={sample:s, d:pickOne(DIAS), x:pickOne([1,1.5,2])}; if(s!=='gl') o.zoom='start';
+      qSet(o); g=SM.get(); top=g.points.length ? g.points[0].F*rnd(0.7,0.95) : g.Fbreak*rnd(0.75,0.92); }
+    o.top=top; qSet(o); s=o.sample;
+    var G=SM.get(), U=SM.U(), unit=SM.unit(), F=G.F, e=G.ext, ans, uA, q;
+    if(c==='wE'){ ans=G.stress/G.strain; uA='Pa'; q='<b>Determine the Young modulus</b> of the '+METAL[s]+' from the stress–strain graph.'; }
+    else { ans=F/e; uA='N m⁻¹'; q='<b>Determine the stiffness k</b> of the '+WH[s]+' from the force–extension graph.'; }
+    SM.view({nozoom:true, noLetters:true});
+    body('The '+NAME[s]+(s==='sp'?'':' ('+o.d.toFixed(2)+' mm diameter, '+o.x.toFixed(2)+' m long)')+' has been loaded as far as the dot. '+q+' Give your answer to 2 or 3 significant figures.', numBox(uA));
+    Q.check=function(){
+      var inp=$('#sm-q-in'), v=parseNum(inp.value);
+      if(isNaN(v)){ setV(verdict(null,'Type a number'+(c==='wE'?', for example 1.5e11 or 1.5 × 10^11':'')+'.')); return; }
+      var r=v/ans, ok=Math.abs(r-1)<=0.08, hint='';
+      Q.tried++; if(ok) Q.right++; score(); qChk.hidden=true; inp.disabled=true;
+      if(!ok){ if(c==='wE'){ if(Math.abs(r*1e6-1)<0.1) hint='The stress axis is in MPa: 1 MPa = 10⁶ Pa. '; else if(Math.abs(r/1e3-1)<0.1 || Math.abs(r*1e3-1)<0.1) hint='The strain axis is in units of 10⁻³. '; else if(Math.abs(r*ans*ans-1)<0.1) hint='The Young modulus is [[stress|strain]], not [[strain|stress]]. '; }
+        else { if(Math.abs(r*U-1)<0.1) hint='Change the extension from '+unit+' to metres. '; else if(Math.abs(r*ans*ans-1)<0.1) hint='The stiffness is [[ΔF|Δx]], not [[Δx|ΔF]]. '; } }
+      var w;
+      if(c==='wE'){ var sg=G.stress/1e6, st=G.strain*1e3;
+        w='E = [[σ|ε]]<br>E = [['+n3(sg)+' × 10⁶|'+n3(st)+' × 10⁻³]]<br>E = '+n3(ans)+' Pa';
+        SM.view({nozoom:true, noLetters:true, overlay:function(){ return triangle(2, st, sg, 'ε = '+n3(st)+' × 10⁻³', 'σ = '+n3(sg)+' MPa'); }}); }
+      else { w='k = [[ΔF|Δx]]<br>k = [['+n3(F)+'|'+nm(e)+']]<br>k = '+n3(ans)+' N m⁻¹';
+        SM.view({nozoom:true, noLetters:true, overlay:function(){ return triangle(1, e*U, F, 'Δx = '+n3(e*U)+' '+unit, 'ΔF = '+n3(F)+' N'); }}); }
+      setV(verdict(ok,(ok?'Yes. ':hint+'The answer is '+n3(ans)+' '+uA+'. ')+(c==='wE' ? 'The Young modulus is the gradient of the straight part of the stress–strain graph: rise over run, using a large triangle.' : 'The stiffness is the gradient of the force–extension graph, k = [[ΔF|Δx]]: rise over run, using a large triangle.')+
+        '<div class="eq">'+w+'</div>'+(c==='wk' ? '<span class="model">A thicker or a shorter wire of the same metal would be stiffer: try it in Explore.</span>' : '')));
+    };
+  }
+
+  // 4. The elastic strain energy stored, from the force–extension graph
+  function qEnergy(){
+    var c=pickOne(['sp','gl']), o, top;
+    if(c==='sp'){ o={sample:'sp'}; top=rnd(2.5,4.9); }
+    else { o={sample:'gl', d:pickOne(DIAS), x:pickOne([1,1.5,2])}; qSet(o); top=SM.get().Fbreak*rnd(0.55,0.9); }
+    o.top=top; o.area=false; qSet(o);
+    var G=SM.get(), U=SM.U(), unit=SM.unit(), F=G.F, e=G.ext, ans=0.5*F*e;
+    SM.view({nozoom:true});
+    body('The '+NAME[c]+' has been stretched as far as the dot on its force–extension graph. <b>Determine the elastic strain energy</b> stored in it. Read the values you need from the graph.', numBox('J'));
+    Q.check=function(){
+      var inp=$('#sm-q-in'), v=parseNum(inp.value);
+      if(isNaN(v)){ setV(verdict(null,'Type a number, for example 0.12.')); return; }
+      var r=v/ans, ok=Math.abs(r-1)<=0.08, hint='';
+      Q.tried++; if(ok) Q.right++; score(); qChk.hidden=true; inp.disabled=true;
+      if(!ok){ if(Math.abs(r/U-1)<0.1) hint='Change the extension from '+unit+' to metres. '; else if(Math.abs(r/2-1)<0.1) hint='F × Δx is the whole rectangle: the area under the line is a triangle, ½FΔx. '; }
+      o.area=true; qSet(o); SM.view({nozoom:true});
+      setV(verdict(ok,(ok?'Yes. ':hint+'The answer is '+n3(ans)+' J. ')+'The elastic strain energy is the area under the force–extension graph. The line is straight, so the area is a triangle:'+
+        '<div class="eq">ΔE<sub>el</sub> = ½FΔx<br>ΔE<sub>el</sub> = ½ × '+n3(F)+' × '+nm(e)+'<br>ΔE<sub>el</sub> = '+n3(ans)+' J</div>'));
+    };
+  }
+
+  // 5. Another wire of the same metal: predict its two graphs and its breaking force, then load it to breaking
+  function qWire(){
+    var s=pickOne(['cu','st']), ch=pickOne(['thick','thin','short','long']), d=0.28, x=1.5;
+    if(ch==='thick') d=0.40; else if(ch==='thin') d=0.20; else if(ch==='short') x=pickOne([0.5,1]); else x=2;
+    qSet({sample:s, d:d, x:x, top:0, last:{sample:s, d:0.28, x:1.5}}); SM.view({noLetters:true, nozoom:true, lastLab:'first wire'});
+    var DESC={thick:'<b>thicker</b>: 0.40 mm in diameter, the same length', thin:'<b>thinner</b>: 0.20 mm in diameter, the same length',
+      short:'<b>shorter</b>: '+x.toFixed(2)+' m long, the same diameter', long:'<b>longer</b>: 2.00 m long, the same diameter'};
+    var A={thick:['up','same','up'], thin:['down','same','down'], short:['up','same','same'], long:['down','same','same']}[ch];
+    body('The dashed lines are a '+NAME[s]+', 0.28 mm in diameter and 1.50 m long, stretched until it broke. A second wire of the same '+METAL[s]+' is '+DESC[ch]+'. Compared with the first wire, predict:',
+      row('sm-q-r1','Its force–extension graph',[['up','Steeper'],['same','The same'],['down','Less steep']])+
+      row('sm-q-r2','Its stress–strain graph',[['up','Steeper'],['same','The same'],['down','Less steep']])+
+      row('sm-q-r3','The force needed to break it',[['up','Larger'],['same','The same'],['down','Smaller']]));
+    Q.check=function(){
+      if(!picked('sm-q-r1') || !picked('sm-q-r2') || !picked('sm-q-r3')){ setV(verdict(null,'Choose an answer in each row first.')); return; }
+      var k1=markRow('sm-q-r1',A[0]), k2=markRow('sm-q-r2',A[1]), k3=markRow('sm-q-r3',A[2]), ok=k1 && k2 && k3;
+      Q.tried++; if(ok) Q.right++; score(); qChk.hidden=true;
+      var W1={thick:'The thicker wire has a greater cross-sectional area, so the same force gives a smaller stress, a smaller strain and a smaller extension. Stiffness k = [[F|Δx]], so the stiffness is greater: a steeper force–extension graph.',
+        thin:'The thinner wire has a smaller cross-sectional area, so the same force gives a greater stress and a greater extension. Stiffness k = [[F|Δx]], so the stiffness is smaller: a less steep force–extension graph.',
+        short:'A shorter wire gives a greater gradient: the same force gives the same strain, so a smaller extension, Δx = εx. Stiffness k = [[F|Δx]], so the stiffness increases.',
+        long:'The greater the length of the wire, the greater the extension for a given force. Stiffness k = [[F|Δx]], so the stiffness decreases: a less steep force–extension graph.'}[ch];
+      var W3=(ch==='thick'||ch==='thin') ? 'The breaking stress is a property of the material, the same for both wires. Breaking force = breaking stress × A, so the '+(ch==='thick'?'thicker wire needs a larger':'thinner wire needs a smaller')+' force to break it.'
+        : 'The breaking stress is the same and so is the area, so the breaking force (breaking stress × A) is the same: the length makes no difference.';
+      setV(verdict(ok, tick(k1)+W1+'<br>'+tick(k2)+'The Young modulus is the same: stress against strain depends only on the material, so the stress–strain graph is the same.<br>'+tick(k3)+W3+'<span class="model">Watch the second wire loaded until it breaks.</span>'));
+      SM.load();
+    };
+  }
+
+  // 6. Two wires of different materials, broken: which row?
+  function qCompare(){
+    var two=shuffle(['cu','st','gl']).slice(0,2), a=two[0], b=two[1];
+    var E={cu:1.2e11, st:2.0e11, gl:7.0e10}, S={cu:300, st:480, gl:350}, PL={cu:true, st:true, gl:false};
+    qSet({sample:b, d:0.28, x:2, top:1e9, last:{sample:a, d:0.28, x:2}});
+    SM.view({anon:true, noLetters:true, lastLab:'A', curLab:'B', legend:'A dashed, B solid'});
+    var rE=E[a]>E[b]?'A':'B', rS=S[a]>S[b]?'A':'B', rP=PL[a]&&PL[b]?'both':PL[a]?'A':'B';
+    body('The graphs are for two wires, A and B, of different materials, with the same diameter and length, each stretched until it broke. Press <b>Zoom in</b> under the picture to compare the straight parts. Which is right?',
+      row('sm-q-r1','Greater Young modulus (stiffer)',[['A','A'],['B','B']])+
+      row('sm-q-r2','Greater breaking stress (stronger)',[['A','A'],['B','B']])+
+      row('sm-q-r3','Plastic deformation before it breaks',[['A','A only'],['B','B only'],['both','Both']]));
+    Q.check=function(){
+      if(!picked('sm-q-r1') || !picked('sm-q-r2') || !picked('sm-q-r3')){ setV(verdict(null,'Choose an answer in each row first.')); return; }
+      var k1=markRow('sm-q-r1',rE), k2=markRow('sm-q-r2',rS), k3=markRow('sm-q-r3',rP), ok=k1 && k2 && k3;
+      Q.tried++; if(ok) Q.right++; score(); qChk.hidden=true;
+      var nm=function(k){ return METAL[k]; };
+      SM.view({noLetters:true, lastLab:'A: '+nm(a), curLab:'B: '+nm(b), legend:'A ('+nm(a)+') dashed, B ('+nm(b)+') solid'});
+      var gl=a==='gl'||b==='gl';
+      setV(verdict(ok, tick(k1)+'The Young modulus is the initial gradient: '+rE+' ('+nm(rE==='A'?a:b)+') has the greater initial gradient, so it is stiffer.<br>'+
+        tick(k2)+(rS==='A'?'A':'B')+' ('+nm(rS==='A'?a:b)+') breaks at the greater stress: it has the greater breaking stress, so it is stronger.<br>'+
+        tick(k3)+(gl ? 'The glass breaks while stress is still proportional to strain: no plastic deformation, so nothing shows that it is about to break. The '+nm(a==='gl'?b:a)+' has a long curved plastic region before it breaks.' : 'Both metals have a long curved plastic region after the straight part before they break.')+
+        (gl && rE!==rS ? '<span class="model">Stiffer is not the same as stronger: the Young modulus is not the breaking stress.</span>' : '')));
+    };
+  }
+
+  function qStart(){ Q.n=0; Q.right=0; Q.tried=0; score(); qDeal(); }
+  function qDeal(){
+    SM.stop(); Q.click=null; Q.check=null; qChk.hidden=false; qChk.textContent='Check';
+    Q.kind=KINDS[Q.n%KINDS.length]; Q.n++;
+    $('#sm-q-round').textContent='Question '+Q.n;
+    ({point:qPoint, unload:qUnload, grad:qGrad, energy:qEnergy, wire:qWire, compare:qCompare})[Q.kind]();
+  }
+  qChk.addEventListener('click', function(){ if(Q.check) Q.check(); });
+  qNx.addEventListener('click', qDeal);
+
+  // Explore | Questions. The note, the readings and the working give the answers, and the choices would change the question, so they are hidden.
+  var Q_HIDE=['sm-setup','sm-note','sm-stats','sm-hint','working','sm-sliders','sm-go','sm-un','sm-reset','sm-area'], modeEl=$('#sm-mode');
+  function setMode(m){
+    Q.on=m==='predict';
+    Array.prototype.forEach.call(modeEl.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v')===m)); });
+    Q_HIDE.forEach(function(id){ $('#'+id).hidden=Q.on; });
+    $('#sm-q').hidden=!Q.on;
+    if(Q.on) qStart(); else { SM.stop(); Q.click=Q.check=null; SM.view({}); SM.set({sample:'cu', d:0.20, x:2, area:false}); }
+  }
+  modeEl.addEventListener('click', function(e){ var b=e.target.closest('button'); if(b && b.getAttribute('aria-pressed')!=='true') setMode(b.getAttribute('data-v')); });
+  var PRED=/[?&]show=predict\b/.test(location.search);
 
   // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
   /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
@@ -1095,8 +1401,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   // ---- end of teach kit ----
 
-  // teacher page. No workout frames this page yet (TODO 9ao frames it in materials-ial.html and adds the student link here).
-  teachPage({svg:document.getElementById('sm-svg'), strip:['sm-samw','sm-jumpw']});
+  // teacher page: the student version is the Materials Workout's Stretching tab (TODO 9ao, 20 Dec 2026)
+  if(!EMBED && window.self===window.top && !PRED) teachPage({svg:document.getElementById('sm-svg'), mode:'sm-mode', strip:['sm-samw','sm-jumpw'], q:{href:'../materials-ial.html#stretch'}});
+  if(PRED) setMode('predict');
 })();
 </script><script id="choice-kit-js">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices".

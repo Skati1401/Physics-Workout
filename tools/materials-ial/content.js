@@ -1,10 +1,11 @@
 /* ================= Materials (TODO 6r, 19 Dec 2026): IAL 27–32, in the IAL/IB format =================
    Built by tools/materials-ial/build.py into materials-ial.html (LV 'ial'). Edit the source, never the built page. IAL only: IB A.2 and
    A.3 are not in Alex's IB order (tools/handoffs/ial-workouts.md, Unit 1), so there is no IB twin.
-   Format (tools/handoffs/ial-workouts.md, Alex 6 Dec 2026): Calculations (one question on screen per equation, Next question cycles
-   through its kinds), then three multiple-choice tabs. No animation tab: the handoff's frame, animations/hookes-law.html, is IGCSE core
-   practical 1.22's animation, and a workout never frames a practical's animation (CLAUDE.md, "Core practicals"; the same call as 6q,
-   where Alex chose a new animation instead, TODO 9al). Whether to frame it anyway is a "For Alex" question on 6r in tools/QUEUE.md.
+   Format (tools/handoffs/ial-workouts.md, Alex 6 Dec 2026): an animation tab, Calculations (one question on screen per equation, Next
+   question cycles through its kinds), then three multiple-choice tabs. The animation tab frames animations/stretching-materials.html
+   (Alex, 20 Dec 2026: a new animation framed as the first tab, TODO 9an and 9ao; not hookes-law.html, which is IGCSE core practical
+   1.22's animation). Its Questions (TODO 9ao) now ask five kinds that were MCQs here, so those were taken out on 20 Dec 2026: the yield
+   point, past the elastic limit and a longer wire (Explain), the Young modulus from the gradient and two materials (Read the Graph).
    The tab row links to CP3, the Young modulus practical (young-modulus-practical.html, added 20 Dec 2026, TODO 5j).
    Which three MC kinds: counted in the IAL Past Paper Index (19 Dec 2026; 125 MCQs on spec 27–32 across WPH11, WPH01, 6PH01, 8PH0/02,
    9PH0/02 and WPH05): ratio and scaling (springs in series and in parallel, a stiffer spring or a larger force, a wire of another length
@@ -21,13 +22,10 @@
    WPH11 Jan 2022 Q8 R, 6PH01 Jun 2017 Q10 (the breaking force of a thicker rope).
    Read the Graph: WPH11 Jan 2024 Q7 R, Jun 2024 Q5 R, 6PH01 Jun 2009 Q4 (stiffness from a length–force graph); WPH11 Jan 2026 Q9 R, Jun
    2023 Q4 R, 8PH0/02 Jun 2023 Q8, WPH01 Jun 2018 Q6 (the change in energy from a force–extension graph); WPH01 Oct 2016 Q6, WPH11 Oct
-   2025A Q7 R, Oct 2022 Q6 R (the work done from a curved force–extension graph); WPH11 Jun 2022 Q4 R, Jan 2025 Q1 R, WPH01 Jan 2019 Q2
-   (the Young modulus from the gradient); 9PH0/02 Specimen Q5, 6PH01 Jan 2010 Q8 and Q9, 8PH0/02 Specimen Q2, WPH11 Jan 2024 Q9 R
-   (comparing two stress–strain graphs: which row).
+   2025A Q7 R, Oct 2022 Q6 R (the work done from a curved force–extension graph). (The Young modulus from the gradient and two
+   stress–strain graphs, which row, are now asked by the animation's Questions: 20 Dec 2026.)
    Explain: WPH01 Jan 2015 Q9, WPH11 Jan 2020 Q9 R (the limit of proportionality, elastic limit and yield point on a graph: which row);
-   WPH11 Jun 2026 Q3 R, Jan 2025 Q4 R, Oct 2024 Q7 R (a wire loaded beyond its elastic limit); WPH11 Oct 2023 Q3 R, Jun 2023 Q20(a) R,
-   8PH0/02 Jun 2019 Q1 (describing the yield point); WPH11 Jan 2021 Q5 R, Jun 2021 Q17(a) R (a longer wire: Young modulus and stiffness,
-   which row); WPH11 Oct 2022 Q5 R, WPH01 Oct 2016 Q19(a), WPH11 Jan 2020 Q18(a) R (what a large Young modulus means); WPH11 Jun 2019
+   WPH11 Oct 2022 Q5 R, WPH01 Oct 2016 Q19(a), WPH11 Jan 2020 Q18(a) R (what a large Young modulus means); WPH11 Jun 2019
    Q6, WPH01 Jun 2015 Q14(b)(i) (the stress–strain graph of a ductile metal: options are sketches).
    Calculations: WPH01 Jun 2017 Q8, WPH11 Oct 2025A Q2 R, WPH01 Jun 2016 Q14(b), 8PH0/02 Jun 2018 Q10(b) (ΔF = kΔx rearranged); WPH11
    Jun 2022 Q10 R, Oct 2024 Q12 R, WPH01 Jun 2019 Q2 (stiffness from two loads and two lengths, a new length); WPH11 Jun 2022 Q12(b) R,
@@ -89,6 +87,11 @@ function mGraph(o,marks){
 // points along y = f(x) from a to b
 const curve=(f,a,b,n)=>{const p=[];for(let i=0;i<=(n||40);i++){const x=a+(b-a)*i/(n||40);p.push([+x.toFixed(4),+f(x).toFixed(4)]);}return p;};
 const areaW=d=>Math.PI*d*d/4;
+
+/* ================= 0. STRETCHING (frame: animations/stretching-materials.html at level=ial; TODO 9ao, 20 Dec 2026) ================= */
+exploreFrameQ('stretch','Stretching to breaking',
+  'Load a copper or steel wire, a glass fibre, a spring or a rubber band until it breaks, and watch its force–extension and stress–strain graphs being drawn, with the limit of proportionality (P), the elastic limit (EL) and the yield point (Y). Press <b>Unload</b>: does it return to its original length? Try a thicker or a shorter wire: which graph changes? Then press <b>Questions</b>.',
+  'animations/stretching-materials.html','level=ial','Stretching to Breaking animation: force–extension and stress–strain graphs of a wire, a fibre, a spring and a rubber band','stretching to breaking');
 
 /* ================= 1. CALCULATIONS: one question on screen per card, Next question cycles its kinds ================= */
 // Hooke's law, ΔF = kΔx. The first kind: k, Δx or ΔF rearranged (cm to m). The second: two steps (k from a mass and two lengths,
@@ -291,12 +294,7 @@ quickCheck('ratio','Which answer is correct?',[
       xLabel:'Δx / cm',yLabel:'F / N',label:'Force against extension for a spring: a straight line from the origin to 40 newtons at 8 centimetres. Points mark 4 and 8 centimetres.'},
       [{x:4,y:20,L:'P',dx:-12,dy:-6},{x:8,y:40,L:'Q',dx:-12,dy:-6}]),
     G3=mGraph({xMin:0,xMax:10,yMin:0,yMax:35,pts:curve(x=>30*(1-(1-x/10)*(1-x/10)),0,10),xTicks:[0,1,2,3,4,5,6,7,8,9,10],yTicks:[0,5,10,15,20,25,30,35],
-      xLabel:'Δx / cm',yLabel:'F / N',label:'Force against extension for a rope sample: a curve from the origin, steep at first and getting less steep, reaching 30 newtons at 10 centimetres'}),
-    G4=mGraph({xMin:0,xMax:5,yMin:0,yMax:200,pts:[[0,0],[2,140],[2.5,158],[3,168],[3.5,174],[4,178],[4.5,180],[5,181]],xTicks:[0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5],yTicks:[0,20,40,60,80,100,120,140,160,180,200],
-      xLabel:'strain / 10⁻³',yLabel:'stress / MPa',label:'Stress against strain for an aluminium alloy: a straight line from the origin to 140 megapascals at a strain of 2.0 times 10 to the minus 3, then curving over to about 181 megapascals at 5.0 times 10 to the minus 3'}),
-    G5=mGraph({xMin:0,xMax:10,yMin:0,yMax:110,pts:[[0,0],[2,80],[2.3,85]],second:[[0,0],[4,60],[5,72],[6,82],[7,89],[8,94],[9,97],[10,96]],xLabel:'strain',yLabel:'stress',
-      label:'Stress against strain for two materials. P is a steep straight line that ends at a high point early, at a small strain. Q is a less steep line that curves over and ends at a greater stress and a much greater strain.'},
-      [{x:2.3,y:85,L:'P (solid)',dx:8,dy:-4,a:'start',dot:false},{x:10,y:96,L:'Q (dashed)',dx:0,dy:-12,a:'end',dot:false}]);
+      xLabel:'Δx / cm',yLabel:'F / N',label:'Force against extension for a rope sample: a curve from the origin, steep at first and getting less steep, reaching 30 newtons at 10 centimetres'});
   quickCheck('readgraph','Read the graph',[
     {title:'Stiffness from a length–force graph',ctx:'The graph shows the length L of a spring against the force F on it.',pre:G1,
       q:'What is the stiffness of the spring?',
@@ -318,21 +316,7 @@ quickCheck('ratio','Which answer is correct?',[
         {text:'1.5 J',why:'½FΔx = ½ × 30 × 0.10 is the area of a triangle: only for a straight line. This curve lies above the straight line from the origin, so the area is greater.'},
         {text:'3.0 J',why:'F × Δx = 30 × 0.10 is the whole rectangle. The force was less than 30 N for most of the stretch.'},
         {text:'200 J',why:'Each centimetre of extension is 0.01 m. 200 N cm is 2.0 J.'}],
-      explain:'Work done = area under the force–extension graph. Count squares: each square is 5 N × 0.01 m = 0.05 J, and there are about 40 squares under the curve, so the work done is about 40 × 0.05 = 2.0 J.'},
-    {title:'The Young modulus',ctx:'The graph shows stress against strain for an aluminium alloy used in a drone’s frame.',pre:G4,
-      q:'What is the Young modulus of the alloy?',
-      options:[{text:'7.0 × 10¹⁰ Pa',correct:true},
-        {text:'3.6 × 10¹⁰ Pa',why:'That uses the last point on the graph, beyond the straight part. The Young modulus is the gradient of the straight line.'},
-        {text:'7.0 × 10⁷ Pa',why:'The strain axis is in units of 10⁻³: a strain of 2.0 on the axis is 2.0 × 10⁻³.'},
-        {text:'1.4 × 10⁻¹¹ Pa',why:'That is [[strain|stress]]. The Young modulus is [[stress|strain]].'}],
-      explain:'The Young modulus is the gradient of the straight (linear) part of the stress–strain graph. Using a large triangle: E = [[140 × 10⁶|2.0 × 10⁻³]] = 7.0 × 10¹⁰ Pa.'},
-    {title:'Two materials',ctx:'The graph shows the stress–strain graphs of two materials, P and Q, up to the point where each one breaks.',pre:G5,
-      q:'Which row is correct?',
-      options:[{text:'Greater Young modulus: P. Greater breaking stress: Q. Greater strain at fracture: Q.',correct:true},
-        {text:'Greater Young modulus: Q. Greater breaking stress: Q. Greater strain at fracture: Q.',why:'The Young modulus is the initial gradient. The initial gradient of graph P is greater than that of Q.'},
-        {text:'Greater Young modulus: P. Greater breaking stress: P. Greater strain at fracture: Q.',why:'P breaks first, at a smaller stress: P has a smaller breaking stress than Q.'},
-        {text:'Greater Young modulus: P. Greater breaking stress: Q. Greater strain at fracture: P.',why:'Q’s graph ends much further to the right, so Q has the greater strain when it breaks.'}],
-      explain:'Young modulus: the initial gradient (P is steeper, so P is stiffer). Breaking stress: the stress at the end of each graph (Q’s is higher, so Q is stronger). Strain at fracture: Q’s graph ends at a much greater strain.'}
+      explain:'Work done = area under the force–extension graph. Count squares: each square is 5 N × 0.01 m = 0.05 J, and there are about 40 squares under the curve, so the work done is about 40 × 0.05 = 2.0 J.'}
   ]);
 }
 
@@ -355,26 +339,6 @@ sketchQs('explain');
         {text:'Limit of proportionality: P. Elastic limit: R. Yield point: Q.',why:'At R the strain suddenly increases a lot with almost no more stress: that large plastic deformation is the yield point. The elastic limit comes before it.'},
         {text:'Limit of proportionality: P. Elastic limit: Q. Yield point: S.',why:'S is where the wire breaks. The yield point is where it starts to stretch a lot at nearly constant stress.'}],
       explain:'P: the end of the straight line, beyond which stress is no longer proportional to strain (limit of proportionality). Q: beyond it the wire no longer returns to its original length when the force is removed (elastic limit). R: the stress at which it undergoes a sudden, large plastic deformation (yield point).'},
-    {title:'Past the elastic limit',ctx:'A copper wire is loaded until it is just beyond its elastic limit. Then the load is removed.',
-      q:'Which statement is correct?',
-      options:[{text:'The wire does not return to its original length: it is permanently deformed.',correct:true},
-        {text:'The wire returns to its original length, because it is not broken.',why:'Below the elastic limit the deformation is elastic and the wire returns to its original length. Beyond it, some of the deformation is plastic.'},
-        {text:'The wire breaks when the load is removed.',why:'The elastic limit is not the breaking stress. The wire is permanently stretched, but it is not broken.'},
-        {text:'The wire returns to its original length, because it is still below its limit of proportionality.',why:'The limit of proportionality comes before the elastic limit, so the wire has gone beyond both. The elastic limit relates to what happens when the deforming force is removed.'}],
-      explain:'The elastic limit is the force or stress beyond which a material does not return to its original length when the force is removed. Beyond it the wire behaves plastically: it is permanently deformed.'},
-    {title:'The yield point',q:'Which statement describes the yield point of a material?',
-      options:[{text:'The stress at which the material undergoes a sudden, large plastic deformation.',correct:true},
-        {text:'The greatest stress for which the stress is proportional to the strain.',why:'That is the limit of proportionality, where Hooke’s law stops being obeyed.'},
-        {text:'The greatest stress for which the material returns to its original length when the stress is removed.',why:'That is the elastic limit, which is about what happens when the deforming force is removed.'},
-        {text:'The greatest stress the material can take before it breaks.',why:'That is the breaking stress (the strength of the material).'}],
-      explain:'The yield point is the stress value at which a material undergoes a sudden or large plastic deformation: the strain increases a lot for little or no increase in stress.'},
-    {title:'A longer wire',ctx:'Two wires are made of the same metal and have the same diameter. Wire Y is twice as long as wire X.',
-      q:'Which row is correct for wire Y, compared with wire X?',
-      options:[{text:'Young modulus: the same. Stiffness: smaller.',correct:true},
-        {text:'Young modulus: the same. Stiffness: the same.',why:'Each metre of wire stretches the same amount, so the longer wire extends twice as far for the same force: k = [[F|Δx]] decreases.'},
-        {text:'Young modulus: smaller. Stiffness: smaller.',why:'The Young modulus is a property of the material, not of the sample. Same metal, same Young modulus.'},
-        {text:'Young modulus: the same. Stiffness: greater.',why:'A longer wire has a greater extension for the same force, so it is less stiff, not more.'}],
-      explain:'The Young modulus depends only on the material, so it is the same. The longer wire extends more for the same force, and stiffness k = [[F|Δx]], so the stiffness decreases (it is halved).'},
     {title:'A large Young modulus',ctx:'A material has a very large Young modulus.',
       q:'What does this tell you about the material?',
       options:[{text:'A large stress is needed to give it a small strain: it is stiff.',correct:true},
