@@ -11,7 +11,8 @@ Files:
     experiments/<slug>/page.json  file, title, description, store key, accent
     experiments/<slug>/data.js    everything about the experiment (const X = {...}): the model method and diagram, the DRAFT
                                   checklists, the table columns, the Excel layout and formulas, the physics checks, the conclusion
-                                  and evaluation questions. A new experiment (Young's double slit next) is a new folder.
+                                  and evaluation questions, and the wording the engine shows for it. A new experiment is a
+                                  new folder: pendulum (5 Dec 2026) and yds, Young's double slit (20 Dec 2026, 9ap).
 
 The page shell (head, fonts, design tokens, tabs, buttons, tables) is the practical template's head.html and style.css,
 so the IA pages look like the practical pages. The finished page is an ordinary self-contained HTML file in the repo

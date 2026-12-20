@@ -5,7 +5,9 @@
      2. X.diagram() Figure 1
      3. X.ck        the eight checklists (one per report section); every item must be asked about (iaCoverage() checks on load)
      4. X.sources   the sources of error step 8 recognises in what students type
-   Young's double slit will be a second folder beside this one with its own data.js. */
+   Young's double slit is the second folder beside this one (experiments/yds, 9ap); both build from the same engine.
+   The wording the engine used to hold (the raw-data messages, the sample calculation, the report lines) moved here on
+   20 Dec 2026 unchanged, so this page reads exactly as before. */
 const X={
   draft:false,
   name:'Simple pendulum',
@@ -112,6 +114,9 @@ const X={
     ctrl:{
       cols:[['name','Controlled variable'],['why','Why you control it'],['how','How you control it']],
       ck:['V3'],min:3,max:6,
+      intro:'Think about everything besides l that could change the period, or change how you measure it.',
+      missMsg:'That is not something that changes the period or how you measure it. Think about the bob, the thread, the angle, the pivot, the timing.',
+      whyMsg:'Say what would go wrong, for T or for measuring l, if it changed.',
       cats:[
         {id:'size',name:/size|shape|radius|diameter|surface/i,why:/air|drag|damp|resistance|energy|slow|centre of mass|center of mass|length/i,how:/same|spherical|dense|compact|keep|constant|one bob/i},
         {id:'mass',name:/mass|weight/i,why:/air|drag|damp|centre of mass|center of mass|fair|one variable|only (one|the)|not depend|independent|stretch/i,how:/same bob|same mass|one bob|use the same|balance|weigh|not change|keep|constant|fixed|every/i},
@@ -129,6 +134,16 @@ const X={
     rows:8, reps:3, n:10, xdp:3, ydp:2, agree:2,   // agree: a timing more than agree × Δt(reaction) from the mean of the others is flagged
     x:{k:'l',title:'L'}, y:{k:'t',title:'t'},     // columns L | t1 | t2 | t3 | average t | uncertainty
     after:['average t','uncertainty'],
+    uDefault:0.2, yUnit:'s', xRange:[0,3],         // uDefault: the timing uncertainty used until the heading gives one; xRange: lengths outside it are flagged
+    intro:'t is the time for 10 oscillations.',
+    caption:'t is the time for 10 oscillations',
+    checks:'every length to 0.001 m and every timing to 0.01 s; the three timings at each length agree to within 2 × your uncertainty; and the times are what 10 swings of that length should take.',
+    msg:{xdp:'Record L to 3 decimal places (to 0.001 m), e.g. 0.700', xRange:'lengths are in metres (between 0 and 3 m).',
+      ydp:'Record every timing to 2 decimal places (to 0.01 s), as the stopwatch shows', xWord:'length',
+      spread:'Your longest length is less than twice your shortest: spread the lengths over a wider range, as the method does.',
+      redo:'Time it again in the lab.', redoRow:'Time a row again rather than change a number.',
+      ok:'Eight lengths, three timings each, recorded to the resolution of the instruments, and the repeats agree.',
+      sameU:'Use the same uncertainty in every timing column.', needHead:'Check your headings first: the uncertainty of the timings is used to check your repeats.'},
     // each raw column's one-line heading, split by iaHead into name (v), unit (u) and uncertainty (e): '' = fine, otherwise the feedback
     head:{
       x:{v:s=>/\bl\b|length/i.test(s)?'':'Write the variable: the length l.',
@@ -156,7 +171,7 @@ const X={
     // this one (the expected values, or, when a file is checked, the student's own: so one slip is not counted again in later columns).
     // v and unit check the heading (row 4); dp: the decimal places the column must show; sameDpAs: show as many decimal places as that column.
     cols:[
-      {k:'tbar',name:'average t',v:/av|mean|t̄|t\s*bar/i,unit:'s',calc:r=>r.tbar,dp:2},
+      {k:'tbar',name:'average t',v:/av|mean|t̄|t\s*bar/i,unit:'s',calc:r=>r.tbar,dp:2,dpNote:', the same as your timings'},
       {k:'dt',name:'Δt',v:/Δ|delta|uncert|±|\bdt\b/i,unit:'s',calc:r=>Math.max(r.half,r.u)},
       {k:'T',name:'T',v:/\bT\b|period/,unit:'s',calc:(r,s)=>s.tbar/10,dp:3},
       {k:'dT',name:'ΔT',v:/Δ|delta|uncert|±|\bdT\b/i,unit:'s',calc:(r,s)=>s.dt/10},
@@ -209,6 +224,7 @@ const X={
     fig:2, x:p=>p.x, y:p=>p.T2, uy:p=>p.dT2},
   result:{sym:'g',name:'gravitational field strength',unit:'m s⁻²',unitRx:/m\s*s\s*(\^?\s*[-−]\s*2|⁻²)|m\s*\/\s*s\s*(\^?2|²)|m\s*s-2|n\s*kg\s*(\^?\s*[-−]\s*1|⁻¹)|n\s*\/\s*kg/i,
     fromM:m=>4*Math.PI*Math.PI/m, formula:'g = [[4π²|gradient]]', maxFrom:'min', // the steepest line gives the smallest g
+    work:m=>'4π² / '+m,                                                         // the report's working: g = work(gradient)
     intercept:{zero:'the graph is consistent with a line through the origin, so there is no evidence of a systematic error in l',
       pos:'T² is larger than expected for every length, as if each true length were longer than the one measured: l may have been measured to a point above the centre of the bob (e.g. its top), or the thread slips at the pivot',
       neg:'T² is smaller than expected for every length, as if each true length were shorter than the one measured: l may have been measured to a point below the centre of the bob (e.g. its bottom)'}},
@@ -242,6 +258,13 @@ const X={
   },
   why:{R:'it changes from one timing to the next, sometimes making t too long and sometimes too short, so it is random.',
        S:'it pushes every reading the same way each time, so it is systematic.'},
+  evStarters:{impact:['In my data,','This made my error bars','This shifted my intercept','so my value of g'],imp:['This could be reduced by','This would reduce the error because']},
+  // the Word report: the sample calculation line(s) and the paragraphs before the evaluation table
+  sampleLines:()=>['Δ(T²) = 2 × T × ΔT = 2 × '+iaGet('x.sample','T')+' × '+iaGet('x.sample','dT')+' = '+iaGet('x.sample','v')+' s²'],
+  evParas(){const o=[];
+    if(iaIsOk('e.rand'))o.push('The largest spread of repeats was at '+X.graph.xName+' = '+iaGet('e.rand','l')+' '+X.graph.xUnit+', a range of '+iaGet('e.rand','r')+' s. '+iaGet('e.rand','c').trim());
+    if(iaIsOk('e.origin'))o.push(iaGet('e.origin','a').trim()+' '+iaGet('e.origin','b').trim());
+    return o;},
 
   /* ---------- the questions for steps 1, 5, 7 and 8 (steps 2, 3, 4 and 6 are built by the engine from the settings above) ---------- */
   questions(){
@@ -285,6 +308,18 @@ const X={
         if(!/steep|shallow|max|min|largest|smallest|highest|lowest/i.test(t)||!/error bar/i.test(t))return iaBad('Say what the two lines are, and what they must pass through.');
         if(!/gradient|slope/i.test(t)||!/uncertaint|range|Δ\s*g|error in g/i.test(t))return iaBad('Say what the two lines tell you about the gradient, and so about g.');
         return iaOk('The two lines give the largest and smallest gradients your data allow, so the uncertainty in g.');}});
+
+    /* step 4: the sample calculation */
+    iaQ({id:'x.sample',step:'s4',sec:'proc',ck:['P5'],own:true,need:needRaw,
+      prompt:'Sample calculation for your report: Δ(T²) = 2 × T × ΔT for your <b>shortest</b> length. Type T and ΔT from that row, then Δ(T²) to 1 significant figure.',
+      fields:[{k:'T',t:'num',w:'100px',label:'T',unit:'s'},{k:'dT',t:'num',w:'100px',label:'ΔT',unit:'± s'},{k:'v',t:'num',w:'100px',label:'Δ(T²) = 2 × T × ΔT',unit:'± s²'}],
+      check:g=>{const P=iaProc().rows;if(!P.length)return iaBad('Enter your results in step 3 first.');const r=P[0],T=iaN(g('T')),dT=iaN(g('dT')),v=iaN(g('v'));
+        if(!isFinite(T)||!isFinite(dT)||!isFinite(v))return iaBad('Fill in all three numbers.');
+        if(!iaClose(T,r.T,0.002,0.0006))return iaBad('That is not T for your shortest length ('+r.xs+' m): the average time divided by 10.');
+        if(!iaClose(dT,r.dT,0.05,0.0006))return iaBad('That is not ΔT for your shortest length: Δt divided by 10.');
+        if(!iaClose(v,r.dT2,0.15,0.0051))return iaBad(iaClose(v,2*r.dT,0.1,0.0006)?'You have 2 × ΔT. Multiply by T as well.':'Work it out again: 2 × T × ΔT.');
+        if(iaSf(g('v'))!==iaUSf(v))return iaBad('Right size. Round an uncertainty to 1 significant figure (2 if it starts with a 1).');
+        return iaOk('Sample calculation: Δ(T²) = 2 × '+g('T')+' × '+g('dT')+' = '+g('v')+' s².');}});
 
     /* step 4: the questions that open each Excel step */
     iaQ({id:'x.qhead',step:'s4',sec:'proc',ck:['P4'],fuzzy:true,prompt:'Write the heading for column H, the period, with its unit.',fields:[{k:'a',t:'text',w:'240px'}],
