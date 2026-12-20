@@ -80,7 +80,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
 - [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
 - [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
-- [ ] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes
+- [>] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes (running, Home, 20 Dec 2026)
 - [>] 15l **[Opus medium]** C4 Bonding, fixes (running, Home, 20 Dec 2026)
 - [ ] 15m **[Opus medium]** C5 Air and reactivity series, fixes
 - [ ] 15n **[Opus medium]** C6 Acids, salts and tests, fixes
