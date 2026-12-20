@@ -118,8 +118,10 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 18i **[Opus high]** Site review IB/IAL step 3 (done, Duet, 17 Dec 2026)
 - [x] 18j **[Opus high]** Site review IB/IAL step 4 (done, Duet, 17 Dec 2026)
 - [x] 18k **[Opus high]** Site review IB/IAL step 5 (done, School, 18 Dec 2026)
+- [ ] 12d **[Opus high]** Live teacher progress screen for the group tasks (queued by Alex, 20 Dec 2026; step 2's Apps Script is pasted and deployed by Alex at school, step 4 is his trial lesson)
 - [ ] 12e **[Opus high, then Fable high]** Radioactivity whodunnit (Fable pictures first)
 - [ ] 12f **[Opus high, then Fable high]** Whodunnit IAL and IB layer
+- [ ] 12g **[Opus high, then Fable high]** Roller Coaster Load Test online (Y10 synoptic) *after 2r (Unit 2 Electricity deck review finished) and 12d* (queued by Alex, 20 Dec 2026)
 - [ ] 12h **[Opus high, then Fable high]** Deep-space probe investigation
 - [ ] 12b **[Opus high]** Riverside Bank Job v3
 - [ ] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore
@@ -213,6 +215,6 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 7. Electricity: 2r Unit 2
 8. Relativity: 2n A5
 
-Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 12d (live progress screen) when you want it queued; 21a to 21g and 21i (Battleships setup, tests, question cull, first lesson); 12a (retire the Reactor Meltdown Forms once 12c has been played through); 12g (queue it when Y10 have done Unit 2).
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21a to 21g and 21i (Battleships setup, tests, question cull, first lesson); 12a (retire the Reactor Meltdown Forms once 12c has been played through).
 
 Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
