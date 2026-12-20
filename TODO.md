@@ -243,7 +243,7 @@ IGCSE revision cards. The procedure (the steps, who checks, working with or with
 Order (stage check, 20 Dec 2026): fixes (1b) first, then step 2 rebuilds and the apply jobs for Final sets, then first runs in spec order, then plans.
 
 - [ ] **15t** **CS4** Data structures, input/output, strings, random numbers (6 cards, Draft v1): Alex's corrections (flags 1–7 + 6 ChatGPT points to weigh), then step 2 in the same chat (added 11 Dec 2026)
-- [ ] **15x** **CS5** Subroutines, structured programming, validation, trace tables, errors and test data (7 cards, Draft v1): **1 Build done 30 Nov 2026** (ChatGPT check skipped at Alex's request; found 20 Dec 2026, it had been left as a first run). Next: 1b Corrections, the session's own check (flags 1–10 in the project's check doc), then step 2 in the same chat (added 11 Dec 2026)
+- [ ] **15x** **CS5** Subroutines, structured programming, validation, trace tables, errors and test data (7 cards, Draft v1): **1 Build done 30 Nov 2026** (found 20 Dec 2026, it had been left as a first run; ChatGPT check run 20 Dec 2026, its 7 points saved in the project's check doc). Next: 1b Corrections, the session's own check (flags 1–10 in the project's check doc) and weighing the ChatGPT points, then step 2 in the same chat (added 11 Dec 2026)
 - [ ] **15o** **P6** Solids, liquids and gases (8 cards, Draft v2): Alex's corrections (flags 7–9) (added 11 Dec 2026)
 - [ ] **15p** **P7** Magnetism and electromagnetism (8 cards, Draft v2): Alex's corrections (flags 1–7) (added 11 Dec 2026)
 - [ ] **15q** **P8** Radioactivity and particles (12 cards, Draft v2): Alex's corrections (flags 1–7) (added 11 Dec 2026)
