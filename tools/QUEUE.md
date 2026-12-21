@@ -307,7 +307,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 
 Finish each deck's stage 2, notes and close-off before opening the next.
 
-1. Nuclear: 2u Unit 7 L6 to 8, then 2k E3 fixes W01 to W13 and notes, then 2l E4
+1. Nuclear: 2u Unit 7 L6 to 8, then 2k E3 SL and HL notes, then 2l E4
 2. Close-off: 2w 8L
 3. Astrophysics: 2v Unit 8, then 2q 5.4b, then 2m E5
 4. Energy: Unit 4 Lessons 10 to 12
