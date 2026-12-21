@@ -66,6 +66,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9ar **[Opus medium]** Drag written F_D at IAL on free-body-diagrams, inclined-plane and newtons-laws (from 9am, Alex 20 Dec 2026) (done, School, 21 Dec 2026)
 - [x] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab (nice to have: Unit 1 taught, Alex 20 Dec 2026) (done, School, 20 Dec 2026)
 - [x] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) (done, School, 20 Dec 2026; to check: the two rows in `tools/REVIEW.md`)
+- [>] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics (10i already did decisions 14 and 16 and took the Graph Trainer’s IAL and IB cards off `ial.html` and `ib.html`; still for R-site from group 6: make `graph-trainer.html` itself IGCSE and Year 9 only) (running, School, 22 Dec 2026; moved from the Home lane by Alex, 22 Dec 2026)
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
 
 ## Home lane (personal account, cloud, PC can be off)
@@ -184,7 +185,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] R-magnetism **[Opus high]** Unit 6 (IG)
 - [ ] R-oscillations **[Opus high]** 5.3 Oscillations (IAL)
 - [ ] R-quantum **[Opus high]** IB E.1 and E.2
-- [ ] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics (10i already did decisions 14 and 16 and took the Graph Trainer’s IAL and IB cards off `ial.html` and `ib.html`; still for R-site from group 6: make `graph-trainer.html` itself IGCSE and Year 9 only)
 - [ ] R-cards **[Opus high]** Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last
 - [x] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project (done, Lesson Resources project, 20 Dec 2026)
