@@ -34,6 +34,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 - 9o, 9p and 9s are separate animation pages and can run alongside anything.
 - 6l to 6r (IAL workouts): one at a time and in order, 6l first; they share `ial.html` and the build files.
+- 18m to 18u (the site review fixes, split from R-site on 22 Dec 2026): one IGCSE and KS3 job (18m, 18n, 18o, 18p, 18q) can run alongside one IB and IAL job (18r, 18s, 18t, 18u), but never two from the same group: they change the same pages and lists.
 - A session that would break one of these rules skips to the next free job.
 
 - [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
@@ -66,7 +67,16 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9ar **[Opus medium]** Drag written F_D at IAL on free-body-diagrams, inclined-plane and newtons-laws (from 9am, Alex 20 Dec 2026) (done, School, 21 Dec 2026)
 - [x] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab (nice to have: Unit 1 taught, Alex 20 Dec 2026) (done, School, 20 Dec 2026)
 - [x] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) (done, School, 20 Dec 2026; to check: the two rows in `tools/REVIEW.md`)
-- [>] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics (10i already did decisions 14 and 16 and took the Graph Trainer’s IAL and IB cards off `ial.html` and `ib.html`; still for R-site from group 6: make `graph-trainer.html` itself IGCSE and Year 9 only) (running, School, 22 Dec 2026; moved from the Home lane by Alex, 22 Dec 2026)
+- [x] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics (10i already did decisions 14 and 16 and took the Graph Trainer’s IAL and IB cards off `ial.html` and `ib.html`; still for R-site from group 6: make `graph-trainer.html` itself IGCSE and Year 9 only) (done, School, 22 Dec 2026: 18l groups 5 to 7 and decisions 2 and 9 done, the rest split into 18m to 18u below; moved from the Home lane by Alex, 22 Dec 2026)
+- [ ] 18m **[Opus medium]** IGCSE and KS3: off spec, level and small fixes (18f)
+- [ ] 18r **[Opus high]** IB and IAL: off spec, level and level switches (18l groups 2, 8)
+- [ ] 18n **[Opus high]** IGCSE and KS3: repeats (18f 1, 6, 25 to 31)
+- [ ] 18u **[Opus high]** IB and IAL: repeats (18l decisions 10 to 13, 15)
+- [ ] 18t **[Opus high]** IB: markable practical Exam parts, which-expression MCQs, E.3.1 and E.3.5 (18l group 4, decisions 6, 18)
+- [ ] 18o **[Opus high]** IGCSE and KS3: workout size, splits and frames (18f 2 to 4, 8 to 11, 24) *after 18n*
+- [ ] 18s **[Opus medium]** IB and IAL: HL marks and the 145 claim fixes (18l group 3, decision 1)
+- [ ] 18p **[Opus medium]** IGCSE and KS3: the 121 claim fixes (18f 22)
+- [ ] 18q **[Opus high]** IGCSE method and evaluate practice, markable (18f 34)
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
 
 ## Home lane (personal account, cloud, PC can be off)
