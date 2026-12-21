@@ -140,8 +140,9 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 **Roller Coaster Load Test**
 
 - [x] 12g **[Opus high]** Roller Coaster: design sign-off (done, PC, 21 Dec 2026: Master Map v1 (design) in the Project; 12s is next)
-- [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
-- [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s*
+- [?] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g* (check done, PC, 22 Dec 2026, waiting for Alex's answers: the numbers hold; 12 findings, 8 decisions, applied by 12u)
+  - For Alex: answer the 8 decisions at the end of the Project doc "Roller Coaster Online - Logic Check (design)" (copy in `D:\Claude\Group Work\Roller Coaster Revision Task\`), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. 1 Pair B's Round 1: split the masses between the two engineers (or leave). 2 Method picks: rewrite every list so the right one can't be told from the physics (or leave). 3 Safety Report: an evidence table of every engineer's results replaces the ticks (or keep the ticks). 4 Move the entry speed from F3 to F2 (or leave F2 light). 5 Soft hand-offs in Round 3: leave (or change two numbers). 6 Add "Say it, don't show it" to the welcome screen and Help Sheet (or no rule). 7 Add a formula sheet link with the paper's printed equations (or none). 8 Same verdict in every version: leave and seat same-version groups apart (or swap two labels in one version). 12u waits for this; 12t does not.
+- [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s* (the 12s check is done, 22 Dec 2026, and changes no picture, so this can run before Alex answers)
 - [ ] 12u **[Opus high]** Roller Coaster: write *after 12s and 2r*
 - [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
 - [ ] 12av **[Opus high]** Roller Coaster: apply the written-design check *after 12am*
