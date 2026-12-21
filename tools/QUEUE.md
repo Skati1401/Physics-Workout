@@ -135,6 +135,9 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [ ] 12aa **[Opus high]** Space probe: write *after 12y*
 - [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
+- [ ] 12b **[Opus high]** Riverside (nice to have): design sign-off (in December, for its Fable steps; moved up by Alex, 21 Dec 2026: 12b, 12ae and 12af run here, the rest of Riverside stays last)
+- [ ] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b*
+- [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
 - [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al and 12l*
 - [ ] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p*
 - [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
@@ -143,9 +146,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
 - [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12u, 12am and 12t*
 - [ ] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat *after 12v*
-- [ ] 12b **[Opus high]** Riverside (nice to have): design sign-off (in December if its Fable steps are wanted)
-- [ ] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b*
-- [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
 - [ ] 12ag **[Opus high]** Riverside: write *after 12ae*
 - [ ] 12ao **[Fable high / Opus high]** Riverside: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12ag*
 - [ ] 12ah **[Opus high]** Riverside: build and tests *after 12ag, 12ao, 12af and 12l*
