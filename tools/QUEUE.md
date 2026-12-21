@@ -214,7 +214,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 *Ced's cards: ready for step 2 now (every earlier step done; Chrome, at most 2 at once)*
 - [>] 15bi **[Opus medium]** (running, PC, 21 Dec 2026) CS4 Data structures and strings, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
-- [ ] 15bj **[Opus medium]** CS5 Subroutines, robust programming and testing, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
+- [>] 15bj **[Opus medium]** (running, PC, 21 Dec 2026) CS5 Subroutines, robust programming and testing, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
 
 *Ced's cards: apply your decisions to Final sets, ready now (your answers recorded 16 Dec; Chrome, counts toward the 2)*
 - [x] 15bl **[Opus medium]** Apply R2b decisions: History (done, PC, 21 Dec 2026: 7 fronts and 1 back question changed in 4 sets, G2.06 flags and globe redrawn, 4 Word files rebuilt)
