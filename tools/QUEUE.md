@@ -219,7 +219,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 *Ced's cards: apply your decisions to Final sets, ready now (your answers recorded 16 Dec; Chrome, counts toward the 2)*
 - [x] 15bl **[Opus medium]** Apply R2b decisions: History (done, PC, 21 Dec 2026: 7 fronts and 1 back question changed in 4 sets, G2.06 flags and globe redrawn, 4 Word files rebuilt)
 - [x] 15bm **[Opus medium]** Apply R2b decisions: Chemistry (done, PC, 21 Dec 2026: 2 fronts remade in ChatGPT, 1 back question changed, 2 Word files rebuilt)
-- [ ] 15bn **[Opus medium]** Apply R2b decisions: Biology 1, Human Nutrition (card 3 redraw), rebuild Word files. Alex at hand for the first Chrome prompts
+- [>] 15bn **[Opus medium]** Apply R2b decisions: Biology 1, Human Nutrition (card 3 redraw), rebuild Word files (running, PC, 21 Dec 2026). Alex at hand for the first Chrome prompts
 - [ ] 15bo **[Opus medium]** Apply R2b decisions: DT Timbers and Boards (2.1.2b quarter-sawn log redraw), rebuild Word file. Alex at hand for the first Chrome prompts
 - [ ] 15bp **[Opus medium]** Apply R2 decisions: Biology 2b Molecules and Enzymes, rebuild Word file. Alex at hand for the first Chrome prompts
 - [ ] 15bq **[Opus medium]** Apply R2 decisions: DT Polymers, Metals, Composites, Smart materials, rebuild Word files. Alex at hand for the first Chrome prompts
