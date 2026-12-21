@@ -689,7 +689,7 @@
       var parts = L.parts.map(function (p, pi) { return partHTML(L, p, pi, s, done); }).join('');
       var left = closedLeft(s), btn = done ? '' : '<button type="button" class="btn btn-unlock" data-unlock="' + L.id + '"' + (left > 0 ? ' disabled data-closed' : '') + '>' +
         esc(left > 0 ? t('closedFor', { s: left }) : t('unlock')) + '</button>';
-      var msg = done ? (s.teacher ? t('openedByTeacher') : (s.okMsg || t('unlocked'))) : (s.msg || '');
+      var msg = done ? (s.teacher ? t('openedByTeacher') + (s.okMsg ? ' ' + s.okMsg : '') : (s.okMsg || t('unlocked'))) : (s.msg || '');
       var code = '';
       if (done && L.code && S.keys[L.id]) { var c = unseal(S.keys[L.id], L.code); if (c) code = '<p class="code-piece">' + esc(c) + '</p>'; }
       return '<div class="lock' + (done ? ' is-open' : '') + '" data-id="' + L.id + '">' + head + reveal + text + '<div class="parts">' + parts + '</div>' +
@@ -837,7 +837,7 @@
         var s = S.locks[L.id] || {};
         s.ok = true; s.teacher = true; s.canon = 'T'; delete s.msg; delete s.until;
         if (L.wt) S.keys[L.id] = hx(L.wt, hsh(R.salt, 'w', L.id, 'teacher', pass).slice(0, 32));
-        if (L.who && S.keys[L.id]) s.who = unseal(S.keys[L.id], L.who);
+        if (L.who && S.keys[L.id]) { s.who = unseal(S.keys[L.id], L.who); s.okMsg = L.right.split('{name}').join(NAMES[s.who]); }   // 12n: the student still sees who did it
         S.locks[L.id] = s;
         if (S.teacher.indexOf(L.id) < 0) S.teacher.push(L.id);
         csave(); crender(false); creport('teacher');
@@ -906,7 +906,7 @@
         row('reportTries', '<span class="tries">' + tries.join('') + '</span>') +
         row('reportTicks', String(ticks), ticks ? 'flag' : '') +
         row('reportAccuse', String(accuse), accuse ? 'flag' : '') +
-        row('reportBonus', esc(isOpen(bonus.id) ? (ls(bonus.id).teacher ? t('openedByTeacher') : t('bonusDone')) : t('bonusNot'))) +
+        row('reportBonus', esc(isOpen(bonus.id) ? (ls(bonus.id).teacher ? t('openedByTeacher') : t('bonusDone')) : t(S.tries[bonus.id] ? 'bonusTried' : 'bonusNot'))) +
         row('reportTeacher', esc(S.teacher.length ? S.teacher.map(stepName).join(', ') : t('none')), S.teacher.length ? 'flag' : '') +
         row('reportCode', '<span class="check-code">' + caseCheckCode() + '</span>') +
         '</table></div></div></section>';
@@ -982,6 +982,8 @@
       else renderCard(S.screen);
       var tools = document.getElementById('room-tools');
       tools.hidden = !S.player;
+      // the case letter and team size on every screen: one device on the wrong case refuses right numbers (12n)
+      tools.querySelector('.case-tag').textContent = S.player ? t('caseTag', { c: S.caseLetter, n: S.size }) : '';
       if (focus) {
         var hd = app.querySelector('.q-title');
         if (hd) hd.focus({ preventScroll: true });
@@ -1000,6 +1002,7 @@
     (function tools() {
       var tl = document.getElementById('room-tools');
       tl.innerHTML = (LESSON ? '<span class="lesson-tag" title="This game is reporting to your teacher\'s screen">' + esc(t('lessonTag', { c: LESSON })) + '</span>' : '') +
+        '<span class="case-tag"></span>' +
         '<button type="button" class="btn btn-small" data-board>' + esc(t('board')) + '</button>' +
         '<button type="button" class="btn btn-small btn-ghost" data-restart>' + esc(t('restart')) + '</button>' +
         '<div class="confirm" hidden><p>' + esc(t('restartConfirm')) + '</p><button type="button" class="btn btn-small btn-danger" data-yes>' + esc(t('confirmRestart')) +
@@ -1016,7 +1019,10 @@
       });
     })();
 
-    crender(false);
+    // a saved game that can't be shown must not leave a blank page: try its case file, then the welcome screen (12n)
+    try { crender(false); } catch (e1) {
+      try { S.screen = 'file'; crender(false); } catch (e2) { S = cfresh(); crender(false); }
+    }
     creport('resume');
     window.__room = { state: function () { return S; }, sha256hex: sha256hex };
   }
