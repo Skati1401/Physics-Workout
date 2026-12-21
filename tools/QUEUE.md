@@ -126,7 +126,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (done, PC, 21 Dec 2026; built with the 12f group-of-3 change)
 - [x] 12m **[Opus medium]** Tea Room Cold Case: Word files (done, PC, 21 Dec 2026, before 12al at Alex's request; 12ar rebuilds them if Alex's answers change anything at IGCSE)
 - [x] 12al **[Fable high]** ★ Tea Room Cold Case: independent check of the written design (12j and 12f docs), a session that wrote none of it *after 12f* (done, PC, 21 Dec 2026: the design holds; 14 findings, 10 decisions for Alex, applied by 12ar)
-- [>] 12ar **[Opus high]** Tea Room Cold Case: apply the written-design check (Alex answered 21 Dec 2026: all 10 decisions as recommended; PC linked) (running, PC, 21 Dec 2026)
+- [x] 12ar **[Opus high]** Tea Room Cold Case: apply the written-design check (done, PC, 21 Dec 2026: docs, room and Word files; all tests pass)
 - [ ] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat *after 12m, 12al and 12ar*
 - [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
 - [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
