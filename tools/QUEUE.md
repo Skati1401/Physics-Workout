@@ -139,7 +139,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
 - [?] 12b **[Opus high]** Riverside (nice to have): design sign-off (drafted, PC, 22 Dec 2026, waiting for Alex; in December, for its Fable steps; moved up by Alex, 21 Dec 2026: 12b, 12ae and 12af run here, the rest of Riverside stays last)
   - For Alex: sign off the Riverside design: 4 decisions at the end of the Project doc "Riverside Whodunnit - Master Map v1 (design)" (copy in `D:\Claude\Group Work\Riverside Bank Job\`), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. 12ae waits for this.
-- [ ] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b*
+- [>] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b* (running, PC linked, 22 Dec 2026: called by Alex before 12b's sign-off, so it checks the design as drafted, with 12b's four decisions as recommended)
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
 - [x] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as* (done, PC, 21 Dec 2026: IAL, SL and HL in the room, hidden from students until 12r; all tests pass)
 - [x] 12at **[Opus medium]** IAL and IB layer: Word files (Student Text, Answer Key, Help Sheet) *after 12p* (done, PC, 21 Dec 2026: five files, one set for IAL, SL and HL; all checks pass)
