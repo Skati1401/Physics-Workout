@@ -141,7 +141,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b*
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
 - [x] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as* (done, PC, 21 Dec 2026: IAL, SL and HL in the room, hidden from students until 12r; all tests pass)
-- [ ] 12at **[Opus medium]** IAL and IB layer: Word files (Student Text, Answer Key, Help Sheet) *after 12p*
+- [x] 12at **[Opus medium]** IAL and IB layer: Word files (Student Text, Answer Key, Help Sheet) *after 12p* (done, PC, 21 Dec 2026: five files, one set for IAL, SL and HL; all checks pass)
 - [ ] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p and 12at*
 - [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
 - [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12ab*
