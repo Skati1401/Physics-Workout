@@ -166,8 +166,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 **Riverside Bank Job**
 
-- [?] 12b **[Opus high]** Riverside: design sign-off (drafted, PC, 22 Dec 2026, waiting for Alex; in December, for its Fable steps)
-  - For Alex: Riverside design, decision 3 only: which court question(s) go in the finale (Newton's third law, and whether to add one on the steady-speed part of the tracker graph). **Alex, 22 Dec 2026: decisions 1, 2 and 4 as recommended** (case, suspects, experts and elimination table as drafted; groups of 4 and 3 only; same mechanics as the Tea Room). Still to do once 3 is answered: record all four in the Project doc "Riverside Whodunnit - Master Map v1 (design)" and its copy in `D:\Claude\Group Work\Riverside Bank Job\`, then tick 12b. 12ae waits for this.
+- [x] 12b **[Opus high]** Riverside: design sign-off (done, 22 Dec 2026: Master Map v1 (design) in the Project, signed off by Alex; 12ae is next)
 - [>] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b* (running, PC linked, 22 Dec 2026: called by Alex before 12b's sign-off, so it checks the design as drafted, with 12b's four decisions as recommended)
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
 - [ ] 12ag **[Opus high]** Riverside: write *after 12ae*
