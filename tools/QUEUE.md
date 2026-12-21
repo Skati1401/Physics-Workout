@@ -214,7 +214,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 *Ced's cards: ready for step 2 now (every earlier step done; Chrome, at most 2 at once)*
 - [>] 15be **[Opus medium]** C3 Formulae, equations and moles, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec) (running, PC, 21 Dec 2026)
-- [ ] 15bf **[Opus medium]** C4 Ionic and covalent bonding, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec)
+- [>] 15bf **[Opus medium]** C4 Ionic and covalent bonding, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec) (running, PC, 21 Dec 2026)
 - [ ] 15bg **[Opus medium]** C5 Air and the reactivity series, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec)
 - [ ] 15bh **[Opus medium]** C6 Acids, salts and chemical tests, step 2 Rebuild (restyles, Word file), one chat; if its check doc shows no stage 1 ChatGPT check, run one first and weigh its points before restyling (ready for step 2: 1b done 20 Dec)
 - [ ] 15bx **[Opus medium]** C7: apply your answers to the 15bw decisions, then step 2 Rebuild (no ChatGPT check was run at the build: run it first and weigh its points before restyling) *after 15bw* (ready for step 2: 1b done 21 Dec in 15bw)
