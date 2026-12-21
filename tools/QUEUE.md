@@ -140,7 +140,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12b **[Opus high]** Riverside (nice to have): design sign-off (in December, for its Fable steps; moved up by Alex, 21 Dec 2026: 12b, 12ae and 12af run here, the rest of Riverside stays last)
 - [ ] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b*
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
-- [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as*
+- [>] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as* (running, PC, 21 Dec 2026)
 - [ ] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p*
 - [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
 - [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12ab*
