@@ -129,7 +129,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12ar **[Opus high]** Tea Room Cold Case: apply the written-design check (done, PC, 21 Dec 2026: docs, room and Word files; all tests pass)
 - [x] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat (done, PC, 21 Dec 2026: the room and Word files are right; 10 small findings, applied by 12as)
 - [x] 12as **[Opus high]** Tea Room Cold Case: apply the integrity check (done, PC, 21 Dec 2026: the room, docs and Word files; all tests pass; next is 12o, Alex's play-through)
-- [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
+- [x] 12g **[Opus high]** Roller Coaster: design sign-off (done, PC, 21 Dec 2026: Master Map v1 (design) in the Project; 12s is next)
 - [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
 - [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s*
 - [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
