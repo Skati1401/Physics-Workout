@@ -143,7 +143,9 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
 - [x] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as* (done, PC, 21 Dec 2026: IAL, SL and HL in the room, hidden from students until 12r; all tests pass)
 - [x] 12at **[Opus medium]** IAL and IB layer: Word files (Student Text, Answer Key, Help Sheet) *after 12p* (done, PC, 21 Dec 2026: five files, one set for IAL, SL and HL; all checks pass)
-- [>] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p and 12at* (running, PC, 22 Dec 2026)
+- [x] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p and 12at* (done, PC, 22 Dec 2026: the layer is right; 3 small wording decisions, applied by 12au)
+- [?] 12au **[Opus high]** IAL and IB layer: apply the integrity check *after 12q*
+  - For Alex: 3 decisions from "Radioactivity Whodunnit - IAL and IB Integrity Check (12q)" (Project), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. 1. λ typed without its × 10⁻³ (0.00495): add a slip hint "the box already has × 10⁻³ in it" (or leave). 2. Energy box: add "(to 3 significant figures)" to the label plus slip hints for a whole number and for 0.867 (or hints only, or leave). 3. Decay equations: when only a pick is wrong the hint still says "balance": reword it at every level, IGCSE included (or IAL and IB only, or leave).
 - [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
 - [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12ab*
 - [ ] 12u **[Opus high]** Roller Coaster: write *after 12s and 2r*
