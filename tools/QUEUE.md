@@ -128,7 +128,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12al **[Fable high]** ★ Tea Room Cold Case: independent check of the written design (12j and 12f docs), a session that wrote none of it *after 12f* (done, PC, 21 Dec 2026: the design holds; 14 findings, 10 decisions for Alex, applied by 12ar)
 - [x] 12ar **[Opus high]** Tea Room Cold Case: apply the written-design check (done, PC, 21 Dec 2026: docs, room and Word files; all tests pass)
 - [x] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat (done, PC, 21 Dec 2026: the room and Word files are right; 10 small findings, applied by 12as)
-- [?] 12as **[Opus high]** Tea Room Cold Case: apply the integrity check *after 12n*
+- [>] 12as **[Opus high]** Tea Room Cold Case: apply the integrity check (running, PC, 21 Dec 2026)
   - For Alex: answer the 5 decisions at the end of "Radioactivity Whodunnit - Integrity Check (12n)" (Project doc, and the Radioactivity Whodunnit folder), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended.
 - [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
 - [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
