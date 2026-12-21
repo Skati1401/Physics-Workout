@@ -15,7 +15,7 @@ Every escape room on the engine can report each group's progress to a Google She
 6. If you edit `Code.gs` later: Deploy > Manage deployments > edit > New version (the URL stays the same).
 
 ## Each lesson
-1. Open `escape-rooms/teacher.html` (on the projector or your own screen), type the teacher key once (kept on that browser).
+1. Open `escape-rooms/teacher.html` (on the projector or your own screen), or, on any room's welcome screen, open Teacher at the bottom, type that room's passphrase and press Teacher screen. The page opens without asking for the teacher key, because `PW_TEACHER_KEY` is set in `progress-config.js` (Alex's choice, 21 Dec 2026; the file is public). If it is empty, the page asks for the key once per browser.
 2. New lesson: type the class and date, Start lesson. It gives a student link ending `?lesson=CODE`.
 3. Give students that link (the code is remembered on their device for 6 hours; a different code replaces it).
 4. Watch the table: groups needing help come first (red: no unlock for 5 minutes while the page is open, or the page went offline). Green number = unlocked, amber = opened by you, blue = working on. Wrong tries turn red at 6 or more.

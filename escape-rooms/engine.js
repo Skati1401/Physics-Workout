@@ -197,6 +197,26 @@
     save(); render(true);
   });
 
+  /* ---------- link to the teacher screen, on every room's welcome screen (Alex, 21 Dec 2026) ----------
+     The room's teacher passphrase opens teacher.html. Only shown when the live screen is switched on. */
+  function screenLink() {
+    if (!PURL) return;
+    var d = document.createElement('details');
+    d.className = 'teacher'; d.id = 'screen-link';
+    d.innerHTML = '<summary>' + esc(t('teacherLink')) + '</summary><div class="teacher-row"><label for="sp">' + esc(t('teacherPrompt')) + '</label>' +
+      '<input id="sp" type="password" autocomplete="off"><button type="button" class="btn btn-small">Teacher screen</button></div><p class="lock-msg" aria-live="polite"></p>';
+    app.querySelector('.welcome').appendChild(d);
+    var inp = d.querySelector('input'), msg = d.querySelector('.lock-msg');
+    var go = function () {
+      if (hsh(R.salt, 'teacher', inp.value.trim().toLowerCase()).slice(0, 16) !== R.teacherHash) {
+        msg.className = 'lock-msg bad'; msg.textContent = t('teacherWrong'); inp.select(); return;
+      }
+      location.href = '../teacher.html';
+    };
+    d.querySelector('button').addEventListener('click', go);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  }
+
   /* ---------- welcome ---------- */
   function renderWelcome() {
     var size = st.pickSize || R.teamSizes[0];
@@ -219,6 +239,7 @@
       '<p class="form-msg" aria-live="polite"></p>' +
       '<button type="submit" class="btn btn-go">' + esc(t('start')) + '</button></form></div></section>';
     var form = app.querySelector('form');
+    screenLink();
     form.addEventListener('change', function (e) {
       if (e.target.name === 'size') {
         st.pickSize = +e.target.value; st.draftTeam = form.team.value; st.draftName = form.name.value;
@@ -569,6 +590,7 @@
         '<p class="form-msg" aria-live="polite"></p>' +
         '<button type="submit" class="btn btn-go">' + esc(t('start')) + '</button></form></div></section>';
       var form = app.querySelector('form');
+    screenLink();
       form.addEventListener('change', function (e) {
         S.draftTeam = form.team.value; S.draftName = form.name.value;
         if (e.target.name === 'caseLetter') S.pickCase = e.target.value;
