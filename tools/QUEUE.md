@@ -127,7 +127,9 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12m **[Opus medium]** Tea Room Cold Case: Word files (done, PC, 21 Dec 2026, before 12al at Alex's request; 12ar rebuilds them if Alex's answers change anything at IGCSE)
 - [x] 12al **[Fable high]** ★ Tea Room Cold Case: independent check of the written design (12j and 12f docs), a session that wrote none of it *after 12f* (done, PC, 21 Dec 2026: the design holds; 14 findings, 10 decisions for Alex, applied by 12ar)
 - [x] 12ar **[Opus high]** Tea Room Cold Case: apply the written-design check (done, PC, 21 Dec 2026: docs, room and Word files; all tests pass)
-- [>] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat (running, PC, 21 Dec 2026)
+- [x] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat (done, PC, 21 Dec 2026: the room and Word files are right; 10 small findings, applied by 12as)
+- [?] 12as **[Opus high]** Tea Room Cold Case: apply the integrity check *after 12n*
+  - For Alex: answer the 5 decisions at the end of "Radioactivity Whodunnit - Integrity Check (12n)" (Project doc, and the Radioactivity Whodunnit folder), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended.
 - [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
 - [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
 - [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s*
@@ -139,7 +141,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12b **[Opus high]** Riverside (nice to have): design sign-off (in December, for its Fable steps; moved up by Alex, 21 Dec 2026: 12b, 12ae and 12af run here, the rest of Riverside stays last)
 - [ ] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b*
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
-- [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar and 12l*
+- [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as*
 - [ ] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p*
 - [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
 - [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12ab*
