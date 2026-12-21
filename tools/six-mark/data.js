@@ -1,9 +1,5 @@
 const INDEX = [
  {"id":"ial-WPH11-oct-2019_q13~b","ref":"WPH11 Oct 2019 Q13(b)","unit":1,"topic":"1.3","cw":"Explain"},
- {"id":"ial-WPH11-oct-2020_q14","ref":"WPH11 Oct 2020 Q14","unit":1,"topic":"1.3","cw":"Explain"},
- {"id":"ial-WPH11-jan-2021_q15","ref":"WPH11 Jan 2021 Q15","unit":1,"topic":"1.3","cw":"Explain"},
- {"id":"ial-WPH11-jun-2021_q15","ref":"WPH11 Jun 2021 Q15","unit":1,"topic":"1.3","cw":"Explain"},
- {"id":"ial-WPH11-oct-2021_q15","ref":"WPH11 Oct 2021 Q15","unit":1,"topic":"1.3","cw":"Explain"},
  {"id":"as-8PH0-01-jun-2016_q10~b","ref":"8PH0/01 Jun 2016 Q10(b)","unit":1,"topic":"1.3","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2017_q5","ref":"9PH0/03 Jun 2017 Q5","unit":1,"topic":"1.3","cw":"Criticise"},
  {"id":"as-8PH0-01-jun-2018_q14~c","ref":"8PH0/01 Jun 2018 Q14(c)","unit":1,"topic":"1.3","cw":"Discuss"},
@@ -12,10 +8,8 @@ const INDEX = [
  {"id":"as-8PH0-01-jun-2022_q14","ref":"8PH0/01 Jun 2022 Q14","unit":1,"topic":"1.3","cw":"Explain"},
  {"id":"as-8PH0-01-jun-2025_q13~a","ref":"8PH0/01 Jun 2025 Q13(a)","unit":1,"topic":"1.3","cw":"Explain"},
  {"id":"ial-WPH11-jun-2019_q16~c","ref":"WPH11 Jun 2019 Q16(c)","unit":1,"topic":"1.4","cw":"Explain"},
- {"id":"ial-WPH11-jan-2020_q14","ref":"WPH11 Jan 2020 Q14","unit":1,"topic":"1.4","cw":"Explain"},
  {"id":"as-8PH0-01-nov-2021_q15~b","ref":"8PH0/01 Nov 2021 Q15(b)","unit":1,"topic":"1.4","cw":"Explain"},
  {"id":"as-8PH0-02-jun-2024_q13~b","ref":"8PH0/02 Jun 2024 Q13(b)","unit":1,"topic":"1.4","cw":"Explain"},
- {"id":"ial-WPH12-oct-2020_q13~b","ref":"WPH12 Oct 2020 Q13(b)","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"a2-9PH0-02-specimen_q13","ref":"9PH0/02 Specimen Q13","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"as-8PH0-01-specimen_q17~b","ref":"8PH0/01 Specimen Q17(b)","unit":2,"topic":"2.3","cw":"Discuss"},
  {"id":"as-8PH0-02-jun-2019_q11~a","ref":"8PH0/02 Jun 2019 Q11(a)","unit":2,"topic":"2.3","cw":"Explain"},
@@ -25,22 +19,18 @@ const INDEX = [
  {"id":"a2-9PH0-02-jun-2017_q15","ref":"9PH0/02 Jun 2017 Q15","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"as-8PH0-02-nov-2021_q13","ref":"8PH0/02 Nov 2021 Q13","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"as-8PH0-02-jun-2016_q13~a","ref":"8PH0/02 Jun 2016 Q13(a)","unit":2,"topic":"2.3","cw":"Discuss"},
- {"id":"ial-WPH12-jan-2020_q13","ref":"WPH12 Jan 2020 Q13","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"as-8PH0-02-jun-2022_q10","ref":"8PH0/02 Jun 2022 Q10","unit":2,"topic":"2.3","cw":"Describe"},
  {"id":"as-8PH0-02-jun-2017_q15","ref":"8PH0/02 Jun 2017 Q15","unit":2,"topic":"2.3","cw":"Discuss"},
  {"id":"a2-9PH0-02-oct-2020_q17~a","ref":"9PH0/02 Oct 2020 Q17(a)","unit":2,"topic":"2.3","cw":"Discuss"},
  {"id":"a2-9PH0-02-jun-2017_q17~a","ref":"9PH0/02 Jun 2017 Q17(a)","unit":2,"topic":"2.3","cw":"Explain"},
- {"id":"ial-WPH12-jun-2021_q15~b","ref":"WPH12 Jun 2021 Q15(b)","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2023_q7~a","ref":"9PH0/03 Jun 2023 Q7(a)","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"a2-9PH0-02-jun-2024_q18~a","ref":"9PH0/02 Jun 2024 Q18(a)","unit":2,"topic":"2.3","cw":"Explain"},
- {"id":"ial-WPH12-oct-2021_q16~a","ref":"WPH12 Oct 2021 Q16(a)","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"a2-9PH0-02-jun-2022_q19~b","ref":"9PH0/02 Jun 2022 Q19(b)","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"as-8PH0-02-jun-2023_q15~d","ref":"8PH0/02 Jun 2023 Q15(d)","unit":2,"topic":"2.3","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2024_q3","ref":"9PH0/03 Jun 2024 Q3","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"as-8PH0-01-jun-2023_q14","ref":"8PH0/01 Jun 2023 Q14","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"as-8PH0-01-jun-2024_q14~b","ref":"8PH0/01 Jun 2024 Q14(b)","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2022_q9~a","ref":"9PH0/03 Jun 2022 Q9(a)","unit":2,"topic":"2.4","cw":"Discuss"},
- {"id":"ial-WPH12-jan-2021_q16","ref":"WPH12 Jan 2021 Q16","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"as-8PH0-01-jun-2017_q14~c","ref":"8PH0/01 Jun 2017 Q14(c)","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"as-8PH0-01-oct-2020_q14~b","ref":"8PH0/01 Oct 2020 Q14(b)","unit":2,"topic":"2.4","cw":"Explain"},
  {"id":"ial-WPH12-oct-2019_q14~a","ref":"WPH12 Oct 2019 Q14(a)","unit":2,"topic":"2.4","cw":"Explain"},
@@ -48,8 +38,6 @@ const INDEX = [
  {"id":"a2-9PH0-03-jun-2024_q8~a","ref":"9PH0/03 Jun 2024 Q8(a)","unit":4,"topic":"4.3","cw":"Describe"},
  {"id":"a2-9PH0-03-jun-2019_q8~b","ref":"9PH0/03 Jun 2019 Q8(b)","unit":4,"topic":"4.3","cw":"Discuss"},
  {"id":"a2-9PH0-03-nov-2021_q6~a","ref":"9PH0/03 Nov 2021 Q6(a)","unit":4,"topic":"4.3","cw":"Explain"},
- {"id":"ial-WPH14-oct-2020_q15~b(i)","ref":"WPH14 Oct 2020 Q15(b)(i)","unit":4,"topic":"4.4","cw":"Explain"},
- {"id":"ial-WPH14-jun-2021_q14","ref":"WPH14 Jun 2021 Q14","unit":4,"topic":"4.4","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2018_q10~c","ref":"9PH0/03 Jun 2018 Q10(c)","unit":4,"topic":"4.4","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2022_q5","ref":"9PH0/03 Jun 2022 Q5","unit":4,"topic":"4.4","cw":"Explain"},
  {"id":"a2-9PH0-01-specimen_q15~a","ref":"9PH0/01 Specimen Q15(a)","unit":4,"topic":"4.4","cw":"Explain"},
@@ -58,9 +46,6 @@ const INDEX = [
  {"id":"a2-9PH0-01-oct-2020_q17~a","ref":"9PH0/01 Oct 2020 Q17(a)","unit":4,"topic":"4.4","cw":"Describe"},
  {"id":"a2-9PH0-01-jun-2023_q16~a","ref":"9PH0/01 Jun 2023 Q16(a)","unit":4,"topic":"4.4","cw":"Describe"},
  {"id":"a2-9PH0-01-jun-2025_q17~a","ref":"9PH0/01 Jun 2025 Q17(a)","unit":4,"topic":"4.4","cw":"Explain"},
- {"id":"ial-WPH14-jan-2020_q15~b","ref":"WPH14 Jan 2020 Q15(b)","unit":4,"topic":"4.5","cw":"Discuss"},
- {"id":"ial-WPH14-jan-2021_q15~a","ref":"WPH14 Jan 2021 Q15(a)","unit":4,"topic":"4.5","cw":"Explain"},
- {"id":"ial-WPH14-oct-2021_q13~a","ref":"WPH14 Oct 2021 Q13(a)","unit":4,"topic":"4.5","cw":"Explain"},
  {"id":"a2-9PH0-03-jun-2023_q4","ref":"9PH0/03 Jun 2023 Q4","unit":4,"topic":"4.5","cw":"Describe"},
  {"id":"a2-9PH0-03-jun-2025_q11~b","ref":"9PH0/03 Jun 2025 Q11(b)","unit":4,"topic":"4.5","cw":"Explain"},
  {"id":"a2-9PH0-01-jun-2017_q13~a","ref":"9PH0/01 Jun 2017 Q13(a)","unit":4,"topic":"4.5","cw":"Explain"},
@@ -221,251 +206,6 @@ Explain the differences between the two paths.`,
     rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. Naming the forces on the rising ball, and the lower horizontal velocity, would complete both chains.'
   },
   prompts: [['Going up','Which forces act on the ball as it rises, and what does that do to how quickly it slows down?'],['Height','What does this do to the maximum height?'],['Horizontally','What does air resistance do horizontally, and so to the horizontal velocity and the distance travelled?']]
-});
-
-defQ('ial-WPH11-oct-2020_q14', {
-  shape: 'Two chains: before the parachute (maximum acceleration → terminal velocity) and after it opens (deceleration → lower terminal velocity)',
-  text: `A skydiver jumps from an aeroplane and accelerates until she reaches terminal velocity. At a time t₁, she opens a parachute and a second, lower terminal velocity is reached before landing safely at time t₂.
-The acceleration–time graph for the motion of the skydiver is shown.
-[img:skydiveracc]
-Explain the shape of the graph. You should refer to the forces acting on the skydiver.`,
-  decode: [
-    [1,'Why the acceleration is greatest at the start','At first her weight is the only force (her speed is zero), so the acceleration is g.'],
-    [1,'How the air resistance changes as she speeds up','Air resistance increases with velocity.'],
-    [1,'Why the acceleration falls to zero','The resultant force decreases until the forces balance: terminal velocity.'],
-    [1,'What happens to the forces when the parachute opens at t₁','The air resistance increases and is greater than her weight.'],
-    [1,'Why the graph goes below zero','The resultant force is upwards, so she decelerates.'],
-    [1,'Why the second terminal velocity is lower','Air resistance equals her weight at a lower velocity.'],
-    [0,'Calculating her terminal velocity','No values are given. The question asks you to explain the shape.'],
-    [0,'Her energy changes as she falls','The question asks about the forces on her.']
-  ],
-  ok: [
-    ['p1','At first the only force on her is her weight, so her acceleration is a maximum (equal to g).','IP1'],
-    ['p2','As her velocity increases, the air resistance increases.','IP2'],
-    ['p3','So the resultant force decreases until it is zero, and she reaches terminal velocity: the acceleration is zero.','IP3'],
-    ['q1','When the parachute opens at t₁, the air resistance increases and becomes greater than her weight.','IP4'],
-    ['q2','So the resultant force is upwards and she decelerates: the acceleration is negative.','IP5'],
-    ['q3','The second terminal velocity is lower, because the air resistance equals her weight at a lower velocity.','IP6']
-  ],
-  wrong: [
-    ['x1','When the parachute opens, she moves upwards.','Wrong: she slows down but keeps falling. It is the resultant force that is upwards, not her velocity.',['(she|skydiver|diver)[^.;]*(moves?|goes|travels?|rises?|shoots?) up','upward (velocity|motion)']],
-    ['x2','At terminal velocity there are no forces acting on her.','Wrong: her weight and the air resistance still act. They are equal and opposite, so the resultant force is zero.',['no forces?( are)? act','no forces? on her'],{neg:false}],
-    ['x3','Her weight decreases as she falls, so the acceleration decreases.','Wrong: her weight stays the same. The acceleration decreases because the air resistance increases.',['weight (decreases|gets smaller|reduces|is reduced|goes down)']]
-  ],
-  irr: [
-    ['i1','Her parachute has a large surface area.','True, but the marks are for how the forces change, not why the parachute works.'],
-    ['i2','Her gravitational potential energy decreases as she falls.','True, but the question asks about the forces on her.']
-  ],
-  chains: [['Before the parachute','p1|p2|p3'],['After the parachute opens','q1|q2|q3']],
-  concl: null,
-  gaps: [
-    ['p2','Missing link: why does the acceleration decrease as she speeds up?', [['names air resistance',['air resistance','drag']],['says it increases',['increase','greater','larger','bigger']]]],
-    ['q2','Missing link: why does the graph go below zero at t₁?', [['resultant force upwards',['resultant','upward']],['she decelerates',['decelerat','negative']]]]
-  ],
-  ms: [
-    ['IP1','acceleration is maximum (or acceleration = g) initially', [[['acceleration'],['maximum','greatest','largest','highest','9.81','equal to g','equals g','= g','acceleration of g','acceleration due to gravity']],[['accelerates at g','accelerating at g','accelerates at 9.8','acceleration is g','acceleration = g','acceleration of 9.8','free-fall acceleration','free fall acceleration']]]],
-    ['IP2','as velocity increases the air resistance increases', [[['air resistance','drag'],['increase','larger','greater','bigger','grows'],['velocity','speed','faster','speeds up']]]],
-    ['IP3','resultant force decreases until it becomes zero and the diver reaches terminal velocity / forces balance and she reaches terminal velocity', [[['resultant','net force','unbalanced'],['decrease','smaller','zero','reduc']],[['balance','equal','zero resultant'],['terminal'],['first','reaches','eventually','until']]]],
-    ['IP4','at t₁ the air resistance increases / is greater than the weight', [[['t1','parachute','opens'],['air resistance','drag','upward force'],['increase','greater','larger','bigger','more than','exceeds']]]],
-    ['IP5','the skydiver decelerates / the resultant force is now upwards (negative)', [[['decelerat','slows down','negative acceleration','acceleration is negative','acceleration becomes negative']],[['resultant','net force'],['upward','upwards','negative','opposite']]]],
-    ['IP6','the second terminal velocity is lower because air resistance = weight at a lower velocity', [[['lower','smaller','less','slower'],['terminal'],['equal','balance','same as','=']]]]
-  ],
-  ex: {
-    s: ['At the start her acceleration is 9.81 m s⁻², the largest it gets.',
-        'As she speeds up, the drag increases.',
-        'Eventually the forces balance and she reaches terminal velocity.',
-        'When the parachute opens she moves upwards, so the acceleration is negative.',
-        'Then she falls at a lower terminal velocity.'],
-    credit: {IP1:[0], IP2:[1], IP3:[2]},
-    missing: {IP4:'Never says what happens to the forces at t₁: the air resistance increases and becomes greater than her weight.', IP5:'Never gives the correct reason for the negative part: the resultant force is upwards, so she decelerates.', IP6:'States that the second terminal velocity is lower but not why: air resistance equals her weight at a lower velocity.'},
-    wrong: {3:'She doesn’t move upwards. She keeps falling but slows down, because the resultant force on her is upwards.'},
-    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table). The first part is well linked, so it gets that 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark. After t₁ the answer never explains the forces, so the second half has no chain.'
-  },
-  prompts: [['At the start','What is her acceleration at the start, and why?'],['Speeding up','What happens to the air resistance and the resultant force as she speeds up?'],['After t₁','What happens to the forces when the parachute opens, and why is the second terminal velocity lower?']]
-});
-
-defQ('ial-WPH11-jan-2021_q15', {
-  shape: 'Three chains, one per stage: what happens to the kinetic energy, then the work done that causes it',
-  text: `In a bungee jump, the bungee jumper falls from a high platform while attached to an elastic cord. The cord is also attached to the platform.
-The cord slows the bungee jumper down, so that he comes to rest before reaching the ground.
-The fall can be divided into three stages:
-- Stage 1: the jumper is in free fall until the cord starts to stretch.
-- Stage 2: the cord is stretching until the acceleration of the jumper decreases to zero.
-- Stage 3: the cord continues to stretch until the jumper is momentarily at rest.
-[img:bungee]
-Explain, in terms of work done, how the kinetic energy of the bungee jumper changes during the three stages of the fall.`,
-  decode: [
-    [1,'What happens to the kinetic energy in stage 1, and why','It increases, because work is done on him by the gravitational force.'],
-    [1,'What happens to the kinetic energy in stage 2','It still increases, but at a decreasing rate.'],
-    [1,'Why the kinetic energy increases more slowly in stage 2','Some of the work done by gravity is now done on the cord, stretching it.'],
-    [1,'What happens to the kinetic energy in stage 3','It decreases, to zero at the lowest point.'],
-    [1,'Why the kinetic energy decreases in stage 3','Work is done on the cord at a greater rate than gravity does work on him.'],
-    [0,'Calculating the elastic strain energy with ½FΔx','No values are given. The question asks you to explain in terms of work done.'],
-    [0,'Whether the cord obeys Hooke’s law','Not needed: the marks are for the energy changes and the work done.'],
-    [0,'What happens after he bounces back up','The question stops when he is momentarily at rest.']
-  ],
-  ok: [
-    ['a1','In stage 1, the kinetic energy of the jumper increases.','IP1'],
-    ['a2','This is because, during free fall, work is done on him by the gravitational force.','IP2'],
-    ['b1','In stage 2, the kinetic energy is still increasing, but at a decreasing rate.','IP3'],
-    ['b2','This is because some of the work done by the gravitational force is now done on the cord, stretching it.','IP4'],
-    ['c1','In stage 3, the kinetic energy decreases to zero.','IP5'],
-    ['c2','This is because work is done on the cord at a greater rate than the gravitational force does work on him.','IP6']
-  ],
-  wrong: [
-    ['x1','In stage 2, the kinetic energy starts to decrease as soon as the cord starts to stretch.','Wrong: while his weight is still greater than the tension in the cord he keeps accelerating, so his kinetic energy keeps increasing (more slowly) until the acceleration is zero.',['(stage 2|cord (starts|begins) to stretch)[^.;]*(kinetic|k\\.e)[^.;]*(starts to decrease|decreases\\b|falls\\b)']],
-    ['x2','The kinetic energy is greatest at the lowest point.','Wrong: he is momentarily at rest at the lowest point, so his kinetic energy is zero there. It is greatest at the end of stage 2.',['(kinetic|k\\.e)[^.;]*(greatest|maximum|highest|largest)[^.;]*(lowest|bottom|maximum extension)','(at the bottom|lowest point)[^.;]*(kinetic|k\\.e)[^.;]*(greatest|maximum)']],
-    ['x3','In stage 3, the gravitational force stops doing work on him.','Wrong: he is still falling, so the gravitational force still does work on him. More work is done on the cord, so his kinetic energy decreases.',['gravit[^.;]*(stops|no longer) (doing|does) work'],{neg:false}]
-  ],
-  irr: [
-    ['i1','The jumper has the most gravitational potential energy on the platform.','True, but the question asks how the kinetic energy changes and why.']
-  ],
-  chains: [['Stage 1','a1|a2'],['Stage 2','b1|b2'],['Stage 3','c1|c2']],
-  concl: null,
-  gaps: [
-    ['b2','Missing link: why does the kinetic energy increase more slowly in stage 2?', [['work is done',['work']],['on the cord',['cord','bungee','stretch']]]],
-    ['c2','Missing link: why does the kinetic energy decrease in stage 3?', [['work done on the cord',['cord','bungee','stretch']],['at a greater rate than gravity does work',['greater','faster','more than','more quickly']]]]
-  ],
-  ms: [
-    ['IP1','in stage 1 the kinetic energy of the jumper is increasing', [[['stage 1','first stage','free fall','freefall'],KEW,['increas','gain','goes up','rises']]]],
-    ['IP2','because work is done by the gravitational force', [[['work'],['gravit','weight'],['stage 1','first stage','free fall','freefall','falling freely','all three stages','all stages','every stage','each stage','whole fall','throughout']]]],
-    ['IP3','in stage 2 the kinetic energy of the jumper is increasing but at a decreasing rate', [[['stage 2','second stage'],KEW,['decreasing rate','slower rate','less quickly','more slowly','rate decreases','smaller rate','lower rate','increases slowly']]]],
-    ['IP4','because work is done on the cord (as the cord stretches)', [[['work'],['on the cord','on the bungee','stretching the cord','stretch the cord','stretching the bungee','stretching it','in stretching','into the cord','elastic','against the cord']]]],
-    ['IP5','in stage 3 the kinetic energy of the jumper is decreasing', [[['stage 3','third stage','final stage','last stage'],KEW,['decreas','falls','reduc','goes down','lose','zero']]]],
-    ['IP6','because work is done on the cord at a greater rate than the gravitational force does work on the jumper / total work done by gravity equals work done stretching the cord', [[['work'],['cord','bungee','elastic','stretch'],['greater rate','faster','more quickly','greater than','more than','larger than','exceeds']],[['work'],['gravit','weight'],['equal','same as','=']]]]
-  ],
-  ex: {
-    s: ['In stage 1, he gains kinetic energy because gravity does work on him.',
-        'In stage 2 the cord starts to stretch and his kinetic energy increases more slowly.',
-        'His kinetic energy is greatest at the lowest point.',
-        'In stage 3 his kinetic energy decreases because the cord pulls up on him.',
-        'Eventually he stops.'],
-    credit: {IP1:[0], IP2:[0], IP3:[1], IP5:[3]},
-    missing: {IP4:'Never explains stage 2 in terms of work: some of the work done by gravity is now done on the cord, stretching it.', IP6:'Explains stage 3 with a force, not work done: work is done on the cord at a greater rate than gravity does work on him.'},
-    wrong: {2:'At the lowest point he is momentarily at rest, so his kinetic energy is zero. It is greatest at the end of stage 2, when his acceleration is zero.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The question says “in terms of work done”: stages 2 and 3 never say what work is done on the cord.'
-  },
-  prompts: [['Stage 1','How does the kinetic energy change in free fall, and what does work on him?'],['Stage 2','How does the kinetic energy change once the cord starts to stretch, and where is some of the work now going?'],['Stage 3','Why does the kinetic energy decrease? Compare the rates at which work is done.']]
-});
-
-defQ('ial-WPH11-jun-2021_q15', {
-  shape: 'Three chains: accelerating (Newton’s third law), using fuel (mass → acceleration → force on the seat), and shut-down',
-  text: `A large spacecraft is made up of several stages. Each stage consists of a rocket motor and a fuel tank. Once a stage has used all its fuel, the rocket motor in that stage shuts down. The stage then disconnects from the spacecraft and falls back to Earth.
-[img:rocketstages]
-As the rocket is rising due to the upward force of the first stage, an astronaut feels himself pushed further and further back, compressing the back of his seat.
-When the first stage shuts down, the astronaut is suddenly projected forwards by the seat. The astronaut is held in place by a safety strap.
-Explain the effects experienced by the astronaut. You may assume that the force provided by the first stage rocket motor is constant until the moment it shuts down.`,
-  decode: [
-    [1,'How the astronaut’s acceleration compares with the spacecraft’s','He accelerates at the same rate as the spacecraft.'],
-    [1,'Why the seat is compressed','The seat pushes him forwards, so by Newton’s third law he pushes back on the seat.'],
-    [1,'What happens to the mass of the spacecraft','It decreases as the fuel is used up.'],
-    [1,'Why he is pushed back further and further','With a constant force and a smaller mass, the acceleration increases, so the force between him and the seat increases.'],
-    [1,'Why he is projected forwards at shut-down','The force from the motor becomes zero, so the compressed seat pushes him forwards until the strap stops him.'],
-    [0,'Calculating the acceleration of the spacecraft','No values are given. The question asks you to explain the effects.'],
-    [0,'How the rocket engine produces its thrust','The force is given as constant. The marks are for its effects on the astronaut.'],
-    [0,'Why the empty stage falls back to Earth','Not about the astronaut.']
-  ],
-  ok: [
-    ['r1','While the spacecraft accelerates, the astronaut accelerates at the same rate.','IP1'],
-    ['r2','The seat applies a forward force on the astronaut, so by Newton’s third law the astronaut applies an equal and opposite force on the seat, which compresses it.','IP2'],
-    ['r3','As the fuel is used up, the mass of the spacecraft decreases.','IP3'],
-    ['r4','The force from the rocket motor is constant, so the acceleration increases (F = ma).','IP4'],
-    ['r5','So the force between the seat and the astronaut increases, compressing the seat further.','IP5'],
-    ['r6','When the motor shuts down the force becomes zero, so the seat decompresses and pushes the astronaut forwards, and the strap then decelerates him.','IP6']
-  ],
-  wrong: [
-    ['x1','The astronaut is pushed back because a backward force acts on him.','Wrong: there is no backward force on the astronaut. The seat pushes him forwards; by Newton’s third law he pushes backwards on the seat.',['backwards? force (acts|acting|is acting|pushes) on (him|the astronaut)','force (pushes|pushing) (him|the astronaut) back']],
-    ['x2','As the fuel is used up, the thrust increases.','Wrong: the force from the motor is constant (the question says so). The acceleration increases because the mass decreases.',['(thrust|force (of|from) the (rocket|motor|engine)( motor)?) (increases|gets bigger|grows|is increasing)']],
-    ['x3','When the motor shuts down, the spacecraft stops moving.','Wrong: the spacecraft keeps moving upwards. It just stops accelerating upwards.',['(spacecraft|rocket)[^.;]*(stops moving|comes to (a )?(stop|rest)|stops instantly)']]
-  ],
-  irr: [
-    ['i1','Each stage falls back to Earth after it disconnects.','True (the question says so), but it explains nothing about the astronaut.']
-  ],
-  chains: [['Accelerating','r1|r2'],['Using fuel','r3|r4|r5'],['Shut-down','r6']],
-  concl: null,
-  gaps: [
-    ['r2','Missing link: why is the seat compressed?', [['names Newton’s third law',N3W.concat(['equal and opposite'])],['the astronaut pushes on the seat',['on the seat']]]],
-    ['r4','Missing link: what does the smaller mass do?', [['names the acceleration',['acceleration']],['says it increases',['increase','greater','larger']]]]
-  ],
-  ms: [
-    ['IP1','when the spacecraft is accelerating the astronaut accelerates at the same rate', [[['accelerat'],['same rate','same acceleration','same as the','along with','together with','with the spacecraft','with the rocket']]]],
-    ['IP2','the seat applies a forward force to the astronaut so (by N3) the astronaut applies a backward / opposite force to the seat (which compresses the seat)', [[N3W,['seat']],[['seat pushes','seat applies','force from the seat','force of the seat','seat exerts'],['pushes back','backward force','backwards force','opposite force','force on the seat','pushes on the seat','pushes the seat','equal and opposite']]]],
-    ['IP3','as the fuel is used up, the mass of the spacecraft decreases', [[['mass'],['decrease','reduc','less','smaller','falls','lower','goes down','gets smaller']],[['fuel'],['lighter','loses mass','less mass']]]],
-    ['IP4','(as the mass decreases) the acceleration increases', [[['acceleration'],['increas','greater','larger','bigger','rises','higher']]]],
-    ['IP5','the force between the seat and the astronaut increases, further compressing the seat', [[['force'],['seat'],['increas','greater','larger','bigger']],[['seat'],['more compress','compressed more','compresses more','further compress','compresses further','compressed further','compressing the seat further']]]],
-    ['IP6','the seat decompresses (pushing the astronaut forwards) when the force from the motor becomes zero / the force from the safety strap decelerates the astronaut', [[['seat'],['decompress','expand','springs back','uncompress','pushes him forward','pushes the astronaut forward','pushes forward']],[['strap','harness','belt'],['decelerat','slows','stops him','force']]]]
-  ],
-  ex: {
-    s: ['The astronaut accelerates with the spacecraft.',
-        'As fuel is burned the mass gets smaller, so the acceleration gets bigger.',
-        'He is pushed back into the seat because a backward force acts on him.',
-        'When the motor stops, the seat springs back and pushes him forwards.',
-        'The strap holds him in place.'],
-    credit: {IP1:[0], IP3:[1], IP4:[1], IP6:[3]},
-    missing: {IP2:'Never uses Newton’s third law: the seat pushes him forwards, so he pushes back on the seat with an equal and opposite force, compressing it.', IP5:'Never links the bigger acceleration to the seat: the force between the seat and the astronaut increases, so the seat is compressed further.'},
-    wrong: {2:'There is no backward force on the astronaut. The seat pushes him forwards, and by Newton’s third law he pushes backwards on the seat.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The chain from mass to acceleration never reaches the seat, which is the effect the question asks about.'
-  },
-  prompts: [['The seat','The spacecraft accelerates. What force does the seat exert on him, and what does Newton’s third law say?'],['Using fuel','What happens to the mass and the acceleration as the fuel is used, and so to the force on the seat?'],['Shut-down','What happens when the force from the motor becomes zero?']]
-});
-
-defQ('ial-WPH11-oct-2021_q15', {
-  shape: 'Two chains: why the floor pushes forwards (Newton’s third law), then how the force and acceleration change',
-  text: `A toy car contains a spring. Pulling the car backwards along the floor compresses the spring. Energy is stored in the compressed spring.
-The car is released and the spring returns to its original state. There is a forward force on the car from the floor and the car moves forwards.
-Explain why the floor exerts a forward force on the car and how this force affects the motion of the car as the spring returns to its original state.`,
-  decode: [
-    [1,'What the wheels do to the floor','The wheels push backwards on the floor (friction).'],
-    [1,'Why the floor pushes forwards on the car','Newton’s third law: an equal and opposite force on the car.'],
-    [1,'What happens to the compression of the spring as the car moves','It decreases.'],
-    [1,'How the force depends on the compression','The force is proportional to the compression (Hooke’s law).'],
-    [1,'How the acceleration depends on the force, and what happens to it','Acceleration is proportional to the resultant force (F = ma), so it decreases to zero.'],
-    [0,'Calculating the energy stored in the spring','No values are given. The question asks about the force and the motion.'],
-    [0,'How the energy is transferred to kinetic energy','True, but the question asks about the forces, not the energy.'],
-    [0,'Air resistance on the car','Not part of the mark scheme’s explanation.']
-  ],
-  ok: [
-    ['c1','As the spring returns to its original state, the wheels push backwards on the floor (friction).','IP1'],
-    ['c2','By Newton’s third law, the floor pushes forwards on the car with an equal and opposite force.','IP2'],
-    ['c3','As the car moves forwards, the compression of the spring decreases.','IP3'],
-    ['c4','The force is proportional to the compression of the spring (Hooke’s law), so the force decreases.','IP4'],
-    ['c5','By Newton’s second law (F = ma), the acceleration is proportional to the resultant force.','IP5'],
-    ['c6','So the acceleration decreases, and it is zero once the spring has returned to its original state.','IP6']
-  ],
-  wrong: [
-    ['x1','The energy stored in the spring is the force that pushes the car forwards.','Wrong: energy is not a force. The forward force on the car comes from the floor, by Newton’s third law.',['energy[^.;]*is (the|a) force','force of (the )?energy']],
-    ['x2','As the spring returns to its original state, the car slows down.','Wrong: the resultant force is still forwards, so the car keeps speeding up. It is the acceleration that decreases.',['(spring (returns|extends|uncompresses|expands)|as the spring)[^.;]*(slows down|decelerates|velocity decreases|speed decreases)']],
-    ['x3','The floor pushes the car forwards because the car pushes the floor forwards.','Wrong: the wheels push the floor backwards. By Newton’s third law, the floor pushes the car forwards.',['(car|wheels?) (push|pushes|pushed) (on )?the floor forwards?','forwards? (force )?on the floor']]
-  ],
-  irr: [
-    ['i1','The car’s kinetic energy comes from the elastic potential energy stored in the spring.','True, but the question asks about the force from the floor and the motion, not the energy.']
-  ],
-  chains: [['Why the floor pushes forwards','c1|c2'],['How the motion changes','c3|c4|c5|c6']],
-  concl: null,
-  gaps: [
-    ['c2','Missing link: why does the floor push forwards on the car?', [['names Newton’s third law',N3W.concat(['equal and opposite'])],['the floor on the car',['floor']]]],
-    ['c4','Missing link: why does the force decrease as the spring extends?', [['force proportional to compression (Hooke’s law)',['proportional','hooke']],['names the compression',['compress','hooke']]]]
-  ],
-  ms: [
-    ['IP1','there is a (backward) force / friction on the floor from the wheels / car', [[['wheel','car','tyre','tire'],['push','force','friction'],['backward','back on the floor','on the floor','against the floor']]]],
-    ['IP2','Newton’s third law implies a forward / opposite force from the floor', [[N3W,['floor','ground']],[['equal and opposite','opposite'],['floor','ground'],['forward']]]],
-    ['IP3','the compression / deformation of the spring reduces (as the car moves forward)', [[['spring'],['compression','compressed','squash','deformation'],['reduc','decrease','less','smaller','falls','goes down','lower']]]],
-    ['IP4','(resultant) force is proportional to the compression / deformation of the spring / reference to Hooke’s law', [[['hooke']],[['force'],['proportional'],['compression','extension','deformation','compressed']]]],
-    ['IP5','acceleration is proportional to resultant force / reference to F = ma', [[['f = ma','f=ma','newton\'s second law','newtons second law','2nd law','second law']],[['acceleration is proportional','acceleration is directly proportional','acceleration proportional','a is proportional','a ∝ f','acceleration ∝','proportional to the acceleration']]]],
-    ['IP6','acceleration reduces (as the distance travelled increases) / acceleration is zero once the spring has returned to its original state', [[['acceleration'],['reduc','decrease','less','smaller','falls','zero','goes down']]]]
-  ],
-  ex: {
-    s: ['The wheels push back on the floor.',
-        'The floor pushes forward on the car, as the forces are an action and reaction pair.',
-        'As the spring returns to its original length, the car slows down.',
-        'The force from the spring gets smaller because the force is proportional to the compression.',
-        'So the acceleration decreases.'],
-    credit: {IP1:[0], IP3:[3], IP4:[3], IP6:[4]},
-    missing: {IP2:'Never names Newton’s third law for the forward force: the floor pushes forwards on the car with an equal and opposite force.', IP5:'Never links the force to the acceleration: by Newton’s second law (F = ma), the acceleration is proportional to the resultant force.'},
-    wrong: {2:'The car doesn’t slow down while the spring is extending: the resultant force is still forwards, so it keeps speeding up with a decreasing acceleration.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The step from force to acceleration (F = ma) is missing, so the second chain is broken.'
-  },
-  prompts: [['The floor','What do the wheels do to the floor, and what does Newton’s third law say?'],['The spring','What happens to the compression of the spring, and so to the force?'],['The motion','How does the acceleration depend on the force, and what happens to it?']]
 });
 
 defQ('a2-9PH0-03-jun-2017_q5', {
@@ -952,69 +692,6 @@ Explain why the sample of wire used in this experiment should be long and thin.`
     rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. The answer says what happens but never why (the two proportional relationships).'
   },
   prompts: [['Length','For the same load, how does the extension depend on the original length?'],['Thickness','How does the extension depend on the cross-sectional area?'],['Why it helps','Why is a larger extension better for the measurement, and what does a long, thin wire mean for the loads?']]
-});
-
-defQ('ial-WPH11-jan-2020_q14', {
-  shape: 'Three comparisons from the graph: low stress (no change), gradient (stiffer), maximum stress and area (stronger, more energy)',
-  text: `When concrete is placed under stress, cracks may form. Scientists are investigating ways to prevent cracks from spreading through the concrete. One way to do this is by adding very small capsules containing glue to the concrete mix. As a crack spreads through the concrete, some capsules break, releasing glue which fills the crack, as shown.
-[img:capsules]
-Two samples of concrete, of identical size, were placed under stress. Sample A consisted of concrete only, Sample B consisted of concrete with capsules containing glue.
-The stress–strain graphs for the samples up to the maximum stress before fracture are shown.
-[img:concrete]
-Explain how adding capsules containing glue changes the properties of the concrete.`,
-  decode: [
-    [1,'What the graphs show at low stress','They are the same: no change in properties.'],
-    [1,'What the steeper gradient at high stress means','Sample B is stiffer: a greater Young modulus.'],
-    [1,'What the maximum stress shows','Sample B can take a greater stress before fracture: it is stronger.'],
-    [1,'What the area under the graph shows','The area is greater, so sample B absorbs more energy before it fractures.'],
-    [0,'How the glue is made','Not asked: the question is about the properties shown by the graphs.'],
-    [0,'Calculating the Young modulus','No values are given on the axes.'],
-    [0,'Why concrete is used in buildings','Not asked.'],
-    [0,'The cost of adding capsules','Not physics.']
-  ],
-  ok: [
-    ['c1','At low stress, the two graphs are the same, so adding the capsules makes no change to the properties.','IP1'],
-    ['c5','At higher stress, the graph for sample B is steeper.','IP5'],
-    ['c4','So the concrete with capsules is stiffer: it has a greater Young modulus.','IP4'],
-    ['c6','The maximum stress before fracture is greater for sample B, so the concrete with capsules is stronger.','IP6'],
-    ['c3','The area under the stress–strain graph is greater for sample B.','IP3'],
-    ['c2','So the concrete with capsules can absorb more energy before it fractures.','IP2']
-  ],
-  wrong: [
-    ['x1','Sample B has a smaller Young modulus because its graph is steeper.','Wrong: a steeper stress–strain graph means a greater Young modulus (stiffer).',['(young.?s? modulus|stiffness)[^.;]*(smaller|lower|less|decrease)','(smaller|lower|less) (young|stiffness)','less stiff']],
-    ['x2','The glue makes sample B weaker, so it breaks at a lower stress.','Wrong: the graph for sample B goes to a higher maximum stress, so it is stronger.',['(sample b|capsules?|glue)[^.;]*(weaker|lower stress|less strong|breaks? (more )?easily)']],
-    ['x3','The area under the graph shows the Young modulus.','Wrong: the gradient gives the Young modulus. The area under a stress–strain graph gives the energy absorbed (per unit volume).',['area[^.;]*(young|stiffness)','gradient[^.;]*energy']]
-  ],
-  irr: [
-    ['i1','Concrete is strong in compression but weak in tension.','True, but these graphs don’t show it, so it earns nothing.'],
-    ['i2','Stress is force per unit area.','True, but the definition doesn’t explain the change in properties.']
-  ],
-  chains: [['Low stress','c1'],['Stiffness','c5|c4'],['Strength and energy','c6 c3|c2']],
-  concl: null,
-  gaps: [
-    ['c4','Missing link: what does the steeper gradient tell you?', [['stiffer or greater Young modulus',['stiff','young']]]],
-    ['c2','Missing link: what does the larger area under the graph tell you?', [['names energy',['energy']],['more is absorbed before fracture',['more','greater','larger']]]]
-  ],
-  ms: [
-    ['IP1','no change in properties at low strain / stress, or a change in properties after a certain point / stress', [[['low','small','start','beginning','initially','at first','up to','below a certain','before'],['stress','strain'],['same','identical','no change','no difference','overlap','both']],[['after a certain','above a certain','beyond a certain','after a point','beyond a point'],['change','differ','diverge','separate','split']]]],
-    ['IP2','energy absorbed by capsule concrete can be greater than plain concrete', [[['energy'],['absorb','store','needed','required','to break','fracture','before'],['more','greater','larger','higher','bigger']]]],
-    ['IP3','area under graph for capsule concrete greater', [[['area'],['more','greater','larger','bigger']]]],
-    ['IP4','(at greater stress) capsule concrete is stiffer / has greater Young modulus', [[['stiffer','more stiff','stiffness is greater','stiffness increases','higher stiffness','greater stiffness']],[['young modulus','young\'s modulus'],['greater','larger','higher','bigger','increase']]]],
-    ['IP5','graph is steeper for capsule concrete (at high stress) / ratio of stress to strain is greater', [[['steeper','gradient is greater','greater gradient','larger gradient','higher gradient','gradient increases','gradient is larger','gradient is higher','more steep','steeper gradient']],[['ratio','stress/strain','stress over strain','stress divided by strain'],['greater','larger','higher','bigger','increase']]]],
-    ['IP6','maximum stress / force greater for capsule concrete / capsule concrete is stronger', [[['maximum stress','breaking stress','ultimate','max stress','fracture stress','stress at fracture','maximum force','breaking force','highest stress'],['greater','larger','higher','bigger','more','increase']],[['stronger','greater strength','higher strength','more strength','strength increases','strength is greater','strength is higher']],[['stress','force','load'],['before it breaks','before breaking','before fracture','before it fractures','to break','to fracture','at fracture'],['greater','larger','higher','bigger','more']]]]
-  ],
-  ex: {
-    s: ['Both samples behave the same at low stress.',
-        'At high stress, sample B has a steeper gradient, so it is stiffer.',
-        'The area under the graph shows that sample B has a greater Young modulus.',
-        'Sample B can take a greater stress before it breaks.',
-        'So adding glue capsules improves the concrete.'],
-    credit: {IP1:[0], IP4:[1], IP5:[1], IP6:[3]},
-    missing: {IP2:'Never says that the concrete with capsules absorbs more energy before it fractures.', IP3:'Never uses the area under the graph, which is greater for sample B (and shows the energy).'},
-    wrong: {2:'The area under a stress–strain graph shows the energy absorbed (per unit volume). The Young modulus is the gradient.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), so it gets that 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. Using the area correctly (more energy absorbed) would add two more points.'
-  },
-  prompts: [['Low stress','What do the graphs show at low stress?'],['Gradient','What does the steeper gradient of sample B mean?'],['Maximum stress and area','What do the maximum stress and the area under each graph tell you?']]
 });
 
 defQ('as-8PH0-01-nov-2021_q15~b', {
@@ -2188,128 +1865,6 @@ Explain how the apparent weight experienced by the rider would change.`,
 
 // Topic 4.4 – Electric and magnetic fields
 
-defQ('ial-WPH14-jun-2021_q14', {
-  shape: 'One chain: flux change → e.m.f. → current in the tube → its magnetic field → force opposing the magnet (Lenz) → equal and opposite force down on the tube',
-  text: `A student carried out an investigation of Lenz’s law. A copper tube was suspended from a force meter, as shown.
-[img:coppertube]
-A magnet was released at the top of the tube. When the magnet was falling through the tube, there was an increased reading on the force meter.
-Explain why there was an increased reading on the force meter.`,
-  decode: [
-    [1,'What the falling magnet does to the copper tube','The flux linked with the tube changes.'],
-    [1,'What a changing flux linkage causes','An e.m.f. is induced.'],
-    [1,'Why there is a current','The copper tube is a complete conducting path, so there is a current in the metal.'],
-    [1,'What the current produces, and what that does to the magnet','The current produces a magnetic field, giving a force that opposes the motion of the magnet (Lenz’s law).'],
-    [1,'Why the force meter reading goes up','The force on the magnet is upwards, so there is an equal and opposite downward force on the tube.'],
-    [0,'Whether copper is magnetic','Copper is not magnetic. The effect comes from induced currents.'],
-    [0,'The acceleration of the magnet without the tube','Not what the question asks.'],
-    [0,'How a force meter works','You need to explain why the force on the tube increases, not how the meter measures it.']
-  ],
-  ok: [
-    ['l1','As the magnet falls, the magnetic flux linked with the copper tube changes.','IP1'],
-    ['l2','This induces an e.m.f. in the tube.','IP2'],
-    ['l3','The tube is a complete conducting path, so there is a current in the copper.','IP3'],
-    ['l4','The induced current produces its own magnetic field.','IP4'],
-    ['l5','By Lenz’s law, this field exerts a force on the magnet that opposes its motion.','IP5'],
-    ['l6','There is an upward force on the magnet, so there is an equal downward force on the tube, and the force meter reading increases.','IP6']
-  ],
-  wrong: [
-    ['x1','The magnet is attracted to the copper because copper is magnetic.','Wrong: copper is not magnetic. The force comes from the current induced in the copper.',['copper is (a )?(magnetic|ferromagnetic)','copper[^.;]*(magnetised|magnetized)']],
-    ['x2','The magnet falls faster through the tube, so the reading increases.','Wrong: the induced current opposes the motion, so the magnet falls more slowly through the tube.',['magnet[^.;]*falls? faster','magnet[^.;]*speeds? up']],
-    ['x3','The induced current makes the tube heavier.','Wrong: the mass and weight of the tube don’t change. There is an extra downward force on the tube from the magnet.',['tube[^.;]*(heavier|gains? (mass|weight))','(mass|weight) of the tube (increases|goes up)']]
-  ],
-  irr: [
-    ['i1','The force meter measures force in newtons.','True, but it doesn’t explain why the reading increases.'],
-    ['i2','Without the tube, the magnet would fall with an acceleration of g.','True, but it doesn’t explain the extra force on the tube.']
-  ],
-  chains: [['Magnet to force meter','l1|l2|l3|l4|l5|l6']],
-  concl: null,
-  gaps: [
-    ['l3','Missing link: why is there a current in the tube?', [['a current',['current']],['in the copper / tube',['tube','copper','metal']]]],
-    ['l6','Missing link: how does a force on the magnet change the force on the tube?', [['force on the tube',['tube']],['downward / equal and opposite',['down','equal','opposite','third law']]]]
-  ],
-  ms: [
-    ['IP1','change of flux linked to the copper tube (or surrounding metal)', [[['flux'],['change','changing','cut','varies','varying']]]],
-    ['IP2','e.m.f. induced', [[['induce','induction'],['e.m.f','emf','voltage','p.d','potential difference']]]],
-    ['IP3','full conducting path available, so current in the metal', [[['current'],['tube','copper','metal','eddy','conduct']]]],
-    ['IP4','current produces a magnetic field', [[['current'],['magnetic field','field'],['produce','create','cause','sets up','generate','own']]]],
-    ['IP5','(by Lenz’s law the) magnetic field (due to the induced current) produces a force (on the magnet) that opposes the motion of the magnet', [[['oppos','lenz','resist','slows'],['force','motion','fall','magnet']]]],
-    ['IP6','upward force on the magnet, so (increased) downward force on the tube', [[['down','downward'],['tube','copper'],['force','pull','push']],[['third law','n3','3rd law'],['tube','force meter']]]]
-  ],
-  ex: {
-    s: ['As the magnet falls, the flux linked with the copper tube changes.',
-        'This induces an emf in the tube.',
-        'The magnet falls faster through the tube, so the reading increases.',
-        'By Lenz’s law, there is a force on the magnet that opposes its motion.',
-        'So the force meter reading increases.'],
-    credit: {IP1:[0], IP2:[1], IP5:[3]},
-    missing: {IP3:'Never says there is a current in the copper (it is a complete conducting path).', IP4:'Never says that the current produces a magnetic field, which is what exerts the force on the magnet.', IP6:'Jumps from the force on the magnet to the reading. The link is an equal and opposite downward force on the tube.'},
-    wrong: {2:'The induced current opposes the motion, so the magnet falls more slowly, not faster.'},
-    rb: 1, r: 1, rwhy: 'Three indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
-  },
-  prompts: [['Induction','What does the falling magnet do to the flux linked with the tube, and what does that induce?'],['The current','Why is there a current, and what does it produce?'],['The forces','Which way is the force on the magnet, and how does that change the force on the tube?']]
-});
-
-defQ('ial-WPH14-oct-2020_q15~b(i)', {
-  shape: 'One chain: alternating current → changing field in the core → changing flux linkage with the output coil → e.m.f. → current in the capacitor circuit → diode makes it one way',
-  text: `The electronic mouse trap works by applying a large potential difference (p.d.) across two metal plates. The diagram shows part of the circuit for the electronic mouse trap.
-[img:transformer]
-The transformer T consists of two coils wound around a single iron core. An alternating p.d. is applied to the input coil and the output coil is connected, through a diode, to a capacitor.
-Explain how applying a p.d. across the input coil causes the capacitor to charge.`,
-  decode: [
-    [1,'What the alternating p.d. does in the input coil','It causes an alternating current in the input coil.'],
-    [1,'What the alternating current does in the iron core','It produces a varying magnetic field in the core.'],
-    [1,'What happens at the output coil','There is a changing magnetic flux linkage with the output coil.'],
-    [1,'What a changing flux linkage causes','An e.m.f. is induced, so there is a current in the complete capacitor circuit.'],
-    [1,'Why the diode is needed','The diode only lets current through one way, so the capacitor charges.'],
-    [0,'How the DC to AC converter works','You are told the p.d. is alternating. How it is made earns nothing.'],
-    [0,'The turns ratio of the transformer','Not needed to explain why the capacitor charges.'],
-    [0,'The energy stored in the capacitor','That is a later part.']
-  ],
-  ok: [
-    ['t1','The alternating p.d. causes an alternating current in the input coil.','IP1'],
-    ['t2','The alternating current produces a varying magnetic field in the iron core.','IP2'],
-    ['t3','So there is a changing magnetic flux linkage with the output coil.','IP3'],
-    ['t4','This induces an e.m.f. in the output coil.','IP4'],
-    ['t5','The output coil, diode and capacitor form a complete circuit, so there is a current in the capacitor circuit.','IP5'],
-    ['t6','The diode only allows current in one direction, so there is a direct current and the capacitor charges.','IP6']
-  ],
-  wrong: [
-    ['x1','The current passes through the iron core from the input coil to the output coil.','Wrong: the two coils are not connected. Energy passes through the core as a changing magnetic field, which induces an e.m.f. in the output coil.',['current[^.;]*(through|via|along) the (iron )?core','core[^.;]*conducts?']],
-    ['x2','A steady potential difference across the input coil would charge the capacitor in the same way.','Wrong: a steady p.d. gives a steady field, so the flux linkage with the output coil doesn’t change and no e.m.f. is induced (after it is switched on).',['(steady|constant|direct) (p\\.?d|current|voltage|potential difference)[^.;]*(would|also|same way)']],
-    ['x3','The diode lets current flow in both directions.','Wrong: a diode only lets current through in one direction. That is why the capacitor charges instead of charging and discharging each cycle.',['diode[^.;]*both directions']]
-  ],
-  irr: [
-    ['i1','A transformer with more turns on the output coil steps up the voltage.','True, but the number of turns doesn’t explain why the capacitor charges.'],
-    ['i2','Iron is used for the core because it is easily magnetised.','True, but it is not one of the steps in the explanation.']
-  ],
-  chains: [['Input coil to capacitor','t1|t2|t3|t4|t5|t6']],
-  concl: null,
-  gaps: [
-    ['t3','Missing link: what does the varying field in the core do at the output coil?', [['flux linkage',['flux']],['changes',['change','changing','varies','varying']]]],
-    ['t6','Missing link: why does the capacitor charge, not charge and discharge each cycle?', [['the diode',['diode']],['one direction only',['one direction','one way','direct current','only allows']]]]
-  ],
-  ms: [
-    ['IP1','(alternating p.d. produces an) alternating current in the input coil', [[['alternating current','current alternates','current changes direction','varying current','changing current'],['input','primary','first coil','coil']]]],
-    ['IP2','(alternating / varying current produces) a varying magnetic field in the core (or in the second coil)', [[['magnetic field','field'],['varying','changing','alternating','varies','changes','alternates'],['core','iron','second coil','output coil']]]],
-    ['IP3','there is a change in magnetic flux linkage with the (second) coil', [[['flux linkage','flux linked','flux linking'],['change','changing','varies','varying']],[['flux'],['output coil','second coil','secondary'],['change','changing','vary','cut']]]],
-    ['IP4','e.m.f. induced', [[['induce','induction'],['e.m.f','emf','voltage','p.d','potential difference']]]],
-    ['IP5','complete circuit, so current in the capacitor circuit', [[['current'],['capacitor','complete circuit','circuit']]]],
-    ['IP6','diode produces direct current', [[['diode'],['direct current','d.c','one direction','one way','rectif','only allows','only lets']]]]
-  ],
-  ex: {
-    s: ['The alternating potential difference causes an alternating current in the input coil.',
-        'This makes a changing magnetic field in the iron core.',
-        'The current passes through the iron core to the output coil.',
-        'An emf is induced in the output coil.',
-        'The diode only allows charge to flow one way, so the capacitor charges.'],
-    credit: {IP1:[0], IP2:[1], IP4:[3], IP6:[4]},
-    missing: {IP3:'Never says that the changing field gives a changing flux linkage with the output coil, which is why the e.m.f. is induced.', IP5:'Never says there is a current in the capacitor circuit (it is a complete circuit).'},
-    wrong: {2:'No current passes through the core: the coils are not connected. The core carries a changing magnetic field.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark. It sits where the flux linkage step should be.'
-  },
-  prompts: [['Input coil','What does the alternating p.d. do in the input coil and in the core?'],['Output coil','What changes at the output coil, and what is induced?'],['The capacitor','Why is there a current in the capacitor circuit, and what does the diode do?']]
-});
-
 defQ('a2-9PH0-03-jun-2018_q10~c', {
   shape: 'One chain: flux change → e.m.f. → current in the ring → magnetic field / force → opposes the change, so the ring is attracted',
   text: `A linear induction motor provides the force to accelerate a maglev train forwards. The train is dragged along as the magnetic field progresses along coils of wire in the track. This is similar to moving a permanent magnetic field away from a conductor.
@@ -2436,126 +1991,6 @@ Explain how the shaker torch is able to light the LED.`,
 
 // Topic 4.5 – Nuclear and particle physics
 
-defQ('ial-WPH14-jan-2020_q15~b', {
-  shape: 'Two chains: results both models explain (most straight through, small deflections) and the result only the nuclear model explains (> 90°, so concentrated charge and mass)',
-  text: `In 1908 Rutherford, Geiger and Marsden investigated the interaction of alpha particles with matter. In one set of experiments they directed alpha particles towards a thin gold foil.
-At that time, one model for the structure of atoms was the plum pudding model proposed by J J Thomson. In this model, the positive charge and mass were spread evenly throughout the atom. Negatively charged electrons were distributed within the atom.
-Discuss the extent to which the results of the alpha particle scattering experiments justified replacing the plum pudding model with a nuclear model of the atom.`,
-  decode: [
-    [1,'What happened to most of the alpha particles','Most passed straight through the foil.'],
-    [1,'What happened to some of them','Some were deflected through small angles.'],
-    [1,'Whether these two results could tell the models apart','No: both models predict small or zero deflections, so these results alone don’t justify the change.'],
-    [1,'The result the plum pudding model can’t explain','A very few alpha particles were deflected by more than 90°.'],
-    [1,'What that large deflection needs','A high concentration of charge (for a large force) and of mass, which only the nuclear model has.'],
-    [0,'Why the experiment was done in a vacuum','That was part (a).'],
-    [0,'The size of a gold nucleus','No calculation is asked for.'],
-    [0,'The discovery of the neutron','Not part of these results.']
-  ],
-  ok: [
-    ['a1','Most alpha particles passed straight through the gold foil.','IP1'],
-    ['a2','Some alpha particles were deflected through small angles.','IP2'],
-    ['a3','Either model predicts small or zero deflections: in the nuclear model the atom is mostly empty space, and in the plum pudding model the charge is too spread out.','IP3'],
-    ['b1','But a very few alpha particles were deflected by more than 90°.','IP4'],
-    ['b2','Only the nuclear model explains this, because such a large deflection needs a high concentration of charge to give a large force.','IP5'],
-    ['b3','It also needs a high concentration of mass, so that the alpha particle is deflected rather than the gold nucleus.','IP6']
-  ],
-  wrong: [
-    ['x1','Most alpha particles bounced back from the foil.','Wrong: most passed straight through. Only a very few came back.',['most[^.;]*(bounced|came|reflected|deflected|bounce) back','most[^.;]*(more than|over) 90']],
-    ['x2','The alpha particles were deflected by collisions with electrons.','Wrong: electrons are far too light to deflect an alpha particle through a large angle. The deflections are caused by the positive charge concentrated in the nucleus.',['(collid|collision|hit|bounc)[^.;]*electrons','electrons[^.;]*(deflect|bounce|scatter)']],
-    ['x3','The large deflections show that the nucleus is negatively charged.','Wrong: alpha particles are positive and were repelled back, so the nucleus is positively charged.',['nucleus[^.;]*negative','negatively charged nucleus']]
-  ],
-  irr: [
-    ['i1','The experiment was done in a vacuum so that air didn’t absorb the alpha particles.','True, but that was part (a). It doesn’t help to judge the two models.'],
-    ['i2','Gold can be hammered into very thin foil.','True, but it doesn’t help to judge the two models.']
-  ],
-  chains: [['Both models','a1 a2|a3'],['Only the nuclear model','b1|b2 b3']],
-  concl: null,
-  gaps: [
-    ['a3','Missing link: do these results show the plum pudding model is wrong?', [['both / either model',['both','either','plum pudding','pudding']],['predict small deflections',['small','zero','straight','little']]]],
-    ['b2','Missing link: why can’t the plum pudding model explain a deflection of more than 90°?', [['charge',['charge']],['concentrated',['concentrat','small','tiny','nucleus','centre']]]]
-  ],
-  ms: [
-    ['IP1','most alpha particles passed straight through the gold foil', [[['most'],['straight through','pass through','passed through','undeflected','not deflected','went through','go through']]]],
-    ['IP2','some alpha particles were deflected by small angles', [[['some','a few','small number'],['small angle','small deflection','deflected slightly','slightly deflected','small angles','by a little']]]],
-    ['IP3','either model would predict small or zero deflections, because in the nuclear model the atom is mostly empty space and in the plum pudding model matter is too spread out', [[['both','either'],['model'],['small','zero','straight','little','slight']],[['empty space'],['spread out','spread','evenly']]]],
-    ['IP4','a few (a small proportion) of alpha particles were deflected by more than 90°', [[['few','small number','small proportion','very small','tiny fraction','1 in'],['90','back','rebound','large angle','big angle','bounced']]]],
-    ['IP5','this did not fit the plum pudding model / could only be explained by the nuclear model, as this deflection requires a high concentration of charge (to provide a large force)', [[['charge'],['concentrat','small volume','small region','tiny','dense','nucleus','centre','center','one place','point']]]],
-    ['IP6','this did not fit the plum pudding model / could only be explained by the nuclear model, as this deflection requires a high concentration of mass', [[['mass'],['concentrat','small volume','small region','tiny','dense','nucleus','centre','center','one place','massive']]]]
-  ],
-  ex: {
-    s: ['Most alpha particles passed straight through the foil.',
-        'Some were deflected through small angles.',
-        'A few were deflected by more than 90°.',
-        'The alpha particles were deflected by collisions with electrons.',
-        'This means the positive charge must be concentrated in a tiny nucleus.'],
-    credit: {IP1:[0], IP2:[1], IP4:[2], IP5:[4]},
-    missing: {IP3:'Never discusses the extent: the first two results fit both models, so only the large deflections justify the change.', IP6:'Never says that the mass must also be concentrated, so that the alpha particle bounces back rather than the nucleus moving.'},
-    wrong: {3:'Electrons are far too light to deflect alpha particles through large angles. This contradicts the last sentence.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark. A “discuss” answer also needs the extent: which results fit both models and which only one.'
-  },
-  prompts: [['The results','What happened to most alpha particles, to some, and to a very few?'],['Both models','Which results could both models explain?'],['Only the nuclear model','Why does a deflection of more than 90° need a concentrated charge and mass?']]
-});
-
-defQ('ial-WPH14-oct-2021_q13~a', {
-  shape: 'Two chains: why he was surprised (plum pudding → expected small deflections → some came back) and the new model (tiny nucleus with the mass and the charge)',
-  text: `The alpha particle scattering experiments using gold foil were first carried out by a team of scientists led by Rutherford.
-Following these experiments Rutherford said, “It was almost as incredible as if you fired a 15‑inch shell (large missile) at a piece of tissue paper and it came back and hit you.”
-Explain why Rutherford was surprised at the results of the experiment and how this led to the nuclear model for the atom.`,
-  decode: [
-    [1,'The model of the atom before the experiment','The plum pudding model: mass and charge spread evenly through the atom.'],
-    [1,'What Rutherford expected to see','Alpha particles going straight through, or only slightly deflected.'],
-    [1,'What surprised him','A small number of alpha particles were deflected through very large angles, some straight back.'],
-    [1,'What the new model looks like','A very small nucleus, with the atom mostly empty space.'],
-    [1,'What the nucleus contains','Almost all the mass, and it is charged.'],
-    [0,'Why the gold foil had to be thin','That is part (b).'],
-    [0,'The speed of the alpha particles','Not needed for the explanation.'],
-    [0,'How the alpha particles were detected','The question is about the results and the model, not the detector.']
-  ],
-  ok: [
-    ['s1','Before the experiment, the plum pudding model said the mass and charge were spread evenly throughout the atom.','IP1'],
-    ['s2','So Rutherford expected the alpha particles to go straight through, or be deflected only slightly.','IP2'],
-    ['s3','But a small number of alpha particles were deflected through very large angles, and some came straight back.','IP3'],
-    ['n1','This led to a model of the atom with a very small nucleus, so most of the atom is empty space.','IP4'],
-    ['n2','The nucleus contains almost all the mass of the atom.','IP5'],
-    ['n3','The nucleus is positively charged.','IP6']
-  ],
-  wrong: [
-    ['x1','Rutherford expected most of the alpha particles to bounce back.','Wrong: with the plum pudding model, he expected them to go straight through or be deflected slightly. That is why the few that came back surprised him.',['expect[^.;]*(bounce|come|reflect|deflected)[^.;]*back']],
-    ['x2','The results showed that the nucleus is negatively charged.','Wrong: positive alpha particles were repelled back, so the nucleus is positively charged.',['nucleus[^.;]*negative','negatively charged nucleus']],
-    ['x3','The large deflections were caused by the alpha particles hitting electrons.','Wrong: electrons are far too light to turn an alpha particle back. The large deflections need a massive, charged nucleus.',['(collid|collision|hit|bounc)[^.;]*electrons','electrons[^.;]*(deflect|bounce|scatter)']]
-  ],
-  irr: [
-    ['i1','The gold foil had to be very thin.','True, but that is part (b). It doesn’t explain the surprise or the new model.'],
-    ['i2','Alpha particles are helium nuclei.','True, but it doesn’t explain the surprise or the new model.']
-  ],
-  chains: [['The surprise','s1|s2|s3'],['The nuclear model','n1 n2 n3']],
-  concl: null,
-  gaps: [
-    ['s2','Missing link: what did Rutherford expect, using the plum pudding model?', [['expected',['expect','predict','thought','would']],['straight through / small deflection',['straight through','slight','small','through']]]],
-    ['n2','Missing link: what must the nucleus contain to turn the alpha particles back?', [['mass',['mass']],['most / almost all',['most','all','almost']]]]
-  ],
-  ms: [
-    ['IP1','plum pudding (J J Thomson) model of the atom prior to the experiment, or atom believed to have an equally distributed mass / charge throughout', [[['plum pudding','pudding','thomson'],['model','atom','before','believed','thought']],[['spread','evenly','uniform','distributed'],['charge','mass']]]],
-    ['IP2','alpha particles expected to go straight through, or to have only a small deflection', [[['expect','predict','thought','should','would'],['straight through','small deflection','slightly','small angle','pass through','undeflected','not be deflected','go through']]]],
-    ['IP3','a small number of alphas deflected through very large angles, or a small proportion came straight back', [[['few','small number','small proportion','some','tiny fraction'],['large angle','very large','90','back','rebound','bounced']]]],
-    ['IP4','(changed to) a model of the atom with a very small nucleus, or where most of the atom is empty space', [[['nucleus'],['small','tiny']],[['empty space','mostly empty','mainly empty']]]],
-    ['IP5','the nucleus contains (almost) all the mass', [[['mass'],['nucleus','centre','concentrat'],['most','all','almost','majority']]]],
-    ['IP6','the nucleus is charged', [[['nucleus'],['charge','charged','positive']]]]
-  ],
-  ex: {
-    s: ['Before the experiment, scientists used the plum pudding model of the atom.',
-        'So Rutherford expected the alpha particles to bounce back.',
-        'But a small number were deflected through very large angles.',
-        'This led to the nuclear model, with a very small nucleus.',
-        'The nucleus is positively charged.'],
-    credit: {IP1:[0], IP3:[2], IP4:[3], IP6:[4]},
-    missing: {IP2:'Never says what Rutherford actually expected: the alpha particles to go straight through or be only slightly deflected. That expectation is the surprise.', IP5:'Never says that the nucleus contains almost all the mass.'},
-    wrong: {1:'With the plum pudding model, nothing should bounce back. Rutherford expected the alpha particles to go straight through, which is why the results surprised him.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark. It does break the first chain: the surprise is never explained.'
-  },
-  prompts: [['Before','What was the model of the atom, and so what did Rutherford expect?'],['The surprise','What did he actually see?'],['The new model','What does the nuclear model say about the size of the nucleus, its mass and its charge?']]
-});
-
 defQ('a2-9PH0-03-jun-2023_q4', {
   shape: 'Three short chains: each observation, then what it shows (straight through → empty space; small angles → charged centre; > 90° → mass in the nucleus)',
   text: `Alpha particle scattering experiments led Rutherford to propose the nuclear model of the atom. Alpha particles were directed towards a thin gold foil.
@@ -2613,66 +2048,6 @@ Describe how evidence from these experiments supports the nuclear model of the a
     rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
   },
   prompts: [['Straight through','What happened to most alpha particles, and what does that show?'],['Small angles','What happened to some, and what does that show?'],['Large angles','What happened to a very few, and what does that show?']]
-});
-
-defQ('ial-WPH14-jan-2021_q15~a', {
-  shape: 'Two chains: the magnetic field (perpendicular → force perpendicular to velocity → circular path) and the electric field (accelerates in the gap → p.d. alternates → speeds it up each time)',
-  text: `In 1937 scientists at the University of California used high-speed particles from a cyclotron to produce an isotope of phosphorus. This isotope can be used in a treatment for cancer.
-[img:cyclotron]
-Explain the role of electric and magnetic fields in the production of high-speed charged particles by a cyclotron.`,
-  decode: [
-    [1,'The direction of the magnetic field','It is perpendicular to the velocity of the particles.'],
-    [1,'The magnetic force, and what it does','It is perpendicular to the velocity, so it is a centripetal force: the particles move in circles.'],
-    [1,'Where the particles speed up','In the electric field between the dees.'],
-    [1,'Why the p.d. between the dees alternates','It reverses while the particle is inside a dee.'],
-    [1,'Why the particle speeds up at every gap','The electric field is always in the right direction when it arrives, so its speed increases again.'],
-    [0,'How the isotope of phosphorus treats cancer','Not about the fields.'],
-    [0,'Calculating the magnetic flux density','That is part (b).'],
-    [0,'Why the dees are hollow','You need the roles of the two fields.']
-  ],
-  ok: [
-    ['m1','The magnetic field is perpendicular to the velocity of the particles.','IP1'],
-    ['m2','So the magnetic force on the particles is perpendicular to their velocity.','IP2'],
-    ['m3','This force provides a centripetal force, so the particles move in a circular path inside the dees.','IP3'],
-    ['e1','The particles are accelerated by the electric field in the gap between the dees.','IP5'],
-    ['e2','The alternating potential difference between the dees changes direction while a particle is inside a dee.','IP4'],
-    ['e3','So the electric field is in the correct direction each time the particle crosses the gap, and its speed increases further.','IP6']
-  ],
-  wrong: [
-    ['x1','The magnetic field speeds up the particles each time they go round.','Wrong: the magnetic force is perpendicular to the velocity, so it changes the direction of motion but never the speed. The electric field does the speeding up.',['magnetic (field|force)[^.;]*(speeds? up|increases? (the |their |its )?(speed|kinetic))']],
-    ['x2','The electric field makes the particles move in a circle.','Wrong: the circular path comes from the magnetic force. The electric field in the gap speeds the particles up.',['electric (field|force)[^.;]*(circle|circular)']],
-    ['x3','The potential difference between the dees stays constant.','Wrong: it must alternate, so that the field in the gap has reversed by the time the particle comes back round to cross it the other way.',['potential difference[^.;]*(constant|steady|stays the same)']]
-  ],
-  irr: [
-    ['i1','Cyclotrons are used to make radioactive isotopes for medicine.','True, but it doesn’t explain the roles of the fields.'],
-    ['i2','An alpha particle has a charge of +2e.','True, but it doesn’t explain the roles of the fields.']
-  ],
-  chains: [['Magnetic field','m1|m2|m3'],['Electric field','e1|e2|e3']],
-  concl: null,
-  gaps: [
-    ['m3','Missing link: what does a force perpendicular to the velocity do?', [['centripetal / circular',['centripetal','circle','circular']],['path or motion',['path','motion','move','force']]]],
-    ['e2','Missing link: why must the p.d. between the dees alternate?', [['alternates / changes direction',['alternat','changes direction','reverses']],['while the particle is in a dee',['dee','inside','half a turn','semicircle']]]]
-  ],
-  ms: [
-    ['IP1','magnetic field perpendicular to the velocity of the particles', [[['magnetic field','b-field','b field'],['perpendicular','right angles','90']]]],
-    ['IP2','magnetic force on the particles perpendicular to the velocity', [[['force'],['perpendicular','right angles','90']]]],
-    ['IP3','particles experience centripetal acceleration / force, so they undergo circular motion', [[['centripetal','circular','circle'],['force','acceleration','motion','path']]]],
-    ['IP4','alternating potential difference between the dees changes direction while the particle is in the dees', [[['alternat','changes direction','reverses','switches'],['p.d','pd','potential difference','voltage','polarity']]]],
-    ['IP5','particle accelerated by the electric field between the dees', [[['accelerat','speed up','speeds up','gains energy','gains kinetic'],['electric field','e-field','gap','between the dees']]]],
-    ['IP6','(electric) field in the correct direction so that the force on the particle further increases its speed', [[['correct direction','right direction','in the direction of','direction of motion','same direction'],['speed','accelerat','kinetic','faster']]]]
-  ],
-  ex: {
-    s: ['The magnetic field is perpendicular to the velocity of the particles.',
-        'So the particles move in a circular path.',
-        'The magnetic field speeds up the particles each time they go round.',
-        'The particles are accelerated by the electric field in the gap between the dees.',
-        'The potential difference alternates, so it has changed direction by the time the particle reaches the next gap.'],
-    credit: {IP1:[0], IP3:[1], IP5:[3], IP4:[4]},
-    missing: {IP2:'Never says that the magnetic force is perpendicular to the velocity, which is why the path is circular.', IP6:'Never finishes the second chain: the field is then in the correct direction, so the particle speeds up again at every gap.'},
-    wrong: {2:'The magnetic force is perpendicular to the velocity, so it can’t change the speed. Only the electric field speeds the particles up.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
-  },
-  prompts: [['Magnetic field','Which way is the magnetic field and the force it gives, and what does that force do?'],['Electric field','Where do the particles speed up?'],['Alternating p.d.','Why must the p.d. between the dees alternate?']]
 });
 
 defQ('a2-9PH0-03-jun-2025_q11~b', {
@@ -2739,66 +2114,6 @@ Explain why colliding beam experiments allow a new particle with the larger mass
 // ---------- Unit 2 (added 10 Dec 2026) ----------
 
 // Topic 2.3 – Waves and the particle nature of light
-
-defQ('ial-WPH12-oct-2020_q13~b', {
-  shape: 'Three short chains: diffraction to the far ear; one ear (antiphase → destructive → cancelled); the other ear (in phase → constructive → louder); the ears are half a wavelength apart',
-  text: `Active Noise Reduction (ANR) is a system used to reduce unwanted noise. In ANR a second sound wave is produced that cancels the first. ANR is used in aircraft to reduce the noise heard from the engine.
-For a particular passenger in an aircraft, the noise from the engine travels as a wave towards the passenger from the front. An ANR system creates a second sound wave that is directed towards the passenger from the side, as shown.
-[img:anrplan]
-Explain how this can lead to the sound being cancelled for one ear but louder for the other ear.`,
-  decode: [
-    [1,'How the ANR sound reaches the far ear','It has to diffract around the head.'],
-    [1,'Why the sound cancels at one ear','The waves arrive in antiphase, so there is destructive interference.'],
-    [1,'Why the sound is louder at the other ear','The waves arrive in phase, so there is constructive interference.'],
-    [1,'Why the two ears are different','The ears are about half a wavelength apart (about 20 cm).'],
-    [0,'Calculating the wavelength of the engine noise','That was part (a).'],
-    [0,'How loud an aircraft engine is','Not part of the explanation.'],
-    [0,'Why the noise travels faster in warm air','Not relevant.'],
-    [0,'How a microphone picks up the engine noise','You need to explain the interference, not how the system works.']
-  ],
-  ok: [
-    ['d1','The sound from the ANR system has to diffract around the head to reach the far ear.','IP1'],
-    ['n1','At one ear the two waves arrive in antiphase.','IP4'],
-    ['n2','So destructive interference happens there and the sound is cancelled.','IP2'],
-    ['l1','At the other ear the two waves arrive in phase.','IP5'],
-    ['l2','So constructive interference happens there and the sound is louder.','IP3'],
-    ['d2','This can happen because the distance between the ears is about half a wavelength.','IP6']
-  ],
-  wrong: [
-    ['x1','The two waves have different frequencies, so they cancel at one ear only.','Wrong: to cancel, the two waves must have the same frequency (be coherent). The ears differ because the path lengths differ.',['different frequenc']],
-    ['x2','Constructive interference happens where the waves are in antiphase.','Wrong: constructive interference happens where the waves are in phase. In antiphase they interfere destructively.',['constructive[^.;]*antiphase','antiphase[^.;]*constructive']]
-  ],
-  irr: [
-    ['i1','Aircraft engines are very loud.','True, but it doesn’t explain the difference between the ears.'],
-    ['i2','The speed of sound in air is about 340 m/s.','True, but on its own it doesn’t explain the difference between the ears.']
-  ],
-  chains: [['Reaching the ears','d1 d2'],['Cancelled','n1|n2'],['Louder','l1|l2']],
-  concl: null,
-  gaps: [
-    ['n1','Missing link: how do the two waves arrive at the ear where the sound cancels?', [['phase',['phase','antiphase','180']],['opposite / antiphase',['antiphase','out of phase','180','half']]]],
-    ['d2','Missing link: why are the two ears different?', [['distance between the ears',['ear','head']],['half a wavelength',['half','20 cm','0.2 m','λ/2']]]]
-  ],
-  ms: [
-    ['IP1','sound (from the ANR) has to diffract to reach the furthest ear', [[['diffract'],['ear','reach','around','head','other side','far']]]],
-    ['IP2','(sound) cancelled when destructive interference takes place (accept minimum amplitude)', [[['destructive'],['cancel','quiet','silent','no sound','minimum']],[['cancel'],['interfer','superpos']]]],
-    ['IP3','(sound) louder when constructive interference takes place (accept maximum amplitude)', [[['constructive'],['loud','maximum','larger amplitude','reinforce']]]],
-    ['IP4','destructive interference is where the waves are in antiphase', [[['antiphase','out of phase','180','π','pi rad','half a wavelength','half wavelength','λ/2']]]],
-    ['IP5','constructive interference is where the waves are in phase', [[['constructive','louder','reinforce','in phase'],['in phase','whole number of wavelengths','nλ','zero phase']]]],
-    ['IP6','when the distance between the ears is half a wavelength (approximately 20 cm)', [[['ears','ear','head'],['half a wavelength','half wavelength','λ/2','20 cm','0.2 m','20cm']]]]
-  ],
-  ex: {
-    s: ['The sound from the ANR system diffracts around the head to reach the far ear.',
-        'At one ear the two waves are in antiphase, so destructive interference cancels the sound.',
-        'At the other ear the waves are in phase, so they interfere constructively.',
-        'The two waves have different frequencies, so they cancel at one ear only.',
-        'So the sound is louder at that ear.'],
-    credit: {IP1:[0], IP2:[1], IP4:[1], IP5:[2]},
-    missing: {IP3:'The answer says the waves interfere constructively but never links that to the sound being louder in the same step. Sentence 5 comes after the wrong sentence, so the link is lost.', IP6:'Never says why the ears differ: they are about half a wavelength apart.'},
-    wrong: {3:'The two waves must have the same frequency to cancel. It is the different path lengths to the two ears that matter.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. This mark scheme also says each linkage mark needs at least 2 points from its own half (IP1–IP3, then IP4–IP6). The wrong statement in sentence 4 earns nothing, but it doesn’t cost a mark.'
-  },
-  prompts: [['Reaching both ears','How does the ANR sound get to the ear on the far side?'],['Cancelled','How do the waves arrive at the ear where the sound cancels, and what happens?'],['Louder','How do they arrive at the other ear, and why are the two ears different?']]
-});
 
 defQ('a2-9PH0-02-specimen_q13', {
   shape: 'Two chains: quieter (reflections → antiphase → destructive) and louder (in phase → constructive), then the fix (absorbing material)',
@@ -3333,64 +2648,6 @@ Discuss the conclusions that can be drawn from this information about the behavi
   prompts: [['The pattern','What kind of pattern is this, and what does it show about electrons?'],['Faster electrons','What happens to the rings when the electrons go faster, and why?'],['Graphite','What does the pattern tell you about the structure of graphite?']]
 });
 
-defQ('ial-WPH12-jan-2020_q13', {
-  shape: 'Two chains: reflection (boundaries → change in density) and distance (time measured → known speed → distance = speed × time, halved)',
-  text: `A pulse‑echo technique, using ultrasound, can be used to produce images of an unborn baby.
-Explain how the ultrasound scan of the unborn baby is produced.`,
-  decode: [
-    [1,'What happens to ultrasound at the baby','It is reflected from the boundaries.'],
-    [1,'What causes the reflection','A change in density at the boundary.'],
-    [1,'What is measured','The time between sending the pulse and receiving the echo.'],
-    [1,'What else must be known','The speed of ultrasound in the body.'],
-    [1,'How the distance is found','distance = speed × time, using half the time (there and back).'],
-    [0,'Why ultrasound is safe for the baby','Not asked.'],
-    [0,'The frequency of the ultrasound','Not needed for the explanation.'],
-    [0,'How the image is printed','Not part of the physics.']
-  ],
-  ok: [
-    ['r1','Ultrasound pulses are reflected from the boundaries of the baby and the tissues.','IP1'],
-    ['r2','The reflection is caused by a change in density at each boundary.','IP2'],
-    ['t1','The time taken between a pulse being sent and the echo being received is measured.','IP3'],
-    ['t2','The speed of ultrasound in the body is known.','IP4'],
-    ['t3','So the distance to each boundary can be calculated with distance = speed × time.','IP5'],
-    ['t4','The time must be halved, because the pulse travels to the boundary and back.','IP6']
-  ],
-  wrong: [
-    ['x1','Ultrasound is used because it is a type of electromagnetic wave.','Wrong: ultrasound is a sound wave (longitudinal, mechanical), not an electromagnetic wave.',['ultrasound[^.;]*electromagnetic','electromagnetic wave']],
-    ['x2','The ultrasound passes straight through the baby without being reflected.','Wrong: some ultrasound is reflected at every boundary. The echoes are what make the image.',['without being reflected']]
-  ],
-  irr: [
-    ['i1','Ultrasound is safer than X-rays for an unborn baby.','True, but it doesn’t explain how the scan is produced.'],
-    ['i2','Ultrasound has a frequency above 20 kHz.','True, but it doesn’t explain how the scan is produced.']
-  ],
-  chains: [['Reflection','r1|r2'],['Distance','t1 t2|t3|t4']],
-  concl: null,
-  gaps: [
-    ['r2','Missing link: what causes the ultrasound to reflect?', [['density',['density']],['changes at the boundary',['change','different','differ']]]],
-    ['t4','Missing link: why must the time be halved?', [['half',['half','halve','½','divide']],['there and back',['back','return','twice','both ways']]]]
-  ],
-  ms: [
-    ['IP1','ultrasound is reflected from boundaries / baby', [[['reflect'],['boundar','baby','tissue','surface','interface','organ','bone']]]],
-    ['IP2','(the reflection is caused by a) change in density', [[['density'],['change','different','differ']]]],
-    ['IP3','time taken between pulse being sent and received measured', [[['time'],['sent','emit','transmit','pulse','sending'],['receiv','return','detect','echo','back']]]],
-    ['IP4','speed of ultrasound is known', [[['speed'],['known','given','constant','1500','1540']]]],
-    ['IP5','speed = distance / time can be used (to calculate the distance to the boundary)', [[['distance'],['speed'],['time']]]],
-    ['IP6','clear indication that this calculation includes ½ time or ½ distance', [[['half','halve','halved','½','divide by 2','divided by 2','/2','twice'],['time','distance','there and back']]]]
-  ],
-  ex: {
-    s: ['Pulses of ultrasound are sent into the body.',
-        'Some ultrasound is reflected at each boundary between tissues.',
-        'Ultrasound is used because it is a type of electromagnetic wave.',
-        'The time between sending a pulse and receiving the echo is measured.',
-        'The distance to each boundary is calculated using distance = speed × time, using half the time.'],
-    credit: {IP1:[1], IP3:[3], IP5:[4], IP6:[4]},
-    missing: {IP2:'Never says what causes the reflection: a change in density at the boundary.', IP4:'Never says that the speed of ultrasound in the body must be known.'},
-    wrong: {2:'Ultrasound is a sound wave, not an electromagnetic wave.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table). This mark scheme gives one linkage mark for IP1 and IP2 together, and one for 3 of IP3–IP6: this answer has the second. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
-  },
-  prompts: [['Echoes','What happens to the ultrasound at each boundary, and why?'],['Timing','What is measured, and what else must be known?'],['Distance','How is the distance to each boundary calculated?']]
-});
-
 defQ('as-8PH0-02-jun-2022_q10', {
   shape: 'One chain: pulses sent → reflected by the mirrors → time to return measured → distance = speed × time with c → halved',
   text: `In 1969, astronauts placed an array of mirrors on the surface of the Moon. Scientists can use these to monitor the distance from Earth to the Moon. Light from a laser is used with a pulse‑echo technique.
@@ -3632,67 +2889,6 @@ Explain these observations.`,
   prompts: [['Photon energy','What decides the energy of a photon, and when can it release an electron?'],['UV and lab light','Why does UV discharge the zinc but normal light doesn’t?'],['The larger sheet','Why does a larger sheet lose its charge faster?']]
 });
 
-defQ('ial-WPH12-jun-2021_q15~b', {
-  shape: 'Two chains: what the photon energies show (A below both work functions; B between copper and zinc → limits on the work functions) and what the intensity shows (more photons per second, one electron each)',
-  text: `A student used two sources, A and B, of electromagnetic radiation to investigate the photoelectric effect for two different metals, copper and zinc. Radiation from A has a photon energy of 2.0 eV, and radiation from B has a photon energy of 4.4 eV.
-The following statements were made by the student.
-- When radiation of photon energy 2.0 eV from source A is directed towards either of the metal plates no electrons are released, even when the intensity of the radiation is increased.
-- When radiation of photon energy 4.4 eV from source B is directed towards the copper plate, no electrons are released. However, when the radiation is directed towards the zinc plate, electrons are released. As the intensity of radiation is increased, electrons are released at a greater rate.
-Explain the conclusions that can be made from these statements.`,
-  decode: [
-    [1,'What source A’s result shows about its frequency','It is below the threshold frequency of both metals.'],
-    [1,'What it shows about the photon energy','2.0 eV is less than the work function of either metal.'],
-    [1,'What source B’s results show','4.4 eV is less than copper’s work function but greater than zinc’s.'],
-    [1,'What you can conclude about the work functions','Zinc’s is between 2.0 eV and 4.4 eV; copper’s is greater than 4.4 eV.'],
-    [1,'What the intensity result shows','Intensity is the number of photons per second, and each photon releases one electron.'],
-    [0,'Calculating the wavelength of source B','That was part (a).'],
-    [0,'Which metal is more reactive','Not relevant.'],
-    [0,'The speed of the released electrons','Not asked.']
-  ],
-  ok: [
-    ['a1','The frequency of source A is less than the threshold frequency of either metal.','IP1'],
-    ['a2','So the photon energy of source A, 2.0 eV, is less than the work function of either metal.','IP2'],
-    ['b1','The photon energy of source B is less than the work function of copper but greater than the work function of zinc.','IP3'],
-    ['b2','So the work function of zinc must be between 2.0 eV and 4.4 eV, and the work function of copper is greater than 4.4 eV.','IP4'],
-    ['n1','The intensity is linked to the number of photons per second.','IP5'],
-    ['n2','Each photon releases one electron, so a greater intensity releases more electrons per second.','IP6']
-  ],
-  wrong: [
-    ['x1','Copper has a lower work function than zinc.','Wrong: B releases electrons from zinc but not copper, so copper’s work function is higher.',['copper[^.;]*(lower|smaller|less) work function','zinc[^.;]*(higher|greater|larger) work function']],
-    ['x2','Increasing the intensity of source A would eventually release electrons.','Wrong: the student found no electrons even at higher intensity. Each photon from A has too little energy, however many there are.',['intensity of (source )?a[^.;]*(would|will|eventually|could) release']]
-  ],
-  irr: [
-    ['i1','Copper is a better electrical conductor than zinc.','True, but it isn’t a conclusion from these statements.'],
-    ['i2','Electromagnetic radiation travels at 3.00 × 10⁸ m/s in a vacuum.','True, but it isn’t a conclusion from these statements.']
-  ],
-  chains: [['Photon energy','a1|a2|b1|b2'],['Intensity','n1|n2']],
-  concl: null,
-  gaps: [
-    ['b2','Missing link: what do the two sources tell you about the work function of zinc?', [['zinc',['zinc']],['between 2.0 and 4.4 eV',['between','2.0','4.4']]]],
-    ['n2','Missing link: why does a greater intensity release electrons at a greater rate?', [['one photon',['one photon','each photon','a photon']],['one electron',['one electron','an electron']]]]
-  ],
-  ms: [
-    ['IP1','frequency of source A is less than the threshold frequency for either metal (or source B’s is less than copper’s but greater than zinc’s)', [[['frequency'],['threshold']]]],
-    ['IP2','(photon) energy of source A is less than the work function for either metal', [[['source a','a\'s','2.0 ev','2 ev','2.0ev'],['work function'],['less','smaller','lower','below']]]],
-    ['IP3','(photon) energy of source B is less than the work function for copper but greater than the work function for zinc', [[['source b','b\'s','4.4'],['work function'],['copper'],['zinc']]]],
-    ['IP4','work function of zinc must be between 2.0 eV and 4.4 eV, or work function of copper must be greater than 4.4 eV', [[['work function'],['between','greater than 4.4','more than 4.4','above 4.4','> 4.4']]]],
-    ['IP5','intensity is (linked to) the number of photons per second', [[['intensity'],['number of photons','photons per second','more photons','photons each second']]]],
-    ['IP6','each photon releases one electron (so greater intensity leads to a greater number of electrons per second)', [[['one photon','each photon','a photon','a single photon'],['one electron','an electron','a single electron']]]]
-  ],
-  ex: {
-    s: ['Source A has a frequency below the threshold frequency of both metals.',
-        'So the photon energy of 2.0 eV is less than the work function of either metal.',
-        'Copper has a lower work function than zinc.',
-        'Increasing the intensity increases the number of photons per second.',
-        'Each photon releases one electron, so more electrons are released per second.'],
-    credit: {IP1:[0], IP2:[1], IP5:[3], IP6:[4]},
-    missing: {IP3:'Never compares source B’s photon energy with the work functions of copper and zinc.', IP4:'Never states the conclusion about the work functions: zinc’s is between 2.0 eV and 4.4 eV, copper’s above 4.4 eV.'},
-    wrong: {2:'B releases electrons from zinc but not from copper, so copper has the higher work function.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
-  },
-  prompts: [['Source A','What does source A’s result tell you about its frequency and photon energy?'],['Source B','What does source B tell you about the two work functions?'],['Intensity','Why does a higher intensity release electrons at a greater rate?']]
-});
-
 defQ('a2-9PH0-03-jun-2023_q7~a', {
   shape: 'One chain: current of electrons → collide with neon atoms → energy transferred → atomic electrons excited → return to a lower state → photon emitted',
   text: `The neon lamp shown is a glass bulb filled with neon gas at low pressure, with two electrodes inside.
@@ -3808,64 +3004,6 @@ Explain how gases in the Sun’s atmosphere cause dark lines in the spectrum cor
     rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
   },
   prompts: [['Energy levels','What are the energy levels of electrons in an atom like?'],['Absorption','What happens when an electron absorbs a photon, and which photons can be absorbed?'],['Elements','Why does each element give its own dark lines?']]
-});
-
-defQ('ial-WPH12-oct-2021_q16~a', {
-  shape: 'One chain: absorb energy → move up → drop down, emitting photons → levels are discrete → hydrogen has few level differences → E = hf and v = fλ give only certain wavelengths',
-  text: `After an atom of hydrogen has been exposed to suitable electromagnetic radiation, the atom can emit visible light. The emitted light contains a small number of different wavelengths of visible light.
-Explain the process that results in the emission of different wavelengths of visible light. Your answer should include reference to energy levels in atoms.`,
-  decode: [
-    [1,'What the atom does with the radiation','It absorbs photons (energy).'],
-    [1,'What happens to its electrons','They move to higher energy levels.'],
-    [1,'How the light is emitted','The electrons drop down energy levels, releasing photons.'],
-    [1,'What the energy levels are like','Discrete.'],
-    [1,'Why only a few wavelengths','Hydrogen has only a few possible level differences; E = hf and v = fλ link each to one wavelength.'],
-    [0,'Why air emits many wavelengths','That is part (b).'],
-    [0,'The colour of hydrogen light','Not needed.'],
-    [0,'How a diffraction grating separates the colours','Not asked.']
-  ],
-  ok: [
-    ['h1','The hydrogen atoms absorb photons from the radiation.','IP1'],
-    ['h2','Electrons move up to higher energy levels.','IP2'],
-    ['h3','They then drop down energy levels, releasing photons.','IP3'],
-    ['h4','The energy levels are discrete.','IP4'],
-    ['h5','For hydrogen there is only a small number of possible energy level differences that give visible light.','IP5'],
-    ['h6','Since E = hf and v = fλ, only certain wavelengths are emitted.','IP6']
-  ],
-  wrong: [
-    ['x1','A photon is emitted when an electron moves up to a higher energy level.','Wrong: moving up needs energy to be absorbed. A photon is emitted when the electron drops down.',['emit[^.;]*(moves?|jumps?|goes) up','(moves?|jumps?|goes) up[^.;]*emit']],
-    ['x2','The hydrogen emits light of all wavelengths, giving a continuous spectrum.','Wrong: hydrogen emits only a few wavelengths (a line spectrum), because the energy levels are discrete.',['all wavelengths','continuous spectrum']]
-  ],
-  irr: [
-    ['i1','Hydrogen is the simplest atom, with one proton and one electron.','True, but it doesn’t explain the emission.'],
-    ['i2','Visible light has wavelengths from about 400 nm to 700 nm.','True, but it doesn’t explain the emission.']
-  ],
-  chains: [['Emission','h1|h2|h3|h4|h5|h6']],
-  concl: null,
-  gaps: [
-    ['h3','Missing link: how is the light emitted?', [['drop down',['drop','fall','down','de-excit','lower']],['photon released',['photon','emit','releas']]]],
-    ['h5','Missing link: why only a small number of wavelengths for hydrogen?', [['few / small number',['few','small number','limited']],['level differences',['difference','transition','gap']]]]
-  ],
-  ms: [
-    ['IP1','atoms / electrons absorb energy / photons (not ‘gain energy’)', [[['absorb'],['energy','photon','radiation']]]],
-    ['IP2','electrons move to higher energy levels (allow excited)', [[['higher','move up','moves up','jump up','promot',' excit'],['level','state','electron']]]],
-    ['IP3','then drop down energy levels, releasing photons (allow de-excited)', [[['drop','fall','return','move down','de-excit','come down','lower'],['photon','emit','releas']]]],
-    ['IP4','energy levels are discrete (allow atoms only have certain energy levels)', [[['discrete','fixed','certain','specific','only certain','quantised'],['level','state']]]],
-    ['IP5','for hydrogen atoms, there are only a small number of possible energy level differences', [[['small number','few','limited','not many'],['difference','transition','gap']]]],
-    ['IP6','since E = hf and v = fλ, only certain wavelengths are emitted', [[['e = hf','e=hf','hf'],['wavelength','v = fλ','c = fλ','fλ']]]]
-  ],
-  ex: {
-    s: ['The hydrogen atoms absorb photons.',
-        'A photon is emitted when an electron moves up to a higher energy level.',
-        'The electron then drops down to a lower level, releasing a photon.',
-        'The energy levels are discrete.',
-        'Hydrogen has only a few possible energy differences between levels.'],
-    credit: {IP1:[0], IP3:[2], IP4:[3], IP5:[4]},
-    missing: {IP2:'The only sentence about moving up is the wrong one, so the excitation step earns nothing.', IP6:'Never links the energy differences to wavelengths: E = hf and v = fλ.'},
-    wrong: {1:'Moving up needs energy to be absorbed. The photon is emitted when the electron drops back down.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 2 earns nothing, but it doesn’t cost a mark.'
-  },
-  prompts: [['Absorbing','What does the atom absorb, and what happens to its electrons?'],['Emitting','How is the light emitted?'],['Few wavelengths','Why are only a small number of wavelengths emitted?']]
 });
 
 defQ('a2-9PH0-02-jun-2022_q19~b', {
@@ -4228,65 +3366,6 @@ Discuss the suitability of each circuit to collect the data.`,
     rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
   },
   prompts: [['Both circuits','Can both circuits be used at all?'],['Circuit 1','What range of p.d. does the potential divider give?'],['Circuit 2','What limits the range in circuit 2, so which circuit is better?']]
-});
-
-defQ('ial-WPH12-jan-2021_q16', {
-  shape: 'Two chains: filament bulb (hotter → ions vibrate more → more collisions → resistance increases) and thermistor (hotter → more conduction electrons → I = nAqv → resistance decreases)',
-  text: `The graphs show how current I varies with potential difference V for a filament bulb and for a negative temperature coefficient thermistor.
-[img:ivgraphs]
-Explain the shape of each graph. Your answer should include reference to the movement of conduction electrons in each component.`,
-  decode: [
-    [1,'What happens to the filament bulb’s resistance as V increases','It increases: the current rises less and less.'],
-    [1,'Why, in terms of the ions','The temperature rises, so the ions (lattice) vibrate more.'],
-    [1,'What that does to the conduction electrons','They collide with the ions more often.'],
-    [1,'What happens to the thermistor’s resistance as V increases','It decreases: the current rises more and more.'],
-    [1,'Why, in terms of electrons','More conduction electrons are released, so I = nAqv increases.'],
-    [0,'Finding the resistance from the gradient','R = V/I at a point. The gradient of an I–V curve is not the resistance.'],
-    [0,'Uses of thermistors as temperature sensors','Not asked.'],
-    [0,'Calculating the resistance at a point','No values are given.']
-  ],
-  ok: [
-    ['f1','As the temperature of the filament increases, the ions in the lattice vibrate more.','IP2'],
-    ['f2','So the conduction electrons collide with the ions more often.','IP3'],
-    ['f3','So for the filament bulb the resistance increases as the potential difference increases.','IP1'],
-    ['t1','In the thermistor, a higher temperature increases the number of conduction electrons.','IP5'],
-    ['t2','Since I = nAqv, the current increases more quickly.','IP6'],
-    ['t3','So for the thermistor the resistance decreases as the potential difference increases.','IP4']
-  ],
-  wrong: [
-    ['x1','For the filament bulb, the gradient of the graph is the resistance.','Wrong: the resistance at any point is R = V/I. The gradient of a curved I–V graph is not the resistance.',['gradient[^.;]*(is|equals|=|gives) (the )?resistance','resistance[^.;]*(is|equals|=) (the )?gradient']],
-    ['x2','In the thermistor, the electrons vibrate more, so the resistance decreases.','Wrong: it is the ions in the lattice that vibrate. In the thermistor, more conduction electrons are released, which lowers the resistance.',['electrons? vibrat']]
-  ],
-  irr: [
-    ['i1','Thermistors are used as temperature sensors.','True, but it doesn’t explain the shape of the graph.'],
-    ['i2','A filament bulb gives out light when it is hot.','True, but it doesn’t explain the shape of the graph.']
-  ],
-  chains: [['Filament bulb','f1|f2|f3'],['Thermistor','t1|t2|t3']],
-  concl: null,
-  gaps: [
-    ['f2','Missing link: what do the vibrating ions do to the conduction electrons?', [['collisions',['collision','collide']],['more often',['more','frequent','rate']]]],
-    ['t2','Missing link: why does the current increase more quickly in the thermistor?', [['I = nAqv / more charge carriers',['naqv','i = n','number','more']],['current increases',['current']]]]
-  ],
-  ms: [
-    ['IP1','for the filament bulb, resistance increases (as p.d. increases), or the rate of increase of current decreases', [[['filament','bulb','lamp'],['resistance'],['increase','more','greater','larger','higher','bigger','goes up','rises']]]],
-    ['IP2','increased temperature leads to increased vibration of ions / atoms / lattice', [[['vibrat','oscillat'],['ion','atom','lattice'],['increase','more','greater','larger','higher','bigger','faster']]]],
-    ['IP3','increased rate of collision between electrons and ions / atoms / lattice', [[['collision','collide'],['ion','atom','lattice'],['increase','more often','more','frequent','rate']]]],
-    ['IP4','for a thermistor, resistance decreases (as p.d. increases), or the rate of increase of current increases', [[['thermistor'],['resistance'],['decrease','less','lower','smaller','reduc','falls','drops']]]],
-    ['IP5','increased number of conduction electrons', [[['conduction electrons','free electrons','charge carriers','number of electrons','more electrons'],['increase','more','greater','released','freed']]]],
-    ['IP6','I = nAqv, so current increases', [[['naqv','nqva','i = n','i=n'],['current','increase']]]]
-  ],
-  ex: {
-    s: ['For the filament bulb, the resistance increases as the potential difference increases.',
-        'This is because the temperature rises, so the ions vibrate more.',
-        'For the filament bulb, the gradient of the graph is the resistance.',
-        'For the thermistor, the resistance decreases as it gets hotter.',
-        'This is because more conduction electrons are released.'],
-    credit: {IP1:[0], IP2:[1], IP4:[3], IP5:[4]},
-    missing: {IP3:'Never links the vibrating ions to the conduction electrons: they collide more often.', IP6:'Never uses I = nAqv to explain why more conduction electrons give a larger current.'},
-    wrong: {2:'The resistance at a point is R = V/I. The gradient of a curved I–V graph is not the resistance.'},
-    rb: 1, r: 1, rwhy: 'Four indicative points allow at most 1 linkage mark (mark scheme table), and the answer is linked, so it gets 1. The wrong statement in sentence 3 earns nothing, but it doesn’t cost a mark.'
-  },
-  prompts: [['Filament bulb','What happens to the ions as the filament heats up, and what does that do to the electrons?'],['Thermistor','What happens to the number of conduction electrons as the thermistor heats up?'],['Resistance','So what happens to the resistance of each one as V increases?']]
 });
 
 defQ('as-8PH0-01-jun-2017_q14~c', {

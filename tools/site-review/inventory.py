@@ -14,6 +14,7 @@ headless Chromium (Playwright) and writes two CSV files:
 Time estimate (tools/WORKOUTS.md section 5): 1.5 min per Calculate question, 0.3 min per
 sort, order or match card or gap, 0.75 min per multiple-choice question, 3 min per framed
 animation or written exam answer, 0.6 min per crossword clue, plus 0.3 min per tab.
+IAL and IB workouts: a Calculations tab counts as 3 cards, 4.5 min (Alex, 20 Dec 2026, 18l decision 2).
 Kinds the rule does not cover get a rough figure and est_note says so.
 
 Usage: python3 tools/site-review/inventory.py [--levels IGCSE,KS3] [--out DIR]
@@ -35,12 +36,13 @@ class ListParser(HTMLParser):
     """Cards on a course list: href, the unit or theme heading above it, card text, teacher-only."""
     def __init__(self):
         super().__init__(); self.sec = None; self.stack = []; self.li = []; self.inh = False
-        self.h = ''; self.a = None; self.at = ''; self.cards = []
+        self.h = ''; self.a = None; self.at = ''; self.cards = []; self.svg = 0
     def handle_starttag(self, t, a):
         a = dict(a)
         if t in ('section', 'details'): self.stack.append('data-teacher-only' in a)
         if t in ('h2', 'summary'): self.inh = True; self.h = ''
         if t == 'li': self.li.append('data-teacher-only' in a)
+        if t == 'svg': self.svg += 1   # picture numbers in a card's SVG are not spec points (18l f51, 18f item 20)
         if t == 'a':
             h = a.get('href') or ''
             c = a.get('class') or ''
@@ -50,13 +52,14 @@ class ListParser(HTMLParser):
         if t in ('h2', 'summary') and self.inh: self.inh = False; self.sec = ' '.join(self.h.split())
         if t in ('section', 'details') and self.stack: self.stack.pop()
         if t == 'li' and self.li: self.li.pop()
+        if t == 'svg' and self.svg: self.svg -= 1
         if t == 'a' and self.a is not None:
             self.cards.append({'href': self.a, 'section': self.sec or '', 'card': ' '.join(self.at.split()),
                                'teacher_only': any(self.stack) or any(self.li)})
             self.a = None
     def handle_data(self, d):
         if self.inh: self.h += d
-        if self.a is not None: self.at += d
+        if self.a is not None and not self.svg: self.at += d
 
 def read_lists():
     cards = []
@@ -74,6 +77,12 @@ def read_lists():
     return cards
 
 SPEC_RE = re.compile(r'\b(\d{1,2}\.\d{1,2}P?|[A-E]\.\d(?:\.\d+)?|CP\d{1,2}|8[KL][a-e]?)\b')
+# a number in a card's text that is a value, not a spec point: after = or a minus sign, or before a unit,
+# a degree sign, a slash or "light years" (0.05 s, 23.5°, n = 1.40, 3.0 V, −13.6/n², 4.22 light years; 18l f51, 18f item 20)
+VALUE_RE = re.compile(r'(?:[=−-]\s*)(\d{1,2}\.\d{1,2})\b|\b(\d{1,2}\.\d{1,2})(?=\s*(?:°|/|%|Ω|light\b|(?:s|ms|V|mV|kV|eV|MeV|m|mm|cm|km|kg|g|N|J|kJ|W|kW|Hz|kHz|MHz|mA|K|Pa|kPa)\b))')
+def card_specs(text):
+    vals = {a or b for a, b in VALUE_RE.findall(text)}
+    return [s for s in SPEC_RE.findall(text) if s not in vals]
 
 # per activity: count items in the DOM, then minutes per item by kind
 ACT_JS = r'''() => {
@@ -223,6 +232,13 @@ def main():
                         m, note = 0.0, 'hidden until its option is chosen: not counted'
                     elif note.startswith('rough: kind') and kind == 'practical':
                         note = 'rough: practical activity, 2 min'
+                    # IAL and IB workouts (Alex, 20 Dec 2026, 18l decision 2): most students do only a couple of the
+                    # Calculations tab's questions, so the tab counts as 3 cards (4.5 min), not every card
+                    if kind == 'workout' and set(levels) <= {'IAL', 'IB'} and \
+                            re.match(r'calc', (tabs.get(r['tab'], {}).get('label', '') or r['tab']).lower()):
+                        left = max(0.0, 4.5 - per_tab.get(r['tab'], 0.0))
+                        if m > left:
+                            m, note = left, 'IAL/IB Calculations tab counted as 3 cards (4.5 min in all)'
                     total += m
                     per_tab.setdefault(r['tab'], 0.0); per_tab[r['tab']] += m
                     spec_all += SPEC_RE.findall(r['tab_spec']) if r['tab_spec'] else []
@@ -251,7 +267,7 @@ def main():
                     'activities': sum(1 for r in d['rows'] if r['kind'] and r['kind'] != 'In this workout'),
                     'est_min': round(total, 1) if d['rows'] else '',
                     'spec_claimed': ' '.join(dict.fromkeys(spec_all)),
-                    'card_spec': ' '.join(dict.fromkeys(SPEC_RE.findall(c0['card']))),
+                    'card_spec': ' '.join(dict.fromkeys(card_specs(c0['card']))),
                     'practical_links': ' '.join(d['cps']),
                     'frames': ' '.join(dict.fromkeys(frames_all)),
                     'level_switch': ' | '.join(o for g in d['groups'] if g['label'] == 'Level' for o in g['opts']),

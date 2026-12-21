@@ -180,7 +180,7 @@ const GR={xMin:0,xMax:1,yMin:0,yMax:12,xTicks:[0,0.2,0.4,0.6,0.8,1],yTicks:[0,2,
   ]});
 }
 {
-  const body=act('graphs','Multiple choice','Reading the line','Two quick questions about a graph of R against L.');
+  const body=act('graphs','Multiple choice','Reading the line','A quick question about a graph of R against L.');
   createPredict({host:body,q:'A student’s line of best fit cuts the R axis at 0.15 Ω, not at 0. What does the 0.15 Ω show?',options:[
     {text:'The clips’ contact resistance',correct:true},
     {text:'A zero error on the metre rule',why:'A zero error in L would move the line sideways, and it would show on the L axis in metres, not on the R axis in ohms.'},

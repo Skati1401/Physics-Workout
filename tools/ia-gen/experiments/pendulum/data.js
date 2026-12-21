@@ -275,6 +275,15 @@ const X={
         if(+m[2]!==1)return iaBad('This is the first figure in your report, so it is Figure 1.');
         if(iaWords(m[3])<3)return iaBad('Make the title descriptive: say what the diagram shows.');
         return iaOk('A numbered caption with a descriptive title.');}});
+    /* step 1: which step of the method does what (18l f45, 22 Dec 2026: the method was shown with nothing to do) */
+    iaPick('m.pnosc',['M3'],'Which step makes your reaction time a much smaller fraction of each reading?','nosc',
+      'Yes: timing 10 oscillations and dividing by 10 reduces the percentage uncertainty in the period.','Look for the step that times more than one oscillation.');
+    iaPick('m.pfid',['M3'],'Which step makes sure the stopwatch is started and stopped at the same point of the swing every time?','fiducial',
+      'Yes: a fiducial marker at the equilibrium position, where the bob moves fastest, so the crossing is easiest to judge.','Look for the step that uses a marker.');
+    iaPick('m.pamp',['M3'],'Which step keeps the angle small enough for T = 2π√[[l|g]] to apply?','amplitude',
+      'Yes: the equation is for small angles, so the release angle is kept below 10°.','Look for the step that sets the release angle.');
+    iaPick('m.prange',['M2'],'Which step gives enough values of the independent variable, over a wide enough range?','range',
+      'Yes: eight lengths from 0.300 m to 1.000 m, so the graph has enough points over a wide range.','Look for the step that gives the lengths you use.');
 
     /* step 5: the choices you make in Excel (the graph itself is not checked) */
     iaQ({id:'g.axes',step:'s5',sec:'graph',ck:['G1'],fuzzy:true,prompt:'What should you plot? Start from T = 2π√([[l|g]]). Which quantity goes on each axis to give a straight line, and what is its gradient?',
