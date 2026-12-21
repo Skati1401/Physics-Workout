@@ -500,14 +500,42 @@
       } catch (e) { return null; }
     }
     function h16() { return hsh.apply(null, arguments).slice(0, 16); }
+    // a packed list (build_room.py, "L.okp"): the secret this canon gives, null if it isn't in the list, '' if it carries none
+    function unpack(P, id, tag, keyIn, canon, number) {
+      var x = hsh(R.salt, id, tag, keyIn, canon).slice(0, 10), hit = false, i;
+      for (i = 0; i < P.h.length; i += 10) if (P.h.substr(i, 10) === x) { hit = true; break; }
+      if (!hit) return null;
+      var c = number ? String(Math.floor(+canon / 10)) : canon, tg = hsh(R.salt, 't', id, tag, keyIn, c).slice(0, 8), w = P.w || '';
+      for (i = 0; i < w.length; i += 40) if (w.substr(i, 8) === tg) return hx(w.substr(i + 8, 32), hsh(R.salt, 'w', id, tag, keyIn, c).slice(0, 32));
+      return '';
+    }
+    function numCanon(x, dp) { return String(Math.floor(x * Math.pow(10, dp) + 0.5 + 1e-9)); }
+    function msgHTML(m) { return esc(m).replace(/&lt;(\/?su[bp])&gt;/g, '<$1>'); }   // a hint may hold <sup> or <sub>
 
     /* ---- where things are ---- */
+    /* A room can have more than one level (R.levels: the Tea Room's IGCSE, IAL and IB layer, TODO 12p). The first level
+       is the room itself; the others have their own cards and finale in byCase[case].levels. A level marked draft shows
+       only in reviewer mode (open the page once with ?reviewer), and with one level to show there is no Course field. */
+    var REVIEWER = (function () {
+      var m = /[?&]reviewer(?:=([^&]*))?/.exec(location.search);
+      try {
+        if (m) { if (m[1] === 'off') localStorage.removeItem('pw-reviewer'); else localStorage.setItem('pw-reviewer', '1'); }
+        return m ? m[1] !== 'off' : localStorage.getItem('pw-reviewer') === '1';
+      } catch (e) { return !!m && m[1] !== 'off'; }
+    })();
+    var LEVELS = (R.levels || []).filter(function (l) { return !l.draft || REVIEWER; });
+    function level() { return S.level || (R.levels ? R.levels[0].key : ''); }
+    function levelInfo() { return (R.levels || []).filter(function (l) { return l.key === level(); })[0]; }
+    function showLevel() { return !!R.levels && (LEVELS.length > 1 || level() !== R.levels[0].key); }
     function CASE() { return R.byCase[S.caseLetter]; }
+    function LAYER() { return R.levels && level() !== R.levels[0].key ? CASE().levels[level()] : CASE(); }
     // a player's device shows one or two cards ("views"); a view lists its steps by lock id, numbered 1, 2, ... on screen
-    function views() { return CASE().views[String(S.size)][S.player - 1]; }
+    function views() { return LAYER().views[String(S.size)][S.player - 1]; }
     function view(key) { return views().filter(function (v) { return v.key === key; })[0]; }
     function vsteps(v) { return v.steps.map(function (id) { return CASE().locks[id]; }); }
-    function fin() { return CASE().finale; }
+    function fin() { var F = LAYER().finale; return typeof F === 'string' ? CASE().finales[F] : F; }
+    function accuseStep() { return fin().steps.filter(function (s) { return s.parts[0].kind === 'accuse'; })[0]; }
+    function bonuses() { return fin().steps.filter(function (s) { return s.optional; }); }
     function ls(id) { return S.locks[id] || {}; }
     function isOpen(id) { return !!ls(id).ok; }
     function cardDone(v) { return v.steps.every(isOpen); }
@@ -515,7 +543,7 @@
     function caseDone() { return fin().steps.every(function (s) { return s.optional || isOpen(s.id); }); }
     function stepById(id) {
       var C = CASE(), out = C.locks[id] || null;
-      C.finale.steps.forEach(function (s) { if (s.id === id) out = s; });
+      fin().steps.forEach(function (s) { if (s.id === id) out = s; });
       return out;
     }
     function screens() { return ['file'].concat(views().map(function (v) { return v.key; }), ['case', 'report']); }
@@ -575,6 +603,9 @@
           return '<label class="seg-opt"><input type="radio" name="' + name + '" value="' + v + '"' + (String(v) === String(cur) ? ' checked' : '') + '><span>' + esc(lab(v)) + '</span></label>';
         }).join('') + '</div>';
       };
+      var course = LEVELS.length > 1 ? '<fieldset class="field"><legend>' + esc(t('course')) + '</legend><div class="seg">' + LEVELS.map(function (l) {
+        return '<label class="seg-opt"><input type="radio" name="course" value="' + l.key + '"' + (S.pickLevel === l.key ? ' checked' : '') + '><span>' + esc(l.name) + '</span></label>';
+      }).join('') + '</div></fieldset>' : '';
       var players = R.playerNames[String(size)].map(function (nm, i) {
         return '<label class="pick-player"><input type="radio" name="player" value="' + (i + 1) + '"' + (S.pickPlayer === i + 1 ? ' checked' : '') + '><span>' + esc(nm) + '</span></label>';
       }).join('');
@@ -583,7 +614,7 @@
         '<ul class="notes">' + R.welcome.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></div>' +
         '<form class="console signin" novalidate>' +
         '<label class="field"><span>' + esc(t('teamName')) + '</span><input name="team" autocomplete="off" maxlength="40" value="' + esc(S.draftTeam || '') + '"></label>' +
-        '<label class="field"><span>' + esc(t('yourName')) + '</span><input name="name" autocomplete="off" maxlength="40" value="' + esc(S.draftName || '') + '"></label>' +
+        '<label class="field"><span>' + esc(t('yourName')) + '</span><input name="name" autocomplete="off" maxlength="40" value="' + esc(S.draftName || '') + '"></label>' + course +
         '<fieldset class="field"><legend>' + esc(t('caseLetter')) + '</legend>' + segs('caseLetter', R.cases, S.pickCase || '', function (c) { return t('caseOption', { c: c }); }) + '</fieldset>' +
         '<fieldset class="field"><legend>' + esc(t('teamSize')) + '</legend>' + segs('size', R.teamSizes, size, function (n) { return t('sizeOption', { n: n }); }) + '</fieldset>' +
         '<fieldset class="field"><legend>' + esc(t('player')) + '</legend><div class="players">' + players + '</div></fieldset>' +
@@ -594,6 +625,7 @@
       form.addEventListener('change', function (e) {
         S.draftTeam = form.team.value; S.draftName = form.name.value;
         if (e.target.name === 'caseLetter') S.pickCase = e.target.value;
+        if (e.target.name === 'course') S.pickLevel = e.target.value;
         if (e.target.name === 'player') S.pickPlayer = +e.target.value;
         if (e.target.name === 'size') {
           S.pickSize = +e.target.value; S.pickPlayer = null;
@@ -605,11 +637,12 @@
         e.preventDefault();
         var msg = form.querySelector('.form-msg'), team = form.team.value.trim(), name = form.name.value.trim();
         var c = form.querySelector('input[name=caseLetter]:checked'), p = form.querySelector('input[name=player]:checked');
-        var bad = !team ? [form.team, 'needTeam'] : !name ? [form.name, 'needName'] : !c ? [form.querySelector('input[name=caseLetter]'), 'needCase'] :
+        var lv = form.querySelector('input[name=course]:checked');
+        var bad = !team ? [form.team, 'needTeam'] : !name ? [form.name, 'needName'] : course && !lv ? [form.querySelector('input[name=course]'), 'needCourse'] : !c ? [form.querySelector('input[name=caseLetter]'), 'needCase'] :
           !p ? [form.querySelector('input[name=player]'), 'needPlayer'] : null;
         if (bad) { msg.textContent = t(bad[1]); bad[0].focus(); return; }
         S = cfresh();
-        S.team = team; S.name = name; S.caseLetter = c.value; S.size = size; S.player = +p.value; S.started = Date.now(); S.screen = 'file';
+        S.team = team; S.name = name; S.caseLetter = c.value; S.size = size; S.player = +p.value; if (R.levels) S.level = lv ? lv.value : LEVELS[0].key; S.started = Date.now(); S.screen = 'file';
         csave(); crender(true); creport('start');
       });
     }
@@ -672,7 +705,7 @@
       return '';
     }
     function innocents() {
-      var acc = stepById(S.caseLetter + '-F-2'), who = acc && ls(acc.id).who;
+      var acc = accuseStep(), who = acc && ls(acc.id).who;
       return R.suspects.map(function (s) { return s.key; }).filter(function (k) { return k !== who; });
     }
     function closedLeft(s) { return s.until ? Math.ceil((s.until - Date.now()) / 1000) : 0; }
@@ -694,7 +727,7 @@
       if (done && L.code && S.keys[L.id]) { var c = unseal(S.keys[L.id], L.code); if (c) code = '<p class="code-piece">' + esc(c) + '</p>'; }
       return '<div class="lock' + (done ? ' is-open' : '') + '" data-id="' + L.id + '">' + head + reveal + text + '<div class="parts">' + parts + '</div>' +
         (btn ? '<div class="lock-row">' + btn + '</div>' : '') +
-        '<p class="lock-msg' + (done ? ' ok' : (s.msg ? ' bad' : '')) + '" aria-live="polite">' + esc(msg) + '</p>' + code + '</div>';
+        '<p class="lock-msg' + (done ? ' ok' : (s.msg ? ' bad' : '')) + '" aria-live="polite">' + msgHTML(msg) + '</p>' + code + '</div>';
     }
 
     function readEntry(L, box) {
@@ -714,7 +747,7 @@
       return { entry: entry, problem: problem };
     }
     function partCanon(p, v) {
-      if (p.kind === 'number') { var x = firstNumber(v); return x === null ? null : String(Math.floor(x * Math.pow(10, p.dp) + 0.5 + 1e-9)); }
+      if (p.kind === 'number') { var x = firstNumber(v); return x === null ? null : numCanon(x, p.dp); }
       if (p.kind === 'text') return String(v).toUpperCase().replace(/[^A-Z0-9]/g, '') || null;
       if (p.kind === 'picks') return v.join(',');
       if (p.kind === 'ticks') return v.slice().sort().join('+');
@@ -728,12 +761,17 @@
       if (got.problem) { msgEl.className = 'lock-msg'; msgEl.textContent = t(got.problem); return; }
       var canons = got.entry.map(function (v, pi) { return partCanon(L.parts[pi], v); });
       if (canons.some(function (c) { return c === null; })) { msgEl.className = 'lock-msg'; msgEl.textContent = t('empty'); return; }
-      var canon = canons.join('|'), keyIn = L.key ? (S.keys[L.key] || '') : '', hh = h16(R.salt, L.id, keyIn, canon), hit = null;
-      L.ok.forEach(function (e) { if ((typeof e === 'string' ? e : e[0]) === hh) hit = e; });
+      var canon = canons.join('|'), keyIn = L.key ? (S.keys[L.key] || '') : '', hh = h16(R.salt, L.id, keyIn, canon), hit = null, key = '';
+      if (L.okp) {   // a list per part: every part has to be in its list, and each gives a share of the key
+        var got2 = canons.map(function (c, pi) { return unpack(L.okp[pi], L.id, 'p' + pi, keyIn, c, L.parts[pi].kind === 'number'); });
+        hit = got2.indexOf(null) < 0 ? 'okp' : null;
+        if (hit && got2[0]) key = got2.reduce(hx);
+      } else L.ok.forEach(function (e) { if ((typeof e === 'string' ? e : e[0]) === hh) hit = e; });
       s.entry = got.entry;
       if (hit) {
         s.ok = true; s.canon = canon; delete s.msg; delete s.until;
-        if (typeof hit !== 'string') S.keys[L.id] = hx(hit[1], hsh(R.salt, 'w', L.id, keyIn, canon).slice(0, 32));
+        if (key) S.keys[L.id] = key;
+        else if (typeof hit !== 'string') S.keys[L.id] = hx(hit[1], hsh(R.salt, 'w', L.id, keyIn, canon).slice(0, 32));
         if (L.parts[0].kind === 'accuse') { s.who = canon; s.okMsg = L.right.split('{name}').join(NAMES[canon]); }
         S.locks[L.id] = s; csave(); crender(false); creport('ok');
         var open = app.querySelector('.lock[data-id="' + L.id + '"]');
@@ -747,6 +785,12 @@
       (L.slips || []).forEach(function (sl) {
         var pc = canons[sl[0]];
         if (h16(R.salt, L.id, 'slip', sl[0], pc) === sl[1]) { var u = unseal(hsh(R.salt, 'sk', L.id, sl[0], pc).slice(0, 32), sl[2]); if (u) hint = u; }
+      });
+      (L.slipg || []).some(function (g, gi) {   // planned slips given as ranges or tick sets, at the slip's own rounding
+        var num = L.parts[g.p].kind === 'number', c = num ? numCanon(firstNumber(got.entry[g.p]), g.dp) : canons[g.p];
+        var SK = unpack(g, L.id, 'slip' + gi, num ? 'd' + g.dp : 'd', c, num), u = SK ? unseal(SK, g.c) : null;
+        if (u) hint = u;
+        return !!u;
       });
       (L.replies || []).forEach(function (rp) {
         if (h16(R.salt, L.id, 'r', keyIn, canon) === rp[0]) { var u = unseal(hsh(R.salt, 'rk', L.id, keyIn, canon).slice(0, 32), rp[1]); if (u) hint = u; }
@@ -798,7 +842,7 @@
       var steps = F.steps.map(function (L) {
         var waiting = prevOpen ? null : t('finaleStepWaits');
         prevOpen = prevOpen && (isOpen(L.id) || L.optional);
-        if (L.optional && !waiting && !isOpen(F.steps[3].id)) waiting = t('finaleStepWaits');
+        if (L.optional && !waiting && !caseDone()) waiting = t('finaleStepWaits');
         return stepHTML(L, waiting, L.title);
       }).join('');
       var done = caseDone();
@@ -807,7 +851,7 @@
         '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(F.title) + '</h2>' +
         '<div class="cols"><div class="briefing">' + scene('welcome') + richC(F.intro) + '</div>' +
         '<div class="console"><h3 class="console-head">' + esc(t('yourCase')) + '</h3>' + steps + '<div class="next-row">' + next + '</div></div></div>' +
-        (done && isOpen(F.steps[F.steps.length - 1].id) ? '' : teacherBox()) + '</section>';
+        (F.steps.every(function (s) { return isOpen(s.id); }) ? '' : teacherBox()) + '</section>';
       wireSteps(); wireNext(); wireTeacher(F.steps);
     }
     function wireNext() {
@@ -850,7 +894,7 @@
     /* ---- the Mission report ---- */
     function stepName(id) {
       var out = id;
-      if (id.split('-')[1] === 'F') { var L = stepById(id); return L ? L.title : id; }
+      if (/^F/.test(id.split('-')[1])) { var L = stepById(id); return L ? L.title : id; }
       views().forEach(function (v) { var i = v.steps.indexOf(id); if (i >= 0) out = v.short + ' ' + (i + 1); });
       return out;
     }
@@ -862,7 +906,7 @@
       return out;
     }
     function caseCheckCode() {
-      var hex = hsh.apply(null, [R.salt, 'check', S.caseLetter, S.size, S.player].concat(codeCanons()));
+      var hex = hsh.apply(null, [R.salt, 'check', S.caseLetter, S.size, S.player].concat(LAYER() === CASE() ? [] : [level()], codeCanons()));
       var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
       for (var i = 0; i < 6; i++) out += A[parseInt(hex.substr(i * 2, 2), 16) % 32];
       return out;
@@ -883,8 +927,8 @@
       return lines.length ? '<ul class="answers">' + lines.join('') + '</ul>' : esc(t('none'));
     }
     function renderReport() {
-      var F = fin(), acc = ls(F.steps[1].id), bonus = F.steps[F.steps.length - 1];
-      var ticks = 0, accuse = S.tries[F.steps[1].id] || 0, rows = [];
+      var F = fin(), accId = accuseStep().id, acc = ls(accId);
+      var ticks = 0, accuse = S.tries[accId] || 0, rows = [];
       myLocks().forEach(function (L) { if (L.parts.some(function (p) { return p.kind === 'ticks'; })) ticks += S.tries[L.id] || 0; });
       var tries = [];
       myLocks().forEach(function (L) { tries.push('<span class="try"><b>' + esc(stepName(L.id)) + '</b> ' + (S.tries[L.id] || 0) + '</span>'); });
@@ -897,6 +941,7 @@
         '<div class="console"><p class="report-show">' + esc(t('reportShow')) + '</p><table class="report-table">' +
         row('reportTeam', esc(S.team)) +
         row('reportPlayer', esc(S.name) + ' &middot; ' + esc(R.playerNames[String(S.size)][S.player - 1])) +
+        (showLevel() ? row('reportCourse', esc(levelInfo().name)) : '') +
         row('reportCase', esc(S.caseLetter)) +
         row('reportSize', esc(t('sizeOption', { n: S.size }))) +
         row('reportTime', esc(duration((S.finished || Date.now()) - S.started))) +
@@ -906,7 +951,9 @@
         row('reportTries', '<span class="tries">' + tries.join('') + '</span>') +
         row('reportTicks', String(ticks), ticks ? 'flag' : '') +
         row('reportAccuse', String(accuse), accuse ? 'flag' : '') +
-        row('reportBonus', esc(isOpen(bonus.id) ? (ls(bonus.id).teacher ? t('openedByTeacher') : t('bonusDone')) : t(S.tries[bonus.id] ? 'bonusTried' : 'bonusNot'))) +
+        row('reportBonus', esc(bonuses().map(function (b) {
+          return (b.tag ? b.tag + ' ' : '') + (isOpen(b.id) ? (ls(b.id).teacher ? t('openedByTeacher') : t('bonusDone')) : t(S.tries[b.id] ? 'bonusTried' : 'bonusNot'));
+        }).join(' · '))) +
         row('reportTeacher', esc(S.teacher.length ? S.teacher.map(stepName).join(', ') : t('none')), S.teacher.length ? 'flag' : '') +
         row('reportCode', '<span class="check-code">' + caseCheckCode() + '</span>') +
         '</table></div></div></section>';
@@ -940,13 +987,13 @@
     }
 
     /* ---- live progress to the teacher screen (12d): stage k (1 to 4) is every one of this player's locks from
-       step k of a 4-player card (the lock id's last number), stage 5 the accusation ---- */
+       step k of a 4-player card (the lock's stage, or the lock id's last number), stage 5 the accusation ---- */
     function stages() {
       var done = [], tries = {}, teach = [];
       for (var k = 1; k <= 4; k++) {
         var all = true, any = false;
         myLocks().forEach(function (L) {
-          if (+L.id.split('-')[2] !== k) return;
+          if ((L.stage || +L.id.split('-')[2]) !== k) return;
           any = true;
           if (!isOpen(L.id)) all = false;
           tries[k] = (tries[k] || 0) + (S.tries[L.id] || 0);
@@ -955,7 +1002,7 @@
         if (all && any) done.push(k);
       }
       fin().steps.forEach(function (L) { tries[5] = (tries[5] || 0) + (S.tries[L.id] || 0); if (ls(L.id).teacher && teach.indexOf(5) < 0) teach.push(5); });
-      if (isOpen(fin().steps[1].id)) done.push(5);
+      if (isOpen(accuseStep().id)) done.push(5);
       var at = 0; while (done.indexOf(at + 1) >= 0) at++;
       return { done: done, tries: tries, teacher: teach, at: at };
     }
@@ -964,7 +1011,7 @@
       var g = stages();
       var body = JSON.stringify({
         lesson: LESSON, room: R.room, ev: ev, team: S.team, size: S.size, player: S.player,
-        system: R.playerNames[String(S.size)][S.player - 1] + ' · ' + S.caseLetter, at: g.at, done: g.done, tries: g.tries, teacher: g.teacher,
+        system: R.playerNames[String(S.size)][S.player - 1] + ' · ' + S.caseLetter + (showLevel() ? ' · ' + levelInfo().tag : ''), at: g.at, done: g.done, tries: g.tries, teacher: g.teacher,
         started: S.started || 0, finished: S.finished || 0
       });
       try { fetch(PURL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body }).catch(function () {}); } catch (e) {}
@@ -983,7 +1030,7 @@
       var tools = document.getElementById('room-tools');
       tools.hidden = !S.player;
       // the case letter and team size on every screen: one device on the wrong case refuses right numbers (12n)
-      tools.querySelector('.case-tag').textContent = S.player ? t('caseTag', { c: S.caseLetter, n: S.size }) : '';
+      tools.querySelector('.case-tag').textContent = !S.player ? '' : showLevel() ? t('caseTagCourse', { c: S.caseLetter, n: S.size, l: levelInfo().tag }) : t('caseTag', { c: S.caseLetter, n: S.size });
       if (focus) {
         var hd = app.querySelector('.q-title');
         if (hd) hd.focus({ preventScroll: true });
