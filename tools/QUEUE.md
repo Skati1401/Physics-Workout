@@ -214,7 +214,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 *Ced's cards: ready for step 2 now (every earlier step done; Chrome, at most 2 at once)*
 - [>] 15bx **[Opus medium]** (running, PC, 21 Dec 2026) C7: apply your answers to the 15bw decisions, then step 2 Rebuild (no ChatGPT check was run at the build: run it first and weigh its points before restyling) *after 15bw* (ready for step 2: 1b done 21 Dec in 15bw)
-- [ ] 15bi **[Opus medium]** CS4 Data structures and strings, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
+- [>] 15bi **[Opus medium]** (running, PC, 21 Dec 2026) CS4 Data structures and strings, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
 - [ ] 15bj **[Opus medium]** CS5 Subroutines, robust programming and testing, step 2 Rebuild (restyles, Word file), one chat (ready for step 2: 1b done 20 Dec)
 
 *Ced's cards: apply your decisions to Final sets, ready now (your answers recorded 16 Dec; Chrome, counts toward the 2)*
