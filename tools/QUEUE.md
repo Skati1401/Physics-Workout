@@ -130,8 +130,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [x] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (done, PC, 21 Dec 2026; built with the 12f group-of-3 change)
-- [>] 12m **[Opus medium]** Tea Room Cold Case: Word files *after 12l and 12al* (running, PC, 21 Dec 2026)
-- [ ] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat *after 12m*
+- [x] 12m **[Opus medium]** Tea Room Cold Case: Word files (done, PC, 21 Dec 2026, before 12al at Alex's request; 12al rebuilds them if it changes anything)
+- [ ] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat *after 12m and 12al*
 - [x] 12f **[Opus high]** IAL and IB layer: write *after 12j* (done, PC linked, 21 Dec 2026: IAL and IB Layer and Student Text; group of 3 rebalanced at every level)
 - [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al and 12l*
 - [ ] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p*
