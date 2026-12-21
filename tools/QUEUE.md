@@ -122,27 +122,27 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12i **[Fable high]** ★ Tea Room Cold Case: design logic check *after 12e* (done, Home, 20 Dec 2026; Alex's answers recorded 20 Dec 2026)
 - [x] 12k **[Fable high]** ★ Tea Room Cold Case: pictures *after 12i* (done: part 1, the ChatGPT scenes and portraits, PC 20 Dec 2026; part 2, the three SVG diagrams, Fable, PC linked, 21 Dec 2026)
 - [x] 12j **[Opus high]** Tea Room Cold Case: write *after 12i* (done, PC linked, 21 Dec 2026: Master Map v2 and Student Text v2)
-- [>] 12al **[Fable high]** ★ Tea Room Cold Case: independent check of the written design (12j and 12f docs), a session that wrote none of it *after 12f* (running, PC, 21 Dec 2026)
-- [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
-- [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
-- [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
-- [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s*
-- [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
-- [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
+- [x] 12f **[Opus high]** IAL and IB layer: write *after 12j* (done, PC linked, 21 Dec 2026: IAL and IB Layer and Student Text; group of 3 rebalanced at every level)
 - [x] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (done, PC, 21 Dec 2026; built with the 12f group-of-3 change)
 - [x] 12m **[Opus medium]** Tea Room Cold Case: Word files (done, PC, 21 Dec 2026, before 12al at Alex's request; 12al rebuilds them if it changes anything)
+- [>] 12al **[Fable high]** ★ Tea Room Cold Case: independent check of the written design (12j and 12f docs), a session that wrote none of it *after 12f* (running, PC, 21 Dec 2026)
 - [ ] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat *after 12m and 12al*
-- [x] 12f **[Opus high]** IAL and IB layer: write *after 12j* (done, PC linked, 21 Dec 2026: IAL and IB Layer and Student Text; group of 3 rebalanced at every level)
+- [ ] 12g **[Opus high]** Roller Coaster: design sign-off (in December, for its Fable steps)
+- [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
+- [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s*
+- [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
+- [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
+- [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
+- [ ] 12aa **[Opus high]** Space probe: write *after 12y*
+- [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
 - [ ] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al and 12l*
 - [ ] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p*
+- [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
+- [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12ab*
 - [ ] 12u **[Opus high]** Roller Coaster: write *after 12s and 2r*
 - [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
 - [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12u, 12am and 12t*
 - [ ] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat *after 12v*
-- [ ] 12aa **[Opus high]** Space probe: write *after 12y*
-- [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
-- [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
-- [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12ab*
 - [ ] 12b **[Opus high]** Riverside (nice to have): design sign-off (in December if its Fable steps are wanted)
 - [ ] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b*
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
