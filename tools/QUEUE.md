@@ -306,13 +306,14 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 Finish each deck's stage 2, notes and close-off before opening the next.
 
 1. Nuclear: 2u Unit 7 L6 to 8, then 2k E3 sections 4 to 8 and notes, then 2l E4
-2. Close-offs: 2w 8L, 2f C1 SHM
+2. Close-off: 2w 8L
 3. Astrophysics: 2v Unit 8, then 2q 5.4b, then 2m E5
 4. Energy: Unit 4 Lessons 10 to 12
 5. Waves: 2s Unit 3, then 2g C2, 2h C3, 2i C4, 2j C5
 6. Fields: 2p 5.4a
 7. Electricity: 2r Unit 2
 8. Relativity: 2n A5
+9. *Not before the end of January 2027* (Alex, 21 Dec 2026): 2f C1 SHM close-off, whatever else is left above
 
 Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21a to 21g and 21i (Battleships setup, tests, question cull, first lesson); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check.
 
