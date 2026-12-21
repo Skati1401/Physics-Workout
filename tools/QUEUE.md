@@ -13,7 +13,7 @@ Alex says one line in a new session with this repo attached:
 
 The session then:
 
-1. Pulls `main` and reads this file. It takes the first `[ ]` job in its lane that isn't waiting on anything (a job marked *after X* waits until X is `[x]`).
+1. Pulls `main` and reads this file. It takes the first `[ ]` job in its lane that isn't waiting on anything (a job marked *after X* waits until X is `[x]`). The group tasks in the Home lane have their own rule until 9 Jan 2027, at the top of their list.
 2. Claims it straight away: changes `[ ]` to `[>]`, adds `(running, <lane>, <date>)`, commits and pushes. If the push clashes, it pulls and claims the next free job instead, so two sessions never take the same job.
 3. Reads that ID's entry in `TODO.md` and does it. Alex isn't watching, so it asks him nothing. It makes the reasonable call and lists its decisions at the top of its hand-off. It uses the model and effort in `MODEL`; if the session runs on a different model, it says so in its first line.
 4. When it's done, it ticks the item in `TODO.md` (and its row in `tools/todo.html`) and marks the job `[x]` here. If something needs Alex, it marks the job `[?]` and adds a "For Alex:" line under it here, saying exactly what to decide.
@@ -118,10 +118,13 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 18l **[Opus high]** Site review IB/IAL step 6 (done, PC, 20 Dec 2026: the Sheet and the findings list)
   - For Alex: answer the 18 decisions in `18l step 6 - findings list.md` (Site review folder), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. Real choices: 2 (IB/IAL workout size: 20 to 45 min, 9 tabs, split radioactive-decay), 8 (frame radiation-in-fields; new IAL Unit 4 workouts item), 9 (cut the Bridge Game from resonance-practical), 14 (max/min lines: cut the Data Skills tab), 16 (Graphs at IAL/IB: untick Plot and Spot an Anomaly). Decision 17 answered (20 Dec 2026): the Part 1 fixes for groups 2 to 8 are all OK as written. Alex answered the rest on 20 Dec 2026 (recorded in the findings list, "Answers to Part 2"): 1, 9 to 13, 15 as recommended; 2 IB/IAL workouts 20 to 40 min and up to 9 tabs, never remove equations from a Calculations tab, count it as 3 cards (about 4.5 min) in the time estimate, so nothing is split or trimmed, and radioactive-decay keeps its 10 tabs; 3 becomes SI base-units items, 4 dropped (new papers checked; Alex confirmed); 5 no; 8 no (no Unit 2 or 4 workouts, no radiation-in-fields frame; practicals fine); 16 yes; 18 yes if radioactive-decay stays within 40 min. Then 6: yes, swap one Which expression? MCQ into each of the 7 workouts; 7/14: merge data-skills and uncertainties into one Practical Paper trainer, now TODO 10i. All 18 answered; R-site acts on them.
 - [x] 12d **[Opus high]** Live teacher progress screen for the group tasks (done, 21 Dec 2026: live and checked on the site; the trial lesson is 12aq, Alex)
-- Group tasks, split into one job per step (Alex, 20 Dec 2026; detail in `TODO.md` section 12, "How these tasks run"). **★ = Fable, must be done by 9 Jan 2027** (no Fable from 10 Jan 2027), so the Fable steps and the designs they need come first. Logic checks run in the Escape Rooms and Group Work project.
+- **Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
+
+**Tea Room Cold Case (IGCSE, IAL and IB)**
+
 - [x] 12i **[Fable high]** ★ Tea Room Cold Case: design logic check *after 12e* (done, Home, 20 Dec 2026; Alex's answers recorded 20 Dec 2026)
-- [x] 12k **[Fable high]** ★ Tea Room Cold Case: pictures *after 12i* (done: part 1, the ChatGPT scenes and portraits, PC 20 Dec 2026; part 2, the three SVG diagrams, Fable, PC linked, 21 Dec 2026)
 - [x] 12j **[Opus high]** Tea Room Cold Case: write *after 12i* (done, PC linked, 21 Dec 2026: Master Map v2 and Student Text v2)
+- [x] 12k **[Fable high]** ★ Tea Room Cold Case: pictures *after 12i* (done: part 1, the ChatGPT scenes and portraits, PC 20 Dec 2026; part 2, the three SVG diagrams, Fable, PC linked, 21 Dec 2026)
 - [x] 12f **[Opus high]** IAL and IB layer: write *after 12j* (done, PC linked, 21 Dec 2026: IAL and IB Layer and Student Text; group of 3 rebalanced at every level)
 - [x] 12l **[Opus high]** Tea Room Cold Case: build and tests *after 12j and 12k* (done, PC, 21 Dec 2026; built with the 12f group-of-3 change)
 - [x] 12m **[Opus medium]** Tea Room Cold Case: Word files (done, PC, 21 Dec 2026, before 12al at Alex's request; 12ar rebuilds them if Alex's answers change anything at IGCSE)
@@ -129,33 +132,50 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12ar **[Opus high]** Tea Room Cold Case: apply the written-design check (done, PC, 21 Dec 2026: docs, room and Word files; all tests pass)
 - [x] 12n **[Opus high]** Tea Room Cold Case: integrity check, fresh chat (done, PC, 21 Dec 2026: the room and Word files are right; 10 small findings, applied by 12as)
 - [x] 12as **[Opus high]** Tea Room Cold Case: apply the integrity check (done, PC, 21 Dec 2026: the room, docs and Word files; all tests pass; next is 12o, Alex's play-through)
+- [x] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as* (done, PC, 21 Dec 2026: IAL, SL and HL in the room, hidden from students until 12r; all tests pass)
+- [x] 12at **[Opus medium]** IAL and IB layer: Word files (Student Text, Answer Key, Help Sheet) *after 12p* (done, PC, 21 Dec 2026: five files, one set for IAL, SL and HL; all checks pass)
+- [x] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p and 12at* (done, PC, 22 Dec 2026: the layer is right; 3 small wording decisions, applied by 12au)
+- [ ] 12au **[Opus high]** IAL and IB layer: apply the integrity check *after 12q* (Alex answered 22 Dec 2026: all 3 decisions as recommended)
+
+**Roller Coaster Load Test**
+
 - [x] 12g **[Opus high]** Roller Coaster: design sign-off (done, PC, 21 Dec 2026: Master Map v1 (design) in the Project; 12s is next)
 - [ ] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g*
 - [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s*
+- [ ] 12u **[Opus high]** Roller Coaster: write *after 12s and 2r*
+- [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
+- [ ] 12av **[Opus high]** Roller Coaster: apply the written-design check *after 12am*
+- [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12av and 12t*
+- [ ] 12aw **[Opus medium]** Roller Coaster: Word files *after 12v*
+- [ ] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat *after 12aw*
+- [ ] 12ax **[Opus high]** Roller Coaster: apply the integrity check *after 12w*
+
+**Deep-space probe**
+
 - [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [ ] 12aa **[Opus high]** Space probe: write *after 12y*
 - [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
-- [?] 12b **[Opus high]** Riverside (nice to have): design sign-off (drafted, PC, 22 Dec 2026, waiting for Alex; in December, for its Fable steps; moved up by Alex, 21 Dec 2026: 12b, 12ae and 12af run here, the rest of Riverside stays last)
+- [ ] 12ay **[Opus high]** Space probe: apply the written-design check *after 12an*
+- [ ] 12ab **[Opus high]** Space probe: build and tests *after 12ay and 12z*
+- [ ] 12az **[Opus medium]** Space probe: Word files *after 12ab*
+- [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12az*
+- [ ] 12ba **[Opus high]** Space probe: apply the integrity check *after 12ac*
+
+**Riverside Bank Job**
+
+- [?] 12b **[Opus high]** Riverside: design sign-off (drafted, PC, 22 Dec 2026, waiting for Alex; in December, for its Fable steps)
   - For Alex: sign off the Riverside design: 4 decisions at the end of the Project doc "Riverside Whodunnit - Master Map v1 (design)" (copy in `D:\Claude\Group Work\Riverside Bank Job\`), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. 12ae waits for this.
 - [>] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b* (running, PC linked, 22 Dec 2026: called by Alex before 12b's sign-off, so it checks the design as drafted, with 12b's four decisions as recommended)
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae*
-- [x] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as* (done, PC, 21 Dec 2026: IAL, SL and HL in the room, hidden from students until 12r; all tests pass)
-- [x] 12at **[Opus medium]** IAL and IB layer: Word files (Student Text, Answer Key, Help Sheet) *after 12p* (done, PC, 21 Dec 2026: five files, one set for IAL, SL and HL; all checks pass)
-- [x] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p and 12at* (done, PC, 22 Dec 2026: the layer is right; 3 small wording decisions, applied by 12au)
-- [ ] 12au **[Opus high]** IAL and IB layer: apply the integrity check *after 12q* (Alex answered 22 Dec 2026: all 3 decisions as recommended)
-- [ ] 12ab **[Opus high]** Space probe: build and tests *after 12aa, 12an and 12z*
-- [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12ab*
-- [ ] 12u **[Opus high]** Roller Coaster: write *after 12s and 2r*
-- [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
-- [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12u, 12am and 12t*
-- [ ] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat *after 12v*
 - [ ] 12ag **[Opus high]** Riverside: write *after 12ae*
 - [ ] 12ao **[Fable high / Opus high]** Riverside: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12ag*
-- [ ] 12ah **[Opus high]** Riverside: build and tests *after 12ag, 12ao, 12af and 12l*
+- [ ] 12bb **[Opus high]** Riverside: apply the written-design check *after 12ao*
+- [ ] 12ah **[Opus high]** Riverside: build and tests *after 12bb and 12af*
 - [ ] 12ai **[Opus medium]** Riverside: Word files *after 12ah*
 - [ ] 12aj **[Opus high]** Riverside: integrity check, fresh chat *after 12ai*
+- [ ] 12bc **[Opus high]** Riverside: apply the integrity check *after 12aj*
 
 **Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
 
@@ -319,6 +339,6 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 8. Relativity: 2n A5
 9. *Not before the end of January 2027* (Alex, 21 Dec 2026): 2f C1 SHM close-off, whatever else is left above
 
-Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21a to 21g and 21i (Battleships setup, tests, question cull, first lesson); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check.
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21a to 21g and 21i (Battleships setup, tests, question cull, first lesson); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
 
 Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
