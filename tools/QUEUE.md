@@ -324,7 +324,8 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [x] 12aa **[Fable high]** Space probe: write (done, Group tasks, 22 Dec 2026: Master Map v2 and Student Text v2 in the PC folder, for the runner to upload to the Project; the Logic Check's 12 decisions and findings 11 and 13 to 16 applied; every number checked by two scripts) *after 12y* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
   - To review: 18 decisions taken as recommended, in "Space Probe - Master Map v2" (on the PC; the Project gets both v2 docs once 12ay has applied the check)
-- [>] 12an **[Fable high / Opus high]** Space probe: written-design check (running, Group tasks, 22 Dec 2026), a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
+- [x] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) (done, Group tasks, 22 Dec 2026: the numbers, ranges, verdicts and planned slips hold and the two docs agree; 12 findings, 5 to fix before the build; nothing changed, 12ay applies it) *after 12aa*
+  - To review: 13 decisions taken as recommended, in "Space Probe - Written-Design Check (12an)" (Project doc and PC copy)
 - [ ] 12ay **[Opus high]** Space probe: apply the written-design check *after 12an*
 - [ ] 12ab **[Opus high]** Space probe: build and tests *after 12ay and 12z*
 - [ ] 12az **[Opus medium]** Space probe: Word files *after 12ab*
