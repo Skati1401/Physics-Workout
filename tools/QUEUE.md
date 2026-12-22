@@ -145,7 +145,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
   - For Alex: choose the 24 rows on the E5 Fusion and Stars review page, https://claude.ai/artifact/KizPpB9yxs8Z5VjmE9ahkf (F01, the six sections, and F02, the 41 slides outside the guide or repeated, first; then the five priority 1 rows: F10 Sirius's temperature, F16 three wrong facts on the nebula slides, F17 “fission” for fusion and the CNO changeover, F22 the r-process line, F07 Chandrasekhar's flag and medal); then a session makes the stage 1 batch
 - [?] 2n **[Fable high]** A5 Relativity, stage 1 review only (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 20 rows on the A5 Relativity review page, https://claude.ai/artifact/8hgTmEDuzbtcLfPLfGPQxg (G01, the eight sections, G02, the slides outside the guide, and G03, the 14 multiple-choice questions, none from an IB paper, first; then the four priority 1 rows: G10 a working line on 58 that gives the wrong number, G12 the interval written with the opposite sign to the data booklet, G13 the twin paradox “resolved by general relativity”, G16 a wrong answer on 112 and a wrong formula on 125); then a session makes the stage 1 batch
-- [>] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan (running, Decks, 22 Dec 2026)
+- [ ] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan
 - [ ] R-thermal-b **[Fable high]** IAL Thermodynamics: refresh scan
 - [ ] R-thermal-c **[Fable high]** IB B.5: refresh scan
 - [ ] R-nuclear-a **[Fable high]** Unit 7 Lessons 1 to 5 (IG): refresh scan (the whole deck was rescanned with the newer skills and fixed on 21 and 22 Dec 2026, item 2u, so this may find nothing: then tick it)
