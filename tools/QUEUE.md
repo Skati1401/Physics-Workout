@@ -27,7 +27,7 @@ The session then:
 
 Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins. In the two-day run, "Alex checks" and "decisions list for Alex" in a card job are read as "Go ahead as recommended" below says.
 
-Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
+Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done, `[p]` parked (never claimed; "Parked" at the end of this file).
 
 **Order within a lane (Alex, 20 Dec 2026).** Nice-to-have jobs always go last in their lane: needed jobs first, then the Battleships and other games jobs, then nice to have (the lowest priority, such as Units 2 and 4, at the very end). When you add a job, put it in the right group.
 
@@ -409,7 +409,6 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project (done, Lesson Resources project, 20 Dec 2026)
 - [x] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore (nice to have: Unit 1 taught) (done, Home, 20 Dec 2026: `animations/upthrust.html` is live as a Draft; Alex’s points are in its row of `tools/REVIEW.md`)
 - [x] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore (nice to have: Unit 1 taught) (done, PC, 20 Dec 2026; to check: its row in `tools/REVIEW.md`)
-- [ ] 12ap **[Opus high]** Progress screen for teachers outside school: direct connection, quick test first (nice to have, very low priority: always the last job in this lane) *after 12aq*
 
 ## Duet lane (closed, Alex 22 Dec 2026)
 
@@ -467,7 +466,6 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
 - [ ] 21m **[Opus high]** Territory game *after 21k and 21l*
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
-- [ ] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made*
 - [x] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys) (done, PC, 20 Dec 2026: v12.3 written, not yet deployed)
 
 ## Skills audit lane (personal account, Skills Audit project, home PC on)
@@ -530,13 +528,20 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping *after R-quantum:* the last steps in `TODO.md` 2x (old files deleted 22 Dec 2026 with Alex's yes; moved here from the Odds lane)
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last *after R-forces-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 
-**Ced's English and Maths cards** (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English or Maths card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or a 15ao that was running when this was decided) is not agreed and is not to be built from.
+**Ced's English and Maths cards** (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English or Maths card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or a 15ao that was running when this was decided) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
 
-- [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
-- [ ] 15dm **[Opus high]** EL1 Answering the Modern Prose essay, first build (5 cards; English Literature Card Plan.md)
-- [ ] 15dn **[Opus high]** EL2 to EL5 *Klara and the Sun*: plot, characters, themes, context and essay plans (English Literature Card Plan.md)
-  - For Alex: save two Pearson PDFs (the knowledge organiser and the sample assessment materials; addresses in 15dn in TODO.md) in `Ced\English\English Literature 4ET1\Klara and the Sun\`; that is enough to start all four sets. To finish EL3 and EL4, add from Ced's copy a photo of the copyright page and about 30 short quotations with page numbers and speakers. School notes too, if there are any.
 
 Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21c to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a and 21b were done on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
 
 Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
+
+## Parked (Alex, 23 Dec 2026)
+
+No lane claims these, whatever a note elsewhere in this file says. The full list, with when each comes back, is "Parked" in `TODO.md`; these are the ones that were in a lane.
+
+- [p] 12ap **[Opus high]** Progress screen for teachers outside school: direct connection, quick test first (nice to have, very low priority: always the last job in this lane) *after 12aq* (back when the lesson trial of the progress screen (12aq) is done and you still want it)
+- [p] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made* (back when the next revision spider diagram is made)
+- [p] 15ao **[Opus high]** Maths card plan (the session decides the plan) (back when you give the information to plan the Maths cards)
+- [p] 15dm **[Opus high]** EL1 Answering the Modern Prose essay, first build (5 cards; English Literature Card Plan.md) (back when you give the information to plan the English cards)
+- [p] 15dn **[Opus high]** EL2 to EL5 *Klara and the Sun*: plot, characters, themes, context and essay plans (English Literature Card Plan.md) (back when you save the two Pearson PDFs and ask for it by name)
+  - For Alex: save two Pearson PDFs (the knowledge organiser and the sample assessment materials; addresses in 15dn in TODO.md) in `Ced\English\English Literature 4ET1\Klara and the Sun\`; that is enough to start all four sets. To finish EL3 and EL4, add from Ced's copy a photo of the copyright page and about 30 short quotations with page numbers and speakers. School notes too, if there are any.
