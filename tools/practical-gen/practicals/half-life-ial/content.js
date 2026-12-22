@@ -80,9 +80,9 @@ function hlFrame(panel,show,title){
 
 /* ================= WATCH: the readings taken for you ================= */
 {
-  act('experiment','Your turn','Watch the readings','Here the picture shows the nuclei themselves, so the graph is of the number left, N, and there is no background to take off. Press Experiment, then Play: N and ln N are plotted as the sample decays. When the run ends, the note gives λ from the gradient of the ln N line, and the half-life. Run it again: why are they a little different each time? Then try 100 nuclei and 1600 nuclei: which gives the better straight line, and why?');
+  act('experiment','Your turn','Watch the readings','Here the picture shows the nuclei themselves, so the graph is of the number left, N, and there is no background to take off. Press Play: N and ln N are plotted as the sample decays. When the run ends, the note gives λ from the gradient of the ln N line, and the half-life. Run it again: why are they a little different each time? Then try 100 nuclei and 1600 nuclei: which gives the better straight line, and why?');
 }
-hlFrame('experiment','','Random decay animation: a grid of nuclei decaying at random, with graphs of N and ln N against time');
+hlFrame('experiment','exp','Random decay animation: a grid of nuclei decaying at random, with graphs of N and ln N against time');
 
 /* ================= 5. ANALYSIS ================= */
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
@@ -143,14 +143,6 @@ calcCards('calculate',[
        return {q:`${who} counts ${raw} in 10 s from a sample. The background was ${bc} counts in ${T} s. What is the corrected count rate?`,unit:'s⁻¹',answer:+C.toFixed(1),
          working:`count = ${raw} in 10 s<br>background = ${bc} counts in ${T} s<br>C = ?||count rate = [[${raw}|10]]<br>count rate = ${raw/10} s⁻¹<br>background count rate = [[${bc}|${T}]]<br>background count rate = ${b} s⁻¹<br>C = ${raw/10} − ${b}<br>C = ${C.toFixed(1)} s⁻¹`};}}}
 ]);
-
-/* ================= WHICH ISOTOPE? (TODO 9f) =================
-   The Which Isotope? game, framed from animations/isotope-choice.html at this level, opening on its Questions: pick the
-   isotope for a job, watch it work or go wrong, choose the reasons that score, and a calculation with A = A0 e^(-lambda t). */
-{
-  const body=act('uses','Explore','Which isotope?','Read the job, pick the isotope from the cards (what it emits and its half-life) and press Check to watch it do the job, or go wrong. Then choose the reasons that would score marks, and on some rounds calculate the activity left or the time.');
-  body.innerHTML='<iframe class="anim-frame" src="animations/isotope-choice.html?embed&level=ial&show=predict" title="Which Isotope? game: pick the radioactive isotope for a job, watch it work, give the reasons and calculate" loading="lazy"></iframe><p class="anim-open"><a href="animations/isotope-choice.html?level=ial">Open the Which Isotope? animation full screen &rarr;</a></p>';
-}
 
 /* ================= 7. ACCURACY AND SAFETY ================= */
 {

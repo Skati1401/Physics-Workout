@@ -21,7 +21,7 @@ LEVELS = {
     'ib': {
         'file': 'standing-waves-resonance.html',
         'title': 'C.4 Standing Waves and Resonance Workout',
-        'store': 'ib-c4-standing-waves-v1',
+        'store': 'ib-c4-standing-waves-v2',
         'desc': 'IB Diploma Physics C.4 revision with animations and their questions, calculations and exam-style multiple-choice questions: '
                 'how standing waves form from two identical waves travelling in opposite directions, nodes and antinodes, amplitude and phase along a standing wave, '
                 'harmonics on strings and in pipes open at both ends or closed at one end, resonance and natural frequency, '
@@ -43,7 +43,7 @@ LEVELS = {
     'ial': {
         'file': 'damping-resonance-ial.html',
         'title': 'Damping and Resonance Workout',
-        'store': 'ial-148-damping-v1',
+        'store': 'ial-148-damping-v2',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 148 and 150 to 153) with animations and their questions, calculations and exam-style multiple-choice questions: '
                 'free, forced and damped oscillations, light, critical and heavy damping, energy in a damped oscillator, resonance when the driving frequency equals the natural frequency, '
                 'how damping changes the resonance peak, and damping in buildings and bridges, including ductile materials in earthquake zones.',

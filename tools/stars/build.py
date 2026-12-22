@@ -40,7 +40,7 @@ LEVELS = {
     'ial': {
         'file': 'stars-ial.html',
         'title': 'Stars Workout',
-        'store': 'ial-161-stars-v1',
+        'store': 'ial-161-stars-v2',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 161 to 163, 167 and 168) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'black-body radiators and their radiation curves, Wien&rsquo;s law &lambda;<sub>max</sub>T = 2.898 &times; 10&#8315;&sup3; m K, the Stefan&ndash;Boltzmann law L = &sigma;AT&#8308;, '
                 'sketching and interpreting the Hertzsprung&ndash;Russell diagram, and relating it to the life cycle of stars and star clusters.',

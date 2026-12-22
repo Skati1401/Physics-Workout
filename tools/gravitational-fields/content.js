@@ -55,7 +55,7 @@ const rowQ=o=>{const n=o.cols.length,row=c=>'<span class="row-opt" style="--nc:'
 const W={
   earth:{n:'the Earth',N:'Earth',M:5.97e24,R:6370},
   mars:{n:'Mars',N:'Mars',M:6.42e23,R:3390},
-  mercury:{n:'Mercury',N:'Mercury',M:3.30e23,R:2440},
+  ganymede:{n:'Ganymede',N:'Ganymede',M:1.48e23,R:2630},
   moon:{n:'the Moon',N:'Moon',M:7.35e22,R:1740},
   titan:{n:'Titan',N:'Titan',M:1.35e23,R:2570},
   io:{n:'Io',N:'Io',M:8.93e22,R:1820},
@@ -108,7 +108,7 @@ const nl_q2=rnd=>{
 };
 // g = Gm/r². Q1: g at the surface from the mass and the diameter. Q2: g at a height above the surface.
 const gp_q1=rnd=>{
-  const w=W[calcPick(rnd,['mercury','titan','io','triton','moon','mars'])],D=2*w.R,r=w.R*1000,g=R3(G*w.M/(r*r));
+  const w=W[calcPick(rnd,['ganymede','titan','io','triton','moon','mars'])],D=2*w.R,r=w.R*1000,g=R3(G*w.M/(r*r));
   return {q:w.n.charAt(0).toUpperCase()+w.n.slice(1)+' has a mass of '+sci(w.M,3)+' kg and a diameter of '+calcNum(D)+' km. Calculate the gravitational field strength at its surface.',unit:'N kg⁻¹',answer:g,
     hints:['r is the radius, half the diameter, in metres.','g = [[Gm|r²]].'],
     working:wk(['m = '+sci(w.M,3)+' kg','r = [['+calcNum(D)+'|2]] km = '+calcNum(w.R)+' km = '+sci(r,3)+' m','g = ?'],['g = [[Gm|r²]]','g = [[6.67 × 10⁻¹¹ × '+sci(w.M,3)+'|('+sci(r,3)+')²]]','g = '+c3(g)+' N kg⁻¹'])};
@@ -222,7 +222,8 @@ const vGraph=(()=>{
 }
 
 /* ================= 4. RATIOS (MC: ratio and scaling) ================= */
-// The best five, one at a time: g at a height, g from mass and radius, the same density, a force ratio, potential and distance.
+// The best four, one at a time: g at a height, the same density, a force ratio, potential and distance (g from mass and radius cut: the
+// weight-on-planets Questions ask it, 18u, 22 Dec 2026).
 quickCheck('ratios','What happens if…',[
   {title:'At a height',q:'The gravitational field strength at the surface of Mars is g. A probe is at a height above the surface of Mars equal to the diameter of Mars. What is the gravitational field strength at the probe?',
     options:[{text:'[[g|9]]',correct:true},
@@ -230,12 +231,6 @@ quickCheck('ratios','What happens if…',[
       {text:'[[g|3]]',why:'g = [[Gm|r²]] follows an inverse square law: three times the distance gives [[1|3²]] of the field strength.'},
       {text:'[[g|2]]',why:'The height is two radii, so r = 3R, and g depends on [[1|r²]].'}],
     explain:'g = [[Gm|r²]], with r from the centre. At the surface r = R; at a height of 2R, r = 3R. So the field strength is [[1|3²]] = [[1|9]] of its surface value.'},
-  {title:'A bigger planet',q:'An exoplanet has 5 times the mass of the Earth and twice the Earth’s radius. The gravitational field strength at the Earth’s surface is g. What is the gravitational field strength at the surface of the exoplanet?',
-    options:[{text:'1.25g',correct:true},
-      {text:'2.5g',why:'g depends on [[1|r²]], not [[1|r]]: twice the radius divides g by 4.'},
-      {text:'20g',why:'A bigger radius makes g smaller: divide by 2², do not multiply.'},
-      {text:'0.8g',why:'That is the ratio upside down. g = [[Gm|r²]] grows with the mass: [[5|2²]] = 1.25.'}],
-    explain:'g = [[Gm|r²]]. The mass is 5 times as big and r² is 2² = 4 times as big, so g is [[5|4]] = 1.25 times the Earth’s value.'},
   {title:'Same density',q:'A moon has the same density as the Earth and a quarter of the Earth’s radius. The gravitational field strength at the Earth’s surface is g. What is the gravitational field strength at the surface of the moon?',
     options:[{text:'[[g|4]]',correct:true},
       {text:'[[g|64]]',why:'The mass is [[1|64]] of the Earth’s, but the surface is also 4 times closer to the centre, which makes g 16 times bigger.'},
@@ -257,7 +252,8 @@ quickCheck('ratios','What happens if…',[
 ]);
 
 /* ================= 5. EXPLAIN (MC: definitions and statements) ================= */
-// The best five, one at a time: what a gravitational field is, both fields compared, equipotential spacing, why not mgΔh, weightless.
+// The best four, one at a time: what a gravitational field is, both fields compared, equipotential spacing, why not mgΔh (weightless cut:
+// it is Question 1 of the orbits animation, 18u, 22 Dec 2026).
 quickCheck('explain','Which statement?',[
   {title:'The definition',q:'Which statement describes a gravitational field?',
     options:[{text:'A region where a mass experiences a force',correct:true},
@@ -282,13 +278,7 @@ quickCheck('explain','Which statement?',[
       {text:'The satellite’s mass decreases as it rises',why:'Mass does not depend on where the satellite is. Its weight changes, because g changes.'},
       {text:'ΔE<sub>grav</sub> = mgΔh only works for objects falling, not rising',why:'It works both ways, but only where g is the same over the whole height Δh.'},
       {text:'The gravitational potential energy is negative',why:'The change in E<sub>grav</sub> can still be found from potentials: ΔE<sub>grav</sub> = mΔV<sub>grav</sub>.'}],
-    explain:'mgΔh assumes a uniform field. Over three Earth radii g falls to [[1|16]] of its surface value, so use ΔE<sub>grav</sub> = mΔV<sub>grav</sub> with V<sub>grav</sub> = −[[GM|r]].'},
-  {title:'Weightless',q:'Astronauts in a space station orbiting the Earth are often described as weightless. Which statement explains this?',
-    options:[{text:'They are in free fall: their weight acts as the centripetal force, so there is no contact force on them',correct:true},
-      {text:'There is no gravity at the height of the station',why:'g is still about 90% of its surface value a few hundred kilometres up. Gravity keeps the station in orbit.'},
-      {text:'The centrifugal force balances their weight',why:'There is no outward force. The only force is their weight, which is the resultant force, towards the centre of the Earth.'},
-      {text:'The station shields them from the Earth’s gravitational field',why:'A gravitational field cannot be shielded.'}],
-    explain:'The astronauts and the station are in free fall round the Earth. The weight of each astronaut acts as the centripetal force, so the floor pushes on them with no contact force, and they feel weightless.'}
+    explain:'mgΔh assumes a uniform field. Over three Earth radii g falls to [[1|16]] of its surface value, so use ΔE<sub>grav</sub> = mΔV<sub>grav</sub> with V<sub>grav</sub> = −[[GM|r]].'}
 ]);
 
 /* ================= 6. WHICH ROW? (MC: a table of properties) ================= */
@@ -319,3 +309,6 @@ quickCheck('whichrow','Which row is correct?',[
       {c:['attractive','attractive','electric'],why:'Two protons have charges of the same sign, so the electric force between them is repulsive.'}],
     explain:'The gravitational force is attractive and the electric force between like charges is repulsive. Both follow an inverse square law, so their ratio is the same at any distance, and the electric force is far bigger.'})
 ]);
+
+// The question line is not passed through FR() by quickCheck, so its fractions are drawn here (18u, 22 Dec 2026: they showed as [[a|b]]).
+$$('.qc-item .pred-q').forEach(p=>{if(p.innerHTML.includes('[['))p.innerHTML=FR(p.innerHTML);});

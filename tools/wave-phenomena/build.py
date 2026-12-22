@@ -18,7 +18,7 @@ HL = '<b class="ta" title="Higher level only">HL</b>'
 C = {
     'file': 'wave-phenomena.html',
     'title': 'C.3 Wave Phenomena Workout',
-    'store': 'ib-c3-wave-phenomena-v1',
+    'store': 'ib-c3-wave-phenomena-v2',
     'desc': 'IB Diploma Physics C.3 Wave Phenomena revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
             'wavefronts and rays, reflection, refraction and diffraction, Snell&rsquo;s law, the critical angle and total internal reflection, superposition of pulses, '
             'coherent sources, path difference and double-slit interference with s = &lambda;D/d; at HL, single-slit diffraction with &theta; = &lambda;/b and the diffraction grating with n&lambda; = d sin &theta;.',

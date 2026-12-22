@@ -13,7 +13,8 @@
    Q12, May 2007 TZ1 Q21, P1A HL May 2025 TZ1 Q18 R (frequency and amplitude from a displacement–time graph, kHz and μm);
    Nov 2022 Q14 R, May 2019 TZ2 Q13 (frequency from a displacement–distance graph and the speed); May 2014 TZ1 Q14, May
    2022 TZ1 Q13 R, P1A HL May 2025 TZ2 Q17 R (average speed of a particle, 4A/T); May 2023 TZ2 Q12 R, P1A HL May 2026 TZ1
-   Q20 R (centre of a compression on a displacement–distance graph).
+   Q20 R (centre of a compression on a displacement–distance graph; cut 22 Dec 2026, 18u: the travelling-waves Questions ask it);
+   P1 HL Nov 2017 Q11 (which particles of a wave are at rest and which are moving fastest).
    Which Row?: P1 HL May 2006 TZ2 Q21, P1A HL May 2025 TZ3 Q21 R (P moves up next: Q and the direction of travel); P2 SL
    May 2025 TZ1 Q4(a) R (sound and EM waves: mechanical, medium); P1A HL May 2026 TZ3 Q18 R (the field directions of an
    EM wave); P1 HL May 2007 TZ1 Q22, P1A HL Nov 2025 TZ3 Q20 R (sound into water: frequency unchanged); P1 HL Nov 2018
@@ -190,13 +191,13 @@ const dt_q2=rnd=>{const vp=calcPick(rnd,[6.00,7.50,8.00]),vs=calcPick(rnd,[3.50,
         {text:'0.24 m s⁻¹',why:'In one oscillation the particle goes from the middle up to a crest, down to a trough and back: 4A, not 2A.'},
         {text:'0',why:'Its displacement after one oscillation is zero, but the distance it moves is 4A, and average speed = [[distance|time]].'}],
       explain:'The amplitude is 6.0 cm. In one period a particle moves a distance of 4A = 0.24 m, so its average speed is [[4A|T]] = [[0.24|0.50]] = 0.48 m s⁻¹.'},
-    {title:'Find the compression',ctx:'A longitudinal wave travels along a spring. The graph shows the displacement of the coils against their equilibrium position at one instant. A displacement to the right is positive.',pre:G6,
-      q:'Which point is at the centre of a compression?',
-      options:[{text:'B',correct:true},
-        {text:'A',why:'A has the largest displacement, but its neighbours are displaced almost as far the same way, so they are not squashed together.'},
-        {text:'C',why:'C has the largest displacement to the left, and its neighbours move the same way with it: it is not the centre of a compression.'},
-        {text:'D',why:'D is the centre of a rarefaction: the coils to its left are displaced left and the coils to its right are displaced right, away from D.'}],
-      explain:'At B the coils to the left have positive displacements (moved right, towards B) and the coils to the right have negative displacements (moved left, towards B), so the coils crowd together at B: the centre of a compression.'}
+    {title:'The fastest coils',ctx:'A longitudinal wave travels along a spring. The graph shows the displacement of the coils against their equilibrium position at one instant. A, B, C and D are four of the coils.',pre:G6,
+      q:'Which of these coils are moving fastest at this instant?',
+      options:[{text:'B and D',correct:true},
+        {text:'A and C',why:'A and C are at their maximum displacement, where a coil is momentarily at rest before it moves back.'},
+        {text:'B only',why:'D is also at zero displacement, so it is passing through its equilibrium position too: as fast as B, in the opposite direction.'},
+        {text:'A, B, C and D all have the same speed',why:'The wave travels at a constant speed, but each coil oscillates about its own equilibrium position, so its speed keeps changing.'}],
+      explain:'Each coil oscillates about its equilibrium position. Its speed is a maximum where its displacement is zero (B and D) and zero where its displacement is a maximum (A and C).'}
   ]);
 }
 
@@ -269,3 +270,6 @@ quickCheck('ratio','Ratios',[
       {text:'10¹⁸',why:'f = [[c|λ]] has λ to the power one, so the ratio of the frequencies is the ratio of the wavelengths, 10⁹, the other way up.'}],
     explain:'Both travel at c, so f = [[c|λ]] ∝ [[1|λ]]. [[f<sub>X</sub>|f<sub>m</sub>]] = [[λ<sub>m</sub>|λ<sub>X</sub>]] = [[3 × 10⁻²|3 × 10⁻¹¹]] = 10⁹.'}
 ]);
+
+// The question line is not passed through FR() by quickCheck, so its fractions are drawn here (18u, 22 Dec 2026: they showed as [[a|b]]).
+$$('.qc-item .pred-q').forEach(p=>{if(p.innerHTML.includes('[['))p.innerHTML=FR(p.innerHTML);});

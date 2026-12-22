@@ -19,7 +19,7 @@ LEVELS = {
     'ial': {
         'file': 'expanding-universe-ial.html',
         'title': 'Distances and the Expanding Universe Workout',
-        'store': 'ial-164-distances-v1',
+        'store': 'ial-164-distances-v2',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 164 to 166 and 169 to 171) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'the inverse square law I = L/4&pi;d&sup2;, trigonometric parallax, standard candles and the distance ladder, the Doppler effect and red-shift z = &Delta;&lambda;/&lambda; &asymp; v/c, '
                 'Hubble&rsquo;s law v = H<sub>0</sub>d and the age of the universe, and the uncertain fate of the universe and dark matter.',

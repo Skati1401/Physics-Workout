@@ -17,7 +17,7 @@ SEP = '<span class="sep" aria-hidden="true">›</span>'
 C = {
     'file': 'wave-model.html',
     'title': 'C.2 Wave Model Workout',
-    'store': 'ib-c2-wave-model-v1',
+    'store': 'ib-c2-wave-model-v2',
     'desc': 'IB Diploma Physics C.2 Wave Model revision with animations, calculations and exam-style multiple-choice questions: '
             'transverse and longitudinal travelling waves, wavelength, frequency, period and v = f&lambda;, displacement&ndash;distance and '
             'displacement&ndash;time graphs, the nature of sound and electromagnetic waves, the electromagnetic spectrum and intensity I &prop; A&sup2;.',

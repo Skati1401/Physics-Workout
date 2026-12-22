@@ -19,7 +19,7 @@ LEVELS = {
     'ial': {
         'file': 'vectors-projectiles-ial.html',
         'title': 'Vectors and Projectiles Workout',
-        'store': 'ial-4-vectors-projectiles-v1',
+        'store': 'ial-4-vectors-projectiles-v2',
         'desc': 'Edexcel International A Level Physics Unit 1 revision (spec 4 to 7) with the inclined plane, projectile and shoot-the-monkey animations and their questions, calculations and exam-style multiple-choice questions: '
                 'scalars and vectors, resolving a vector into components, adding vectors by drawing and at right angles by calculation, and projectiles launched horizontally and at an angle.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-1">Unit 1</a>' + SEP,

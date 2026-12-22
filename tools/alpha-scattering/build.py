@@ -21,7 +21,7 @@ LEVELS = {
     'ib': {
         'file': 'alpha-scattering.html',
         'title': 'E.1 Structure of the Atom Workout',
-        'store': 'ib-e1-atom-v2',
+        'store': 'ib-e1-atom-v3',
         'desc': 'IB Diploma Physics E.1 structure of the atom revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'the Geiger&ndash;Marsden&ndash;Rutherford experiment and the nuclear model, nuclear notation, emission and absorption spectra and discrete energy levels with E = hf, '
                 'and at HL the distance of closest approach, R = R&#8320;A&sup1;&frasl;&sup3;, nuclear density, deviations from Rutherford scattering and the Bohr model of hydrogen.',
@@ -41,7 +41,7 @@ LEVELS = {
     'ial': {
         'file': 'alpha-scattering-ial.html',
         'title': 'Alpha Particle Scattering Workout',
-        'store': 'ial-112-alpha-v2',
+        'store': 'ial-112-alpha-v3',
         'desc': 'Edexcel International A Level Physics Unit 4 revision (spec 112 and 98) with animations and their questions, calculations and exam-style multiple-choice questions: '
                 'the alpha particle scattering experiment, its observations and the conclusion from each, why a vacuum, a thin foil and alpha particles, '
                 'how the plum pudding model gave way to the nuclear model, and the distance of closest approach from V = Q/4&pi;&epsilon;&#8320;r and W = VQ.',

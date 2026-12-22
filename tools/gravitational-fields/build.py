@@ -20,7 +20,7 @@ LEVELS = {
     'ial': {
         'file': 'gravitational-fields-ial.html',
         'title': 'Gravitational Fields Workout',
-        'store': 'ial-154-gravity-v1',
+        'store': 'ial-154-gravity-v2',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 154 to 160) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'gravitational fields and field strength g = F/m, Newton&rsquo;s law of gravitation F = Gm&#8321;m&#8322;/r&sup2;, g = Gm/r&sup2; for a point mass, '
                 'gravitational potential V = &minus;Gm/r and changes in gravitational potential energy, gravitational and electric fields compared, and orbits with gravity as the centripetal force.',

@@ -310,18 +310,18 @@ quickCheck('ratios','What happens if…',[
       {text:'[[1|6]]',why:'Three halvings multiply, they do not add: the amplitude becomes ([[1|2]])³ = [[1|8]] of its value, and the energy is proportional to A².'},
       {text:'0',why:'The amplitude falls by the same fraction each time, so it gets smaller and smaller but never reaches zero.'}],
     explain:'24 oscillations is three halvings, so the amplitude is ([[1|2]])³ = [[1|8]] of its starting value. The energy is proportional to A²: ([[1|8]])² = [[1|64]].'},
-  {title:'A heavier load',q:'A camera on a drone’s spring mount resonates when the rotors vibrate at frequency f. It is replaced by a camera four times as heavy on the same mount. At what rotor frequency does the new camera resonate?',
+  {title:'A full washing machine',q:'The drum of a washing machine hangs on springs. When it is empty it resonates when the motor turns at frequency f. With wet clothes in it, its mass is four times as large. At what motor frequency does it resonate now?',
     options:[{text:'[[f|2]]',correct:true},
       {text:'[[f|4]]',why:'T = 2π√([[m|k]]): the period depends on the square root of the mass, so it doubles, not quadruples.'},
-      {text:'2f',why:'A heavier mass makes the natural frequency lower, not higher.'},
+      {text:'2f',why:'A larger mass makes the natural frequency lower, not higher.'},
       {text:'f',why:'The mass does affect a mass on a spring: T = 2π√([[m|k]]). (It is a pendulum whose period does not depend on the mass.)'}],
     explain:'Resonance happens at the natural frequency. T = 2π√([[m|k]]), so four times the mass gives √4 = 2 times the period and half the natural frequency: [[f|2]].'},
-  {title:'Speed bumps',q:'A car bounces with its largest amplitude when it drives at speed v over speed bumps on one road. On another road the bumps are twice as far apart. At what speed does it bounce most there?',
+  {title:'Joints in the rails',q:'A railway carriage bounces with its largest amplitude when the train crosses the joints between the rails at speed v. On another line the rails are twice as long, so the joints are twice as far apart. At what speed does the carriage bounce most there?',
     options:[{text:'2v',correct:true},
-      {text:'[[v|2]]',why:'Going slower makes the bumps come less often. With them twice as far apart, the car must go faster to hit them at the same rate.'},
-      {text:'v',why:'At speed v the car would hit the bumps half as often, so it would be driven at half its natural frequency, not at resonance.'},
-      {text:'4v',why:'The time between bumps is [[d|v]]: twice the distance needs twice the speed to keep the same time, not four times.'}],
-    explain:'The car resonates when it is driven at its natural frequency, which has not changed. So the time between bumps, [[d|v]], must stay the same: twice the distance needs twice the speed.'}
+      {text:'[[v|2]]',why:'Going slower makes the joints come less often. With them twice as far apart, the train must go faster to cross them at the same rate.'},
+      {text:'v',why:'At speed v the carriage would cross the joints half as often, so it would be driven at half its natural frequency, not at resonance.'},
+      {text:'4v',why:'The time between joints is [[d|v]]: twice the distance needs twice the speed to keep the same time, not four times.'}],
+    explain:'The carriage resonates when it is driven at its natural frequency, which has not changed. So the time between joints, [[d|v]], must stay the same: twice the distance needs twice the speed.'}
 ]);
 
 /* ================= 7. EXPLAIN (MC: definitions and statements) ================= */
@@ -343,19 +343,7 @@ quickCheck('explain','Which statement?',[
       {text:'Any driving force gives a very large amplitude if it is applied for long enough',why:'Away from the natural frequency the amplitude stays small, however long the system is driven.'},
       {text:'A system resonates when it oscillates freely at its natural frequency',why:'Resonance needs a driving force: it cannot happen in a free oscillation.'},
       {text:'More damping makes the amplitude at resonance larger',why:'Damping dissipates energy, so more damping makes the peak lower (and broader).'}],
-    explain:'Resonance: the driving frequency equals the natural frequency of the system, so there is maximum transfer of energy and the amplitude is a maximum.'},
-  {title:'A ductile material',q:'Steel is used in buildings in earthquake zones because it is ductile. What does ductile mean?',
-    options:[{text:'It can undergo a large plastic deformation before it breaks',correct:true},
-      {text:'It returns to its original shape when the force is removed',why:'That is elastic behaviour. A ductile material deforms plastically: it stays deformed.'},
-      {text:'It breaks with little or no plastic deformation',why:'That describes a brittle material, the opposite of ductile.'},
-      {text:'It needs a very large force to stretch it at all',why:'That describes a stiff material. Ductile is about how much it can deform plastically before breaking.'}],
-    explain:'A ductile material can be drawn out: it undergoes large plastic deformation before it breaks.'},
-  {title:'Damping in an earthquake',q:'Why do parts of a building that deform plastically reduce its oscillations in an earthquake?',
-    options:[{text:'Work is done deforming them, so energy is dissipated and not returned to the oscillation',correct:true},
-      {text:'They store elastic potential energy and give it all back to the building',why:'Energy stored elastically is given back, which keeps the oscillation going. Plastic deformation dissipates it.'},
-      {text:'They make the building stiffer, so it cannot move',why:'Plastic deformation is permanent change of shape, not extra stiffness. The building still moves; the energy is absorbed.'},
-      {text:'They raise the natural frequency to match the earthquake',why:'Matching the earthquake’s frequency would cause resonance and make the oscillations larger.'}],
-    explain:'When a material deforms plastically, work is done on it and the energy is dissipated (as thermal energy) instead of being returned. The building’s oscillation loses energy, so its amplitude falls: this is damping.'}
+    explain:'Resonance: the driving frequency equals the natural frequency of the system, so there is maximum transfer of energy and the amplitude is a maximum.'}
 ]);
 }   // end of the IAL multiple-choice tabs
 
@@ -458,12 +446,9 @@ quickCheck('explain','Which statement?',[
       {text:'After a bump it oscillates with an amplitude that falls quickly',why:'That is light (under-) damping: the system still oscillates while its amplitude decreases.'},
       {text:'After a bump it returns to equilibrium very slowly, without overshooting',why:'That is heavy damping: no oscillation, but it takes longer than critical damping to return.'},
       {text:'It does not move at all when the rover drives over a bump',why:'The suspension is displaced by the bump; damping only decides how it returns to equilibrium.'}],
-    explain:'Critical damping: the motion stops in the minimum time, without overshooting the equilibrium position (no oscillation). Heavy damping also has no overshoot, but returns more slowly.'},
-  {title:'A useful effect',q:'Which is a useful effect of resonance?',
-    options:[{text:'A microwave oven heats food: the frequency of the microwaves equals a natural frequency of water molecules',correct:true},
-      {text:'A footbridge sways when a crowd walks across it in step',why:'This is resonance, but it is destructive: a large amplitude can damage the bridge.'},
-      {text:'Shock absorbers stop a car’s body bouncing after a bump',why:'That is damping, which reduces the amplitude. It is used to prevent resonance, not to make use of it.'},
-      {text:'A child on a swing slows down when no one pushes',why:'That is a free oscillation losing energy to damping: nothing is driving it, so there is no resonance.'}],
-    explain:'In a microwave oven the driving frequency equals a natural frequency of the water molecules, so there is maximum transfer of energy to them and the food heats up. Bridges swaying and buildings shaking in earthquakes are destructive effects of resonance.'}
+    explain:'Critical damping: the motion stops in the minimum time, without overshooting the equilibrium position (no oscillation). Heavy damping also has no overshoot, but returns more slowly.'}
 ]);
 }
+
+// The question line is not passed through FR() by quickCheck, so its fractions are drawn here (18u, 22 Dec 2026: they showed as [[a|b]]).
+$$('.qc-item .pred-q').forEach(p=>{if(p.innerHTML.includes('[['))p.innerHTML=FR(p.innerHTML);});

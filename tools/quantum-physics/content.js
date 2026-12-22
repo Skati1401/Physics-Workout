@@ -20,7 +20,8 @@
    Q35 R (Compton: energy and wavelength); Nov 2025 TZ1 Q36 R (two particles through the same p.d.).
    Ratios: P1 HL May 2011 TZ1 Q29, May 2013 TZ1 Q29, May 2015 TZ2 Q29 (λ when the p.d. changes); May 2012 TZ2 Q29 (electron
    and proton, same kinetic energy); Nov 2007 Q37, Nov 2010 Q32 (two particles, same λ); May 2025 TZ2 Q35 R, Nov 2019 Q38
-   (photon rate and momentum); Nov 2022 Q37 R (E_max at a multiple of the threshold frequency).
+   (photon rate and momentum); Nov 2022 Q37 R (E_max at a multiple of the threshold frequency). The first two kinds are cut (18u, 22 Dec
+   2026): Which Row? asks the same changes (Raise the voltage, A proton and an electron).
    Pattern questions (10 Dec 2026, from the index check: the workout had none on the pattern itself): Which Row? "Raise the
    voltage" replaced "Double the frequency" (Ratios "Above the threshold" covers E_max scaling), modelled on P1 HL Nov 2024 Q38 R
    (maxima closer together) and IAL WPH12 Oct 2023 Q15(b)(iii) R; Explain "Why graphite?" added (6 questions: Alex allows more than 5 when each is different;
@@ -103,7 +104,7 @@ const st_q2=rnd=>{const k=calcPick(rnd,['v','phi','f']);
     return {q:'The stopping potential for the photoelectrons from a metal is '+Vt+' V. The maximum speed of the photoelectrons is',unit:'m s⁻¹',answer:v,hints:['E<sub>max</sub> = eVₛ, in joules.','Then E<sub>max</sub> = ½mv²: rearrange for v² and take the square root.'],
       working:'Vₛ = '+Vt+' V<br>m = 9.11 × 10⁻³¹ kg<br>v = ?||E<sub>max</sub> = eVₛ<br>E<sub>max</sub> = 1.60 × 10⁻¹⁹ × '+Vt+'<br>E<sub>max</sub> = '+st_s(J,4)+' J<br>E<sub>max</sub> = ½mv²<br>'+st_s(J,4)+' = ½ × 9.11 × 10⁻³¹ × v²<br>v² = [[2 × '+st_s(J,4)+'|9.11 × 10⁻³¹]]<br>v² = '+st_s(v2,4)+'<br>v = √('+st_s(v2,4)+')<br>v = '+st_s(v)+' m s⁻¹'};}
   if(k==='phi'){let f,V,J,ev,n=0;do{f=calcPick(rnd,[6.0,7.0,7.5,8.0,9.0,10.0]);V=calcPick(rnd,[0.40,0.65,0.80,1.20,1.50,1.85]);J=st_r(6.63e-34*f*1e14,4);ev=st_r(J/1.6e-19,4);}while((ev-V<1.8||ev-V>4.5)&&++n<80);
-    const fs=f.toFixed(1),Vs=V.toFixed(2),W=st_r(ev-V),evs=ev.toPrecision(4),who=calcPick(rnd,['Light of frequency '+fs+' × 10¹⁴ Hz falls on a metal and the stopping potential is '+Vs+' V.','Clara shines light of frequency '+fs+' × 10¹⁴ Hz on a metal and measures a stopping potential of '+Vs+' V.']);
+    const fs=f.toFixed(1),Vs=V.toFixed(2),W=st_r(ev-V),evs=ev.toPrecision(4),who=calcPick(rnd,['Light of frequency '+fs+' × 10¹⁴ Hz falls on a metal and the stopping potential is '+Vs+' V.','A light sensor for a space probe is tested with light of frequency '+fs+' × 10¹⁴ Hz. The stopping potential for its metal plate is '+Vs+' V.']);
     return {q:who+' The work function of the metal is',unit:'eV',answer:W,hints:['Work out hf in joules, then change it into eV.','eVₛ = hf − Φ, and eVₛ in eV is just Vₛ: rearrange for Φ.'],
       working:'f = '+fs+' × 10¹⁴ Hz<br>Vₛ = '+Vs+' V<br>Φ = ?||hf = 6.63 × 10⁻³⁴ × '+fs+' × 10¹⁴<br>hf = '+st_s(J,4)+' J<br>hf = [['+st_s(J,4)+'|1.60 × 10⁻¹⁹]]<br>hf = '+evs+' eV<br>eVₛ = hf − Φ<br>'+Vs+' = '+evs+' − Φ<br>Φ = '+evs+' − '+Vs+'<br>Φ = '+W.toPrecision(3)+' eV'};}
   const m=calcPick(rnd,pe_M),V=calcPick(rnd,[0.40,0.60,0.80,1.20,1.50]),hfev=+(m[2]+V).toFixed(2),J=st_r(hfev*1.6e-19,4),f=st_r(J/6.63e-34);
@@ -255,18 +256,6 @@ quickCheck('whichrow','Which row is correct?',[
 
 /* ================= 6. RATIOS ================= */
 quickCheck('ratio','Ratios',[
-  {title:'Double the voltage',q:'Electrons accelerated from rest through a potential difference V have a de Broglie wavelength λ. The potential difference is increased to 2V. What is the new wavelength?',
-    options:[{text:FR('[[λ|√2]]'),correct:true},
-      {text:FR('[[λ|2]]'),why:'Doubling V doubles the kinetic energy, but the momentum goes up only by √2: p = √(2meV).'},
-      {text:FR('[[λ|4]]'),why:'λ ∝ [[1|√V]], so a quarter of the wavelength would need 16 times the potential difference.'},
-      {text:'√2 λ',why:'More energy means more momentum, so the wavelength gets shorter, not longer.'}],
-    explain:'eV = [[p²|2m]] gives p = √(2meV), so λ = [[h|√(2meV)]] ∝ [[1|√V]]: twice the voltage divides λ by √2.'},
-  {title:'Same kinetic energy',q:'An electron and a proton have the same kinetic energy. What is [[de Broglie wavelength of the electron|de Broglie wavelength of the proton]]?',
-    options:[{text:FR('√([[m<sub>p</sub>|m<sub>e</sub>]])'),correct:true},
-      {text:FR('[[m<sub>p</sub>|m<sub>e</sub>]]'),why:'That would be the ratio at the same speed, where p = mv. At the same kinetic energy, p = √(2mE<sub>k</sub>).'},
-      {text:FR('√([[m<sub>e</sub>|m<sub>p</sub>]])'),why:'That is upside down: the lighter electron has less momentum, so the longer wavelength.'},
-      {text:'1',why:'The same kinetic energy is not the same momentum: p = √(2mE<sub>k</sub>) depends on the mass.'}],
-    explain:'λ = [[h|p]] = [[h|√(2mE<sub>k</sub>)]] ∝ [[1|√m]], so the ratio is √([[m<sub>p</sub>|m<sub>e</sub>]]), about 43.'},
   {title:'Same wavelength',q:'Particle X has twice the mass of particle Y. They have the same de Broglie wavelength. What is [[kinetic energy of X|kinetic energy of Y]]?',
     options:[{text:FR('[[1|2]]'),correct:true},
       {text:'2',why:'That is upside down. The same wavelength means the same momentum, and E<sub>k</sub> = [[p²|2m]] is smaller for the larger mass.'},

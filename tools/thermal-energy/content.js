@@ -26,7 +26,11 @@
    Q7, May 2017 TZ2 Q11, Nov 2021 Q11, May 2026 TZ3 Q11 R (choose the expression); P2 May 2015 TZ1 Q7, May 2014 TZ1 Q9 (ice
    melting in water).
    Read the Graph: IAL WPH05 Jan 2016 Q8, WPH15 Jan 2025 Q10 R, Jan 2023 Q4 R, WPH15/01A Jan 2026 Q6 R; IB P1 Nov 2023 TZ2 Q8 R,
-   Nov 2016 Q9, May 2016 Q10, Nov 2012 Q9 (heating and cooling curves).
+   Nov 2016 Q9, May 2016 Q10, Nov 2012 Q9 (heating and cooling curves). 22 Dec 2026 (18u): the c ratio, the cooling curve and L from the
+   flat part are cut (the heating-curve animation's IAL and IB Questions and the A heating curve card ask them); in their place P1 HL May
+   2016 Q7 (heater power from a flat part) and P1 SL May 2018 TZ2 Q11, P1 HL May 2011 TZ1 Q7 (mass or power from the gradient), WPH05
+   Oct 2017 Q13(a) (heater power). Which Row? Ice melting is cut for the same reason. Explain (IAL): Absolute zero (now only in Ideal
+   Gases) is replaced by 9PH0/02 Jun 2023 Q14(a) (why evaporation cools), worded from its mark scheme.
    Calculations: IAL 9PH0/02 Specimen Q17, Nov 2021 Q12 (steam heating a drink), Jun 2023 Q12 R (a metal by mixing), WPH05 Jun 2016
    Q11 (a shower), Jan 2019 Q13(b) (a flow), WPH15 Jan 2021 Q12 R, Oct 2021 Q12 R (a kettle boiling away), Jan 2022 Q12 R (ice in
    a drink), Oct 2024 Q12 R (a metal by mixing), Jun 2025 Q16(a) R (freeze and cool), Oct 2023 Q16 R; IB P2 May 2017 TZ1 Q4(c)
@@ -250,12 +254,6 @@ for(let i=IB?4:3;i>0;i--)pairActs('calc',0,1);   // each call pairs the next two
 
 /* ================= 6. WHICH ROW? (IAL) ================= */
 if(!IB)quickCheck('whichrow','Which row is correct?',[
-  rowQ({title:'Ice melting',ctx:'Ice at 0 °C is melting. Energy is supplied to it at a steady rate.',q:'Which row describes the molecules of the ice?',cols:['Mean kinetic energy','Potential energy','Internal energy'],
-    rows:[{c:['stays the same','increases','increases'],ok:true},
-      {c:['increases','increases','increases'],why:'The temperature stays at 0 °C while the ice melts, so the mean kinetic energy of the molecules does not change.'},
-      {c:['stays the same','stays the same','increases'],why:'The energy supplied has to go somewhere: it is transformed into the potential energy of the molecules as they separate.'},
-      {c:['stays the same','increases','stays the same'],why:'Internal energy is the sum of the kinetic and potential energies of the molecules, so if the potential energy increases, so does the internal energy.'}],
-    explain:'At the melting point there is no change in the kinetic energy of the molecules, so the temperature is constant; the energy supplied is transformed into their potential energy. Internal energy is the sum of the random kinetic and potential energies, so it increases.'}),
   rowQ({title:'Steam condensing',ctx:'Steam at 100 °C condenses to water at 100 °C.',q:'Which row is correct?',cols:['Temperature','Potential energy of the molecules','Energy is'],
     rows:[{c:['stays the same','decreases','given out'],ok:true},
       {c:['decreases','decreases','given out'],why:'A change of state happens at a constant temperature: the steam condenses at 100 °C and the water it forms is at 100 °C.'},
@@ -321,12 +319,12 @@ quickCheck('explain','Which statement is correct?',IB?[
       {text:'The mean kinetic energy of its molecules',why:'That is linked to the temperature. Internal energy is a total over all the molecules, of kinetic and potential energy.'},
       {text:'The energy needed to raise the temperature of 1 kg of it by 1 K',why:'That is the specific heat capacity.'}],
     explain:'Internal energy is the sum of the random kinetic and potential energies of the molecules. Heating a solid or a liquid mainly increases the kinetic energy; melting or boiling increases the potential energy.'},
-  {title:'Absolute zero',q:'Which statement about absolute zero is correct?',
-    options:[{text:'It is the temperature at which the mean kinetic energy of the molecules is zero.',correct:true},
-      {text:'It is the temperature at which the internal energy of every substance is zero.',why:'At absolute zero the kinetic energy of the molecules is zero, but in a real substance they still have potential energy.'},
-      {text:'It is −273 K.',why:'Absolute zero is 0 K, which is −273 °C.'},
-      {text:'It is the temperature at which water freezes.',why:'Water freezes at 0 °C, which is 273 K. Absolute zero is 273 K colder.'}],
-    explain:'Absolute zero (0 K, −273 °C) is the lowest temperature possible: the temperature at which the mean kinetic energy of the molecules is zero.'},
+  {title:'Alcohol on your skin',q:'A drop of alcohol evaporates from your skin, and your skin feels cold. Which statement explains this?',
+    options:[{text:'The molecules that leave gain potential energy, taken from the internal energy of the liquid and skin.',correct:true},
+      {text:'The molecules that leave the liquid lose potential energy, so the liquid and your skin lose internal energy too.',why:'The molecules separate as the liquid becomes a gas, so their potential energy increases. That is why latent heat must be supplied.'},
+      {text:'The fastest molecules leave, so the mean kinetic energy of the molecules left in the liquid increases.',why:'If the fastest molecules leave, the mean kinetic energy of those left behind decreases, so the temperature of the liquid falls.'},
+      {text:'The internal energy of the liquid stays the same, because evaporation happens at any temperature.',why:'Evaporation does happen at any temperature, but it always needs latent heat. This energy comes from the liquid and your skin, so their internal energy decreases.'}],
+    explain:'Latent heat must be supplied to convert the liquid to a gas: the potential energy of the molecules that leave increases. Some of this energy is provided by the internal energy of the liquid and the skin, so their internal energy, and their temperature, decrease.'},
   {title:'Melting',q:'Why does the temperature of a solid stay the same while it melts, although energy is still being supplied?',
     options:[{text:'The energy supplied increases the potential energy of the molecules, not their kinetic energy.',correct:true},
       {text:'The energy supplied is transferred to the surroundings as fast as it arrives.',why:'If that were so, the solid would not melt. The energy is used to melt it: ΔE = LΔm.'},
@@ -369,12 +367,12 @@ if(IB)quickCheck('ratio','Ratios and expressions',fq([
       {text:'[[mΔT|Pt]]',why:'That is upside down. Q = mcΔT, so c = [[Q|mΔT]] with Q = Pt.'},
       {text:'[[PtΔT|m]]',why:'Rearrange Pt = mcΔT for c: divide by both m and ΔT.'}],
     explain:'The energy supplied in time t is Q = Pt, and Q = mcΔT, so c = [[Pt|mΔT]].'},
-  {title:'Ice in water',q:'A mass m of ice at 0 °C is put into a mass M of water at a temperature T (in °C). All the ice melts and the final temperature is T<sub>f</sub>. The specific heat capacity of water is c and the specific latent heat of fusion of ice is L. No energy goes to the surroundings. Which equation is correct?',
+  {title:'Hail in a bucket',q:'Hailstones of total mass m at 0 °C fall into a bucket that holds a mass M of rainwater at a temperature T (in °C). All the ice melts and the final temperature is T<sub>f</sub>. The specific heat capacity of water is c and the specific latent heat of fusion of ice is L. No energy goes to the surroundings. Which equation is correct?',
     options:[{text:'mL + mcT<sub>f</sub> = Mc(T − T<sub>f</sub>)',correct:true},
       {text:'mL = Mc(T − T<sub>f</sub>)',why:'This leaves out the second stage: once the ice has melted, the water it forms warms from 0 °C to T<sub>f</sub>, which needs mcT<sub>f</sub>.'},
-      {text:'mL + mcT<sub>f</sub> = McT<sub>f</sub>',why:'The warm water cools from T to T<sub>f</sub>, so the energy it gives out is Mc(T − T<sub>f</sub>).'},
-      {text:'mL + Mc(T − T<sub>f</sub>) = mcT<sub>f</sub>',why:'The energy the warm water loses must equal the energy the ice gains, so the two go on opposite sides.'}],
-    explain:'Energy gained by the ice (melting, mL, then warming from 0 °C to T<sub>f</sub>, mcT<sub>f</sub>) = energy lost by the warm water, Mc(T − T<sub>f</sub>).'}
+      {text:'mL + mcT<sub>f</sub> = McT<sub>f</sub>',why:'The rainwater cools from T to T<sub>f</sub>, so the energy it gives out is Mc(T − T<sub>f</sub>).'},
+      {text:'mL + Mc(T − T<sub>f</sub>) = mcT<sub>f</sub>',why:'The energy the rainwater loses must equal the energy the ice gains, so the two go on opposite sides.'}],
+    explain:'Energy gained by the ice (melting, mL, then warming from 0 °C to T<sub>f</sub>, mcT<sub>f</sub>) = energy lost by the rainwater, Mc(T − T<sub>f</sub>).'}
 ]));
 
 /* ================= 9. READ THE GRAPH (both levels): heating and cooling curves ================= */
@@ -382,11 +380,9 @@ if(IB)quickCheck('ratio','Ratios and expressions',fq([
   const hc=mgraph({xMin:0,xMax:22,yMin:0,yMax:160,pts:[[0,20],[2,60],[4,60],[12,140],[20,140],[22,160]],xTicks:[0,2,4,6,8,10,12,14,16,18,20,22],yTicks:[0,20,40,60,80,100,120,140,160],W:440,H:260,pl:56,
     xLabel:'time / min',yLabel:'temperature / °C',label:'Heating curve: from 20 °C at 0 minutes up to 60 °C at 2 minutes, flat until 4 minutes, up to 140 °C at 12 minutes, flat until 20 minutes, then rising again'});
   const hcSvg='<span class="qc-graph">'+hc.svg+'</span>';
-  const cl=(()=>{const pts=[[0,90],[1,83],[2,76.5],[3,70],[9,70]];for(let t=10;t<=16;t++)pts.push([t,20+50*Math.exp(-(t-9)/3.2)]);
-    const g0=mgraph({xMin:0,xMax:16,yMin:0,yMax:100,pts:pts,xTicks:[0,2,4,6,8,10,12,14,16],yTicks:[0,20,40,60,80,100],W:440,H:250,pl:56});
-    const lab=(x,y,t)=>'<text x="'+g0.gx(x).toFixed(1)+'" y="'+g0.gy(y).toFixed(1)+'" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)" stroke="var(--panel)" stroke-width="4" paint-order="stroke">'+t+'</text>';
-    return '<span class="qc-graph">'+mgraph({xMin:0,xMax:16,yMin:0,yMax:100,pts:pts,xTicks:[0,2,4,6,8,10,12,14,16],yTicks:[0,20,40,60,80,100],W:440,H:250,pl:56,
-      extra:lab(1.4,92,'P')+lab(6,78,'Q')+lab(12.5,44,'R'),xLabel:'time / min',yLabel:'temperature / °C',label:'Cooling curve: P, falling from 90 °C to 70 °C in the first 3 minutes; Q, flat at 70 °C from 3 to 9 minutes; R, falling and levelling off towards 20 °C'}).svg+'</span>';})();
+  const lq=mgraph({xMin:0,xMax:350,yMin:0,yMax:60,pts:[[0,20],[300,50]],xTicks:[0,50,100,150,200,250,300,350],yTicks:[0,10,20,30,40,50,60],W:440,H:250,pl:56,
+    xLabel:'time / s',yLabel:'temperature / °C',label:'The temperature of the liquid against time: a straight line from 20 °C at 0 s to 50 °C at 300 s'});
+  const lqSvg='<span class="qc-graph">'+lq.svg+'</span>';
   const pc=mgraph({xMin:0,xMax:7,yMin:0,yMax:140,pts:[[0,20],[3,80],[5.5,80],[7,125]],xTicks:[0,1,2,3,4,5,6,7],yTicks:[0,20,40,60,80,100,120,140],W:440,H:250,pl:56,
     xLabel:'time / min',yLabel:'temperature / °C',label:'Heating curve: from 20 °C at 0 minutes up to 80 °C at 3 minutes, flat until 5.5 minutes, then rising to 125 °C at 7 minutes'});
   const pcSvg='<span class="qc-graph">'+pc.svg+'</span>';
@@ -398,27 +394,20 @@ if(IB)quickCheck('ratio','Ratios and expressions',fq([
         {text:'2.3',why:'That is [[140|60]], the ratio of the two temperatures. The latent heat depends on how long each flat part lasts, not on its temperature.'},
         {text:'8',why:'8 minutes is how long the boiling takes. Divide by the 2 minutes of melting.'}],
       explain:'At a constant rate of heating, the energy for each flat part is proportional to how long it lasts, and the mass is the same: [[8 min|2 min]] = 4, so '+(IB?'L':'L')+'<sub>vaporisation</sub> = 4L<sub>fusion</sub>.'},
-    {title:'Solid and liquid',ctx:'The same graph: the substance is heated at a constant rate.',pre:hcSvg,
-      q:'What is [[specific heat capacity of the liquid|specific heat capacity of the solid]]?',
-      options:[{text:'2',correct:true},
-        {text:'[[1|2]]',why:'The liquid warms more slowly (10 °C per minute against 20 °C per minute), so it needs more energy for each kelvin: its c is larger.'},
-        {text:'1',why:'The same substance can have a different c as a solid and as a liquid. Compare the gradients.'},
-        {text:'4',why:'4 is the ratio of the latent heats. For c, compare the gradients of the two sloping parts: [[20|10]] = 2.'}],
-      explain:'With the power and the mass the same, c = [[P|m × gradient]], so c ∝ [[1|gradient]]. The solid warms at 20 °C per minute and the liquid at 10 °C per minute, so c of the liquid is twice c of the solid.'},
-    {title:'A cooling curve',ctx:'A liquid cools in a test tube. The graph shows its temperature against time, with three sections P, Q and R.',pre:cl,
-      q:'In which section do the molecules lose potential energy while their mean kinetic energy stays the same?',
-      options:[{text:'Q',correct:true},
-        {text:'P',why:'In P the temperature falls, so the mean kinetic energy of the molecules decreases. The substance is still a liquid.'},
-        {text:'R',why:'In R the temperature falls, so the mean kinetic energy decreases. The substance is now a solid, cooling towards room temperature.'},
-        {text:'P and R',why:'In P and R the temperature falls, so the mean kinetic energy decreases.'}],
-      explain:'In Q the liquid is freezing at 70 °C. The temperature is constant, so the mean kinetic energy does not change; bonds form between the molecules, their potential energy decreases, and the latent heat is given out.'},
-    {title:'Latent heat from a graph',ctx:'A 0.050 kg sample of a solid is heated by a 120 W heater. All the energy supplied goes into the sample. The graph shows its temperature against time.',pre:pcSvg,
-      q:'What is the specific latent heat of fusion of the substance?',
-      options:[{text:'3.6 × 10⁵ J kg⁻¹',correct:true},
-        {text:'6.0 × 10³ J kg⁻¹',why:'The time must be in seconds: the flat part lasts 2.5 minutes = 150 s.'},
-        {text:'7.9 × 10⁵ J kg⁻¹',why:'5.5 minutes is when melting ends, not how long it lasts. It starts at 3.0 minutes, so it lasts 2.5 minutes.'},
-        {text:'1.8 × 10⁴ J kg⁻¹',why:'1.8 × 10⁴ J is the energy supplied while it melts. Divide by the mass, 0.050 kg.'}],
-      explain:'Melting is the flat part, from 3.0 to 5.5 minutes: 150 s. '+EE+' = Pt = 120 × 150 = 1.8 × 10⁴ J, so L = [['+EE+'|'+DM+']] = [[1.8 × 10⁴|0.050]] = 3.6 × 10⁵ J kg⁻¹.'}
+    {title:'Mass from the gradient',ctx:'A liquid of specific heat capacity 2400 J kg⁻¹ K⁻¹ is heated by a 60 W heater. All the energy supplied goes into the liquid. The graph shows its temperature against time.',pre:lqSvg,
+      q:'What is the mass of the liquid?',
+      options:[{text:'0.25 kg',correct:true},
+        {text:'0.15 kg',why:'[[50|300]] is not the gradient: the graph does not start at 0 °C. The temperature rises by 50 − 20 = 30 °C in 300 s.'},
+        {text:'4.0 kg',why:'That is upside down: m = [[P|c × gradient]], not [[c × gradient|P]].'},
+        {text:'0.025 kg',why:'That is [[P|c]], with the gradient left out. In one second the temperature rises by 0.10 K, not by 1 K.'}],
+      explain:'gradient = [[50 − 20|300]] = 0.10 K s⁻¹. In one second the heater supplies P = mc × gradient, so m = [[P|c × gradient]] = [[60|2400 × 0.10]] = 0.25 kg.'},
+    {title:'Power from the flat part',ctx:'A 0.050 kg sample of a solid is heated by a heater of constant power. All the energy supplied goes into the sample. The specific latent heat of fusion of the substance is 2.4 × 10⁵ J kg⁻¹. The graph shows its temperature against time.',pre:pcSvg,
+      q:'What is the power of the heater?',
+      options:[{text:'80 W',correct:true},
+        {text:'4800 W',why:'The time must be in seconds: the flat part lasts 2.5 minutes = 150 s.'},
+        {text:'36 W',why:'5.5 minutes is when melting ends, not how long it lasts. It starts at 3.0 minutes, so it lasts 2.5 minutes.'},
+        {text:'1600 W',why:'That leaves out the mass. 2.4 × 10⁵ J melts 1 kg, but the sample is only 0.050 kg.'}],
+      explain:'Melting is the flat part, from 3.0 to 5.5 minutes: 150 s. '+EQL+' = 0.050 × 2.4 × 10⁵ = 1.2 × 10⁴ J, so P = [['+EE+'|t]] = [[1.2 × 10⁴|150]] = 80 W.'}
   ]));
 }
 

@@ -21,7 +21,7 @@ LEVELS = {
     'ib': {
         'file': 'thermal-energy.html',
         'title': 'B.1 Thermal Energy Transfers Workout',
-        'store': 'ib-b1-thermal-energy-v1',
+        'store': 'ib-b1-thermal-energy-v2',
         'desc': 'IB Diploma Physics B.1 Thermal Energy Transfers revision with animations, calculations on every equation and exam-style multiple-choice questions: '
                 'internal energy and the kelvin temperature, specific heat capacity Q = mc&Delta;T, specific latent heat Q = mL, heating curves and changes of state, '
                 'mixing problems, thermal conduction &Delta;Q/&Delta;t = kA&Delta;T/&Delta;x, convection, black-body radiation, L = &sigma;AT&#8308; and Wien&rsquo;s displacement law.',
@@ -41,7 +41,7 @@ LEVELS = {
     'ial': {
         'file': 'thermal-energy-ial.html',
         'title': 'Thermal Energy Workout',
-        'store': 'ial-125-thermal-energy-v1',
+        'store': 'ial-125-thermal-energy-v2',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 125, 128 and 129) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'specific heat capacity &Delta;E = mc&Delta;&theta;, specific latent heat &Delta;E = L&Delta;m, heating curves, two-stage and mixing problems, '
                 'internal energy as the sum of the random kinetic and potential energies of the molecules, and absolute zero.',

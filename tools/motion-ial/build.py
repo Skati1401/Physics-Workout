@@ -19,7 +19,7 @@ LEVELS = {
     'ial': {
         'file': 'motion-ial.html',
         'title': 'Motion Workout',
-        'store': 'ial-1-motion-v1',
+        'store': 'ial-1-motion-v2',
         'desc': 'Edexcel International A Level Physics Unit 1 revision (spec 1 to 3) with the motion graphs animation and its questions, calculations on every equation of uniformly accelerated motion and exam-style multiple-choice questions: '
                 'displacement&ndash;time, velocity&ndash;time and acceleration&ndash;time graphs, gradients, tangents and areas, average and instantaneous velocity, free fall and bouncing balls Links to core practical 1.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-1">Unit 1</a>' + SEP,

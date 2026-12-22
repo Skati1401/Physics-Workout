@@ -119,9 +119,9 @@ const cellBox=(c,k,lab)=>'<td><input class="calc-num-input" data-c="'+c+'" data-
 
 /* ================= WATCH: the readings taken for you ================= */
 {
-  act('experiment','Your turn','Watch the readings','Here the picture shows the nuclei themselves, so the graph is of the number left, N, and there is no background to subtract. Press Experiment, then Play: N is plotted as the sample decays. How long does N take to halve from 400 to 200, and from 200 to 100? Run it again: why are the readings a little different each time? Then try 100 nuclei and 1600 nuclei: which gives the smoother curve, and why? HL: the ln N points lie close to a straight line, and when the run ends the note gives λ from its gradient.');
+  act('experiment','Your turn','Watch the readings','Here the picture shows the nuclei themselves, so the graph is of the number left, N, and there is no background to subtract. Press Play: N is plotted as the sample decays. How long does N take to halve from 400 to 200, and from 200 to 100? Run it again: why are the readings a little different each time? Then try 100 nuclei and 1600 nuclei: which gives the smoother curve, and why? HL: the ln N points lie close to a straight line, and when the run ends the note gives λ from its gradient.');
 }
-hlFrame('experiment','','Random decay animation: a grid of nuclei decaying at random, with graphs of N and ln N against time');
+hlFrame('experiment','exp','Random decay animation: a grid of nuclei decaying at random, with graphs of N and ln N against time');
 
 /* ================= 5. ANALYSIS ================= */
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
@@ -190,14 +190,6 @@ calcCards('calculate',[
        return {q:`C falls from ${C0} s⁻¹ to ${C} s⁻¹ in ${t} s. What is λ?`,unit:'s⁻¹',answer:+lam.toPrecision(3),
          working:`C<sub>0</sub> = ${C0} s⁻¹<br>C = ${C} s⁻¹<br>t = ${t} s<br>λ = ?||C = C<sub>0</sub>e<sup>−λt</sup><br>${C} = ${C0} × e<sup>−${t}λ</sup><br>[[${C}|${C0}]] = e<sup>−${t}λ</sup><br>ln ${g4(1/r)} = −${t}λ<br>−${g4(ln)} = −${t}λ<br>λ = [[${g4(ln)}|${t}]]<br>λ = ${g3(lam)} s⁻¹`};}}}
 ]);
-
-/* ================= WHICH ISOTOPE? (TODO 9f) =================
-   The Which Isotope? game, framed from animations/isotope-choice.html at this level, opening on its Questions: pick the
-   isotope for a job, watch it work or go wrong, choose the reasons that score, and a calculation with A = A0 e^(-lambda t). */
-{
-  const body=act('uses','Explore','Which isotope?','Read the job, pick the isotope from the cards (what it emits and its half-life) and press Check to watch it do the job, or go wrong. Then choose the reasons that would score marks, and on some rounds calculate the activity left or the time.');
-  body.innerHTML='<iframe class="anim-frame" src="animations/isotope-choice.html?embed&level=ib&show=predict" title="Which Isotope? game: pick the radioactive isotope for a job, watch it work, give the reasons and calculate" loading="lazy"></iframe><p class="anim-open"><a href="animations/isotope-choice.html?level=ib">Open the Which Isotope? animation full screen &rarr;</a></p>';
-}
 
 /* ================= 7. ACCURACY AND SAFETY ================= */
 {
