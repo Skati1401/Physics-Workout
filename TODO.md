@@ -280,7 +280,7 @@ Work on Alex's IB Physics Question Index workbook (`D:\Claude\IB Spec Analysis\`
 
 New papers (e.g. Nov 2026) are indexed when Alex drops them in.
 
-- [ ] **13h** Rebuild the E1 & E2 Topic Test HL (Alex, 16 Dec 2026: a bad test, the class had not done unit D). The old files are `Checking\E1 Structure of the Atom\E1 & E2 Topic Test HL - Needs redoing.pdf` and its `MS - Needs redoing.docx`; their scripts are in `Checking\Claude outputs\E1 Structure of the Atom\topic test\`. Follow the `topic-test` skill, starting from a new Pack Builder order from Alex that ticks only what the class has done (he pastes it into the chat). Students sat the old test, so its questions stay recorded as used (Topic test `E1 & E2 Topic Test HL`, 16 Nov 2026) and the new test gets a new name. PC on **22 Dec 2026:** checked for unit D: only Q9(b), closest approach, needs it (4 of 25 marks). Alex asked for the rebuild in the chat, so no new order is needed; a pick of 26 marks with nothing from unit D waits for his yes (`v2 pick\v2_selection.py` in the scripts folder). (added 16 Dec 2026)
+- [x] **13h** Rebuild the E1 & E2 Topic Test HL (the class had not done unit D). **Done 22 Dec 2026:** `Checking\E1 Structure of the Atom\E1 & E2 Topic Test HL v2.pdf` and `… v2 MS.docx`: 26 marks, 45 minutes, nothing from unit D. Questions recorded as used in the IB index. The old test's questions stay recorded as used, because the class sat it. Scripts: `Checking\Claude outputs\E1 Structure of the Atom\topic test\v2 2026-12-22\` (added 16 Dec 2026)
 
 ## 14. IAL Question Index (from the IAL Spec Analysis project, 11 Dec 2026)
 
