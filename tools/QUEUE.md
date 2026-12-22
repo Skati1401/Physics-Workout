@@ -261,7 +261,10 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Odds lane (personal account, home PC linked)
 
-- [>] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex (running, Odds, 22 Dec 2026)
+- [x] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex (done, Odds, 22 Dec 2026: nearly all was already built; no new build job needed)
+  - For Alex: answer the three decisions in `TODO.md` 19f (next line)
+- [?] 19f **[Alex]** Three decisions left from finished jobs
+  - For Alex: the full list is `TODO.md` 19f. Recommended: (1) build no IB workouts for B.2, B.4, A.4, D.2 or D.4 now; (2) take 6s (IAL Unit 2 and 4 workouts) out of the School lane until you teach those units; (3) yes to one IAL Stars question on reading the peak off an intensity–frequency graph. Reply with the numbers to do differently.
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
 - [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
 
