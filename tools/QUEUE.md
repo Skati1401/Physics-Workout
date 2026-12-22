@@ -200,8 +200,6 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
 
 ## Card checks lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (22 Dec 2026, to save tokens). The running job, 15dc, finishes; then claim nothing: see "Pausing" above.** To pick up again: 15de is next; then run the 7 ChatGPT checks still open (listed below) with Alex at the PC.
-
 Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome jobs follow the Chrome limit in the run rules (at most 2 at once, across all lanes).
 
 *1b checks with no Chrome step*
@@ -212,7 +210,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 - [x] 15ci **[Opus high]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd) (done, Card checks, 22 Dec 2026: 2 errors, both in diagrams, 6 points to confirm; the 20 Dec ChatGPT points are weighed in the report) (decisions accepted by Alex, 22 Dec 2026)
 - [x] 15cj **[Opus high]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk) (done, Card checks, 22 Dec 2026: 2 errors, 11 points to confirm; the "draft 2" files are old ChatGPT restyles) (decisions accepted by Alex, 22 Dec 2026)
 
-**ChatGPT checks in one go (Alex, 22 Dec 2026):** the runner's own session runs them, not the sub-agents. Done, points saved in the Cedric project doc `claude/Ced cards - ChatGPT rounds 22 Dec 2026.md`: 15ca, 15cl, 15da, 15dc, 15de, 15dg, 15di, 15dk, 15cp, 15cr, 15ct (their jobs below are now tightening + fact check, no Chrome). Still to run: 15cv, 15cx, 15do, 15dq, 15dt, 15cc, 15ce. This lane holds no Chrome slot now. ChatGPT's attachment limit (about 85 card images in one go) was reached at 12:08 UTC on 22 Dec and ends at 13:08 UTC.
+**ChatGPT checks in one go (Alex, 22 Dec 2026):** the runner's own session runs them, not the sub-agents. Done, points saved in the Cedric project doc `claude/Ced cards - ChatGPT rounds 22 Dec 2026.md`: 15ca, 15cl, 15da, 15dc, 15de, 15dg, 15di, 15dk, 15cp, 15cr, 15ct (their jobs below are now tightening + fact check, no Chrome). Still to run: 15cv, 15cx, 15do, 15dq, 15dt, 15cc, 15ce. This lane holds one Chrome slot while the runner runs them (from 16:20 UTC, 22 Dec). ChatGPT's attachment limit is about 85 card images in one go.
 
 *1b checks that start with a ChatGPT check in Chrome*
 - [x] 15ck **[Opus medium]** CS7, stage 1 ChatGPT check in Chrome (none was run at the Duet build; counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts); frees 15bt (done, Card checks, 22 Dec 2026: ChatGPT's points on the 8 cards saved in the check doc, not yet weighed: 15bt does that)
