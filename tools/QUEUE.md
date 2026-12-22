@@ -168,7 +168,8 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 *1b checks with no Chrome step*
 - [x] 15cd **[Opus high]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ay) (done, Card checks, 22 Dec 2026: 5 errors, 7 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
   - To review: 18 decisions taken as recommended in Biology Transport and Excretion Revision Cards - Duet check.md
-- [>] 15cf **[Opus high]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ba) (running, Card checks, 22 Dec 2026)
+- [x] 15cf **[Opus high]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ba) (done, Card checks, 22 Dec 2026: 3 errors, 7 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
+  - To review: 17 decisions taken as recommended in Biology Reproduction Revision Cards - Duet check.md
 - [ ] 15cg **[Opus high]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bb)
 - [ ] 15ch **[Opus high]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bc)
 - [ ] 15ci **[Opus high]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd)
@@ -187,7 +188,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026). All of them use Chrome, so the Chrome limit in the run rules applies. Each is free once its check in the Card checks lane is `[x]`: it applies the options taken in that check's doc, then rebuilds.
 
 - [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cd's report (ChatGPT points already weighed there), then the restyles (free: 15cd done 22 Dec 2026)
-- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cf* (waits for the fresh check 15cf and your answers to its decisions list)
+- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cf's report (ChatGPT points already weighed there), then the restyles (free: 15cf done 22 Dec 2026)
 - [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cg* (waits for the fresh check 15cg and your answers to its decisions list)
 - [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ch* (waits for the fresh check 15ch and your answers to its decisions list)
 - [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ci* (waits for the fresh check 15ci and your answers to its decisions list)
