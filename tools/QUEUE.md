@@ -254,7 +254,8 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 **Deep-space probe**
 
-- [>] 12h **[Fable high]** Space probe: design sign-off (in December, for its Fable steps) (running, Group tasks, 22 Dec 2026) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
+- [x] 12h **[Fable high]** Space probe: design sign-off (in December, for its Fable steps) (done, Group tasks, 22 Dec 2026: Master Map v1 (design) in the Project and on the PC, signed off as recommended; 12y is next)
+  - To review: 20 design decisions taken as recommended, in "Space Probe - Master Map v1 (design)" (Project doc and PC copy)
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [ ] 12aa **[Fable high]** Space probe: write *after 12y* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
