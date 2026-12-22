@@ -137,7 +137,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 18q **[Opus high]** IGCSE method and evaluate practice, markable (18f 34) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`; the trainer is 18x)
 - [x] 18w **[Opus medium]** One question on 7.17 in the Fission and Fusion Workout (from 18p) (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
 - [x] 18v **[Sonnet medium]** Fraction bars across the site (from 18t): run it alone, as it touches every page (done, School, 22 Dec 2026)
-- [>] 18x **[Opus high]** IGCSE plan-an-experiment trainer (18f 34, from 18q) (running, School, 22 Dec 2026)
+- [x] 18x **[Opus high]** IGCSE plan-an-experiment trainer (18f 34, from 18q) (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
 
 ## Decks lane (personal account, home PC linked)
 
