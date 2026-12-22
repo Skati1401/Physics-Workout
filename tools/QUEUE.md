@@ -168,7 +168,7 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
 
 - [x] 15aa **[Opus high]** CS8 (done, CS cards, 22 Dec 2026: 4 cards, Draft v1; 1b is now 15cl)
   - To review: 6 decisions taken as recommended in CS8 Boolean logic Cards - Check.md
-- [ ] 15ab **[Opus high]** CS9
+- [>] 15ab **[Opus high]** CS9 (running, CS cards, 22 Dec 2026)
 - [ ] 15ac **[Opus high]** CS10
 - [ ] 15ad **[Opus high]** CS11
 - [ ] 15ae **[Opus high]** CS12
