@@ -164,7 +164,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 - [?] R-oscillations-a **[Fable high]** 5.3 Oscillations (IAL): refresh scan (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 4 rows on the 5.3 Oscillations Refresh Scan review page, https://claude.ai/artifact/SSF2En5RE1JsVp2VVNECn4 (P01 first: the worked answers on 12 slides are given to 3 figures where the question's data have 2, and nine answers are out by one in the last figure, such as t = 1.66 s on slide 48 for a third of a 5.0 s period; then P02: answers and highlights on 16 slides are still theme orange, not amber; P03: one link to the Stop the Bridge Wobbling animation on slide 135; P04 is the Auto-fix row; the structure, notes, section-end questions and Equipment Orders table need nothing, and the Student Notes still match); then the fixes are made in R-oscillations (Alex lane)
 - [>] R-quantum-a **[Fable high]** IB E.1: refresh scan (running, Decks, 22 Dec 2026)
-- [ ] R-quantum-b **[Fable high]** IB E.2: refresh scan
+- [>] R-quantum-b **[Fable high]** IB E.2: refresh scan (running, Decks, 22 Dec 2026)
 - [ ] R-forces-a **[Fable high]** Unit 1 Forces (IG): refresh scan, last
 
 ## DT cards lane (personal account, home PC linked)
