@@ -68,7 +68,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 9am **[Opus high]** Upthrust animation: Questions and the Fluids Workout tab (nice to have: Unit 1 taught, Alex 20 Dec 2026) (done, School, 20 Dec 2026)
 - [x] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) (done, School, 20 Dec 2026; to check: the two rows in `tools/REVIEW.md`)
 - [x] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics (10i already did decisions 14 and 16 and took the Graph Trainer’s IAL and IB cards off `ial.html` and `ib.html`; still for R-site from group 6: make `graph-trainer.html` itself IGCSE and Year 9 only) (done, School, 22 Dec 2026: 18l groups 5 to 7 and decisions 2 and 9 done, the rest split into 18m to 18u below; moved from the Home lane by Alex, 22 Dec 2026)
-- [>] 18m **[Opus medium]** IGCSE and KS3: off spec, level and small fixes (18f) (running, School, 22 Dec 2026)
+- [x] 18m **[Opus medium]** IGCSE and KS3: off spec, level and small fixes (18f) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
 - [ ] 18r **[Opus high]** IB and IAL: off spec, level and level switches (18l groups 2, 8)
 - [ ] 18n **[Opus high]** IGCSE and KS3: repeats (18f 1, 6, 25 to 31)
 - [ ] 18u **[Opus high]** IB and IAL: repeats (18l decisions 10 to 13, 15)

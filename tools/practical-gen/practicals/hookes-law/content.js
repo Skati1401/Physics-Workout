@@ -253,16 +253,16 @@ function hookeGraph(label){
     {text:'Line A: it is the steepest line',why:'Line A is straight up to 8 N, so it obeys Hooke’s law at first. A rubber band never does.'},
     {text:'Line C: it reaches the largest extension',why:'Line C is straight up to 5 N, so it is a spring that obeys Hooke’s law at first.'},
     {text:'None: rubber bands obey Hooke’s law too',why:'A rubber band’s force–extension graph is curved, so extension is not proportional to force.'}
-  ],explain:'Lines A and C start as straight lines through the origin (springs obeying Hooke’s law). Line B is never straight: it stretches easily in the middle, then gets stiffer, which is what a rubber band does.'});
+  ],explain:'Lines A and C start as straight lines through the origin (springs obeying Hooke’s law). Line B is never straight: it stretches easily in the middle, then gets harder to stretch, which is what a rubber band does.'});
 }
 {
-  const body=act('graphs','Multiple choice','Which spring is stiffer?','');
-  createPredict({host:body,q:'Which spring is stiffer (harder to stretch), A or C?',options:[
+  const body=act('graphs','Multiple choice','Which spring is harder to stretch?','');
+  createPredict({host:body,q:'Which spring is harder to stretch, A or C?',options:[
     {text:'A: it needs more force for each centimetre',correct:true},
-    {text:'C: its line goes further across the graph',why:'Going further across means it stretched more, which makes it easier to stretch, not stiffer.'},
-    {text:'Neither: both start as straight lines',why:'Both obey Hooke’s law at first, but their lines have different slopes, so they are not equally stiff.'},
-    {text:'C: it has the lower limit of proportionality',why:'The limit tells you where the straight part ends, not how stiff the spring is.'}
-  ],explain:'On a force–extension graph (force up the side) the stiffer spring has the steeper line. Spring A needs 2 N for each centimetre; spring C needs only 0.5 N.'});
+    {text:'C: its line goes further across the graph',why:'Going further across means it stretched more, so it is easier to stretch.'},
+    {text:'Neither: both start as straight lines',why:'Both obey Hooke’s law at first, but their lines have different slopes, so they need different forces for the same extension.'},
+    {text:'C: it has the lower limit of proportionality',why:'The limit tells you where the straight part ends, not how hard the spring is to stretch.'}
+  ],explain:'On a force–extension graph (force up the side) the steeper line is the spring that is harder to stretch. Spring A needs 2 N for each centimetre; spring C needs only 0.5 N.'});
 }
 /* the same idea with the axes the other way round, as many exam papers draw it */
 const GR2={xMin:0,xMax:10,yMin:0,yMax:12,xTicks:[0,2,4,6,8,10],yTicks:[0,2,4,6,8,10,12],xLabel:'force (N)',yLabel:'extension (cm)',W:560,H:340};
@@ -284,24 +284,14 @@ function swapGraph(label){
   ]});
 }
 {
-  const body=act('graphs','Multiple choice','Stiffer, with the axes swapped','');
-  createPredict({host:body,q:'On this graph, which spring is stiffer (harder to stretch), P or Q?',options:[
+  const body=act('graphs','Multiple choice','Harder to stretch, with the axes swapped','');
+  createPredict({host:body,q:'On this graph, which spring is harder to stretch, P or Q?',options:[
     {text:'Q: it stretches less for each newton',correct:true},
     {text:'P: its line is the steeper one on the graph',why:'With extension up the side, a steeper line means more stretch for each newton, so P is easier to stretch.'},
-    {text:'P: it reaches a bigger extension',why:'A bigger extension for the same load means the spring is easier to stretch, not stiffer.'},
+    {text:'P: it reaches a bigger extension',why:'A bigger extension for the same load means the spring is easier to stretch.'},
     {text:'Neither: both are straight lines',why:'Both obey Hooke’s law, but they stretch by different amounts for the same load.'}
-  ],explain:'With extension up the side, the stiffer spring has the less steep line. Q stretches 0.5 cm for each newton; P stretches 1.2 cm.'});
+  ],explain:'With extension up the side, the steeper line is the spring that is easier to stretch. Q stretches 0.5 cm for each newton; P stretches 1.2 cm.'});
 }
-{
-  const body=act('graphs','Multiple choice','Is steeper always stiffer?','');
-  createPredict({host:body,q:'Ingrid says, “The steeper line is always the stiffer spring.” Is she right?',options:[
-    {text:'Only when force is up the side of the graph',correct:true},
-    {text:'Yes, on every force–extension graph',why:'Look at P and Q: with extension up the side, the steeper line (P) is the easier spring to stretch.'},
-    {text:'Only when extension is up the side of the graph',why:'With extension up the side, the steeper line stretches more for each newton, so it is less stiff.'},
-    {text:'No: stiffness cannot be seen on a graph',why:'You can see it from the slope; you just have to check which way round the axes are.'}
-  ],explain:'Always check the axes. Force up the side: steeper means stiffer. Extension up the side: steeper means easier to stretch.'});
-}
-
 /* ================= 4. RESULTS ================= */
 // A results table with the answer boxes in its own cells (Alex, 5 Nov 2026): rows are [given cells…], a cell
 // {a:answer, w:working} is a box. Check marks each box; a wrong one gets Show answer, which fills it in and shows its working.
@@ -408,6 +398,6 @@ function tableCalc(body,head,rows,unitNote){
     {text:'Use more loads, over a wider range',correct:true},
     {text:'Repeat the three readings and average them',why:'Repeating makes each reading more reliable, but three loads close together still cannot show that the graph curves.'},
     {text:'Use a longer ruler',why:'A longer ruler does not help: the problem is that he took too few loads, too close together.'},
-    {text:'Use a stiffer band so it stretches less',why:'A smaller stretch is harder to measure, and it still would not show the shape of the graph.'}
+    {text:'Use a thicker band so it stretches less',why:'A smaller stretch is harder to measure, and it still would not show the shape of the graph.'}
   ],explain:'A rubber band’s graph curves, but you only see this with enough readings over a wide range of loads. Three loads close together can look like a straight line.'});
 }
