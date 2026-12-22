@@ -45,7 +45,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 | Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
 | Odds | Small jobs that fit nowhere else | "Odds: run the lane" |
 
-**Pausing (Alex, 22 Dec 2026).** A lane with a line starting "**PAUSED until" under its heading claims nothing before that time, whether it has a runner or a one-job session. Look for the line every time you pull, before every claim. The sub-agent that is already running finishes its job and saves and pushes as usual; no job is stopped half-way and no sub-agent is started, not even to retake a `[>]` job. The runner then sets one check-in with `send_later` for the time on the line, tells Alex in one sentence that the lane is paused, and ends its turn; any other check-in that fires before then does nothing. At that time it pulls, deletes its own lane's PAUSED line if the time has passed (or waits again if the time was moved), retakes a `[>]` job of its lane that has no live sub-agent, and carries on. To pause: add the line under each lane's heading with the time in UTC. To end a pause early: delete the lines and tell each runner to carry on.
+**Pausing (Alex, 22 Dec 2026).** A lane with a line starting "**PAUSED until" under its heading claims nothing before that time, whether it has a runner or a one-job session. Look for the line every time you pull, before every claim. The sub-agent that is already running finishes its job and saves and pushes as usual; no job is stopped half-way and no sub-agent is started, not even to retake a `[>]` job. The runner then sets one check-in with `send_later` for the time on the line, tells Alex in one sentence that the lane is paused, and ends its turn; any other check-in that fires before then does nothing. At that time it pulls, deletes its own lane's PAUSED line if the time has passed (or waits again if the time was moved), retakes a `[>]` job of its lane that has no live sub-agent, and carries on. **If the line gives no time ("until Alex says to carry on"), nothing restarts by itself:** a check-in that was set earlier pulls, sees the line, sets no new check-in and ends; the lane carries on only when Alex says so in that chat, and the runner then deletes the line. To pause: add the line under each lane's heading with the time in UTC. To end a pause early: delete the lines and tell each runner to carry on.
 
 **How a lane runner works.** Alex opens one session per lane on the personal account, with this repo attached and the home PC linked, and says the lane's line. That session is the runner. It does no job itself:
 
@@ -135,7 +135,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 
 ## Decks lane (personal account, home PC linked)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report-and-fix`), **scan only**: the review doc and the review page rows, nothing in the deck changed. One at a time, never two at once (Alex, 17 Dec 2026). A refresh scan (the R- lines, split from the Home lane's refresh jobs on 22 Dec 2026) is the same pass on a deck that is already taught: it reads the deck's existing review doc first and reports only what falls short of today's skills and House style, never a row that is already settled.
 
@@ -158,7 +158,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 
 ## DT cards lane (personal account, home PC linked)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
@@ -177,7 +177,7 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
 
 ## CS cards lane (personal account, home PC linked)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now), then the two card plans. Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane. New jobs this lane adds take IDs from 15da on, so they never clash with another lane's (two lanes took the same IDs on 22 Dec 2026).
 
@@ -204,7 +204,7 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
 
 ## Card checks lane (personal account, home PC linked)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome jobs follow the Chrome limit in the run rules (at most 2 at once, across all lanes).
 
@@ -245,7 +245,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 
 ## Card rebuilds lane (personal account, home PC linked)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026). All of them use Chrome, so the Chrome limit in the run rules applies. Each is free once its check in the Card checks lane is `[x]`: it applies the options taken in that check's doc, then rebuilds.
 
@@ -338,7 +338,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Odds lane (personal account, home PC linked)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 - [x] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex (done, Odds, 22 Dec 2026: nearly all was already built; no new build job needed)
 - [x] 19f **[Alex]** Three decisions left from finished jobs (answered 22 Dec 2026: no IB workouts for topics not taught, 6s out of the School lane, yes to the Stars graph question, now 19g in the School lane)
@@ -346,7 +346,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 - [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
 - [x] 15b **[Opus medium]** D5 Smart materials, rebuild (done, Home, 16 Dec 2026)
@@ -408,7 +408,7 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 
 ## PC lane (personal account, home PC on; what is left after the run lanes were split off, 22 Dec 2026)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 
