@@ -215,7 +215,7 @@ An animation page opened on its own (not `?embed` in a workout) is for the teach
 
 The options and details below were in the `teaching-animations` skill until 17 Dec 2026; this section is now the one place for the teach kit.
 
-- **Student link:** `q:` gives the workout tab that frames the page, by level (e.g. `../space.html#seasons`; none at a level with no workout). The link reads "Student version with questions →".
+- **Student link:** `q:` gives the workout tab that frames the page, by level (e.g. `../earth-and-moon.html#seasons`; none at a level with no workout). The link reads "Student version with questions →".
 - **Title line:** back link, `<h1>` (26px), Draft tag, level switch and the student link on one line; no eyebrow.
 - **The picture** is as tall as the window allows with its controls still on screen (`fit()` on load, resize and font load).
 - **Options:** under the picture comes the strip, then the buttons and sliders. `strip:[ids]` for the strip, in order; `pic:[ids]` with `pin:'hide'` when the picture already does that job (click a chart bar in `weight-on-planets.html`, click a planet in `solar-system-scale.html`), or `pin:'tr'|'tl'|'br'|'bl'` to lay the block over that corner (Planet / Moon / Comet / Satellite in `orbits.html`). A choice can also be drawn in the SVG by the page: `seasons.html` draws the places as chips on the close-up (`.pchip`, `role="button"`, Enter/Space) and hides the Place buttons in `onLayout`. `trial:true` adds a Layout A | B | C switch (`?layout=`) when Alex wants to compare (A: all in the strip; C: a 250px column beside the picture).

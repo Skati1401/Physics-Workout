@@ -5,7 +5,7 @@
    The Do the Experiment tab frames animations/random-decay.html?show=measure&level=igcse, whose fixed readings (MEAS_SET.igcse)
    must match HL_SET below (tools/CORE-PRACTICALS.md, "Measure modes"; the IAL and IB pages are practicals/half-life-ial and
    practicals/half-life-ib). Question kinds modelled on the parts listed in tools/handoffs/5w-half-life.md; no past-paper data.
-   What half-life means, and half-life calculations without a graph, are in the 7a workout (Half-Life tab). 
+   What half-life means, and half-life calculations without a graph, are in the 7b workout (Half-Life tab). 
    Mark scheme wording check (TODO 5ad, 21 Nov 2026, school account): against Phy 14 Jan P1 Q11(b)(ii), 12(a) (remove the source,
    measure the background count rate, measure for a long time or repeat, subtract from each reading), Phy 16 Jan P2 Q6 (background
    subtracted; readings often because the activity changes quickly, short half-life, more points), Phy 23 May P1 Q1(c) (halving
