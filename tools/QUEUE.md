@@ -154,7 +154,8 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 
 Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
-- [>] 15ah **[Opus high]** D6b Making processes 2 (running, DT cards, 22 Dec 2026)
+- [x] 15ah **[Opus high]** D6b Making processes 2 (done, DT cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15cn)
+  - To review: 10 decisions taken as recommended in Making processes 2 Cards - Check.md
 - [ ] 15ai **[Opus high]** D7 Commercial manufacturing
 - [ ] 15aj **[Opus high]** D8 Product analysis
 - [ ] 15ak **[Opus high]** D9 Structures
@@ -200,6 +201,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 - [ ] 15by **[Opus high]** C8a, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
 - [ ] 15ca **[Opus high]** C8b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
 - [ ] 15cl **[Opus high]** CS8, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15cm
+- [ ] 15cn **[Opus high]** D6b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15co
 - [ ] 15cn **[Opus high]** CS9, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15co
 - [ ] 15cc **[Opus high]** B5 Respiration and gas exchange, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15ax)
 - [ ] 15ce **[Opus high]** B7 Co-ordination and response, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15az)
@@ -220,6 +222,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [ ] 15bz **[Opus medium]** C8a: apply your answers to the 15by decisions, then step 2 Rebuild *after 15by* (waits for the 15by check and your answers to its decisions list)
 - [ ] 15cb **[Opus medium]** C8b: apply your answers to the 15ca decisions, then step 2 Rebuild *after 15ca* (waits for the 15ca check and your answers to its decisions list)
 - [ ] 15cm **[Opus medium]** CS8: apply your answers to the 15cl decisions, then step 2 Rebuild *after 15cl* (waits for the 15cl check and your answers to its decisions list)
+- [ ] 15co **[Opus medium]** D6b: apply your answers to the 15cn decisions, then step 2 Rebuild *after 15cn* (waits for the 15cn check and your answers to its decisions list)
 - [ ] 15co **[Opus medium]** CS9: apply your answers to the 15cn decisions, then step 2 Rebuild *after 15cn* (waits for the 15cn check and your answers to its decisions list)
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
