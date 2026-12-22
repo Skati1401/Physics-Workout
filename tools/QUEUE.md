@@ -454,8 +454,8 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 - [ ] 21l **[Opus high]** Games engine split out of Battleships, then the classroom games skill *after 21j*
 - [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i*
-- [?] 21n **[Opus medium]** Battleships: installing a new version without pasting (clasp tried 22 Dec 2026: refused at the school Google sign-in, Alex is not asking the admin)
-  For Alex: clasp is out. Choose: (1) try having the script read its files from the Drive folder, so a new version needs no pasting; (2) keep pasting and close 21n.
+- [?] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and waits for Alex's first run
+  For Alex: do 21b to 21d from `Setup steps.txt` (version 1.2) in `Games\KS3\Battleships App\` on your PC: paste `Loader.gs` once, Firebase, run testLoader then testSetup, deploy. Then say "21n: Loader OK" or paste what testLoader said.
 - [ ] 21m **[Opus high]** Territory game *after 21k and 21l*
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [ ] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made*
