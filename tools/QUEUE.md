@@ -226,6 +226,8 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 
 ## Card rebuilds lane (personal account, home PC linked)
 
+**Paused (Alex, 22 Dec 2026):** claim no job in this lane until Alex has reviewed how the ChatGPT restyles are done (too many approval prompts). The facts for the review are at the end of 15as in `TODO.md`. Remove this line when he restarts the lane.
+
 **PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026). All of them use Chrome, so the Chrome limit in the run rules applies. Each is free once its check in the Card checks lane is `[x]`: it applies the options taken in that check's doc, then rebuilds.
@@ -233,7 +235,8 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cd's report (ChatGPT points already weighed there), then the restyles (free: 15cd done 22 Dec 2026) (done, Card rebuilds, 22 Dec 2026: 11 cards, Word file 12 pages, index Final; wrong icons painted out on cards 4 and 11, no ChatGPT fix rounds)
 - [x] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cf's report (ChatGPT points already weighed there), then the restyles (free: 15cf done 22 Dec 2026) (done, Card rebuilds, 22 Dec 2026: 12 cards, Word file 12 pages, index Final; six cards repaired by hand, no ChatGPT fix rounds)
   - To review: 17 decisions taken as recommended, in `Ced\Biology\Biology Reproduction Revision Cards - Duet check.md`
-- [>] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cg's report (ChatGPT points already weighed there), then the restyles (free: 15cg done 22 Dec 2026) (part done, Card rebuilds, 22 Dec 2026: changes applied, 10 new drafts and contact sheets on the PC; restyles running in the main session, Card rebuilds, 22 Dec 2026)
+- [x] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cg's report (ChatGPT points already weighed there), then the restyles (free: 15cg done 22 Dec 2026) (done, Card rebuilds, 22 Dec 2026: 10 cards, Word file 10 pages, index Final; one card repaired by hand)
+  - To review: 12 decisions taken as recommended, in `Ced\Biology\Biology Inheritance and Evolution Revision Cards - Duet check.md`
 - [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ch's report (ChatGPT points already weighed there), then the restyles (free: 15ch done 22 Dec 2026)
 - [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ci's report (ChatGPT points already weighed there), then the restyles (free: 15ci done 22 Dec 2026)
 - [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cj's report, then new restyles for all 6 (the "draft 2" files are out of date) (free: 15cj done 22 Dec 2026)
