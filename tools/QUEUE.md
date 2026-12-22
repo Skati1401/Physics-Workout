@@ -276,7 +276,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 15h **[Opus medium]** B9 Inheritance and evolution, fixes (done, Home, 16 Dec 2026)
 - [x] 15i **[Opus medium]** B10 Ecology, fixes (done, Home, 16 Dec 2026)
 - [x] 15j **[Opus medium]** B11 Biological resources, fixes (done, Home, 16 Dec 2026)
-**Lesson resources run at home (Alex, 17 Dec 2026):** lesson decks, student notes and question packs are Home or PC jobs, never School. Stage 1 deck reviews run one at a time, never two at once: they are the Decks lane now.
+**Lesson resources run at home (Alex, 17 Dec 2026):** lesson decks, student notes and question packs are Home or PC jobs, never School. No deck job is in this lane (Alex, 22 Dec 2026): stage 1 scans are the Decks lane, one at a time, and every fix, stage 2, notes and close-off is in the Alex lane, in his order.
 - [x] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes (done, Home, 20 Dec 2026)
 - [x] 15l **[Opus medium]** C4 Bonding, fixes (done, Home, 20 Dec 2026: Alex agreed all 5 decisions; cards 4, 7 and 8 changed; restyles and Word file are now 15as)
 - [x] 15m **[Opus medium]** C5 Air and reactivity series, fixes (done, Home, 20 Dec 2026: Alex agreed all 7; 5 cuts applied, Draft v3; restyles and Word file are now 15as)
@@ -302,15 +302,9 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
   - For Alex: answer the 18 decisions in `18l step 6 - findings list.md` (Site review folder), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. Real choices: 2 (IB/IAL workout size: 20 to 45 min, 9 tabs, split radioactive-decay), 8 (frame radiation-in-fields; new IAL Unit 4 workouts item), 9 (cut the Bridge Game from resonance-practical), 14 (max/min lines: cut the Data Skills tab), 16 (Graphs at IAL/IB: untick Plot and Spot an Anomaly). Decision 17 answered (20 Dec 2026): the Part 1 fixes for groups 2 to 8 are all OK as written. Alex answered the rest on 20 Dec 2026 (recorded in the findings list, "Answers to Part 2"): 1, 9 to 13, 15 as recommended; 2 IB/IAL workouts 20 to 40 min and up to 9 tabs, never remove equations from a Calculations tab, count it as 3 cards (about 4.5 min) in the time estimate, so nothing is split or trimmed, and radioactive-decay keeps its 10 tabs; 3 becomes SI base-units items, 4 dropped (new papers checked; Alex confirmed); 5 no; 8 no (no Unit 2 or 4 workouts, no radiation-in-fields frame; practicals fine); 16 yes; 18 yes if radioactive-decay stays within 40 min. Then 6: yes, swap one Which expression? MCQ into each of the 7 workouts; 7/14: merge data-skills and uncertainties into one Practical Paper trainer, now TODO 10i. All 18 answered; R-site acts on them.
 - [x] 12d **[Opus high]** Live teacher progress screen for the group tasks (done, 21 Dec 2026: live and checked on the site; the trial lesson is 12aq, Alex)
 
-**Refresh of taught material** (run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard). Split on 22 Dec 2026: each deck's stage 1 scan is its own job in the Decks lane; the lines here are what follows a scan, once Alex has chosen its rows.
+**Ced's earliest card sets** (the deck refresh jobs that were here are in the Alex lane: Alex, 22 Dec 2026):
 
-- [ ] R-thermal **[Opus high]** Unit 5 Solids, Liquids and Gases (IG), then IAL Thermodynamics, then IB B.5 *after R-thermal-a, -b and -c (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
-- [ ] R-nuclear **[Opus high]** Unit 7 Lessons 1 to 5 (IG), then IAL Nuclear Decay *after R-nuclear-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
-- [ ] R-magnetism **[Opus high]** Unit 6 (IG) *after R-magnetism-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
-- [ ] R-oscillations **[Opus high]** 5.3 Oscillations (IAL) *after R-oscillations-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
-- [ ] R-quantum **[Opus high]** IB E.1 and E.2 *after R-quantum-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [ ] R-cards **[Opus high]** Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
-- [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last *after R-forces-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [x] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project (done, Lesson Resources project, 20 Dec 2026)
 - [x] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore (nice to have: Unit 1 taught) (done, Home, 20 Dec 2026: `animations/upthrust.html` is live as a Draft; Alex’s points are in its row of `tools/REVIEW.md`)
 - [x] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore (nice to have: Unit 1 taught) (done, PC, 20 Dec 2026; to check: its row in `tools/REVIEW.md`)
@@ -421,6 +415,15 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 7. Electricity: 2r Unit 2
 8. Relativity: 2n A5
 9. *Not before the end of January 2027* (Alex, 21 Dec 2026): 2f C1 SHM close-off, whatever else is left above
+
+**Refresh of decks you have already taught** (moved from the Home lane, Alex 22 Dec 2026; no session starts one until Alex asks for it by name). After the list above, in whatever order Alex chooses. Each waits for its scan in the Decks lane and his choices on the review page; then the fixes he chose with deck-review-whole-deck, then lesson-student-notes and question-pack, only where the deck falls short of today's standard.
+
+- [ ] R-thermal **[Opus high]** Unit 5 Solids, Liquids and Gases (IG), then IAL Thermodynamics, then IB B.5 *after R-thermal-a, -b and -c (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-nuclear **[Opus high]** Unit 7 Lessons 1 to 5 (IG), then IAL Nuclear Decay *after R-nuclear-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-magnetism **[Opus high]** Unit 6 (IG) *after R-magnetism-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-oscillations **[Opus high]** 5.3 Oscillations (IAL) *after R-oscillations-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-quantum **[Opus high]** IB E.1 and E.2 *after R-quantum-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last *after R-forces-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 
 Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21a to 21g and 21i (Battleships setup, tests, question cull, first lesson); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
 
