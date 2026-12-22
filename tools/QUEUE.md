@@ -155,7 +155,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 - [?] R-thermal-c **[Fable high]** IB B.5: refresh scan (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 13 rows on the B5 Current and Circuits review page, https://claude.ai/artifact/2xYKSkd6U5cSUz1jjmv4TF (the one priority 1 row first: B10 slide 88's parallel-resistor derivation has ρ where 1/ρ should be; then B02 the 14 multiple-choice questions, five of which repeat pack questions since the packs were merged, with a plan for which seven stay and where; B01 emf is used from slide 33 and taught on 157; B04 seven practicals have no equipment slide; B08 the Student Notes file is the 9 Sep one, not the 21 Nov rebuild); then the fixes are made in R-thermal (Alex lane)
 - [>] R-nuclear-a **[Fable high]** Unit 7 Lessons 1 to 5 (IG): refresh scan (the whole deck was rescanned with the newer skills and fixed on 21 and 22 Dec 2026, item 2u, so this may find nothing: then tick it) (running, Decks, 22 Dec 2026)
-- [ ] R-nuclear-b **[Fable high]** IAL Nuclear Decay: refresh scan
+- [>] R-nuclear-b **[Fable high]** IAL Nuclear Decay: refresh scan (running, Decks, 22 Dec 2026)
 - [ ] R-magnetism-a **[Fable high]** Unit 6 Magnetism and Electromagnetism (IG): refresh scan
 - [ ] R-oscillations-a **[Fable high]** 5.3 Oscillations (IAL): refresh scan
 - [ ] R-quantum-a **[Fable high]** IB E.1: refresh scan
