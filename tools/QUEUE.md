@@ -174,7 +174,7 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
   - To review: 11 decisions taken as recommended in Electronics Cards - Check.md
 - [x] 15an **[Opus high]** D12 Designing and communicating (done, DT cards, 22 Dec 2026: 12 cards, Draft v1; 1b is now 15dq)
   - To review: 11 decisions taken as recommended in Designing and communicating Cards - Check.md
-- [ ] 15ds **[Opus high]** D13 Papers and boards (spec 1.4 and 1.5, about 2 cards; the gap found by the 15an coverage check)
+- [>] 15ds **[Opus high]** D13 Papers and boards (spec 1.4 and 1.5, about 2 cards; the gap found by the 15an coverage check) (running, DT cards, 22 Dec 2026)
 
 ## CS cards lane (personal account, home PC linked)
 
