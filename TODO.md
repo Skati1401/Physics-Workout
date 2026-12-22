@@ -273,6 +273,7 @@ Escape rooms, revision chains and other group tasks for lessons. Built with the 
 - [ ] **12aj** Riverside: integrity check (Opus high, a fresh chat). *After 12ai.* (added 20 Dec 2026)
 - [ ] **12bc** Riverside: apply the integrity check (Opus high, PC linked), as 12as did: Alex's answers to 12aj's findings go into the room source, tests, Word files and docs. If 12aj finds nothing to change, tick it. *After 12aj.* (added 22 Dec 2026)
 - [ ] **12ak** Riverside: Alex's play-through, then show the card (Alex). *After 12bc.* (added 20 Dec 2026)
+- [ ] **12bd** **Parked (Alex, 22 Dec 2026): a second, private GitHub repo.** Nice to have; do nothing until Alex asks. Two uses were discussed. (1) The answer-bearing sources, build scripts and tests of the escape rooms (now only in `D:\Claude\Group Work\`) would live there, so any chat could build, test and push a room with the home PC off; this site stays the public half. (2) `TODO.md`, `tools/QUEUE.md` and the notes could move there to be private. The catch: the to-do page could not be served from a private repo on the free plan, so the list would be read on github.com as plain text, and every chat's instructions on both accounts point at the public to-do, so it is a sizeable move; not during the two-day run. Not needed for the Apps Script apps (Battleships, MCQ app): their loader reads from Drive (21n). (added 22 Dec 2026)
 
 ## 13. IB Question Index (moved from the IB Spec Analysis project, 11 Dec 2026)
 
