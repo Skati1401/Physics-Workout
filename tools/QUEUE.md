@@ -141,8 +141,6 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 
 ## Decks lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (22 Dec 2026). The running job, R-quantum-b, finishes and is written up; then claim nothing: see "Pausing" above.**
-
 Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report-and-fix`), **scan only**: the review doc and the review page rows, nothing in the deck changed. One at a time, never two at once (Alex, 17 Dec 2026). A refresh scan (the R- lines, split from the Home lane's refresh jobs on 22 Dec 2026) is the same pass on a deck that is already taught: it reads the deck's existing review doc first and reports only what falls short of today's skills and House style, never a row that is already settled. **Equipment (Alex, 20 Dec 2026):** every deck gets one hidden “Equipment Orders” table after the contents slide, not a slide after each practical; E4's page (scanned 16 Dec) predates this, so its batch adds the table too.
 
 - [?] 2l **[Fable high]** E4 Fission, stage 1 review only (the scan was already done on 16 Dec 2026, in another project, and never recorded here: nothing left for this lane)
