@@ -265,7 +265,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
   - For Alex: answer the three decisions in `TODO.md` 19f (next line)
 - [?] 19f **[Alex]** Three decisions left from finished jobs
   - For Alex: the full list is `TODO.md` 19f. Recommended: (1) build no IB workouts for B.2, B.4, A.4, D.2 or D.4 now; (2) take 6s (IAL Unit 2 and 4 workouts) out of the School lane until you teach those units; (3) yes to one IAL Stars question on reading the peak off an intensity–frequency graph. Reply with the numbers to do differently.
-- [ ] 2x **[Opus medium]** E2 Quantum housekeeping
+- [>] 2x **[Opus medium]** E2 Quantum housekeeping (running, Odds, 22 Dec 2026)
 - [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
