@@ -151,7 +151,7 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
 
 Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now), then the two card plans. Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
-- [ ] 15aa **[Opus high]** CS8
+- [>] 15aa **[Opus high]** CS8 (running, CS cards, 22 Dec 2026)
 - [ ] 15ab **[Opus high]** CS9
 - [ ] 15ac **[Opus high]** CS10
 - [ ] 15ad **[Opus high]** CS11
