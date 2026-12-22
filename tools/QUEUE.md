@@ -122,7 +122,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 
 - [?] 2l **[Fable high]** E4 Fission, stage 1 review only (the scan was already done on 16 Dec 2026, in another project, and never recorded here: nothing left for this lane)
   - For Alex: choose the 14 rows on the E4 Fission review page, https://claude.ai/artifact/FGJK5GSXZDywkL4Q4t5HbF (D02, the section split, and D12, the IGCSE leftovers, first); then a session makes the stage 1 batch
-- [ ] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review only
+- [>] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review only (running, Decks, 22 Dec 2026)
 - [ ] 2n **[Fable high]** A5 Relativity, stage 1 review only
 - [ ] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan
 - [ ] R-thermal-b **[Fable high]** IAL Thermodynamics: refresh scan
