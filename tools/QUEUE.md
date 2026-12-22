@@ -403,7 +403,8 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 - [ ] 21l **[Opus high]** Games engine split out of Battleships, then the classroom games skill *after 21j*
 - [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i*
-- [ ] 21n **[Opus medium]** Battleships: trial installing a new version without pasting (clasp, or Index.html read from Drive) *after 21d; Alex at hand for the Google sign-in*
+- [?] 21n **[Opus medium]** Battleships: trial installing a new version without pasting (clasp) (built 22 Dec 2026; the first real run is Alex's)
+  For Alex: in `Games\KS3\Battleships App\clasp\` on your PC, follow `How to use clasp.txt`: (1) switch on the Google Apps Script API in your school account; (2) double-click "1 Sign in to clasp (once).bat"; (3) double-click "2 Upload the code.bat". Then say "21n: done" or "21n: failed" in a chat with the PC on; it reads `clasp_result.txt`.
 - [ ] 21m **[Opus high]** Territory game *after 21k and 21l*
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [ ] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made*
@@ -469,6 +470,6 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping *after R-quantum:* the last steps in `TODO.md` 2x (old files deleted 22 Dec 2026 with Alex's yes; moved here from the Odds lane)
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last *after R-forces-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 
-Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21b to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a, the questions Sheet, was done for you on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21n first (the clasp trial, which does 21b and the deploy in 21d if it works), then 21b to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a, the questions Sheet, was done for you on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
 
 Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
