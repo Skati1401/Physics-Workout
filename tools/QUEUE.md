@@ -179,7 +179,7 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
   - To review: 7 decisions taken as recommended in CS11 Networks Cards - Check.md
 - [x] 15ae **[Opus high]** CS12 (done, CS cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15dg)
   - To review: 6 decisions taken as recommended in CS12 Cyber security Cards - Check.md
-- [ ] 15af **[Opus high]** CS13
+- [>] 15af **[Opus high]** CS13 (running, CS cards, 22 Dec 2026)
 - [ ] 15ag **[Opus high]** CS14
 - [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 - [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
