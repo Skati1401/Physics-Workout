@@ -24,7 +24,7 @@ PAGES = {
     'current': {
         'file': 'electric-current-ib.html',
         'title': 'B.5 Current and Resistance Workout',
-        'store': 'ib-b5-resistance-v1',
+        'store': 'ib-b5-resistance-v2',
         'desc': 'IB Diploma Physics B.5 revision, part 1, with animations, calculations on every equation and exam-style multiple-choice questions: '
                 'current as a flow of charge carriers, I = &Delta;q/&Delta;t, V = W/q, conductors and insulators, the origin of resistance, R = V/I and Ohm&rsquo;s law, '
                 'ohmic and non-ohmic I&ndash;V characteristics, resistivity &rho; = RA/L, and power P = IV = I&sup2;R = V&sup2;/R.',
@@ -35,13 +35,13 @@ PAGES = {
             ('calc', 'Calculations', 'Calculations', B5, False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', B5, False),
             ('readgraph', 'Read the Graph MCQs', 'Read the Graph', B5, False),
-            ('ratio', 'Ratio MCQs', 'Ratios', B5, False),
+            ('ratio', 'Ratio MCQs', 'Ratios and Expressions', B5, False),
         ],
     },
     'circuits': {
         'file': 'electric-circuits-ib.html',
         'title': 'B.5 Circuits Workout',
-        'store': 'ib-b5-circuits-v2',
+        'store': 'ib-b5-circuits-v3',
         'desc': 'IB Diploma Physics B.5 revision, part 2, with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'series and parallel circuits, ammeters and voltmeters, potential dividers with LDRs, thermistors and potentiometers, '
                 'chemical and solar cells, emf and internal resistance with &epsilon; = I(R + r), and power in circuits.',
@@ -54,7 +54,7 @@ PAGES = {
             ('calc', 'Calculations', 'Calculations', B5, False),
             ('whichrow', 'Which Row? MCQs', 'Which Row?', B5, False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', B5, False),
-            ('ratio', 'Ratio MCQs', 'Ratios', B5, False),
+            ('ratio', 'Ratio MCQs', 'Ratios and Expressions', B5, False),
         ],
     },
 }

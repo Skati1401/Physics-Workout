@@ -11,7 +11,7 @@
    Which three MC kinds: counted in the IB Physics Question Index, C.5 MCs (56, 13 Dec 2026): choose the graph 10 + choose
    the diagram 6 (Pick the Graph); which statement 11 + recall 2 + what happens when 2 + I, II, III 2 (Explain); pick the
    correct row 11 (Which Row?); choose the expression 11 (nearly all HL f′ = f v/(v ± u) with u a fraction of v: those go to
-   the Calculations tab's HL cards, so they are not a fourth MCQ tab).
+   the Calculations tab's HL cards, so they are not a fourth MCQ tab; one is in Explain since 18t).
    Shares its kinds with 6h (IAL red-shift): the light calculation (dl_q1, dl_q2) and the light MCQs can be copied there.
    Question kinds modelled on (scenario, numbers and wording changed; nothing copied; R = reserved, for the kind only):
    Pick the Graph: P1 HL May 2016 Q25, Nov 2008 Q24, May 2006 TZ2 Q24 (f against t as a train passes); P1A SL May 2025 TZ1
@@ -24,7 +24,8 @@
    Q16 (observers ahead and behind an ambulance); P1 HL May 2024 TZ2 Q29 R, May 2011 TZ2 Q16 (radar, 2fv/c).
    Explain: P2 HL Nov 2013 Pt2 (f), Nov 2021 Q8(a), P1 HL May 2007 TZ2 Q24 (what the Doppler effect is); P1 HL May 2007 TZ1
    Q23, Nov 2014 Q14 (why the frequency changes); P1 HL May 2024 TZ1 Q29 R, May 2017 TZ2 Q29 (a falling frequency: the
-   motion); P1A HL Nov 2025 TZ1 Q23 R, P1 HL May 2022 TZ2 Q31 R (I, II and III for observers ahead and behind); P2 HL May
+   motion); which expression, HL (18t, 22 Dec 2026: P1 HL Nov 2012 Q17, May 2021 TZ2 Q28, May 2013 TZ2 Q15; in place of "Ahead and behind",
+   which Which Row? "In front and behind" and "A siren approaching" cover); P2 HL May
    2010 TZ1 B3 Pt2 (a)(iii) (why Δf/f = v/c fails at 0.9c).
    Calculations: P2 HL May 2014 TZ1 Q4(a)(ii), May 2012 TZ1 A4(a)(i), May 2019 TZ2 Q3(e) (moving source; the received
    wavelength); P2 HL May 2023 TZ2 Q8(c)(ii) R (the frequency sent from the frequency heard); P2 HL May 2012 TZ1 A4(a)(ii),
@@ -264,13 +265,13 @@ quickCheck('explain','Which statement is correct?',[
       {text:'Moving away from the loudspeaker and slowing down.',why:'Slowing down, it crosses the wavefronts a little more often each second, so the frequency rises back towards the note sent out.'},
       {text:'Moving towards the loudspeaker and speeding up.',why:'Moving towards the loudspeaker, the microphone crosses the wavefronts more often, so it detects a frequency higher than the note sent out.'}],
     explain:'A frequency lower than the source’s means the microphone is moving away from it, crossing the wavefronts less often. The faster it moves away, the lower the frequency, so a frequency that keeps decreasing means it is speeding up.'},
-  {title:'Ahead and behind',ctx:'A source of sound moves at a constant speed towards observer X and away from observer Y. X and Y are standing still.',
-    q:'Which statements are correct?<br>I. X observes a higher frequency than Y.<br>II. X measures a greater speed of sound than Y.<br>III. Y observes a longer wavelength than X.',
-    options:[{text:'I and III only',correct:true},
-      {text:'I and II only',why:'II is wrong: the speed of sound is set by the air, so X and Y measure the same speed. III is right: behind the source the wavefronts are further apart.'},
-      {text:'II and III only',why:'II is wrong: X and Y measure the same speed of sound. I is right: X, in front of the source, hears the higher frequency.'},
-      {text:'I, II and III',why:'II is wrong: the source changes the spacing of the wavefronts, not the speed of the sound.'}],
-    explain:'In front of the source (X) the wavefronts are closer together, behind it (Y) further apart, so Y observes the longer wavelength and X the higher frequency. Both measure the same speed of sound.'},
+  {title:HLB+' Which expression?',ctx:'A drone with a buzzer flies directly away from Mei at speed u<sub>s</sub>. Mei is standing still and hears a frequency f. The speed of sound is v.',
+    q:'Which expression gives the frequency that the buzzer sends out?',
+    options:[{text:FR('[[f(v + u<sub>s</sub>)|v]]'),correct:true},
+      {text:FR('[[fv|v + u<sub>s</sub>]]'),why:'That is smaller than f. The drone is moving away, so Mei hears a lower frequency than the buzzer sends out.'},
+      {text:FR('[[f(v − u<sub>s</sub>)|v]]'),why:'That would be right for a drone flying towards Mei. This one is moving away, so the wavefronts reaching her are further apart.'},
+      {text:FR('[[fv|v − u<sub>s</sub>]]'),why:'That is the frequency heard when a source that sends out f moves towards an observer. Here f is the frequency heard, and the source is moving away.'}],
+    explain:'For a source moving away, frequency heard = frequency sent × [[v|v + u<sub>s</sub>]]. So f = f₀[[v|v + u<sub>s</sub>]], which gives f₀ = [[f(v + u<sub>s</sub>)|v]]: higher than the frequency Mei hears.'},
   {title:'Too fast for the equation',q:'A galaxy is moving away from the Earth at 0.9c. Why can Δλ/λ ≈ v/c not be used to find the shift in its spectral lines?',
     options:[{text:'The equation is only valid when the speed of the source is much less than the speed of light.',correct:true},
       {text:'A galaxy moving away gives a blue-shift, and the equation is for red-shifts only.',why:'A galaxy moving away gives a red-shift. The equation works for both red-shifts and blue-shifts, but only for v ≪ c.'},

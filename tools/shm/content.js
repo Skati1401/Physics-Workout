@@ -19,6 +19,8 @@
    a moon, mass irrelevant); May 2025 TZ2 Q11, May 2016 Q24 (pendulum length and mass); Nov 2018 Q26, May 2009 TZ1 Q14 (period
    and energy table); May 2025 TZ2 Q16, Nov 2017 Q27 (energy with mass and amplitude); WPH15 Jun 2022 Q2, Oct 2024 Q6,
    Jan 2021 Q5, WPH05 Jan 2016 Q2.
+   Which expression? (IB, in the Ratio tab; 18t, 22 Dec 2026): P1 HL Nov 2011 Q18 (ω = 2π/T), P1 SL May 2019 TZ2 Q14 (the time between two
+   points of the motion), P1 SL Nov 2021 Q13.
    Explain: IB P1 May 2012 TZ1 Q9 and P2 definitions; May 2017 TZ2 Q13 (opposite directions); May 2022 TZ2 Q12 (zero together);
    Nov 2010 Q13 (independent of amplitude); May 2024 TZ1 Q13 (x and a in antiphase); May 2018 TZ1 Q14 (statements);
    6PH05 Jun 2012 Q4 (not SHM), WPH15 Jan 2022 Q1 and Jan 2024 Q4 (direction of a).
@@ -407,7 +409,14 @@ quickCheck('ratios','What happens if…',[
       {text:'[[1|4]]',why:'That would make the energy ([[1|4]])² = [[1|16]] as big.'},
       {text:'It stays the same',why:'The energy of an oscillation depends on its amplitude: E is proportional to A².'}],
     explain:'The energy is proportional to A², so A is proportional to √E. Half the energy gives an amplitude √([[1|2]]) = [[1|√2]] ≈ 0.71 times as big.'}
-]);
+].concat(IB?[
+  {title:'Which expression?',q:'A mass on a spring is pulled down and released. It moves with simple harmonic motion of angular frequency ω. Which expression gives the time from its release until it first reaches its maximum speed?',
+    options:[{text:'[[π|2ω]]',correct:true},
+      {text:'[[π|ω]]',why:'That is half a period. By then it is at the other extreme, momentarily at rest.'},
+      {text:'[[2π|ω]]',why:'That is a whole period: it is back where it was released, at rest.'},
+      {text:'[[ω|2π]]',why:'That is the frequency, f = [[ω|2π]], not a time.'}],
+    explain:'The mass is released from maximum displacement and is fastest at the equilibrium position, a quarter of a period later. T = [[2π|ω]], so the time is [[T|4]] = [[π|2ω]].'}
+]:[]));
 
 /* ================= 9. EXPLAIN (MC: definitions and statements) ================= */
 // The best four, one at a time (Alex, 6 Dec 2026): the definition, directions, what amplitude does not change (IB) or

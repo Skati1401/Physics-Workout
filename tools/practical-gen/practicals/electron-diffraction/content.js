@@ -13,7 +13,10 @@
    reserved, wording only) and the IAL Past Paper Index with its mark schemes (WPH13 June 2019 Q3(a)(b): measuring the
    ring on a curved screen, interference as a wave property; WPH13 June 2023 Q3(a): vernier calipers, reserved; WPH12
    Oct 2022 Q11, Oct 2023 Q15(a)(b)(iii): diffraction and interference, regular structure, λ similar to the atomic spacing,
-   higher p.d. → more momentum → shorter λ → smaller rings, reserved), and the IB mark schemes P2 HL Nov 2007 A4 (concentric rings with a central bright spot; v up, p up, λ down) and May 2022 TZ2 Q9 (wave properties; sin θ = λ/D, reserved), and on 22 Nov 2026 Nov 2008 B3 Pt2 (a probability wave with every particle, λ = h/p; atoms regularly arranged with a small separation; the measured λ the same as de Broglie's), Nov 2009 B4 Pt2 (maxima and minima, interfering like waves; combine E = p²/2m and p = h/λ), Nov 2010 B1 Pt2 and May 2015 TZ1 Q7 Pt2 (bright and dark rings, constructive and destructive, interference characteristic of waves). No question copies a paper's scenario or numbers. */
+   higher p.d. → more momentum → shorter λ → smaller rings, reserved), and the IB mark schemes P2 HL Nov 2007 A4 (concentric rings with a central bright spot; v up, p up, λ down) and May 2022 TZ2 Q9 (wave properties; sin θ = λ/D, reserved), and on 22 Nov 2026 Nov 2008 B3 Pt2 (a probability wave with every particle, λ = h/p; atoms regularly arranged with a small separation; the measured λ the same as de Broglie's), Nov 2009 B4 Pt2 (maxima and minima, interfering like waves; combine E = p²/2m and p = h/λ), Nov 2010 B1 Pt2 and May 2015 TZ1 Q7 Pt2 (bright and dark rings, constructive and destructive, interference characteristic of waves). No question copies a paper's scenario or numbers.
+   18t (22 Dec 2026): the 6-mark "describe how" part (an IAL kind) is now three short IB parts, marked on the page: (g) why the mean of several
+   readings (P3 HL Nov 2020 Q2(c)(i), May 2019 TZ2 Q3(b)), (h) percentage uncertainty in a wavelength (P3 HL May 2019 TZ2 Q3(a)) and (i) a zero
+   error (P3 HL May 2016 Q2(b)(i), Nov 2020 Q2(c)(ii); P1B HL Nov 2025 TZ1 Q1(a)(i), reserved, kind only). The old (h) is (j). */
 function examPart(body,head,q,bullets){
   body.appendChild(mk('p','sub',head));
   body.appendChild(mk('p','',FR(q)));
@@ -21,6 +24,8 @@ function examPart(body,head,q,bullets){
   d.innerHTML='<summary>Check your answer</summary><div><ul>'+bullets.map(b=>'<li>'+FR(b)+'</li>').join('')+'</ul></div>';
   body.appendChild(d);
 }
+// one short multiple-choice exam part, marked on the page (18t: no free writing)
+function examPick(body,head,o){body.appendChild(mk('p','sub',head));createPredict(Object.assign({host:body},o));}
 function resTable(head,rows){
   const t=mk('div','table-scroll');
   t.innerHTML='<table class="units res-tbl"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
@@ -201,15 +206,24 @@ calcCards('calculate',[
     'λ = [[h|p]], so the de Broglie wavelength of the electrons decreases.',
     'So the diffraction angle is smaller and the diameter of the rings decreases (the rings get closer together).'
   ]);
-  examPart(body,'(g) 6 marks','Describe how Kenji could measure the diameter of a ring accurately at each voltage. Include one safety precaution.',[
-    'Set V on the supply and read it; darken the room so the rings show clearly.',
-    'Use vernier calipers (or dividers transferred to a ruler, or a flexible tape) because the screen is curved; this also gives a smaller resolution than a ruler.',
-    'Measure the diameter of the ring and halve it for the radius if needed, rather than measuring from the centre.',
-    'Measure to the middle (brightest part) of the ring, in several orientations, and take the mean.',
-    'Repeat for at least five values of V across the range (e.g. 2 to 5 kV).',
-    'Safety: switch off the high-voltage supply before changing connections / do not touch the terminals while it is on.'
-  ]);
-  examPart(body,'(h) 2 marks','State why the distance from the graphite to the screen must stay the same for every reading, and why the tube must be evacuated.',[
+  examPick(body,'(g) 1 mark',{q:'Kenji measures the diameter of the ring in four different directions and takes the mean. Why?',options:[
+    {text:'To reduce the effect of random errors in his measurements',correct:true},
+    {text:'To remove any zero error of the calipers',why:'A zero error is systematic: it makes every reading wrong by the same amount, so the mean is wrong by that amount too.'},
+    {text:'To allow for the distance from the graphite to the screen',why:'That distance is the same in every direction. It is allowed for in the equation, not by repeating the reading.'},
+    {text:'To give the calipers a smaller resolution',why:'The resolution is the smallest change the calipers can show. It does not depend on how many readings are taken.'}
+  ],explain:'Each reading is a little too large or a little too small, because the bright line has some width. Averaging several readings reduces the effect of these random errors, and it also shows whether the ring is circular.'});
+  body.appendChild(mk('p','sub','(h) 2 marks'));
+  createCalc({host:body,questions:[
+    {q:FR('At 2.0 kV the diameter is D = 3.6 ± 0.1 cm, and the distance to the screen is L = 14.0 ± 0.2 cm. Kenji finds the wavelength from λ = [[dD|2L]], where d is known exactly. Calculate the percentage uncertainty in λ, to 2 significant figures.'),unit:'%',answer:4.2,working:'D = 3.6 ± 0.1 cm<br>L = 14.0 ± 0.2 cm<br>percentage uncertainty in λ = ?||percentage uncertainty in D = [[0.1|3.6]] × 100 = 2.78 %<br>percentage uncertainty in L = [[0.2|14.0]] × 100 = 1.43 %<br>percentage uncertainty in λ = 2.78 + 1.43<br>percentage uncertainty in λ = 4.2 %',
+     hints:['Find the percentage uncertainties in D and in L.','For a product or a quotient, add the percentage uncertainties. The 2 and d have none.']}
+  ]});
+  examPick(body,'(i) 1 mark',{q:'With their jaws closed, the calipers read 0.1 cm, and Kenji does not correct for this. Which statement about this error is correct?',options:[
+    {text:'It is a systematic error, and repeating the readings does not reduce it',correct:true},
+    {text:'It is a systematic error, and repeating the readings reduces it',why:'It is systematic, but every repeat is too large by the same 0.1 cm, so the mean is too.'},
+    {text:'It is a random error, and repeating the readings reduces it',why:'A random error makes some readings too large and some too small. This one makes every reading too large by the same amount.'},
+    {text:'It is a random error, and repeating the readings does not reduce it',why:'Repeating does not reduce it, but because it is systematic: every reading is too large by the same amount.'}
+  ],explain:'This is a zero error, which is a systematic error: every reading is too large by 0.1 cm, so averaging does not reduce it. Kenji should subtract 0.1 cm from each reading.'});
+  examPart(body,'(j) 2 marks','State why the distance from the graphite to the screen must stay the same for every reading, and why the tube must be evacuated.',[
     'D = 2L tan θ, so D depends on L as well as on λ; L must be fixed for D to change only because of V.',
     'Without a vacuum the electrons would collide with gas molecules and be scattered or stopped, so no clear pattern would form.'
   ]);

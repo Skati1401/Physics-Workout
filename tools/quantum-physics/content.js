@@ -20,7 +20,8 @@
    Q35 R (Compton: energy and wavelength); Nov 2025 TZ1 Q36 R (two particles through the same p.d.).
    Ratios: P1 HL May 2011 TZ1 Q29, May 2013 TZ1 Q29, May 2015 TZ2 Q29 (λ when the p.d. changes); May 2012 TZ2 Q29 (electron
    and proton, same kinetic energy); Nov 2007 Q37, Nov 2010 Q32 (two particles, same λ); May 2025 TZ2 Q35 R, Nov 2019 Q38
-   (photon rate and momentum); Nov 2022 Q37 R (E_max at a multiple of the threshold frequency). The first two kinds are cut (18u, 22 Dec
+   (photon rate and momentum); Nov 2022 Q37 R (E_max at a multiple of the threshold frequency); which expression (18t, 22 Dec 2026: P1 HL Nov 2015 Q28,
+   May 2010 TZ1 Q28). The first two kinds are cut (18u, 22 Dec
    2026): Which Row? asks the same changes (Raise the voltage, A proton and an electron).
    Pattern questions (10 Dec 2026, from the index check: the workout had none on the pattern itself): Which Row? "Raise the
    voltage" replaced "Double the frequency" (Ratios "Above the threshold" covers E_max scaling), modelled on P1 HL Nov 2024 Q38 R
@@ -255,7 +256,7 @@ quickCheck('whichrow','Which row is correct?',[
 ]);
 
 /* ================= 6. RATIOS ================= */
-quickCheck('ratio','Ratios',[
+quickCheck('ratio','Ratios and expressions',[
   {title:'Same wavelength',q:'Particle X has twice the mass of particle Y. They have the same de Broglie wavelength. What is [[kinetic energy of X|kinetic energy of Y]]?',
     options:[{text:FR('[[1|2]]'),correct:true},
       {text:'2',why:'That is upside down. The same wavelength means the same momentum, and E<sub>k</sub> = [[p²|2m]] is smaller for the larger mass.'},
@@ -273,6 +274,12 @@ quickCheck('ratio','Ratios',[
       {text:FR('[[5K|3]]'),why:EM+' is not proportional to f: the work function hf₀ is taken off first, '+EM+' = h(f − f₀).'},
       {text:'K',why:'The energy of each photon is larger, so the electrons leave with more kinetic energy.'},
       {text:FR('[[4K|3]]'),why:'Take hf₀ off both: '+EM+' = h(3f₀ − f₀) = 2hf₀ and h(5f₀ − f₀) = 4hf₀.'}],
-    explain:EM+' = hf − Φ = h(f − f₀). At 3f₀ it is 2hf₀ = K; at 5f₀ it is 4hf₀ = 2K.'}
+    explain:EM+' = hf − Φ = h(f − f₀). At 3f₀ it is 2hf₀ = K; at 5f₀ it is 4hf₀ = 2K.'},
+  {title:'Which expression?',q:'The threshold wavelength of a metal is λ₀. Light of a shorter wavelength λ releases photoelectrons from it. Which expression gives the stopping potential V<sub>s</sub>?',
+    options:[{text:FR('[[hc|e]]([[1|λ]] − [[1|λ₀]])'),correct:true},
+      {text:FR('hc([[1|λ]] − [[1|λ₀]])'),why:'That is '+EM+', an energy in joules. The stopping potential is V<sub>s</sub> = [['+EM+'|e]].'},
+      {text:FR('[[hc|e]]([[1|λ₀]] − [[1|λ]])'),why:'λ is shorter than λ₀, so [[1|λ]] is larger than [[1|λ₀]] and this is negative. Take the work function from the photon energy.'},
+      {text:FR('[[hc|e(λ₀ − λ)]]'),why:'It is the energies [[hc|λ]] and [[hc|λ₀]] that subtract, not the wavelengths.'}],
+    explain:'The photon energy is [[hc|λ]] and the work function is Φ = [[hc|λ₀]]. eV<sub>s</sub> = '+EM+' = [[hc|λ]] − [[hc|λ₀]], so V<sub>s</sub> = [[hc|e]]([[1|λ]] − [[1|λ₀]]).'}
 ]);
 $$('.qc-item .pred-q').forEach(p=>{p.innerHTML=FR(p.innerHTML);});

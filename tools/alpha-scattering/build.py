@@ -21,7 +21,7 @@ LEVELS = {
     'ib': {
         'file': 'alpha-scattering.html',
         'title': 'E.1 Structure of the Atom Workout',
-        'store': 'ib-e1-atom-v3',
+        'store': 'ib-e1-atom-v4',
         'desc': 'IB Diploma Physics E.1 structure of the atom revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'the Geiger&ndash;Marsden&ndash;Rutherford experiment and the nuclear model, nuclear notation, emission and absorption spectra and discrete energy levels with E = hf, '
                 'and at HL the distance of closest approach, R = R&#8320;A&sup1;&frasl;&sup3;, nuclear density, deviations from Rutherford scattering and the Bohr model of hydrogen.',
@@ -35,7 +35,7 @@ LEVELS = {
             ('calc', 'Calculations', 'Calculations', '<b>E.1</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>E.1</b>', False),
             ('readdiagram', 'Read the Diagram MCQs', 'Read the Diagram', '<b>E.1</b>', False),
-            ('ratio', 'Ratio MCQs', 'Ratios', '<b>E.1</b>', False),
+            ('ratio', 'Ratio MCQs', 'Ratios and Expressions', '<b>E.1</b>', False),
         ],
     },
     'ial': {

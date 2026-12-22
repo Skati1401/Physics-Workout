@@ -8,7 +8,11 @@
    Mark scheme wording check (TODO 5ad, 21 Nov 2026, school account): against P2 SL May 2022 TZ2 Q5(a) (background count rate is
    subtracted from each reading) and P3 SL Nov 2023 TZ2 Q2 (the curve levels off because background radiation is present; read the
    background, then the half-life). Exam (a), (d), (f) already matched; one card reworded. P2 HL May 2021 TZ1 Q7(c) (compare
-   methods for a short and a very long half-life) has no part on this page. */
+   methods for a short and a very long half-life) has no part on this page.
+   18t (22 Dec 2026): the 6-mark "describe how" part (an IAL kind) is now three short IB parts, marked on the page: (h) why the detector must be
+   close to an alpha source (P2 Nov 2025 TZ3 Q4(a)(iv), reserved, kind and wording only), (i) the test for exponential decay (P1B Nov 2025 TZ1
+   Q3(b)(i), reserved, kind only) and (j) a mean with half the range as its uncertainty (P1B May 2025 TZ2 Q1(c), reserved, kind only). The old
+   HL parts (i) and (j) are (k) and (l). */
 function examPart(body,head,q,bullets){
   body.appendChild(mk('p','sub',head));
   body.appendChild(mk('p','',FR(q)));
@@ -16,6 +20,8 @@ function examPart(body,head,q,bullets){
   d.innerHTML='<summary>Check your answer</summary><div><ul>'+bullets.map(b=>'<li>'+FR(b)+'</li>').join('')+'</ul></div>';
   body.appendChild(d);
 }
+// one short multiple-choice exam part, marked on the page (18t: no free writing)
+function examPick(body,head,o){body.appendChild(mk('p','sub',head));createPredict(Object.assign({host:body},o));}
 function resTable(head,rows){
   const t=mk('div','table-scroll');
   t.innerHTML='<table class="units res-tbl"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
@@ -213,7 +219,7 @@ calcCards('calculate',[
 
 /* ================= EXAM PRACTICE ================= */
 {
-  const body=act('exam','Exam style','The half-life of a radioactive sample','Leon measures the background as 150 counts in 300 s. He then fixes a radioactive sample in front of a GM tube and counts for 10 s, starting a count every 50 s. One reading is missing. Parts (i) and (j) are for HL.');
+  const body=act('exam','Exam style','The half-life of a radioactive sample','Leon measures the background as 150 counts in 300 s. He then fixes a radioactive sample in front of a GM tube and counts for 10 s, starting a count every 50 s. One reading is missing. Parts (k) and (l) are for HL.');
   body.appendChild(resTable(['t (s)','0','50','100','150'],[['Count in 10 s','645','326',null,'86']]));
   examPart(body,'(a) 2 marks','Outline how Leon should correct his count rates for background radiation.',[
     'Measure the count with the sample removed (shut in its lead box, or far away) for a long time, and work out the background count rate.',
@@ -243,23 +249,31 @@ calcCards('calculate',[
     'Radioactive decay is random: nobody can say which nucleus will decay next, or when, so each count is a little above or below the expected value.',
     'Use a sample that gives larger counts (a more active sample, or the tube closer to it): the random variation is then a smaller fraction of each count.'
   ]);
-  examPart(body,'(h) 6 marks','Describe how Leon should carry out this investigation to obtain an accurate value for the half-life. Include how he should use his results and one safety precaution.',[
-    'Measure the background count with the sample shielded (or far away) for several minutes, and find the background count rate.',
-    'Fix the sample and the GM tube in holders, close together, and keep the distance the same throughout.',
-    'Count for a fixed short time (e.g. 10 s) at regular intervals, recording the time each count starts.',
-    'Carry on for at least two or three half-lives, or until the count is close to background.',
-    'Subtract the background count rate from each count rate.',
-    'Plot the corrected count rate against time and draw a smooth curve of best fit.',
-    'Read off the time for the count rate to halve from several places on the curve, and take the mean.',
-    'Safety: handle the sample with tongs (or keep it at arm’s length), keep it in its lead box when not in use, never point it at anyone.'
-  ]);
-  // (i) and (j) sit in their own box, so the SL | HL switch can hide them and an SL student can still finish the tab
+  examPick(body,'(h) 1 mark',{q:'Leon repeats the experiment with a sample that gives out only alpha particles. Why must the GM tube be within a few centimetres of this sample?',options:[
+    {text:'Alpha particles are absorbed by a few centimetres of air',correct:true},
+    {text:'The sample decays more slowly when the tube is further away',why:'Decay is spontaneous: nothing outside the nucleus changes it, so the distance to the tube makes no difference.'},
+    {text:'The background count rate is greater further from the sample',why:'The background comes from the surroundings. It does not depend on the distance to the sample.'},
+    {text:'Alpha particles have no charge, so they are hard to detect',why:'An alpha particle has a charge of +2e and is strongly ionizing. Once it is inside the tube it is easily detected.'}
+  ],explain:'Alpha particles have a short range: they ionize so many atoms along their path that a few centimetres of air absorbs them. Further away, the tube would count only the background.'});
+  examPick(body,'(i) 1 mark',{q:'Leon plots the corrected count rate against time. Which feature of his graph shows that the decay is exponential?',options:[
+    {text:'The count rate takes the same time to halve wherever he starts on the curve',correct:true},
+    {text:'The count rate falls by the same amount every 50 s',why:'That would be a straight line. In an exponential decay the count rate falls by the same fraction in equal times.'},
+    {text:'The curve levels off at the background count rate',why:'The background has already been subtracted, so the corrected count rate falls towards zero.'},
+    {text:'The curve is steepest at the start',why:'That is true, but it is true of many other curves as well. The test is whether the half-life is constant.'}
+  ],explain:'A constant half-life is the test for exponential decay: the count rate takes the same time to fall to half from any starting value.'});
+  body.appendChild(mk('p','sub','(j) 2 marks'));
+  createCalc({host:body,questions:[
+    {q:'Leon reads the half-life from four places on his curve: 48 s, 53 s, 47 s and 52 s. Calculate the mean half-life.',unit:'s',answer:50,working:'readings = 48 s, 53 s, 47 s, 52 s<br>mean T<sub>½</sub> = ?||mean T<sub>½</sub> = [[48 + 53 + 47 + 52|4]]<br>mean T<sub>½</sub> = [[200|4]]<br>mean T<sub>½</sub> = 50 s'},
+    {q:'Use the range of the readings to find the absolute uncertainty in the half-life.',unit:'s',answer:3,working:'largest reading = 53 s<br>smallest reading = 47 s<br>absolute uncertainty = ?||range = 53 − 47 = 6 s<br>absolute uncertainty = [[range|2]]<br>absolute uncertainty = [[6|2]]<br>absolute uncertainty = 3 s<br>T<sub>½</sub> = 50 ± 3 s',
+     hints:['Range = largest reading − smallest reading.','The absolute uncertainty is half the range.']}
+  ]});
+  // (k) and (l) sit in their own box, so the SL | HL switch can hide them and an SL student can still finish the tab
   const hlx=mk('div','act-body hl-only');body.appendChild(hlx);
-  hlx.appendChild(mk('p','sub','(i) HL, 2 marks'));
+  hlx.appendChild(mk('p','sub','(k) HL, 2 marks'));
   createCalc({host:hlx,questions:[
     {q:'Calculate the decay constant of the sample. Use a half-life of 50 s.',unit:'s⁻¹',answer:0.0139,working:'T<sub>½</sub> = 50 s<br>λ = ?||T<sub>½</sub> = [[ln 2|λ]]<br>50 = [[0.6931|λ]]<br>λ = [[0.6931|50]]<br>λ = 0.0139 s⁻¹'}
   ]});
-  examPart(hlx,'(j) HL, 3 marks','Explain how Leon could use a straight-line graph of his results to find the decay constant.',[
+  examPart(hlx,'(l) HL, 3 marks','Explain how Leon could use a straight-line graph of his results to find the decay constant.',[
     'Plot ln (corrected count rate) against t.',
     'The count rate is proportional to N, and N = N<sub>0</sub>e<sup>−λt</sup>, so ln (count rate) = ln (initial count rate) − λt: a straight line.',
     'λ = −gradient of the line of best fit. The line uses every reading, so the random scatter is averaged out.'

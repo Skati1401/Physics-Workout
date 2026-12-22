@@ -30,7 +30,7 @@ C = {
         ('calc', 'Calculations', 'Calculations', '<b>E.2</b>', False),
         ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>E.2</b>', False),
         ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>E.2</b>', False),
-        ('ratio', 'Ratio MCQs', 'Ratios', '<b>E.2</b>', False),
+        ('ratio', 'Ratio MCQs', 'Ratios and Expressions', '<b>E.2</b>', False),
     ],
 }
 

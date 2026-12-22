@@ -22,7 +22,7 @@ LEVELS = {
     'ib': {
         'file': 'radioactive-decay.html',
         'title': 'E.3 Radioactive Decay Workout',
-        'store': 'ib-e3-decay-v5',
+        'store': 'ib-e3-decay-v6',
         'desc': 'IB Diploma Physics E.3 radioactive decay revision with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'the penetration and ionizing ability of alpha, beta and gamma radiation, decay equations with &beta;&minus;, &beta;+, neutrinos and antineutrinos, '
                 'random and spontaneous decay, half-life and background count rate with integer half-lives, carbon dating, and at HL the decay constant, '

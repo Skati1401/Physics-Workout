@@ -20,8 +20,9 @@
    IB Read the Diagram: P1 HL 12 Nov Q23, 25 May TZ2 Q32 R (longest wavelength); 09 May TZ1 Q28, 25 May TZ3 Q32 R (number of
    lines); 14 May TZ2 Q30, 10 May TZ2 Q29 (row: longest wavelength and highest frequency); 24 Nov Q20 R (lowest frequency
    absorbed); 06 Nov Q34, 23 May TZ1 Q21 R (the emission spectrum of a three-level atom).
-   IB Ratios: P1 HL 06 May TZ1 Q35 (ratio of frequencies); 18 May TZ1 Q40 (energy and the closest approach); 14 May TZ1 Q31
-   (charge and the closest approach); 25 May TZ3 Q33 R, 22 Nov Q40 R (radius and density for 8 times the nucleons);
+   IB Ratios: P1 HL 06 May TZ1 Q35 (ratio of frequencies); 18 May TZ1 Q40 (energy and the closest approach); 14 May TZ1 Q29,
+   20 Nov Q21, 12 May TZ1 Q30 (which expression, from the energy levels: 18t, 22 Dec 2026, in place of "Fewer protons", 14 May TZ1 Q31, which used
+   the closest-approach equation a second time); 25 May TZ3 Q33 R, 22 Nov Q40 R (radius and density for 8 times the nucleons);
    23 May TZ1 Q38 R (Bohr speeds, mvr = nh/2π).
    IAL Explain: WPH14 Jun 2021 Q2, Jan 2022 Q8, Jun 2023 Q8 (not a valid conclusion); Jan 2020 Q15(a) (vacuum); Oct 2021
    Q13(b) (thin foil); Oct 2022 Q15(a) (why alpha particles); Oct 2020 Q14(b) (the sign of the charge). All R.
@@ -339,25 +340,26 @@ if(IB){
   sketchQs('readdiagram');
 
 /* ================= 8. RATIOS (IB) ================= */
-  quickCheck('ratio','Ratios',[
+  quickCheck('ratio','Ratios and expressions',[
     {title:'Two photons',ctx:lvAx,pre:DX,q:'What is [[frequency of the photon from n\u00a0=\u00a03 to n\u00a0=\u00a01|frequency of the photon from n\u00a0=\u00a02 to n\u00a0=\u00a01]]?',
       options:[{text:FR('[[4|3]]'),correct:true},
         {text:FR('[[3|4]]'),why:'That is upside down: n = 3 to n = 1 is the bigger gap, so its photon has the higher frequency.'},
         {text:FR('[[1.6|3.0]]'),why:'Those are the levels’ energies. f = [[E|h]] uses the difference in energy: 5.6 eV and 4.2 eV.'},
         {text:'2',why:'The frequency depends on the energy gap, not on the number n of the level.'}],
       explain:'E = hf, so f is proportional to the gap: [[5.6|4.2]] = [[4|3]].'},
+    {title:'Which expression?',ctx:'An atom has three energy levels. An electron that falls from the highest level to the lowest emits a photon of wavelength λ₁. One that falls from the highest level to the middle level emits a photon of wavelength λ₂.',
+      q:'Which expression gives the wavelength of the photon emitted when an electron falls from the middle level to the lowest?',
+      options:[{text:FR('[[λ₁λ₂|λ₂ − λ₁]]'),correct:true},
+        {text:'λ₂ − λ₁',why:'It is the photon energies that subtract, not the wavelengths, and E = [[hc|λ]].'},
+        {text:FR('[[λ₁λ₂|λ₁ + λ₂]]'),why:'That comes from adding the two photon energies. The largest gap is already the sum of the two smaller ones, so subtract.'},
+        {text:FR('[[1|λ₁]] − [[1|λ₂]]'),why:'That is [[1|λ]]. Turn it upside down to find λ.'}],
+      explain:'The energy gaps add: [[hc|λ₁]] = [[hc|λ₂]] + [[hc|λ]], so [[1|λ]] = [[1|λ₁]] − [[1|λ₂]] = [[λ₂ − λ₁|λ₁λ₂]] and λ = [[λ₁λ₂|λ₂ − λ₁]].'},
     {title:HLB+' More energy',q:'The kinetic energy of the alpha particles is doubled. What happens to the distance of closest approach in a head-on collision?',
       options:[{text:'It halves',correct:true},
         {text:'It doubles',why:'A faster alpha particle gets closer before it stops, not further away.'},
         {text:'It falls to a quarter',why:'The potential energy is [[kq₁q₂|d]], which depends on [[1|d]], not [[1|d²]]: doubling the energy halves d.'},
         {text:'It stays the same',why:'More kinetic energy has to be turned into more potential energy, so the alpha particle must get closer.'}],
       explain:'At closest approach '+EK+' = [[kq₁q₂|d]], so d is proportional to [[1|'+EK+']]: twice the energy, half the distance.'},
-    {title:HLB+' Fewer protons',q:'Gold (79 protons) is replaced by tin (50 protons), with the same kinetic energy. What is the distance of closest approach now?',
-      options:[{text:FR('[[50|79]] of the distance for gold'),correct:true},
-        {text:FR('[[79|50]] of the distance for gold'),why:'A smaller charge repels less strongly, so the alpha particle gets closer: the distance goes down.'},
-        {text:'The same as for gold',why:'The potential energy at a given distance depends on the charge of the nucleus: less charge, so the alpha gets closer.'},
-        {text:FR('([[50|79]])² of the distance for gold'),why:'d = [[kq₁q₂|'+EK+']] is proportional to the charge q₂ = Ze, not to its square.'}],
-      explain:'d = [[kq₁q₂|'+EK+']], so d is proportional to the nuclear charge: [[50|79]] of the distance for gold.'},
     rowQ({title:HLB+' Eight times the nucleons',q:'Nucleus P has radius R and density ρ. Nucleus Q has 8 times as many nucleons. Which row is correct for Q?',cols:['Radius','Density'],
       rows:[{c:['2R','ρ'],ok:true},
         {c:['8R','ρ'],why:'R = R₀A'+THIRD+': the radius grows as the cube root of A, and the cube root of 8 is 2.'},

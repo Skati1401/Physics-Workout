@@ -17,7 +17,7 @@ SEP = '<span class="sep" aria-hidden="true">›</span>'
 C = {
     'file': 'doppler-effect.html',
     'title': 'C.5 Doppler Effect Workout',
-    'store': 'ib-c5-doppler-effect-v2',
+    'store': 'ib-c5-doppler-effect-v3',
     'desc': 'IB Diploma Physics C.5 Doppler effect revision with animations, calculations and exam-style multiple-choice questions: '
             'wavefront diagrams for a moving source or observer, frequency&ndash;time graphs, red-shift and blue-shift of spectral lines with '
             '&Delta;f/f = &Delta;&lambda;/&lambda; &asymp; v/c, radar, and at HL the Doppler equations for sound from a moving source or to a moving observer.',

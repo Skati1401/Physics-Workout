@@ -21,7 +21,7 @@
    Read the Graph: P1 HL Nov 2012 Q21, May 2005 TZ1 Q29 (R = V/I at a point, not the tangent); P1 HL May 2021 TZ1 Q16,
    P2 SL May 2025 TZ1 Q3(d) R (two components in series: pds add); P2 HL May 2006 TZ2 QB3(c) (in parallel: currents add);
    P2 HL Nov 2016 Q8(a), May 2006 TZ2 QB3(b)(i) (which has the greater resistance; equal where the graphs cross).
-   Ratio 1: P1 HL May 2015 TZ2 Q16, Nov 2013 Q17 (twice as long, half the diameter); P1 HL Nov 2015 Q19 (stretched wire);
+   Ratio 1: P1 HL Nov 2015 Q19 (stretched wire);
    P1 HL May 2012 TZ2 Q21, May 2013 TZ2 Q20 (same resistance, longer wire); P1A HL May 2026 TZ1 Q16 R (sections of
    different radii in series); P1 HL Nov 2018 Q16, P1A HL May 2026 TZ1 Q17 R (heater power at the same pd).
    Which Row?: P1 HL May 2018 TZ2 Q14 (variable resistor); May 2011 TZ1 Q18, May 2009 TZ1 Q21 (LDR divider); May 2013 TZ1
@@ -31,8 +31,11 @@
    Part 1(b) (internal resistance); P1 HL May 2009 TZ2 Q21, May 2012 TZ1 Q17 (ideal meters); P2 HL May 2013 TZ1 QB3(c)
    (photovoltaic cells) and the guide's "advantages and disadvantages of different sources"; P2 May 2019 TZ2 Q4(b)(i)
    (a resistor added in parallel).
-   Ratio 2: P1 HL Nov 2007 Q27 (series to parallel); May 2014 TZ1 Q21 (parallel pair, power); P1A HL Nov 2025 TZ3 Q17 R
+   Ratio 2: P1 HL Nov 2007 Q27 (series to parallel); P1A HL Nov 2025 TZ3 Q17 R
    (branch currents); P2 HL May 2005 TZ1 QB3 Part 1(a) (power in the load and in the cell); the 6t divider quick check.
+   Which expression? (18t, 22 Dec 2026, one in each Ratio tab): part 1 the energy transferred in a wire, in place of "Longer and thinner" (P1
+   HL Nov 2011 Q21 V²t/R; Stretched wire and Same resistance keep the scaling); part 2 the current in a cell with two parallel resistors, in
+   place of "A parallel pair" (P1 HL May 2013 TZ2 Q19, May 2011 TZ2 Q20; P1A HL May 2026 TZ3 Q16 R).
    Calculations: P1 HL May 2019 TZ1 Q15 (ions moving both ways), May 2017 TZ1 Q17 (electrons per second); P1 SL Nov 2024
    Q19 R, P2 HL May 2018 TZ1 Q4(a) (resistivity); the 75 % efficient motor (index, B.5); P1 HL Nov 2011 Q20, May 2012
    TZ1 Q16 (internal resistance); P2 HL Nov 2015 Q9(d) (a short-circuited cell); networks P1 HL May 2018 TZ2 Q16, Nov
@@ -332,13 +335,7 @@ quickCheck('explain','Which statement?',[
 }
 
 /* ================= 7. RATIOS ================= */
-quickCheck('ratio','Ratios',[
-  {title:'Longer and thinner',q:FR('Wire Y is made of the same metal as wire X. Y is twice as long as X and has half the diameter. What is [[resistance of Y|resistance of X]]?'),
-    options:[{text:'8',correct:true},
-      {text:'4',why:'Halving the diameter quarters the cross-sectional area (A = [[πd²|4]]), which multiplies R by 4; the doubled length multiplies it by 2 again.'},
-      {text:'1',why:'The longer length and the smaller area both increase R: they do not cancel.'},
-      {text:'2',why:'R ∝ [[L|A]], and A depends on the diameter squared: half the diameter is a quarter of the area.'}],
-    explain:'R = [[ρL|A]] and A ∝ d². Y has 2 × the length and [[1|4]] of the area, so R<sub>Y</sub> = 2 × 4 × R<sub>X</sub> = 8R<sub>X</sub>.'},
+quickCheck('ratio','Ratios and expressions',[
   {title:'Stretched wire',q:'A metal wire of resistance R is stretched so that its length doubles. Its volume and resistivity do not change. What is its new resistance?',
     options:[{text:'4R',correct:true},
       {text:'2R',why:'That counts only the longer length. With the same volume, twice the length means half the cross-sectional area, which doubles R again.'},
@@ -362,7 +359,13 @@ quickCheck('ratio','Ratios',[
       {text:FR('[[P|4]]'),why:'The thicker wire has a quarter of the resistance. With the same pd, P = [[V²|R]] is larger, not smaller.'},
       {text:'2P',why:'Twice the diameter is four times the area, so a quarter of the resistance: P = [[V²|R]] goes up 4 times.'},
       {text:'16P',why:'P = [[V²|R]] depends on R, not R²: a quarter of the resistance gives 4 times the power.'}],
-    explain:'Twice the diameter gives four times the area, so R = [[ρL|A]] is a quarter as large. With the same pd, P = [[V²|R]] is four times as large: 4P.'}
+    explain:'Twice the diameter gives four times the area, so R = [[ρL|A]] is a quarter as large. With the same pd, P = [[V²|R]] is four times as large: 4P.'},
+  {title:'Which expression?',q:'The heating element of a kettle is a wire of length L, cross-sectional area A and resistivity ρ. The potential difference across it is V. Which expression gives the energy it transfers in time t?',
+    options:[{text:FR('[[V²At|ρL]]'),correct:true},
+      {text:FR('[[V²ρLt|A]]'),why:'That multiplies by the resistance. The power is P = [[V²|R]], so divide by R = [[ρL|A]].'},
+      {text:FR('[[VAt|ρL]]'),why:'[[VA|ρL]] is [[V|R]], the current, so this is the charge that flows, It. The energy is VIt.'},
+      {text:FR('[[V²A|ρLt]]'),why:'Energy = power × time, so multiply by t, don’t divide.'}],
+    explain:'R = [[ρL|A]], so P = [[V²|R]] = [[V²A|ρL]]. The energy transferred is Pt = [[V²At|ρL]].'}
 ]);
 
 }else{
@@ -590,19 +593,19 @@ quickCheck('explain','Which statement?',[
 ]);
 
 /* ================= 8. RATIOS ================= */
-quickCheck('ratio','Ratios',[
+quickCheck('ratio','Ratios and expressions',[
   {title:'Series to parallel',q:'Three identical resistors are connected in series to a cell of negligible internal resistance, and the cell delivers a power P. The resistors are then reconnected in parallel to the same cell. What power does the cell deliver now?',
     options:[{text:'9P',correct:true},
       {text:'3P',why:'The total resistance falls from 3R to [[R|3]]: a factor of 9, not 3. P = [[V²|R]] with the same V.'},
       {text:FR('[[P|9]]'),why:'That is upside down: the parallel arrangement has the smaller total resistance, so the larger power.'},
       {text:'P',why:'The cell’s emf is the same, but the total resistance changes, so the power changes.'}],
     explain:'In series R<sub>total</sub> = 3R; in parallel [[1|R<sub>total</sub>]] = [[3|R]], so R<sub>total</sub> = [[R|3]]: nine times smaller. With the same pd, P = [[V²|R]] is nine times larger.'},
-  {title:'A parallel pair',q:'A 15 Ω resistor and a 45 Ω resistor are connected in parallel to a supply. The power dissipated in the 15 Ω resistor is P. What is the power dissipated in the 45 Ω resistor?',
-    options:[{text:FR('[[P|3]]'),correct:true},
-      {text:'3P',why:'That would be true in series, where the current is the same and P = I²R. In parallel the pd is the same, so use P = [[V²|R]].'},
-      {text:FR('[[P|9]]'),why:'P = [[V²|R]]: the power depends on R, not R². Three times the resistance gives a third of the power.'},
-      {text:'P',why:'The pd is the same across both, but the currents differ: the larger resistor takes a third of the current.'}],
-    explain:'Parallel branches have the same pd, so use P = [[V²|R]]: three times the resistance gives a third of the power, [[P|3]].'},
+  {title:'Which expression?',q:'Two identical resistors, each of resistance R, are connected in parallel to a cell of emf ε and internal resistance r. Which expression gives the current in the cell?',
+    options:[{text:FR('[[2ε|R + 2r]]'),correct:true},
+      {text:FR('[[ε|R + 2r]]'),why:'That is the current in each resistor. The cell carries the sum of the two branch currents.'},
+      {text:FR('[[ε|2R + r]]'),why:'That is for the two resistors in series. In parallel their total resistance is [[R|2]], not 2R.'},
+      {text:FR('[[2ε|R]]'),why:'That leaves out the internal resistance: ε = I(R<sub>total</sub> + r).'}],
+    explain:'Two equal resistors in parallel have a total resistance of [[R|2]]. ε = I([[R|2]] + r), so 2ε = I(R + 2r) and I = [[2ε|R + 2r]].'},
   {title:'Sharing the current',q:'Resistors of resistance R and 4R are connected in parallel. The current from the supply is I. What is the current in the 4R resistor?',
     options:[{text:FR('[[I|5]]'),correct:true},
       {text:FR('[[4I|5]]'),why:'That is the current in R. The larger resistance takes the smaller current.'},
