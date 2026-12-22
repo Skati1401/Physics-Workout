@@ -79,7 +79,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 | Lane | Its jobs, in order | Say |
 |---|---|---|
 | School IGCSE | 18n, 18o, 18p, 18q, then 21h once 21d is done | "School IGCSE: run the lane" |
-| School IB | 18u, 18t, 18s, then 6s | "School IB: run the lane" |
+| School IB | 18u, 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
 
@@ -129,7 +129,6 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [ ] 18s **[Opus medium]** IB and IAL: HL marks and the 145 claim fixes (18l group 3, decision 1)
 - [ ] 18p **[Opus medium]** IGCSE and KS3: the 121 claim fixes (18f 22)
 - [ ] 18q **[Opus high]** IGCSE method and evaluate practice, markable (18f 34)
-- [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
 
 ## Decks lane (personal account, home PC linked)
 
@@ -289,9 +288,9 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 ## Odds lane (personal account, home PC linked)
 
 - [x] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex (done, Odds, 22 Dec 2026: nearly all was already built; no new build job needed)
-  - For Alex: answer the three decisions in `TODO.md` 19f (next line)
-- [?] 19f **[Alex]** Three decisions left from finished jobs
-  - For Alex: the full list is `TODO.md` 19f. Recommended: (1) build no IB workouts for B.2, B.4, A.4, D.2 or D.4 now; (2) take 6s (IAL Unit 2 and 4 workouts) out of the School lane until you teach those units; (3) yes to one IAL Stars question on reading the peak off an intensity–frequency graph. Reply with the numbers to do differently.
+  - For Alex: answer the two decisions left in `TODO.md` 19f (next line)
+- [?] 19f **[Alex]** Two decisions left from finished jobs (the third, 6s, is settled)
+  - For Alex: the full list is `TODO.md` 19f. Recommended: (1) build no IB workouts for B.2, B.4, A.4, D.2 or D.4 now; (2) settled 22 Dec 2026: 6s is out of the School lane; (3) yes to one IAL Stars question on reading the peak off an intensity–frequency graph. Reply with the numbers to do differently.
 - [?] 2x **[Opus medium]** E2 Quantum housekeeping (checked, Odds, 22 Dec 2026: usage and bank fine for the current files; nothing deleted or moved)
   - For Alex: say "2x: yes to all", or give the numbers to do differently. The files are listed by name and size in `Checking\Claude outputs\E2 Quantum\E2 Quantum History.md`. Recommended: (1) delete the 16 old files in list 1 (12.3 MB): 5 backups, 2 old copies of the student notes, 3 preview pictures, 4 trial prints from the question bank, and the old pack with its mark scheme; (2) delete `E2 Quantum - Student Notes.docx` and keep `Student Notes HL.docx` (same wording, newer); (3) keep the four old test files (`E1 E2 Test HL` and `SL`, Dec 2025) for now: their questions are not recorded as used, so record them first if a class sat them, then delete the files; (4) leave the E2 folder in Checking and the two E2 review docs in the project until the E2 refresh (R-quantum) is done, because it needs them. Finishing off then needs a chat in the Lesson Resources project: this session could not open project docs.
 - [x] 11i **[Opus medium]** Student notes skill: IB SL/HL notes (already done: IB part 16 Dec 2026, KS3 part 20 Dec 2026, ticked in `TODO.md`; stale line closed by the Odds runner, 22 Dec 2026)
