@@ -189,10 +189,10 @@ const tv_q1=rnd=>{
   const r=P[2]/1000,rs=P[3],rf=P[4],V=sphV(r),U=rf*V*G;
   if(P[1]==='rise'){const D=mo_r(U);
     return {q:P[0],unit:'N',answer:D,hints:['At terminal velocity the forces are balanced. The bubble rises, so the drag acts downwards: upthrust = weight + drag.','With the weight of the air ignored, drag = upthrust = weight of water displaced.'],
-      working:'r = '+P[2]+' mm = '+N(r)+' m<br>ρ = '+rf+' kg m⁻³||V = [[4|3]]πr³<br>V = '+W4(V)+' m³<br>U = ρVg<br>U = '+rf+' × '+W4(V)+' × 9.81<br>U = '+W4(U)+' N<br>U = W + F<sub>D</sub>, W ≈ 0<br>D = '+W3(D)+' N'};}
+      working:'r = '+P[2]+' mm = '+N(r)+' m<br>ρ = '+rf+' kg m⁻³||V = [[4|3]]πr³<br>V = '+W4(V)+' m³<br>U = ρVg<br>U = '+rf+' × '+W4(V)+' × 9.81<br>U = '+W4(U)+' N<br>U = W + F<sub>D</sub>, W ≈ 0<br>F<sub>D</sub> = '+W3(D)+' N'};}
   const W=rs*V*G,D=mo_r(W-U);
   return {q:P[0],unit:'N',answer:D,hints:['At terminal velocity the forces are balanced: weight = upthrust + viscous drag.','The sphere and the '+P[5]+' it displaces have the same volume, V = [[4|3]]πr³: W = ρ<sub>sphere</sub>Vg and U = ρ<sub>'+P[5]+'</sub>Vg.'],
-    working:'r = '+P[2]+' mm = '+N(r)+' m<br>ρ<sub>sphere</sub> = '+rs+' kg m⁻³<br>ρ<sub>'+P[5]+'</sub> = '+rf+' kg m⁻³||V = [[4|3]]πr³<br>V = '+W4(V)+' m³<br>W = '+rs+' × '+W4(V)+' × 9.81<br>W = '+W4(W)+' N<br>U = '+rf+' × '+W4(V)+' × 9.81<br>U = '+W4(U)+' N<br>W = U + D<br>D = '+W4(W)+' − '+W4(U)+'<br>D = '+W3(D)+' N'};};
+    working:'r = '+P[2]+' mm = '+N(r)+' m<br>ρ<sub>sphere</sub> = '+rs+' kg m⁻³<br>ρ<sub>'+P[5]+'</sub> = '+rf+' kg m⁻³||V = [[4|3]]πr³<br>V = '+W4(V)+' m³<br>W = '+rs+' × '+W4(V)+' × 9.81<br>W = '+W4(W)+' N<br>U = '+rf+' × '+W4(V)+' × 9.81<br>U = '+W4(U)+' N<br>W = U + F<sub>D</sub><br>F<sub>D</sub> = '+W4(W)+' − '+W4(U)+'<br>F<sub>D</sub> = '+W3(D)+' N'};};
 const tv_q2=rnd=>{
   const P=calcPick(rnd,[['A steel ball bearing of radius 1.5 mm falls through oil at a terminal velocity of 3.2 cm s⁻¹. Steel has a density of 7800 kg m⁻³ and the oil 890 kg m⁻³. The viscosity of the oil is','eta',1.5,7800,890,0.032,'3.2 cm s⁻¹ = 0.032 m s⁻¹'],
     ['A water droplet of radius 0.50 mm sinks through oil of viscosity 0.080 Pa s. Water has a density of 1000 kg m⁻³ and the oil 900 kg m⁻³. The terminal velocity of the droplet is','v',0.50,1000,900,0.080],
@@ -274,7 +274,7 @@ sketchQs('forces');
         {text:'The upthrust increases as it falls deeper.',why:'The upthrust depends on the density of the fluid and the volume of the ball, neither of which changes.'},
         {text:'Its weight decreases as it falls.',why:'Its mass, and so its weight, do not change.'},
         {text:'The viscosity of the glycerol increases as the ball falls.',why:'The viscosity depends on the liquid and its temperature, not on the ball’s speed. It is the drag, F = 6πηrv, that rises with v.'}],
-      explain:'The gradient is the acceleration. The weight and the upthrust are constant, but the viscous drag increases with the speed, so the resultant force, and the acceleration, decrease. At terminal velocity W = U + D and the gradient is zero.'},
+      explain:'The gradient is the acceleration. The weight and the upthrust are constant, but the viscous drag increases with the speed, so the resultant force, and the acceleration, decrease. At terminal velocity W = U + F<sub>D</sub> and the gradient is zero.'},
     {title:'The resultant force',ctx:'A ball bearing is released from rest in a tube of oil and reaches its terminal velocity.',
       q:'Which graph shows how the resultant force ΣF on it varies with time t?',
       options:[{text:gsk('M22,20C52,62,82,77,140,79','t','ΣF'),correct:true},

@@ -110,7 +110,7 @@ exploreFrameQ('laws','Newton’s three laws',
 
 /* ================= 3. TERMINAL VELOCITY (frame: skydiver.html at level=ial) ================= */
 exploreFrameQ('skydiver','Falling to terminal velocity',
-  'Astrid jumps from a plane. Her weight W stays the same, but the air resistance D increases as her velocity increases. So the resultant force W − D decreases, her acceleration (the gradient of the velocity–time graph, and the line on the acceleration–time graph under it) falls from g towards zero, and when D = W the resultant force is zero and she falls at terminal velocity. When the parachute opens, D is suddenly greater than W: the resultant force is upwards and she decelerates, until D = W again at a lower terminal velocity. Watch the force arrows, which are drawn to scale, and the tangent whose gradient is her acceleration. When you are ready, press <b>Questions</b>: a point P is marked on the graph, and you choose the arrow that shows the air resistance or her acceleration there.',
+  'Astrid jumps from a plane. Her weight W stays the same, but the air resistance F<sub>D</sub> increases as her velocity increases. So the resultant force W − F<sub>D</sub> decreases, her acceleration (the gradient of the velocity–time graph, and the line on the acceleration–time graph under it) falls from g towards zero, and when F<sub>D</sub> = W the resultant force is zero and she falls at terminal velocity. When the parachute opens, F<sub>D</sub> is suddenly greater than W: the resultant force is upwards and she decelerates, until F<sub>D</sub> = W again at a lower terminal velocity. Watch the force arrows, which are drawn to scale, and the tangent whose gradient is her acceleration. When you are ready, press <b>Questions</b>: a point P is marked on the graph, and you choose the arrow that shows the air resistance or her acceleration there.',
   'animations/skydiver.html',LQ,'Skydiver animation: weight and air resistance drawn to scale, with her velocity–time and acceleration–time graphs','skydiver');
 
 /* ================= 4. CALCULATIONS: one question on screen per card, Next question cycles its kinds ================= */
@@ -200,25 +200,25 @@ const vm_q2=rnd=>{
     working:'m = '+calcNum(m)+' kg<br>a = '+f3(a)+' m s⁻² downwards<br>g = 9.81 N kg⁻¹||ΣF = ma<br>'+calcNum(m)+' × 9.81 − T = '+calcNum(m)+' × '+f3(a)+'<br>'+f4(W)+' − T = '+f4(ma)+'<br>T = '+f4(W)+' − '+f4(ma)+'<br>T = '+f3(T)+' N'};};
 
 // Falling with drag. The first kind: the forces at one instant (the drag from the acceleration, or the acceleration from the
-// forces). The second: terminal velocity, when the drag D = kv² equals the weight.
+// forces). The second: terminal velocity, when the drag F<sub>D</sub> = kv² equals the weight.
 const fd_q1=rnd=>{
   if(rnd()<0.5){const P=calcPick(rnd,[['Astrid, a skydiver of mass 75 kg, is falling with an acceleration of 3.2 m s⁻². The air resistance on her is',75,3.2],
       ['A parcel of mass 4.0 kg dropped from a drone is falling with an acceleration of 6.5 m s⁻². The air resistance on it is',4.0,6.5]]);
     const m=P[1],a=P[2],W=m*G,ma=m*a,D=mo_r(W-ma);
-    return {q:P[0],unit:'N',answer:D,hints:['Weight acts down and air resistance up. Take downwards as positive: mg − D = ma.'],
-      working:'m = '+f3(m)+' kg<br>a = '+f3(a)+' m s⁻² downwards<br>g = 9.81 N kg⁻¹||ΣF = ma<br>'+f3(m)+' × 9.81 − D = '+f3(m)+' × '+f3(a)+'<br>'+f4(W)+' − D = '+f4(ma)+'<br>D = '+f4(W)+' − '+f4(ma)+'<br>D = '+f3(D)+' N'};}
+    return {q:P[0],unit:'N',answer:D,hints:['Weight acts down and air resistance up. Take downwards as positive: mg − F<sub>D</sub> = ma.'],
+      working:'m = '+f3(m)+' kg<br>a = '+f3(a)+' m s⁻² downwards<br>g = 9.81 N kg⁻¹||ΣF = ma<br>'+f3(m)+' × 9.81 − F<sub>D</sub> = '+f3(m)+' × '+f3(a)+'<br>'+f4(W)+' − F<sub>D</sub> = '+f4(ma)+'<br>F<sub>D</sub> = '+f4(W)+' − '+f4(ma)+'<br>F<sub>D</sub> = '+f3(D)+' N'};}
   const P=calcPick(rnd,[['A steel ball of mass 0.032 kg is falling through oil. The upthrust on it is 0.041 N and the viscous drag is 0.12 N. Its acceleration at that moment is',0.032,0.041,0.12],
     ['A pebble of mass 0.0150 kg sinks in a pond. The upthrust on it is 0.0560 N and the drag is 0.0420 N. Its acceleration at that moment is',0.0150,0.0560,0.0420]]);
   const m=P[1],U=P[2],D=P[3],W=m*G,S=W-U-D,a=mo_r(S/m);
-  return {q:P[0],unit:'m s⁻²',answer:a,hints:['Weight acts down; upthrust and drag act up. Take downwards as positive: W − U − D = ma.'],
-    working:'m = '+calcNum(m)+' kg<br>U = '+calcNum(U)+' N<br>D = '+calcNum(D)+' N||W = mg = '+calcNum(m)+' × 9.81 = '+f4(W)+' N<br>ΣF = ma<br>'+f4(W)+' − '+calcNum(U)+' − '+calcNum(D)+' = '+calcNum(m)+'a<br>'+f4(S)+' = '+calcNum(m)+'a<br>a = [['+f4(S)+'|'+calcNum(m)+']]<br>a = '+f3(a)+' m s⁻²'};};
+  return {q:P[0],unit:'m s⁻²',answer:a,hints:['Weight acts down; upthrust and drag act up. Take downwards as positive: W − U − F<sub>D</sub> = ma.'],
+    working:'m = '+calcNum(m)+' kg<br>U = '+calcNum(U)+' N<br>F<sub>D</sub> = '+calcNum(D)+' N||W = mg = '+calcNum(m)+' × 9.81 = '+f4(W)+' N<br>ΣF = ma<br>'+f4(W)+' − '+calcNum(U)+' − '+calcNum(D)+' = '+calcNum(m)+'a<br>'+f4(S)+' = '+calcNum(m)+'a<br>a = [['+f4(S)+'|'+calcNum(m)+']]<br>a = '+f3(a)+' m s⁻²'};};
 const fd_q2=rnd=>{
-  const P=calcPick(rnd,[['The air resistance on a skydiver is D = kv², where k = 0.24 kg m⁻¹. Her mass is 68 kg. Her terminal velocity is',68,0.24,'68'],
-    ['A parachutist and parachute have a total mass of 92 kg. With the parachute open, the air resistance is D = kv², where k = 32 kg m⁻¹. Their terminal velocity is',92,32,'92'],
-    ['A large raindrop of mass 3.4 × 10⁻⁵ kg falls with air resistance D = kv², where k = 4.1 × 10⁻⁶ kg m⁻¹. Its terminal velocity is',3.4e-5,4.1e-6,'3.4 × 10⁻⁵']]);
+  const P=calcPick(rnd,[['The air resistance on a skydiver is F<sub>D</sub> = kv², where k = 0.24 kg m⁻¹. Her mass is 68 kg. Her terminal velocity is',68,0.24,'68'],
+    ['A parachutist and parachute have a total mass of 92 kg. With the parachute open, the air resistance is F<sub>D</sub> = kv², where k = 32 kg m⁻¹. Their terminal velocity is',92,32,'92'],
+    ['A large raindrop of mass 3.4 × 10⁻⁵ kg falls with air resistance F<sub>D</sub> = kv², where k = 4.1 × 10⁻⁶ kg m⁻¹. Its terminal velocity is',3.4e-5,4.1e-6,'3.4 × 10⁻⁵']]);
   const m=P[1],k=P[2],W=m*G,v2=W/k,v=mo_r(Math.sqrt(v2)),small=m<1e-3,N=x=>small?sf(x,4):f4(x),K=small?sf(k,2):f3(k);
   return {q:P[0],unit:'m s⁻¹',answer:v,hints:['At terminal velocity the resultant force is zero, so the air resistance equals the weight: kv² = mg.','Then rearrange for v², and take the square root.'],
-    working:'m = '+P[3]+' kg<br>k = '+K+' kg m⁻¹<br>g = 9.81 N kg⁻¹||at terminal velocity, D = W<br>kv² = mg<br>'+K+'v² = '+P[3]+' × 9.81<br>'+K+'v² = '+N(W)+'<br>v² = [['+N(W)+'|'+K+']]<br>v² = '+f4(v2)+'<br>v = '+f3(v)+' m s⁻¹'};};
+    working:'m = '+P[3]+' kg<br>k = '+K+' kg m⁻¹<br>g = 9.81 N kg⁻¹||at terminal velocity, F<sub>D</sub> = W<br>kv² = mg<br>'+K+'v² = '+P[3]+' × 9.81<br>'+K+'v² = '+N(W)+'<br>v² = [['+N(W)+'|'+K+']]<br>v² = '+f4(v2)+'<br>v = '+f3(v)+' m s⁻¹'};};
 
 {
   $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Data:</b> g = 9.81 N kg⁻¹ on Earth (elsewhere, the question gives it).<br>Give answers to 3 s.f.</p>');
