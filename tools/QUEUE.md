@@ -192,7 +192,8 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
   - To review: 6 decisions taken as recommended in CS12 Cyber security Cards - Check.md
 - [x] 15af **[Opus high]** CS13 (done, CS cards, 22 Dec 2026: 5 cards, Draft v1; 1b is now 15di)
   - To review: 7 decisions taken as recommended in CS13 Relational databases and SQL Cards - Check.md
-- [>] 15ag **[Opus high]** CS14 (running, CS cards, 22 Dec 2026)
+- [x] 15ag **[Opus high]** CS14 (done, CS cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15dk)
+  - To review: 7 decisions taken as recommended in CS14 Ethical, legal and environmental impacts Cards - Check.md
 - [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 - [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
 
@@ -228,6 +229,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 - [ ] 15de **[Opus high]** CS11, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15df
 - [ ] 15dg **[Opus high]** CS12, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15dh
 - [ ] 15di **[Opus high]** CS13, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15dj
+- [ ] 15dk **[Opus high]** CS14, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15dl
 - [ ] 15cp **[Opus high]** D6b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15cq
 - [ ] 15cr **[Opus high]** D7, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15cs
 - [ ] 15ct **[Opus high]** D8, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15cu
@@ -258,6 +260,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [ ] 15df **[Opus medium]** CS11: apply your answers to the 15de decisions, then step 2 Rebuild *after 15de* (waits for the 15de check and your answers to its decisions list)
 - [ ] 15dh **[Opus medium]** CS12: apply your answers to the 15dg decisions, then step 2 Rebuild *after 15dg* (waits for the 15dg check and your answers to its decisions list)
 - [ ] 15dj **[Opus medium]** CS13: apply your answers to the 15di decisions, then step 2 Rebuild *after 15di* (waits for the 15di check and your answers to its decisions list)
+- [ ] 15dl **[Opus medium]** CS14: apply your answers to the 15dk decisions, then step 2 Rebuild *after 15dk* (waits for the 15dk check and your answers to its decisions list)
 - [ ] 15cq **[Opus medium]** D6b: apply your answers to the 15cp decisions, then step 2 Rebuild *after 15cp* (waits for the 15cp check and your answers to its decisions list)
 - [ ] 15cs **[Opus medium]** D7: apply your answers to the 15cr decisions, then step 2 Rebuild *after 15cr* (waits for the 15cr check and your answers to its decisions list)
 - [ ] 15cu **[Opus medium]** D8: apply your answers to the 15ct decisions, then step 2 Rebuild *after 15ct* (waits for the 15ct check and your answers to its decisions list)
