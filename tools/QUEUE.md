@@ -162,7 +162,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 - [?] R-magnetism-a **[Fable high]** Unit 6 Magnetism and Electromagnetism (IG): refresh scan (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 13 rows on the Unit 6 Magnetism and Electromagnetism review page, https://claude.ai/artifact/KK4gG2qBo8oTJGNnKAKsQQ (M101 first: Lesson 6, Transformers, is two lessons, as your contents line “Lesson 06 & 7” already says, and the contents and Spec lines in the Auto-fix row depend on it; then the one priority 1 row: M112 the Transformers worksheet's answer list gives 3 V where VpIp = VsIs gives 8.3 V, and no slide links the sheet any more; then M102 the To Do slides still say “6a Workout” and “6b Workout” for tabs that moved to 6b and 6c when the site was split on 22 Dec, M107 three spec points in Lesson 2 have no notes text (the fields of wires and coils, why the force acts, the left-hand rule), M103 the hidden Equipment Orders table is missing (four practicals and ten demos), and M104 the Student Notes need the Equation Booklet section and lose their Key words section; no physics errors were found on the slides); then the fixes are made in R-magnetism (Alex lane)
 - [>] R-oscillations-a **[Fable high]** 5.3 Oscillations (IAL): refresh scan (running, Decks, 22 Dec 2026)
-- [ ] R-quantum-a **[Fable high]** IB E.1: refresh scan
+- [>] R-quantum-a **[Fable high]** IB E.1: refresh scan (running, Decks, 22 Dec 2026)
 - [ ] R-quantum-b **[Fable high]** IB E.2: refresh scan
 - [ ] R-forces-a **[Fable high]** Unit 1 Forces (IG): refresh scan, last
 
