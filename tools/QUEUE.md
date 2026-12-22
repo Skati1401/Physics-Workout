@@ -7,26 +7,61 @@ The order the open items in [`TODO.md`](../TODO.md) are run in, split into lanes
 Alex says one line in a new session with this repo attached:
 
 - **"School: next job"** on the school account
-- **"Home: next job"** on the personal account (cloud session)
-- **"Duet: next job"** in Claude Duet
-- **"PC: next job"** on the personal account with the home PC linked
+- **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the six run lanes (Alex, 22 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
+- **"Home: next job"** on the personal account, for the few jobs still in the Home lane
+- The Duet lane is closed (Alex, 22 Dec 2026: its free credit is not needed); its jobs are in the CS cards and Card checks lanes.
+- **"PC: next job"** on the personal account with the home PC linked, for the few jobs still in the PC lane
 
 The session then:
 
-1. Pulls `main` and reads this file. It takes the first `[ ]` job in its lane that isn't waiting on anything (a job marked *after X* waits until X is `[x]`). The group tasks in the Home lane have their own rule until 9 Jan 2027, at the top of their list.
+1. Pulls `main` and reads this file. It takes the first `[ ]` job in its lane that isn't waiting on anything (a job marked *after X* waits until X is `[x]`). The Group tasks lane has its own rule until 9 Jan 2027, at the top of its list.
 2. Claims it straight away: changes `[ ]` to `[>]`, adds `(running, <lane>, <date>)`, commits and pushes. If the push clashes, it pulls and claims the next free job instead, so two sessions never take the same job.
 3. Reads that ID's entry in `TODO.md` and does it. Alex isn't watching, so it asks him nothing. It makes the reasonable call and lists its decisions at the top of its hand-off. It uses the model and effort in `MODEL`; if the session runs on a different model, it says so in its first line.
 4. When it's done, it ticks the item in `TODO.md` (and its row in `tools/todo.html`) and marks the job `[x]` here. If something needs Alex, it marks the job `[?]` and adds a "For Alex:" line under it here, saying exactly what to decide.
    **Nothing it leaves may live only in its hand-off** (Alex, 16 Dec 2026: he doesn't read every summary). Every job ends in one of these, or a mix: (a) the task is complete; (b) the next step is a new open item in `TODO.md`, with a row in `tools/todo.html`, its `MODEL` entry and a line in the right lane here; (c) the leftover is added to an existing open item's text; (d) Alex's decisions go in one numbered list (recommendation first) in a "For Alex:" line here, which the to-do page shows at the top. Notes like "left for later", "still to do", "Alex to check" or "not yet checked" inside a ticked item don't count: use (b), (c) or (d).
 5. **Its last message says what to open next.** It names the next free job in the same lane, with the model and effort in square brackets on its line, for example: "Next School job: 9n, Opus high. Open a new session on Opus, set effort to high, and type 'School: next job'." Alex reads this on his phone, so it goes first in that message, on one line. If the lane is empty, or every remaining job is waiting, it says so.
 
-**Ced's card jobs (lanes Home and Duet).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (the stage 1 ChatGPT check, which is always run (Alex, 21 Dec 2026), then a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
+**Ced's card jobs (the DT cards, CS cards and Card checks lanes).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (the stage 1 ChatGPT check, which is always run (Alex, 21 Dec 2026), then a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
 
-Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins.
+Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins. In the two-day run, "Alex checks" and "decisions list for Alex" in a card job are read as "Go ahead as recommended" below says.
 
 Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 **Order within a lane (Alex, 20 Dec 2026).** Nice-to-have jobs always go last in their lane: needed jobs first, then the Battleships and other games jobs, then nice to have (the lowest priority, such as Units 2 and 4, at the very end). When you add a job, put it in the right group.
+
+## The two-day run (22 to 24 Dec 2026)
+
+**Why (Alex, 22 Dec 2026).** The personal account's usage resets in two days and tokens are half cost until then, so the aim is as much unattended work as possible: first-stage scans, first-step builds and checks, without waiting for Alex. His four choices, all 22 Dec 2026: six lanes split by what the jobs share; lane runners; cards and group tasks go ahead as recommended; judgement jobs move up a model. The Duet lane is closed. The School lane is not part of this.
+
+**The six lanes** (each has its own section below). They never share a file, so all six run at once; inside a lane, one job at a time.
+
+| Lane | What it holds | Say |
+|---|---|---|
+| Decks | Stage 1 deck scans: report only, no deck changed | "Decks: run the lane" |
+| DT cards | Ced's DT first builds (D6b to D12) | "DT cards: run the lane" |
+| CS cards | Ced's Computer Science first builds (CS8 to CS14), then the Klara and Maths plans | "CS cards: run the lane" |
+| Card checks | Ced's 1b checks, then the step 2 rebuilds they free | "Card checks: run the lane" |
+| Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
+| Odds | Small jobs that fit nowhere else | "Odds: run the lane" |
+
+**How a lane runner works.** Alex opens one session per lane on the personal account, with this repo attached and the home PC linked, and says the lane's line. That session is the runner. It does no job itself:
+
+1. It pulls `main`. If a job in its lane is `[>]`, an earlier runner stopped part-way: it takes that job again first, and tells the sub-agent to check what is already saved before redoing anything. Otherwise it takes and claims the first free job in the lane (steps 1 and 2 of "How to call a job").
+2. It starts **one fresh sub-agent** for that job, on the job's model and effort from `MODEL`. It gives the sub-agent: the job's ID; its entry in `TODO.md` (for an R- job, its line here) and steps 3 and 4 of "How to call a job" to follow; the skills the entry names; the PC folder; and the run rules below. A fresh sub-agent per job keeps each job's context clean, and makes every check "a session that wrote none of it".
+3. When the sub-agent returns, the runner pulls and checks that the job's line is `[x]` or `[?]` here and that the files its hand-off names exist (md5 for files on the PC). If the sub-agent stopped early, the runner marks the job `[?]` with a "For Alex:" line saying what is left.
+4. It takes the next job. It stops when the lane is empty or every job left is waiting, and ends as step 5 of "How to call a job" says, listing the jobs done, every "To review:" line and every `[?]`.
+
+One runner per lane, and never two sub-agents at once in a lane.
+
+**Run rules** (the runner passes these to every sub-agent):
+
+- **Go ahead as recommended (DT cards, CS cards, Card checks and Group tasks; until Alex says the run is over).** A job that would end in a decisions list for Alex takes its own recommended option for every decision. It records them in its findings or check doc under "Taken as recommended (two-day run)", adds one indented line under its job here starting "To review:" with how many decisions and the doc's name (the to-do page shows these lines), and marks the job `[x]`. The jobs that waited for Alex's answers are then free: wherever a job line or `TODO.md` says "Alex's answers", "your answers" or "sign-off", read "the recommended options". A job still stops with `[?]` and "For Alex:" for: a decision with no clear recommendation; anything that deletes files, sends a message, or shows a room's card or a page to students; Ced's physics card sets (Alex checks those); and each task's play-through (12o, 12r, 12x, 12ad, 12ak), which stays Alex's.
+- **Decks are scan only.** A Decks lane job writes the deck's review doc and review page rows, and changes nothing in any deck, notes file or pack. Alex chooses the rows as usual, one deck at a time, in his own lane's order.
+- **Chrome.** At most 2 Chrome and ChatGPT jobs at once: one in Card checks and one in Group tasks. If a Chrome prompt on the PC goes unanswered for 10 minutes, the job is marked `[?]` with "For Alex: be at the PC for the first Chrome prompts, then set this back to `[ ]`", and the runner takes the next free job.
+- **Models (Alex, 22 Dec 2026).** Judgement jobs moved up: stage 1 deck scans and the group tasks' design and write steps run on Fable high (Opus high again from 10 Jan 2027); the card fact checks (1b) run on Opus high. Builds, Word files, apply jobs and pictures stay as they were. **If Fable's own weekly limit stops a sub-agent**, a ★ job waits, and any other Fable job runs on Opus high instead, with "(ran on Opus high: Fable limit)" on its line.
+- **The PC stays on and awake.** Every run lane reads the home PC (the DT textbook, the guides and the decks are too big for the Drive connector). If the PC can't be reached, the runner waits 10 minutes, tries once more, then stops and says so.
+- **Shared card files.** Each card job re-reads `Ced\Revision Card Index.xlsx` just before every save, names every download with its set code first (all downloads land in `D:\Users\alexg\Downloads`), and uses its own ChatGPT tab and its own private upload page.
+- **Follow-on jobs** a job creates (step 4b) go in the same lane, except card 1b checks and step 2 rebuilds, which go in the Card checks lane.
 
 ## School lane (school account)
 
@@ -79,36 +114,28 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 18q **[Opus high]** IGCSE method and evaluate practice, markable (18f 34)
 - [ ] 6s **[Opus medium]** Plan the IAL Unit 2 and 4 workouts (very bottom: Units 2 and 4 not taught this year, Alex 16 Dec 2026)
 
-## Home lane (personal account, cloud, PC can be off)
+## Decks lane (personal account, home PC linked)
 
-- [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
-- [x] 15b **[Opus medium]** D5 Smart materials, rebuild (done, Home, 16 Dec 2026)
-- [x] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes (done, Home, 16 Dec 2026)
-- [x] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes (done, Home, 16 Dec 2026)
-- [x] 15e **[Opus medium]** B6 Transport and excretion, fixes (done, Home, 16 Dec 2026)
-- [x] 15f **[Opus medium]** B7 Co-ordination and response, fixes (done, Home, 16 Dec 2026)
-- [x] 15g **[Opus medium]** B8 Reproduction, fixes (done, Home, 16 Dec 2026)
-- [x] 15h **[Opus medium]** B9 Inheritance and evolution, fixes (done, Home, 16 Dec 2026)
-- [x] 15i **[Opus medium]** B10 Ecology, fixes (done, Home, 16 Dec 2026)
-- [x] 15j **[Opus medium]** B11 Biological resources, fixes (done, Home, 16 Dec 2026)
-**Lesson resources run at home (Alex, 17 Dec 2026):** lesson decks, student notes and question packs are Home or PC jobs, never School. 2l, 2m and 2n (stage 1 deck reviews) run one at a time, never two at once.
-- [ ] 2l **[Opus high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
-- [ ] 2m **[Opus high]** E5 Fusion and Stars, stage 1 review only
-- [ ] 2n **[Opus high]** A5 Relativity, stage 1 review only
-- [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
-- [x] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes (done, Home, 20 Dec 2026)
-- [x] 15l **[Opus medium]** C4 Bonding, fixes (done, Home, 20 Dec 2026: Alex agreed all 5 decisions; cards 4, 7 and 8 changed; restyles and Word file are now 15as)
-- [x] 15m **[Opus medium]** C5 Air and reactivity series, fixes (done, Home, 20 Dec 2026: Alex agreed all 7; 5 cuts applied, Draft v3; restyles and Word file are now 15as)
-- [x] 15n **[Opus medium]** C6 Acids, salts and tests, fixes (done, Home, 20 Dec 2026: Alex agreed all 4 cuts and kept flags 1–7; cards 2, 6, 10, 11 changed; restyles and Word file are now 15as)
-- [x] 15t **[Opus medium]** CS4, fixes (session check, flags 1–7 + 6 ChatGPT points) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed both cuts, cards 4 and 6 changed, Draft v2; restyles and Word file are now 15as)
-- [x] 15x **[Opus medium]** CS5, fixes (session check, flags 1–10) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed all 4 fixes, cards 3 and 6 Draft v2; restyles and Word file are now 15as)
-- [x] 15u **[Opus medium]** D6a Making processes 1, fixes (found done 20 Dec 2026: finished 6 Dec, flags kept by Alex, ChatGPT check run; restyles and Word file are now 15as)
-- [x] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length) (done, PC, 20 Dec 2026)
-- [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
-- [x] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (done, PC, 16 Dec 2026: Alex answered, decisions recorded in the 7 reports; apply job 15av)
-- [x] 15v **[Opus high]** C7 Energetics, rates and reversible reactions (done, Home with PC, 21 Dec 2026: 1 Build, 11 cards, Draft v1; 1b is 15bw, apply + step 2 is 15bx, both PC lane)
-- [x] 15w **[Opus high]** C8 Organic chemistry (done, PC, 21 Dec 2026: 1 Build, split into C8a (11 cards) and C8b (7 cards), Draft v1; 1b is 15by and 15ca, apply + step 2 is 15bz and 15cb, all PC lane)
-- [x] 15y **[Opus high]** CS6 (done, PC, 20 Dec 2026: 1 Build, 7 cards, Draft v1; 1b is now 15aw)
+Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report-and-fix`), **scan only**: the review doc and the review page rows, nothing in the deck changed. One at a time, never two at once (Alex, 17 Dec 2026). A refresh scan (the R- lines, split from the Home lane's refresh jobs on 22 Dec 2026) is the same pass on a deck that is already taught: it reads the deck's existing review doc first and reports only what falls short of today's skills and House style, never a row that is already settled.
+
+- [ ] 2l **[Fable high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
+- [ ] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review only
+- [ ] 2n **[Fable high]** A5 Relativity, stage 1 review only
+- [ ] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan
+- [ ] R-thermal-b **[Fable high]** IAL Thermodynamics: refresh scan
+- [ ] R-thermal-c **[Fable high]** IB B.5: refresh scan
+- [ ] R-nuclear-a **[Fable high]** Unit 7 Lessons 1 to 5 (IG): refresh scan (the whole deck was rescanned with the newer skills and fixed on 21 and 22 Dec 2026, item 2u, so this may find nothing: then tick it)
+- [ ] R-nuclear-b **[Fable high]** IAL Nuclear Decay: refresh scan
+- [ ] R-magnetism-a **[Fable high]** Unit 6 Magnetism and Electromagnetism (IG): refresh scan
+- [ ] R-oscillations-a **[Fable high]** 5.3 Oscillations (IAL): refresh scan
+- [ ] R-quantum-a **[Fable high]** IB E.1: refresh scan
+- [ ] R-quantum-b **[Fable high]** IB E.2: refresh scan
+- [ ] R-forces-a **[Fable high]** Unit 1 Forces (IG): refresh scan, last
+
+## DT cards lane (personal account, home PC linked)
+
+Ced's DT first builds (1 Build), in order. Each one's 1b check and step 2 rebuild are new jobs in the Card checks lane.
+
 - [ ] 15ah **[Opus high]** D6b Making processes 2
 - [ ] 15ai **[Opus high]** D7 Commercial manufacturing
 - [ ] 15aj **[Opus high]** D8 Product analysis
@@ -116,20 +143,57 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 15al **[Opus high]** D10 Mechanisms
 - [ ] 15am **[Opus high]** D11 Electronics
 - [ ] 15an **[Opus high]** D12 Designing and communicating
+
+## CS cards lane (personal account, home PC linked)
+
+Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now), then the two card plans. Each build's 1b check and step 2 rebuild are new jobs in the Card checks lane.
+
+- [ ] 15aa **[Opus high]** CS8
+- [ ] 15ab **[Opus high]** CS9
+- [ ] 15ac **[Opus high]** CS10
+- [ ] 15ad **[Opus high]** CS11
+- [ ] 15ae **[Opus high]** CS12
+- [ ] 15af **[Opus high]** CS13
+- [ ] 15ag **[Opus high]** CS14
+- [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 - [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
-- [x] 15aq **[Opus medium]** English Language: decide the spec (R1 done) (decided by Alex, 20 Dec 2026: 4EA1)
-- [x] 18c **[Opus high]** Site review IGCSE/KS3 step 3 (done, Duet, 16 Dec 2026)
-- [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
-- [x] 18e **[Opus high]** Site review IGCSE/KS3 step 5 (done, Duet, 16 Dec 2026)
-- [x] 18f **[Opus high]** Site review IGCSE/KS3 step 6 (done: decisions list Duet 17 Dec 2026, Sheet personal account 20 Dec 2026)
-  - Alex answered the 34 decisions (18 Dec 2026; recorded on the 18f line in `TODO.md`): all as recommended except 6 (keep free electrons), 32 (later, as 10h), 33 (no equation practice) and 34 (only markable kinds: questions, ordering, cloze).
-- [x] 18i **[Opus high]** Site review IB/IAL step 3 (done, Duet, 17 Dec 2026)
-- [x] 18j **[Opus high]** Site review IB/IAL step 4 (done, Duet, 17 Dec 2026)
-- [x] 18k **[Opus high]** Site review IB/IAL step 5 (done, School, 18 Dec 2026)
-- [x] 18l **[Opus high]** Site review IB/IAL step 6 (done, PC, 20 Dec 2026: the Sheet and the findings list)
-  - For Alex: answer the 18 decisions in `18l step 6 - findings list.md` (Site review folder), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. Real choices: 2 (IB/IAL workout size: 20 to 45 min, 9 tabs, split radioactive-decay), 8 (frame radiation-in-fields; new IAL Unit 4 workouts item), 9 (cut the Bridge Game from resonance-practical), 14 (max/min lines: cut the Data Skills tab), 16 (Graphs at IAL/IB: untick Plot and Spot an Anomaly). Decision 17 answered (20 Dec 2026): the Part 1 fixes for groups 2 to 8 are all OK as written. Alex answered the rest on 20 Dec 2026 (recorded in the findings list, "Answers to Part 2"): 1, 9 to 13, 15 as recommended; 2 IB/IAL workouts 20 to 40 min and up to 9 tabs, never remove equations from a Calculations tab, count it as 3 cards (about 4.5 min) in the time estimate, so nothing is split or trimmed, and radioactive-decay keeps its 10 tabs; 3 becomes SI base-units items, 4 dropped (new papers checked; Alex confirmed); 5 no; 8 no (no Unit 2 or 4 workouts, no radiation-in-fields frame; practicals fine); 16 yes; 18 yes if radioactive-decay stays within 40 min. Then 6: yes, swap one Which expression? MCQ into each of the 7 workouts; 7/14: merge data-skills and uncertainties into one Practical Paper trainer, now TODO 10i. All 18 answered; R-site acts on them.
-- [x] 12d **[Opus high]** Live teacher progress screen for the group tasks (done, 21 Dec 2026: live and checked on the site; the trial lesson is 12aq, Alex)
-- **Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
+
+## Card checks lane (personal account, home PC linked)
+
+Ced's 1b checks first, then the step 2 rebuilds and apply jobs they free ("Go ahead as recommended" above). From the PC lane (Alex, 20 Dec 2026): at most 2 Chrome/ChatGPT jobs (step 2 rebuilds, apply jobs) at once, and in the two-day run only one of them in this lane: they share one Chrome and one ChatGPT Go account, whose image limit is the likely ceiling. Each chat uses its own ChatGPT tab and its own private upload page, names every download with its set code first (e.g. `B5 03_name chatgpt.png`) because all downloads land in `D:\Users\alexg\Downloads`, and re-reads `Ced\Revision Card Index.xlsx` just before every save.
+
+*1b checks with no Chrome step*
+- [ ] 15cd **[Opus high]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ay)
+- [ ] 15cf **[Opus high]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ba)
+- [ ] 15cg **[Opus high]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bb)
+- [ ] 15ch **[Opus high]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bc)
+- [ ] 15ci **[Opus high]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd)
+- [ ] 15cj **[Opus high]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk)
+
+*1b checks that start with a ChatGPT check in Chrome*
+- [ ] 15ck **[Opus medium]** CS7, stage 1 ChatGPT check in Chrome (none was run at the Duet build; counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts); frees 15bt
+- [ ] 15bt **[Opus high]** CS7, 1b: Sonnet tightening + fresh Opus check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (below) *after 15ck* (waits for the CS7 ChatGPT check, 15ck; frees 15bv)
+- [ ] 15by **[Opus high]** C8a, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
+- [ ] 15ca **[Opus high]** C8b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
+- [ ] 15cc **[Opus high]** B5 Respiration and gas exchange, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15ax)
+- [ ] 15ce **[Opus high]** B7 Co-ordination and response, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15az)
+
+*Step 2 rebuilds and apply jobs (Chrome): each is free once its check is done and its decisions are taken*
+- [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cd* (waits for the fresh check 15cd and your answers to its decisions list)
+- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cf* (waits for the fresh check 15cf and your answers to its decisions list)
+- [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cg* (waits for the fresh check 15cg and your answers to its decisions list)
+- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ch* (waits for the fresh check 15ch and your answers to its decisions list)
+- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ci* (waits for the fresh check 15ci and your answers to its decisions list)
+- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat *after 15cj* (waits for the fresh check 15cj and your answers to its decisions list)
+- [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat *after 15cc* (waits for the fresh check 15cc and your answers to its decisions list)
+- [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat *after 15ce* (waits for the fresh check 15ce and your answers to its decisions list)
+- [ ] 15bv **[Opus medium]** CS7: apply your answers to the 15bt decisions, then step 2 Rebuild *after 15bt* (waits for the 15bt check and your answers to its decisions list)
+- [ ] 15bz **[Opus medium]** C8a: apply your answers to the 15by decisions, then step 2 Rebuild *after 15by* (waits for the 15by check and your answers to its decisions list)
+- [ ] 15cb **[Opus medium]** C8b: apply your answers to the 15ca decisions, then step 2 Rebuild *after 15ca* (waits for the 15ca check and your answers to its decisions list)
+
+## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
+
+**Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
 
 **Tea Room Cold Case (IGCSE, IAL and IB)**
 
@@ -153,7 +217,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12g **[Opus high]** Roller Coaster: design sign-off (done, PC, 21 Dec 2026: Master Map v1 (design) in the Project; 12s is next)
 - [x] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g* (done, PC, 22 Dec 2026: the numbers hold; 12 findings, 8 decisions; Alex's answers recorded 22 Dec 2026: all 8 as recommended; applied by 12u)
 - [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s* (12s changes no picture and the design names no SVG diagram, so only the ChatGPT scenes are needed)
-- [ ] 12u **[Opus high]** Roller Coaster: write *after 12s and 2r* (Alex answered 12s on 22 Dec 2026: all 8 decisions as recommended)
+- [ ] 12u **[Fable high]** Roller Coaster: write *after 12s and 2r* (Alex answered 12s on 22 Dec 2026: all 8 decisions as recommended) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
 - [ ] 12av **[Opus high]** Roller Coaster: apply the written-design check *after 12am*
 - [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12av and 12t*
@@ -163,10 +227,10 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 **Deep-space probe**
 
-- [ ] 12h **[Opus high]** Space probe: design sign-off (in December, for its Fable steps)
+- [ ] 12h **[Fable high]** Space probe: design sign-off (in December, for its Fable steps) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
-- [ ] 12aa **[Opus high]** Space probe: write *after 12y*
+- [ ] 12aa **[Fable high]** Space probe: write *after 12y* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
 - [ ] 12ay **[Opus high]** Space probe: apply the written-design check *after 12an*
 - [ ] 12ab **[Opus high]** Space probe: build and tests *after 12ay and 12z*
@@ -179,7 +243,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 12b **[Opus high]** Riverside: design sign-off (done, 22 Dec 2026: Master Map v1 (design) in the Project, signed off by Alex; 12ae is next)
 - [x] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b* (done, PC, 22 Dec 2026, on the signed-off design: the case and the forced teamwork hold; 12 findings, 9 decisions; Alex's answers recorded 22 Dec 2026: 1 to 8 as recommended, 9 no kinetic energy line; applied by 12ag)
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae* (Alex took 12ae's decisions 7 and 8, 22 Dec 2026: the road survey and rope diagrams change as the Logic Check doc says)
-- [ ] 12ag **[Opus high]** Riverside: write *after 12ae*
+- [ ] 12ag **[Fable high]** Riverside: write *after 12ae* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12ao **[Fable high / Opus high]** Riverside: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12ag*
 - [ ] 12bb **[Opus high]** Riverside: apply the written-design check *after 12ao*
 - [ ] 12ah **[Opus high]** Riverside: build and tests *after 12bb and 12af*
@@ -187,65 +251,81 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [ ] 12aj **[Opus high]** Riverside: integrity check, fresh chat *after 12ai*
 - [ ] 12bc **[Opus high]** Riverside: apply the integrity check *after 12aj*
 
-**Refresh of taught material** (after the list above; run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard):
+## Odds lane (personal account, home PC linked)
 
-- [ ] R-thermal **[Opus high]** Unit 5 Solids, Liquids and Gases (IG), then IAL Thermodynamics, then IB B.5
-- [ ] R-nuclear **[Opus high]** Unit 7 Lessons 1 to 5 (IG), then IAL Nuclear Decay
-- [ ] R-magnetism **[Opus high]** Unit 6 (IG)
-- [ ] R-oscillations **[Opus high]** 5.3 Oscillations (IAL)
-- [ ] R-quantum **[Opus high]** IB E.1 and E.2
+- [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
+- [ ] 2x **[Opus medium]** E2 Quantum housekeeping
+- [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
+
+## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
+
+- [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
+- [x] 15b **[Opus medium]** D5 Smart materials, rebuild (done, Home, 16 Dec 2026)
+- [x] 15c **[Opus medium]** B2 Variety of organisms and Photosynthesis, fixes (done, Home, 16 Dec 2026)
+- [x] 15d **[Opus medium]** B5 Respiration and gas exchange, fixes (done, Home, 16 Dec 2026)
+- [x] 15e **[Opus medium]** B6 Transport and excretion, fixes (done, Home, 16 Dec 2026)
+- [x] 15f **[Opus medium]** B7 Co-ordination and response, fixes (done, Home, 16 Dec 2026)
+- [x] 15g **[Opus medium]** B8 Reproduction, fixes (done, Home, 16 Dec 2026)
+- [x] 15h **[Opus medium]** B9 Inheritance and evolution, fixes (done, Home, 16 Dec 2026)
+- [x] 15i **[Opus medium]** B10 Ecology, fixes (done, Home, 16 Dec 2026)
+- [x] 15j **[Opus medium]** B11 Biological resources, fixes (done, Home, 16 Dec 2026)
+**Lesson resources run at home (Alex, 17 Dec 2026):** lesson decks, student notes and question packs are Home or PC jobs, never School. Stage 1 deck reviews run one at a time, never two at once: they are the Decks lane now.
+- [x] 15k **[Opus medium]** C3 Formulae, equations and moles, fixes (done, Home, 20 Dec 2026)
+- [x] 15l **[Opus medium]** C4 Bonding, fixes (done, Home, 20 Dec 2026: Alex agreed all 5 decisions; cards 4, 7 and 8 changed; restyles and Word file are now 15as)
+- [x] 15m **[Opus medium]** C5 Air and reactivity series, fixes (done, Home, 20 Dec 2026: Alex agreed all 7; 5 cuts applied, Draft v3; restyles and Word file are now 15as)
+- [x] 15n **[Opus medium]** C6 Acids, salts and tests, fixes (done, Home, 20 Dec 2026: Alex agreed all 4 cuts and kept flags 1–7; cards 2, 6, 10, 11 changed; restyles and Word file are now 15as)
+- [x] 15t **[Opus medium]** CS4, fixes (session check, flags 1–7 + 6 ChatGPT points) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed both cuts, cards 4 and 6 changed, Draft v2; restyles and Word file are now 15as)
+- [x] 15x **[Opus medium]** CS5, fixes (session check, flags 1–10) then step 2 (done, PC, 20 Dec 2026: no errors; Alex agreed all 4 fixes, cards 3 and 6 Draft v2; restyles and Word file are now 15as)
+- [x] 15u **[Opus medium]** D6a Making processes 1, fixes (found done 20 Dec 2026: finished 6 Dec, flags kept by Alex, ChatGPT check run; restyles and Word file are now 15as)
+- [x] 19d **[Sonnet medium]** Two practical page faults the repaired checker found (3.19 plot points, half-life option length) (done, PC, 20 Dec 2026)
+- [x] 15au **[Opus medium]** Ced cards: decisions list for Alex from the 7 R2 Duet check reports (done, PC, 16 Dec 2026: Alex answered, decisions recorded in the 7 reports; apply job 15av)
+- [x] 15v **[Opus high]** C7 Energetics, rates and reversible reactions (done, Home with PC, 21 Dec 2026: 1 Build, 11 cards, Draft v1; 1b is 15bw, apply + step 2 is 15bx, both PC lane)
+- [x] 15w **[Opus high]** C8 Organic chemistry (done, PC, 21 Dec 2026: 1 Build, split into C8a (11 cards) and C8b (7 cards), Draft v1; 1b is 15by and 15ca, apply + step 2 is 15bz and 15cb, all PC lane)
+- [x] 15y **[Opus high]** CS6 (done, PC, 20 Dec 2026: 1 Build, 7 cards, Draft v1; 1b is now 15aw)
+- [x] 15aq **[Opus medium]** English Language: decide the spec (R1 done) (decided by Alex, 20 Dec 2026: 4EA1)
+- [x] 18c **[Opus high]** Site review IGCSE/KS3 step 3 (done, Duet, 16 Dec 2026)
+- [x] 18d **[Opus high]** Site review IGCSE/KS3 step 4 (done, Duet, 16 Dec 2026)
+- [x] 18e **[Opus high]** Site review IGCSE/KS3 step 5 (done, Duet, 16 Dec 2026)
+- [x] 18f **[Opus high]** Site review IGCSE/KS3 step 6 (done: decisions list Duet 17 Dec 2026, Sheet personal account 20 Dec 2026)
+  - Alex answered the 34 decisions (18 Dec 2026; recorded on the 18f line in `TODO.md`): all as recommended except 6 (keep free electrons), 32 (later, as 10h), 33 (no equation practice) and 34 (only markable kinds: questions, ordering, cloze).
+- [x] 18i **[Opus high]** Site review IB/IAL step 3 (done, Duet, 17 Dec 2026)
+- [x] 18j **[Opus high]** Site review IB/IAL step 4 (done, Duet, 17 Dec 2026)
+- [x] 18k **[Opus high]** Site review IB/IAL step 5 (done, School, 18 Dec 2026)
+- [x] 18l **[Opus high]** Site review IB/IAL step 6 (done, PC, 20 Dec 2026: the Sheet and the findings list)
+  - For Alex: answer the 18 decisions in `18l step 6 - findings list.md` (Site review folder), recommendation first; reply with the numbers to do differently and the rest go ahead as recommended. Real choices: 2 (IB/IAL workout size: 20 to 45 min, 9 tabs, split radioactive-decay), 8 (frame radiation-in-fields; new IAL Unit 4 workouts item), 9 (cut the Bridge Game from resonance-practical), 14 (max/min lines: cut the Data Skills tab), 16 (Graphs at IAL/IB: untick Plot and Spot an Anomaly). Decision 17 answered (20 Dec 2026): the Part 1 fixes for groups 2 to 8 are all OK as written. Alex answered the rest on 20 Dec 2026 (recorded in the findings list, "Answers to Part 2"): 1, 9 to 13, 15 as recommended; 2 IB/IAL workouts 20 to 40 min and up to 9 tabs, never remove equations from a Calculations tab, count it as 3 cards (about 4.5 min) in the time estimate, so nothing is split or trimmed, and radioactive-decay keeps its 10 tabs; 3 becomes SI base-units items, 4 dropped (new papers checked; Alex confirmed); 5 no; 8 no (no Unit 2 or 4 workouts, no radiation-in-fields frame; practicals fine); 16 yes; 18 yes if radioactive-decay stays within 40 min. Then 6: yes, swap one Which expression? MCQ into each of the 7 workouts; 7/14: merge data-skills and uncertainties into one Practical Paper trainer, now TODO 10i. All 18 answered; R-site acts on them.
+- [x] 12d **[Opus high]** Live teacher progress screen for the group tasks (done, 21 Dec 2026: live and checked on the site; the trial lesson is 12aq, Alex)
+
+**Refresh of taught material** (run each with deck-review-whole-deck, then lesson-student-notes and question-pack, fixing only what falls short of today's standard). Split on 22 Dec 2026: each deck's stage 1 scan is its own job in the Decks lane; the lines here are what follows a scan, once Alex has chosen its rows.
+
+- [ ] R-thermal **[Opus high]** Unit 5 Solids, Liquids and Gases (IG), then IAL Thermodynamics, then IB B.5 *after R-thermal-a, -b and -c (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-nuclear **[Opus high]** Unit 7 Lessons 1 to 5 (IG), then IAL Nuclear Decay *after R-nuclear-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-magnetism **[Opus high]** Unit 6 (IG) *after R-magnetism-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-oscillations **[Opus high]** 5.3 Oscillations (IAL) *after R-oscillations-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] R-quantum **[Opus high]** IB E.1 and E.2 *after R-quantum-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [ ] R-cards **[Opus high]** Ced's earliest card sets (Biology Cells and Transport and Human Nutrition, Chemistry Principles, D&T Polymers, Timbers, Metals and Composites, History x4; physics sets go to Alex)
-- [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last
+- [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last *after R-forces-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [x] 11l **[Sonnet medium]** House style: four stale lines (skills audit B18), in the Lesson Resources project (done, Lesson Resources project, 20 Dec 2026)
 - [x] 9al **[Fable high]** Upthrust and Stokes’ Law animation: the picture and Explore (nice to have: Unit 1 taught) (done, Home, 20 Dec 2026: `animations/upthrust.html` is live as a Draft; Alex’s points are in its row of `tools/REVIEW.md`)
 - [x] 9an **[Fable high]** Materials: Stretching to Breaking animation: the picture and Explore (nice to have: Unit 1 taught) (done, PC, 20 Dec 2026; to check: its row in `tools/REVIEW.md`)
 - [ ] 12ap **[Opus high]** Progress screen for teachers outside school: direct connection, quick test first (nice to have, very low priority: always the last job in this lane) *after 12aq*
 
-## Duet lane (Claude Duet, free credit)
+## Duet lane (closed, Alex 22 Dec 2026)
+
+Its open jobs moved to the CS cards and Card checks lanes. The note below is kept for the record.
 
 **Running Duet jobs in parallel (Alex, 20 Dec 2026).** Up to 3 Duet jobs at once; the claim step stops two taking the same job. They share Alex's usage limits, so more than 3 mostly means hitting the limit sooner. Duet has no PC: it reads the synced Claude folder on the school Drive (10 MB per file) and saves only new files there. So only card jobs whose sources are all under 10 MB are in this lane; C7, C8, D6b to D12 and the Maths plan stay in the Home lane, as the Chemistry guide (93 MB), DT textbook (81 MB) and CGP Maths guide (211 MB) are too big. Index rows, renames, Word builds and anything that overwrites a file go into the set's next open item (or a new PC-lane item), never only into the hand-off. Every set gets the stage 1 ChatGPT check (advice only, skill section 6b) after its 1 Build and before its 1b check (Alex, 21 Dec 2026: it is always run). Duet has no Chrome, so a Duet build adds a PC-lane job for that ChatGPT check (Claude in Chrome, `ced-cards-chatgpt-helper`) and marks the set's 1b check *after* it.
-
 
 - [x] R1 (done, Duet, 15 Dec 2026; Alex ran the .bat 16 Dec 2026: 59 files in `Ced\English`) Fetch Ced's missing resources into his card folder on Drive: the English Language specs (4EA1 and 4EB1, plus anything in his school files showing which he takes), the English Literature 4ET1 spec, the Maths 4MA1 spec, and the three most recent past papers with mark schemes for each. Official Pearson pages only. Save as new files; list what couldn't be found.
   - Done: Alex ran "Get Ced English specs and papers.bat" (now in Ced's card folder on Drive; read me beside it) on the home PC: it downloads the 4EA1, 4ET1 and 4EB1 specs and 59 public papers and mark schemes (Nov 2025, June 2025, Nov 2024, plus June 2024 R papers) into an English folder. Alex confirmed 15 Dec 2026 that Ced takes 4EA1 (R papers), so the 4EB1 files are not needed. Not found: June 2026 papers (centre login only). Maths 4MA1 spec and papers were already there.
 - [x] R2 (done, Duet, 15 Dec 2026) Independent fact check of each finished non-physics card set (repeat this job until none are left): take the oldest finished set with no check report, check every fact against the spec and mark schemes, and save "<set> - Duet check.md" beside it.
   - Done for the 7 sets under 10 MB, each with a "Duet check" report beside it on Drive: Biology 2b Molecules and Enzymes; DT Polymers, Metals, Composites, Smart materials; CS1; CS2. The other 9 are over the Drive connector's 10 MB limit; Alex chose 15 Dec 2026 to check them on the home PC: PC lane job R2b.
-- [ ] R3 Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
+- [x] R3 (dropped, Alex 22 Dec 2026: lane runners replace it, and "To review:" and "For Alex:" lines show on the to-do page) Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
 - [x] 15aw **[Opus medium]** CS6, 1b (done, Duet, 20 Dec 2026: no fact errors, 10 decisions; Alex answered all as recommended 21 Dec)
-- [ ] 15bt **[Opus medium]** CS7, 1b: Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (PC lane) *after 15ck* (waits for the CS7 ChatGPT check, PC lane; frees 15bv)
 - [x] 15z **[Opus high]** CS7 (done, Duet, 20 Dec 2026: 8 cards, Draft v1, drafts on Drive; 1b is 15bt)
-- [ ] 15aa **[Opus high]** CS8
-- [ ] 15ab **[Opus high]** CS9
-- [ ] 15ac **[Opus high]** CS10
-- [ ] 15ad **[Opus high]** CS11
-- [ ] 15ae **[Opus high]** CS12
-- [ ] 15af **[Opus high]** CS13
-- [ ] 15ag **[Opus high]** CS14
-- [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
 
-## PC lane (personal account, home PC on)
-
-**Running PC jobs in parallel (Alex, 20 Dec 2026).** At most 2 Chrome/ChatGPT jobs (step 2 rebuilds, apply jobs) at once: they share one Chrome and one ChatGPT Go account, whose image limit is the likely ceiling. Each chat uses its own ChatGPT tab and its own private upload page, names every download with its set code first (e.g. `B5 03_name chatgpt.png`) because all downloads land in `D:\Users\alexg\Downloads`, and re-reads `Ced\Revision Card Index.xlsx` just before every save. PC jobs with no Chrome step can run alongside them.
-
-**Ced's card jobs (sorted 21 Dec 2026).** Each group below says whether its jobs can start. "Ready" means every earlier step for that set is done (1 Build, 1b check, and Alex's decisions where the check asked for them). Chrome jobs (step 2 rebuilds and the apply jobs) run at most 2 at once; the 1b checks and the index job use no Chrome, so they can run beside them.
+## PC lane (personal account, home PC on; what is left after the run lanes were split off, 22 Dec 2026)
 
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
-- [ ] 2x **[Opus medium]** E2 Quantum housekeeping
-
-*Ced's cards: 1b checks and index, ready now, no Chrome except 15cc and 15ce (they free the step 2 jobs that wait on them)*
-- [ ] 15by **[Opus medium]** C8a, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
-- [ ] 15ca **[Opus medium]** C8b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
-- [ ] 15ck **[Opus medium]** CS7, stage 1 ChatGPT check in Chrome (none was run at the Duet build; counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts); frees 15bt
-- [ ] 15cc **[Opus medium]** B5 Respiration and gas exchange, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15ax)
-- [ ] 15cd **[Opus medium]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ay)
-- [ ] 15ce **[Opus medium]** B7 Co-ordination and response, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15az)
-- [ ] 15cf **[Opus medium]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ba)
-- [ ] 15cg **[Opus medium]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bb)
-- [ ] 15ch **[Opus medium]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bc)
-- [ ] 15ci **[Opus medium]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd)
-- [ ] 15cj **[Opus medium]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk)
-
-*Ced's cards: ready for step 2 now (every earlier step done; Chrome, at most 2 at once)*
 
 *Ced's cards: apply your decisions to Final sets, ready now (your answers recorded 16 Dec; Chrome, counts toward the 2)*
 - [x] 15bl **[Opus medium]** Apply R2b decisions: History (done, PC, 21 Dec 2026: 7 fronts and 1 back question changed in 4 sets, G2.06 flags and globe redrawn, 4 Word files rebuilt)
@@ -255,19 +335,6 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 - [x] 15bp **[Opus medium]** Apply R2 decisions: Biology 2b Molecules and Enzymes (done, PC, 21 Dec 2026: 2 fronts remade in ChatGPT, 1 back pointer changed, Word file rebuilt, index still Final)
 - [x] 15bq **[Opus medium]** Apply R2 decisions: DT Polymers, Metals, Composites, Smart materials (done, PC, 21 Dec 2026: 12 fronts remade in ChatGPT, 4 backs changed, 4 Word files rebuilt, index still Final)
 - [x] 15br **[Opus medium]** Apply R2 decisions: CS1, CS2 (done, PC, 21 Dec 2026: 3 fronts and 1 back question changed, 2 Word files rebuilt, index still Final)
-
-*Ced's cards: waiting*
-- [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat *after 15cc* (waits for the fresh check 15cc and your answers to its decisions list)
-- [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cd* (waits for the fresh check 15cd and your answers to its decisions list)
-- [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat *after 15ce* (waits for the fresh check 15ce and your answers to its decisions list)
-- [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cf* (waits for the fresh check 15cf and your answers to its decisions list)
-- [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cg* (waits for the fresh check 15cg and your answers to its decisions list)
-- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ch* (waits for the fresh check 15ch and your answers to its decisions list)
-- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ci* (waits for the fresh check 15ci and your answers to its decisions list)
-- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat *after 15cj* (waits for the fresh check 15cj and your answers to its decisions list)
-- [ ] 15bv **[Opus medium]** CS7: apply your answers to the 15bt decisions, then step 2 Rebuild *after 15bt* (waits for the 15bt Duet check in the Duet lane and your answers to its decisions list)
-- [ ] 15bz **[Opus medium]** C8a: apply your answers to the 15by decisions, then step 2 Rebuild *after 15by* (waits for the 15by check and your answers to its decisions list)
-- [ ] 15cb **[Opus medium]** C8b: apply your answers to the 15ca decisions, then step 2 Rebuild *after 15ca* (waits for the 15ca check and your answers to its decisions list)
 
 *Ced's cards: done*
 - [x] 15s **[Opus medium]** CS3 step 2: restyles, proofread, Word file (Duet check and Alex's 7 decisions applied, Home, 20 Dec 2026; needs Claude in Chrome for ChatGPT) (done, Home, 20 Dec 2026; ticked 21 Dec)
