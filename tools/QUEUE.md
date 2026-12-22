@@ -159,7 +159,7 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
   - To review: 10 decisions taken as recommended in Making processes 2 Cards - Check.md
 - [x] 15ai **[Opus high]** D7 Commercial manufacturing (done, DT cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15cr)
   - To review: 11 decisions taken as recommended in Commercial manufacturing Cards - Check.md
-- [ ] 15aj **[Opus high]** D8 Product analysis
+- [>] 15aj **[Opus high]** D8 Product analysis (running, DT cards, 22 Dec 2026)
 - [ ] 15ak **[Opus high]** D9 Structures
 - [ ] 15al **[Opus high]** D10 Mechanisms
 - [ ] 15am **[Opus high]** D11 Electronics
