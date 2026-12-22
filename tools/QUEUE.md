@@ -138,7 +138,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
   - For Alex: choose the 14 rows on the E4 Fission review page, https://claude.ai/artifact/FGJK5GSXZDywkL4Q4t5HbF (D02, the section split, and D12, the IGCSE leftovers, first); then a session makes the stage 1 batch
 - [?] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review only (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 24 rows on the E5 Fusion and Stars review page, https://claude.ai/artifact/KizPpB9yxs8Z5VjmE9ahkf (F01, the six sections, and F02, the 41 slides outside the guide or repeated, first; then the five priority 1 rows: F10 Sirius's temperature, F16 three wrong facts on the nebula slides, F17 “fission” for fusion and the CNO changeover, F22 the r-process line, F07 three flags); then a session makes the stage 1 batch
-- [ ] 2n **[Fable high]** A5 Relativity, stage 1 review only
+- [>] 2n **[Fable high]** A5 Relativity, stage 1 review only (running, Decks, 22 Dec 2026)
 - [ ] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan
 - [ ] R-thermal-b **[Fable high]** IAL Thermodynamics: refresh scan
 - [ ] R-thermal-c **[Fable high]** IB B.5: refresh scan
