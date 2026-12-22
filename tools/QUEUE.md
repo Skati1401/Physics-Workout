@@ -261,7 +261,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Odds lane (personal account, home PC linked)
 
-- [ ] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex
+- [>] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex (running, Odds, 22 Dec 2026)
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping
 - [ ] 11i **[Opus medium]** Student notes skill: IB SL/HL notes
 
