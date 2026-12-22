@@ -168,7 +168,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 - [?] R-quantum-b **[Fable high]** IB E.2: refresh scan (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 11 rows on the E2 Quantum Refresh Scan page, https://claude.ai/artifact/C7t8P8Tkco5DCNhxkf24S6 (no physics errors and no priority 1 row; because the class has already been taught E.2 and is revising, first U201 the workout tab names, QR codes and animation links, which are out of date after the site's 9 and 22 Dec changes, and U209 the student notes, which match the deck but need the Wave Theory vs Photons table as a Word table; the rest can wait until E.2 is taught again: U202 real exam MCQs, two a section, U203 the hidden Equipment Orders table, U204 the Lego worksheet that no slide links, U205 Wien's German flag, Rayleigh's Nobel medal and the caption format, then U206 to U208 colours, Calibri and the worked-answer rules, U210 a duplicate film and U211 the Auto-fix row); then the fixes are made in R-quantum (Alex lane)
 - [>] R-forces-a **[Fable high]** Unit 1 Forces 1 (IG, the Forces 1a deck, 190 slides): refresh scan (running, Decks, 22 Dec 2026)
-- [ ] R-forces-b **[Fable high]** Unit 1 Forces 2 (IG, the Forces 1b deck, 202 slides): refresh scan, last (split from R-forces-a on 22 Dec 2026: Unit 1 is two decks)
+- [>] R-forces-b **[Fable high]** Unit 1 Forces 2 (IG, the Forces 1b deck, 202 slides): refresh scan, last (split from R-forces-a on 22 Dec 2026: Unit 1 is two decks) (running, Decks, 22 Dec 2026)
 
 ## DT cards lane (personal account, home PC linked)
 
