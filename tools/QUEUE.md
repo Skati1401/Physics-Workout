@@ -7,7 +7,7 @@ The order the open items in [`TODO.md`](../TODO.md) are run in, split into lanes
 Alex says one line in a new session with this repo attached:
 
 - **"School: next job"** on the school account
-- **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the six run lanes (Alex, 22 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
+- **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the seven run lanes (Alex, 22 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Card rebuilds**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
 - **"Home: next job"** on the personal account, for the few jobs still in the Home lane
 - The Duet lane is closed (Alex, 22 Dec 2026: its free credit is not needed); its jobs are in the CS cards and Card checks lanes.
 - **"PC: next job"** on the personal account with the home PC linked, for the few jobs still in the PC lane
@@ -21,7 +21,7 @@ The session then:
    **Nothing it leaves may live only in its hand-off** (Alex, 16 Dec 2026: he doesn't read every summary). Every job ends in one of these, or a mix: (a) the task is complete; (b) the next step is a new open item in `TODO.md`, with a row in `tools/todo.html`, its `MODEL` entry and a line in the right lane here; (c) the leftover is added to an existing open item's text; (d) Alex's decisions go in one numbered list (recommendation first) in a "For Alex:" line here, which the to-do page shows at the top. Notes like "left for later", "still to do", "Alex to check" or "not yet checked" inside a ticked item don't count: use (b), (c) or (d).
 5. **Its last message says what to open next.** It names the next free job in the same lane, with the model and effort in square brackets on its line, for example: "Next School job: 9n, Opus high. Open a new session on Opus, set effort to high, and type 'School: next job'." Alex reads this on his phone, so it goes first in that message, on one line. If the lane is empty, or every remaining job is waiting, it says so.
 
-**Ced's card jobs (the DT cards, CS cards and Card checks lanes).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (the stage 1 ChatGPT check, which is always run (Alex, 21 Dec 2026), then a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
+**Ced's card jobs (the DT cards, CS cards, Card checks and Card rebuilds lanes).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (the stage 1 ChatGPT check, which is always run (Alex, 21 Dec 2026), then a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
 
 Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins. In the two-day run, "Alex checks" and "decisions list for Alex" in a card job are read as "Go ahead as recommended" below says.
 
@@ -31,16 +31,17 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## The two-day run (22 to 24 Dec 2026)
 
-**Why (Alex, 22 Dec 2026).** The personal account's usage resets in two days and tokens are half cost until then, so the aim is as much unattended work as possible: first-stage scans, first-step builds and checks, without waiting for Alex. His four choices, all 22 Dec 2026: six lanes split by what the jobs share; lane runners; cards and group tasks go ahead as recommended; judgement jobs move up a model. The Duet lane is closed. The School lane is not part of this.
+**Why (Alex, 22 Dec 2026).** The personal account's usage resets in two days and tokens are half cost until then, so the aim is as much unattended work as possible: first-stage scans, first-step builds and checks, without waiting for Alex. His choices, all 22 Dec 2026: lanes split by what the jobs share (six, then seven when Card rebuilds was split from Card checks); lane runners; cards and group tasks go ahead as recommended; judgement jobs move up a model. The Duet lane is closed. The School lane is not part of this.
 
-**The six lanes** (each has its own section below). They never share a file, so all six run at once; inside a lane, one job at a time.
+**The seven lanes** (each has its own section below). All seven run at once; inside a lane, one job at a time. The card lanes share only `Ced\Revision Card Index.xlsx` ("Shared card files" below).
 
 | Lane | What it holds | Say |
 |---|---|---|
 | Decks | Stage 1 deck scans: report only, no deck changed | "Decks: run the lane" |
 | DT cards | Ced's DT first builds (D6b to D12) | "DT cards: run the lane" |
 | CS cards | Ced's Computer Science first builds (CS8 to CS14), then the Klara and Maths plans | "CS cards: run the lane" |
-| Card checks | Ced's 1b checks, then the step 2 rebuilds they free | "Card checks: run the lane" |
+| Card checks | Ced's 1b checks, the ones with no Chrome step first | "Card checks: run the lane" |
+| Card rebuilds | Ced's step 2 rebuilds and apply jobs, each freed by its check (all Chrome) | "Card rebuilds: run the lane" |
 | Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
 | Odds | Small jobs that fit nowhere else | "Odds: run the lane" |
 
@@ -48,20 +49,21 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 1. It pulls `main`. If a job in its lane is `[>]`, an earlier runner stopped part-way: it takes that job again first, and tells the sub-agent to check what is already saved before redoing anything. Otherwise it takes and claims the first free job in the lane (steps 1 and 2 of "How to call a job").
 2. It starts **one fresh sub-agent** for that job, on the job's model and effort from `MODEL`. It gives the sub-agent: the job's ID; its entry in `TODO.md` (for an R- job, its line here) and steps 3 and 4 of "How to call a job" to follow; the skills the entry names; the PC folder; and the run rules below. A fresh sub-agent per job keeps each job's context clean, and makes every check "a session that wrote none of it".
+   The sub-agent may run in the background: the runner then ends its turn and is woken when it finishes. Before ending that turn it sets itself a check-in with `send_later`, 45 minutes on; if the check-in finds the sub-agent gone and the job still `[>]`, it starts the job again as in step 1.
 3. When the sub-agent returns, the runner pulls and checks that the job's line is `[x]` or `[?]` here and that the files its hand-off names exist (md5 for files on the PC). If the sub-agent stopped early, the runner marks the job `[?]` with a "For Alex:" line saying what is left.
-4. It takes the next job. It stops when the lane is empty or every job left is waiting, and ends as step 5 of "How to call a job" says, listing the jobs done, every "To review:" line and every `[?]`.
+4. It takes the next job. **If every job left waits on another lane's job or on a Chrome slot, it doesn't stop:** it sets itself a check-in with `send_later`, 20 minutes on, ends its turn, then pulls and looks again. Card checks also does this while DT cards or CS cards has jobs left, and Card rebuilds while Card checks has, because those lanes add jobs to it. It stops when the lane is empty and nothing more is coming, or every job left waits on Alex, and ends as step 5 of "How to call a job" says, listing the jobs done, every "To review:" line and every `[?]`.
 
 One runner per lane, and never two sub-agents at once in a lane.
 
 **Run rules** (the runner passes these to every sub-agent):
 
-- **Go ahead as recommended (DT cards, CS cards, Card checks and Group tasks; until Alex says the run is over).** A job that would end in a decisions list for Alex takes its own recommended option for every decision. It records them in its findings or check doc under "Taken as recommended (two-day run)", adds one indented line under its job here starting "To review:" with how many decisions and the doc's name (the to-do page shows these lines), and marks the job `[x]`. The jobs that waited for Alex's answers are then free: wherever a job line or `TODO.md` says "Alex's answers", "your answers" or "sign-off", read "the recommended options". A job still stops with `[?]` and "For Alex:" for: a decision with no clear recommendation; anything that deletes files, sends a message, or shows a room's card or a page to students; Ced's physics card sets (Alex checks those); and each task's play-through (12o, 12r, 12x, 12ad, 12ak), which stays Alex's.
+- **Go ahead as recommended (DT cards, CS cards, Card checks, Card rebuilds and Group tasks; until Alex says the run is over).** A job that would end in a decisions list for Alex takes its own recommended option for every decision. It records them in its findings or check doc under "Taken as recommended (two-day run)", adds one indented line under its job here starting "To review:" with how many decisions and the doc's name (the to-do page shows these lines), and marks the job `[x]`. The jobs that waited for Alex's answers are then free: wherever a job line or `TODO.md` says "Alex's answers", "your answers" or "sign-off", read "the recommended options". A job still stops with `[?]` and "For Alex:" for: a decision with no clear recommendation; anything that deletes files, sends a message, or shows a room's card or a page to students; Ced's physics card sets (Alex checks those); and each task's play-through (12o, 12r, 12x, 12ad, 12ak), which stays Alex's.
 - **Decks are scan only.** A Decks lane job writes the deck's review doc and review page rows, and changes nothing in any deck, notes file or pack. Alex chooses the rows as usual, one deck at a time, in his own lane's order.
-- **Chrome.** At most 2 Chrome and ChatGPT jobs at once: one in Card checks and one in Group tasks. If a Chrome prompt on the PC goes unanswered for 10 minutes, the job is marked `[?]` with "For Alex: be at the PC for the first Chrome prompts, then set this back to `[ ]`", and the runner takes the next free job.
+- **Chrome.** At most 2 Chrome and ChatGPT jobs at once, across all lanes. The Chrome jobs are every Card rebuilds job, 15ck, 15by, 15ca, 15cc and 15ce in Card checks, any new 1b check with a ChatGPT step, and the pictures 12t, 12z and 12af. Before claiming one, the runner pulls and counts the Chrome jobs marked `[>]` in this file; if there are 2, it takes the next free job with no Chrome step, or waits as in step 4. If a Chrome prompt on the PC goes unanswered for 10 minutes, the job is marked `[?]` with "For Alex: be at the PC for the first Chrome prompts, then set this back to `[ ]`", and the runner takes the next free job.
 - **Models (Alex, 22 Dec 2026).** Judgement jobs moved up: stage 1 deck scans and the group tasks' design and write steps run on Fable high (Opus high again from 10 Jan 2027); the card fact checks (1b) run on Opus high. Builds, Word files, apply jobs and pictures stay as they were. **If Fable's own weekly limit stops a sub-agent**, a ★ job waits, and any other Fable job runs on Opus high instead, with "(ran on Opus high: Fable limit)" on its line.
 - **The PC stays on and awake.** Every run lane reads the home PC (the DT textbook, the guides and the decks are too big for the Drive connector). If the PC can't be reached, the runner waits 10 minutes, tries once more, then stops and says so.
 - **Shared card files.** Each card job re-reads `Ced\Revision Card Index.xlsx` just before every save, names every download with its set code first (all downloads land in `D:\Users\alexg\Downloads`), and uses its own ChatGPT tab and its own private upload page.
-- **Follow-on jobs** a job creates (step 4b) go in the same lane, except card 1b checks and step 2 rebuilds, which go in the Card checks lane.
+- **Follow-on jobs** a job creates (step 4b) go in the same lane, except card 1b checks, which go in the Card checks lane (above its Chrome checks if they need no Chrome), and step 2 rebuilds and apply jobs, which go in the Card rebuilds lane.
 
 ## School lane (school account)
 
@@ -134,7 +136,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 
 ## DT cards lane (personal account, home PC linked)
 
-Ced's DT first builds (1 Build), in order. Each one's 1b check and step 2 rebuild are new jobs in the Card checks lane.
+Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
 - [ ] 15ah **[Opus high]** D6b Making processes 2
 - [ ] 15ai **[Opus high]** D7 Commercial manufacturing
@@ -146,7 +148,7 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check and step 2 rebuil
 
 ## CS cards lane (personal account, home PC linked)
 
-Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now), then the two card plans. Each build's 1b check and step 2 rebuild are new jobs in the Card checks lane.
+Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now), then the two card plans. Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
 - [ ] 15aa **[Opus high]** CS8
 - [ ] 15ab **[Opus high]** CS9
@@ -160,7 +162,7 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
 
 ## Card checks lane (personal account, home PC linked)
 
-Ced's 1b checks first, then the step 2 rebuilds and apply jobs they free ("Go ahead as recommended" above). From the PC lane (Alex, 20 Dec 2026): at most 2 Chrome/ChatGPT jobs (step 2 rebuilds, apply jobs) at once, and in the two-day run only one of them in this lane: they share one Chrome and one ChatGPT Go account, whose image limit is the likely ceiling. Each chat uses its own ChatGPT tab and its own private upload page, names every download with its set code first (e.g. `B5 03_name chatgpt.png`) because all downloads land in `D:\Users\alexg\Downloads`, and re-reads `Ced\Revision Card Index.xlsx` just before every save.
+Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome jobs follow the Chrome limit in the run rules (at most 2 at once, across all lanes).
 
 *1b checks with no Chrome step*
 - [ ] 15cd **[Opus high]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ay)
@@ -172,13 +174,16 @@ Ced's 1b checks first, then the step 2 rebuilds and apply jobs they free ("Go ah
 
 *1b checks that start with a ChatGPT check in Chrome*
 - [ ] 15ck **[Opus medium]** CS7, stage 1 ChatGPT check in Chrome (none was run at the Duet build; counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts); frees 15bt
-- [ ] 15bt **[Opus high]** CS7, 1b: Sonnet tightening + fresh Opus check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (below) *after 15ck* (waits for the CS7 ChatGPT check, 15ck; frees 15bv)
+- [ ] 15bt **[Opus high]** CS7, 1b: Sonnet tightening + fresh Opus check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (Card rebuilds lane) *after 15ck* (waits for the CS7 ChatGPT check, 15ck; frees 15bv)
 - [ ] 15by **[Opus high]** C8a, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
 - [ ] 15ca **[Opus high]** C8b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
 - [ ] 15cc **[Opus high]** B5 Respiration and gas exchange, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15ax)
 - [ ] 15ce **[Opus high]** B7 Co-ordination and response, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, plus the stage 1 ChatGPT check in Chrome (counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts) (frees 15az)
 
-*Step 2 rebuilds and apply jobs (Chrome): each is free once its check is done and its decisions are taken*
+## Card rebuilds lane (personal account, home PC linked)
+
+Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026). All of them use Chrome, so the Chrome limit in the run rules applies. Each is free once its check in the Card checks lane is `[x]`: it applies the options taken in that check's doc, then rebuilds.
+
 - [ ] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cd* (waits for the fresh check 15cd and your answers to its decisions list)
 - [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cf* (waits for the fresh check 15cf and your answers to its decisions list)
 - [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15cg* (waits for the fresh check 15cg and your answers to its decisions list)
