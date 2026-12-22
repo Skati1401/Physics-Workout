@@ -177,7 +177,7 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
   - To review: 7 decisions taken as recommended in CS10 Systems architecture Cards - Check.md
 - [x] 15ad **[Opus high]** CS11 (done, CS cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15de)
   - To review: 7 decisions taken as recommended in CS11 Networks Cards - Check.md
-- [ ] 15ae **[Opus high]** CS12
+- [>] 15ae **[Opus high]** CS12 (running, CS cards, 22 Dec 2026)
 - [ ] 15af **[Opus high]** CS13
 - [ ] 15ag **[Opus high]** CS14
 - [ ] 15ap **[Opus high]** Klara and the Sun card plan (R1 done)
