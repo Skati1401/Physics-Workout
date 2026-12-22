@@ -130,8 +130,8 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 19g **[Opus high]** IAL Stars Workout: a question that reads the peak off an intensity–frequency graph (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
 - [x] 18u **[Opus high]** IB and IAL: repeats (18l decisions 10 to 13, 15) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
 - [x] 18t **[Opus high]** IB: markable practical Exam parts, which-expression MCQs, E.3.1 and E.3.5 (18l group 4, decisions 6, 18) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
-- [?] 18o **[Opus high]** IGCSE and KS3: workout size, splits and frames (18f 2 to 4, 8 to 11, 24) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
-  - For Alex: (1) The KS3 Energy Workout is still about 36 minutes. Cut its other two Spot the error tasks (Efficiency and Energy Bills) as well? That brings it to about 32 and matches your 4 Nov rule of no worked mistakes in workouts. (a) Cut both (recommended). (b) Keep both. (c) Keep one: say which.
+- [x] 18o **[Opus high]** IGCSE and KS3: workout size, splits and frames (18f 2 to 4, 8 to 11, 24) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
+  - Alex, 22 Dec 2026: cut both remaining Spot the error tasks from the KS3 Energy Workout (done; about 32 minutes).
 - [x] 18s **[Opus medium]** IB and IAL: HL marks and the 145 claim fixes (18l group 3, decision 1) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
 - [x] 18p **[Opus medium]** IGCSE and KS3: the 121 claim fixes (18f 22) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
 - [ ] 18q **[Opus high]** IGCSE method and evaluate practice, markable (18f 34)
