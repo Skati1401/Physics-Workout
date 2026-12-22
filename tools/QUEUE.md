@@ -295,8 +295,6 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 - [x] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex (done, Odds, 22 Dec 2026: nearly all was already built; no new build job needed)
 - [x] 19f **[Alex]** Three decisions left from finished jobs (answered 22 Dec 2026: no IB workouts for topics not taught, 6s out of the School lane, yes to the Stars graph question, now 19g in the School lane)
-- [?] 2x **[Opus medium]** E2 Quantum housekeeping (checked, Odds, 22 Dec 2026: usage and bank fine for the current files; nothing deleted or moved)
-  - For Alex: say "2x: yes to all", or give the numbers to do differently. The files are listed by name and size in `Checking\Claude outputs\E2 Quantum\E2 Quantum History.md`. Recommended: (1) delete the 16 old files in list 1 (12.3 MB): 5 backups, 2 old copies of the student notes, 3 preview pictures, 4 trial prints from the question bank, and the old pack with its mark scheme; (2) delete `E2 Quantum - Student Notes.docx` and keep `Student Notes HL.docx` (same wording, newer); (3) keep the four old test files (`E1 E2 Test HL` and `SL`, Dec 2025) for now: their questions are not recorded as used, so record them first if a class sat them, then delete the files; (4) leave the E2 folder in Checking and the two E2 review docs in the project until the E2 refresh (R-quantum) is done, because it needs them. Finishing off then needs a chat in the Lesson Resources project: this session could not open project docs.
 - [x] 11i **[Opus medium]** Student notes skill: IB SL/HL notes (already done: IB part 16 Dec 2026, KS3 part 20 Dec 2026, ticked in `TODO.md`; stale line closed by the Odds runner, 22 Dec 2026)
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
@@ -459,6 +457,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 - [ ] R-magnetism **[Opus high]** Unit 6 (IG) *after R-magnetism-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [ ] R-oscillations **[Opus high]** 5.3 Oscillations (IAL) *after R-oscillations-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [ ] R-quantum **[Opus high]** IB E.1 and E.2 *after R-quantum-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+- [ ] 2x **[Opus medium]** E2 Quantum housekeeping *after R-quantum:* the last steps in `TODO.md` 2x (old files deleted 22 Dec 2026 with Alex's yes; moved here from the Odds lane)
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last *after R-forces-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 
 Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21b to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a, the questions Sheet, was done for you on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
