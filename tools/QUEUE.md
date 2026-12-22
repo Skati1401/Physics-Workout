@@ -160,8 +160,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 
 Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
-- [x] 15ah **[Opus high]** D6b Making processes 2 (done, DT cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15cp)
-  - To review: 10 decisions taken as recommended in Making processes 2 Cards - Check.md
+- [x] 15ah **[Opus high]** D6b Making processes 2 (done, DT cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15cp; the 10 decisions accepted by Alex, 22 Dec 2026)
 - [x] 15ai **[Opus high]** D7 Commercial manufacturing (done, DT cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15cr)
   - To review: 11 decisions taken as recommended in Commercial manufacturing Cards - Check.md
 - [x] 15aj **[Opus high]** D8 Product analysis (done, DT cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15ct)
