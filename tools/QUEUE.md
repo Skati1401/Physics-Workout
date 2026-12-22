@@ -195,8 +195,6 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
 
 ## Card checks lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
-
 Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome jobs follow the Chrome limit in the run rules (at most 2 at once, across all lanes).
 
 *1b checks with no Chrome step*
