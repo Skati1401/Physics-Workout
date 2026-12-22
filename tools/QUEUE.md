@@ -315,8 +315,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 **Deep-space probe**
 
 - [x] 12h **[Fable high]** Space probe: design sign-off (in December, for its Fable steps) (done, Group tasks, 22 Dec 2026: Master Map v1 (design) in the Project and on the PC, signed off as recommended; 12y is next) (the 20 decisions accepted by Alex, 22 Dec 2026; 14 and 15 as changed by 12y)
-- [x] 12y **[Fable high]** ★ Space probe: design logic check (done, Group tasks, 22 Dec 2026: the numbers, verdicts and planned slips hold; 16 findings, 5 to fix before writing; nothing changed, 12aa applies it) *after 12h*
-  - To review: 12 decisions taken as recommended, in "Space Probe - Logic Check (design)" (Project doc and PC copy)
+- [x] 12y **[Fable high]** ★ Space probe: design logic check (done, Group tasks, 22 Dec 2026: the numbers, verdicts and planned slips hold; 16 findings, 5 to fix before writing; nothing changed, 12aa applies it) *after 12h* (the 12 decisions accepted by Alex, 22 Dec 2026)
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [x] 12aa **[Fable high]** Space probe: write (done, Group tasks, 22 Dec 2026: Master Map v2 and Student Text v2 in the PC folder, for the runner to upload to the Project; the Logic Check's 12 decisions and findings 11 and 13 to 16 applied; every number checked by two scripts) *after 12y* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
   - To review: 18 decisions taken as recommended, in "Space Probe - Master Map v2" (on the PC; the Project gets both v2 docs once 12ay has applied the check)
