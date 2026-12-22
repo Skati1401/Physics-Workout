@@ -170,7 +170,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
   - To review: 18 decisions taken as recommended in Biology Transport and Excretion Revision Cards - Duet check.md
 - [x] 15cf **[Opus high]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ba) (done, Card checks, 22 Dec 2026: 3 errors, 7 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
   - To review: 17 decisions taken as recommended in Biology Reproduction Revision Cards - Duet check.md
-- [ ] 15cg **[Opus high]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bb)
+- [>] 15cg **[Opus high]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bb) (running, Card checks, 22 Dec 2026)
 - [ ] 15ch **[Opus high]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bc)
 - [ ] 15ci **[Opus high]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd)
 - [ ] 15cj **[Opus high]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk)
