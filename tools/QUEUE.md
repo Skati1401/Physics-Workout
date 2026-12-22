@@ -6,7 +6,7 @@ The order the open items in [`TODO.md`](../TODO.md) are run in, split into lanes
 
 Alex says one line in a new session with this repo attached:
 
-- **"School: next job"** on the school account
+- **"School IGCSE: run the lane"** or **"School IB: run the lane"** on the school account, with this repo attached (no PC needed): the session becomes that lane's runner ("Lane runners on the school account" in the School lane; Alex, 22 Dec 2026). **"School: next job"** does one job and stops
 - **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the seven run lanes (Alex, 22 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Card rebuilds**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
 - **"Home: next job"** on the personal account, for the few jobs still in the Home lane
 - The Duet lane is closed (Alex, 22 Dec 2026: its free credit is not needed); its jobs are in the CS cards and Card checks lanes.
@@ -31,7 +31,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 
 ## The two-day run (22 to 24 Dec 2026)
 
-**Why (Alex, 22 Dec 2026).** The personal account's usage resets in two days and tokens are half cost until then, so the aim is as much unattended work as possible: first-stage scans, first-step builds and checks, without waiting for Alex. His choices, all 22 Dec 2026: lanes split by what the jobs share (six, then seven when Card rebuilds was split from Card checks); lane runners; cards and group tasks go ahead as recommended; judgement jobs move up a model. The Duet lane is closed. The School lane is not part of this.
+**Why (Alex, 22 Dec 2026).** The personal account's usage resets in two days and tokens are half cost until then, so the aim is as much unattended work as possible: first-stage scans, first-step builds and checks, without waiting for Alex. His choices, all 22 Dec 2026: lanes split by what the jobs share (six, then seven when Card rebuilds was split from Card checks); lane runners; cards and group tasks go ahead as recommended; judgement jobs move up a model. The Duet lane is closed. The School lane has the same system with two runners of its own, on the school account ("Lane runners on the school account" in its section).
 
 **The seven lanes** (each has its own section below). All seven run at once; inside a lane, one job at a time. The card lanes share only `Ced\Revision Card Index.xlsx` ("Shared card files" below).
 
@@ -57,7 +57,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 **Run rules** (the runner passes these to every sub-agent):
 
-- **Go ahead as recommended (DT cards, CS cards, Card checks, Card rebuilds and Group tasks; until Alex says the run is over).** A job that would end in a decisions list for Alex takes its own recommended option for every decision. It records them in its findings or check doc under "Taken as recommended (two-day run)", adds one indented line under its job here starting "To review:" with how many decisions and the doc's name (the to-do page shows these lines), and marks the job `[x]`. The jobs that waited for Alex's answers are then free: wherever a job line or `TODO.md` says "Alex's answers", "your answers" or "sign-off", read "the recommended options". A job still stops with `[?]` and "For Alex:" for: a decision with no clear recommendation; anything that deletes files, sends a message, or shows a room's card or a page to students; Ced's physics card sets (Alex checks those); and each task's play-through (12o, 12r, 12x, 12ad, 12ak), which stays Alex's.
+- **Go ahead as recommended (DT cards, CS cards, Card checks, Card rebuilds, Group tasks and the two School lanes; until Alex says the run is over).** A job that would end in a decisions list for Alex takes its own recommended option for every decision. It records them in its findings or check doc under "Taken as recommended (two-day run)", adds one indented line under its job here starting "To review:" with how many decisions and the doc's name (the to-do page shows these lines), and marks the job `[x]`. The jobs that waited for Alex's answers are then free: wherever a job line or `TODO.md` says "Alex's answers", "your answers" or "sign-off", read "the recommended options". A job still stops with `[?]` and "For Alex:" for: a decision with no clear recommendation; anything that deletes files, sends a message, or shows a room's card or a page to students; Ced's physics card sets (Alex checks those); and each task's play-through (12o, 12r, 12x, 12ad, 12ak), which stays Alex's.
 - **Decks are scan only, and deck rewrites are never automated (Alex, 22 Dec 2026).** No runner, in any lane, edits a lesson deck, its student notes or its question pack, or adds a job that does to a run lane. A scan's follow-on (the stage 1 batch, stage 2, notes, close-off) goes in the Alex lane and starts only when Alex asks for it. A Decks lane job writes the deck's review doc and review page rows, and changes nothing in any deck, notes file or pack. Alex chooses the rows as usual, one deck at a time, in his own lane's order.
 - **Chrome.** At most 2 Chrome and ChatGPT jobs at once, across all lanes. The Chrome jobs are every Card rebuilds job, 15ck, 15by, 15ca, 15cc and 15ce in Card checks, any new 1b check with a ChatGPT step, and the pictures 12t, 12z and 12af. Before claiming one, the runner pulls and counts the Chrome jobs marked `[>]` in this file; if there are 2, it takes the next free job with no Chrome step, or waits as in step 4. If a Chrome prompt on the PC goes unanswered for 10 minutes, the job is marked `[?]` with "For Alex: be at the PC for the first Chrome prompts, then set this back to `[ ]`", and the runner takes the next free job.
 - **Models (Alex, 22 Dec 2026).** Judgement jobs moved up: stage 1 deck scans and the group tasks' design and write steps run on Fable high (Opus high again from 10 Jan 2027); the card fact checks (1b) run on Opus high. Builds, Word files, apply jobs and pictures stay as they were. **If Fable's own weekly limit stops a sub-agent**, a ★ job waits, and any other Fable job runs on Opus high instead, with "(ran on Opus high: Fable limit)" on its line.
@@ -73,6 +73,21 @@ One runner per lane, and never two sub-agents at once in a lane.
 - 6l to 6r (IAL workouts): one at a time and in order, 6l first; they share `ial.html` and the build files.
 - 18m to 18u (the site review fixes, split from R-site on 22 Dec 2026): one IGCSE and KS3 job (18m, 18n, 18o, 18p, 18q) can run alongside one IB and IAL job (18r, 18s, 18t, 18u), but never two from the same group: they change the same pages and lists.
 - A session that would break one of these rules skips to the next free job.
+
+**Lane runners on the school account (Alex, 22 Dec 2026).** Two runners, one per group, because two jobs from the same group change the same pages:
+
+| Lane | Its jobs, in order | Say |
+|---|---|---|
+| School IGCSE | 18n, 18o, 18p, 18q, then 21h once 21d is done | "School IGCSE: run the lane" |
+| School IB | 18u, 18t, 18s, then 6s | "School IB: run the lane" |
+
+They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
+
+- **A job already running.** A job marked `(running, School, ...)` was claimed by a one-job session, not by a runner: never take it again while that session may be alive. Wait for it as in step 4 and start nothing else in the lane meanwhile. If its line has not changed 3 hours after the claim commit, mark it `[?]` with "For Alex: is the session that claimed this still running?". A runner writes its own claims as `(running, School IGCSE runner, <date>)` or `(running, School IB runner, <date>)`, and only those are taken again after a stop.
+- **Files.** There is no PC and no Fable. Papers, mark schemes, indexes and the Site review folder are read from the school Drive (the `alex-school-drive` skill); a sub-agent that can't reach a file it needs stops its job with `[?]` and says which file. The PC, Chrome and card rules don't apply.
+- **The site is live.** Every sub-agent follows `CLAUDE.md` ("Check before you commit" included) and sets each changed page's row in `tools/REVIEW.md` to 🔍 with what to look at. The runner checks after each job that the commit is on `main`, that the rows are there and that the "build-sets" workflow run on that push has not failed. A job that would remove a page, a tab or a question kind that Alex's recorded answers don't already cover stops with `[?]`.
+- **Pushing.** Both runners push to `main`, so pull and rebase before every push, and never force-push. In a file both change (`TODO.md`, this file, `tools/todo.html`, `tools/REVIEW.md`, `tools/PAGE-NOTES.md`), keep both sides.
+- **Follow-on jobs** go in this lane, and in the table above under the right group.
 
 - [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
 - [x] 9n **[Opus high]** Electric Fields: browser check, IB wording (done, PC, 16 Dec 2026)
