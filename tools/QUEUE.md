@@ -172,7 +172,7 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
   - To review: 8 decisions taken as recommended in Structures Cards - Check.md
 - [x] 15al **[Opus high]** D10 Mechanisms (done, DT cards, 22 Dec 2026: 6 cards, Draft v1; 1b is now 15cx)
   - To review: 10 decisions taken as recommended in Mechanisms Cards - Check.md
-- [ ] 15am **[Opus high]** D11 Electronics
+- [>] 15am **[Opus high]** D11 Electronics (running, DT cards, 22 Dec 2026)
 - [ ] 15an **[Opus high]** D12 Designing and communicating
 
 ## CS cards lane (personal account, home PC linked)
