@@ -120,7 +120,8 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report-and-fix`), **scan only**: the review doc and the review page rows, nothing in the deck changed. One at a time, never two at once (Alex, 17 Dec 2026). A refresh scan (the R- lines, split from the Home lane's refresh jobs on 22 Dec 2026) is the same pass on a deck that is already taught: it reads the deck's existing review doc first and reports only what falls short of today's skills and House style, never a row that is already settled.
 
-- [ ] 2l **[Fable high]** E4 Fission, stage 1 review only (ready for Alex's nuclear group)
+- [?] 2l **[Fable high]** E4 Fission, stage 1 review only (the scan was already done on 16 Dec 2026, in another project, and never recorded here: nothing left for this lane)
+  - For Alex: choose the 14 rows on the E4 Fission review page, https://claude.ai/artifact/FGJK5GSXZDywkL4Q4t5HbF (D02, the section split, and D12, the IGCSE leftovers, first); then a session makes the stage 1 batch
 - [ ] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review only
 - [ ] 2n **[Fable high]** A5 Relativity, stage 1 review only
 - [ ] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan
@@ -222,7 +223,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 12g **[Opus high]** Roller Coaster: design sign-off (done, PC, 21 Dec 2026: Master Map v1 (design) in the Project; 12s is next)
 - [x] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g* (done, PC, 22 Dec 2026: the numbers hold; 12 findings, 8 decisions; Alex's answers recorded 22 Dec 2026: all 8 as recommended; applied by 12u)
 - [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s* (12s changes no picture and the design names no SVG diagram, so only the ChatGPT scenes are needed)
-- [ ] 12u **[Fable high]** Roller Coaster: write *after 12s and 2r* (Alex answered 12s on 22 Dec 2026: all 8 decisions as recommended) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
+- [ ] 12u **[Fable high]** Roller Coaster: write *after 12s* (free: Alex, 22 Dec 2026, it no longer waits for 2r) (Alex answered 12s on 22 Dec 2026: all 8 decisions as recommended) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
 - [ ] 12av **[Opus high]** Roller Coaster: apply the written-design check *after 12am*
 - [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12av and 12t*
