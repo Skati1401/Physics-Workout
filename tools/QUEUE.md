@@ -244,7 +244,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 12g **[Opus high]** Roller Coaster: design sign-off (done, PC, 21 Dec 2026: Master Map v1 (design) in the Project; 12s is next)
 - [x] 12s **[Fable high]** ★ Roller Coaster: design logic check *after 12g* (done, PC, 22 Dec 2026: the numbers hold; 12 findings, 8 decisions; Alex's answers recorded 22 Dec 2026: all 8 as recommended; applied by 12u)
 - [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s* (12s changes no picture and the design names no SVG diagram, so only the ChatGPT scenes are needed)
-- [ ] 12u **[Fable high]** Roller Coaster: write *after 12s* (free: Alex, 22 Dec 2026, it no longer waits for 2r) (Alex answered 12s on 22 Dec 2026: all 8 decisions as recommended) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
+- [>] 12u **[Fable high]** Roller Coaster: write (running, Group tasks, 22 Dec 2026) *after 12s* (free: Alex, 22 Dec 2026, it no longer waits for 2r) (Alex answered 12s on 22 Dec 2026: all 8 decisions as recommended) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
 - [ ] 12av **[Opus high]** Roller Coaster: apply the written-design check *after 12am*
 - [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12av and 12t*
