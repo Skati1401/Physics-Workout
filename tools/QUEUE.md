@@ -229,7 +229,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 
 ## Card rebuilds lane (personal account, home PC linked)
 
-**Paused (Alex, 22 Dec 2026):** claim no job in this lane until Alex has reviewed how the ChatGPT restyles are done (too many approval prompts). The facts for the review are at the end of 15as in `TODO.md`. Remove this line when he restarts the lane.
+**Method changed (Alex, 22 Dec 2026):** the ChatGPT restyles stop. Ced prefers Claude's own version of the fronts (icons and larger text built into the drafts, no browser), so send no restyle to ChatGPT in any job below. 15dv finishes the look on B9 for Alex and Ced to approve, 15dx writes it into the skill and this file, and every other step 2 job waits for 15dx. The stage 1 ChatGPT check stays, and a Fable final check is added at the end (details: 15dv, 15dx and 15dw in `TODO.md`).
 
 **PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
@@ -240,12 +240,14 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
   - To review: 17 decisions taken as recommended, in `Ced\Biology\Biology Reproduction Revision Cards - Duet check.md`
 - [x] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cg's report (ChatGPT points already weighed there), then the restyles (free: 15cg done 22 Dec 2026) (done, Card rebuilds, 22 Dec 2026: 10 cards, Word file 10 pages, index Final; one card repaired by hand)
   - To review: 12 decisions taken as recommended, in `Ced\Biology\Biology Inheritance and Evolution Revision Cards - Duet check.md`
-- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ch's report (ChatGPT points already weighed there), then the restyles (free: 15ch done 22 Dec 2026)
-- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ci's report (ChatGPT points already weighed there), then the restyles (free: 15ci done 22 Dec 2026)
-- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cj's report, then new restyles for all 6 (the "draft 2" files are out of date) (free: 15cj done 22 Dec 2026)
+- [ ] 15dv **[Opus high]** Own-style cards, part 1: finish the look on B9 (dense cards laid out afresh for larger text), side by side with the ChatGPT versions for Alex and Ced; ends with a For Alex line; no Chrome
+- [ ] 15dx **[Opus high]** Own-style cards, part 2: shared tools, B9 Word file rebuilt, the method written into the card skills and this file, Fable final check added *after 15dv* (waits for 15dv and your approval of the look)
+- [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ch's report (ChatGPT points already weighed there), then the restyles (free: 15ch done 22 Dec 2026) *after 15dx* (waits for the own-style method)
+- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ci's report (ChatGPT points already weighed there), then the restyles (free: 15ci done 22 Dec 2026) *after 15dx* (waits for the own-style method)
+- [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cj's report, then new restyles for all 6 (the "draft 2" files are out of date) (free: 15cj done 22 Dec 2026) *after 15dx* (waits for the own-style method)
 - [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat *after 15cc* (waits for the fresh check 15cc and your answers to its decisions list)
 - [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat *after 15ce* (waits for the fresh check 15ce and your answers to its decisions list)
-- [ ] 15bv **[Opus medium]** CS7, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15bt's report (ChatGPT points already weighed there), then the restyles (free: 15bt done 22 Dec 2026)
+- [ ] 15bv **[Opus medium]** CS7, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15bt's report (ChatGPT points already weighed there), then the restyles (free: 15bt done 22 Dec 2026) *after 15dx* (waits for the own-style method)
 - [ ] 15bz **[Opus medium]** C8a: apply your answers to the 15by decisions, then step 2 Rebuild *after 15by* (waits for the 15by check and your answers to its decisions list)
 - [ ] 15cb **[Opus medium]** C8b: apply your answers to the 15ca decisions, then step 2 Rebuild *after 15ca* (waits for the 15ca check and your answers to its decisions list)
 - [ ] 15cm **[Opus medium]** CS8: apply your answers to the 15cl decisions, then step 2 Rebuild *after 15cl* (waits for the 15cl check and your answers to its decisions list)
@@ -260,6 +262,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [ ] 15cu **[Opus medium]** D8: apply your answers to the 15ct decisions, then step 2 Rebuild *after 15ct* (waits for the 15ct check and your answers to its decisions list)
 - [ ] 15cw **[Opus medium]** D9: apply your answers to the 15cv decisions, then step 2 Rebuild *after 15cv* (waits for the 15cv check and your answers to its decisions list)
 - [ ] 15cy **[Opus medium]** D10: apply your answers to the 15cx decisions, then step 2 Rebuild *after 15cx* (waits for the 15cx check and your answers to its decisions list)
+- [ ] 15dw **[Opus medium]** Redo the 34 finished sets (285 cards) in the own style, one job per set; a later job *after 15dx* (15dx splits it into per-set jobs)
 - [ ] 15dp **[Opus medium]** D11: apply your answers to the 15do decisions, then step 2 Rebuild *after 15do* (waits for the 15do check and your answers to its decisions list)
 - [ ] 15dr **[Opus medium]** D12: apply your answers to the 15dq decisions, then step 2 Rebuild *after 15dq* (waits for the 15dq check and your answers to its decisions list)
 - [ ] 15du **[Opus medium]** D13: apply your answers to the 15dt decisions, then step 2 Rebuild *after 15dt* (waits for the 15dt check and your answers to its decisions list)
