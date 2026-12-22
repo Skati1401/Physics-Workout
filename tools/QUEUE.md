@@ -166,7 +166,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 - [?] R-quantum-a **[Fable high]** IB E.1: refresh scan (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 17 rows on the E1 Structure of the Atom review page, https://claude.ai/artifact/5xdPEFV4TZxKF4Uam1PtiJ (the four priority 1 rows first: Q111 slide 18's nuclear notation has A and Z the wrong way round, Q112 the hydrogen levels on 34 and 55 are labelled in eV with joule values, so 55's question gives 61 nm instead of 97 nm, Q110 the particle masses on 17 are ten times too small and a working line on 52 uses the wrong number, Q109 J.J. Thomson has the Scottish flag again on 7 and 89 says Einstein named the photon; then, because the class has already been taught E.1 and is revising, Q113 and Q114 the notes miss spectra as evidence for energy levels and nuclear density, Q115 written questions for the higher level calculations, and Q107 a link to the E.1 workout; the rest can wait until E.1 is taught again: Q101 the contents links, sections and order, Q102 and Q103 the 35 multiple-choice questions cut to 14 real ones, Q104 the hidden Equipment Orders table; the Student Notes match the deck but share its gaps, and the question pack needs a new build); then the fixes are made in R-quantum (Alex lane)
 - [>] R-quantum-b **[Fable high]** IB E.2: refresh scan (running, Decks, 22 Dec 2026)
-- [ ] R-forces-a **[Fable high]** Unit 1 Forces (IG): refresh scan, last
+- [>] R-forces-a **[Fable high]** Unit 1 Forces (IG): refresh scan, last (running, Decks, 22 Dec 2026)
 
 ## DT cards lane (personal account, home PC linked)
 
