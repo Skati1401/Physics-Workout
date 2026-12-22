@@ -23,6 +23,8 @@ The session then:
 
 **Ced's card jobs (the DT cards, CS cards, Card checks and Card rebuilds lanes).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). In short: Alex checks only physics cards; for every other subject the session is the checker (the stage 1 ChatGPT check, which is always run (Alex, 21 Dec 2026), then a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
 
+**Alex reviewed the two-day run's card decisions (22 Dec 2026).** Every "Taken as recommended" list in the DT cards, CS cards and Card checks lanes is accepted as taken (D6b to D13, CS8 to CS14, B6, B8 to B11, D6a, CS7); the English plan's review is closed (on hold). Two rulings for every later card job, so no check reopens them: (1) Computer Science topics the school teaches that are not in the 8525 specification version 1.5 (exams from June 2027) stay off the cards: lossy and lossless compression, Von Neumann by name, optical storage, star and bus topologies, FTP, UDP, worms, ransomware and DDoS, `SELECT *`, LIKE and BETWEEN, the Copyright, Designs and Patents Act. No "school tests only" card. (2) The card counts of the first builds are accepted (100 cards in the 14 sets, about 63 planned); a 1b check does not merge cards to cut the number.
+
 Each job's model and effort is in square brackets on its line, copied from `MODEL` in `tools/todo.html`. If the two differ, `MODEL` wins. In the two-day run, "Alex checks" and "decisions list for Alex" in a card job are read as "Go ahead as recommended" below says.
 
 Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
@@ -161,20 +163,13 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
 - [x] 15ah **[Opus high]** D6b Making processes 2 (done, DT cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15cp; the 10 decisions accepted by Alex, 22 Dec 2026)
-- [x] 15ai **[Opus high]** D7 Commercial manufacturing (done, DT cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15cr)
-  - To review: 11 decisions taken as recommended in Commercial manufacturing Cards - Check.md
-- [x] 15aj **[Opus high]** D8 Product analysis (done, DT cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15ct)
-  - To review: 10 decisions taken as recommended in Product analysis and technology Cards - Check.md
-- [x] 15ak **[Opus high]** D9 Structures (done, DT cards, 22 Dec 2026: 4 cards, Draft v1; 1b is now 15cv)
-  - To review: 8 decisions taken as recommended in Structures Cards - Check.md
-- [x] 15al **[Opus high]** D10 Mechanisms (done, DT cards, 22 Dec 2026: 6 cards, Draft v1; 1b is now 15cx)
-  - To review: 10 decisions taken as recommended in Mechanisms Cards - Check.md
-- [x] 15am **[Opus high]** D11 Electronics (done, DT cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15do)
-  - To review: 11 decisions taken as recommended in Electronics Cards - Check.md
-- [x] 15an **[Opus high]** D12 Designing and communicating (done, DT cards, 22 Dec 2026: 12 cards, Draft v1; 1b is now 15dq)
-  - To review: 11 decisions taken as recommended in Designing and communicating Cards - Check.md
-- [x] 15ds **[Opus high]** D13 Papers and boards (done, DT cards, 22 Dec 2026: 3 cards, Draft v1; 1b is now 15dt)
-  - To review: 8 decisions taken as recommended in Papers and boards Cards - Check.md
+- [x] 15ai **[Opus high]** D7 Commercial manufacturing (done, DT cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15cr) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15aj **[Opus high]** D8 Product analysis (done, DT cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15ct) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ak **[Opus high]** D9 Structures (done, DT cards, 22 Dec 2026: 4 cards, Draft v1; 1b is now 15cv) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15al **[Opus high]** D10 Mechanisms (done, DT cards, 22 Dec 2026: 6 cards, Draft v1; 1b is now 15cx) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15am **[Opus high]** D11 Electronics (done, DT cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15do) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15an **[Opus high]** D12 Designing and communicating (done, DT cards, 22 Dec 2026: 12 cards, Draft v1; 1b is now 15dq) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ds **[Opus high]** D13 Papers and boards (done, DT cards, 22 Dec 2026: 3 cards, Draft v1; 1b is now 15dt) (decisions accepted by Alex, 22 Dec 2026)
 
 ## CS cards lane (personal account, home PC linked)
 
@@ -182,20 +177,13 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
 
 Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now). English and Maths cards are not in this lane (Alex, 22 Dec 2026: they are in the Alex lane). Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane. New jobs this lane adds take IDs from 15da on, so they never clash with another lane's (two lanes took the same IDs on 22 Dec 2026).
 
-- [x] 15aa **[Opus high]** CS8 (done, CS cards, 22 Dec 2026: 4 cards, Draft v1; 1b is now 15cl)
-  - To review: 6 decisions taken as recommended in CS8 Boolean logic Cards - Check.md
-- [x] 15ab **[Opus high]** CS9 (done, CS cards, 22 Dec 2026: 5 cards, Draft v1; 1b is now 15da)
-  - To review: 7 decisions taken as recommended in CS9 Hardware, software, languages and translators Cards - Check.md
-- [x] 15ac **[Opus high]** CS10 (done, CS cards, 22 Dec 2026: 9 cards, Draft v1; 1b is now 15dc)
-  - To review: 7 decisions taken as recommended in CS10 Systems architecture Cards - Check.md
-- [x] 15ad **[Opus high]** CS11 (done, CS cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15de)
-  - To review: 7 decisions taken as recommended in CS11 Networks Cards - Check.md
-- [x] 15ae **[Opus high]** CS12 (done, CS cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15dg)
-  - To review: 6 decisions taken as recommended in CS12 Cyber security Cards - Check.md
-- [x] 15af **[Opus high]** CS13 (done, CS cards, 22 Dec 2026: 5 cards, Draft v1; 1b is now 15di)
-  - To review: 7 decisions taken as recommended in CS13 Relational databases and SQL Cards - Check.md
-- [x] 15ag **[Opus high]** CS14 (done, CS cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15dk)
-  - To review: 7 decisions taken as recommended in CS14 Ethical, legal and environmental impacts Cards - Check.md
+- [x] 15aa **[Opus high]** CS8 (done, CS cards, 22 Dec 2026: 4 cards, Draft v1; 1b is now 15cl) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ab **[Opus high]** CS9 (done, CS cards, 22 Dec 2026: 5 cards, Draft v1; 1b is now 15da) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ac **[Opus high]** CS10 (done, CS cards, 22 Dec 2026: 9 cards, Draft v1; 1b is now 15dc) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ad **[Opus high]** CS11 (done, CS cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15de) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ae **[Opus high]** CS12 (done, CS cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15dg) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15af **[Opus high]** CS13 (done, CS cards, 22 Dec 2026: 5 cards, Draft v1; 1b is now 15di) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ag **[Opus high]** CS14 (done, CS cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15dk) (decisions accepted by Alex, 22 Dec 2026)
 - [x] 15ap **[Opus high]** Klara and the Sun card plan (done, CS cards, 22 Dec 2026: 5 sets, 31 cards; first build is 15dm, the rest wait in 15dn; review closed by Alex, 22 Dec 2026: English cards are on hold)
 
 ## Card checks lane (personal account, home PC linked)
@@ -205,23 +193,16 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
 Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome jobs follow the Chrome limit in the run rules (at most 2 at once, across all lanes).
 
 *1b checks with no Chrome step*
-- [x] 15cd **[Opus high]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ay) (done, Card checks, 22 Dec 2026: 5 errors, 7 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
-  - To review: 18 decisions taken as recommended in Biology Transport and Excretion Revision Cards - Duet check.md
-- [x] 15cf **[Opus high]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ba) (done, Card checks, 22 Dec 2026: 3 errors, 7 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
-  - To review: 17 decisions taken as recommended in Biology Reproduction Revision Cards - Duet check.md
-- [x] 15cg **[Opus high]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bb) (done, Card checks, 22 Dec 2026: 1 error, 6 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
-  - To review: 12 decisions taken as recommended in Biology Inheritance and Evolution Revision Cards - Duet check.md
-- [x] 15ch **[Opus high]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bc) (done, Card checks, 22 Dec 2026: 1 error, 9 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
-  - To review: 16 decisions taken as recommended in Biology Ecology and the Environment Revision Cards - Duet check.md
-- [x] 15ci **[Opus high]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd) (done, Card checks, 22 Dec 2026: 2 errors, both in diagrams, 6 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
-  - To review: 16 decisions taken as recommended in Biology Use of Biological Resources Revision Cards - Duet check.md
-- [x] 15cj **[Opus high]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk) (done, Card checks, 22 Dec 2026: 2 errors, 11 points to confirm; the "draft 2" files are old ChatGPT restyles)
-  - To review: 17 decisions taken as recommended in DT Making Processes 1 Revision Cards - Duet check.md
+- [x] 15cd **[Opus high]** B6 Transport and excretion, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ay) (done, Card checks, 22 Dec 2026: 5 errors, 7 points to confirm; the 20 Dec ChatGPT points are weighed in the report) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15cf **[Opus high]** B8 Reproduction, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15ba) (done, Card checks, 22 Dec 2026: 3 errors, 7 points to confirm; the 20 Dec ChatGPT points are weighed in the report) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15cg **[Opus high]** B9 Inheritance and evolution, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bb) (done, Card checks, 22 Dec 2026: 1 error, 6 points to confirm; the 20 Dec ChatGPT points are weighed in the report) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ch **[Opus high]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bc) (done, Card checks, 22 Dec 2026: 1 error, 9 points to confirm; the 20 Dec ChatGPT points are weighed in the report) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15ci **[Opus high]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd) (done, Card checks, 22 Dec 2026: 2 errors, both in diagrams, 6 points to confirm; the 20 Dec ChatGPT points are weighed in the report) (decisions accepted by Alex, 22 Dec 2026)
+- [x] 15cj **[Opus high]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk) (done, Card checks, 22 Dec 2026: 2 errors, 11 points to confirm; the "draft 2" files are old ChatGPT restyles) (decisions accepted by Alex, 22 Dec 2026)
 
 *1b checks that start with a ChatGPT check in Chrome*
 - [x] 15ck **[Opus medium]** CS7, stage 1 ChatGPT check in Chrome (none was run at the Duet build; counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts); frees 15bt (done, Card checks, 22 Dec 2026: ChatGPT's points on the 8 cards saved in the check doc, not yet weighed: 15bt does that)
-- [x] 15bt **[Opus high]** CS7, 1b: Sonnet tightening + fresh Opus check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (Card rebuilds lane) (ready: 15ck done 22 Dec 2026; weigh its ChatGPT points from the check doc; no Chrome step; frees 15bv) (done, Card checks, 22 Dec 2026: no wrong facts, 4 layout errors, 9 points to confirm; ChatGPT's points are weighed in the report)
-  - To review: 27 decisions taken as recommended in CS7 Character encoding, images, sound and compression Revision Cards - Duet check.md
+- [x] 15bt **[Opus high]** CS7, 1b: Sonnet tightening + fresh Opus check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (Card rebuilds lane) (ready: 15ck done 22 Dec 2026; weigh its ChatGPT points from the check doc; no Chrome step; frees 15bv) (done, Card checks, 22 Dec 2026: no wrong facts, 4 layout errors, 9 points to confirm; ChatGPT's points are weighed in the report) (decisions accepted by Alex, 22 Dec 2026)
 - [ ] 15by **[Opus high]** C8a, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
 - [ ] 15ca **[Opus high]** C8b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
 - [ ] 15cl **[Opus high]** CS8, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–7); applying his answers and step 2 are 15cm
@@ -249,7 +230,6 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026). All of them use Chrome, so the Chrome limit in the run rules applies. Each is free once its check in the Card checks lane is `[x]`: it applies the options taken in that check's doc, then rebuilds.
 
 - [>] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cd's report (ChatGPT points already weighed there), then the restyles (free: 15cd done 22 Dec 2026) (part done, Card rebuilds, 22 Dec 2026: 17 decisions applied, new drafts and sheets on the PC, restyles sent for cards 1 to 4; resume from "15ay progress" at the end of the Duet check doc) (running again, Card rebuilds, 22 Dec 2026: Alex at the PC)
-  - To review: 18 decisions taken as recommended, in `Ced\Biology\Biology Transport and Excretion Revision Cards - Duet check.md`
 - [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cf's report (ChatGPT points already weighed there), then the restyles (free: 15cf done 22 Dec 2026)
 - [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cg's report (ChatGPT points already weighed there), then the restyles (free: 15cg done 22 Dec 2026)
 - [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ch's report (ChatGPT points already weighed there), then the restyles (free: 15ch done 22 Dec 2026)
