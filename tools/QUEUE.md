@@ -265,7 +265,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [ ] 12t **[Opus medium + Fable high]** Roller Coaster: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12s* (12s changes no picture and the design names no SVG diagram, so only the ChatGPT scenes are needed)
 - [x] 12u **[Fable high]** Roller Coaster: write (done, Group tasks, 22 Dec 2026: Master Map v2 and Student Text v2 in the Project and the PC folder, all 8 decisions and findings 6, 8, 9 and 10 applied, numbers checked by script; the series is v1 then v2, not v3) *after 12s*
   - To review: 11 decisions taken as recommended, in "Roller Coaster Online - Master Map v2" (Project doc and PC copy)
-- [ ] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12u*
+- [>] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) (running, Group tasks, 22 Dec 2026) *after 12u*
 - [ ] 12av **[Opus high]** Roller Coaster: apply the written-design check *after 12am*
 - [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12av and 12t*
 - [ ] 12aw **[Opus medium]** Roller Coaster: Word files *after 12v*
