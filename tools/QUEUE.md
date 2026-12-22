@@ -231,8 +231,6 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 
 **Method changed (Alex, 22 Dec 2026):** the ChatGPT restyles stop. Ced prefers Claude's own version of the fronts (icons and larger text built into the drafts, no browser), so send no restyle to ChatGPT in any job below. 15dv finishes the look on B9 for Alex and Ced to approve, 15dx writes it into the skill and this file, and every other step 2 job waits for 15dx. The stage 1 ChatGPT check stays, and a Fable final check is added at the end (details: 15dv, 15dx and 15dw in `TODO.md`).
 
-**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
-
 Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026). All of them use Chrome, so the Chrome limit in the run rules applies. Each is free once its check in the Card checks lane is `[x]`: it applies the options taken in that check's doc, then rebuilds.
 
 - [x] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cd's report (ChatGPT points already weighed there), then the restyles (free: 15cd done 22 Dec 2026) (done, Card rebuilds, 22 Dec 2026: 11 cards, Word file 12 pages, index Final; wrong icons painted out on cards 4 and 11, no ChatGPT fix rounds)
@@ -240,7 +238,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
   - To review: 17 decisions taken as recommended, in `Ced\Biology\Biology Reproduction Revision Cards - Duet check.md`
 - [x] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cg's report (ChatGPT points already weighed there), then the restyles (free: 15cg done 22 Dec 2026) (done, Card rebuilds, 22 Dec 2026: 10 cards, Word file 10 pages, index Final; one card repaired by hand)
   - To review: 12 decisions taken as recommended, in `Ced\Biology\Biology Inheritance and Evolution Revision Cards - Duet check.md`
-- [ ] 15dv **[Opus high]** Own-style cards, part 1: finish the look on B9 (dense cards laid out afresh for larger text), side by side with the ChatGPT versions for Alex and Ced; ends with a For Alex line; no Chrome
+- [>] 15dv **[Opus high]** Own-style cards, part 1: finish the look on B9 (dense cards laid out afresh for larger text), side by side with the ChatGPT versions for Alex and Ced; ends with a For Alex line; no Chrome (running, Card rebuilds, 22 Dec 2026)
 - [ ] 15dx **[Opus high]** Own-style cards, part 2: shared tools, B9 Word file rebuilt, the method written into the card skills and this file, Fable final check added *after 15dv* (waits for 15dv and your approval of the look)
 - [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ch's report (ChatGPT points already weighed there), then the restyles (free: 15ch done 22 Dec 2026) *after 15dx* (waits for the own-style method)
 - [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ci's report (ChatGPT points already weighed there), then the restyles (free: 15ci done 22 Dec 2026) *after 15dx* (waits for the own-style method)
