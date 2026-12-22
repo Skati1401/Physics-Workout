@@ -317,7 +317,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 12y **[Fable high]** ★ Space probe: design logic check (done, Group tasks, 22 Dec 2026: the numbers, verdicts and planned slips hold; 16 findings, 5 to fix before writing; nothing changed, 12aa applies it) *after 12h*
   - To review: 12 decisions taken as recommended, in "Space Probe - Logic Check (design)" (Project doc and PC copy)
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
-- [ ] 12aa **[Fable high]** Space probe: write *after 12y* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
+- [>] 12aa **[Fable high]** Space probe: write (running, Group tasks, 22 Dec 2026) *after 12y* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
 - [ ] 12ay **[Opus high]** Space probe: apply the written-design check *after 12an*
 - [ ] 12ab **[Opus high]** Space probe: build and tests *after 12ay and 12z*
