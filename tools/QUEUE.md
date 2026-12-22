@@ -200,7 +200,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
   - To review: 17 decisions taken as recommended in DT Making Processes 1 Revision Cards - Duet check.md
 
 *1b checks that start with a ChatGPT check in Chrome*
-- [ ] 15ck **[Opus medium]** CS7, stage 1 ChatGPT check in Chrome (none was run at the Duet build; counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts); frees 15bt
+- [>] 15ck **[Opus medium]** CS7, stage 1 ChatGPT check in Chrome (none was run at the Duet build; counts toward the 2 Chrome jobs; you at hand for the first Chrome prompts); frees 15bt (running, Card checks, 22 Dec 2026)
 - [ ] 15bt **[Opus high]** CS7, 1b: Sonnet tightening + fresh Opus check, decisions list for Alex (flags 1–5); applying his answers and step 2 are 15bv (Card rebuilds lane) *after 15ck* (waits for the CS7 ChatGPT check, 15ck; frees 15bv)
 - [ ] 15by **[Opus high]** C8a, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–6); applying his answers and step 2 are 15bz
 - [ ] 15ca **[Opus high]** C8b, 1b: stage 1 ChatGPT check in Chrome first (none was run at the build; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, decisions list for Alex (flags 1–4); applying his answers and step 2 are 15cb
