@@ -269,8 +269,6 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
-**PAUSED until Alex says to carry on (22 Dec 2026). Finish the job that is running (12an), then claim nothing: see "Pausing" above.**
-
 **Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
 
 **Tea Room Cold Case (IGCSE, IAL and IB)**
@@ -321,7 +319,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 12b **[Opus high]** Riverside: design sign-off (done, 22 Dec 2026: Master Map v1 (design) in the Project, signed off by Alex; 12ae is next)
 - [x] 12ae **[Fable high]** ★ Riverside: design logic check *after 12b* (done, PC, 22 Dec 2026, on the signed-off design: the case and the forced teamwork hold; 12 findings, 9 decisions; Alex's answers recorded 22 Dec 2026: 1 to 8 as recommended, 9 no kinetic energy line; applied by 12ag)
 - [ ] 12af **[Opus medium + Fable high]** Riverside: pictures: ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae* (Alex took 12ae's decisions 7 and 8, 22 Dec 2026: the road survey and rope diagrams change as the Logic Check doc says)
-- [ ] 12ag **[Fable high]** Riverside: write *after 12ae* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
+- [>] 12ag **[Fable high]** Riverside: write (running, Group tasks, 22 Dec 2026) *after 12ae* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12ao **[Fable high / Opus high]** Riverside: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12ag*
 - [ ] 12bb **[Opus high]** Riverside: apply the written-design check *after 12ao*
 - [ ] 12ah **[Opus high]** Riverside: build and tests *after 12bb and 12af*
