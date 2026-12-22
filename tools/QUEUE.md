@@ -140,8 +140,6 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 
 ## Decks lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
-
 Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report-and-fix`), **scan only**: the review doc and the review page rows, nothing in the deck changed. One at a time, never two at once (Alex, 17 Dec 2026). A refresh scan (the R- lines, split from the Home lane's refresh jobs on 22 Dec 2026) is the same pass on a deck that is already taught: it reads the deck's existing review doc first and reports only what falls short of today's skills and House style, never a row that is already settled.
 
 - [?] 2l **[Fable high]** E4 Fission, stage 1 review only (the scan was already done on 16 Dec 2026, in another project, and never recorded here: nothing left for this lane)
@@ -150,7 +148,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
   - For Alex: choose the 24 rows on the E5 Fusion and Stars review page, https://claude.ai/artifact/KizPpB9yxs8Z5VjmE9ahkf (F01, the six sections, and F02, the 41 slides outside the guide or repeated, first; then the five priority 1 rows: F10 Sirius's temperature, F16 three wrong facts on the nebula slides, F17 “fission” for fusion and the CNO changeover, F22 the r-process line, F07 Chandrasekhar's flag and medal); then a session makes the stage 1 batch
 - [?] 2n **[Fable high]** A5 Relativity, stage 1 review only (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 20 rows on the A5 Relativity review page, https://claude.ai/artifact/8hgTmEDuzbtcLfPLfGPQxg (G01, the eight sections, G02, the slides outside the guide, and G03, the 14 multiple-choice questions, none from an IB paper, first; then the four priority 1 rows: G10 a working line on 58 that gives the wrong number, G12 the interval written with the opposite sign to the data booklet, G13 the twin paradox “resolved by general relativity”, G16 a wrong answer on 112 and a wrong formula on 125); then a session makes the stage 1 batch
-- [ ] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan
+- [>] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan (running, Decks, 22 Dec 2026)
 - [ ] R-thermal-b **[Fable high]** IAL Thermodynamics: refresh scan
 - [ ] R-thermal-c **[Fable high]** IB B.5: refresh scan
 - [ ] R-nuclear-a **[Fable high]** Unit 7 Lessons 1 to 5 (IG): refresh scan (the whole deck was rescanned with the newer skills and fixed on 21 and 22 Dec 2026, item 2u, so this may find nothing: then tick it)
