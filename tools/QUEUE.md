@@ -227,7 +227,7 @@ Ced's 1b checks first, then the step 2 rebuilds and apply jobs they free ("Go ah
 
 **Deep-space probe**
 
-- [ ] 12h **[Fable high]** Space probe: design sign-off (in December, for its Fable steps) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
+- [>] 12h **[Fable high]** Space probe: design sign-off (in December, for its Fable steps) (running, Group tasks, 22 Dec 2026) (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [ ] 12aa **[Fable high]** Space probe: write *after 12y* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
