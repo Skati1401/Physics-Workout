@@ -160,7 +160,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 - [?] R-nuclear-b **[Fable high]** IAL Nuclear Decay: refresh scan (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 16 rows on the 5.2 Nuclear Decay review page, https://claude.ai/artifact/XPUxeMxC7SNJHertxpai2X (N01 first: your Revision section has no contents line and its Question Pack slide belongs after 117, and N14 and N15 depend on it; then the one priority 1 row: N13 slide 97 gives the carbon-14 mass as 1.003241 u, when it is 14.003241 u; then N02 the hidden Equipment Orders table is missing, N03 the Student Notes are older than the deck in six places, N08 fusion and fission are never defined in notes text, and N09 “Caesium-140” on slide 21 is cerium-140, which the spreadsheet's answer key also gets wrong); then the fixes are made in R-nuclear (Alex lane)
 - [>] R-magnetism-a **[Fable high]** Unit 6 Magnetism and Electromagnetism (IG): refresh scan (running, Decks, 22 Dec 2026)
-- [ ] R-oscillations-a **[Fable high]** 5.3 Oscillations (IAL): refresh scan
+- [>] R-oscillations-a **[Fable high]** 5.3 Oscillations (IAL): refresh scan (running, Decks, 22 Dec 2026)
 - [ ] R-quantum-a **[Fable high]** IB E.1: refresh scan
 - [ ] R-quantum-b **[Fable high]** IB E.2: refresh scan
 - [ ] R-forces-a **[Fable high]** Unit 1 Forces (IG): refresh scan, last
