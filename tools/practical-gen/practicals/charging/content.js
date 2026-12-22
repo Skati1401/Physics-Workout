@@ -246,3 +246,33 @@ frameAct('experiment','animations/electrostatic-charging.html','','Charging by f
   ],explain:'Either type of charge induces the opposite charge on the near side of the water, so the stream always bends towards a charged rod. It shows the rod is charged, but not which type of charge it has.'});
 }
 
+/* ================= METHOD: WHICH LINES EARN A MARK? (18q, 22 Dec 2026; 18f decision 34) =================
+   Practice for "Describe a method to …" that the page can mark: sort lines from students' answers into those a
+   mark scheme credits and those it does not. The reasons open under the Sort once every card is placed (or shown).
+   The same helper is in every IGCSE practical that has the card. It is the last activity on the Method tab, so the
+   answers saved for the others keep their places.
+   Modelled on: 4PH1/2P May 2019 TZ2 Q3(b), 4PH0/2P May 2014 TZ1 Q2(c). */
+function marksSort(cfg){
+  const body=act('method','Sort','Which lines earn a mark?','An exam question: “'+cfg.q+'” ('+cfg.marks+' marks). These lines come from different students’ answers. Sort them, then press Check.');
+  const items=cfg.yes.map((t,i)=>({id:'y'+i,text:FR(t),cat:'y'})).concat(cfg.no.map((n,i)=>({id:'n'+i,text:FR(n[0]),cat:'n'})));
+  const g=createSortGame({host:body,cats:[
+    {id:'y',label:'Earns a mark',hint:'Says exactly what to do',color:'--c1',soft:'--c1-soft'},
+    {id:'n',label:'No mark',hint:'Too vague, or would not work',color:'--c2',soft:'--c2-soft'}
+  ],items:items});
+  const why=mk('div','marks-why','<p><strong>Why three lines score nothing</strong></p><ul>'+cfg.no.map(n=>'<li>“'+FR(n[0]).replace(/\.$/,'')+'”: '+FR(n[1])+'</li>').join('')+'</ul>');
+  why.setAttribute('aria-live','polite');body.appendChild(why);
+  const look=()=>{why.hidden=!g.isDone();};
+  look();setTimeout(look,0);body.addEventListener('click',()=>setTimeout(look,0));
+}
+marksSort({q:'Two rods made of different plastics have both been charged by rubbing. Describe an experiment to find out whether their charges are the same type.',marks:3,yes:[
+  'Hang one rod from a thread, so that it can turn freely.',
+  'Bring the other rod close to one end of it, without touching.',
+  'If the rods repel, the charges are the same type; if they attract, the charges are opposite.'
+],no:[
+  ['Put the two rods side by side on the bench and watch them closely.',
+   'A rod lying on the bench cannot turn, because friction holds it. One rod must be free to move.'],
+  ['See what happens to the rods.',
+   'Say what you look for, and what it shows: repel means the same type, attract means opposite types.'],
+  ['If the rods push each other apart, they have the same poles.',
+   'Poles belong to magnets. Rubbed rods have positive or negative charges.']
+]});

@@ -383,3 +383,36 @@ function tableCalc(body,head,rows,unitNote){
     {text:'Use a thicker band so it stretches less',why:'A smaller stretch is harder to measure, and it still would not show the shape of the graph.'}
   ],explain:'A rubber band’s graph curves, but you only see this with enough readings over a wide range of loads. Three loads close together can look like a straight line.'});
 }
+
+/* ================= METHOD: WHICH LINES EARN A MARK? (18q, 22 Dec 2026; 18f decision 34) =================
+   Practice for "Describe a method to …" that the page can mark: sort lines from students' answers into those a
+   mark scheme credits and those it does not. The reasons open under the Sort once every card is placed (or shown).
+   The same helper is in every IGCSE practical that has the card. It is the last activity on the Method tab, so the
+   answers saved for the others keep their places.
+   Modelled on: 4PH0/1P January 2014 Q9(a), 4PH0/1P May 2016 TZ1 Q8(b); wording also from 4PH1/1P January 2022 Q9(a) and May 2026 Q4(a). */
+function marksSort(cfg){
+  const body=act('method','Sort','Which lines earn a mark?','An exam question: “'+cfg.q+'” ('+cfg.marks+' marks). These lines come from different students’ answers. Sort them, then press Check.');
+  const items=cfg.yes.map((t,i)=>({id:'y'+i,text:FR(t),cat:'y'})).concat(cfg.no.map((n,i)=>({id:'n'+i,text:FR(n[0]),cat:'n'})));
+  const g=createSortGame({host:body,cats:[
+    {id:'y',label:'Earns a mark',hint:'Says exactly what to do',color:'--c1',soft:'--c1-soft'},
+    {id:'n',label:'No mark',hint:'Too vague, or would not work',color:'--c2',soft:'--c2-soft'}
+  ],items:items});
+  const why=mk('div','marks-why','<p><strong>Why three lines score nothing</strong></p><ul>'+cfg.no.map(n=>'<li>“'+FR(n[0]).replace(/\.$/,'')+'”: '+FR(n[1])+'</li>').join('')+'</ul>');
+  why.setAttribute('aria-live','polite');body.appendChild(why);
+  const look=()=>{why.hidden=!g.isDone();};
+  look();setTimeout(look,0);body.addEventListener('click',()=>setTimeout(look,0));
+}
+marksSort({q:'Describe how to investigate the way the extension of a hair band changes with the force on it.',marks:5,yes:[
+  'Measure the original length of the band with a ruler.',
+  'Hang a weight on the band and measure its new length.',
+  'Extension = new length − original length.',
+  'Repeat for at least six different weights.',
+  'Read the ruler at eye level, to avoid parallax.'
+],no:[
+  ['Do every part of the experiment carefully, so that the results are accurate.',
+   'Being careful never scores. Say what you do: “Read the ruler at eye level, to avoid parallax.”'],
+  ['Repeat it to make it a fair test.',
+   'Repeats do not make a test fair. Say what they are for: “Repeat each reading and find the mean.”'],
+  ['Measure the extension of the band for each weight, using the correct equipment.',
+   'Name the instrument (a ruler), and say how you get the extension from two lengths.']
+]});

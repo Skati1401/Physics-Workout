@@ -75,14 +75,14 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 - 9o, 9p and 9s are separate animation pages and can run alongside anything.
 - 6l to 6r (IAL workouts): one at a time and in order, 6l first; they share `ial.html` and the build files.
-- 18m to 18u (the site review fixes, split from R-site on 22 Dec 2026): one IGCSE and KS3 job (18m, 18n, 18o, 18p, 18q, 18w) can run alongside one IB and IAL job (18r, 18s, 18t, 18u), but never two from the same group: they change the same pages and lists.
+- 18m to 18u (the site review fixes, split from R-site on 22 Dec 2026): one IGCSE and KS3 job (18m, 18n, 18o, 18p, 18q, 18w, 18x) can run alongside one IB and IAL job (18r, 18s, 18t, 18u), but never two from the same group: they change the same pages and lists.
 - A session that would break one of these rules skips to the next free job.
 
 **Lane runners on the school account (Alex, 22 Dec 2026).** Two runners, one per group, because two jobs from the same group change the same pages:
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), then 21h once 21d is done | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, then 21h once 21d is done | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
@@ -134,9 +134,10 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - Alex, 22 Dec 2026: cut both remaining Spot the error tasks from the KS3 Energy Workout (done; about 32 minutes).
 - [x] 18s **[Opus medium]** IB and IAL: HL marks and the 145 claim fixes (18l group 3, decision 1) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
 - [x] 18p **[Opus medium]** IGCSE and KS3: the 121 claim fixes (18f 22) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
-- [>] 18q **[Opus high]** IGCSE method and evaluate practice, markable (18f 34) (running, School, 22 Dec 2026)
+- [x] 18q **[Opus high]** IGCSE method and evaluate practice, markable (18f 34) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`; the trainer is 18x)
 - [ ] 18w **[Opus medium]** One question on 7.17 in the Fission and Fusion Workout (from 18p)
 - [ ] 18v **[Sonnet medium]** Fraction bars across the site (from 18t): run it alone, as it touches every page
+- [ ] 18x **[Opus high]** IGCSE plan-an-experiment trainer (18f 34, from 18q)
 
 ## Decks lane (personal account, home PC linked)
 

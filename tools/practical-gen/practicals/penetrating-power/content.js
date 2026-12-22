@@ -277,3 +277,36 @@ frameAct('experiment','animations/penetrating-power.html','','Penetrating power 
     {text:'No: aluminium gives the lowest count',why:'Aluminium gives 520 counts; lead gives only 280, so lead absorbs most.'}
   ],explain:'A better absorber lets less radiation through, so it gives a lower count. With the same thickness of each, lead gives the lowest corrected count (280 per minute), so lead is the best absorber. Paper, 5 mm of aluminium and 2 cm of lead are for finding what a source emits, not for comparing materials: they are different thicknesses, so they would not be a fair test of which material absorbs best.'});
 }
+
+/* ================= METHOD: WHICH LINES EARN A MARK? (18q, 22 Dec 2026; 18f decision 34) =================
+   Practice for "Describe a method to …" that the page can mark: sort lines from students' answers into those a
+   mark scheme credits and those it does not. The reasons open under the Sort once every card is placed (or shown).
+   The same helper is in every IGCSE practical that has the card. It is the last activity on the Method tab, so the
+   answers saved for the others keep their places.
+   Modelled on: 4PH1/1P November 2020 Q10(b), 4PH0/1P May 2014 TZ1 Q4(b)(iii). */
+function marksSort(cfg){
+  const body=act('method','Sort','Which lines earn a mark?','An exam question: “'+cfg.q+'” ('+cfg.marks+' marks). These lines come from different students’ answers. Sort them, then press Check.');
+  const items=cfg.yes.map((t,i)=>({id:'y'+i,text:FR(t),cat:'y'})).concat(cfg.no.map((n,i)=>({id:'n'+i,text:FR(n[0]),cat:'n'})));
+  const g=createSortGame({host:body,cats:[
+    {id:'y',label:'Earns a mark',hint:'Says exactly what to do',color:'--c1',soft:'--c1-soft'},
+    {id:'n',label:'No mark',hint:'Too vague, or would not work',color:'--c2',soft:'--c2-soft'}
+  ],items:items});
+  const why=mk('div','marks-why','<p><strong>Why three lines score nothing</strong></p><ul>'+cfg.no.map(n=>'<li>“'+FR(n[0]).replace(/\.$/,'')+'”: '+FR(n[1])+'</li>').join('')+'</ul>');
+  why.setAttribute('aria-live','polite');body.appendChild(why);
+  const look=()=>{why.hidden=!g.isDone();};
+  look();setTimeout(look,0);body.addEventListener('click',()=>setTimeout(look,0));
+}
+marksSort({q:'A teacher thinks a source gives out only beta particles. Describe an experiment to test this, using a GM tube and counter. Include one safety precaution.',marks:5,yes:[
+  'Count for one minute without the source, to find the background count.',
+  'Subtract the background count from every reading.',
+  'Put paper in front of the source: the count hardly changes.',
+  'Swap the paper for 5 mm of aluminium: the corrected count falls to about zero.',
+  'Hold the source with long tongs.'
+],no:[
+  ['Put different materials in front of the source and see what difference they make.',
+   'Name the materials, and say what happens to the count with each one if the source gives out only beta.'],
+  ['Wear safety goggles and a lab coat while the source is out of its box.',
+   'These do little against radiation. Use tongs, a short time, or a lead-lined box.'],
+  ['Do not touch the source.',
+   'Say how you move it instead: “Hold the source with long tongs.”']
+]});

@@ -224,3 +224,36 @@ frameAct('experiment','animations/oscilloscope.html','','Frequency of a sound wa
     {q:'A 2500 Hz note is shown at 0.1 ms per division. How many complete cycles fit across the screen?',unit:'cycles',answer:2,working:'f = [[1|T]]<br>2500 = [[1|T]]<br>T = [[1|2500]]<br>T = 0.000 40 s<br>T = 0.40 ms<br>one cycle = [[0.40|0.1]]<br>one cycle = 4 divisions<br>cycles = [[10|4]]<br>cycles = 2.5, so 2 complete cycles'}
   ]});
 }
+
+/* ================= METHOD: WHICH LINES EARN A MARK? (18q, 22 Dec 2026; 18f decision 34) =================
+   Practice for "Describe a method to …" that the page can mark: sort lines from students' answers into those a
+   mark scheme credits and those it does not. The reasons open under the Sort once every card is placed (or shown).
+   The same helper is in every IGCSE practical that has the card. It is the last activity on the Method tab, so the
+   answers saved for the others keep their places.
+   Modelled on: 4PH1/2P January 2020 Q5(a); wording also from 4PH1/2P November 2025 Q4(a) and 4PH1/2PR May 2026 Q8(b). */
+function marksSort(cfg){
+  const body=act('method','Sort','Which lines earn a mark?','An exam question: “'+cfg.q+'” ('+cfg.marks+' marks). These lines come from different students’ answers. Sort them, then press Check.');
+  const items=cfg.yes.map((t,i)=>({id:'y'+i,text:FR(t),cat:'y'})).concat(cfg.no.map((n,i)=>({id:'n'+i,text:FR(n[0]),cat:'n'})));
+  const g=createSortGame({host:body,cats:[
+    {id:'y',label:'Earns a mark',hint:'Says exactly what to do',color:'--c1',soft:'--c1-soft'},
+    {id:'n',label:'No mark',hint:'Too vague, or would not work',color:'--c2',soft:'--c2-soft'}
+  ],items:items});
+  const why=mk('div','marks-why','<p><strong>Why three lines score nothing</strong></p><ul>'+cfg.no.map(n=>'<li>“'+FR(n[0]).replace(/\.$/,'')+'”: '+FR(n[1])+'</li>').join('')+'</ul>');
+  why.setAttribute('aria-live','polite');body.appendChild(why);
+  const look=()=>{why.hidden=!g.isDone();};
+  look();setTimeout(look,0);body.addEventListener('click',()=>setTimeout(look,0));
+}
+marksSort({q:'A microphone is connected to an oscilloscope. Describe how to find the frequency of the note from a whistle.',marks:5,yes:[
+  'Adjust the oscilloscope to get a steady trace.',
+  'Adjust the time base to show at least one complete cycle.',
+  'Count the squares across several cycles, and find the number for one cycle.',
+  'Multiply the squares for one cycle by the time base to find the period.',
+  'Frequency = [[1|time period]]'
+],no:[
+  ['Measure the wavelength of the wave on the screen by counting the squares.',
+   'The screen shows time across it, not distance. One cycle on the screen gives the time period.'],
+  ['Repeat and average.',
+   'Say what you repeat: “Count the squares across several cycles, and find the number for one cycle.”'],
+  ['Count how many squares high the wave is.',
+   'The height shows the amplitude (how loud the note is), not the frequency.']
+]});

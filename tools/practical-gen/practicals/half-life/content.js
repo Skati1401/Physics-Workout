@@ -356,3 +356,35 @@ hlFrame('experiment','','Random decay animation: a grid of nuclei decaying at ra
     {text:'They have the same half-life',why:'They start at the same count rate, but P halves in 20 s and Q in 60 s. Different isotopes have different half-lives.'}
   ],explain:'Read the time for each curve to fall from 60 to 30 counts/s: 20 s for P and 60 s for Q. Each isotope has its own half-life, so the half-life can be used to tell isotopes apart.'});
 }
+
+/* ================= METHOD: WHICH LINES EARN A MARK? (18q, 22 Dec 2026; 18f decision 34) =================
+   Practice for "Describe a method to …" that the page can mark: sort lines from students' answers into those a
+   mark scheme credits and those it does not. The reasons open under the Sort once every card is placed (or shown).
+   The same helper is in every IGCSE practical that has the card. It is the last activity on the Method tab, so the
+   answers saved for the others keep their places.
+   Modelled on: 4PH0/1P January 2014 Q12(a)(ii), 4PH0/1P January 2012 Q6(a)(ii); wording also from 4PH1/1P January 2023 Q4(a)(ii). */
+function marksSort(cfg){
+  const body=act('method','Sort','Which lines earn a mark?','An exam question: “'+cfg.q+'” ('+cfg.marks+' marks). These lines come from different students’ answers. Sort them, then press Check.');
+  const items=cfg.yes.map((t,i)=>({id:'y'+i,text:FR(t),cat:'y'})).concat(cfg.no.map((n,i)=>({id:'n'+i,text:FR(n[0]),cat:'n'})));
+  const g=createSortGame({host:body,cats:[
+    {id:'y',label:'Earns a mark',hint:'Says exactly what to do',color:'--c1',soft:'--c1-soft'},
+    {id:'n',label:'No mark',hint:'Too vague, or would not work',color:'--c2',soft:'--c2-soft'}
+  ],items:items});
+  const why=mk('div','marks-why','<p><strong>Why three lines score nothing</strong></p><ul>'+cfg.no.map(n=>'<li>“'+FR(n[0]).replace(/\.$/,'')+'”: '+FR(n[1])+'</li>').join('')+'</ul>');
+  why.setAttribute('aria-live','polite');body.appendChild(why);
+  const look=()=>{why.hidden=!g.isDone();};
+  look();setTimeout(look,0);body.addEventListener('click',()=>setTimeout(look,0));
+}
+marksSort({q:'A teacher measures the count rate from a radioactive rock. Describe how to measure the background radiation and correct her readings for it.',marks:4,yes:[
+  'Use a GM tube connected to a counter.',
+  'Move the rock far away, then count for five minutes.',
+  'Repeat the background count and find the mean.',
+  'Subtract the background count rate from each of her readings.'
+],no:[
+  ['Count for five minutes with the rock in front of the GM tube.',
+   'That count includes the rock. The background is measured with the rock taken away.'],
+  ['Do the experiment in a room that has no background radiation.',
+   'There is background radiation everywhere, so you have to measure it and subtract it.'],
+  ['Allow for the background.',
+   'Say how: “Subtract the background count rate from each reading.”']
+]});

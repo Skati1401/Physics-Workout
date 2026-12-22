@@ -322,3 +322,36 @@ function energyGraph(){
     {text:'No: c cannot be seen on a graph',why:'You can see it from the slope; you just have to check which way round the axes are.'}
   ],explain:'Always check the axes. Energy up the side: steeper means a bigger c. Rise in temperature up the side: steeper means a smaller c (for samples of the same mass).'});
 }
+
+/* ================= METHOD: WHICH LINES EARN A MARK? (18q, 22 Dec 2026; 18f decision 34) =================
+   Practice for "Describe a method to …" that the page can mark: sort lines from students' answers into those a
+   mark scheme credits and those it does not. The reasons open under the Sort once every card is placed (or shown).
+   The same helper is in every IGCSE practical that has the card. It is the last activity on the Method tab, so the
+   answers saved for the others keep their places.
+   Modelled on: 1PH0/2H June 2018 Q2(a)(i); wording also from 4PH1/2P November 2024 Q5(a), November 2023 Q3(a) and May 2023 Q8(a). */
+function marksSort(cfg){
+  const body=act('method','Sort','Which lines earn a mark?','An exam question: “'+cfg.q+'” ('+cfg.marks+' marks). These lines come from different students’ answers. Sort them, then press Check.');
+  const items=cfg.yes.map((t,i)=>({id:'y'+i,text:FR(t),cat:'y'})).concat(cfg.no.map((n,i)=>({id:'n'+i,text:FR(n[0]),cat:'n'})));
+  const g=createSortGame({host:body,cats:[
+    {id:'y',label:'Earns a mark',hint:'Says exactly what to do',color:'--c1',soft:'--c1-soft'},
+    {id:'n',label:'No mark',hint:'Too vague, or would not work',color:'--c2',soft:'--c2-soft'}
+  ],items:items});
+  const why=mk('div','marks-why','<p><strong>Why three lines score nothing</strong></p><ul>'+cfg.no.map(n=>'<li>“'+FR(n[0]).replace(/\.$/,'')+'”: '+FR(n[1])+'</li>').join('')+'</ul>');
+  why.setAttribute('aria-live','polite');body.appendChild(why);
+  const look=()=>{why.hidden=!g.isDone();};
+  look();setTimeout(look,0);body.addEventListener('click',()=>setTimeout(look,0));
+}
+marksSort({q:'Describe how to find the specific heat capacity of cooking oil, using an electrical heater, an ammeter and a voltmeter.',marks:5,yes:[
+  'Mass of oil = mass of beaker and oil − mass of empty beaker.',
+  'Measure the temperature of the oil before and after heating.',
+  'Measure the current, the voltage and the heating time: energy = V × I × t.',
+  'Stir the oil before each temperature reading.',
+  'Specific heat capacity = [[energy|mass × temperature change]]'
+],no:[
+  ['Measure the temperature of the oil when it is hot.',
+   'One temperature is not enough: you need the change, so measure it before and after.'],
+  ['Measure the amount of oil that you put in the beaker.',
+   '“Amount” could mean mass or volume. Say mass, and say how: with a balance.'],
+  ['Heat the oil for a few minutes.',
+   'Say that you time it with a stopwatch: you need the time to work out the energy.']
+]});

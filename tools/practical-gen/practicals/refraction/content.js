@@ -251,3 +251,35 @@ frameAct('experiment','animations/refraction.html','','Refraction of light anima
     {text:'The glass absorbs it, so no ray is seen',why:'Glass absorbs very little light. The violet light is reflected inside the block.'}
   ],explain:'sin c = [[1|n]], so a bigger refractive index gives a smaller critical angle: about 42.2° for red and 40.8° for violet. At 41.5° the red light is still below its critical angle and refracts out, but the violet light is above its critical angle and is totally internally reflected.'});
 }
+
+/* ================= METHOD: WHICH LINES EARN A MARK? (18q, 22 Dec 2026; 18f decision 34) =================
+   Practice for "Describe a method to …" that the page can mark: sort lines from students' answers into those a
+   mark scheme credits and those it does not. The reasons open under the Sort once every card is placed (or shown).
+   The same helper is in every IGCSE practical that has the card. It is the last activity on the Method tab, so the
+   answers saved for the others keep their places.
+   Modelled on: 1PH0/1H November 2020 Q5(b), 1PH0/1H June 2025 Q5(a). */
+function marksSort(cfg){
+  const body=act('method','Sort','Which lines earn a mark?','An exam question: “'+cfg.q+'” ('+cfg.marks+' marks). These lines come from different students’ answers. Sort them, then press Check.');
+  const items=cfg.yes.map((t,i)=>({id:'y'+i,text:FR(t),cat:'y'})).concat(cfg.no.map((n,i)=>({id:'n'+i,text:FR(n[0]),cat:'n'})));
+  const g=createSortGame({host:body,cats:[
+    {id:'y',label:'Earns a mark',hint:'Says exactly what to do',color:'--c1',soft:'--c1-soft'},
+    {id:'n',label:'No mark',hint:'Too vague, or would not work',color:'--c2',soft:'--c2-soft'}
+  ],items:items});
+  const why=mk('div','marks-why','<p><strong>Why three lines score nothing</strong></p><ul>'+cfg.no.map(n=>'<li>“'+FR(n[0]).replace(/\.$/,'')+'”: '+FR(n[1])+'</li>').join('')+'</ul>');
+  why.setAttribute('aria-live','polite');body.appendChild(why);
+  const look=()=>{why.hidden=!g.isDone();};
+  look();setTimeout(look,0);body.addEventListener('click',()=>setTimeout(look,0));
+}
+marksSort({q:'A narrow ray goes into a rectangular glass block at an angle. Describe how to find the angle of refraction.',marks:4,yes:[
+  'Draw round the block, and mark the rays going in and coming out with crosses.',
+  'Take the block away and join the points where the ray went in and came out.',
+  'Draw the normal where the ray went in.',
+  'Measure the angle between the normal and the ray in the glass with a protractor.'
+],no:[
+  ['Measure the angle of the ray with a protractor.',
+   'An angle is between two lines. Say which: the normal and the ray in the glass.'],
+  ['Measure the angle between the ray in the glass and the side of the block.',
+   'Angles of incidence and refraction are always measured from the normal, not from the surface.'],
+  ['Look through the block to see where the ray has gone.',
+   'Mark the rays on the paper, so that there is something to measure.']
+]});

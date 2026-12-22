@@ -251,3 +251,36 @@ const GB={xMin:0,xMax:1,yMin:0,yMax:0.8,xTicks:[0,0.2,0.4,0.6,0.8,1],yTicks:[0,0
     {text:'You cannot tell from axes this way round',why:'You can: n = [[1|gradient]]. Just check which way round the axes are.'}
   ],explain:'With sin r up the side, gradient = [[sin r|sin i]] = [[1|n]]. A bigger n gives a smaller gradient: a less steep line.'});
 }
+
+/* ================= METHOD: WHICH LINES EARN A MARK? (18q, 22 Dec 2026; 18f decision 34) =================
+   Practice for "Describe a method to …" that the page can mark: sort lines from students' answers into those a
+   mark scheme credits and those it does not. The reasons open under the Sort once every card is placed (or shown).
+   The same helper is in every IGCSE practical that has the card. It is the last activity on the Method tab, so the
+   answers saved for the others keep their places.
+   Modelled on: 4PH1/1PR January 2020 Q10(b)(i), 4PH0/1PR May 2018 TZ2 Q4(c)(ii), 4PH0/1P January 2015 Q11(b); wording also from 4PH1/1P January 2021 Q9(a)(v). */
+function marksSort(cfg){
+  const body=act('method','Sort','Which lines earn a mark?','An exam question: “'+cfg.q+'” ('+cfg.marks+' marks). These lines come from different students’ answers. Sort them, then press Check.');
+  const items=cfg.yes.map((t,i)=>({id:'y'+i,text:FR(t),cat:'y'})).concat(cfg.no.map((n,i)=>({id:'n'+i,text:FR(n[0]),cat:'n'})));
+  const g=createSortGame({host:body,cats:[
+    {id:'y',label:'Earns a mark',hint:'Says exactly what to do',color:'--c1',soft:'--c1-soft'},
+    {id:'n',label:'No mark',hint:'Too vague, or would not work',color:'--c2',soft:'--c2-soft'}
+  ],items:items});
+  const why=mk('div','marks-why','<p><strong>Why three lines score nothing</strong></p><ul>'+cfg.no.map(n=>'<li>“'+FR(n[0]).replace(/\.$/,'')+'”: '+FR(n[1])+'</li>').join('')+'</ul>');
+  why.setAttribute('aria-live','polite');body.appendChild(why);
+  const look=()=>{why.hidden=!g.isDone();};
+  look();setTimeout(look,0);body.addEventListener('click',()=>setTimeout(look,0));
+}
+marksSort({q:'Describe how to find the refractive index of a clear plastic block, using a ray box and a graph.',marks:5,yes:[
+  'Draw round the block and mark the rays with crosses.',
+  'Measure both angles from the normal with a protractor.',
+  'Repeat for at least five different angles of incidence.',
+  'Plot sin i against sin r.',
+  'Refractive index = the gradient of the graph.'
+],no:[
+  ['Repeat and average.',
+   'Say what you repeat and what you average: “Repeat the readings at each angle and find the mean angle of refraction.”'],
+  ['Divide the angle of incidence by the angle of refraction to find the refractive index.',
+   'It is the sines you divide, not the angles: n = [[sin i|sin r]].'],
+  ['Measure the angle that the ray makes with the side of the block.',
+   'Measure from the normal, not from the surface.']
+]});
