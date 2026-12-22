@@ -168,7 +168,6 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
   - To review: 11 decisions taken as recommended in Commercial manufacturing Cards - Check.md
 - [x] 15aj **[Opus high]** D8 Product analysis (done, DT cards, 22 Dec 2026: 8 cards, Draft v1; 1b is now 15ct)
   - To review: 10 decisions taken as recommended in Product analysis and technology Cards - Check.md
-  - For Alex: double-click `D:\Claude\Ced\DT\Resources\Get 2028 specimen papers 1 and 4.bat` (it downloads Cambridge's 2028 specimen Papers 1 and 4 with their mark schemes). Paper 1 is the first new-syllabus paper for D9 to D12; until then the builds read it on the Cambridge website and 15ct can't check its exact wording
 - [x] 15ak **[Opus high]** D9 Structures (done, DT cards, 22 Dec 2026: 4 cards, Draft v1; 1b is now 15cv)
   - To review: 8 decisions taken as recommended in Structures Cards - Check.md
 - [>] 15al **[Opus high]** D10 Mechanisms (running, DT cards, 22 Dec 2026)
