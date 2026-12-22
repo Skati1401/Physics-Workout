@@ -285,7 +285,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
-**Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project. **Next, whatever the rule above says (Alex, 22 and 23 Dec 2026): 12t, then 12af part 1 (Chrome, Alex at the PC), then the ★ Fable SVG parts (12z part 2, 12af part 2); then back to the rule.**
+**Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
 
 **Tea Room Cold Case (IGCSE, IAL and IB)**
 
@@ -338,7 +338,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 12af **[Opus medium + Fable high]** Riverside: pictures (part 1, the ChatGPT scenes and portraits, done 23 Dec 2026; part 2, the three SVG diagrams, done 23 Dec 2026): ChatGPT scene and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12ae* (Alex took 12ae's decisions 7 and 8, 22 Dec 2026: the road survey and rope diagrams change as the Logic Check doc says)
   - To review: 15 choices taken as recommended (part 2, the three SVG diagrams), under "Taken as recommended (12af part 2)" in `Group Work\Riverside Bank Job\HANDOVER - Riverside Whodunnit.md`
 - [x] 12ag **[Fable high]** Riverside: write (done, Group tasks, 22 Dec 2026: Master Map v2 and Student Text v2 in the PC folder, uploaded to the Project; the Logic Check's 9 decisions, findings 6, 10 and 12 and court question 2's wording applied; groups of 4 and 3; every number checked by two scripts, 2597 checks passed) *after 12ae* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
-- [ ] 12ao **[Fable high / Opus high]** Riverside: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12ag*
+- [>] 12ao **[Fable high / Opus high]** Riverside: written-design check, a session that wrote none of it (running, Group tasks, 23 Dec 2026) (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12ag*
 - [ ] 12bb **[Opus high]** Riverside: apply the written-design check *after 12ao*
 - [ ] 12ah **[Opus high]** Riverside: build and tests *after 12bb and 12af*
 - [ ] 12ai **[Opus medium]** Riverside: Word files *after 12ah*
