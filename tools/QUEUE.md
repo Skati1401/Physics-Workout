@@ -234,6 +234,8 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 
 **Method changed (Alex, 22 Dec 2026):** the ChatGPT restyles stop. Ced prefers Claude's own version of the fronts (icons and larger text built into the drafts, no browser), so send no restyle to ChatGPT in any job below. 15dv finishes the look on B9 for Alex and Ced to approve, 15dx writes it into the skill and this file, and every other step 2 job waits for 15dx. The stage 1 ChatGPT check stays, and a Fable final check is added at the end (details: 15dv, 15dx and 15dw in `TODO.md`).
 
+**PAUSED until Alex says to carry on (22 Dec 2026). The running job, 15dx, finishes; then claim nothing: see "Pausing" above.**
+
 Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026). All of them use Chrome, so the Chrome limit in the run rules applies. Each is free once its check in the Card checks lane is `[x]`: it applies the options taken in that check's doc, then rebuilds.
 
 - [x] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cd's report (ChatGPT points already weighed there), then the restyles (free: 15cd done 22 Dec 2026) (done, Card rebuilds, 22 Dec 2026: 11 cards, Word file 12 pages, index Final; wrong icons painted out on cards 4 and 11, no ChatGPT fix rounds)
