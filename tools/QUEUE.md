@@ -192,7 +192,8 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
   - To review: 12 decisions taken as recommended in Biology Inheritance and Evolution Revision Cards - Duet check.md
 - [x] 15ch **[Opus high]** B10 Ecology and the environment, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bc) (done, Card checks, 22 Dec 2026: 1 error, 9 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
   - To review: 16 decisions taken as recommended in Biology Ecology and the Environment Revision Cards - Duet check.md
-- [>] 15ci **[Opus high]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd) (running, Card checks, 22 Dec 2026)
+- [x] 15ci **[Opus high]** B11 Use of biological resources, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex, weighing the 20 Dec ChatGPT check points (frees 15bd) (done, Card checks, 22 Dec 2026: 2 errors, both in diagrams, 6 points to confirm; the 20 Dec ChatGPT points are weighed in the report)
+  - To review: 16 decisions taken as recommended in Biology Use of Biological Resources Revision Cards - Duet check.md
 - [ ] 15cj **[Opus high]** D6a Making processes 1, fresh 1b check: Sonnet tightening + Opus Duet check, decisions list for Alex (frees 15bk)
 
 *1b checks that start with a ChatGPT check in Chrome*
@@ -214,7 +215,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [ ] 15ba **[Opus medium]** B8 Reproduction, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cf's report (ChatGPT points already weighed there), then the restyles (free: 15cf done 22 Dec 2026)
 - [ ] 15bb **[Opus medium]** B9 Inheritance and evolution, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cg's report (ChatGPT points already weighed there), then the restyles (free: 15cg done 22 Dec 2026)
 - [ ] 15bc **[Opus medium]** B10 Ecology and the environment, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ch's report (ChatGPT points already weighed there), then the restyles (free: 15ch done 22 Dec 2026)
-- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; weigh the 20 Dec ChatGPT check first *after 15ci* (waits for the fresh check 15ci and your answers to its decisions list)
+- [ ] 15bd **[Opus medium]** B11 Use of biological resources, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15ci's report (ChatGPT points already weighed there), then the restyles (free: 15ci done 22 Dec 2026)
 - [ ] 15bk **[Opus medium]** D6a Making processes 1, step 2 Rebuild (restyles, Word file), one chat *after 15cj* (waits for the fresh check 15cj and your answers to its decisions list)
 - [ ] 15ax **[Opus medium]** B5 Respiration and gas exchange, step 2 Rebuild (restyles, Word file), one chat *after 15cc* (waits for the fresh check 15cc and your answers to its decisions list)
 - [ ] 15az **[Opus medium]** B7 Co-ordination and response, step 2 Rebuild (restyles, Word file), one chat *after 15ce* (waits for the fresh check 15ce and your answers to its decisions list)
