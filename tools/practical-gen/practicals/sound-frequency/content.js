@@ -224,26 +224,3 @@ frameAct('experiment','animations/oscilloscope.html','','Frequency of a sound wa
     {q:'A 2500 Hz note is shown at 0.1 ms per division. How many complete cycles fit across the screen?',unit:'cycles',answer:2,working:'f = [[1|T]]<br>2500 = [[1|T]]<br>T = [[1|2500]]<br>T = 0.000 40 s<br>T = 0.40 ms<br>one cycle = [[0.40|0.1]]<br>one cycle = 4 divisions<br>cycles = [[10|4]]<br>cycles = 2.5, so 2 complete cycles'}
   ]});
 }
-{
-  const body=act('traces','Look','Four sounds, same settings','The oscilloscope settings are the same for all four traces.');
-  const row=mk('div','');row.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px';body.appendChild(row);
-  [['P',4,2],['Q',2,2],['R',4,3.5],['S',2,1]].forEach(t=>row.appendChild(mk('div','graph-box',scopeSVG({per:t[1],amp:t[2],tag:t[0],max:300,label:'Trace '+t[0]}))));
-}
-{
-  const body=act('traces','Multiple choice','Louder, same pitch','');
-  createPredict({host:body,q:'Which trace shows a louder sound with the same pitch as P?',options:[
-    {text:'R',correct:true},
-    {text:'Q',why:'Q has more cycles across the screen, so it is a higher pitch, and it is the same height as P, so it is not louder.'},
-    {text:'S',why:'S is shorter (quieter) and has more cycles (higher pitch).'},
-    {text:'None of them',why:'R has the same number of cycles as P (same frequency, same pitch) but is taller (louder).'}
-  ],explain:'Pitch depends on frequency: the same number of cycles across the screen means the same pitch. Loudness depends on amplitude: the taller trace is the louder sound. R matches P’s cycles but is taller.'});
-}
-{
-  const body=act('traces','Multiple choice','Quieter and higher','');
-  createPredict({host:body,q:'Which trace shows a quieter sound with a higher pitch than P?',options:[
-    {text:'S',correct:true},
-    {text:'Q',why:'Q is a higher pitch than P, but it is the same height, so it is not quieter.'},
-    {text:'R',why:'R is taller (louder) with the same pitch as P.'},
-    {text:'P',why:'P is the sound being compared with.'}
-  ],explain:'S has twice as many cycles on the screen as P (twice the frequency, so a higher pitch) and a smaller amplitude (quieter).'});
-}

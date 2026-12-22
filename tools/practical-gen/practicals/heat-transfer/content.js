@@ -400,17 +400,6 @@ frameAct('experiment','animations/heat-transfer.html',method,'Thermal energy tra
 }
 {const p=pairIn('experiment');p.dataset.m='cond';}
 {
-  const body=act('experiment','Order','Why a convection current forms','Put the steps in order, starting at the flame. Drag the ≡ handle, or use the ▲▼ buttons.');forMethod(body,'conv');
-  createReorder({host:body,steps:[
-    {id:'a',text:'The water just above the flame is heated.'},
-    {id:'b',text:'Its particles move faster and further apart, so the water expands.'},
-    {id:'c',text:'The same mass now has a bigger volume, so its density is lower.'},
-    {id:'d',text:'The less dense warm water rises.'},
-    {id:'e',text:'Cooler, denser water sinks to take its place, and is heated in turn.'}
-  ],constraints:[['a','b'],['b','c'],['c','d'],['d','e']],
-  why:'Heating makes the water expand. With the same mass in a bigger volume, ρ = [[m|V]] is smaller, so the warm water rises and denser water flows in below it.'});
-}
-{
   const body=act('experiment','Predict','Heating at the top','');forMethod(body,'conv');
   createPredict({host:body,q:'Lars heats the water near the top of the beaker instead. What happens to the dye at the bottom?',options:[
     {text:'It stays near the bottom',correct:true},
@@ -419,7 +408,6 @@ frameAct('experiment','animations/heat-transfer.html',method,'Thermal energy tra
     {text:'It goes round the beaker as before',why:'A current needs warm water below cooler water. Here the warm water is already at the top.'}
   ],explain:'The warm water at the top is less dense, so it stays at the top, and the cold, denser water stays at the bottom. No convection current forms, and the dye only spreads slowly.'});
 }
-{const p=pairIn('experiment');p.dataset.m='conv';}
 {
   const body=act('experiment','Predict','A hotter cube','');forMethod(body,'rad');
   createPredict({host:body,q:'Marta refills the Leslie cube with hotter water. What happens to the reading from the matt black face?',options:[

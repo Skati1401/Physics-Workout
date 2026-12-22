@@ -218,7 +218,7 @@ function iceTable(){
   body.appendChild(iceTable());
   createCalc({host:body,questions:[
     {q:'By how much did the temperature rise in the first 2 minutes?',unit:'°C',answer:8,working:'temperature rise = final temperature − starting temperature<br>temperature rise = 0 − (−8)<br>temperature rise = 8 °C'},
-    {q:'For how many minutes did the readings stay at 0 °C?',unit:'min',answer:4,working:'first reading at 0 °C: 2 min<br>last reading at 0 °C: 6 min<br>time = 6 − 2<br>time = 4 min'}
+    {q:'After all the ice had melted, by how much did the temperature of the water rise each minute?',unit:'°C/min',answer:3,working:'temperature at 6 min = 0 °C<br>temperature at 9 min = 9 °C<br>rise each minute = [[9 − 0|9 − 6]]<br>rise each minute = 3 °C/min'}
   ]});
 }
 {
@@ -271,15 +271,6 @@ function waxGraph(){
   ]});
 }
 {
-  const body=act('graphs','Multiple choice','Which part?','');
-  createPredict({host:body,q:'Look at Tanvi’s graph. In which part are the wax particles sliding past each other and moving faster and faster?',options:[
-    {text:'Part C: the wax is a liquid and getting hotter',correct:true},
-    {text:'Part A: the temperature is rising there too',why:'In part A the wax is still solid, so its particles vibrate about fixed positions; they do not slide past each other.'},
-    {text:'Part B: the wax is turning into a liquid',why:'In part B the bonds between the particles are breaking, but their kinetic energy is constant, so they are not getting faster.'},
-    {text:'None: wax particles never slide past each other',why:'Once wax has melted it is a liquid, and in a liquid the particles slide past each other.'}
-  ],explain:'Part A: solid warming, particles vibrate faster about fixed positions. Part B: melting at constant temperature, bonds breaking and kinetic energy constant. Part C: liquid warming, particles slide past each other and move faster as the temperature rises.'});
-}
-{
   const body=act('graphs','Predict','Twice as much wax','');
   createPredict({host:body,q:'Tanvi repeats the test with twice the mass of wax, heated in the same way. How does the flat part of her graph change?',options:[
     {text:'Same temperature, lasts about twice as long',correct:true},
@@ -299,15 +290,15 @@ function waxGraph(){
 }
 const GX={xMin:0,xMax:24,yMin:-20,yMax:100,xTicks:[0,4,8,12,16,20,24],yTicks:[-20,0,20,40,60,80,100],xLabel:'time (min)',yLabel:'temperature (°C)',W:560,H:340,pl:64};
 {
-  const body=act('graphs','Calculate','Melting and boiling','Oskar heats a solid, substance X, at a steady rate until it has all boiled away. Read your answers off the graph.');
+  const body=act('graphs','Calculate','When is it a liquid?','Oskar heats a solid, substance X, at a steady rate until it has all boiled away. Read your answers off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);
   const g0=lineGraph(Object.assign({points:[[0,0]]},GX));
   split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'Temperature against time for substance X: rising, flat at −5 °C, rising, flat at 60 °C, then rising',
     points:[[0,-20],[2,-5],[5,-5],[11,60],[19,60],[22,90]],extra:lab(g0,'P',3.5,-5)+lab(g0,'Q',15,60)},GX)).svg));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'What is the boiling point of substance X?',unit:'°C',answer:60,working:'Part Q is the second flat part, where the liquid boils.<br>boiling point = 60 °C'},
-    {q:'How long does substance X take to boil away?',unit:'min',answer:8,working:'Part Q runs from 11 min to 19 min.<br>time = 19 − 11<br>time = 8 min'}
+    {q:'For how many minutes is all of substance X a liquid that is getting hotter?',unit:'min',answer:6,working:'It has all melted at the end of part P, at 5 min.<br>It starts to boil at the start of part Q, at 11 min.<br>time = 11 − 5<br>time = 6 min'},
+    {q:'By how much does the temperature of the liquid rise before it boils?',unit:'°C',answer:65,working:'temperature rise = 60 − (−5)<br>temperature rise = 65 °C'}
   ]});
 }
 const GC={xMin:0,xMax:14,yMin:40,yMax:90,xTicks:[0,2,4,6,8,10,12,14],yTicks:[40,50,60,70,80,90],xLabel:'time (min)',yLabel:'temperature (°C)',W:560,H:340};

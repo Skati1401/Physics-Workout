@@ -231,13 +231,13 @@ frameAct('experiment','animations/penetrating-power.html','','Penetrating power 
   ],explain:'Alpha particles are strongly ionising, so they lose their energy quickly and travel only a few centimetres in air. At 8 cm the count is about the background, so the corrected count is about zero.'});
 }
 {
-  const body=act('experiment','Multiple choice','More through the paper?','');
-  createPredict({host:body,q:'With the gamma source, Oskar counts 597 with no absorber and then 619 with paper. Why is the count with paper higher?',options:[
-    {text:'Radioactive decay is random',correct:true},
-    {text:'Paper gives out radiation of its own',why:'Paper is not a source. Gamma passes straight through it, and the counts vary at random.'},
-    {text:'Paper makes the gamma rays stronger',why:'An absorber can only take radiation away. The difference is random variation.'},
-    {text:'He must have moved the GM tube',why:'Even with nothing changed, the number of decays each minute varies.'}
-  ],explain:'Gamma passes through paper almost unaffected, so the two counts should be about the same. Each nucleus decays at random, so the number detected in a minute varies by a few per cent. That is why counts are repeated, or taken over a longer time, and a mean is found.'});
+  const body=act('experiment','Multiple choice','Almost the same count','');
+  createPredict({host:body,q:'Oskar’s gamma source gives 597 counts in a minute with no absorber and 619 with paper in the way. What do these two counts show?',options:[
+    {text:'Gamma rays pass through paper',correct:true},
+    {text:'Paper absorbs about half of the gamma rays',why:'Then the count with paper would be about 300. The two counts are almost the same.'},
+    {text:'The source gives out alpha particles too',why:'Paper stops alpha particles, so the count would fall a lot when the paper goes in.'},
+    {text:'Paper makes the source more active',why:'Nothing outside the nucleus changes how fast a source decays. A small difference between two counts is random variation.'}
+  ],explain:'The counts are almost the same, so paper absorbs very little gamma radiation: gamma is the most penetrating type, and it takes thick lead to reduce it a lot. The small difference is random variation.'});
 }
 
 /* ================= RESULTS: what the readings show ================= */

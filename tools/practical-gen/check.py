@@ -163,7 +163,7 @@ with sync_playwright() as p:
         print('%-11s %-10s %s' % tuple(r))
     pg.wait_for_timeout(1200)
     # frames: heights vs inner scrollHeight
-    tabs = pg.eval_on_selector_all('.tab-btn', 'b=>b.map(x=>x.dataset.tab)')
+    tabs = pg.eval_on_selector_all('.tab-btn:not(.tab-cp)', 'b=>b.map(x=>x.dataset.tab)')
     for w in (1366, 380):
         pg.set_viewport_size({'width': w, 'height': 800})
         for t in tabs:

@@ -684,7 +684,7 @@ const numClose=(v,a)=>Math.abs(v-a)<=(a===0?0.05:Math.abs(a)*0.02);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const raf=f=>requestAnimationFrame(f);
 
-const STORE_KEY='y9-working-sci-v1';
+const STORE_KEY='y9-working-sci-v2',OLD_STORE_KEY='y9-working-sci-v1';
 const TAB_IDS=['overview','variables','graphs','results','sumup'];
 let activeTab='overview';
 const reflowers=[];
@@ -1718,13 +1718,11 @@ function wordBox(panel,title,parts,extras){
   wordBox("sumup","Investigating",["The variable you change is the ", ["a1", "independent"], " variable, and the variable you measure is the ", ["a2", "dependent"], " variable. Every other variable is kept the same, so that it is a ", ["a3", "fair"], " test. A result that does not fit the pattern is ", ["a4", "anomalous"], ", so repeat it. On a graph, the independent variable goes along the ", ["a5", "x-axis"], "."],["y-axis", "control", "random"]);
   const mw=createMatchGame({host:act('sumup','Match','Key words','Link each key word to what it means.'),
     leftTitle:'Key word',rightTitle:'Meaning',narrowLeft:true,pairs:[
-    {id:'iv',l:'Independent variable',r:'The variable you change'},
-    {id:'dv',l:'Dependent variable',r:'The variable you measure'},
-    {id:'cv',l:'Control variable',r:'A variable you keep the same'},
-    {id:'ft',l:'Fair test',r:'Only the independent variable is changed'},
-    {id:'an',l:'Anomalous result',r:'A result that does not fit the pattern'},
     {id:'ac',l:'Accurate',r:'Close to the true value'},
     {id:'pr',l:'Precise',r:'Repeat readings are close to each other'},
+    {id:'rs',l:'Resolution',r:'The smallest change an instrument can show'},
+    {id:'se',l:'Systematic error',r:'Makes every reading wrong by the same amount'},
+    {id:'re',l:'Random error',r:'Different each time, so repeat and find a mean'},
     {id:'dl',l:'Data logger',r:'Takes readings automatically and continuously'}
   ]});
   reflowers.push(tab=>{if(tab==='sumup')raf(mw.reflow);});
@@ -1733,15 +1731,15 @@ function wordBox(panel,title,parts,extras){
 /* ================= 2. VARIABLES AND FAIR TESTS ================= */
 {
   createPredict({
-    host:act('variables','Predict','Is it a fair test?','Siti wraps beakers of hot water in different materials to find the best insulator. She puts 100 cm³ of water in one beaker and 200 cm³ in another.'),
-    q:'Is this a fair test?',
+    host:act('variables','Multiple choice','A balance that is not zeroed','Siti measures the mass of five beakers. With nothing on it, her balance already reads 2 g.'),
+    q:'What does this do to her readings?',
     options:[
-      {text:'No, the volume of water should be kept the same',correct:true},
-      {text:'Yes, because she still measures each temperature',why:'Measuring the temperature is not enough. Two things are changing, the material and the volume, so she cannot tell which one made the difference.'},
-      {text:'Yes, as long as she uses the same thermometer',why:'Using the same thermometer helps, but the volume of water is still different, so the test is not fair.'},
-      {text:'No, she should change the volume in every beaker',why:'Changing the volume as well as the material makes it worse. Only the independent variable should change.'}
+      {text:'Every one is 2 g too big: a systematic error',correct:true},
+      {text:'They go up and down by 2 g: a random error',why:'A random error makes some readings too big and some too small. Here every reading is wrong by the same amount, in the same direction.'},
+      {text:'Only the first one is wrong, and the rest are right',why:'The balance adds the same 2 g every time, until somebody sets it to zero.'},
+      {text:'Nothing, if she repeats each one and finds a mean',why:'Every repeat is 2 g too big as well, so the mean is also 2 g too big. Repeating only helps with random errors.'}
     ],
-    explain:'In a fair test only the independent variable (the material) changes. A smaller volume of water cools faster anyway, so the volume must be a control variable.'
+    explain:'A systematic error makes every reading wrong by the same amount, in the same direction. She should set the balance to zero first, or take 2 g away from every reading. A random error is different each time, so repeating and finding a mean helps with that.'
   });
   createPredict({
     host:act('variables','Predict','Choosing the equipment','Haruto wants to record the temperature of a cooling cup of tea every 10 seconds for a whole hour.'),
@@ -1810,6 +1808,7 @@ function wordBox(panel,title,parts,extras){
       {id:'u1',text:'The y-axis says “Temperature”, but not what it was measured in.',cat:'u'},
       {id:'u2',text:'The x-axis says “Time” with no (s) or (min) after it.',cat:'u'}
     ]});
+  $('#panel-graphs .acts').appendChild(mk('p','','<a href="graph-trainer.html?level=igcse&amp;dif=easy" style="color:var(--accent);font-weight:600;display:inline-block;padding:10px 0">Find the mistakes on drawn graphs in the Graph Trainer &rarr;</a>'));
 
 }
 
@@ -1965,8 +1964,13 @@ byId('tab-overview').parentNode.addEventListener('keydown',e=>{
 });
 // The open tab is remembered in this browser only, so a reload returns to it.
 // Answers and the open tab are remembered in this browser only, so a reload keeps them.
+// 22 Dec 2026 (18n): repeated activities cut or changed; answers to the activities that did not change carry over (old key -> new key).
+const CARRY={"overview-0":"overview-0","sumup-0":"sumup-0","variables-1":"variables-1","variables-2":"variables-2","graphs-0":"graphs-0","graphs-1":"graphs-1","results-0":"results-0","results-1":"results-1","results-2":"results-2","results-3":"results-3"};
 function readSaved(){
   try{const s=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(s&&typeof s==='object')return s;}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(OLD_STORE_KEY)||'null');
+    if(s&&typeof s==='object'){const v=s.v||{},n={};Object.keys(CARRY).forEach(k=>{if(v[k])n[CARRY[k]]=v[k];});return {tab:s.tab,v:n};}
+  }catch(e){}
   return {};
 }
 function start(data){
