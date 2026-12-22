@@ -34,7 +34,8 @@
    Sun); IB P3 Nov 2023 TZ2 Q17(b)(i) R, P2 Nov 2025 TZ1 Q7(b)(iii) R (b = L/4πd²); P2 SL May 2026 TZ1 Q4(b)(ii) R, P1A Nov 2025
    TZ3 Q40 R, May 2026 TZ2 Q40 R (parallax in pc, ly and m); P2 May 2025 TZ2 Q7(b), (c)(i) R (energy from fusion, a main-sequence
    lifetime). The fixed card: WPH15 Jun 2023 Q21(a)(i) R, Jun 2022 Q18(b) R, IB P3 May 2018 TZ1 Q16 (T from the peak of a
-   spectrum, then the radius as a ratio with the Sun).
+   spectrum, then the radius as a ratio with the Sun). The intensity–frequency card (IAL, TODO 19g, 22 Dec 2026): WPH15 Oct 2022
+   Q16(a) R and Oct 2024 Q20(a)(i) R (the peak frequency, c = fλ, then Wien's law; the star and the frequencies are different).
    Feedback worded from the mark schemes: IB P2 May 2025 TZ2 Q7(a) R ("high kinetic energy/high speed needed to overcome
    repulsion", "density needed to increase frequency of collisions", "inwards gravitational force, outwards thermal/gas/radiation
    pressure"); P2 May 2026 TZ1 Q4(a) R (a red giant has a greater radius, lower surface temperature, greater luminosity, a later
@@ -165,12 +166,12 @@ const sb_q2=rnd=>{const s=calcPick(rnd,[['Rigel',4.6e31,12100],['Aldebaran',1.7e
 // Ratios with the Sun (T of the Sun 5800 K): L/LSun from r/rSun and T, then r/rSun from L/LSun and T.
 const rs_q1=rnd=>{const P=calcPick(rnd,[['A red giant',20,4500],['A red giant',50,4000],['A red supergiant',600,3500],['A blue main-sequence star',4.0,15000],['A white dwarf',0.012,9000]]),
     k=P[1],T=P[2],t=st_r(T/5800,4),L=st_r(k*k*Math.pow(T/5800,4));
-  return {q:P[0]+' has a radius '+st_g(k)+' times the Sun’s and a surface temperature of '+st_f(T,4)+' K. The surface temperature of the Sun is 5800 K. Its luminosity is how many times the Sun’s?',unit:'× '+LS,answer:L,
+  return {q:P[0]+' has a radius '+st_g(k)+' times the Sun’s and a surface temperature of '+st_f(T,4)+' K. The surface temperature of the Sun is 5800 K. Its luminosity is how many times the Sun’s?',unit:'× the Sun’s',answer:L,
     hints:['L = σ4π'+RR+'²T⁴, so σ and 4π cancel in the ratio [[L|'+LS+']].','[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴.'],
     working:'[['+RR+'|'+RS+']] = '+st_g(k)+'<br>T = '+st_f(T,4)+' K<br>'+TS+' = 5800 K<br>[[L|'+LS+']] = ?||L = σ4π'+RR+'²T⁴<br>[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴<br>[[L|'+LS+']] = '+st_g(k)+'² × ([['+st_f(T,4)+'|5800]])⁴<br>[[L|'+LS+']] = '+st_n(k*k,3)+' × '+st_n(Math.pow(T/5800,4),3)+'<br>[[L|'+LS+']] = '+st_n(L)};};
 const rs_q2=rnd=>{const P=calcPick(rnd,[['Star X is on the main sequence. Its luminosity is',35,10000],['A red giant has a luminosity of',150,4300],['A blue supergiant has a luminosity of',1.0e4,20000],['A red dwarf has a luminosity of',0.0020,3100],['A white dwarf has a luminosity of',0.0030,12000]]),
     k=P[1],T=P[2],r=st_r(Math.sqrt(k)*Math.pow(5800/T,2));
-  return {q:P[0]+' '+st_g(k)+' times the Sun’s, and its surface temperature is '+st_f(T,4)+' K. The surface temperature of the Sun is 5800 K. Its radius is how many times the Sun’s?',unit:'× '+RS,answer:r,
+  return {q:P[0]+' '+st_g(k)+' times the Sun’s, and its surface temperature is '+st_f(T,4)+' K. The surface temperature of the Sun is 5800 K. Its radius is how many times the Sun’s?',unit:'× the Sun’s',answer:r,
     hints:['L = σ4π'+RR+'²T⁴, so σ and 4π cancel in the ratio [[L|'+LS+']].','[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴. Rearrange for [['+RR+'|'+RS+']].'],
     working:'[[L|'+LS+']] = '+st_g(k)+'<br>T = '+st_f(T,4)+' K<br>'+TS+' = 5800 K<br>[['+RR+'|'+RS+']] = ?||[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴<br>[['+RR+'|'+RS+']] = √([[L|'+LS+']]) × ([['+TS+'|T]])²<br>[['+RR+'|'+RS+']] = √'+st_g(k)+' × ([[5800|'+st_f(T,4)+']])²<br>[['+RR+'|'+RS+']] = '+st_n(Math.sqrt(k),4)+' × '+st_n(Math.pow(5800/T,2),4)+'<br>[['+RR+'|'+RS+']] = '+st_n(r)};};
 
@@ -245,6 +246,32 @@ const fu_q2=rnd=>{if(rnd()<0.5){const s=calcPick(rnd,[['The Sun',3.83e26],['Siri
     {q:'The radius of star X is how many times the Sun’s?',unit:'× '+RS,answer:k,working:'[[L|'+LS+']] = 40<br>T = 4830 K<br>'+TS+' = 5800 K<br>[['+RR+'|'+RS+']] = ?||[['+RR+'|'+RS+']] = √([[L|'+LS+']]) × ([['+TS+'|T]])²<br>[['+RR+'|'+RS+']] = √40 × ([[5800|4830]])²<br>[['+RR+'|'+RS+']] = '+st_f(k)},
     {q:'The radius of star X is',unit:'m',answer:rm,working:RR+' = '+st_f(k)+' × 6.96 × 10⁸ m<br>'+RR+' = '+st_s(rm)+' m'}
   ],g.svg,null,['Read the wavelength at the peak of the curve, then use '+LM+'T = '+WBS+' m K.','For the radius, compare with the Sun: [[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴.']);
+}
+// IAL: a spectrum against frequency (TODO 19g). Read the peak frequency, find λmax from c = fλ, then T from Wien's law. Next
+// question draws the next star's curve. As in the papers, the curve is intensity per unit wavelength plotted at f = c/λ, so its
+// peak is exactly at c/λmax (a spectrum per unit frequency would peak lower). Every peak is on a grid line (0.2 × 10¹⁴ Hz apart).
+if(!IB){
+  const FMAX=8,fig=f=>{
+    const lam=3000/f,T=2.898e6/lam,m=planck(lam,T),pts=Array.from({length:201},(_,i)=>{const x=Math.max(0.05,FMAX*i/200);return [x,planck(3000/x,T)/m];});
+    const o={xMin:0,xMax:FMAX,yMin:0,yMax:1.1,pts:pts,points:pts,xTicks:['0','1.0','2.0','3.0','4.0','5.0','6.0','7.0','8.0'],yTicks:[],W:460,H:290,pl:44,pb:48,
+      xLabel:'frequency / 10¹⁴ Hz',yLabel:'intensity',label:'The spectrum of the star: intensity against frequency, rising to a single peak at '+f.toFixed(1)+' on the frequency axis and falling at higher frequencies'};
+    const g=lineGraph(o),ln=(x1,y1,x2,y2)=>'<line class="g-grid" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke-opacity="0.55"/>';
+    let ex='';
+    for(let i=1;i<=FMAX*5;i++)if(i%5)ex+=ln(g.gx(i/5),g.gy(0),g.gx(i/5),g.gy(1.1));
+    for(let i=1;i<=11;i++)ex+=ln(g.gx(0),g.gy(i/10),g.gx(FMAX),g.gy(i/10));
+    ex+='<polyline class="g-line" points="'+pts.map(p=>g.gx(p[0]).toFixed(1)+','+g.gy(p[1]).toFixed(1)).join(' ')+'"/>';   // the curve again, above the grid
+    return mgraph(Object.assign(o,{extra:ex})).svg;
+  };
+  const fq_g=[['an orange giant',4.4],['a red dwarf',2.8],['an orange main-sequence star',5.2],['a red supergiant',3.4],['a red giant',3.8]].map(P=>()=>{const f=P[1],fs=f.toFixed(1),l=3e8/(f*1e14),T=st_r(2.898e-3/l);
+    return {q:'<span data-peak="'+f+'"></span>The graph shows how the intensity of the radiation from '+P[0]+' depends on frequency. The surface temperature of the star is',unit:'K',answer:T,tol:100,
+      hints:['Read the frequency at the peak of the curve. Each small square is 0.2 × 10¹⁴ Hz.','Find the peak wavelength from c = fλ, with c = 3.00 × 10⁸ m s⁻¹.','Then '+LM+'T = '+WBS+' m K.'],
+      hint:'Not quite. Check the peak frequency, and find the wavelength before you use Wien’s law.',
+      working:'the peak is at f = '+fs+' × 10¹⁴ Hz<br>c = 3.00 × 10⁸ m s⁻¹<br>T = ?||c = fλ<br>3.00 × 10⁸ = '+fs+' × 10¹⁴ × '+LM+'<br>'+LM+' = [[3.00 × 10⁸|'+fs+' × 10¹⁴]]<br>'+LM+' = '+st_s(l)+' m<br>'+LM+'T = '+WBS+'<br>'+st_s(l)+' × T = '+WBS+'<br>T = [['+WBS+'|'+st_s(l)+']]<br>T = '+st_f(T)+' K'};});
+  calcAct('calc','A spectrum against frequency','',Object.assign([calcFix(fq_g[0],1)],{cycle:fq_g}),'<div id="fq-fig"></div>');
+  // The question carries its peak frequency; the graph is redrawn whenever Next question (or a saved answer) changes the question.
+  const box=$('#fq-fig'),lab=box.closest('.graph-split').querySelector('.calc-input-label label');
+  let shown=0;const draw=()=>{const e=lab.querySelector('[data-peak]'),f=e?+e.dataset.peak:0;if(f&&f!==shown){shown=f;box.innerHTML=fig(f);}};
+  draw();new MutationObserver(draw).observe(lab,{childList:true,subtree:true});
 }
 
 /* ================= 7. READ THE GRAPH (IAL): the HR diagram ================= */
