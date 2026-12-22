@@ -31,10 +31,10 @@ LEVELS = {
             ('ladder', 'Distance Ladder', 'The Distance Ladder', '<b>165</b><b>166</b><b>170</b><b>171</b>', False),
             ('doppler', 'Doppler Effect', 'The Doppler Effect', '<b>169</b>', False),
             ('redshift', 'Red-Shift', 'Red-Shift and Hubble&rsquo;s Law', '<b>169</b><b>170</b><b>171</b>', False),
-            ('calc', 'Calculations', 'Calculations', '<b>164</b><b>165</b><b>169</b><b>170</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>164</b><b>165</b><b>166</b><b>169</b><b>170</b><b>171</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>165</b><b>166</b><b>171</b>', False),
             ('ratio', 'Ratio MCQs', 'Ratios', '<b>164</b><b>165</b><b>170</b>', False),
-            ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>165</b><b>169</b><b>170</b><b>171</b>', False),
+            ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>164</b><b>165</b><b>169</b><b>170</b><b>171</b>', False),
         ],
     },
 }

@@ -49,10 +49,10 @@ LEVELS = {
         'note': '',
         'tabs': [
             ('experiment', 'The Experiment', 'The Experiment', '<b>112</b>', False),
-            ('nucleus', 'Near a Nucleus', 'Near a Nucleus', '<b>112</b>', False),
-            ('calc', 'Calculations', 'Calculations', '<b>98</b><b>112</b>', False),
+            ('nucleus', 'Near a Nucleus', 'Near a Nucleus', '<b>98</b><b>112</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>65</b><b>98</b><b>112</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>112</b>', False),
-            ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>112</b>', False),
+            ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>98</b><b>112</b>', False),
             ('pickgraph', 'Pick the Graph MCQs', 'Pick the Graph', '<b>98</b><b>112</b>', False),
         ],
     },

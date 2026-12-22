@@ -61,10 +61,10 @@ LEVELS = {
             ('cp', 'half-life-ial-practical.html', 'Half-Life Practical &rarr;', 'Practical: the half-life of a radioactive isotope from a graph of ln C against t'),
             ('carbon', 'Carbon Dating', 'Carbon Dating', '<b>142</b>', False),
             ('isotope', 'Which Isotope?', 'Which Isotope?', '<b>138</b><b>142</b>', False),
-            ('calc', 'Calculations', 'Calculations', '<b>137</b><b>142</b>', False),
-            ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>137</b><b>141</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>137</b><b>139</b><b>142</b>', False),
+            ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>137</b><b>138</b><b>141</b><b>142</b>', False),
             ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>138</b><b>139</b>', False),
-            ('pickgraph', 'Pick the Graph MCQs', 'Pick the Graph', '<b>142</b>', False),
+            ('pickgraph', 'Pick the Graph MCQs', 'Pick the Graph', '<b>137</b><b>142</b>', False),
         ],
     },
 }

@@ -31,9 +31,9 @@ LEVELS = {
             ('potential', 'Potential', 'Field Lines and Potential', '<b>154</b><b>157</b><b>158</b>', False),
             ('orbits', 'Orbits', 'Orbits', '<b>156</b><b>160</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>155</b><b>156</b><b>157</b><b>158</b><b>160</b>', False),
-            ('ratios', 'Ratio MCQs', 'Ratios and Scaling', '<b>156</b><b>157</b>', False),
+            ('ratios', 'Ratio MCQs', 'Ratios and Scaling', '<b>156</b><b>157</b><b>158</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>154</b><b>158</b><b>159</b><b>160</b>', False),
-            ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>156</b><b>158</b><b>160</b>', False),
+            ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>156</b><b>158</b><b>159</b><b>160</b>', False),
         ],
     },
 }

@@ -26,7 +26,7 @@ C = {
     'tabs': [
         ('sound', 'Sound', 'The Doppler Effect for Sound', '<b>C.5</b>', False),
         ('light', 'Light', 'The Doppler Effect for Light', '<b>C.5</b>', False),
-        ('calc', 'Calculations', 'Calculations', '<b>C.5</b>', False),
+        ('calc', 'Calculations', 'Calculations', '<b>C.2</b><b>C.5</b>', False),
         ('pickgraph', 'Pick the Graph MCQs', 'Pick the Graph', '<b>C.5</b>', False),
         ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>C.5</b>', False),
         ('explain', 'Explain MCQs', 'Explain', '<b>C.5</b>', False),

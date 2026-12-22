@@ -29,10 +29,10 @@ LEVELS = {
         'tabs': [
             ('binding', 'Energy from Fission', 'Energy from Fission', '<b>E.3</b><b>E.4</b>', False),
             ('chain', 'Chain Reactions', 'Chain Reactions', '<b>E.4</b>', False),
-            ('calc', 'Calculations', 'Calculations', '<b>E.4</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>E.3</b><b>E.4</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>E.4</b>', False),
             ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>E.4</b>', False),
-            ('ratio', 'Ratio MCQs', 'Ratios', '<b>E.4</b>', False),
+            ('ratio', 'Ratio MCQs', 'Ratios', '<b>E.4</b><b>E.5</b>', False),
         ],
     },
     'ial': {

@@ -181,11 +181,11 @@ exploreFrameQ('random','Random decay','Press <b>Play</b> and watch the nuclei de
   'animations/random-decay.html',LQ,'Random decay animation: nuclei decaying one by one at random, with the number left plotted against time','random decay');
 
 /* ================= 3b. CARBON DATING (frame carbon-dating.html; 13 Dec 2026, TODO 2y) ================= */
-exploreFrameQ('carbon','Carbon dating','Press <b>Play</b>: a living tree keeps its carbon-14 topped up from the air, but once it dies the carbon-14 decays and is not replaced. Drag along the graph, then try the questions: one of them needs N = N&#8320;e<sup>&minus;&lambda;t</sup>.',
+exploreFrameQ('carbon','Carbon dating','Press <b>Play</b>: a living tree keeps its carbon-14 topped up from the air, but once it dies the carbon-14 decays and is not replaced. Drag along the graph, then try the questions: '+(IB?'the one marked HL':'one of them')+' needs N = N&#8320;e<sup>&minus;&lambda;t</sup>.',
   'animations/carbon-dating.html',LQ,'Carbon dating animation: a tree takes in carbon while alive, then the carbon-14 in its wood decays, shown as atoms and on a graph of atoms left against time','carbon dating');
 
 /* ================= 4. WHICH ISOTOPE? (the game: frame isotope-choice.html?show=predict) ================= */
-exploreFrameQ('isotope','Which isotope?','Pick the isotope for each job: the right radiation and the right half-life. Press <b>Check</b> to watch it work, or go wrong, then choose the reasons that score marks. Some rounds end with a calculation.',
+exploreFrameQ('isotope','Which isotope?','Pick the isotope for each job: the right radiation and the right half-life. Press <b>Check</b> to watch it work, or go wrong, then choose the reasons that score marks. Some rounds end with a calculation'+(IB?': count the half-lives or, at HL, use A = A&#8320;e<sup>&minus;&lambda;t</sup>.':'.'),
   'animations/isotope-choice.html',LQ+'&show=predict','Which Isotope? game: pick the radioactive isotope for a job, watch it work, then give the reasons','Which Isotope?');
 
 /* ================= 5. CALCULATIONS: every equation, two generated questions each ================= */

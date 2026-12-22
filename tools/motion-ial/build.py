@@ -26,7 +26,7 @@ LEVELS = {
         'note': '',
         'tabs': [
             ('motion', 'Motion Graphs', 'Motion Graphs', '<b>2</b><b>3</b>', False),
-            ('calc', 'Calculations', 'Calculations', '<b>1</b><b>3</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>1</b><b>2</b><b>3</b><b>11</b>', False),
             ('pickgraph', 'Pick the Graph MCQs', 'Pick the Graph', '<b>2</b><b>3</b>', False),
             ('readgraph', 'Read the Graph MCQs', 'Read the Graph', '<b>2</b><b>3</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>1</b><b>2</b><b>3</b>', False),

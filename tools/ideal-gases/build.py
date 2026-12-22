@@ -29,10 +29,10 @@ LEVELS = {
         'note': '',
         'tabs': [
             ('molecules', 'Molecules', 'Molecules and Pressure', '<b>129</b><b>130</b>', False),
-            ('laws', 'Gas Laws', 'The Gas Laws', '<b>129</b><b>130</b>', False),
+            ('laws', 'Gas Laws', 'The Gas Laws', '<b>129</b><b>130</b><b>131</b>', False),
             ('cp', 'boyles-law-practical.html', 'CP14 Practical &rarr;', 'Core practical 14: Boyle&rsquo;s law'),
             ('derive', 'Derivation', 'Kinetic Theory: &frac12;m&lang;c&sup2;&rang; = &frac32;kT', '<b>132</b>', False),
-            ('calc', 'Calculations', 'Calculations', '<b>129</b><b>130</b><b>132</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>128</b><b>129</b><b>130</b><b>132</b>', False),
             ('explain', 'Explain MCQs', 'Explanations and Statements', '<b>129</b><b>130</b><b>132</b>', False),
             ('ratio', 'Ratio MCQs', 'Ratios', '<b>129</b><b>130</b><b>132</b>', False),
             ('graph', 'Graph MCQs', 'Pick and Read the Graph', '<b>129</b><b>130</b><b>131</b>', False),
@@ -50,8 +50,8 @@ LEVELS = {
         'tabs': [
             ('molecules', 'Molecules', 'Molecules and Pressure', '<b>B.3</b>', False),
             ('laws', 'Gas Laws', 'The Gas Laws', '<b>B.3</b>', False),
-            ('derive', 'Derivation', 'The Kinetic Model: E<sub>k</sub> = &frac32;k<sub>B</sub>T', '<b>B.3</b>', False),
-            ('calc', 'Calculations', 'Calculations', '<b>B.3</b>', False),
+            ('derive', 'Derivation', 'The Kinetic Model: E<sub>k</sub> = &frac32;k<sub>B</sub>T', '<b>B.1</b><b>B.3</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>B.1</b><b>B.3</b>', False),
             ('explain', 'Explain MCQs', 'Explanations and Statements', '<b>B.3</b>', False),
             ('ratio', 'Ratio MCQs', 'Ratios', '<b>B.3</b>', False),
             ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>B.3</b>', False),

@@ -25,10 +25,10 @@ LEVELS = {
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-1">Unit 1</a>' + SEP,
         'note': '',
         'tabs': [
-            ('slope', 'Forces on a Slope', 'Forces on a Slope', '<b>5</b>', False),
+            ('slope', 'Forces on a Slope', 'Forces on a Slope', '<b>5</b><b>8</b><b>9</b>', False),
             ('projectiles', 'Projectiles', 'Projectiles', '<b>5</b><b>7</b>', False),
             ('monkey', 'Shoot the Monkey', 'Shoot the Monkey', '<b>7</b>', False),
-            ('calc', 'Calculations', 'Calculations', '<b>5</b><b>6</b><b>7</b>', False),
+            ('calc', 'Calculations', 'Calculations', '<b>1</b><b>5</b><b>6</b><b>7</b><b>9</b>', False),
             ('whichrow', 'Which Row? MCQs', 'Which Row?', '<b>4</b><b>5</b><b>7</b>', False),
             ('diagram', 'Pick the Diagram MCQs', 'Pick the Diagram', '<b>5</b><b>6</b><b>7</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>4</b><b>6</b><b>7</b>', False),
