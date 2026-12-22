@@ -195,7 +195,7 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
   - To review: 7 decisions taken as recommended in CS14 Ethical, legal and environmental impacts Cards - Check.md
 - [x] 15ap **[Opus high]** Klara and the Sun card plan (done, CS cards, 22 Dec 2026: 5 sets, 31 cards; first build is 15dm, the rest wait in 15dn)
   - To review: 10 decisions taken as recommended in English Literature Card Plan.md
-- [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
+- [>] 15ao **[Opus high]** Maths card plan (the session decides the plan) (running, CS cards, 22 Dec 2026)
 - [ ] 15dm **[Opus high]** EL1 Answering the Modern Prose essay, first build (5 cards; English Literature Card Plan.md)
 - [?] 15dn **[Opus high]** EL2 to EL5 *Klara and the Sun*: plot, characters, themes, context and essay plans (English Literature Card Plan.md)
   - For Alex: save two Pearson PDFs (the knowledge organiser and the sample assessment materials; addresses in 15dn in TODO.md) in `Ced\English\English Literature 4ET1\Klara and the Sun\`; that is enough to start all four sets. To finish EL3 and EL4, add from Ced's copy a photo of the copyright page and about 30 short quotations with page numbers and speakers. School notes too, if there are any.
