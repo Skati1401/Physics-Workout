@@ -268,8 +268,6 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
-**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
-
 **Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
 
 **Tea Room Cold Case (IGCSE, IAL and IB)**
@@ -308,7 +306,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 - [x] 12h **[Fable high]** Space probe: design sign-off (in December, for its Fable steps) (done, Group tasks, 22 Dec 2026: Master Map v1 (design) in the Project and on the PC, signed off as recommended; 12y is next)
   - To review: 20 design decisions taken as recommended, in "Space Probe - Master Map v1 (design)" (Project doc and PC copy)
-- [ ] 12y **[Fable high]** ★ Space probe: design logic check *after 12h*
+- [>] 12y **[Fable high]** ★ Space probe: design logic check (running, Group tasks, 22 Dec 2026) *after 12h*
 - [ ] 12z **[Opus medium + Fable high]** Space probe: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12y*
 - [ ] 12aa **[Fable high]** Space probe: write *after 12y* (Fable high for the judgement steps, Alex 22 Dec 2026; Opus high again from 10 Jan 2027)
 - [ ] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12aa*
