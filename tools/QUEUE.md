@@ -14,7 +14,7 @@ Alex says one line in a new session with this repo attached:
 
 The session then:
 
-1. Pulls `main` and reads this file. It takes the first `[ ]` job in its lane that isn't waiting on anything (a job marked *after X* waits until X is `[x]`). The Group tasks lane has its own rule until 9 Jan 2027, at the top of its list.
+1. Pulls `main` and reads this file. If its lane has a PAUSED line whose time has not passed, it says so and stops. It takes the first `[ ]` job in its lane that isn't waiting on anything (a job marked *after X* waits until X is `[x]`). The Group tasks lane has its own rule until 9 Jan 2027, at the top of its list.
 2. Claims it straight away: changes `[ ]` to `[>]`, adds `(running, <lane>, <date>)`, commits and pushes. If the push clashes, it pulls and claims the next free job instead, so two sessions never take the same job.
 3. Reads that ID's entry in `TODO.md` and does it. Alex isn't watching, so it asks him nothing. It makes the reasonable call and lists its decisions at the top of its hand-off. It uses the model and effort in `MODEL`; if the session runs on a different model, it says so in its first line.
 4. When it's done, it ticks the item in `TODO.md` (and its row in `tools/todo.html`) and marks the job `[x]` here. If something needs Alex, it marks the job `[?]` and adds a "For Alex:" line under it here, saying exactly what to decide.
@@ -45,9 +45,11 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 | Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
 | Odds | Small jobs that fit nowhere else | "Odds: run the lane" |
 
+**Pausing (Alex, 22 Dec 2026).** A lane with a line starting "**PAUSED until" under its heading claims nothing before that time, whether it has a runner or a one-job session. Look for the line every time you pull, before every claim. The sub-agent that is already running finishes its job and saves and pushes as usual; no job is stopped half-way and no sub-agent is started, not even to retake a `[>]` job. The runner then sets one check-in with `send_later` for the time on the line, tells Alex in one sentence that the lane is paused, and ends its turn; any other check-in that fires before then does nothing. At that time it pulls, deletes its own lane's PAUSED line if the time has passed (or waits again if the time was moved), retakes a `[>]` job of its lane that has no live sub-agent, and carries on. To pause: add the line under each lane's heading with the time in UTC. To end a pause early: delete the lines and tell each runner to carry on.
+
 **How a lane runner works.** Alex opens one session per lane on the personal account, with this repo attached and the home PC linked, and says the lane's line. That session is the runner. It does no job itself:
 
-1. It pulls `main`. If a job in its lane is `[>]`, an earlier runner stopped part-way: it takes that job again first, and tells the sub-agent to check what is already saved before redoing anything. Otherwise it takes and claims the first free job in the lane (steps 1 and 2 of "How to call a job").
+1. It pulls `main`. **If its lane has a PAUSED line, it follows "Pausing" above and goes no further.** If a job in its lane is `[>]`, an earlier runner stopped part-way: it takes that job again first, and tells the sub-agent to check what is already saved before redoing anything. Otherwise it takes and claims the first free job in the lane (steps 1 and 2 of "How to call a job").
 2. It starts **one fresh sub-agent** for that job, on the job's model and effort from `MODEL`. It gives the sub-agent: the job's ID; its entry in `TODO.md` (for an R- job, its line here) and steps 3 and 4 of "How to call a job" to follow; the skills the entry names; the PC folder; and the run rules below. A fresh sub-agent per job keeps each job's context clean, and makes every check "a session that wrote none of it".
    The sub-agent may run in the background: the runner then ends its turn and is woken when it finishes. Before ending that turn it sets itself a check-in with `send_later`, 45 minutes on; if the check-in finds the sub-agent gone and the job still `[>]`, it starts the job again as in step 1.
 3. When the sub-agent returns, the runner pulls and checks that the job's line is `[x]` or `[?]` here and that the files its hand-off names exist (md5 for files on the PC). If the sub-agent stopped early, the runner marks the job `[?]` with a "For Alex:" line saying what is left.
@@ -133,6 +135,8 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 
 ## Decks lane (personal account, home PC linked)
 
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+
 Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report-and-fix`), **scan only**: the review doc and the review page rows, nothing in the deck changed. One at a time, never two at once (Alex, 17 Dec 2026). A refresh scan (the R- lines, split from the Home lane's refresh jobs on 22 Dec 2026) is the same pass on a deck that is already taught: it reads the deck's existing review doc first and reports only what falls short of today's skills and House style, never a row that is already settled.
 
 - [?] 2l **[Fable high]** E4 Fission, stage 1 review only (the scan was already done on 16 Dec 2026, in another project, and never recorded here: nothing left for this lane)
@@ -153,6 +157,8 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 
 ## DT cards lane (personal account, home PC linked)
 
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+
 Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
 - [x] 15ah **[Opus high]** D6b Making processes 2 (done, DT cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15cp)
@@ -168,6 +174,8 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
 - [ ] 15an **[Opus high]** D12 Designing and communicating
 
 ## CS cards lane (personal account, home PC linked)
+
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now), then the two card plans. Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane. New jobs this lane adds take IDs from 15da on, so they never clash with another lane's (two lanes took the same IDs on 22 Dec 2026).
 
@@ -187,6 +195,8 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
 - [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
 
 ## Card checks lane (personal account, home PC linked)
+
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome jobs follow the Chrome limit in the run rules (at most 2 at once, across all lanes).
 
@@ -222,6 +232,8 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
 
 ## Card rebuilds lane (personal account, home PC linked)
 
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+
 Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026). All of them use Chrome, so the Chrome limit in the run rules applies. Each is free once its check in the Card checks lane is `[x]`: it applies the options taken in that check's doc, then rebuilds.
 
 - [>] 15ay **[Opus medium]** B6 Transport and excretion, step 2 Rebuild (restyles, Word file), one chat; first apply the "Taken as recommended" options in 15cd's report (ChatGPT points already weighed there), then the restyles (free: 15cd done 22 Dec 2026) (running, Card rebuilds, 22 Dec 2026)
@@ -245,6 +257,8 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [ ] 15cu **[Opus medium]** D8: apply your answers to the 15ct decisions, then step 2 Rebuild *after 15ct* (waits for the 15ct check and your answers to its decisions list)
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
+
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 **Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
 
@@ -308,11 +322,15 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Odds lane (personal account, home PC linked)
 
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
+
 - [x] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex (done, Odds, 22 Dec 2026: nearly all was already built; no new build job needed)
 - [x] 19f **[Alex]** Three decisions left from finished jobs (answered 22 Dec 2026: no IB workouts for topics not taught, 6s out of the School lane, yes to the Stars graph question, now 19g in the School lane)
 - [x] 11i **[Opus medium]** Student notes skill: IB SL/HL notes (already done: IB part 16 Dec 2026, KS3 part 20 Dec 2026, ticked in `TODO.md`; stale line closed by the Odds runner, 22 Dec 2026)
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
+
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 - [x] 15ar **[Opus medium]** Tick as not needed: all 39 CS lessons are in the folder, so cards cover every unit
 - [x] 15b **[Opus medium]** D5 Smart materials, rebuild (done, Home, 16 Dec 2026)
@@ -373,6 +391,8 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [x] 15z **[Opus high]** CS7 (done, Duet, 20 Dec 2026: 8 cards, Draft v1, drafts on Drive; 1b is 15bt)
 
 ## PC lane (personal account, home PC on; what is left after the run lanes were split off, 22 Dec 2026)
+
+**PAUSED until 22 Dec 2026, 07:50 UTC (3:50 pm for Alex). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
 - [x] 14f **[Opus high]** IAL index batch H1-C (done, PC, 15 Dec 2026)
 
