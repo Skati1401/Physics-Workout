@@ -75,14 +75,14 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 - 9o, 9p and 9s are separate animation pages and can run alongside anything.
 - 6l to 6r (IAL workouts): one at a time and in order, 6l first; they share `ial.html` and the build files.
-- 18m to 18u (the site review fixes, split from R-site on 22 Dec 2026): one IGCSE and KS3 job (18m, 18n, 18o, 18p, 18q) can run alongside one IB and IAL job (18r, 18s, 18t, 18u), but never two from the same group: they change the same pages and lists.
+- 18m to 18u (the site review fixes, split from R-site on 22 Dec 2026): one IGCSE and KS3 job (18m, 18n, 18o, 18p, 18q, 18w) can run alongside one IB and IAL job (18r, 18s, 18t, 18u), but never two from the same group: they change the same pages and lists.
 - A session that would break one of these rules skips to the next free job.
 
 **Lane runners on the school account (Alex, 22 Dec 2026).** Two runners, one per group, because two jobs from the same group change the same pages:
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18v (only while School IB runs nothing), then 21h once 21d is done | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), then 21h once 21d is done | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
@@ -133,8 +133,9 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [?] 18o **[Opus high]** IGCSE and KS3: workout size, splits and frames (18f 2 to 4, 8 to 11, 24) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
   - For Alex: (1) The KS3 Energy Workout is still about 36 minutes. Cut its other two Spot the error tasks (Efficiency and Energy Bills) as well? That brings it to about 32 and matches your 4 Nov rule of no worked mistakes in workouts. (a) Cut both (recommended). (b) Keep both. (c) Keep one: say which.
 - [>] 18s **[Opus medium]** IB and IAL: HL marks and the 145 claim fixes (18l group 3, decision 1) (running, School, 22 Dec 2026)
-- [>] 18p **[Opus medium]** IGCSE and KS3: the 121 claim fixes (18f 22) (running, School session B, 22 Dec 2026)
+- [x] 18p **[Opus medium]** IGCSE and KS3: the 121 claim fixes (18f 22) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
 - [ ] 18q **[Opus high]** IGCSE method and evaluate practice, markable (18f 34)
+- [ ] 18w **[Opus medium]** One question on 7.17 in the Fission and Fusion Workout (from 18p)
 - [ ] 18v **[Sonnet medium]** Fraction bars across the site (from 18t): run it alone, as it touches every page
 
 ## Decks lane (personal account, home PC linked)
