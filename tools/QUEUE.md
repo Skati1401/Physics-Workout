@@ -197,8 +197,7 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
   - To review: 7 decisions taken as recommended in CS13 Relational databases and SQL Cards - Check.md
 - [x] 15ag **[Opus high]** CS14 (done, CS cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15dk)
   - To review: 7 decisions taken as recommended in CS14 Ethical, legal and environmental impacts Cards - Check.md
-- [x] 15ap **[Opus high]** Klara and the Sun card plan (done, CS cards, 22 Dec 2026: 5 sets, 31 cards; first build is 15dm, the rest wait in 15dn)
-  - To review: 10 decisions taken as recommended in English Literature Card Plan.md
+- [x] 15ap **[Opus high]** Klara and the Sun card plan (done, CS cards, 22 Dec 2026: 5 sets, 31 cards; first build is 15dm, the rest wait in 15dn; review closed by Alex, 22 Dec 2026: English cards are on hold)
 
 ## Card checks lane (personal account, home PC linked)
 
