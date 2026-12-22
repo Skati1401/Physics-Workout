@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Electromagnetic Spectrum Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<meta name="description" content="Interactive physics animation for Edexcel IGCSE and IB. The electromagnetic spectrum on a scale of wavelength, from radio waves to gamma rays: drag along it to see the size of one wavelength, the colours of visible light, the frequency, and a use, a danger and the protection for each part. All the waves cross a vacuum at the same speed.">
+<meta name="description" content="Interactive physics animation for Edexcel IGCSE and IB. The electromagnetic spectrum on a scale of wavelength, from radio waves to gamma rays: drag along it to see the size of one wavelength, the colours of visible light, the frequency, and the uses and dangers of each part (IGCSE) or the wave itself (IB). All the waves cross a vacuum at the same speed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -667,7 +667,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
   var svg=$('#em-view'), goBtn=$('#em-go'), slowBtn=$('#em-slow'), slider=$('#em-l');
   var T=0, playing=false, raf=0, last=0, frameFns=[], pickFns=[], LY=null, TSC=1;
   var TR=3.2, MOON=1.28;                                     // the crossing takes 3.2 s on the screen and stands for 1.28 s
-  var levelSeg=segGroup($('#em-level'), function(){ st.rev=ks5(); syncUi(); redraw(); });
+  var levelSeg=segGroup($('#em-level'), function(){ st.rev=ks5(); st.show=home(); st.protect=false; order5(); syncUi(); redraw(); });
+  // IB (C.2) asks for the spectrum and the wave, not the uses (IGCSE 3.12, 3.13): it opens on The wave, first in the row, and the uses are
+  // an option after it (18r, 22 Dec 2026)
+  function home(){ return ks5() ? 'wave' : 'use1'; }
+  function order5(){ var s=$('#em-show'), w=s.querySelector('[data-v="wave"]'); s.insertBefore(w, ks5() ? s.firstChild : null); }
   function level(){ return levelSeg.value(); }
   function ks5(){ return level()==='ib'; }
   function regOf(L){ for(var i=0;i<REG.length;i++) if(L>REG[i].lo) return REG[i]; return REG[REG.length-1]; }
@@ -900,7 +904,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
     g+=pl(E,ce,2.4,'')+arrow(x0-16,y0,x1+92,y0,'var(--ink)',2);
     var xc=x0+ph+lam/4; if(xc+lam>x1) xc-=lam; if(xc<x0) xc+=lam;      // two neighbouring crests, to mark one wavelength
     g+=ln(xc,y0-A-12,xc+lam,y0-A-12,'var(--ink-soft)',1.4)+ln(xc,y0-A-17,xc,y0-A-5,'var(--ink-soft)',1.4)+ln(xc+lam,y0-A-17,xc+lam,y0-A-5,'var(--ink-soft)',1.4)+lab(xc+lam/2,y0-A-17,'one wavelength, &lambda;',{a:'middle'});
-    g+=lab(x1+20,y0-24,'direction')+lab(x1+20,y0-10,'of travel')+lab(14,SH-34,'electric field',{c:ce,w:600})+lab(14,SH-16,'magnetic field',{c:cb,w:600})+lab(SW-12,SH-16,'at right angles to each other',{a:'end',c:'var(--ink-soft)'});
+    g+=lab(x1+20,y0-10-14*TSC,'direction')+lab(x1+20,y0-10,'of travel')+lab(14,SH-34,'electric field',{c:ce,w:600})+lab(14,SH-16,'magnetic field',{c:cb,w:600})+lab(SW-12,SH-16,'at right angles to each other',{a:'end',c:'var(--ink-soft)'});
     return g; }
 
   // ---- layout: one wide picture, or its parts one under the other on a phone ----
@@ -1085,7 +1089,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
   var showSeg=segGroup($('#em-show'), function(v){ st.show=v; syncUi(); readout(); frame(); });
   var protSeg=segGroup($('#em-prot'), function(v){ st.protect=v==='on'; readout(); frame(); });
   function syncUi(){
-    var r=reg(), sh=show(), b=$('#em-show').querySelectorAll('button');
+    var r=reg(), sh=show(), b=['use1','use2','danger','wave'].map(function(v){ return $('#em-show').querySelector('[data-v="'+v+'"]'); });
     partSeg.pick(r.id); showSeg.pick(sh); protSeg.pick(st.protect?'on':'off');
     b[0].textContent=r.uses[0].k; b[1].textContent=r.uses[1]?r.uses[1].k:''; b[1].hidden=!r.uses[1]; b[2].hidden=!r.danger; b[3].hidden=!ks5();
     $('#em-prot').hidden=$('#em-prot-lab').hidden=sh!=='danger';
@@ -1266,7 +1270,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
   // a click on the strip itself (outside a pick) while locked
   api.onPick(function(id){ var Q=QM.Q; if(!QM.on || !Q || Q.stageDone || !Q.pickParts) return; Q.sel=id; qGo.disabled=false; drawPicks(); });
 
-  function base(o){ o=o||{}; return api.set({rev:ks5(), part:o.part||'radio', show:o.show||'use1', protect:false, lock:true, hide:hideWith(o.hide)}); }
+  function base(o){ o=o||{}; return api.set({rev:ks5(), part:o.part||'radio', show:o.show||home(), protect:false, lock:true, hide:hideWith(o.hide)}); }
   function deal(){
     var kind=QM.deck[QM.n], Q={kind:kind, stage:1, sel:null, stageDone:false, marks:1}, ib=ks5(), i, c;
     QM.Q=Q; api.pause(); api.reset(); setOpts(null); qNum.hidden=true; qIn.value=''; qExp.value=''; qIn.className=''; qExp.className='';
@@ -1309,7 +1313,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
   function readNum(){ var m=parseFloat(String(qIn.value).replace(',','.').replace(/\s/g,'')), e=String(qExp.value).replace(/[−–]/g,'-').trim();
     if(isNaN(m)) return null; if(e===''){ return m; } var ee=parseInt(e,10); if(isNaN(ee)) return null; return m*Math.pow(10,ee); }
   function verdict(ok, extra){ return (ok?'<b>&#10003; Right.</b> ':'<b>&#10007; Not quite.</b> ')+(extra||''); }
-  function reveal(o){ return api.set({rev:ks5(), part:o.part, L:o.L, show:o.show||'use1', protect:!!o.protect, lock:true, hide:o.hide||{trend:false, pointer:false, note:true}}); }
+  function reveal(o){ return api.set({rev:ks5(), part:o.part, L:o.L, show:o.show||home(), protect:!!o.protect, lock:true, hide:o.hide||{trend:false, pointer:false, note:true}}); }
 
   function go(){
     var Q=QM.Q; if(!Q || Q.stageDone) return; var ok, s='', got, r;
@@ -1334,7 +1338,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
       var okI=Q.opts.map(function(t,i){ return Q.ansSet.indexOf(t)>=0?i:-1; }).filter(function(i){ return i>=0; });
       got=ch.filter(function(i){ return okI.indexOf(i)>=0; }).length; ok=got===2; markOpts(okI);
       if(Q.kind==='same'){ s=verdict(ok,got+' of 2. All electromagnetic waves are transverse, transfer energy and travel through a vacuum at the same speed, 3.0 &times; 10<sup>8</sup> m/s. Watch two of them cross a vacuum.');
-        reveal({part:'micro', show:'use1', hide:{trend:false, pointer:false, note:true, scene:true}}); api.play(); }
+        reveal({part:'micro', show:home(), hide:{trend:false, pointer:false, note:true, scene:true}}); api.play(); }
       else { s=verdict(ok,got+' of 2. '+cap(nameL(Q.pair[0]))+' has a longer wavelength and a lower frequency than '+nameL(Q.pair[1])+'. In a vacuum they travel at the same speed, and both are transverse.');
         reveal({part:Q.pair[0], hide:{trend:false, pointer:false, note:true}}); }
       QM.marks+=got; QM.out+=2; finish(s, true); return; }
@@ -1516,7 +1520,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||'';
 
   var qs=location.search, m;
   if(PW_LEVEL==='ib') levelSeg.pick('ib');
-  st.rev=ks5();
+  st.rev=ks5(); st.show=home(); order5();
   if((m=qs.match(/[?&]order=(radio|gamma)\b/))) st.rev=m[1]==='gamma';
   if((m=qs.match(/[?&]part=(\w+)/)) && RID[m[1]]) st.L=RID[m[1]].jump;
   if((m=qs.match(/[?&]L=(-?[\d.]+)/))) st.L=clamp(+m[1],LMIN,LMAX);

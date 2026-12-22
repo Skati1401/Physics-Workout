@@ -160,7 +160,6 @@
   .view{max-height:max(240px,calc(100vh - 330px));}
   .view.tall,.embed .view.tall{max-height:none;}
   .under .sliders{flex-basis:100%;}
-  .toprow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;}
   .seg.tabs{gap:0;flex-wrap:nowrap;}
   .seg.tabs button{font-size:12.5px;padding:8px 10px;white-space:nowrap;border-radius:0;margin-left:-1px;}
   .seg.tabs button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
@@ -427,15 +426,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
         <div class="sliders">
           <div><label class="lab" for="ng-p"><span>Power sent</span> <output id="ng-po"></output></label><input type="range" id="ng-p" min="20" max="100" step="10" value="100"></div>
-          <div id="ng-r-row" hidden><label class="lab" for="ng-r"><span>Resistance of the cables</span> <output id="ng-ro"></output></label><input type="range" id="ng-r" min="1" max="10" step="1" value="2"></div>
         </div>
       </div>
       <p class="hint" style="margin-top:8px">Click a base in the picture to change what stands on it (or select it and press Enter).</p>
     </div>
     <div class="side">
-      <div class="toprow">
-        <div class="seg tabs" id="ng-level" role="group" aria-label="Level"><button type="button" data-v="ks4" aria-pressed="true">IGCSE</button><button type="button" data-v="ial" aria-pressed="false">IAL</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
-      </div>
       <div id="ng-v-row">
         <div class="lab">A step-up transformer here raises the voltage to</div>
         <div class="seg" id="ng-v"><button type="button" data-v="132000" aria-pressed="false">132 000 V</button><button type="button" data-v="400000" aria-pressed="true">400 000 V</button></div>
@@ -456,7 +451,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </div>
 <script>
-var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+var PW_LEVEL='igcse';   // the one level (18r, 22 Dec 2026): an old ?level=ial or ib link opens the same page
 (function(){
   var hl=document.querySelector('.home-link'); if(!hl) return;
   var lv=PW_LEVEL;
@@ -474,8 +469,6 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     var sendHeight = function(){ try{ parent.postMessage({animHeight: Math.ceil(page.getBoundingClientRect().height)}, '*'); }catch(e){} };
     if(window.ResizeObserver) new ResizeObserver(sendHeight).observe(page);
     window.addEventListener('load', sendHeight);
-    // An IGCSE workout frames this page with ?embed&level=igcse: no level switch there, so students stay on IGCSE.
-    if(EMBED){ var lvSeg=document.getElementById('ng-level'); if(lvSeg) lvSeg.style.display='none'; }
   }
   function $(sel){ return document.querySelector(sel); }
   function num(n, dp){   // round, drop trailing zeros, group thousands with a space from 10 000
@@ -603,19 +596,19 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(k!==null){ var n=el.querySelector('.pick[data-pick="'+k+'"]'); if(n && n.focus) n.focus(); } }
   // ---- end of bench kit ----
 
-  var svg=$('#ng-svg'), playBtn=$('#ng-play'), slowBtn=$('#ng-slow'), pIn=$('#ng-p'), rIn=$('#ng-r');
+  var svg=$('#ng-svg'), playBtn=$('#ng-play'), slowBtn=$('#ng-slow'), pIn=$('#ng-p');
   var DEG=Math.PI/180, PI=Math.PI;
   var VG=25000, TMAX=8, t=0, running=false, raf=0, last=0, flowPh=0, uiSig='';   // VG: the generator's voltage
   var pads=[0,0];                                                               // what stands on each base: 0 nothing, 1 a step-up transformer, 2 a step-down transformer
   var NAME=['empty','step-up','step-down'];
-  var vG=segGroup($('#ng-v'), changed), levelSeg=segGroup($('#ng-level'), function(){ $('#ng-r-row').hidden=!ks5(); changed(); });
-  pIn.addEventListener('input', changed); rIn.addEventListener('input', changed);
+  var vG=segGroup($('#ng-v'), changed);
+  pIn.addEventListener('input', changed);
   svg.innerHTML='<g id="ng-scene"></g><g id="ng-ui"></g>';
 
   // Same power each time: P = V x I, so a higher cable voltage means a smaller current.
-  // The heating in the cables depends on the current squared (P = I squared x R; R = 2 ohms unless the IAL / IB slider changes it).
-  function ks5(){ return levelSeg.value()!=='ks4'; }
-  function Pw(){ return (+pIn.value)*1e6; } function R(){ return ks5()?+rIn.value:2; }
+  // The heating in the cables depends on the current squared (P = I squared x R, with R = 2 ohms; not shown at IGCSE).
+  // IGCSE only since 18r (22 Dec 2026): transformers are in neither the IAL nor the IB spec, so the IAL / IB view went with its cards.
+  function Pw(){ return (+pIn.value)*1e6; } function R(){ return 2; }
   function K(){ return (+vG.value())/VG; }                                       // how many times each transformer changes the voltage
   function V(){ return pads[0]===1?VG*K():(pads[0]===2?VG/K():VG); }             // voltage in the cables
   function Ic(){ return Pw()/V(); } function Ig(){ return Pw()/VG; }
@@ -754,33 +747,24 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     $('#ng-scene').innerHTML=g;
     drawUi(L);
 
-    $('#ng-po').textContent=num(Pw()/1e6,0)+' MW'; $('#ng-ro').textContent=rIn.value+' Ω';
-    var eff=(1-lf)*100;
-    $('#ng-svl').textContent=ks5()?'Efficiency':'Cable voltage';
-    $('#ng-sv').textContent=!live?'?':(ks5()?num(eff,eff>99?2:1)+'%':volt(V())); $('#ng-si').textContent=live?num(Ic(),0)+' A':'?';
+    $('#ng-po').textContent=num(Pw()/1e6,0)+' MW';
+    $('#ng-sv').textContent=!live?'?':volt(V()); $('#ng-si').textContent=live?num(Ic(),0)+' A':'?';
     $('#ng-sw').textContent=live?MW(loss()):'?';
     $('#ng-sh').textContent=live?MW(Pw()-loss()):'?';
     var Pn=num(Pw(),0), Vn=num(V(),V()%1?1:0);
     var w='Power sent: P = '+num(Pw()/1e6,0)+' MW = '+Pn+' W<br>P = V × I<br>'+Pn+' = '+Vn+' × I<br>I = [['+Pn+'|'+Vn+']]<br>I = <b>'+num(Ic(),0)+' A</b> in the cables';
     if(pads[0]) w+='<br>'+(pads[0]===1?'Step-up':'Step-down')+' transformer (100% efficient):<br>V<sub>p</sub> × I<sub>p</sub> = V<sub>s</sub> × I<sub>s</sub><br>'+num(VG,0)+' × I<sub>p</sub> = '+Vn+' × '+num(Ic(),0)+'<br>I<sub>p</sub> = [['+Vn+' × '+num(Ic(),0)+'|'+num(VG,0)+']]<br>I<sub>p</sub> = '+num(Ig(),0)+' A from the generator';
-    if(ks5()){
-      var raw=Ic()*Ic()*R();
-      w+='<br>Power wasted in the cables (R = '+R()+' Ω):<br>P = I²R<br>P = '+num(Ic(),0)+'² × '+R()+'<br>P = '+num(raw,0)+' W';
-      if(over()) w+='<br>That is more than the '+Pn+' W sent: the cables cannot carry this current, so nothing useful gets through.';
-      else w+='<br>efficiency = [[useful power out|total power in]] × 100%<br>efficiency = [['+num(Pw()-raw,0)+'|'+Pn+']] × 100%<br>efficiency = <b>'+num(eff,eff>99?2:1)+'%</b>';
-    }
     $('#ng-eq').innerHTML=live?FR(w):'Build the grid and send the power first.';
     var n, kk=K();
     if(!live) n='The power station generates at '+num(VG,0)+' V. <b>Click each base</b> in the picture to stand a step-up or a step-down transformer on it (or leave it empty), then press <b>Send the power</b>. The same power is sent each time.';
     else {
-      if(pads[0]===1) n='The step-up transformer raises the voltage '+num(kk,1)+' times, so the current in the cables is '+num(kk,1)+' times <b>smaller</b> ('+num(Ic(),0)+' A). '+(ks5()?'Heating depends on the current squared, so '+num(kk*kk,0)+' times less energy is wasted.':'A smaller current wastes less energy heating the cables.');
+      if(pads[0]===1) n='The step-up transformer raises the voltage '+num(kk,1)+' times, so the current in the cables is '+num(kk,1)+' times <b>smaller</b> ('+num(Ic(),0)+' A). '+'A smaller current wastes less energy heating the cables.';
       else if(pads[0]===2) n='A step-down transformer here <b>lowers</b> the voltage '+num(kk,1)+' times, so the current in the cables is '+num(kk,1)+' times bigger ('+num(Ic(),0)+' A). '+(over()?'The cables cannot carry it: all of the power is wasted heating them.':'The cables get very hot and <b>'+num(lf*100,0)+'%</b> of the power is wasted.');
       else n='With no step-up the cables carry a huge current of '+num(Ic(),0)+' A. The cables get hot and <b>'+num(lf*100,0)+'%</b> of the power is wasted heating them.';
       if(over()) n+=' No power reaches the homes.';
       else if(pads[1]===2) n+=' The step-down transformer then brings the voltage down to a safe 230 V for homes.';
       else if(pads[1]===1) n+=' A step-up transformer at the homes raises the voltage again, to '+volt(Vh())+': far too <b>dangerous</b>.';
       else n+=' With no step-down transformer the homes get '+volt(Vh())+': far too <b>dangerous</b>.';
-      if(ks5() && !over()) n+=' Power wasted = I²R, so the efficiency is '+num(eff,eff>99?2:1)+'%.';
     }
     $('#ng-note').innerHTML=n;
     playBtn.innerHTML=running?'&#10074;&#10074; Pause':(done()?'&#9654; Send again':(t>0?'&#9654; Play':'&#9654; Send the power'));
@@ -807,8 +791,6 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   $('#ng-reset').addEventListener('click',reset);
   watchEquals($('#ng-eq'));
   window.addEventListener('resize', function(){ if(!running) draw(); });
-  if(PW_LEVEL==='ial'||PW_LEVEL==='ib') levelSeg.pick(PW_LEVEL);   // IAL and IB show the same deeper view
-  $('#ng-r-row').hidden=!ks5();
   // ---------- teacher page (not in a workout frame): the teach kit ----------
   // ---- teach kit (master: tools/teach-kit/kit.js; copied by tools/kits.py, do not edit here) ----
   /* Teacher page (Alex, 24 Nov 2026). An animation page opened on its own (not ?embed in a workout) is for a teacher
@@ -941,11 +923,9 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   if(!/[?&]embed\b/.test(location.search) && window.self===window.top){
     (function(){
       var side=document.querySelector('.stage .side');
-      document.querySelector('.page-head').appendChild($('#ng-level'));   // the level switch goes on the title line
-      side.firstElementChild.hidden=true;   // its row, now empty
       side.appendChild(document.querySelector('.stage .hint'));   // the click hint goes behind Notes
       teachPage({svg:svg, strip:['ng-v-row'],
-        q:(!PW_LEVEL||PW_LEVEL==='igcse')?{href:'../electromagnetic-induction.html#grid'}:null});
+        q:{href:'../electromagnetic-induction.html#grid'}});
     })();
   }
   reset();

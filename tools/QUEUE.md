@@ -94,7 +94,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 - [x] 5h **[Opus high]** IAL CP1 (nice to have) (done, School, 19 Dec 2026)
 - [x] 5j **[Opus high]** IAL CP3 (nice to have) (done, School, 20 Dec 2026; Alex chose A1 and B1 on 20 Dec: the starting load is in, with its reason, and there are no questions on the animation)
 - [x] 19e **[Sonnet medium]** command-words.html: match cards too wide at phone width (done, School, 20 Dec 2026)
-- [ ] 9af **[Sonnet medium]** Frame the IB games *waiting: needs an IB A.3 workout (the C.4 half is done)*
+- [x] 9af **[Sonnet medium]** Frame the IB games (done, School, 20 Dec 2026: the C.4 half is framed, and Power the Town is IGCSE only, so no IB A.3 frame is needed)
 - [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
 - [x] 5o **[Opus high]** IAL CP10 (nice to have) (done, School, 20 Dec 2026)
 - [x] 5p **[Opus high]** IAL CP11 (nice to have) (done, School, 20 Dec 2026; Alex chose 1.1 and 2.1 on 20 Dec: no questions on the animation this year, and the plot keeps its half-a-small-square tolerance)
@@ -104,7 +104,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 - [x] 9ao **[Opus high]** Materials animation: Questions and the Materials Workout tab (nice to have: Unit 1 taught) (done, School, 20 Dec 2026; to check: the two rows in `tools/REVIEW.md`)
 - [x] R-site **[Opus high]** Act on the 18f and 18l findings for taught topics (10i already did decisions 14 and 16 and took the Graph Trainer’s IAL and IB cards off `ial.html` and `ib.html`; still for R-site from group 6: make `graph-trainer.html` itself IGCSE and Year 9 only) (done, School, 22 Dec 2026: 18l groups 5 to 7 and decisions 2 and 9 done, the rest split into 18m to 18u below; moved from the Home lane by Alex, 22 Dec 2026)
 - [x] 18m **[Opus medium]** IGCSE and KS3: off spec, level and small fixes (18f) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
-- [>] 18r **[Opus high]** IB and IAL: off spec, level and level switches (18l groups 2, 8) (running, School, 22 Dec 2026)
+- [x] 18r **[Opus high]** IB and IAL: off spec, level and level switches (18l groups 2, 8) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
 - [ ] 18n **[Opus high]** IGCSE and KS3: repeats (18f 1, 6, 25 to 31)
 - [ ] 18u **[Opus high]** IB and IAL: repeats (18l decisions 10 to 13, 15)
 - [ ] 18t **[Opus high]** IB: markable practical Exam parts, which-expression MCQs, E.3.1 and E.3.5 (18l group 4, decisions 6, 18)

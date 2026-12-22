@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heating Curve Animation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d2433%27/%3E%3Cpath d=%27M18.5 3 7 18h7.5l-2 11L25 13h-7.5z%27 fill=%27%23ffc83d%27 stroke=%27%23ffe08a%27 stroke-width=%271%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<meta name="description" content="Interactive physics animation. Heat ice until it becomes steam: the temperature–time graph and the particles move together. A Questions tab asks which part of a heating or cooling curve shows melting, boiling or freezing, to read the melting point or how long it melts, or to sketch the curve.">
+<meta name="description" content="Interactive physics animation. Heat ice until it becomes steam: the temperature–time graph and the particles move together. A Questions tab asks which part of a heating or cooling curve shows melting, boiling or freezing, to read the melting point or how long it melts, or to sketch the curve; at IAL and IB, what happens to the kinetic, potential and internal energy of the molecules, and c and L from the graph.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -176,6 +176,15 @@
   .embed .view{max-height:460px;}
   .view.tall,.embed .view.tall{max-height:none;}
   .side>.seg.tabs{align-self:flex-start;}
+  /* IAL and IB questions (18r, 22 Dec 2026) */
+  #hc-en{display:grid;gap:8px;margin-top:8px;}
+  #hc-en[hidden]{display:none;}
+  #hc-en .seg{flex-wrap:nowrap;margin-top:3px;}
+  #hc-en .seg button{flex:1 1 0;min-height:40px;padding:5px 6px;}
+  #hc-en .seg button:disabled{opacity:.75;}
+  #hc-en .seg button.en-ok{background:var(--good);border-color:var(--good);color:var(--panel);opacity:1;}
+  #hc-en .seg button.en-no{background:var(--bad);border-color:var(--bad);color:var(--panel);opacity:1;}
+  .note .hc-eq{display:block;margin-top:6px;}
   .head-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
   .page-head{display:block;}
   .pick{cursor:pointer;} .pick.off{cursor:default;} .pick:focus{outline:none;} .pick .ring{stroke:transparent;} .pick:focus-visible .ring{stroke:var(--accent);}
@@ -432,8 +441,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="page" id="page">
   <a class="home-link" href="igcse.html">&larr; IGCSE animations</a>
   <header class="page-head">
-    <div class="eyebrow">Animations &middot; matter &middot; core practical 5.11P</div>
+    <div class="eyebrow" id="hc-eye">Animations &middot; matter &middot; core practical 5.11P</div>
     <div class="head-line"><h1>Heating Curve and Particles</h1></div>
+    <div class="seg tabs" id="hc-level" role="group" aria-label="Level"><button type="button" data-v="igcse" aria-pressed="true">IGCSE</button><button type="button" data-v="ial" aria-pressed="false">IAL</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
   </header>
 
   <section class="card stage">
@@ -458,7 +468,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="seg tabs mode" id="hc-tab" role="group" aria-label="Explore or questions"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="predict" aria-pressed="false">Questions</button></div>
       <div class="qbox" id="hc-q" hidden>
         <div><span class="lab" id="hc-klab">Questions on</span>
-        <div class="seg" id="hc-kind" role="group" aria-labelledby="hc-klab"><button type="button" data-v="mix" aria-pressed="true">Mixed</button><button type="button" data-v="part" aria-pressed="false">Which part?</button><button type="button" data-v="read" aria-pressed="false">Read the graph</button><button type="button" data-v="sketch" aria-pressed="false">Sketch it</button></div></div>
+        <div class="seg" id="hc-kind" role="group" aria-labelledby="hc-klab"><button type="button" data-v="mix" aria-pressed="true">Mixed</button><button type="button" data-v="part" aria-pressed="false">Which part?</button><button type="button" data-v="read" aria-pressed="false">Read the graph</button><button type="button" data-v="energy" aria-pressed="false" hidden>Energies</button><button type="button" data-v="calc" aria-pressed="false" hidden>Calculate</button><button type="button" data-v="sketch" aria-pressed="false">Sketch it</button></div></div>
+        <div id="hc-en" hidden></div>
         <label class="ans" id="hc-ans-row"><span id="hc-ans-lab">melting point =</span><input type="text" id="hc-ans" inputmode="decimal" autocomplete="off" aria-label="Your answer"><span id="hc-ans-unit">°C</span></label>
       </div>
       <div class="cgrid" id="hc-cg">
@@ -812,6 +823,11 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
 
   // ---- state ----
   var E=0, auto=false, GA=null, dragging=false;
+  // ---- level (18r, 22 Dec 2026): IGCSE is the page as it was; IAL (125, 128) and IB (B.1) talk about the kinetic, potential and
+  // internal energy of the molecules, and deal their own question kinds. Measure mode is the IGCSE practical's, so it has no level.
+  var LEVEL=PW_LEVEL||'igcse';
+  function ks5(){ return LEVEL!=='igcse'; }
+  function ib(){ return LEVEL==='ib'; }
   // Experiment mode (core practical 5.11P)
   const SUBS={
     ice:{label:'Crushed ice, heated',xMax:16,yMin:-15,yMax:30,yTicks:[-10,0,10,20,30],mp:0,p0:2,p1:8,
@@ -986,6 +1002,14 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
     l:'<b>Liquid warming.</b> The particles move around each other faster. Their kinetic energy increases, so the temperature rises.',
     b:'<b>Boiling at 100 °C.</b> The energy supplied breaks the bonds between the particles, so they escape and move much further apart. Their kinetic energy stays the same, so the temperature stays constant until all the water has boiled.',
     g:'<b>Gas warming.</b> The particles are far apart and move quickly in all directions. Heating makes them move faster, so the temperature rises again.'};
+  // IAL and IB: in the mark schemes' words (6PH05 Jan 2011 Q14(b), WPH15 Jun 2023 Q18; IB P2 Nov 2020 Q3(b))
+  var NOTE5={
+    s:'<b>Solid warming.</b> The energy supplied is mainly transformed into kinetic energy of the molecules, which vibrate about fixed positions. Their mean kinetic energy increases, so the temperature rises.',
+    m:'<b>Melting at 0 °C.</b> There is no change in the mean kinetic energy of the molecules, so the temperature is constant. The energy supplied increases their potential energy: {L}. The internal energy increases.',
+    l:'<b>Liquid warming.</b> The energy supplied is mainly transformed into kinetic energy of the molecules. Their mean kinetic energy increases, so the temperature rises.',
+    b:'<b>Boiling at 100 °C.</b> There is no change in the mean kinetic energy of the molecules, so the temperature is constant. The energy supplied increases their potential energy as they move far apart: {L}. For water this takes about 7 times as much energy as melting (the graph is not to scale).',
+    g:'<b>Gas warming.</b> The mean kinetic energy of the molecules increases, so the temperature rises again.'};
+  var EN5={s:['increasing','about the same'], m:['constant','increasing'], l:['increasing','about the same'], b:['constant','increasing'], g:['increasing','about the same']};
   function note(){
     var ice=sub==='ice', last=reads[reads.length-1], n;
     if(MEAS){
@@ -995,11 +1019,13 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
       return 'The stopwatch reads '+Math.round(xt)+' minute'+(Math.round(xt)===1?'':'s')+'. '+rd+'in your table. '+(xDone()?'That was the last reading.':'Then '+(ice?'heat for 1 minute more.':'wait 1 minute more.'));
     }
     if(!exp()){
-      if(E===0 && !auto) return 'Ice at −40 °C is heated at a steady rate. Press <b>Play</b>, or drag the dot along the graph (or move the Time slider) forwards and backwards. The particles show what is happening to the substance.';
-      return NOTE[stageOf(E)]+(E>=95?' The gas escapes from under the lid.':'');
+      if(E===0 && !auto) return 'Ice at −40 °C is heated at a steady rate. Press <b>Play</b>, or drag the dot along the graph (or move the Time slider) forwards and backwards. The '+(ks5()?'molecules':'particles')+' show what is happening to the substance.';
+      return (ks5() ? NOTE5[stageOf(E)].replace('{L}', ib()?'Q = mL':'ΔE = LΔm') : NOTE[stageOf(E)])+(E>=95?' The gas escapes from under the lid.':'');
     }
     if(reads.length<=1 && xt===0) n='Experiment: choose the substance and how often to read the thermometer, then press <b>Start</b> to start the stopwatch. '+(ice?'The ice is heated in a beaker of hot water and stirred all the time.':'The stearic acid has been melted; it now cools in its boiling tube.');
     else if(!xDone()) n='Reading at '+sgn(last.t)+' min: '+sgn(last.T)+' °C. '+(ice?'Keep stirring, and keep the thermometer off the bottom of the beaker.':'Keep the thermometer in the middle of the acid.');
+    else if(ks5()) n='Run complete. '+(ice ? 'The temperature stayed at 0 °C from about 2 to 8 minutes while the ice melted: the mean kinetic energy of the molecules did not change, and the energy supplied increased their potential energy. The internal energy increased all the time.'
+      : 'The temperature stayed at 69 °C from about 2.5 to 9.5 minutes while the acid solidified: the mean kinetic energy of the molecules did not change, but their potential energy decreased. The internal energy decreased all the time, as energy was transferred to the surroundings.');
     else if(ice) n='Run complete. The temperature rose to 0 °C, then stayed at 0 °C from about 2 to 8 minutes while the ice melted: the energy supplied was weakening and breaking the bonds between the particles, not increasing their kinetic energy, so the temperature did not rise. Once all the ice had melted, the temperature rose again.';
     else n='Run complete. The temperature fell to 69 °C, then stayed at 69 °C from about 2.5 to 9.5 minutes while the acid froze: the energy released as the particles settled into fixed positions replaced the energy lost to the surroundings, so the temperature did not fall. Once it was all solid, it cooled again.';
     if(xDone() && iv===2) n+=' With readings only every 2 minutes, the corners of the flat part are hard to place: a shorter interval shows them better.';
@@ -1016,7 +1042,7 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
     gMain.innerHTML=s;
     noteEl.innerHTML=note();
     var last=reads[reads.length-1];
-    statsEl.innerHTML = ex ? stat('Time',sgn(xt)+' min')+stat('Last reading',last?sgn(last.T)+' °C':'–',true) : stat('Time',sgn(E*0.3)+' min')+stat('Temperature',sn(Tof(E),0)+' °C',true);
+    statsEl.innerHTML = ex ? stat('Time',sgn(xt)+' min')+stat('Last reading',last?sgn(last.T)+' °C':'–',true) : stat('Time',sgn(E*0.3)+' min')+stat('Temperature',sn(Tof(E),0)+' °C',true)+(ks5() ? stat('Mean kinetic energy',E>0?EN5[stageOf(E)][0]:'–')+stat('Potential energy',E>0?EN5[stageOf(E)][1]:'–') : '');
     $('#hc-eo').textContent=sgn(E*0.3)+' min';
     if(ex && !MEAS){
       tableEl.innerHTML='<table class="rtable"><thead><tr><th>Time (min)</th><th>Temperature (°C)</th></tr></thead><tbody>'+reads.map(function(r,i){ return '<tr'+(newRow&&i===reads.length-1?' class="new"':'')+'><td>'+sgn(r.t)+'</td><td>'+sgn(r.T)+'</td></tr>'; }).join('')+'</tbody></table>';
@@ -1063,6 +1089,16 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
   //     Q1(b)(ii), May 2022 2PR Q4(b)(i));
   //   Sketch it: drag the start, the flat part and the end to sketch a heating or cooling curve (May 2023 2P Q2(b)(iii), Jan 2022 2P
   //     Q2(b), May 2019 2P Q9(b), May 2022 2P Q7(d), May 2024 2PR Q3(b), Jan 2020 2PR Q5(a)(i)).
+  // IAL and IB kinds (18r, 22 Dec 2026), from the IAL Past Paper Index (125, 128) and the IB Physics Question Index (B.1); scenario and
+  // numbers changed, R = reserved, for the kind only:
+  //   Which part? where the potential energy changes and the mean kinetic energy does not (WPH05 Jan 2016 Q8, Jun 2015 Q12(b); IB P2 HL May
+  //     2004 TZ2 B4 Pt1(a), (b)), the largest specific heat capacity from the gradients (WPH15 Jan 2025 Q10 R; IB P1 SL May 2017 TZ2 Q10,
+  //     P1 HL Nov 2016 Q9), the larger specific latent heat (IB P1 HL Nov 2023 TZ2 Q8 R);
+  //   Energies: what happens to the mean kinetic, potential and internal energy on the marked part (WPH05 Jan 2017 Q6, Jun 2017 Q4, Jun 2018 Q9,
+  //     WPH15 Jan 2024 Q1 R, Jun 2023 Q18 R; IB P1A HL Nov 2025 TZ3 Q14 R, P2 HL Nov 2020 Q3(b));
+  //   Calculate: L from the flat part and the power, or c from a gradient (WPH15 Jan 2023 Q4 R, WPH05 Jun 2015 Q12(a); IB P1 HL Nov 2012 Q9,
+  //     P1 SL May 2018 TZ2 Q11);
+  //   Sketch it: IB only (P2 HL Nov 2004 B1 Pt1(c)(i)); IAL papers don't ask for a sketch of this graph.
   // The substances and their temperatures are the papers' own where they give them. A question's graph never changes: Go runs it, with
   // the beaker and the particle model following the stage, and marks the answer.
   var QM=false, Q=null, qKind='mix', qLast='', qt=0, qAuto=false, qGrab=null, qSaved=null, ansIn=$('#hc-ans'), gPicks=$('#hc-picks');
@@ -1075,6 +1111,12 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
     {n:'water', mp:0, a:[38,30], b:[-20], kind:'cool'}, {n:'gallium', mp:30, a:[80], b:[20], kind:'cool'},
     {n:'stearic acid', mp:69, a:[90], b:[30], kind:'cool'}, {n:'wax', mp:55, a:[80], b:[30], kind:'cool'},
     {n:'steam', bp:100, a:[130,120], b:[60], kind:'cond'}];
+  // Calculate (IAL, IB): real values, c of the solid, L of fusion, c of the liquid (J kg⁻¹ K⁻¹, J kg⁻¹); m in kg. The corners are snapped to whole
+  // minutes, so the answer is worked from the graph, close to the real value.
+  var CALCQ=[
+    {n:'paraffin wax', mp:55, a:[20], b:[80,90], cs:2100, L:2.0e5, cl:2400, m:[0.050,0.080,0.12]},
+    {n:'stearic acid', mp:69, a:[20], b:[90,100], cs:1800, L:2.0e5, cl:2300, m:[0.040,0.060,0.10]},
+    {n:'ice', mp:0, a:[-30,-20], b:[30,40], cs:2100, L:3.34e5, cl:4190, m:[0.050,0.10,0.20]}];
   function rpick(a){ return a[Math.floor(Math.random()*a.length)]; }
   function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
   function deg(t){ return String(t).replace('-','−')+' °C'; }
@@ -1083,7 +1125,8 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
     var a=rpick(sb.a), b=rpick(sb.b), pts=[], st, t=0, cool=sb.kind==='cool' || sb.kind==='cond';
     var push=function(T){ pts.push({t:t, T:T}); };
     push(a);
-    if(sb.kind==='heat'){ t+=rpick([2,3,4]); push(sb.mp); t+=rpick([4,5,6]); push(sb.mp); t+=rpick([3,4,5]); push(b); st=['s','m','l']; }
+    if(sb.T){ (sb.bp ? [sb.mp,sb.mp,sb.bp,sb.bp,b] : [sb.mp,sb.mp,b]).forEach(function(T,i){ t+=sb.T[i]; push(T); }); st=sb.bp ? ['s','m','l','b','g'] : cool ? ['l','m','s'] : ['s','m','l']; }
+    else if(sb.kind==='heat'){ t+=rpick([2,3,4]); push(sb.mp); t+=rpick([4,5,6]); push(sb.mp); t+=rpick([3,4,5]); push(b); st=['s','m','l']; }
     else if(sb.kind==='heat2'){ t+=rpick([2,3]); push(sb.mp); t+=rpick([3,4]); push(sb.mp); t+=rpick([4,5]); push(sb.bp); t+=rpick([6,7,8]); push(sb.bp); t+=rpick([2,3]); push(b); st=['s','m','l','b','g']; }
     else if(sb.kind==='cool'){ t+=rpick([3,4,5]); push(sb.mp); t+=rpick([5,6,7]); push(sb.mp); t+=rpick([3,4,5]); push(b); st=['l','m','s']; }
     else { t+=rpick([2,3]); push(sb.bp); t+=rpick([5,6,7]); push(sb.bp); t+=rpick([3,4]); push(b); st=['g','b','l']; }
@@ -1107,7 +1150,59 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
   function secName(q, i){ return q.pts[i].L+q.pts[i+1].L; }
   function stWord(q, k){ var c=q.cool ? 'cooling' : 'warming up';
     return 'the '+nm(q,k)+' '+{s:'is a solid, '+c, m:q.cool ? 'is freezing' : 'is melting', l:'is a liquid, '+c, b:q.cool ? 'is condensing' : 'is boiling', g:'is a gas, '+c}[k]; }
+  // a heating curve worked from P, m, c and L, or a cooling curve whose flat part is at a constant rate
+  function calcCurve(){
+    for(var n=0;n<400;n++){
+      var s=rpick(CALCQ), cool=s.n!=='ice' && Math.random()<0.35, m=rpick(s.m), P=rpick([5,8,10,12,15,20,25,30,40,50,60,80,100]), a=rpick(s.a), b=rpick(s.b);
+      var t1=m*s.cs*(s.mp-a)/P/60, t2=m*s.L/P/60, t3=m*s.cl*(b-s.mp)/P/60, r=[t1,t2,t3].map(Math.round);
+      if(r[1]<4 || r[1]>14 || r[0]<1 || r[2]<1 || r[0]+r[1]+r[2]>22) continue;
+      var near=function(i){ return Math.abs(r[i]-[t1,t2,t3][i])/[t1,t2,t3][i]<0.06; }, opts=[];
+      if(near(1)) opts.push('L'); if(!cool && r[0]>=3 && near(0)) opts.push('cs'); if(!cool && r[2]>=3 && near(2)) opts.push('cl');
+      if(!opts.length) continue;
+      var sb=cool ? {n:s.n, mp:s.mp, a:[b], b:[a], kind:'cool', T:[r[2],r[1],r[0]]} : {n:s.n, mp:s.mp, a:[a], b:[b], kind:'heat', T:r};
+      return {q:makeCurve(sb), want:rpick(opts), m:m, P:P, cool:cool};
+    }
+    return null;
+  }
+  function gradOf(q,i){ return Math.abs((q.pts[i+1].T-q.pts[i].T)/(q.pts[i+1].t-q.pts[i].t)); }
+  function mTxt(m){ return m>=0.1 ? m.toFixed(2) : m.toFixed(3); }
+  function genQ5(kind){
+    for(var n=0;n<200;n++){
+      var q, i, o, opts, plats;
+      if(kind==='calc'){
+        var cc=calcCurve(); if(!cc) continue; q=cc.q; q.kind='calc'; q.sk=false; q.P=cc.P; q.m=cc.m; q.what=cc.want;
+        i=cc.want==='L' ? 1 : cc.want==='cs' ? 0 : 2; q.seg=i; var dt=(q.pts[i+1].t-q.pts[i].t)*60, dT=Math.abs(q.pts[i+1].T-q.pts[i].T);
+        q.ans=cc.want==='L' ? q.P*dt/q.m : q.P*dt/(q.m*dT); q.unit=cc.want==='L' ? 'J kg⁻¹' : 'J kg⁻¹ K⁻¹'; q.lab=(cc.want==='L' ? 'L' : 'c')+' ='; q.dt=dt; q.dT=dT;
+        q.ask=mTxt(q.m)+' kg of '+(q.name==='ice' ? 'ice' : 'solid '+q.name)+' is heated by a'+(q.P===8||q.P===80?'n':'')+' '+q.P+' W heater. All the energy goes into the substance. Calculate the '+
+          (cc.want==='L' ? 'specific latent heat of fusion.' : 'specific heat capacity of the '+(cc.want==='cs' ? (q.name==='ice' ? 'ice' : 'solid') : (q.name==='ice' ? 'water' : 'liquid'))+'.');
+        if(q.cool) q.ask=mTxt(q.m)+' kg of liquid '+q.name+' cools. While it solidifies it transfers energy to the surroundings at a rate of '+q.P+' W. Calculate its specific latent heat of fusion.';
+      } else {
+        // melting ice is a Which Row? question in the workout; gallium is a metal, with atoms, not molecules
+        var sb=rpick(SUBQ.filter(function(x){ return x.n!=='gallium' && !(kind==='energy' && x.n==='ice'); }));
+        // the comparisons of c and L are for an unnamed substance, so no curve contradicts a real one
+        if(kind==='part' && Math.random()<0.5) sb={n:'the substance', mp:rpick([30,40]), bp:rpick([80,90]), a:[10], b:[110,120], kind:'heat2', T:[rpick([1,2,4,5]),rpick([2,3,4]),rpick([2,4,6]),rpick([6,7,8]),rpick([1,2,4])]};
+        q=makeCurve(sb); q.kind=kind; q.sk=false; plats=[]; q.st.forEach(function(k,j){ if(k==='m'||k==='b') plats.push(j); });
+        if(kind==='energy'){
+          i=Math.random()<0.7 ? rpick(plats) : rpick(q.st.map(function(k,j){ return j; }).filter(function(j){ return plats.indexOf(j)<0; }));
+          q.seg=i; q.flat=plats.indexOf(i)>=0; var up=q.cool ? 'd' : 'u';
+          q.rows=q.flat ? [['k','Mean kinetic energy','0'],['p','Potential energy',up],['u','Internal energy',up]] : [['k','Mean kinetic energy',up],['u','Internal energy',up]];
+          q.sel={}; q.ask='What happens to the energies of the molecules on the part '+secName(q,i)+'?';
+        } else {
+          opts=[{want:plats, two:plats.length>1, id:'pe', ask:(plats.length>1?'the two parts':'the part')+' where the potential energy of the molecules '+(q.cool?'decreases':'increases')+' but their mean kinetic energy does not change'}];
+          if(sb.T){
+            var sl=q.st.map(function(k,j){ return j; }).filter(function(j){ return plats.indexOf(j)<0; }).sort(function(x,y){ return gradOf(q,x)-gradOf(q,y); });
+            if(gradOf(q,sl[1])/gradOf(q,sl[0])>=1.5) opts.push({want:[sl[0]], id:'c', ask:'the part where the specific heat capacity is largest'});
+            if(plats.length>1) opts.push({want:[plats[1]], id:'L', ask:'the change of state with the larger specific latent heat'});
+          }
+          o=rpick(opts); q.want=o.want.slice(); q.two=!!o.two; q.id=o.id; q.ask='Click '+o.ask+'.';
+        }
+      }
+      q.sig=kind+q.name+q.a+q.b+q.ask; if(q.sig!==qLast) return q;
+    }
+    return q;
+  }
   function genQ(kind){
+    if(ks5() && kind!=='sketch') return genQ5(kind);
     for(var n=0;n<60;n++){
       var sb=kind==='sketch' ? rpick(SUBQ.filter(function(x){ return x.kind==='heat' || x.kind==='cool'; })) : rpick(SUBQ), q=makeCurve(sb);
       q.kind=kind; q.sk=kind==='sketch';
@@ -1165,7 +1260,7 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
     svg.classList.toggle('tall',!!L.tall); svg.classList.remove('scrub');
     gMain.innerHTML=s; drawPicks(); qReadings();
   }
-  function qShort(){ var q=Q; if(q.kind==='part') return q.ask; if(q.kind==='read') return q.ask; return 'Sketch it: drag the three dots.'; }
+  function qShort(){ var q=Q; if(q.kind==='energy') return 'The part '+secName(q,q.seg)+': what happens to the energies?'; if(q.kind==='calc') return (q.cool?'Energy lost at ':'Heater: ')+q.P+' W. Mass: '+mTxt(q.m)+' kg. Find '+(q.what==='L'?'L.':'c of the '+(q.what==='cs'?(q.name==='ice'?'ice':'solid'):(q.name==='ice'?'water':'liquid'))+'.'); if(q.kind==='part') return q.id ? (q.id==='pe' ? 'PE changes, mean KE does not: '+(q.two?'which two parts?':'which part?') : q.id==='c' ? 'Which part has the largest c?' : 'Which change of state has the larger L?') : q.ask; if(q.kind==='read') return q.ask; return 'Sketch it: drag the three dots.'; }
   function drawPicks(){
     var q=Q, g='', L=lay(), A=qAxes(L);
     if(q && q.kind==='part'){
@@ -1177,6 +1272,9 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
           (col ? '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" opacity=".55"/>' : '')+
           '<path class="ring" d="'+d+'" stroke-width="12" stroke-linecap="round" opacity=".45"/></g>';
       }
+    } else if(q && q.kind==='energy'){
+      var ea=q.pts[q.seg], eb=q.pts[q.seg+1], ec=q.marked ? (q.ok?'var(--good)':'var(--bad)') : 'var(--accent)';
+      g+='<path d="M'+f1(A.gx(ea.t))+','+f1(A.gy(ea.T))+' L'+f1(A.gx(eb.t))+','+f1(A.gy(eb.T))+'" fill="none" stroke="'+ec+'" stroke-width="9" stroke-linecap="round" opacity=".45" style="pointer-events:none"/>';
     } else if(q && q.sk){
       var P=skPts(), names=['start','flat part','end'];
       [[P[0]],[P[1],P[2]],[P[3]]].forEach(function(pp,i){ var t=pp.length>1 ? (pp[0].t+pp[1].t)/2 : pp[0].t, T=pp[0].T, x=A.gx(t), y=A.gy(T);
@@ -1188,10 +1286,35 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
     }
     setKeepFocus(gPicks, g);
   }
-  function readAns(){ var t=ansIn.value.trim().replace(/[\s  ]/g,'').replace(/[−–]/g,'-').replace(',','.'); return t==='' || isNaN(+t) ? null : +t; }
+  function readAns(){ var t=ansIn.value.trim().replace(/[\s  ]/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){ return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).replace(/[x×*]10\^?(-?\d+)$/i,'e$1'); return t==='' || isNaN(+t) ? null : +t; }
   function qMark(){
     var q=Q, why='';
-    if(q.kind==='part'){
+    if(q.kind==='energy'){
+      var W={u:'increases',d:'decreases','0':'stays the same'};
+      q.ok=q.rows.every(function(r){ return q.sel[r[0]]===r[2]; });
+      q.verdict=q.ok ? '✓ Correct' : '✗ Not quite';
+      var chg=q.cool ? 'decreases' : 'increases', sw=stWord(q,q.st[q.seg]);
+      why=(q.ok?'✓ Correct. ':'✗ Not quite. ')+cap(sw)+'. '+(q.flat
+        ? 'The temperature is constant, so there is no change in the mean kinetic energy of the molecules. Their potential energy '+chg+(q.cool?' as energy is given out':': the energy supplied is transformed into potential energy')+'. Internal energy is the sum of the kinetic and potential energies, so it '+chg+'.'
+        : 'The temperature '+(q.cool?'falls':'rises')+', so the mean kinetic energy of the molecules '+chg+'. Internal energy is the sum of the kinetic and potential energies, so it '+chg+'.');
+    } else if(q.kind==='calc'){
+      q.ok=Math.abs(q.val-q.ans)<=Math.abs(q.ans)*(q.what==='L'?0.03:0.05);   // a temperature is read to about 1 °C
+      var A5=q.pts[q.seg], B5=q.pts[q.seg+1], E5=q.P*q.dt, Es=E5>=1e4 ? sci(E5,2) : String(Math.round(E5)), an=q.what==='L' ? sci(q.ans,1) : String(+q.ans.toPrecision(2)), en=ib()?'Q':'ΔE', mm=ib()?'m':'Δm';
+      q.verdict=(q.ok?'✓ ':'✗ ')+q.lab.replace(' =','')+' = '+an+' '+q.unit;
+      why=(q.ok?'✓ Correct. ':'✗ Not quite. ')+(q.what==='L'
+        ? 'It '+(q.cool?'solidifies':'melts')+' on the flat part '+A5.L+B5.L+', which lasts '+(B5.t-A5.t)+' minutes = '+q.dt+' s.<br>'
+        : 'Use the part '+A5.L+B5.L+': '+(B5.t-A5.t)+' minutes = '+q.dt+' s, and a rise of '+q.dT+' K.<br>')+
+        '<span class="eq hc-eq">'+FR((q.what==='L'
+          ? en+' = Pt<br>'+en+' = '+q.P+' × '+q.dt+'<br>'+en+' = '+Es+' J<br>'+en+' = '+(ib()?'mL':'LΔm')+'<br>'+Es+' = '+(ib()?mTxt(q.m)+' × L':'L × '+mTxt(q.m))+'<br>L = [['+Es+'|'+mTxt(q.m)+']]<br>L = '+an+' J kg⁻¹'
+          : en+' = Pt<br>'+en+' = '+q.P+' × '+q.dt+'<br>'+en+' = '+Es+' J<br>'+en+' = mc'+(ib()?'ΔT':'Δθ')+'<br>'+Es+' = '+mTxt(q.m)+' × c × '+q.dT+'<br>c = [['+Es+'|'+mTxt(q.m)+' × '+q.dT+']]<br>c = '+an+' J kg⁻¹ K⁻¹'))+'</span>';
+    } else if(q.kind==='part' && q.id){
+      var g5=q.pick.slice().sort(), w5=q.want.slice().sort(), r5=w5.map(function(i){ return secName(q,i); }).join(' and ');
+      q.ok=g5.join()===w5.join(); q.verdict=(q.ok?'✓ ':'✗ ')+r5;
+      why=(q.ok?'✓ Correct. ':'✗ The answer is '+r5+'. ')+(q.id==='pe'
+        ? 'On '+r5+' '+(q.two?'it changes state':stWord(q,q.st[w5[0]]))+' at a constant temperature, so the mean kinetic energy of the molecules does not change. '+(q.cool?'Their potential energy decreases and energy is given out.':'The energy supplied is transformed into potential energy of the molecules.')
+        : q.id==='c' ? 'Energy is supplied at a constant rate, so the part with the smallest gradient needs the most energy for each kelvin: '+(ib()?'Q = mcΔT':'ΔE = mcΔθ')+' with the largest c.'
+        : 'Energy is supplied at a constant rate to a constant mass, so the longer flat part takes more energy: '+(ib()?'Q = mL':'ΔE = LΔm')+' with the larger L. '+(q.st[w5[0]]==='b'?'Boiling separates the molecules completely.':''));
+    } else if(q.kind==='part'){
       var got=q.pick.slice().sort(), want=q.want.slice().sort();
       q.ok = got.join()===want.join();
       var rightTxt=want.map(function(i){ return secName(q,i); }).join(' and ');
@@ -1219,35 +1342,48 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
       why=q.ok ? '✓ Correct: it '+(q.cool?'falls':'rises')+' to '+deg(mp)+', stays flat while the '+q.name+' '+(q.cool?'freezes':'melts')+', then '+(q.cool?'falls':'rises')+' to '+deg(q.b)+'. The dashed line is the right graph (any times would do).' :
         '✗ Not quite: your graph should '+msgs.join('; ')+'. The dashed line is the right graph.';
     }
-    q.why=why; q.marked=true;
-    if(q.kind==='read') $('#hc-ans-row').classList.add(q.ok?'ok':'no');
+    q.why=why; q.marked=true; if(q.kind==='energy') enDraw();
+    if(q.kind==='read' || q.kind==='calc') $('#hc-ans-row').classList.add(q.ok?'ok':'no');
   }
   function qReadings(){
     var q=Q, note;
     if(q.marked) note=q.why;
     else if(qAuto) note=cap(q.name)+' is '+(q.cool?'cooling':'heated')+': watch the graph, the beaker and the particles.';
     else if(q.kind==='part') note='The graph shows the temperature of '+q.name+' as it is '+(q.cool?'cooled':'heated')+'. '+q.ask+(q.two ? ' Click both, then press <b>Go</b>.' : ' Then press <b>Go</b>.');
+    else if(q.kind==='energy') note='The graph shows the temperature of '+q.name+' as it is '+(q.cool?'cooled':'heated')+'. '+q.ask+' Choose for each one, then press <b>Go</b>.';
+    else if(q.kind==='calc') note=q.ask+' Read the graph, type your answer (for example 3.4e5 for 3.4 × 10⁵), then press <b>Go</b>.';
     else if(q.kind==='read') note='The graph shows the temperature of '+q.name+' as it is '+(q.cool?'cooled':'heated')+'. '+q.ask+' Type your answer, then press <b>Go</b>.';
     else note=q.ask+' Drag the three dots (or use the arrow keys): the start, the flat part and the end. Then press <b>Go</b>.';
-    noteEl.innerHTML=note;
+    noteEl.innerHTML=note; var eqEl=noteEl.querySelector('.hc-eq'); if(eqEl) alignEquals(eqEl);
     $('#hc-go').innerHTML = q.marked ? '&#9654; Run again' : '&#9654; Go'; $('#hc-go').disabled=qAuto; $('#hc-new').disabled=qAuto;
     svg.setAttribute('aria-label', 'Question. '+noteEl.textContent);
   }
+  // Energies: a row for each energy, three choices
+  function enDraw(){ var q=Q, box=$('#hc-en'), h=''; box.hidden=!(QM && q && q.kind==='energy'); if(box.hidden){ box.innerHTML=''; return; }
+    q.rows.forEach(function(r){ var ok=q.sel[r[0]]===r[2];
+      h+='<div class="en-row"><span class="lab" id="hc-en-'+r[0]+'">'+r[1]+'</span><div class="seg" data-r="'+r[0]+'" role="group" aria-labelledby="hc-en-'+r[0]+'">'+[['u','Increases'],['0','Stays the same'],['d','Decreases']].map(function(c){
+        var on=q.sel[r[0]]===c[0], mk=q.marked ? (c[0]===r[2] ? ' en-ok' : on ? ' en-no' : '') : '';
+        return '<button type="button" class="'+mk.trim()+'" data-v="'+c[0]+'" aria-pressed="'+on+'"'+(q.locked?' disabled':'')+'>'+c[1]+'</button>'; }).join('')+'</div></div>'; });
+    box.innerHTML=h; }
+  $('#hc-en').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b || !Q || Q.locked) return; var r=b.parentNode.getAttribute('data-r'), v=b.dataset.v;
+    Q.sel[r]=v; enDraw(); var n=$('#hc-en [data-r="'+r+'"] [data-v="'+v+'"]'); if(n) n.focus(); });
+  function kinds(){ return LEVEL==='igcse' ? ['part','part','read','sketch'] : ib() ? ['part','energy','energy','calc','calc','sketch'] : ['part','energy','energy','calc','calc']; }
   function newQ(){
     qAuto=false; qt=0; qGrab=null;
-    var k=qKind==='mix' ? rpick(['part','part','read','sketch']) : qKind;
+    var k=qKind==='mix' ? rpick(kinds()) : qKind;
     Q=genQ(k); qLast=Q.sig; Q.pick=[]; Q.locked=false; Q.marked=false;
     E=qE(0); sim.setE(E);
-    ansIn.value=''; ansIn.disabled=false; $('#hc-ans-row').classList.remove('ok','no'); $('#hc-ans-row').hidden = k!=='read';
-    if(k==='read'){ $('#hc-ans-lab').textContent=Q.lab; $('#hc-ans-unit').textContent=Q.unit; }
+    ansIn.value=''; ansIn.disabled=false; $('#hc-ans-row').classList.remove('ok','no'); $('#hc-ans-row').hidden = k!=='read' && k!=='calc'; enDraw();
+    if(k==='read' || k==='calc'){ $('#hc-ans-lab').textContent=Q.lab; $('#hc-ans-unit').textContent=Q.unit; }
     gPicks.innerHTML=''; draw(); drawPt();
   }
   function qGo(){
     var q=Q; if(!q || qAuto) return;
     if(!q.locked){
       if(q.kind==='part' && q.pick.length!==q.want.length){ noteEl.innerHTML = q.two ? 'Click <b>two</b> parts of the graph, then press <b>Go</b>.' : 'Click one part of the graph first, then press <b>Go</b>.'; return; }
-      if(q.kind==='read'){ var v=readAns(); if(v===null){ noteEl.innerHTML='Type your answer in the box first, then press <b>Go</b>.'; ansIn.focus(); return; } q.val=v; ansIn.disabled=true; }
-      q.locked=true;
+      if(q.kind==='energy'){ if(!q.rows.every(function(r){ return q.sel[r[0]]; })){ noteEl.innerHTML='Choose for each energy first, then press <b>Go</b>.'; return; } }
+      if(q.kind==='read' || q.kind==='calc'){ var v=readAns(); if(v===null){ noteEl.innerHTML='Type your answer in the box first, then press <b>Go</b>.'; ansIn.focus(); return; } q.val=v; ansIn.disabled=true; }
+      q.locked=true; if(q.kind==='energy') enDraw();
     }
     qt=0; qAuto=true; simPaused=false; draw();
   }
@@ -1269,15 +1405,25 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
     if(on===QM) return;
     $('#hc-tab').querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', String((b.dataset.v==='predict')===on)); });
     if(on){ if(exp()){ expBtn.setAttribute('aria-pressed','false'); setRows(); } qSaved={E:E}; auto=false; QM=true; }
-    else { QM=false; Q=null; qAuto=false; gPicks.innerHTML=''; }
+    else { QM=false; Q=null; qAuto=false; gPicks.innerHTML=''; enDraw(); }
     [playBtn, resetBtn, expBtn, $('#hc-sliders'), statsEl, $('#hc-cg')].forEach(function(el){ el.hidden=on; });
     $('#hc-go').hidden=!on; $('#hc-new').hidden=!on; $('#hc-q').hidden=!on;
     if(on) newQ(); else { setRows(); E=qSaved.E; slid.value=E; sim.setE(E); draw(); drawPt(); }
   }
   $('#hc-tab').addEventListener('click', function(e){ var b=e.target.closest('button'); if(b) setQM(b.dataset.v==='predict'); });
-  segGroup($('#hc-kind'), function(v){ qKind=v; newQ(); });
+  var kindSeg=segGroup($('#hc-kind'), function(v){ qKind=v; newQ(); });
+  var levelSeg=segGroup($('#hc-level'), function(v){ LEVEL=v; setLevel(); });
+  // the student version for a level: the practical at IGCSE, the workout tab at IAL and IB
+  var STU={igcse:['../melting-ice-practical.html#experiment','Student version: core practical &rarr;'], ial:['../thermal-energy-ial.html#state','Student version with questions &rarr;'], ib:['../thermal-energy.html#state','Student version with questions &rarr;']};
+  function setLevel(){
+    $('#hc-eye').innerHTML='Animations &middot; '+{igcse:'matter &middot; core practical 5.11P', ial:'thermodynamics &middot; IAL 125, 128', ib:'thermal energy transfers &middot; IB B.1'}[LEVEL];
+    var show=kinds().concat('mix'); Array.prototype.forEach.call($('#hc-kind').children, function(b){ b.hidden=show.indexOf(b.dataset.v)<0; });
+    if(show.indexOf(qKind)<0){ qKind='mix'; kindSeg.pick('mix'); }
+    var a=document.querySelector('.tk-q'); if(a){ a.href=STU[LEVEL][0]; a.innerHTML=STU[LEVEL][1]; }
+    if(QM) newQ(); else draw();
+  }
   $('#hc-go').addEventListener('click', qGo);
-  $('#hc-new').addEventListener('click', function(){ newQ(); if(Q.kind==='read') ansIn.focus(); });
+  $('#hc-new').addEventListener('click', function(){ newQ(); if(Q.kind==='read' || Q.kind==='calc') ansIn.focus(); });
   ansIn.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); qGo(); } });
 
   var last=performance.now();
@@ -1436,7 +1582,8 @@ function stageOf(E){return E<6.67?'s':E<26.67?'m':E<60?'l':E<90?'b':'g';}
   }
   // ---- end of teach kit ----
   if(!MEAS) teachPage({svg:svg, mode:'hc-tab', strip:['hc-cg'],
-    q:{href:'../melting-ice-practical.html#experiment', label:'Student version: core practical &rarr;'}});
+    q:{href:STU[LEVEL][0], label:STU[LEVEL][1]}});
+  if(!MEAS){ levelSeg.pick(LEVEL); setLevel(); } else $('#hc-level').hidden=true;
   if(MEAS) $('#hc-tab').classList.add('meas-off');
   else if(/[?&]show=predict\b/.test(location.search)) setQM(true);
   requestAnimationFrame(frame);

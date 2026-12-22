@@ -41,12 +41,11 @@ LEVELS = {
         'store': 'ial-133-nuclear-v1',
         'desc': 'Edexcel International A Level Physics Unit 5 revision (spec 133 to 136) with animations and their questions, calculations on every equation and exam-style multiple-choice questions: '
                 'mass deficit and binding energy with &Delta;E = c&sup2;&Delta;m, the atomic mass unit, the binding energy per nucleon curve, '
-                'fission and chain reactions, and fusion with the very high temperature and density it needs.',
+                'fission, and fusion with the very high temperature and density it needs.',
         'crumbs': '<a href="index.html">Workouts</a>' + SEP + '<a href="ial.html">IAL</a>' + SEP + '<a href="ial.html#unit-5">Unit 5</a>' + SEP,
         'note': '',
         'tabs': [
             ('binding', 'Binding Energy', 'Binding Energy, Fission and Fusion', '<b>133</b><b>134</b><b>135</b>', False),
-            ('chain', 'Chain Reaction', 'Fission Chain Reaction', '<b>135</b>', False),
             ('fusion', 'Fusion', 'Conditions for Fusion', '<b>136</b>', False),
             ('calc', 'Calculations', 'Calculations', '<b>133</b><b>134</b><b>135</b>', False),
             ('explain', 'Explain MCQs', 'Definitions and Statements', '<b>133</b><b>135</b><b>136</b>', False),

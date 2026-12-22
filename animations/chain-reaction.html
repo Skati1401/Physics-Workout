@@ -171,6 +171,11 @@
   .view.tall{max-height:none;}
   @media (max-height:700px) and (min-width:861px){ .side{gap:9px;} .side .seg button{min-height:38px;padding:5px 8px;} .note{font-size:14px;line-height:1.45;padding:8px 11px;min-height:0;} }
 .cr-locked .under .btn-group,.cr-locked #cr-choices,.cr-locked #cr-rodbox{pointer-events:none;opacity:.5}
+  /* level switch (18r, 22 Dec 2026): for the teacher, on the title line; a frame hides the whole heading */
+  #cr-level{display:flex;gap:0;flex-wrap:nowrap;}
+  #cr-level button{white-space:nowrap;border-radius:0;margin-left:-1px;}
+  #cr-level button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  #cr-level button:last-child{border-radius:0 8px 8px 0;}
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -408,12 +413,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </head>
 <body>
 <div class="page" id="page">
-  <a class="home-link" href="ial.html">&larr; IAL animations</a>
+  <a class="home-link" href="ib.html">&larr; IB animations</a>
   <header class="page-head">
     <div>
       <div class="eyebrow">Animations &middot; nuclear fission</div>
       <h1>Chain Reaction in a Nuclear Reactor</h1>
     </div>
+    <div class="seg tabs" id="cr-level" role="group" aria-label="Level"><button type="button" data-v="igcse" aria-pressed="false">IGCSE</button><button type="button" data-v="ib" aria-pressed="true">IB</button></div>
   </header>
 
   <section class="card stage">
@@ -466,6 +472,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>
 // Which list this page was opened from: ?level=igcse, ial or ib sets the back link (and, on two-level pages, the starting level).
 var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&]from=alevel\b/.test(location.search)?'ial':'');
+if(PW_LEVEL==='ial') PW_LEVEL='ib';   // not on the IAL list: 135 has fission only through the binding energy curve (18r, 22 Dec 2026)
 (function(){
   var hl=document.querySelector('.home-link'); if(!hl) return;
   var lv=PW_LEVEL;
@@ -842,14 +849,15 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function regime(k){ return Math.abs(k-1)<0.02 ? 'steady' : (k<1 ? 'dies' : 'grows'); }
   var WORD={steady:'<b>critical</b> and the chain stays steady', dies:'<b>subcritical</b> and the chain is dying out', grows:'<b>supercritical</b> and the chain is growing'};
 
-  // IGCSE (?level=igcse): no k anywhere; the chain is described as dying out, steady or growing.
+  // IGCSE | IB (18r, 22 Dec 2026). IGCSE: no k anywhere; the chain is described as dying out, steady or growing.
   var IG = PW_LEVEL==='igcse';
   var PLAIN={steady:'staying the same: the chain is <b>steady</b>', dies:'falling: the chain is <b>dying out</b>', grows:'rising: the chain is <b>growing</b>'};
-  if(IG){
-    $('#cr-k-box').hidden=true;
-    $('#cr-exp').title='Find the control-rod position that keeps the chain steady from your own runs';
-    var th=document.querySelectorAll('#cr-runs-wrap thead th'); if(th[3]) th[3].remove();
+  function levelUi(){
+    $('#cr-k-box').hidden=IG;
+    $('#cr-exp').title=IG ? 'Find the control-rod position that keeps the chain steady from your own runs' : 'Hide k: find the control-rod position that keeps the chain steady from your own runs';
+    document.querySelectorAll('#cr-runs-wrap thead th')[3].hidden=IG;
   }
+  levelUi();
   var lastNote='';
   function readings(){
     var f=rodsIn(), p=probs(avgF(f)), k=NU*p.fiss, F=sites.length, hide=exp() && !done, m=measured(), mod=modSeg.value();
@@ -925,13 +933,13 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     if(onEndFn){ var fn=onEndFn; onEndFn=null; setTimeout(function(){ try{ fn(crState()); }catch(e){} }, 0); }
   }
   function showRuns(){ var on=exp() && runs.length>0; $('#cr-runs-wrap').hidden=!on; $('.stage').classList.toggle('has-runs', on); }
+  function runRows(flash){ return runs.map(function(r,i){ return '<tr'+(flash&&i===runs.length-1?' class="new"':'')+'>'+r.map(function(c,j){ return '<td'+(j===3&&IG?' hidden':'')+'>'+c+'</td>'; }).join('')+'</tr>'; }).join(''); }
   function logRun(){
     var m=measured(), k=m?m.k:0, r=endWhy==='scram'?'grows':(endWhy==='dies'?'dies':regime(k));
     var row=[++runNo, fuelSeg.value()==='new'?'new':'used', Math.round(rodsIn()*100)+'%', m?m.k.toFixed(2):'–', {steady:'steady', dies:'dies out', grows:'grows'}[r]];
-    if(IG) row.splice(3,1);
     runs.push(row);
     var tb=$('#cr-runs');
-    tb.innerHTML=runs.map(function(r,i){ return '<tr'+(i===runs.length-1?' class="new"':'')+'>'+r.map(function(c){ return '<td>'+c+'</td>'; }).join('')+'</tr>'; }).join('');
+    tb.innerHTML=runRows(true);
     showRuns(); var wrap=$('#cr-runs-wrap'); wrap.scrollTop=wrap.scrollHeight;
   }
   function frame(now){
@@ -1133,8 +1141,17 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   // ---- end of teach kit ----
   if(!/[?&]embed\b/.test(location.search) && window.self===window.top){
     teachPage({svg:document.getElementById('cr-svg'), strip:['cr-choices'], pic:['cr-rodbox'], pin:'hide',   // the rods are dragged on the picture
-      q:PW_LEVEL==='igcse'?{href:'../fission-and-fusion.html#reactor'}:PW_LEVEL==='ib'?{href:'../fission.html#chain'}:PW_LEVEL==='ial'?{href:'../fission-and-fusion-ial.html#chain'}:null});
+      q:null});   // setLevel() below puts the student link in
   }
+  // the link to the student version, for the level now chosen (none where no workout frames this page)
+  function stuLink(q){ var a=document.querySelector('.tk-q'), h=document.querySelector('.page-head'); if(!document.documentElement.classList.contains('teach')) return;
+    if(!a){ a=document.createElement('a'); a.className='tk-q'; h.appendChild(a); }
+    a.style.display=q?'':'none'; if(q){ a.href=q.href; a.innerHTML=q.label||'Student version with questions &rarr;'; } }
+  function setLevel(v){ IG=v==='igcse'; Array.prototype.forEach.call($('#cr-level').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v===v)); });
+    levelUi(); $('#cr-runs').innerHTML=runRows(false); lastNote=''; readings();
+    stuLink(IG?{href:'../fission-and-fusion.html#reactor'}:{href:'../fission.html#chain'}); }
+  $('#cr-level').addEventListener('click', function(e){ var b=e.target.closest('button'); if(b) setLevel(b.dataset.v); });
+  setLevel(IG?'igcse':'ib');
   // ---- window.CR (4v, 1 Dec 2026): 7b's Run the Reactor game sets up and plays a scripted run in this frame.
   //   CR.set({fuel:'new'|'used', mod:'graphite'|'water'|'none', rods:0-100}) sets up a fresh core (clears any script);
   //   CR.play({script:[{gen, rods, mod, stuck, label}], glow, onEnd(state)}) plays from that setup to the end of the run;

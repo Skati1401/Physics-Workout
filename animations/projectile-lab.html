@@ -180,6 +180,11 @@
   h2{font-size:22px;}
   .eq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px 14px;align-items:start;}
   .eq-title{font:600 12px var(--font-mono);color:var(--ink-soft);margin:0 0 4px;}
+  /* level switch (18r, 22 Dec 2026): for the teacher, on the title line; a frame hides the whole heading */
+  #pl-level{display:flex;gap:0;flex-wrap:nowrap;}
+  #pl-level button{white-space:nowrap;border-radius:0;margin-left:-1px;}
+  #pl-level button:first-child{border-radius:8px 0 0 8px;margin-left:0;}
+  #pl-level button:last-child{border-radius:0 8px 8px 0;}
 </style>
 <style id="choice-kit">
 /* Choice kit (12 Nov 2026): the same block on every animation page. See tools/ANIMATION-STYLE.md, "Choices". */
@@ -421,6 +426,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <header class="page-head">
     <div class="eyebrow">Animations &middot; mechanics &middot; projectile motion</div>
     <h1>Projectile Lab</h1>
+    <div class="seg tabs" id="pl-level" role="group" aria-label="Level"><button type="button" data-v="ial" aria-pressed="true">IAL</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
   </header>
 
   <section class="card stage">
@@ -560,6 +566,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function br(s){ return s.charAt(0)==='−' ? '('+s+')' : s; }   // negative values go in brackets when substituted
   var COL={A:'var(--pa)',B:'var(--pb)',C:'var(--pc)'}, SOFT={A:'var(--pa-soft)',B:'var(--pb-soft)',C:'var(--pc-soft)'};
   var GRAV=[{id:'earth',name:'Earth',g:9.81},{id:'moon',name:'Moon',g:1.62},{id:'mars',name:'Mars',g:3.71}];
+  // IAL | IB (18r, 22 Dec 2026): g is 9.81 at IAL and 9.8 at IB, as in each data booklet
+  var LEVEL=PW_LEVEL==='ib'?'ib':'ial'; GRAV[0].g=LEVEL==='ib'?9.8:9.81;
   var grav=GRAV[0], drag=false;
   var PJ=[{id:'A',on:true,u:20,th:45,h:0},{id:'B',on:false,u:20,th:30,h:0},{id:'C',on:false,u:20,th:60,h:0}];
   var sel=0;
@@ -984,7 +992,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   var QM=false, Q=null, qKind='mix', qLast='', qSaved=null, qGrab=false;
   function rpick(a){ return a[Math.floor(Math.random()*a.length)]; }
   function rstep(lo, hi, st){ var n=Math.round((hi-lo)/st); return +(lo+st*Math.floor(Math.random()*(n+1))).toFixed(2); }
-  function gQ(){ return PW_LEVEL==='ib' ? 9.8 : 9.81; }
+  function gQ(){ return LEVEL==='ib' ? 9.8 : 9.81; }
   function snapOf(v){ var st=niceStep(v/6); return st/20; }
   function qModel(q, g){ return model({u:q.u, th:q.th, h:q.h}); }
   function genQ(kind){
@@ -1281,6 +1289,16 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   }
   // ---- end of teach kit ----
   teachPage({svg:svgEl, mode:'pl-tab', strip:['pl-pctl','pl-cg','pl-prebox','pl-sliders'], q:PW_LEVEL==='ib'?null:{href:'../vectors-projectiles-ial.html#projectiles'}});   // the IAL Vectors and Projectiles Workout frames it (6m)
+  // the link to the student version, for the level now chosen (none where no workout frames this page)
+  function stuLink(q){ var a=document.querySelector('.tk-q'), h=document.querySelector('.page-head'); if(!document.documentElement.classList.contains('teach')) return;
+    if(!a){ a=document.createElement('a'); a.className='tk-q'; h.appendChild(a); }
+    a.style.display=q?'':'none'; if(q){ a.href=q.href; a.innerHTML=q.label||'Student version with questions &rarr;'; } }
+  function setLevel(v){ LEVEL=v; GRAV[0].g=gQ(); gEl.querySelector('[data-g="earth"]').title='g = '+GRAV[0].g+' m s⁻²';
+    each5($('#pl-level').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.v===v)); });
+    stuLink(v==='ial'?{href:'../vectors-projectiles-ial.html#projectiles'}:null); }
+  function each5(l, fn){ Array.prototype.forEach.call(l, fn); }
+  $('#pl-level').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; setLevel(b.dataset.v); if(QM) newQ(); else changed(); });
+  setLevel(LEVEL);
   if(/[?&]show=predict\b/.test(location.search)) setQM(true);
 
   // in a workout frame, tell the parent page how tall this is

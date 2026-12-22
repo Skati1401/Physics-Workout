@@ -433,6 +433,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="eyebrow" id="rs-eye">Animations &middot; electric circuits &middot; IAL CP7</div>
       <h1>Resistivity of a Wire</h1>
     </div>
+    <div class="seg tabs" id="rs-level" role="group" aria-label="Level"><button type="button" data-v="ial" aria-pressed="true">IAL</button><button type="button" data-v="ib" aria-pressed="false">IB</button></div>
   </header>
 
   <section class="card stage">
@@ -1258,7 +1259,9 @@ function expKey(x, y, upLabel, downLabel){
   // micrometer: three readings in different places along the wire, to 0.01 mm
   function micro(){ var d=dia(); return [d, +(d-0.01).toFixed(2), +(d+0.01).toFixed(2)]; }
   function dMean(){ var m=micro(); return (m[0]+m[1]+m[2])/3; }
-  if(PW_LEVEL==='ib') $('#rs-eye').innerHTML='Animations &middot; B.5 current and circuits';
+  // IAL | IB (18r, 22 Dec 2026): IAL writes R = ρL/A and this is CP7; IB writes ρ = RA/L (B.5, no required practical)
+  var levelSeg=levelGroup($('#rs-level'), function(){ setLevel(); lastNote=''; draw(); });
+  function ib(){ return levelSeg.value()==='ib'; }
 
   // Measure mode (?show=measure, 14 Nov 2026): the CP7 practical page's Do Experiment tab. Constantan wire, 0.32 mm. Nothing is read or
   // worked out for the student: no graph, circuit diagram, table, reading boxes or working. They read the micrometer close-up at three places
@@ -1490,7 +1493,8 @@ function expKey(x, y, upLabel, downLabel){
     var w1='', w2='', w3='';
     if(!ex){
       w1='A = [[πd²|4]]<br>A = [[π × ('+d.toFixed(2)+' × 10⁻³)²|4]]<br>A = <b>'+sci(A,3)+' m²</b>';
-      w2='R = [[ρL|A]]<br>R = [['+sci(m.rho,2)+' × '+L.toFixed(2)+'|'+sci(A,3)+']]<br>R = <b>'+sig(Rwire(L),3)+' Ω</b>';
+      w2=ib() ? 'ρ = [[RA|L]]<br>'+sci(m.rho,2)+' = [[R × '+sci(A,3)+'|'+L.toFixed(2)+']]<br>R = [['+sci(m.rho,2)+' × '+L.toFixed(2)+'|'+sci(A,3)+']]<br>R = <b>'+sig(Rwire(L),3)+' Ω</b>'
+        : 'R = [[ρL|A]]<br>R = [['+sci(m.rho,2)+' × '+L.toFixed(2)+'|'+sci(A,3)+']]<br>R = <b>'+sig(Rwire(L),3)+' Ω</b>';
       w3='The meters give V/I = '+sig(c.R,3)+' Ω: about '+RC.toFixed(2)+' Ω more, from where the clips touch the wire. On the R–L graph that is the small intercept, so the gradient still gives ρ/A.';
     } else if(f){
       var Am=area(dMean()), x1=0.1, x2=1.0, y1=f.m*x1+f.c, y2=f.m*x2+f.c, rho=f.m*Am;
@@ -1503,7 +1507,7 @@ function expKey(x, y, upLabel, downLabel){
     var note;
     if(ex){
       if(X.reading) note='Switch on: reading the voltmeter and ammeter… then switch off, so the wire does not warm up.';
-      else if(!X.rd.length) note='Experiment (CP7): drag the crocodile clip to a length L, then press <b>Take reading</b>. Switch off between readings so the wire stays cool.';
+      else if(!X.rd.length) note='Experiment'+(ib()?'':' (CP7)')+': drag the crocodile clip to a length L, then press <b>Take reading</b>. Switch off between readings so the wire stays cool.';
       else if(!done()) note='You have '+X.rd.length+' reading'+(X.rd.length===1?'':'s')+'. Take at least 6, over at least 0.50 m of wire, and plot R against L.';
       else note = matSeg.value()==='cu' ? 'Done, but copper\'s R is tiny, so the clips and the meters\' resolution matter: ρ = <b>'+sci(f.m*area(dMean()),2)+' Ω m</b>.'
         : 'Done: R against L is a straight line with a small intercept (the clips). ρ = gradient × A = <b>'+sci(f.m*area(dMean()),2)+' Ω m</b>.';
@@ -1746,6 +1750,13 @@ function expKey(x, y, upLabel, downLabel){
     teachPage({svg:svg, mode:'rs-btab', strip:['rs-cgrid'],   // Build is the students' task: hidden, like Questions
       q:PW_LEVEL==='ib'?{href:'../electric-current-ib.html#resistivity'}:{href:'../resistivity-practical.html#experiment', label:'Student version: core practical &rarr;'}});
   }
+  // the link to the student version, for the level now chosen (none where no workout frames this page)
+  function stuLink(q){ var a=document.querySelector('.tk-q'), h=document.querySelector('.page-head'); if(!document.documentElement.classList.contains('teach')) return;
+    if(!a){ a=document.createElement('a'); a.className='tk-q'; h.appendChild(a); }
+    a.style.display=q?'':'none'; if(q){ a.href=q.href; a.innerHTML=q.label||'Student version with questions &rarr;'; } }
+  function setLevel(){ $('#rs-eye').innerHTML=ib() ? 'Animations &middot; B.5 current and circuits' : 'Animations &middot; electric circuits &middot; IAL CP7';
+    stuLink(ib() ? {href:'../electric-current-ib.html#resistivity'} : {href:'../resistivity-practical.html#experiment', label:'Student version: core practical &rarr;'}); }
+  setLevel();
   draw();
   // redraw when the picture changes between its wide and its tall shape
   if(window.ResizeObserver) new ResizeObserver(function(){ var w=svg.getBoundingClientRect().width; if(LY && (w>0 && w<520)!==svg.classList.contains('tall')) draw(); }).observe(svg);

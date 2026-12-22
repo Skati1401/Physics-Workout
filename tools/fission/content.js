@@ -1,15 +1,15 @@
 /* ================= Fission (IB E.4, TODO 6x) and Binding Energy, Fission and Fusion (IAL 133 to 136, TODO 6i) =================
    One source, two pages: tools/fission/page.html + content.js are built by tools/fission/build.py into fission.html (IB E.4,
    LV 'ib') and fission-and-fusion-ial.html (IAL 133 to 136, LV 'ial'). Edit the source, never the built pages.
-   The twin (Alex's 6x note: "decide in the chat"; 13 Dec 2026): the two pages share the binding energy and chain reaction
-   frames, the energy-from-the-curve and power-station Calculations and the reactor and fission MCQs where both courses ask
+   The twin (Alex's 6x note: "decide in the chat"; 13 Dec 2026): the two pages share the binding energy
+   frame, the energy-from-the-curve and power-station Calculations and the reactor and fission MCQs where both courses ask
    them. IB adds reactor parts, specific energy and balancing fission equations (E.4); IAL adds ΔE = c²Δm in joules, the
    atomic mass unit, mass deficit and binding energy, and fusion (133, 134, 136). IB E.3's binding energy half has no workout
    of its own: the binding-energy frame's Questions cover it on the IB page. IB fusion is E.5 (6g), not here.
    Format (tools/handoffs/ial-workouts.md, Alex 6 Dec 2026): a tab per framed animation, Calculations (one question on screen
    per equation, Next question cycles the two kinds), then three multiple-choice tabs. No Warm Up, Sum Up, Exam or small activities.
-   Frames: animations/chain-reaction.html (Explore only at IAL and IB: no Questions mode there yet; the optional IB rounds of
-   TODO 4v are not built), binding-energy.html (Questions, ?show=predict switch inside), fusion-and-stars.html?show=box (IAL).
+   Frames: animations/chain-reaction.html (IB only since 18r, 22 Dec 2026: 135 has fission only through the binding energy curve, so
+   the IAL Chain Reaction tab went; Explore only, the optional IB rounds of TODO 4v are not built), binding-energy.html (Questions, ?show=predict switch inside), fusion-and-stars.html?show=box (IAL).
    Which three MC kinds, counted in the indexes. IB Physics Question Index, E.4 MCs (45): Recall and definitions 31 (moderator
    about 20, control rods, generator, power plant statements), Pick the correct row 4 + What happens when 2 (both tables),
    Calculate 2 + Ratio 2, Which statement 2, I/II/III 1, Choose the diagram 1. So IB gets Explain, Which Row? and Ratio.
@@ -72,7 +72,7 @@ const fisEq=f=>N(1,0,'n')+' + '+nucOf(f[0])+' → '+f[1].map(nucOf).join(' + ')+
 const u6=x=>(+x).toFixed(6);
 
 /* ================= 1. ANIMATION TABS ================= */
-exploreFrameQ('chain','Chain reactions in a reactor','Choose the fuel and the moderator, set the control rods and press <b>Play</b>. Each fission gives out two or three fast neutrons; the moderator slows them down so that they are more likely to cause another fission, and the control rods absorb some of them. The graph shows the number of fissions in each generation. Find the rod setting that keeps the chain steady (critical), then pull the rods out or take the moderator away and watch what happens.',
+if(IB)exploreFrameQ('chain','Chain reactions in a reactor','Choose the fuel and the moderator, set the control rods and press <b>Play</b>. Each fission gives out two or three fast neutrons; the moderator slows them down so that they are more likely to cause another fission, and the control rods absorb some of them. The graph shows the number of fissions in each generation. Find the rod setting that keeps the chain steady (critical), then pull the rods out or take the moderator away and watch what happens.',
   'animations/chain-reaction.html',LQ,'Chain reaction animation: neutrons from each fission cause more fissions in a reactor core with a moderator and control rods','chain reaction');
 exploreFrameQ('binding',IB?'Energy from fission':'Binding energy, fission and fusion',
   IB?'Press <b>Play</b> and watch uranium-235 split: the two products move up the binding energy per nucleon curve, and the mass meter shows the mass lost as energy is released. Try the other reaction, then switch <b>Show</b> to <b>One nucleus</b> and pull a nucleus apart to see its mass defect and binding energy. Then switch to <b>Questions</b>: find the most stable nucleus, read energies off the curve and calculate the energy released from the masses.'
