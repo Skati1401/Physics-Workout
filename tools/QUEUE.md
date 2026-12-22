@@ -158,8 +158,6 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 
 ## DT cards lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
-
 Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane.
 
 - [x] 15ah **[Opus high]** D6b Making processes 2 (done, DT cards, 22 Dec 2026: 7 cards, Draft v1; 1b is now 15cp)
