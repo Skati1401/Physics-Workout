@@ -39,7 +39,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done.
 |---|---|---|
 | Decks | Stage 1 deck scans: report only, no deck changed | "Decks: run the lane" |
 | DT cards | Ced's DT first builds (D6b to D12) | "DT cards: run the lane" |
-| CS cards | Ced's Computer Science first builds (CS8 to CS14), then the Klara and Maths plans | "CS cards: run the lane" |
+| CS cards | Ced's Computer Science first builds (CS8 to CS14) | "CS cards: run the lane" |
 | Card checks | Ced's 1b checks, the ones with no Chrome step first | "Card checks: run the lane" |
 | Card rebuilds | Ced's step 2 rebuilds and apply jobs, each freed by its check (all Chrome) | "Card rebuilds: run the lane" |
 | Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
@@ -177,7 +177,7 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
 
 **PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
-Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now), then the two card plans. Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane. New jobs this lane adds take IDs from 15da on, so they never clash with another lane's (two lanes took the same IDs on 22 Dec 2026).
+Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now). English and Maths cards are not in this lane (Alex, 22 Dec 2026: they are in the Alex lane). Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane. New jobs this lane adds take IDs from 15da on, so they never clash with another lane's (two lanes took the same IDs on 22 Dec 2026).
 
 - [x] 15aa **[Opus high]** CS8 (done, CS cards, 22 Dec 2026: 4 cards, Draft v1; 1b is now 15cl)
   - To review: 6 decisions taken as recommended in CS8 Boolean logic Cards - Check.md
@@ -195,10 +195,6 @@ Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 
   - To review: 7 decisions taken as recommended in CS14 Ethical, legal and environmental impacts Cards - Check.md
 - [x] 15ap **[Opus high]** Klara and the Sun card plan (done, CS cards, 22 Dec 2026: 5 sets, 31 cards; first build is 15dm, the rest wait in 15dn)
   - To review: 10 decisions taken as recommended in English Literature Card Plan.md
-- [>] 15ao **[Opus high]** Maths card plan (the session decides the plan) (running, CS cards, 22 Dec 2026)
-- [ ] 15dm **[Opus high]** EL1 Answering the Modern Prose essay, first build (5 cards; English Literature Card Plan.md)
-- [?] 15dn **[Opus high]** EL2 to EL5 *Klara and the Sun*: plot, characters, themes, context and essay plans (English Literature Card Plan.md)
-  - For Alex: save two Pearson PDFs (the knowledge organiser and the sample assessment materials; addresses in 15dn in TODO.md) in `Ced\English\English Literature 4ET1\Klara and the Sun\`; that is enough to start all four sets. To finish EL3 and EL4, add from Ced's copy a photo of the copyright page and about 30 short quotations with page numbers and speakers. School notes too, if there are any.
 
 ## Card checks lane (personal account, home PC linked)
 
@@ -509,6 +505,13 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 - [ ] R-quantum **[Opus high]** IB E.1 and E.2 *after R-quantum-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping *after R-quantum:* the last steps in `TODO.md` 2x (old files deleted 22 Dec 2026 with Alex's yes; moved here from the Odds lane)
 - [ ] R-forces **[Opus high]** Unit 1 Forces (IG), last *after R-forces-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
+
+**Ced's English and Maths cards** (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English or Maths card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or a 15ao that was running when this was decided) is not agreed and is not to be built from.
+
+- [ ] 15ao **[Opus high]** Maths card plan (the session decides the plan)
+- [ ] 15dm **[Opus high]** EL1 Answering the Modern Prose essay, first build (5 cards; English Literature Card Plan.md)
+- [ ] 15dn **[Opus high]** EL2 to EL5 *Klara and the Sun*: plot, characters, themes, context and essay plans (English Literature Card Plan.md)
+  - For Alex: save two Pearson PDFs (the knowledge organiser and the sample assessment materials; addresses in 15dn in TODO.md) in `Ced\English\English Literature 4ET1\Klara and the Sun\`; that is enough to start all four sets. To finish EL3 and EL4, add from Ced's copy a photo of the copyright page and about 30 short quotations with page numbers and speakers. School notes too, if there are any.
 
 Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21n first (the clasp trial, which does 21b and the deploy in 21d if it works), then 21b to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a, the questions Sheet, was done for you on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
 
