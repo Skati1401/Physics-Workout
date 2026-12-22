@@ -127,7 +127,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 18n **[Opus high]** IGCSE and KS3: repeats (18f 1, 6, 25 to 31) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
 - [x] 19g **[Opus high]** IAL Stars Workout: a question that reads the peak off an intensity–frequency graph (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
 - [x] 18u **[Opus high]** IB and IAL: repeats (18l decisions 10 to 13, 15) (done, School, 22 Dec 2026; to check: its rows in `tools/REVIEW.md`)
-- [ ] 18t **[Opus high]** IB: markable practical Exam parts, which-expression MCQs, E.3.1 and E.3.5 (18l group 4, decisions 6, 18)
+- [>] 18t **[Opus high]** IB: markable practical Exam parts, which-expression MCQs, E.3.1 and E.3.5 (18l group 4, decisions 6, 18) (running, School, 22 Dec 2026)
 - [ ] 18o **[Opus high]** IGCSE and KS3: workout size, splits and frames (18f 2 to 4, 8 to 11, 24) *after 18n*
 - [ ] 18s **[Opus medium]** IB and IAL: HL marks and the 145 claim fixes (18l group 3, decision 1)
 - [ ] 18p **[Opus medium]** IGCSE and KS3: the 121 claim fixes (18f 22)
