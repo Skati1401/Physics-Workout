@@ -454,8 +454,7 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [ ] Swap **[Opus high]** in any new index or Revision Card Index file a cloud job saved
 - [ ] 21l **[Opus high]** Games engine split out of Battleships, then the classroom games skill *after 21j*
 - [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i*
-- [?] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and waits for Alex's first run
-  For Alex: do 21b to 21d from `Setup steps.txt` (version 1.2) in `Games\KS3\Battleships App\` on your PC: paste `Loader.gs` once, Firebase, run testLoader then testSetup, deploy. Then say "21n: Loader OK" or paste what testLoader said.
+- [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
 - [ ] 21m **[Opus high]** Territory game *after 21k and 21l*
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [ ] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made*
@@ -528,6 +527,6 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 - [ ] 15dn **[Opus high]** EL2 to EL5 *Klara and the Sun*: plot, characters, themes, context and essay plans (English Literature Card Plan.md)
   - For Alex: save two Pearson PDFs (the knowledge organiser and the sample assessment materials; addresses in 15dn in TODO.md) in `Ced\English\English Literature 4ET1\Klara and the Sun\`; that is enough to start all four sets. To finish EL3 and EL4, add from Ced's copy a photo of the copyright page and about 30 short quotations with page numbers and speakers. School notes too, if there are any.
 
-Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21b to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a, the questions Sheet, was done for you on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21c to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a and 21b were done on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
 
 Fillers while a batch is processing: Ced's physics card sets (15a, 15o to 15r), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
