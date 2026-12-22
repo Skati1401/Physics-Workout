@@ -158,7 +158,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 - [?] R-nuclear-a **[Fable high]** Unit 7 Lessons 1 to 5 (IG): refresh scan (the whole deck was rescanned with the newer skills and fixed on 21 and 22 Dec 2026, item 2u, so this may find nothing: then tick it) (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 3 rows on the Unit 7 Lessons 1 to 5 Refresh Scan review page, https://claude.ai/artifact/RmMZnyC3JFFtWjXTpHveeM (U01 first: the To Do slides for Lessons 3 to 5 still say “7a Workout” for Background and Half-Life, which moved to the new 7b page when the site was split on 22 Dec; then U02: two short notes lines, for spec 7.8 on slide 50 and 7.12 on slide 87; U03 is the Auto-fix row; no physics errors were found); then the fixes are made in R-nuclear (Alex lane)
 - [>] R-nuclear-b **[Fable high]** IAL Nuclear Decay: refresh scan (running, Decks, 22 Dec 2026)
-- [ ] R-magnetism-a **[Fable high]** Unit 6 Magnetism and Electromagnetism (IG): refresh scan
+- [>] R-magnetism-a **[Fable high]** Unit 6 Magnetism and Electromagnetism (IG): refresh scan (running, Decks, 22 Dec 2026)
 - [ ] R-oscillations-a **[Fable high]** 5.3 Oscillations (IAL): refresh scan
 - [ ] R-quantum-a **[Fable high]** IB E.1: refresh scan
 - [ ] R-quantum-b **[Fable high]** IB E.2: refresh scan
