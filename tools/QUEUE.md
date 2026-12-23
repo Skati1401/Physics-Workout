@@ -48,7 +48,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done, `[p]` par
 | CS cards | Ced's Computer Science first builds (CS8 to CS14) | "CS cards: run the lane" |
 | Card checks | Ced's 1b checks, the ones with no Chrome step first | "Card checks: run the lane" |
 | Card rebuilds | Ced's step 2 rebuilds and apply jobs, each freed by its check (no Chrome since 15dx) | "Card rebuilds: run the lane" |
-| Card restyles | The 33 older finished sets redone in the own style (no Chrome); paused until Alex says so | "Card restyles: run the lane" |
+| Card restyles | Ced's Maths cards first (15fn to 15gf), then the 33 older finished sets redone in the own style; paused until Alex says so | "Card restyles: run the lane" |
 | Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
 | Odds | Small jobs that fit nowhere else | "Odds: run the lane" |
 
@@ -194,7 +194,7 @@ Ced's DT first builds (1 Build), in order. Each one's 1b check is a new job in t
 
 **PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
 
-Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now). English and Maths cards are not in this lane (Alex, 22 Dec 2026: they are in the Alex lane). Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane. New jobs this lane adds take IDs from 15da on, so they never clash with another lane's (two lanes took the same IDs on 22 Dec 2026).
+Ced's Computer Science first builds (1 Build), in order (from the Duet lane, 22 Dec 2026; the sources are read from the PC now). English cards are not in this lane (Alex, 22 Dec 2026: they are parked), and Maths cards are in the Card restyles lane. Each build's 1b check is a new job in the Card checks lane, and its step 2 rebuild in the Card rebuilds lane. New jobs this lane adds take IDs from 15da on, so they never clash with another lane's (two lanes took the same IDs on 22 Dec 2026).
 
 - [x] 15aa **[Opus high]** CS8 (done, CS cards, 22 Dec 2026: 4 cards, Draft v1; 1b is now 15cl) (decisions accepted by Alex, 22 Dec 2026)
 - [x] 15ab **[Opus high]** CS9 (done, CS cards, 22 Dec 2026: 5 cards, Draft v1; 1b is now 15da) (decisions accepted by Alex, 22 Dec 2026)
@@ -302,6 +302,32 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 ## Card restyles lane (personal account, home PC linked)
 
 **PAUSED until Alex says to carry on (23 Dec 2026: he asked for the lane to be added but not started). Claim nothing: see "Pausing" above.**
+
+*Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
+
+Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and maths rules: `Ced\Maths\Maths Card Plan.md` (read it before any job here). Alex's go-ahead for the plan is his telling this lane to carry on; any change he makes goes into the plan first. All the maths jobs stay in this lane, checks and rebuilds too, so each set is finished before the restyles start. The 1b checks open with the ChatGPT check in Chrome, so they follow the Chrome limit in the run rules; if there is no Chrome slot, take the next free maths job. The runner starts the Fable final check in each rebuild, as in the Card rebuilds lane. M1 is the first maths set: when 15fq is done, add a "To review:" line for Alex to look at it with Ced. M2 to M6 don't wait for his answer, but take in any change he asks for.
+
+- [ ] 15fn **[Opus high]** Maths: equation tools (fractions, powers and roots on fronts and Word backs)
+- [ ] 15fo **[Opus high]** Maths: M1 Formulae, facts and wording: first build (9 cards) *after 15fn*
+- [ ] 15fp **[Opus high]** Maths: M1 Formulae, facts and wording: ChatGPT check, then fact check *after 15fo*
+- [ ] 15fq **[Opus medium]** Maths: M1 Formulae, facts and wording: finished fronts and Word file *after 15fp*
+- [ ] 15fr **[Opus high]** Maths: M2 Algebra methods: first build (9 cards) *after 15fq*
+- [ ] 15fs **[Opus high]** Maths: M2 Algebra methods: ChatGPT check, then fact check *after 15fr*
+- [ ] 15ft **[Opus medium]** Maths: M2 Algebra methods: finished fronts and Word file *after 15fs*
+- [ ] 15fu **[Opus high]** Maths: M3 Number and sequences: first build (6 cards) *after 15fr*
+- [ ] 15fv **[Opus high]** Maths: M3 Number and sequences: ChatGPT check, then fact check *after 15fu*
+- [ ] 15fw **[Opus medium]** Maths: M3 Number and sequences: finished fronts and Word file *after 15fv*
+- [ ] 15fx **[Opus high]** Maths: M4 Graphs, functions and calculus: first build (8 cards) *after 15fu*
+- [ ] 15fy **[Opus high]** Maths: M4 Graphs, functions and calculus: ChatGPT check, then fact check *after 15fx*
+- [ ] 15fz **[Opus medium]** Maths: M4 Graphs, functions and calculus: finished fronts and Word file *after 15fy*
+- [ ] 15ga **[Opus high]** Maths: M5 Shape and trigonometry methods: first build (6 cards) *after 15fx*
+- [ ] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: ChatGPT check, then fact check *after 15ga*
+- [ ] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb*
+- [ ] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga*
+- [ ] 15ge **[Opus high]** Maths: M6 Statistics and probability: ChatGPT check, then fact check *after 15gd*
+- [ ] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge*
+
+*Part 2: the restyles, after every maths job above*
 
 The 33 older finished card sets (275 cards) redone in the own style, one job per set (Alex, 23 Dec 2026: yes to 15dw), with the refresh of Ced's 11 earliest sets (R-cards, 15ee) folded in, so no set is rebuilt twice. **All on Claude: no ChatGPT, no Chrome and no questions to Alex.** One set at a time.
 
@@ -588,7 +614,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 - [ ] 2x **[Opus medium]** E2 Quantum housekeeping *after R-quantum:* the last steps in `TODO.md` 2x (old files deleted 22 Dec 2026 with Alex's yes; moved here from the Odds lane)
 - [ ] R-forces **[Opus high]** (`TODO.md` 2ae) Unit 1 Forces (IG), last *after R-forces-a and -b (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 
-**Ced's English and Maths cards** (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English or Maths card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or a 15ao that was running when this was decided) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
+**Ced's English cards** (Maths came back on 23 Dec 2026: its plan is done and its jobs are in the Card restyles lane; the rest of this note is about English only) (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or anything from the 15ao session stopped on 22 Dec 2026) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
 
 
 Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21c to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a and 21b were done on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
@@ -603,7 +629,6 @@ No lane claims these, whatever a note elsewhere in this file says. The full list
 
 - [p] 12ap **[Opus high]** Progress screen for teachers outside school: direct connection, quick test first (nice to have, very low priority: always the last job in this lane) *after 12aq* (back when the lesson trial of the progress screen (12aq) is done and you still want it)
 - [p] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made* (back when the next revision spider diagram is made)
-- [p] 15ao **[Opus high]** Maths card plan (the session decides the plan) (back when you give the information to plan the Maths cards)
 - [p] 15dm **[Opus high]** EL1 Answering the Modern Prose essay, first build (5 cards; English Literature Card Plan.md) (back when you give the information to plan the English cards)
 - [p] 15dn **[Opus high]** EL2 to EL5 *Klara and the Sun*: plot, characters, themes, context and essay plans (English Literature Card Plan.md) (back when you save the two Pearson PDFs and ask for it by name)
   - For Alex: save two Pearson PDFs (the knowledge organiser and the sample assessment materials; addresses in 15dn in TODO.md) in `Ced\English\English Literature 4ET1\Klara and the Sun\`; that is enough to start all four sets. To finish EL3 and EL4, add from Ced's copy a photo of the copyright page and about 30 short quotations with page numbers and speakers. School notes too, if there are any.
