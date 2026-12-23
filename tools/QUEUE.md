@@ -7,7 +7,7 @@ The order the open items in [`TODO.md`](../TODO.md) are run in, split into lanes
 Alex says one line in a new session with this repo attached:
 
 - **"School IGCSE: run the lane"** or **"School IB: run the lane"** on the school account, with this repo attached (no PC needed): the session becomes that lane's runner ("Lane runners on the school account" in the School lane; Alex, 22 Dec 2026). **"School: next job"** does one job and stops
-- **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the eight run lanes (Alex, 22 Dec 2026; Card restyles added 23 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Card rebuilds**, **Card restyles**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
+- **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the nine run lanes (Alex, 22 Dec 2026; Card restyles and Maths ChatGPT checks added 23 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Card rebuilds**, **Card restyles**, **Maths ChatGPT checks**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
 - **"Home: next job"** on the personal account, for the few jobs still in the Home lane
 - The Duet lane is closed (Alex, 22 Dec 2026: its free credit is not needed); its jobs are in the CS cards and Card checks lanes.
 - **"PC: next job"** on the personal account with the home PC linked, for the few jobs still in the PC lane
@@ -21,7 +21,7 @@ The session then:
    **Nothing it leaves may live only in its hand-off** (Alex, 16 Dec 2026: he doesn't read every summary). Every job ends in one of these, or a mix: (a) the task is complete; (b) the next step is a new open item in `TODO.md`, with a row in `tools/todo.html`, its `MODEL` entry and a line in the right lane here; (c) the leftover is added to an existing open item's text; (d) Alex's decisions go in one numbered list (recommendation first) in a "For Alex:" line here, which the to-do page shows at the top. Notes like "left for later", "still to do", "Alex to check" or "not yet checked" inside a ticked item don't count: use (b), (c) or (d).
 5. **Its last message says what to open next.** It names the next free job in the same lane, with the model and effort in square brackets on its line, for example: "Next School job: 9n, Opus high. Open a new session on Opus, set effort to high, and type 'School: next job'." Alex reads this on his phone, so it goes first in that message, on one line. If the lane is empty, or every remaining job is waiting, it says so.
 
-**Ced's card jobs (the DT cards, CS cards, Card checks, Card rebuilds and Card restyles lanes).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). **Exception, which wins over the skill (Alex, 23 Dec 2026): the last four physics sets, P6 to P9 (15o to 15r, 15dz to 15ec), take the same route as every other subject.** Alex is asked nothing on the way and checks only the finished cards (15ed), to see how good the build process is. In short: Alex checked the earlier physics cards himself; for every other subject the session is the checker (the stage 1 ChatGPT check, which is always run (Alex, 21 Dec 2026), then a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
+**Ced's card jobs (the DT cards, CS cards, Card checks, Card rebuilds, Card restyles and Maths ChatGPT checks lanes).** The procedure is in the `ced-revision-cards` skill ("Who checks" and "Without the PC"), which wins over this note (skills audit, 17 Dec 2026). **Exception, which wins over the skill (Alex, 23 Dec 2026): the last four physics sets, P6 to P9 (15o to 15r, 15dz to 15ec), take the same route as every other subject.** Alex is asked nothing on the way and checks only the finished cards (15ed), to see how good the build process is. In short: Alex checked the earlier physics cards himself; for every other subject the session is the checker (the stage 1 ChatGPT check, which is always run (Alex, 21 Dec 2026), then a Sonnet tightening pass, a fresh Opus fact check, then the print file); without the PC a session reads the synced Claude folder on the school Drive and saves only new files there. This file holds only the order of the jobs.
 
 **Alex reviewed the two-day run's card decisions (22 Dec 2026).** Every "Taken as recommended" list in the DT cards, CS cards and Card checks lanes is accepted as taken (D6b to D13, CS8 to CS14, B6, B8 to B11, D6a, CS7); the English plan's review is closed (on hold). Two rulings for every later card job, so no check reopens them: (1) Computer Science topics the school teaches that are not in the 8525 specification version 1.5 (exams from June 2027) stay off the cards: lossy and lossless compression, Von Neumann by name, optical storage, star and bus topologies, FTP, UDP, worms, ransomware and DDoS, `SELECT *`, LIKE and BETWEEN, the Copyright, Designs and Patents Act. No "school tests only" card. (2) The card counts of the first builds are accepted (100 cards in the 14 sets, about 63 planned); a 1b check does not merge cards to cut the number.
 
@@ -39,7 +39,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done, `[p]` par
 
 **Why (Alex, 22 Dec 2026).** The personal account's usage resets in two days and tokens are half cost until then, so the aim is as much unattended work as possible: first-stage scans, first-step builds and checks, without waiting for Alex. His choices, all 22 Dec 2026: lanes split by what the jobs share (six, then seven when Card rebuilds was split from Card checks); lane runners; cards and group tasks go ahead as recommended; judgement jobs move up a model. The Duet lane is closed. The School lane has the same system with two runners of its own, on the school account ("Lane runners on the school account" in its section).
 
-**The eight lanes** (each has its own section below; Card restyles was added on 23 Dec 2026). All can run at once; inside a lane, one job at a time. The card lanes share only `Ced\Revision Card Index.xlsx` ("Shared card files" below).
+**The nine lanes** (each has its own section below; Card restyles and Maths ChatGPT checks were added on 23 Dec 2026). All can run at once; inside a lane, one job at a time. The card lanes share only `Ced\Revision Card Index.xlsx` ("Shared card files" below).
 
 | Lane | What it holds | Say |
 |---|---|---|
@@ -48,7 +48,8 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done, `[p]` par
 | CS cards | Ced's Computer Science first builds (CS8 to CS14) | "CS cards: run the lane" |
 | Card checks | Ced's 1b checks, the ones with no Chrome step first | "Card checks: run the lane" |
 | Card rebuilds | Ced's step 2 rebuilds and apply jobs, each freed by its check (no Chrome since 15dx) | "Card rebuilds: run the lane" |
-| Card restyles | Ced's Maths cards first (15fn to 15gf), then the 33 older finished sets redone in the own style; paused until Alex says so | "Card restyles: run the lane" |
+| Card restyles | Ced's Maths cards first (15fn to 15gf, no Chrome), and the 33 older finished sets redone in the own style; paused until Alex says so | "Card restyles: run the lane" |
+| Maths ChatGPT checks | The ChatGPT step of each maths set (15gg to 15gl), in Chrome; only Alex starts it | "Maths ChatGPT checks: run the lane" |
 | Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
 | Odds | Small jobs that fit nowhere else | "Odds: run the lane" |
 
@@ -66,7 +67,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 **Run rules** (the runner passes these to every sub-agent):
 
-- **Go ahead as recommended (DT cards, CS cards, Card checks, Card rebuilds, Card restyles, Group tasks and the two School lanes; until Alex says the run is over).** A job that would end in a decisions list for Alex takes its own recommended option for every decision. It records them in its findings or check doc under "Taken as recommended (two-day run)", adds one indented line under its job here starting "To review:" with how many decisions and the doc's name (the to-do page shows these lines), and marks the job `[x]`. The jobs that waited for Alex's answers are then free: wherever a job line or `TODO.md` says "Alex's answers", "your answers" or "sign-off", read "the recommended options". A job still stops with `[?]` and "For Alex:" for: a decision with no clear recommendation; anything that deletes files, sends a message, or shows a room's card or a page to students; and each task's play-through (12o, 12r, 12x, 12ad, 12ak), which stays Alex's.
+- **Go ahead as recommended (DT cards, CS cards, Card checks, Card rebuilds, Card restyles, Maths ChatGPT checks, Group tasks and the two School lanes; until Alex says the run is over).** A job that would end in a decisions list for Alex takes its own recommended option for every decision. It records them in its findings or check doc under "Taken as recommended (two-day run)", adds one indented line under its job here starting "To review:" with how many decisions and the doc's name (the to-do page shows these lines), and marks the job `[x]`. The jobs that waited for Alex's answers are then free: wherever a job line or `TODO.md` says "Alex's answers", "your answers" or "sign-off", read "the recommended options". A job still stops with `[?]` and "For Alex:" for: a decision with no clear recommendation; anything that deletes files, sends a message, or shows a room's card or a page to students; and each task's play-through (12o, 12r, 12x, 12ad, 12ak), which stays Alex's.
 - **Decks are scan only, and deck rewrites are never automated (Alex, 22 Dec 2026).** No runner, in any lane, edits a lesson deck, its student notes or its question pack, or adds a job that does to a run lane. A scan's follow-on (the stage 1 batch, stage 2, notes, close-off) goes in the Alex lane and starts only when Alex asks for it. A Decks lane job writes the deck's review doc and review page rows, and changes nothing in any deck, notes file or pack. Alex chooses the rows as usual, one deck at a time, in his own lane's order.
 - **Chrome.** At most 2 Chrome and ChatGPT jobs at once, across all lanes. The Chrome jobs are any new 1b check with a ChatGPT step, and the pictures 12t, 12z and 12af. Before claiming one, the runner pulls and counts the Chrome jobs marked `[>]` in this file; if there are 2, it takes the next free job with no Chrome step, or waits as in step 4. If a Chrome prompt on the PC goes unanswered for 10 minutes, the job is marked `[?]` with "For Alex: be at the PC for the first Chrome prompts, then set this back to `[ ]`", and the runner takes the next free job. **Fewer prompts: upload drafts directly (Alex, 22 Dec 2026: "please keep it up").** Stage the draft PNGs with `device_stage_files` and attach them in ChatGPT with the Chrome `file_upload` tool on the "Attach photos" input. Don't make a claude.ai upload page: its screenshots caused most of the slow prompts. Method: the "Direct upload" note in 15as, `TODO.md`.
 - **Models (Alex, 22 Dec 2026).** Judgement jobs moved up: stage 1 deck scans and the group tasks' design and write steps run on Fable high (Opus high again from 10 Jan 2027); the card fact checks (1b) run on Opus high. Builds, Word files, apply jobs and pictures stay as they were. **If Fable's own weekly limit stops a sub-agent**, a ★ job waits, and any other Fable job runs on Opus high instead, with "(ran on Opus high: Fable limit)" on its line.
@@ -305,29 +306,29 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
-Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and maths rules: `Ced\Maths\Maths Card Plan.md` (read it before any job here). Alex's go-ahead for the plan is his telling this lane to carry on; any change he makes goes into the plan first. All the maths jobs stay in this lane, checks and rebuilds too, so each set is finished before the restyles start. The 1b checks open with the ChatGPT check in Chrome, so they follow the Chrome limit in the run rules; if there is no Chrome slot, take the next free maths job. The runner starts the Fable final check in each rebuild, as in the Card rebuilds lane. M1 is the first maths set: when 15fq is done, add a "To review:" line for Alex to look at it with Ced. M2 to M6 don't wait for his answer, but take in any change he asks for.
+Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and maths rules: `Ced\Maths\Maths Card Plan.md` (read it before any job here). Alex's go-ahead for the plan is his telling this lane to carry on; any change he makes goes into the plan first. Builds, fact checks and rebuilds are here; **the ChatGPT step of each set is its own job in the Maths ChatGPT checks lane below, which only Alex starts (Alex, 23 Dec 2026), so nothing in this lane uses Chrome.** When a set's ChatGPT job is `[x]`, its fact check here is free. **Don't wait for that lane:** always take the first free job from the top, so a free maths job goes first, and the restyles carry on while maths waits. If every job left waits on that lane, don't poll: tell Alex which ChatGPT jobs are ready and stop. The runner starts the Fable final check in each rebuild, as in the Card rebuilds lane. M1 is the first maths set: when 15fq is done, add a "To review:" line for Alex to look at it with Ced. M2 to M6 don't wait for his answer, but take in any change he asks for.
 
 - [ ] 15fn **[Opus high]** Maths: equation tools (fractions, powers and roots on fronts and Word backs)
 - [ ] 15fo **[Opus high]** Maths: M1 Formulae, facts and wording: first build (9 cards) *after 15fn*
-- [ ] 15fp **[Opus high]** Maths: M1 Formulae, facts and wording: ChatGPT check, then fact check *after 15fo*
+- [ ] 15fp **[Opus high]** Maths: M1 Formulae, facts and wording: fact check *after 15gg* (the Maths ChatGPT checks lane)
 - [ ] 15fq **[Opus medium]** Maths: M1 Formulae, facts and wording: finished fronts and Word file *after 15fp*
 - [ ] 15fr **[Opus high]** Maths: M2 Algebra methods: first build (9 cards) *after 15fq*
-- [ ] 15fs **[Opus high]** Maths: M2 Algebra methods: ChatGPT check, then fact check *after 15fr*
+- [ ] 15fs **[Opus high]** Maths: M2 Algebra methods: fact check *after 15gh* (the Maths ChatGPT checks lane)
 - [ ] 15ft **[Opus medium]** Maths: M2 Algebra methods: finished fronts and Word file *after 15fs*
 - [ ] 15fu **[Opus high]** Maths: M3 Number and sequences: first build (6 cards) *after 15fr*
-- [ ] 15fv **[Opus high]** Maths: M3 Number and sequences: ChatGPT check, then fact check *after 15fu*
+- [ ] 15fv **[Opus high]** Maths: M3 Number and sequences: fact check *after 15gi* (the Maths ChatGPT checks lane)
 - [ ] 15fw **[Opus medium]** Maths: M3 Number and sequences: finished fronts and Word file *after 15fv*
 - [ ] 15fx **[Opus high]** Maths: M4 Graphs, functions and calculus: first build (8 cards) *after 15fu*
-- [ ] 15fy **[Opus high]** Maths: M4 Graphs, functions and calculus: ChatGPT check, then fact check *after 15fx*
+- [ ] 15fy **[Opus high]** Maths: M4 Graphs, functions and calculus: fact check *after 15gj* (the Maths ChatGPT checks lane)
 - [ ] 15fz **[Opus medium]** Maths: M4 Graphs, functions and calculus: finished fronts and Word file *after 15fy*
 - [ ] 15ga **[Opus high]** Maths: M5 Shape and trigonometry methods: first build (6 cards) *after 15fx*
-- [ ] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: ChatGPT check, then fact check *after 15ga*
+- [ ] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: fact check *after 15gk* (the Maths ChatGPT checks lane)
 - [ ] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb*
 - [ ] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga*
-- [ ] 15ge **[Opus high]** Maths: M6 Statistics and probability: ChatGPT check, then fact check *after 15gd*
+- [ ] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane)
 - [ ] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge*
 
-*Part 2: the restyles, after every maths job above*
+*Part 2: the restyles, taken whenever no maths job above is free*
 
 The 33 older finished card sets (275 cards) redone in the own style, one job per set (Alex, 23 Dec 2026: yes to 15dw), with the refresh of Ced's 11 earliest sets (R-cards, 15ee) folded in, so no set is rebuilt twice. **All on Claude: no ChatGPT, no Chrome and no questions to Alex.** One set at a time.
 
@@ -373,6 +374,17 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 15fk **[Opus medium]** History: Recovery 1924–29, 6 cards: new-style fronts (refresh first)
 - [ ] 15fl **[Opus medium]** History: Rise of Hitler 1919–33, 9 cards: new-style fronts (refresh first)
 - [ ] 15fm **[Opus medium]** History: Nazi Germany 1933–39, 14 cards: new-style fronts (refresh first)
+
+## Maths ChatGPT checks lane (personal account, home PC linked, Alex at the PC)
+
+**Only Alex starts this lane, when he chooses (Alex, 23 Dec 2026).** It holds just the ChatGPT step of Ced's Maths cards, split out of the Card restyles lane because it needs approvals in Chrome. Say "Maths ChatGPT checks: run the lane". It does every job that is ready, one at a time, saves ChatGPT's reply in the set's Duet check doc and ticks the job, which frees that set's fact check in the Card restyles lane. When no job is ready it stops: no waiting and no check-ins. It counts toward the Chrome limit in the run rules. No other session takes a job from here.
+
+- [ ] 15gg **[Opus high]** Maths: M1 Formulae, facts and wording: ChatGPT check (9 cards) *after 15fo*
+- [ ] 15gh **[Opus high]** Maths: M2 Algebra methods: ChatGPT check (9 cards) *after 15fr*
+- [ ] 15gi **[Opus high]** Maths: M3 Number and sequences: ChatGPT check (6 cards) *after 15fu*
+- [ ] 15gj **[Opus high]** Maths: M4 Graphs, functions and calculus: ChatGPT check (8 cards) *after 15fx*
+- [ ] 15gk **[Opus high]** Maths: M5 Shape and trigonometry methods: ChatGPT check (6 cards) *after 15ga*
+- [ ] 15gl **[Opus high]** Maths: M6 Statistics and probability: ChatGPT check (4 cards) *after 15gd*
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
