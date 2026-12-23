@@ -437,7 +437,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
   - To review: 9 choices taken as recommended, numbers 19 to 27 under "Taken as recommended (two-day run)" in `Group Work\Space Probe\Space Probe - Master Map v2.md`
 - [x] 12ab **[Opus high]** Space probe: build and tests (done, Group tasks, 23 Dec 2026: `escape-rooms/halcyon/`, card hidden from students; the engine's rounds rooms extended; all tests of all four rooms pass; 12az is ready) *after 12ay and 12z*
   - To review: 18 build choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Space Probe\HTML build\README.md`
-- [>] 12az **[Opus medium]** Space probe: Word files (running, Group tasks, 23 Dec 2026) *after 12ab*
+- [x] 12az **[Opus medium]** Space probe: Word files (done, Group tasks, 23 Dec 2026: fourteen files, a Student Text for each version and team size, three sheets of follow-up questions, one answer key and one help sheet; all checks pass; 12ac is ready) *after 12ab*
+  - To review: 10 choices taken as recommended, numbers 19 to 28 under "Taken as recommended (two-day run)" in `Group Work\Space Probe\HTML build\README.md`
 - [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12az*
 - [ ] 12ba **[Opus high]** Space probe: apply the integrity check *after 12ac*
 
