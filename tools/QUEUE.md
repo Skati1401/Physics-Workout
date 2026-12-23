@@ -308,7 +308,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: 8 decisions taken as recommended, in `Ced\Maths\Maths M1 Formulae, facts and wording Cards - Check.md` (card 1 names the formulae to learn, not all written out)
 - [ ] 15fp **[Opus high]** Maths: M1 Formulae, facts and wording: fact check *after 15gg* (the Maths ChatGPT checks lane)
 - [ ] 15fq **[Opus medium]** Maths: M1 Formulae, facts and wording: finished fronts and Word file *after 15fp*
-- [ ] 15fr **[Opus high]** Maths: M2 Algebra methods: first build (9 cards) *after 15fo*
+- [>] 15fr **[Opus high]** Maths: M2 Algebra methods: first build (9 cards) *after 15fo* (running, Card restyles, 24 Dec 2026)
 - [ ] 15fs **[Opus high]** Maths: M2 Algebra methods: fact check *after 15gh* (the Maths ChatGPT checks lane)
 - [ ] 15ft **[Opus medium]** Maths: M2 Algebra methods: finished fronts and Word file *after 15fs*
 - [ ] 15fu **[Opus high]** Maths: M3 Number and sequences: first build (6 cards) *after 15fr*
