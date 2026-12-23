@@ -63,6 +63,8 @@
   /* ---------- answers ---------- */
   function firstNumber(s) {
     s = String(s).replace(/−/g, '-').replace(/\s/g, '');
+    // a comma straight after a single leading 0 is a decimal comma (0,125), because no grouped number starts that way
+    s = s.replace(/(^|[^\d.,])0,(?=\d)/g, function (m, before) { return before + '0.'; });
     // a comma followed by exactly three digits is a thousands comma (1,012.6); any other comma is a decimal point (81,28)
     s = s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.');
     var m = s.match(/-?(?:\d+\.?\d*|\.\d+)/);
@@ -1353,6 +1355,7 @@
         return !!code;
       });
       if (!code && L.r && inList(L.r, h10(R.salt, L.id, 'r', canon)) >= 0) code = 'R-1';
+      if (!code && L.ownHint && box.querySelector('input.answer[readonly]')) code = L.ownHint;   // the value is the student's own, already filled in
       s.msg = msg(code || L.hint) + (L.tail ? ' ' + msg(L.tail) : '');
       if (L.lockout) s.until = Date.now() + L.lockout * 1000;
       S.tries[L.id] = (S.tries[L.id] || 0) + 1;

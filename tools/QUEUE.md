@@ -385,7 +385,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
   - To review: 7 choices taken as recommended, numbers 15 to 21 under "Taken as recommended (two-day run)" in `Group Work\Roller Coaster Revision Task\HTML build\README.md`
 - [x] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat (done, Group tasks, 23 Dec 2026: the room is right and the Word files match it; 11 small findings for 12ax, no answer or check code changes; 12ax is ready) *after 12aw*
   - To review: 11 decisions taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Roller Coaster Revision Task\Roller Coaster Online - Integrity Check (12w).md`
-- [>] 12ax **[Opus high]** Roller Coaster: apply the integrity check (running, Group tasks, 23 Dec 2026) *after 12w*
+- [x] 12ax **[Opus high]** Roller Coaster: apply the integrity check (done, Group tasks, 23 Dec 2026: all 11 findings in the room, the engine, both v2 docs, the Word files and the tests; no answer, range or code changed; all tests of all three rooms pass; 12x, Alex's play-through, is ready) *after 12w*
+  - To review: 4 small choices taken as recommended, numbers 12 to 15 under "Taken as recommended in 12ax (two-day run)" in `Group Work\Roller Coaster Revision Task\Roller Coaster Online - Integrity Check (12w).md`
 
 **Deep-space probe**
 
