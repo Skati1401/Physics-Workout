@@ -248,7 +248,7 @@ Ced's 1b checks. The rebuild each one frees is in the Card rebuilds lane. Chrome
   - To review: 17 decisions taken as recommended, in `Ced\Physics\Physics Magnetism and Electromagnetism Revision Cards - Duet check.md`
 - [x] 15q **[Opus high]** P8 Radioactivity and particles, 1b: stage 1 ChatGPT check in Chrome first (the last one was in Nov, before the later cuts; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, options taken as recommended (flags 1–7); no questions to Alex; ChatGPT check done 23 Dec 2026, so no Chrome step; frees 15eb (done, Card checks, 23 Dec 2026: no wrong physics, 3 errors (2 cut-off labels, 1 back question the front did not answer), 12 points to confirm, 14 changes; ChatGPT's points are weighed in the report)
   - To review: 16 decisions taken as recommended, in `Ced\Physics\Physics Radioactivity and Particles Revision Cards - Duet check.md`
-- [ ] 15r **[Opus high]** P9 Astrophysics, 1b: stage 1 ChatGPT check in Chrome first (the last one was in Nov, before the later cuts; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, options taken as recommended (flags 1–5); no questions to Alex; ChatGPT check done 23 Dec 2026, so no Chrome step; frees 15ec
+- [>] 15r **[Opus high]** P9 Astrophysics, 1b: stage 1 ChatGPT check in Chrome first (the last one was in Nov, before the later cuts; counts toward the 2 Chrome jobs), then Sonnet tightening + fresh Opus Duet check, options taken as recommended (flags 1–5); no questions to Alex; ChatGPT check done 23 Dec 2026, so no Chrome step; frees 15ec (running, Card checks, 23 Dec 2026)
 
 ## Card rebuilds lane (personal account, home PC linked)
 
