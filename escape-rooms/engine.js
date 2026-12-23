@@ -1,4 +1,4 @@
-/* Escape-room engine (Physics Workout, TODO 12c, 12 Dec 2026; case rooms added 21 Dec 2026, TODO 12l).
+/* Escape-room engine (Physics Workout, TODO 12c, 12 Dec 2026; case rooms added 21 Dec 2026, TODO 12l; rounds rooms 23 Dec 2026, TODO 12v).
    One engine for every HTML escape room: a room is window.ROOM (made by build_room.py from the
    room's source on Alex's PC) plus its pictures. The room page loads engine.css, room.js, then this.
    Locks hold salted SHA-256 hashes only. The clean-up of an answer here must match build_room.py:
@@ -133,7 +133,7 @@
   }
   function figure(F) {
     if (!F) return '';
-    return '<figure class="datasheet"><figcaption>' + F.caption + '</figcaption><img src="' + F.src + '" alt="" loading="lazy" decoding="async"></figure>';
+    return '<figure class="datasheet"><figcaption>' + F.caption + '</figcaption><img src="' + F.src + '" alt="' + esc(F.alt || '') + '" loading="lazy" decoding="async"></figure>';
   }
   function scene(key) {
     var src = R.art && R.art[key];
@@ -142,6 +142,35 @@
   function alarm(text) {
     return text ? '<div class="alarm" role="alert"><span class="alarm-dot" aria-hidden="true"></span><span>' + text + '</span></div>' : '';
   }
+
+  /* ---------- sealed data and packed lists, used by case rooms and rounds rooms ---------- */
+  function hx(a, b) {   // xor of two 32-hex strings
+    var o = '';
+    for (var i = 0; i < 32; i += 8) o += ('00000000' + ((parseInt(a.substr(i, 8), 16) ^ parseInt(b.substr(i, 8), 16)) >>> 0).toString(16)).slice(-8);
+    return o;
+  }
+  function unseal(key, b64) {
+    try {
+      var d = atob(b64), out = '', block = '', bi = 0;
+      for (var i = 0; i < d.length; i++) {
+        if (i % 32 === 0) { block = sha256hex(key + '|' + bi); bi++; }
+        out += String.fromCharCode(d.charCodeAt(i) ^ parseInt(block.substr((i % 32) * 2, 2), 16));
+      }
+      return decodeURIComponent(escape(out));
+    } catch (e) { return null; }
+  }
+  function h16() { return hsh.apply(null, arguments).slice(0, 16); }
+  // a packed list (build_room.py, "L.okp"): the secret this canon gives, null if it isn't in the list, '' if it carries none
+  function unpack(P, id, tag, keyIn, canon, number) {
+    var x = hsh(R.salt, id, tag, keyIn, canon).slice(0, 10), hit = false, i;
+    for (i = 0; i < P.h.length; i += 10) if (P.h.substr(i, 10) === x) { hit = true; break; }
+    if (!hit) return null;
+    var c = number ? String(Math.floor(+canon / 10)) : canon, tg = hsh(R.salt, 't', id, tag, keyIn, c).slice(0, 8), w = P.w || '';
+    for (i = 0; i < w.length; i += 40) if (w.substr(i, 8) === tg) return hx(w.substr(i + 8, 32), hsh(R.salt, 'w', id, tag, keyIn, c).slice(0, 32));
+    return '';
+  }
+  function numCanon(x, dp) { return String(Math.floor(x * Math.pow(10, dp) + 0.5 + 1e-9)); }
+  function msgHTML(m) { return esc(m).replace(/&lt;(\/?su[bp])&gt;/g, '<$1>'); }   // a hint may hold <sup> or <sub>
 
   /* ---------- live progress to the teacher screen (TODO 12d, 20 Dec 2026) ----------
    Only when the page was opened with ?lesson=CODE (the teacher's link; remembered on this device for 6 hours)
@@ -172,6 +201,7 @@
     try { fetch(PURL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body }).catch(function () {}); } catch (e) {}
   }
   if (R.kind === 'case') { caseRoom(); return; }   // a case room (whodunnit) has its own flow, at the end of this file
+  if (R.kind === 'rounds') { roundsRoom(); return; }   // a rounds room (investigation chain) too
   if (LESSON) setInterval(function () { if (!document.hidden) report('beat'); }, 30000);
 
   /* ---------- progress strip ---------- */
@@ -482,35 +512,6 @@
     function csave() { try { localStorage.setItem(CKEY, JSON.stringify(S)); } catch (e) {} }
     var NAMES = {}; R.suspects.forEach(function (s) { NAMES[s.key] = s.name; });
     var resumed = !!(S.player && Object.keys(S.locks).length);
-
-    /* ---- crypto helpers ---- */
-    function hx(a, b) {   // xor of two 32-hex strings
-      var o = '';
-      for (var i = 0; i < 32; i += 8) o += ('00000000' + ((parseInt(a.substr(i, 8), 16) ^ parseInt(b.substr(i, 8), 16)) >>> 0).toString(16)).slice(-8);
-      return o;
-    }
-    function unseal(key, b64) {
-      try {
-        var d = atob(b64), out = '', block = '', bi = 0;
-        for (var i = 0; i < d.length; i++) {
-          if (i % 32 === 0) { block = sha256hex(key + '|' + bi); bi++; }
-          out += String.fromCharCode(d.charCodeAt(i) ^ parseInt(block.substr((i % 32) * 2, 2), 16));
-        }
-        return decodeURIComponent(escape(out));
-      } catch (e) { return null; }
-    }
-    function h16() { return hsh.apply(null, arguments).slice(0, 16); }
-    // a packed list (build_room.py, "L.okp"): the secret this canon gives, null if it isn't in the list, '' if it carries none
-    function unpack(P, id, tag, keyIn, canon, number) {
-      var x = hsh(R.salt, id, tag, keyIn, canon).slice(0, 10), hit = false, i;
-      for (i = 0; i < P.h.length; i += 10) if (P.h.substr(i, 10) === x) { hit = true; break; }
-      if (!hit) return null;
-      var c = number ? String(Math.floor(+canon / 10)) : canon, tg = hsh(R.salt, 't', id, tag, keyIn, c).slice(0, 8), w = P.w || '';
-      for (i = 0; i < w.length; i += 40) if (w.substr(i, 8) === tg) return hx(w.substr(i + 8, 32), hsh(R.salt, 'w', id, tag, keyIn, c).slice(0, 32));
-      return '';
-    }
-    function numCanon(x, dp) { return String(Math.floor(x * Math.pow(10, dp) + 0.5 + 1e-9)); }
-    function msgHTML(m) { return esc(m).replace(/&lt;(\/?su[bp])&gt;/g, '<$1>'); }   // a hint may hold <sup> or <sub>
 
     /* ---- where things are ---- */
     /* A room can have more than one level (R.levels: the Tea Room's IGCSE, IAL and IB layer, TODO 12p). The first level
@@ -1071,6 +1072,532 @@
       try { S.screen = 'file'; crender(false); } catch (e2) { S = cfresh(); crender(false); }
     }
     creport('resume');
+    window.__room = { state: function () { return S; }, sha256hex: sha256hex };
+  }
+
+  /* ================= rounds rooms (TODO 12v, 23 Dec 2026): the Roller Coaster Load Test and later investigation chains =================
+   A rounds room (R.kind === 'rounds') has version letters, any team sizes, and one job per device in each round. The device's
+   cards (R.devices[size][player].sets) are the same data whichever team size uses them. Each round opens when the device's own steps
+   for the one before are right; a finished round can be opened to read. Then every device fills in one report: team code,
+   evidence rows, ticks and three values, the verdict, and what the verdict unseals.
+     step      one or more locks. A step waits for the steps above it; in a step, a calculation waits for its Collect boxes
+     lock      parts: number, pick, ticks, text. Opens when every part is right. A Collect box (L.collect) is a lock of its own
+     packing   build_room.py's docstring: cards are wrapped (out of sight, not secret); what must not be read early is sealed
+               with the key K of the lock that comes before it
+     message   a planned slip's (L.slips), else "that looks rounded" (L.r), else the step's own (L.hint); texts in R.shared
+   The Results Board holds the values this device has found or collected. Nothing is sent to other devices. */
+  function roundsRoom() {
+    var S = (function () {
+      try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.locks && s.keys && s.drafts) return s; } catch (e) {}
+      return rfresh();
+    })();
+    // at: 0 the briefing, 1 to N the round in hand, N + 1 the report, N + 2 sent. screen: which of them is on show
+    function rfresh() { return { screen: 0, at: 0, locks: {}, keys: {}, drafts: {}, texts: {}, tries: {}, teacher: [] }; }
+    function rsave() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+    var resumed = !!(S.player && S.at > 0), memo = {}, LK = {};
+    var N = R.devices[String(R.teamSizes[0])][0].sets.length, REP = N + 1, SENT = N + 2;
+    var live = el('<p class="sr" aria-live="polite" id="room-live"></p>');
+    document.body.appendChild(live);
+
+    /* ---- the packed data ---- */
+    function open_(name, b64) {
+      if (!memo[name]) memo[name] = JSON.parse(unseal(hsh(R.salt, 'wrap', name), b64));
+      return memo[name];
+    }
+    function msg(code) { return open_('shared', R.shared).messages[code]; }
+    function D() { return R.data[S.version]; }
+    function me() { return R.devices[String(S.size)][S.player - 1]; }
+    function card(k) { var c = me().sets[k - 1]; return open_(S.version + '.' + c, D().sets[c]); }
+    function rep() { return open_(S.version + '.report' + S.size, D().reports[String(S.size)]); }
+    function sealed(X) {   // {by: lock id, c: sealed JSON}: null until that lock is open
+      var K = S.keys[X.by], n = 'seal|' + X.by + '|' + K;
+      if (!K) return null;
+      if (!memo[n]) memo[n] = JSON.parse(unseal(K, X.c));
+      return memo[n];
+    }
+    function ls(id) { return S.locks[id] || {}; }
+    function isOpen(L) { return !!ls(L.id).ok; }
+    function steps(k) { return card(k).steps.map(function (st) { return st.c ? sealed(st) : st; }); }   // null: not shown yet
+    function stepOpen(st) { return !!st && st.locks.every(isOpen); }
+    function roundOpen(k) { return steps(k).every(stepOpen); }
+    // the report's locks in page order, those that can be seen now
+    function repLocks() {
+      var P = rep(), out = [P.code.lock], b, v;
+      P.evidence.groups.forEach(function (g) { g.rows.forEach(function (r) { out = out.concat(r.collect || [], [r.lock]); }); });
+      out.push(P.budget.ticks);
+      b = sealed(P.budget.after); if (b) out.push(b.lock);
+      out.push(P.verdict.lock);
+      v = sealed(P.verdict.after); if (v) out.push(v.back.lock);
+      return out;
+    }
+    function rows() { var o = []; rep().evidence.groups.forEach(function (g) { o = o.concat(g.rows); }); return o; }
+
+    /* ---- text ---- */
+    function rt(s) {   // [[top|bottom]] is a stacked fraction
+      return String(s).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '<span class="frac"><span>$1</span><span class="sr"> over </span><span>$2</span></span>');
+    }
+    function para(s) { return s.split('\n').map(function (l) { return '<p>' + rt(l) + '</p>'; }).join(''); }
+    function list(a, tag) { return '<' + tag + ' class="facts">' + a.map(function (x) { return '<li>' + rt(x) + '</li>'; }).join('') + '</' + tag + '>'; }
+    function shownNumber(raw) {   // as the papers print it: 6000, 30 000, −4800
+      var s = String(raw).replace(/−/g, '-').replace(/\s/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.');
+      var m = s.match(/(-?)0*(\d+\.?\d*|\.\d+)/);
+      if (!m) return esc(raw);
+      var p = m[2].replace(/\.$/, '').split('.'), w = p[0] || '0';
+      if (w.length > 4) w = w.replace(/(\d)(?=(\d{3})+$)/g, '$1\u00a0');
+      return (m[1] ? '−' : '') + w + (p[1] ? '.' + p[1] : '');
+    }
+
+    /* ---- strip ---- */
+    function renderStrip() {
+      if (!S.player || !S.at) { strip.hidden = true; return; }
+      strip.hidden = false;
+      strip.setAttribute('aria-label', t('stripLabel'));
+      var h = '';
+      for (var k = 1; k <= SENT; k++) {
+        var ok = k <= S.at, cur = S.screen === k, n = '', done = k < S.at || k === SENT && S.at === SENT;
+        if (k <= N && ok) { var a = steps(k); n = '<small class="step-k"> ' + a.filter(stepOpen).length + '/' + a.length + '</small>'; done = a.every(stepOpen); }
+        h += '<li><button type="button" class="step ' + (ok ? (done ? 'done' : 'now') : 'locked') + (cur ? ' is-current' : '') + '" data-sc="' + k + '"' + (ok ? '' : ' disabled') +
+          (cur ? ' aria-current="step"' : '') + '><span class="step-n">' + esc(k <= N ? t('round', { n: k }) : k === REP ? t('safety') : t('sent')) + n + '</span></button></li>';
+      }
+      strip.innerHTML = h;
+    }
+    strip.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sc]');
+      if (b && !b.disabled) go(+b.dataset.sc);
+    });
+    function go(sc) { S.screen = sc; rsave(); rrender(true); }
+    function name(k) { return k <= N ? t('round', { n: k }) : 'the ' + t('safety'); }
+
+    /* ---- welcome ---- */
+    function renderWelcome() {
+      var opt = function (nm, v, on, lab, cls) {
+        return '<label class="' + cls + '"><input type="radio" name="' + nm + '" value="' + v + '"' + (on ? ' checked' : '') + '><span>' + esc(lab) + '</span></label>';
+      };
+      var ps = '';
+      for (var p = 1; p <= (S.pickSize || R.teamSizes[0]); p++) ps += opt('player', p, S.pickPlayer === p, t('playerOption', { p: p }), 'seg-opt');
+      app.innerHTML = '<section class="screen welcome"><div class="cols"><div class="briefing">' + scene('welcome') + '<h2 class="q-title" tabindex="-1">' + esc(R.title) + '</h2>' + para(R.welcome.text) + '</div>' +
+        '<form class="console signin" novalidate>' +
+        '<label class="field"><span>' + esc(t('teamName')) + '</span><input name="team" autocomplete="off" maxlength="40" value="' + esc(S.draftTeam || '') + '"></label>' +
+        '<label class="field"><span>' + esc(t('yourName')) + '</span><input name="name" autocomplete="off" maxlength="40" value="' + esc(S.draftName || '') + '"></label>' +
+        '<fieldset class="field"><legend>' + esc(t('versionLetter')) + '</legend><div class="seg">' + R.versions.map(function (v) { return opt('version', v, S.pickVersion === v, v, 'seg-opt'); }).join('') + '</div></fieldset>' +
+        '<fieldset class="field"><legend>' + esc(t('teamSize')) + '</legend><div class="seg">' + R.teamSizes.map(function (n) { return opt('size', n, S.pickSize === n, String(n), 'seg-opt'); }).join('') + '</div></fieldset>' +
+        '<fieldset class="field"><legend>' + esc(t('player')) + '</legend><div class="seg">' + ps + '</div></fieldset>' +
+        '<p class="form-msg" aria-live="polite"></p><button type="submit" class="btn btn-go">' + esc(t('open')) + '</button>' +
+        '<p class="under"><b>' + esc(R.welcome.under) + '</b></p></form></div></section>';
+      var form = app.querySelector('form');
+      screenLink();
+      form.addEventListener('input', function () { S.draftTeam = form.team.value; S.draftName = form.name.value; });
+      form.addEventListener('change', function (e) {
+        var v = e.target.value;
+        if (e.target.name === 'version') S.pickVersion = v;
+        if (e.target.name === 'player') S.pickPlayer = +v;
+        if (e.target.name === 'size') {
+          S.pickSize = +v;
+          if (S.pickPlayer > S.pickSize) S.pickPlayer = null;
+          renderWelcome();
+          app.querySelector('input[name=size]:checked').focus();
+        }
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var team = form.team.value.trim(), nm = form.name.value.trim(), q = function (n) { return form.querySelector('input[name=' + n + ']:checked'); };
+        var bad = !team ? ['team', 'needTeam'] : !nm ? ['name', 'needName'] : !q('version') ? ['version', 'needVersion'] : !q('size') ? ['size', 'needSize'] : !q('player') ? ['player', 'needPlayer'] : null;
+        if (bad) { form.querySelector('.form-msg').textContent = t(bad[1]); form.querySelector('input[name=' + bad[0] + ']').focus(); return; }
+        var v = q('version').value, size = +q('size').value, pl = +q('player').value;
+        S = rfresh();
+        S.team = team; S.name = nm; S.version = v; S.size = size; S.player = pl; S.started = Date.now();
+        rsave(); rrender(true); rreport('start');
+      });
+    }
+
+    /* ---- the incident report, the formula sheet, the Results Board ---- */
+    function briefHTML() {   // the two halves of the incident report
+      var B = R.brief, qs = B.questions.slice();
+      if (S.size === 7 && B.question3of7) qs[2] = B.question3of7;
+      return [B.story.map(para).join('') + list(qs, 'ol') + '<h3 class="subhead">' + B.trackHead + '</h3>' + figure(B.figure) + list(B.track, 'ol'),
+        '<h3 class="subhead">' + B.factsHead + '</h3>' + list(B.facts, 'ul') + '<h3 class="subhead">' + B.howHead + '</h3>' + list(B.how, 'ul')];
+    }
+    function renderBrief() {
+      var B = R.brief, H = briefHTML();
+      app.innerHTML = '<section class="screen question" aria-labelledby="q-title"><h2 id="q-title" class="q-title" tabindex="-1">' + esc(B.title) + '</h2><div class="cols"><div class="briefing">' + H[0] + '</div>' +
+        '<div class="console">' + H[1] + '<div class="words"><label for="tx-prediction"><b>' + B.predictionHead + '</b> ' + B.prediction + '</label>' + area('prediction', false) + '</div>' +
+        '<div class="next-row"><button type="button" class="btn btn-go" data-next="1">' + esc(B.start) + '</button></div></div></div></section>';
+      wire();
+    }
+    function formulaHTML() {
+      var F = R.formula;
+      return para(F.intro) + '<ul class="formulae">' + F.lines.map(function (l) { return '<li><span>' + rt(l[0]) + ',</span> <span class="sym">' + rt(l[1]) + '</span></li>'; }).join('') + '</ul>' + para(F.after);
+    }
+    function boardLines(Ls) {
+      var h = '';
+      Ls.forEach(function (L) {
+        var s = ls(L.id);
+        if (!s.ok || s.filled || s.own) return;
+        L.parts.forEach(function (p, i) {
+          if (p.k !== 'number' || !p.board || !s.entry || !s.entry[i]) return;
+          var pf = L.parts[1] && L.parts[1].pf ? ' · ' + (s.entry[1] === 'p' ? t('pass') : t('fail')) : '';
+          h += '<li><span>' + p.board + '</span> <b>' + shownNumber(s.entry[i]) + (p.unit ? (p.unit === '%' ? '%' : '\u00a0' + p.unit) : '') + pf + '</b></li>';
+        });
+      });
+      return h;
+    }
+    function boardHTML() {
+      var out = '';
+      for (var k = 1; k <= Math.min(S.at, REP); k++) {
+        var Ls = [];
+        if (k <= N) steps(k).forEach(function (st) { if (st) Ls = Ls.concat(st.locks); }); else Ls = repLocks();
+        var h = boardLines(Ls);
+        if (h) out += '<h3 class="subhead">' + esc(k <= N ? t('round', { n: k }) : t('safety')) + '</h3><ul class="results">' + h + '</ul>';
+      }
+      return para(R.board.intro) + (out || '<p class="board-empty">' + esc(R.board.empty) + '</p>');
+    }
+    var dlg = null;
+    function sheet(title, html, wide) {
+      if (!dlg) { dlg = document.createElement('dialog'); dlg.setAttribute('aria-labelledby', 'board-title'); document.body.appendChild(dlg); }
+      dlg.className = 'board' + (wide ? '' : ' board-narrow');
+      dlg.innerHTML = '<div class="board-head"><h2 id="board-title">' + esc(title) + '</h2><button type="button" class="btn btn-small btn-ghost" data-close>' + esc(t('close')) + '</button></div>' + html;
+      dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+      if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+      dlg.scrollTop = 0;
+      dlg.querySelector('[data-close]').focus();
+    }
+    function area(key, locked) {
+      return '<textarea id="tx-' + key + '" data-text="' + key + '" rows="3" maxlength="1200"' + (locked ? ' readonly' : '') + '>' + esc(S.texts[key] || '') + '</textarea>';
+    }
+
+    /* ---- a lock ---- */
+    function left(s) { return s.until ? Math.ceil((s.until - Date.now()) / 1000) : 0; }
+    function lockHTML(L, o) {   // o: {label: id of a text that names a box with no label of its own, waiting, own: a value filled in, row}
+      LK[L.id] = L;
+      var s = ls(L.id), done = !!s.ok, e = done ? s.entry || [] : S.drafts[L.id] || [], dis = done ? ' disabled' : '', one = L.parts.length === 1;
+      if (o.waiting) return '<div class="box is-waiting" data-id="' + L.id + '">' + (L.parts[0].label ? '<p class="part-label">' + L.parts[0].label + '</p>' : '') + '<p class="step-wait">' + esc(o.waiting) + '</p></div>';
+      var parts = L.parts.map(function (p, i) {
+        var dom = 'lk-' + L.id + '-' + i, v = e[i], lab = p.label || (p.how ? t('how') : p.pf ? t('passFail') : '');
+        if (p.k === 'number' || p.k === 'text') {
+          var fixed = i === 0 && o.own != null && !done;
+          if (fixed) v = o.own;
+          return '<div class="part">' + (p.label ? '<label class="part-label" for="' + dom + '">' + lab + '</label>' : '') + '<input id="' + dom + '" class="answer' + (p.k === 'text' ? ' answer-code' : '') + '" type="text" ' +
+            (p.k === 'text' ? 'autocapitalize="characters" maxlength="14"' : 'inputmode="' + (p.sign ? 'text' : 'decimal') + '"') + (p.label ? '' : ' aria-labelledby="' + o.label + '"') +
+            ' autocomplete="off" spellcheck="false" value="' + esc(done && p.k === 'number' && v ? shownNumber(v) : v || '') + '"' + dis + (fixed ? ' readonly' : '') + '></div>';
+        }
+        var many = p.k === 'ticks', long = p.options.some(function (x) { return x[1].length > 26; });
+        return '<fieldset class="part picker' + (p.pf ? ' pf' : '') + (!lab ? ' bare' : '') + '"' + (lab ? '' : ' aria-labelledby="' + o.label + '"') + '>' + (lab ? '<legend' + (p.pf ? ' class="sr"' : '') + '>' + lab + '</legend>' : '') +
+          '<div class="' + (long ? 'choice-list' : 'seg') + '">' + p.options.map(function (x) {
+            var on = many ? (v || []).indexOf(x[0]) >= 0 : v === x[0];
+            return '<label class="seg-opt' + (many ? ' tick' : '') + '"><input type="' + (many ? 'checkbox' : 'radio') + '" name="' + dom + '" value="' + x[0] + '"' + (on ? ' checked' : '') + dis + '><span>' + x[1] + '</span></label>';
+          }).join('') + '</div></fieldset>';
+      }).join('');
+      var l = left(s), after = done && L.seals && S.keys[L.id] ? unseal(S.keys[L.id], L.seals) : done && L.opens ? L.opens : '';
+      return '<div class="box' + (done ? ' is-open' : '') + (one ? ' one' : '') + (o.row ? ' row' : '') + '" data-id="' + L.id + '"><div class="parts">' + parts + '</div>' +
+        (done ? '' : '<button type="button" class="btn btn-unlock" data-unlock="' + L.id + '"' + (l > 0 ? ' disabled data-closed' : '') + '>' + esc(l > 0 ? t('closedFor', { s: l }) : t('check')) + '</button>') +
+        '<p class="lock-msg' + (done ? ' ok' + (s.filled ? ' filled' : '') : s.msg ? ' bad' : '') + '">' + esc(done ? (s.teacher ? t('openedByTeacher') : s.filled ? t('filled') : t('correct')) : s.msg || '') + '</p>' +
+        (after ? '<p class="code-piece note">' + after + '</p>' : '') + '</div>';
+    }
+    function stepHTML(st, waiting) {
+      var done = stepOpen(st), id = 'st-' + st.n, col = st.locks.some(function (L) { return L.collect; });
+      var tx = st.text ? '<p class="step-text" id="' + id + '">' + rt(st.text) + '</p>' : '', body = '', ready = st.locks.every(function (L) { return !L.collect || isOpen(L); }), said = false;
+      if (waiting) body = '<p class="step-wait">' + esc(waiting) + '</p>';
+      else st.locks.forEach(function (L) {
+        if (L.collect && !said) { said = true; body += '<p class="collect-line">' + esc(t('collect')) + '</p>'; }
+        body += lockHTML(L, { label: id, waiting: !L.collect && col && !ready ? t('boxWaits') : null });
+      });
+      return '<div class="lock step-card' + (done ? ' is-open' : '') + (waiting ? ' is-waiting' : '') + '"><div class="lock-head">' + (done ? SVG_OPEN : SVG_LOCK) + '<h3 class="lock-prompt">' + esc(t('step', { n: st.n })) + '</h3></div>' + tx + body + '</div>';
+    }
+
+    /* ---- checking an answer ---- */
+    function partCanon(p, v) {
+      if (p.k === 'number') { var x = firstNumber(v); return x === null ? null : numCanon(x, p.dp); }
+      if (p.k === 'text') return String(v).toUpperCase().replace(/[^A-Z0-9]/g, '') || null;
+      if (p.k === 'ticks') return v.slice().sort().join('+');
+      return v;
+    }
+    function inList(hs, x) { for (var i = 0; i < hs.length; i += 10) if (hs.substr(i, 10) === x) return i / 10; return -1; }
+    function h10() { return hsh.apply(null, arguments).slice(0, 10); }
+    function read(L, box) {
+      return L.parts.map(function (p, i) {
+        var dom = 'lk-' + L.id + '-' + i;
+        if (p.k === 'number' || p.k === 'text') return box.querySelector('[id="' + dom + '"]').value;
+        var on = [].map.call(box.querySelectorAll('input[name="' + dom + '"]:checked'), function (c) { return c.value; });
+        return p.k === 'ticks' ? on : on[0] || null;
+      });
+    }
+    function tryLock(L, box) {
+      var s = S.locks[L.id] || {}, m = box.querySelector('.lock-msg'), e = read(L, box), need = null;
+      if (s.ok || left(s) > 0) return;
+      L.parts.forEach(function (p, i) {
+        if (need) return;
+        if (p.k === 'number' || p.k === 'text') { if (!e[i].trim() || partCanon(p, e[i]) === null) need = 'empty'; }
+        else if (p.k === 'ticks') { if (e[i].length !== p.count) need = 'tickThree'; }
+        else if (!e[i]) need = 'pickAll';
+      });
+      if (need) { m.className = 'lock-msg'; m.textContent = t(need); live.textContent = t(need); return; }
+      var cs = e.map(function (v, i) { return partCanon(L.parts[i], v); }), canon = cs.join('|'), ki = L.key ? S.keys[L.key] || '' : '';
+      var at = inList(L.ok.h, h10(R.salt, L.id, ki, canon));
+      s.entry = e;
+      if (at >= 0) {
+        s.ok = true; delete s.msg; delete s.until;
+        if (L.ok.w) S.keys[L.id] = hx(L.ok.w.substr(at * 32, 32), hsh(R.salt, 'w', L.id, ki, canon).slice(0, 32));
+        if (box.querySelector('input.answer[readonly]')) s.own = true;
+        S.locks[L.id] = s; delete S.drafts[L.id];
+        rsave(); rrender(false); rreport('ok');
+        var nb = boxOf(L.id); if (nb) nb.classList.add('just-opened');
+        live.textContent = t('correct');
+        focusNext(L.id);
+        return;
+      }
+      var code = null;
+      (L.slips || []).some(function (g, i) {
+        var c = g.p < 0 ? canon : g.dp != null ? numCanon(firstNumber(e[g.p]), g.dp) : cs[g.p];
+        var x = g.p < 0 ? h10(R.salt, L.id, 's' + i, ki, c) : h10(R.salt, L.id, 's' + i, c);
+        if (inList(g.h, x) >= 0) code = g.m;
+        return !!code;
+      });
+      if (!code && L.r && inList(L.r, h10(R.salt, L.id, 'r', canon)) >= 0) code = 'R-1';
+      s.msg = msg(code || L.hint) + (L.tail ? ' ' + msg(L.tail) : '');
+      if (L.lockout) s.until = Date.now() + L.lockout * 1000;
+      S.tries[L.id] = (S.tries[L.id] || 0) + 1;
+      S.locks[L.id] = s; S.drafts[L.id] = e;
+      rsave(); rreport('wrong'); rrender(false);
+      live.textContent = s.msg;
+      var b2 = boxOf(L.id);
+      if (b2) { b2.classList.add('wrong'); var f = b2.querySelector('input:not([disabled]):not([readonly])'); if (f) f.focus({ preventScroll: true }); }
+    }
+    function boxOf(id) { return app.querySelector('.box[data-id="' + id + '"]'); }
+    function focusNext(id) {
+      var all = [].slice.call(app.querySelectorAll('.box, [data-next]')), i = all.indexOf(boxOf(id)), f = null;
+      all.slice(i + 1).concat(all.slice(0, i)).some(function (b) {
+        f = b.matches('[data-next]') ? b : b.matches('.is-open, .is-waiting') ? null : b.querySelector('input:not([disabled]):not([readonly])');
+        return !!f;
+      });
+      if (f) f.focus();
+    }
+    function wire() {
+      app.querySelectorAll('.box').forEach(function (box) {
+        var L = LK[box.dataset.id], b = box.querySelector('[data-unlock]');
+        if (!b) return;
+        b.addEventListener('click', function () { tryLock(L, box); });
+        box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); tryLock(L, box); } });
+        var keep = function () { S.drafts[L.id] = read(L, box); rsave(); };   // what is typed but not checked survives another box opening, or a reload
+        box.addEventListener('input', keep); box.addEventListener('change', keep);
+      });
+      app.querySelectorAll('[data-text]').forEach(function (a) { a.addEventListener('input', function () { S.texts[a.dataset.text] = a.value; rsave(); }); });
+      app.querySelectorAll('[data-next]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var to = +b.dataset.next, was = S.at;
+          if (to > S.at) S.at = to;
+          if (S.at === SENT && !S.finished) S.finished = Date.now();
+          go(to);
+          if (S.at > was) rreport(to === SENT ? 'finish' : 'next');
+        });
+      });
+    }
+
+    /* ---- a round ---- */
+    function renderRound(k) {
+      var C = card(k), past = k < S.at, ok = true, foot = '';
+      var html = steps(k).map(function (st, i) {
+        if (!st) { ok = false; return ''; }
+        var h = stepHTML(st, ok ? null : t('stepWaits', { p: i }));
+        ok = ok && stepOpen(st);
+        return h;
+      }).join('');
+      var pc = ok && C.piece ? sealed(C.piece) : null;
+      if (ok && k < N && !past) foot = '<div class="done-box"><p>' + esc(t('roundDone', { n: k })) + '</p><button type="button" class="btn btn-go" data-next="' + (k + 1) + '">' + esc(t('startRound', { n: k + 1 })) + '</button></div>';
+      if (pc) foot = '<div class="done-box"><p class="code-piece">' + esc(t('piece', { c: pc.c, pos: UI.positions[pc.pos - 1] })) + '</p>' + (past ? '' : '<p>' + esc(t('pieceMore')) + '</p><button type="button" class="btn btn-go" data-next="' + REP + '">' + esc(t('openReport')) + '</button>') + '</div>';
+      var hold = me().holds ? '<div class="holds"><h3 class="subhead">' + esc(R.holds.title) + '</h3>' + me().holds.map(function (x) { return '<p>' + open_(S.version + '.sheet' + x, D().sheets[x]) + '</p>'; }).join('') + '<p>' + esc(R.holds.after) + '</p></div>' : '';
+      app.innerHTML = '<section class="screen question" aria-labelledby="q-title">' + resumeHTML() + '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(t('roundTitle', { n: k, title: C.title })) + '</h2>' + reading(past) +
+        '<div class="cols"><div class="briefing stay">' + scene(C.scene) + para(C.intro) + (C.facts ? list(C.facts, 'ul') : '') + hold + '</div><div class="console">' + html + foot +
+        '<div class="lock waitbox words"><label for="tx-wait' + k + '"><b>' + esc(t('wait')) + '</b> ' + rt(C.wait) + '</label>' + area('wait' + k, past) + '<p class="small-note">' + esc(t('notMarked')) + '</p></div></div></div>' +
+        (ok || past ? '' : teacherBox()) + '</section>';
+      wire(); wireTeacher();
+    }
+    function reading(past) {
+      return past ? '<p class="viewing">' + esc(t('reading')) + ' <button type="button" class="btn btn-small btn-ghost" data-next="' + S.at + '">' + esc(t('backTo', { x: S.at === SENT ? 'your report' : name(S.at) })) + '</button></p>' : '';
+    }
+    function resumeHTML() {
+      if (!resumed) return '';
+      resumed = false;
+      return '<div class="resume"><span>' + esc(t('resume')) + '</span></div>';
+    }
+
+    /* ---- the report every device fills in ---- */
+    function from(ref) {   // [lock id, part] of a step on this device: its value, if that step is open
+      var s = ref && ls(ref[0]);
+      return s && s.ok && s.entry && s.entry[ref[1]] ? s.entry[ref[1]] : null;
+    }
+    function fillBoxes() {   // a Collect box whose value is already on this device's board opens by itself
+      rows().forEach(function (r) {
+        (r.collect || []).forEach(function (L) {
+          var v = isOpen(L) ? null : from((L.fill || {})[S.player]);
+          if (v != null) { S.locks[L.id] = { ok: true, filled: true, entry: [v] }; rsave(); }
+        });
+      });
+    }
+    function renderReport() {
+      var P = rep(), past = S.at > REP, ok = isOpen(P.code.lock), wait = t('sectionWaits');
+      if (ok) fillBoxes();
+      var sec = function (title, body, done, waits) {
+        return '<div class="lock step-card' + (done ? ' is-open' : '') + (waits ? ' is-waiting' : '') + '"><div class="lock-head">' + (done ? SVG_OPEN : SVG_LOCK) + '<h3 class="lock-prompt">' + esc(title) + '</h3></div>' + (waits ? '<p class="step-wait">' + esc(wait) + '</p>' : body) + '</div>';
+      };
+      var tx = function (id, s) { return '<p class="step-text" id="' + id + '">' + s + '</p>'; };
+      var html = sec(P.code.title, tx('rp-code', P.code.text) + lockHTML(P.code.lock, {}), ok, false);
+      var E = P.evidence, evid = E.groups.map(function (g) {
+        return '<h4 class="subhead">' + esc(g.head) + '</h4>' + g.rows.map(function (r) {
+          var cs = r.collect || [], ready = cs.every(isOpen);
+          return (r.intro ? '<p class="step-text">' + r.intro + '</p><p class="collect-line">' + esc(t('collect')) + '</p>' : '') + cs.map(function (L) { return lockHTML(L, { row: true }); }).join('') +
+            lockHTML(r.lock, { row: true, own: from((r.own || {})[S.player]), waiting: ready ? null : t('boxWaits') });
+        }).join('');
+      }).join('');
+      var eok = ok && rows().every(function (r) { return isOpen(r.lock); });
+      html += sec(E.title, tx('rp-ev', E.text) + evid, eok, !ok);
+      var B = P.budget, tk = isOpen(B.ticks), V3 = sealed(B.after), bok = tk && V3 && isOpen(V3.lock);
+      html += sec(B.title, tx('rp-tick', B.text) + lockHTML(B.ticks, { label: 'rp-tick' }) + (V3 ? tx('rp-val', V3.text) + lockHTML(V3.lock, {}) : ''), bok, !eok);
+      var V = P.verdict, A = sealed(V.after);
+      html += sec(V.title, lockHTML(V.lock, {}).replace('<fieldset', '<p class="step-text">' + esc(V.judge) + '</p><fieldset') + (A ? '<p class="code-piece note">' + esc(A.accepted) + '</p>' : ''), isOpen(V.lock), !bok);
+      if (A) {
+        var done = isOpen(A.back.lock);
+        html += sec(A.back.title, tx('rp-back', A.back.text) + lockHTML(A.back.lock, { label: 'rp-back' }), done, false);
+        html += '<div class="lock waitbox words"><h3 class="lock-prompt">' + esc(A.words.title) + '</h3><label for="tx-words">' + A.words.text + '</label>' + area('words', past) + '</div>';
+        if (done && !past) html += '<div class="done-box"><button type="button" class="btn btn-go" data-next="' + SENT + '">' + esc(A.send) + '</button></div>';
+      }
+      app.innerHTML = '<section class="screen question" aria-labelledby="q-title">' + resumeHTML() + '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(P.title) + '</h2>' + reading(past) +
+        '<div class="cols report-cols"><div class="briefing stay"><h3 class="subhead board-h">' + esc(R.board.title) + '</h3>' + boardHTML() + '</div><div class="console">' + html + '</div></div>' + (past || A && isOpen(A.back.lock) ? '' : teacherBox()) + '</section>';
+      wire(); wireTeacher();
+    }
+
+    /* ---- teacher unlock: opens the first box on this screen that isn't open yet, with the Master Map's value in it ---- */
+    function teacherBox() {
+      return '<details class="teacher"><summary>' + esc(t('teacherLink')) + '</summary><div class="teacher-row"><label for="tp">' + esc(t('teacherPrompt')) + '</label>' +
+        '<input id="tp" type="password" autocomplete="off"><button type="button" class="btn btn-small" data-teacher>' + esc(t('teacherOpen')) + '</button></div><p class="lock-msg" aria-live="polite"></p></details>';
+    }
+    function wireTeacher() {
+      var tb = app.querySelector('[data-teacher]'), tp = app.querySelector('#tp');
+      if (!tb) return;
+      var goT = function () {
+        var m = tb.parentNode.nextElementSibling, pass = tp.value.trim().toLowerCase(), b = app.querySelector('.box:not(.is-open):not(.is-waiting)');
+        if (h16(R.salt, 'teacher', pass) !== R.teacherHash) { m.className = 'lock-msg bad'; m.textContent = t('teacherWrong'); tp.select(); return; }
+        if (!b) return;
+        var L = LK[b.dataset.id], K = hx(L.wt, hsh(R.salt, 'w', L.id, 'teacher', pass).slice(0, 32));
+        if (L.ok.w) S.keys[L.id] = K;
+        S.locks[L.id] = { ok: true, teacher: true, entry: JSON.parse(unseal(K, L.ans)) };
+        S.teacher.push(L.id); delete S.drafts[L.id];
+        rsave(); rrender(false); rreport('teacher');
+        var d = app.querySelector('details.teacher'); if (d) { d.open = true; d.querySelector('input').focus(); }
+      };
+      tb.addEventListener('click', goT);
+      tp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goT(); } });
+    }
+
+    /* ---- the last screen ---- */
+    function whereIs(id) {   // "Round 2, step 3", or the report's part
+      var out = '', P = rep();
+      for (var k = 1; k <= N; k++) steps(k).forEach(function (st) { if (st) st.locks.forEach(function (L) { if (L.id === id) out = t('stepName', { r: k, n: st.n }); }); });
+      if (out) return out;
+      var b = sealed(P.budget.after), v = sealed(P.verdict.after), part = id === P.code.lock.id ? P.code : id === P.verdict.lock.id ? P.verdict : v && id === v.back.lock.id ? v.back : id === P.budget.ticks.id || b && id === b.lock.id ? P.budget : P.evidence;
+      return t('safety') + ', ' + part.title.replace(/^\d\. /, '').replace(/^T/, 't');
+    }
+    function stageLocks(k) { var o = []; if (k <= N) steps(k).forEach(function (st) { if (st) o = o.concat(st.locks); }); else o = repLocks(); return o; }
+    function stageTries(k) { return stageLocks(k).reduce(function (a, L) { return a + (S.tries[L.id] || 0); }, 0); }
+    // from the Master Map's value of every number this device worked out in its rounds, so any accepted answer gives the same code
+    function roundsCode() {
+      var out = [];
+      for (var k = 1; k <= N; k++) stageLocks(k).forEach(function (L) {
+        if (!L.chk) return;
+        if (ls(L.id).teacher || !S.keys[L.id]) { out.push('T'); return; }
+        JSON.parse(unseal(S.keys[L.id], L.ans)).forEach(function (a) { out.push(String(firstNumber(a))); });
+      });
+      var hex = hsh.apply(null, [R.salt, 'check', S.version, S.size, S.player].concat(out)), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
+      for (var i = 0; i < 6; i++) c += A[parseInt(hex.substr(i * 2, 2), 16) % 32];
+      return c;
+    }
+    function said(key) { var x = (S.texts[key] || '').trim(); return x ? esc(x).replace(/\n/g, '<br>') : '<span class="nothing">' + esc(t('nothing')) + '</span>'; }
+    function renderSent() {
+      var F = R.final, tries = '', waits = '', row = function (k, v, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(t(k)) + '</th><td>' + v + '</td></tr>'; };
+      for (var k = 1; k <= REP; k++) tries += '<span class="try"><b>' + esc(k <= N ? t('round', { n: k }) : t('safety')) + '</b> ' + stageTries(k) + '</span>';
+      for (k = 1; k <= N; k++) waits += '<p><b>' + esc(t('round', { n: k })) + '.</b> <span class="asked">' + rt(card(k).wait) + '</span><br>' + said('wait' + k) + '</p>';
+      app.innerHTML = '<section class="screen report" aria-labelledby="q-title"><h2 id="q-title" class="q-title" tabindex="-1">' + esc(F.title) + '</h2>' +
+        '<div class="cols"><div class="console"><p class="report-show">' + esc(F.show) + '</p><table class="report-table">' +
+        row('rTeam', esc(S.team)) + row('rName', esc(S.name) + ' &middot; ' + esc(t('playerOption', { p: S.player }))) + row('rVersion', esc(S.version)) + row('rSize', String(S.size)) +
+        row('rFinished', esc(when(S.finished))) + row('rTime', esc(duration(S.finished - S.started))) + row('rTries', '<span class="tries">' + tries + '</span>') +
+        row('rTeacher', esc(S.teacher.length ? S.teacher.map(whereIs).filter(function (x, i, a) { return a.indexOf(x) === i; }).join('; ') : t('none')), S.teacher.length ? 'flag' : '') +
+        row('rCode', '<span class="check-code">' + roundsCode() + '</span>') + '</table></div>' +
+        '<div class="briefing">' + scene('final') + '<div class="beside"><div><h3 class="subhead">' + esc(t('rPrediction')) + '</h3><p>' + said('prediction') + '</p></div><div><h3 class="subhead">' + esc(t('rWords')) + '</h3><p>' + said('words') + '</p></div></div>' +
+        '<h3 class="subhead">' + esc(t('rWaits')) + '</h3>' + waits +
+        '<div class="words extension"><label for="tx-extension"><b>' + esc(F.extensionHead) + '</b> ' + rt(F.extension) + '</label>' + area('extension', false) + '</div></div></div></section>';
+      wire();
+    }
+
+    /* ---- live progress to the teacher screen (12d): stages 1 to N are the rounds, N + 1 the report once it is sent ---- */
+    function rreport(ev) {
+      if (!LESSON || !S.player) return;
+      var done = [], tries = {}, teach = [], at = 0;
+      for (var k = 1; k <= Math.min(S.at, REP); k++) {
+        if (k <= N ? roundOpen(k) : S.at === SENT) done.push(k);
+        tries[k] = stageTries(k);
+        if (stageLocks(k).some(function (L) { return ls(L.id).teacher; })) teach.push(k);
+      }
+      while (done.indexOf(at + 1) >= 0) at++;
+      var body = JSON.stringify({ lesson: LESSON, room: R.room, ev: ev, team: S.team, size: S.size, player: S.player, system: t('versionTag', { v: S.version }), at: at, done: done, tries: tries, teacher: teach, started: S.started || 0, finished: S.finished || 0 });
+      try { fetch(PURL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body }).catch(function () {}); } catch (e) {}
+    }
+    if (LESSON) setInterval(function () { if (!document.hidden) rreport('beat'); }, 30000);
+
+    /* ---- page ---- */
+    function rrender(focus) {
+      if (S.screen > S.at || S.at && !S.screen) S.screen = S.at;
+      LK = {};
+      renderStrip();
+      if (!S.player) renderWelcome();
+      else if (!S.at) renderBrief();
+      else if (S.screen <= N) renderRound(S.screen);
+      else if (S.screen === REP) renderReport();
+      else renderSent();
+      var tools = document.getElementById('room-tools');
+      tools.hidden = !S.player;
+      tools.querySelector('.case-tag').textContent = S.player ? t('tag', { v: S.version, n: S.size }) : '';
+      if (focus) {
+        var hd = app.querySelector('.q-title');
+        if (hd) hd.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    }
+    setInterval(function () {   // lockout countdowns
+      app.querySelectorAll('[data-closed]').forEach(function (b) {
+        var l = left(ls(b.dataset.unlock));
+        if (l > 0) b.textContent = t('closedFor', { s: l });
+        else { b.disabled = false; b.removeAttribute('data-closed'); b.textContent = t('check'); }
+      });
+    }, 500);
+
+    (function tools() {
+      var tl = document.getElementById('room-tools');
+      tl.innerHTML = (LESSON ? '<span class="lesson-tag" title="This game is reporting to your teacher\'s screen">' + esc(t('lessonTag', { c: LESSON })) + '</span>' : '') +
+        '<span class="case-tag"></span><button type="button" class="btn btn-small" data-sheet="board">' + esc(t('board')) + '</button>' +
+        '<button type="button" class="btn btn-small btn-ghost" data-sheet="formula">' + esc(t('formula')) + '</button><button type="button" class="btn btn-small btn-ghost" data-sheet="brief">' + esc(t('brief')) + '</button>' +
+        '<button type="button" class="btn btn-small btn-ghost" data-restart>' + esc(t('restart')) + '</button>' +
+        '<div class="confirm" hidden><p>' + esc(t('restartConfirm')) + '</p><button type="button" class="btn btn-small btn-danger" data-yes>' + esc(t('confirmRestart')) + '</button><button type="button" class="btn btn-small btn-ghost" data-no>' + esc(t('cancel')) + '</button></div>';
+      tl.classList.add('many');
+      tl.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-sheet]');
+        if (!b) return;
+        if (b.dataset.sheet === 'board') sheet(R.board.title, boardHTML());
+        else if (b.dataset.sheet === 'formula') sheet(R.formula.title, formulaHTML());
+        else { var H = briefHTML(); sheet(R.brief.title, '<div class="cols"><div>' + H[0] + '</div><div>' + H[1] + '</div></div>', true); }
+      });
+      var box = tl.querySelector('.confirm'), rb = tl.querySelector('[data-restart]');
+      rb.addEventListener('click', function () { box.hidden = false; rb.hidden = true; tl.querySelector('[data-no]').focus(); });
+      tl.querySelector('[data-no]').addEventListener('click', function () { box.hidden = true; rb.hidden = false; rb.focus(); });
+      tl.querySelector('[data-yes]').addEventListener('click', function () {
+        box.hidden = true; rb.hidden = false;
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        S = rfresh(); rrender(true);
+        var f = app.querySelector('input[name=team]'); if (f) f.focus();
+      });
+    })();
+
+    // a saved game that can't be shown must not leave a blank page
+    try { rrender(false); } catch (e1) { S = rfresh(); rrender(false); }
+    rreport('resume');
     window.__room = { state: function () { return S; }, sha256hex: sha256hex };
   }
 })();
