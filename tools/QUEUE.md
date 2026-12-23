@@ -318,7 +318,8 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 12p **[Opus high]** IAL and IB layer: build and tests *after 12f, 12al, 12ar, 12l and 12as* (done, PC, 21 Dec 2026: IAL, SL and HL in the room, hidden from students until 12r; all tests pass)
 - [x] 12at **[Opus medium]** IAL and IB layer: Word files (Student Text, Answer Key, Help Sheet) *after 12p* (done, PC, 21 Dec 2026: five files, one set for IAL, SL and HL; all checks pass)
 - [x] 12q **[Opus high]** IAL and IB layer: integrity check per level, fresh chat *after 12p and 12at* (done, PC, 22 Dec 2026: the layer is right; 3 small wording decisions, applied by 12au)
-- [>] 12au **[Opus high]** IAL and IB layer: apply the integrity check (running, Group tasks, 23 Dec 2026) *after 12q* (Alex answered 22 Dec 2026: all 3 decisions as recommended)
+- [x] 12au **[Opus high]** IAL and IB layer: apply the integrity check (done, Group tasks, 23 Dec 2026: hints, one label and the Word files; no answer or check code changed; all tests pass; 12r, Alex's play-through, is ready) *after 12q* (Alex answered 22 Dec 2026: all 3 decisions as recommended)
+  - To review: 4 small choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Radioactivity Whodunnit\Radioactivity Whodunnit - IAL and IB Integrity Check (12q).md`
 
 **Roller Coaster Load Test**
 
