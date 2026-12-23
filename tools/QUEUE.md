@@ -423,7 +423,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12an **[Fable high / Opus high]** Space probe: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) (done, Group tasks, 22 Dec 2026: the numbers, ranges, verdicts and planned slips hold and the two docs agree; 12 findings, 5 to fix before the build; nothing changed, 12ay applies it) *after 12aa* (the 13 decisions accepted by Alex, 22 Dec 2026)
 - [x] 12ay **[Opus high]** Space probe: apply the written-design check (done, Group tasks, 23 Dec 2026: decisions 1 to 10 and 12 and finding 12 in both v2 docs; the Roller Coaster's five faults looked for and fixed here too; no verdict changed; all three check scripts pass; 12ab is ready) *after 12an*
   - To review: 9 choices taken as recommended, numbers 19 to 27 under "Taken as recommended (two-day run)" in `Group Work\Space Probe\Space Probe - Master Map v2.md`
-- [>] 12ab **[Opus high]** Space probe: build and tests (running, Group tasks, 23 Dec 2026) *after 12ay and 12z*
+- [x] 12ab **[Opus high]** Space probe: build and tests (done, Group tasks, 23 Dec 2026: `escape-rooms/halcyon/`, card hidden from students; the engine's rounds rooms extended; all tests of all four rooms pass; 12az is ready) *after 12ay and 12z*
+  - To review: 18 build choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Space Probe\HTML build\README.md`
 - [ ] 12az **[Opus medium]** Space probe: Word files *after 12ab*
 - [ ] 12ac **[Opus high]** Space probe: integrity check, fresh chat *after 12az*
 - [ ] 12ba **[Opus high]** Space probe: apply the integrity check *after 12ac*

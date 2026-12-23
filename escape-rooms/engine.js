@@ -1,4 +1,4 @@
-/* Escape-room engine (Physics Workout, TODO 12c, 12 Dec 2026; case rooms added 21 Dec 2026, TODO 12l; rounds rooms 23 Dec 2026, TODO 12v).
+/* Escape-room engine (Physics Workout, TODO 12c, 12 Dec 2026; case rooms added 21 Dec 2026, TODO 12l; rounds rooms 23 Dec 2026, TODO 12v and 12ab).
    One engine for every HTML escape room: a room is window.ROOM (made by build_room.py from the
    room's source on Alex's PC) plus its pictures. The room page loads engine.css, room.js, then this.
    Locks hold salted SHA-256 hashes only. The clean-up of an answer here must match build_room.py:
@@ -61,15 +61,16 @@
   function hsh() { return sha256hex(Array.prototype.join.call(arguments, '|')); }
 
   /* ---------- answers ---------- */
-  function firstNumber(s) {
+  function numText(s) {   // the first number in an entry, as text: '-8.20'
     s = String(s).replace(/−/g, '-').replace(/\s/g, '');
     // a comma straight after a single leading 0 is a decimal comma (0,125), because no grouped number starts that way
     s = s.replace(/(^|[^\d.,])0,(?=\d)/g, function (m, before) { return before + '0.'; });
     // a comma followed by exactly three digits is a thousands comma (1,012.6); any other comma is a decimal point (81,28)
     s = s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.');
     var m = s.match(/-?(?:\d+\.?\d*|\.\d+)/);
-    return m ? parseFloat(m[0]) : null;
+    return m ? m[0] : null;
   }
+  function firstNumber(s) { var m = numText(s); return m === null ? null : parseFloat(m); }
   function canon(lock, raw) {
     if (lock.kind === 'number') {
       var x = firstNumber(raw);
@@ -1087,7 +1088,16 @@
      packing   build_room.py's docstring: cards are wrapped (out of sight, not secret); what must not be read early is sealed
                with the key K of the lock that comes before it
      message   a planned slip's (L.slips), else "that looks rounded" (L.r), else the step's own (L.hint); texts in R.shared
-   The Results Board holds the values this device has found or collected. Nothing is sent to other devices. */
+   The Results Board holds the values this device has found or collected. Nothing is sent to other devices.
+   Added for the deep-space probe (12ab). Each is used only where a room's data asks for it:
+     number part   post, note: what is printed beside the box (a power of ten and the unit; how to round) · dc: one comma is a decimal
+                   comma (a box that asks for 3 decimal places) · fix: a right entry is kept, and shown on the board, at the box's places
+     pick part     rot: the options are moved round by the player's number less one · how: 'from' asks "Where does it come from?"
+     ticks part    no count: one tick or more
+     lock          rule: 'calc' or 'box': which message shows is worked out by ruleCode(), below · fill: {player: [[lock, part], ...]}
+     text          blocks(): a card's body, a data panel, the briefing's two halves or the formula list as paragraphs, lists, figures, tables
+     report        with no budget and no last calculation; a row that fills in from any step on the device and opens by itself
+     after it      the last screen's words, and extra screens opened from it, all sealed with the verdict's key (A.final, A.extras) */
   function roundsRoom() {
     var S = (function () {
       try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.locks && s.keys && s.drafts) return s; } catch (e) {}
@@ -1100,6 +1110,7 @@
     var N = R.devices[String(R.teamSizes[0])][0].sets.length, REP = N + 1, SENT = N + 2;
     var live = el('<p class="sr" aria-live="polite" id="room-live"></p>');
     document.body.appendChild(live);
+    if (R.ahead) app.classList.add('roomy');
 
     /* ---- the packed data ---- */
     function open_(name, b64) {
@@ -1126,10 +1137,12 @@
     function repLocks() {
       var P = rep(), out = [P.code.lock], b, v;
       P.evidence.groups.forEach(function (g) { g.rows.forEach(function (r) { out = out.concat(r.collect || [], [r.lock]); }); });
-      out.push(P.budget.ticks);
-      b = sealed(P.budget.after); if (b) out.push(b.lock);
+      if (P.budget) {
+        out.push(P.budget.ticks);
+        b = sealed(P.budget.after); if (b) out.push(b.lock);
+      }
       out.push(P.verdict.lock);
-      v = sealed(P.verdict.after); if (v) out.push(v.back.lock);
+      v = sealed(P.verdict.after); if (v && v.back) out.push(v.back.lock);
       return out;
     }
     function rows() { var o = []; rep().evidence.groups.forEach(function (g) { o = o.concat(g.rows); }); return o; }
@@ -1140,6 +1153,15 @@
     }
     function para(s) { return s.split('\n').map(function (l) { return '<p>' + rt(l) + '</p>'; }).join(''); }
     function list(a, tag) { return '<' + tag + ' class="facts">' + a.map(function (x) { return '<li>' + rt(x) + '</li>'; }).join('') + '</' + tag + '>'; }
+    function blocks(B) {
+      return B.map(function (b) {
+        return b.h ? '<h3 class="subhead">' + b.h + '</h3>' : b.sh ? '<h4 class="subhead minor">' + b.sh + '</h4>' : b.fig ? figure(b.fig) : b.table ? table2(b.table) :
+          b.beside ? '<div class="fig-beside">' + blocks([b.beside[0]]) + '<div>' + blocks(b.beside.slice(1)) + '</div></div>' : b.ul ? list(b.ul, 'ul') : b.ol ? list(b.ol, 'ol') : para(b.p);
+      }).join('');
+    }
+    function table2(T) {   // rows with their label first; on a phone each row stands on end, beside the next
+      return '<table class="flip">' + T.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+    }
     function shownNumber(raw) {   // as the papers print it: 6000, 30 000, −4800
       var s = String(raw).replace(/−/g, '-').replace(/\s/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.');
       var m = s.match(/(-?)0*(\d+\.?\d*|\.\d+)/);
@@ -1167,7 +1189,7 @@
       var b = e.target.closest('[data-sc]');
       if (b && !b.disabled) go(+b.dataset.sc);
     });
-    function go(sc) { S.screen = sc; rsave(); rrender(true); }
+    function go(sc) { S.screen = sc; delete S.extra; rsave(); rrender(true); }
     function name(k) { return k <= N ? t('round', { n: k }) : 'the ' + t('safety'); }
 
     /* ---- welcome ---- */
@@ -1214,7 +1236,9 @@
 
     /* ---- the incident report, the formula sheet, the Results Board ---- */
     function briefHTML() {   // the two halves of the incident report
-      var B = R.brief, qs = B.questions.slice();
+      var B = R.brief;
+      if (B.left) return [blocks(B.left), blocks(B.right)];
+      var qs = B.questions.slice();
       if (S.size === 7 && B.question3of7) qs[2] = B.question3of7;
       return [B.story.map(para).join('') + list(qs, 'ol') + '<h3 class="subhead">' + B.trackHead + '</h3>' + figure(B.figure) + list(B.track, 'ol'),
         '<h3 class="subhead">' + B.factsHead + '</h3>' + list(B.facts, 'ul') + '<h3 class="subhead">' + B.howHead + '</h3>' + list(B.how, 'ul')];
@@ -1228,6 +1252,7 @@
     }
     function formulaHTML() {
       var F = R.formula;
+      if (F.blocks) return '<div class="datalist">' + blocks(F.blocks) + '</div>';
       return para(F.intro) + '<ul class="formulae">' + F.lines.map(function (l) { return '<li><span>' + rt(l[0]) + ',</span> <span class="sym">' + rt(l[1]) + '</span></li>'; }).join('') + '</ul>' + para(F.after);
     }
     function boardLines(Ls) {
@@ -1238,7 +1263,7 @@
         L.parts.forEach(function (p, i) {
           if (p.k !== 'number' || !p.board || !s.entry || !s.entry[i]) return;
           var pf = L.parts[1] && L.parts[1].pf ? ' · ' + (s.entry[1] === 'p' ? t('pass') : t('fail')) : '';
-          h += '<li><span>' + p.board + '</span> <b>' + shownNumber(s.entry[i]) + (p.unit ? (p.unit === '%' ? '%' : '\u00a0' + p.unit) : '') + pf + '</b></li>';
+          h += '<li><span>' + p.board + '</span> <b>' + shownNumber(s.entry[i]) + (p.post != null ? '\u00a0' + p.post : p.unit ? (p.unit === '%' ? '%' : '\u00a0' + p.unit) : '') + pf + '</b></li>';
         });
       });
       return h;
@@ -1274,31 +1299,41 @@
       var s = ls(L.id), done = !!s.ok, e = done ? s.entry || [] : S.drafts[L.id] || [], dis = done ? ' disabled' : '', one = L.parts.length === 1;
       if (o.waiting) return '<div class="box is-waiting" data-id="' + L.id + '">' + (L.parts[0].label ? '<p class="part-label">' + L.parts[0].label + '</p>' : '') + '<p class="step-wait">' + esc(o.waiting) + '</p></div>';
       var parts = L.parts.map(function (p, i) {
-        var dom = 'lk-' + L.id + '-' + i, v = e[i], lab = p.label || (p.how ? t('how') : p.pf ? t('passFail') : '');
+        var dom = 'lk-' + L.id + '-' + i, v = e[i], lab = p.label || (p.how ? t(p.how === 'from' ? 'from' : 'how') : p.pf ? t('passFail') : '');
         if (p.k === 'number' || p.k === 'text') {
           var fixed = i === 0 && o.own != null && !done;
           if (fixed) v = o.own;
-          return '<div class="part">' + (p.label ? '<label class="part-label" for="' + dom + '">' + lab + '</label>' : '') + '<input id="' + dom + '" class="answer' + (p.k === 'text' ? ' answer-code' : '') + '" type="text" ' +
-            (p.k === 'text' ? 'autocapitalize="characters" maxlength="14"' : 'inputmode="' + (p.sign ? 'text' : 'decimal') + '"') + (p.label ? '' : ' aria-labelledby="' + o.label + '"') +
-            ' autocomplete="off" spellcheck="false" value="' + esc(done && p.k === 'number' && v ? shownNumber(v) : v || '') + '"' + dis + (fixed ? ' readonly' : '') + '></div>';
+          var by = p.post != null ? '<span class="post" id="' + dom + '-u">' + (p.post ? '<b>' + p.post + '</b>' : '') + (p.note ? (p.post ? p.note.charAt(0) === '(' ? ' ' : ', ' : '') + p.note : '') + '</span></div>' : '';
+          return '<div class="part">' + (p.label ? '<label class="part-label" for="' + dom + '">' + lab + '</label>' : '') + (by ? '<div class="entry">' : '') + '<input id="' + dom + '" class="answer' + (p.k === 'text' ? ' answer-code' : '') + '" type="text" ' +
+            (p.k === 'text' ? 'autocapitalize="characters" maxlength="14"' : 'inputmode="' + (p.sign ? 'text' : 'decimal') + '"') + (p.label ? '' : ' aria-labelledby="' + o.label + '"') + (by ? ' aria-describedby="' + dom + '-u"' : '') +
+            ' autocomplete="off" spellcheck="false" value="' + esc(done && p.k === 'number' && v ? shownNumber(v) : v || '') + '"' + dis + (fixed ? ' readonly' : '') + '>' + by + '</div>';
         }
         var many = p.k === 'ticks', long = p.options.some(function (x) { return x[1].length > 26; });
         return '<fieldset class="part picker' + (p.pf ? ' pf' : '') + (!lab ? ' bare' : '') + '"' + (lab ? '' : ' aria-labelledby="' + o.label + '"') + '>' + (lab ? '<legend' + (p.pf ? ' class="sr"' : '') + '>' + lab + '</legend>' : '') +
-          '<div class="' + (long ? 'choice-list' : 'seg') + '">' + p.options.map(function (x) {
+          '<div class="' + (long ? 'choice-list' : 'seg') + '">' + order(p).map(function (x) {
             var on = many ? (v || []).indexOf(x[0]) >= 0 : v === x[0];
-            return '<label class="seg-opt' + (many ? ' tick' : '') + '"><input type="' + (many ? 'checkbox' : 'radio') + '" name="' + dom + '" value="' + x[0] + '"' + (on ? ' checked' : '') + dis + '><span>' + x[1] + '</span></label>';
+            return '<label class="seg-opt' + (many ? ' tick' : '') + '"><input type="' + (many ? 'checkbox' : 'radio') + '" name="' + dom + '" value="' + x[0] + '"' + (on ? ' checked' : '') + dis + '><span>' + (/</.test(x[1]) ? '<bdi>' + x[1] + '</bdi>' : x[1]) + '</span></label>';
           }).join('') + '</div></fieldset>';
       }).join('');
       var l = left(s), after = done && L.seals && S.keys[L.id] ? unseal(S.keys[L.id], L.seals) : done && L.opens ? L.opens : '';
       return '<div class="box' + (done ? ' is-open' : '') + (one ? ' one' : '') + (o.row ? ' row' : '') + '" data-id="' + L.id + '"><div class="parts">' + parts + '</div>' +
         (done ? '' : '<button type="button" class="btn btn-unlock" data-unlock="' + L.id + '"' + (l > 0 ? ' disabled data-closed' : '') + '>' + esc(l > 0 ? t('closedFor', { s: l }) : t('check')) + '</button>') +
-        '<p class="lock-msg' + (done ? ' ok' + (s.filled ? ' filled' : '') : s.msg ? ' bad' : '') + '">' + esc(done ? (s.teacher ? t('openedByTeacher') : s.filled ? t('filled') : t('correct')) : s.msg || '') + '</p>' +
+        '<p class="lock-msg' + (done ? ' ok' + (s.filled ? ' filled' : '') : s.msg ? ' bad' : '') + '">' + esc(done ? (s.teacher ? t('openedByTeacher') : s.filled ? t(L.filledAs || 'filled') : t('correct')) : s.msg || '') + '</p>' +
         (after ? '<p class="code-piece note">' + after + '</p>' : '') + '</div>';
+    }
+    function order(p) {   // the options in this device's order
+      var k = p.rot ? (S.player - 1) % p.options.length : 0;
+      return p.options.slice(k).concat(p.options.slice(0, k));
+    }
+    function ahead(st) {   // R.ahead: a step that waits also says what its boxes will ask for, so a value can be asked for early
+      var a = [];
+      st.locks.forEach(function (L) { L.parts.forEach(function (p) { if (p.label) a.push(p.label); }); });
+      return (st.locks.some(function (L) { return L.collect; }) ? '<p class="collect-line">' + esc(t('collect')) + '</p>' : '') + (a.length ? list(a, 'ul') : '');
     }
     function stepHTML(st, waiting) {
       var done = stepOpen(st), id = 'st-' + st.n, col = st.locks.some(function (L) { return L.collect; });
       var tx = st.text ? '<p class="step-text" id="' + id + '">' + rt(st.text) + '</p>' : '', body = '', ready = st.locks.every(function (L) { return !L.collect || isOpen(L); }), said = false;
-      if (waiting) body = '<p class="step-wait">' + esc(waiting) + '</p>';
+      if (waiting) body = (R.ahead ? ahead(st) : '') + '<p class="step-wait">' + esc(waiting) + '</p>';
       else st.locks.forEach(function (L) {
         if (L.collect && !said) { said = true; body += '<p class="collect-line">' + esc(t('collect')) + '</p>'; }
         body += lockHTML(L, { label: id, waiting: !L.collect && col && !ready ? t('boxWaits') : null });
@@ -1307,8 +1342,13 @@
     }
 
     /* ---- checking an answer ---- */
+    function typed(p, v) {   // the number in this box, as text
+      v = String(v);
+      return numText(p.dc && v.indexOf('.') < 0 && v.split(',').length === 2 ? v.replace(',', '.') : v);
+    }
+    function numOf(p, v) { var m = typed(p, v); return m === null ? null : parseFloat(m); }
     function partCanon(p, v) {
-      if (p.k === 'number') { var x = firstNumber(v); return x === null ? null : numCanon(x, p.dp); }
+      if (p.k === 'number') { var x = numOf(p, v); return x === null ? null : numCanon(x, p.dp); }
       if (p.k === 'text') return String(v).toUpperCase().replace(/[^A-Z0-9]/g, '') || null;
       if (p.k === 'ticks') return v.slice().sort().join('+');
       return v;
@@ -1329,7 +1369,7 @@
       L.parts.forEach(function (p, i) {
         if (need) return;
         if (p.k === 'number' || p.k === 'text') { if (!e[i].trim() || partCanon(p, e[i]) === null) need = 'empty'; }
-        else if (p.k === 'ticks') { if (e[i].length !== p.count) need = 'tickThree'; }
+        else if (p.k === 'ticks') { if (p.count ? e[i].length !== p.count : !e[i].length) need = p.count ? 'tickThree' : 'tickOne'; }
         else if (!e[i]) need = 'pickAll';
       });
       if (need) { m.className = 'lock-msg'; m.textContent = t(need); live.textContent = t(need); return; }
@@ -1339,6 +1379,7 @@
       if (at >= 0) {
         s.ok = true; delete s.msg; delete s.until;
         if (L.ok.w) S.keys[L.id] = hx(L.ok.w.substr(at * 32, 32), hsh(R.salt, 'w', L.id, ki, canon).slice(0, 32));
+        L.parts.forEach(function (p, i) { if (p.fix) e[i] = (+cs[i] / Math.pow(10, p.dp)).toFixed(p.dp); });
         if (box.querySelector('input.answer[readonly]')) s.own = true;
         S.locks[L.id] = s; delete S.drafts[L.id];
         rsave(); rrender(false); rreport('ok');
@@ -1348,15 +1389,16 @@
         return;
       }
       var code = null;
-      (L.slips || []).some(function (g, i) {
+      if (L.rule) code = ruleCode(L, e, cs, canon, ki);
+      else (L.slips || []).some(function (g, i) {
         var c = g.p < 0 ? canon : g.dp != null ? numCanon(firstNumber(e[g.p]), g.dp) : cs[g.p];
         var x = g.p < 0 ? h10(R.salt, L.id, 's' + i, ki, c) : h10(R.salt, L.id, 's' + i, c);
         if (inList(g.h, x) >= 0) code = g.m;
         return !!code;
       });
-      if (!code && L.r && inList(L.r, h10(R.salt, L.id, 'r', canon)) >= 0) code = 'R-1';
+      if (!code && !L.rule && L.r && inList(L.r, h10(R.salt, L.id, 'r', canon)) >= 0) code = 'R-1';
       if (!code && L.ownHint && box.querySelector('input.answer[readonly]')) code = L.ownHint;   // the value is the student's own, already filled in
-      s.msg = msg(code || L.hint) + (L.tail ? ' ' + msg(L.tail) : '');
+      s.msg = msg(code || L.hint) + (L.tail ? ' ' + msg(L.tail) : '') + (code === 'R-1' && L.close ? ' ' + t(L.close) : '');
       if (L.lockout) s.until = Date.now() + L.lockout * 1000;
       S.tries[L.id] = (S.tries[L.id] || 0) + 1;
       S.locks[L.id] = s; S.drafts[L.id] = e;
@@ -1364,6 +1406,38 @@
       live.textContent = s.msg;
       var b2 = boxOf(L.id);
       if (b2) { b2.classList.add('wrong'); var f = b2.querySelector('input:not([disabled]):not([readonly])'); if (f) f.focus({ preventScroll: true }); }
+    }
+    /* Which message a wrong entry gets where a room's messages go by rule (L.rule). null: the step's own.
+       calc: for the first number that is wrong: R-1 (an accepted answer to fewer figures: L.r), R-2 (a right answer with a minus sign), a
+             planned slip, R-3 (the right figures with another power of ten), a near miss (L.late), a negative answer (L.neg); if every
+             number is right, a slip of the whole entry (p: -1)
+       box:  a Collect box or a row: a slip of the whole entry, then R-1; both only when everything else in the box is right
+       L.a: the accepted entries of each number, where a lock has more than one part. L.count: a whole number that is counted, so no R-3 */
+    function ruleCode(L, e, cs, canon, ki) {
+      var bad = false, code = null, calc = L.rule === 'calc';
+      function hit(hs, tag, c) { return !!hs && inList(hs, h10(R.salt, L.id, tag, c)) >= 0; }
+      function figures(s) {   // how many significant figures it may have been rounded to: zeros at the end of a whole number are doubtful
+        var d = s.replace(/[-.]/g, '').replace(/^0+/, ''), out = [];
+        if (s.indexOf('.') >= 0) return [d.length];
+        for (var n = d.replace(/0+$/, '').length; n <= d.length; n++) out.push(n);
+        return out.concat('w');
+      }
+      function fewer(i, s, rest) { return !!(L.r || [])[i] && figures(s).some(function (n) { return hit(L.r[i], 'r' + i, n + '|' + numCanon(parseFloat(s), 6) + rest); }); }
+      function takes(i, c) { return L.a ? hit(L.a[i], 'a' + i, c) : inList(L.ok.h, h10(R.salt, L.id, ki, c)) >= 0; }
+      function listed(G, tag, i, x) { G = G || []; for (var j = 0; j < G.length; j++) if (G[j].p === i && hit(G[j].h, tag + j, numCanon(x, G[j].dp))) return G[j].m; return null; }
+      function whole() { var m = null; (L.slips || []).some(function (g, j) { if (g.p < 0 && inList(g.h, h10(R.salt, L.id, 's' + j, ki, canon)) >= 0) m = g.m; return !!m; }); return m; }
+      if (!calc) return whole() || (fewer(0, typed(L.parts[0], e[0]), '|' + cs.slice(1).join('|')) ? 'R-1' : null);
+      L.parts.forEach(function (p, i) {
+        if (code || p.k !== 'number' || takes(i, cs[i])) return;
+        var s = typed(p, e[i]), x = parseFloat(s), minus = s.charAt(0) === '-', q;
+        bad = true;
+        if (fewer(i, s, '')) code = 'R-1';
+        else if (minus && (takes(i, numCanon(-x, p.dp)) || fewer(i, s.slice(1), ''))) code = 'R-2';
+        else code = listed(L.slips, 's', i, x);
+        if (!code && x && !L.count) for (q = -27; q <= 27; q++) if (q && takes(i, numCanon(parseFloat(s + 'e' + q), p.dp))) { code = 'R-3'; break; }
+        code = code || listed(L.late, 'l', i, x) || (x < 0 && L.neg) || null;
+      });
+      return code || (bad ? null : whole());
     }
     function boxOf(id) { return app.querySelector('.box[data-id="' + id + '"]'); }
     function focusNext(id) {
@@ -1384,6 +1458,7 @@
         box.addEventListener('input', keep); box.addEventListener('change', keep);
       });
       app.querySelectorAll('[data-text]').forEach(function (a) { a.addEventListener('input', function () { S.texts[a.dataset.text] = a.value; rsave(); }); });
+      app.querySelectorAll('[data-extra]').forEach(function (b) { b.addEventListener('click', function () { S.extra = b.dataset.extra; rsave(); rrender(true); }); });
       app.querySelectorAll('[data-next]').forEach(function (b) {
         b.addEventListener('click', function () {
           var to = +b.dataset.next, was = S.at;
@@ -1404,18 +1479,18 @@
         ok = ok && stepOpen(st);
         return h;
       }).join('');
-      var pc = ok && C.piece ? sealed(C.piece) : null;
+      var pw = C.piece || k === N && (D().pieces || {})[S.size + '-' + S.player], pc = ok && pw ? sealed(pw) : null;
       if (ok && k < N && !past) foot = '<div class="done-box"><p>' + esc(t('roundDone', { n: k })) + '</p><button type="button" class="btn btn-go" data-next="' + (k + 1) + '">' + esc(t('startRound', { n: k + 1 })) + '</button></div>';
       if (pc) foot = '<div class="done-box"><p class="code-piece">' + esc(t('piece', { c: pc.c, pos: UI.positions[pc.pos - 1] })) + '</p>' + (past ? '' : '<p>' + esc(t('pieceMore')) + '</p><button type="button" class="btn btn-go" data-next="' + REP + '">' + esc(t('openReport')) + '</button>') + '</div>';
-      var hold = me().holds ? '<div class="holds"><h3 class="subhead">' + esc(R.holds.title) + '</h3>' + me().holds.map(function (x) { return '<p>' + open_(S.version + '.sheet' + x, D().sheets[x]) + '</p>'; }).join('') + '<p>' + esc(R.holds.after) + '</p></div>' : '';
+      var hold = me().holds ? '<div class="holds"><h3 class="subhead">' + esc(R.holds.title) + '</h3>' + me().holds.map(function (x) { var q = open_(S.version + '.sheet' + x, D().sheets[x]); return typeof q === 'string' ? '<p>' + q + '</p>' : blocks(q); }).join('') + (R.holds.after ? '<p>' + esc(R.holds.after) + '</p>' : '') + '</div>' : '';
       app.innerHTML = '<section class="screen question" aria-labelledby="q-title">' + resumeHTML() + '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(t('roundTitle', { n: k, title: C.title })) + '</h2>' + reading(past) +
-        '<div class="cols"><div class="briefing stay">' + scene(C.scene) + para(C.intro) + (C.facts ? list(C.facts, 'ul') : '') + hold + '</div><div class="console">' + html + foot +
+        '<div class="cols"><div class="briefing stay">' + scene(C.scene) + (C.body ? blocks(C.body) : para(C.intro) + (C.facts ? list(C.facts, 'ul') : '')) + hold + '</div><div class="console">' + html + foot +
         '<div class="lock waitbox words"><label for="tx-wait' + k + '"><b>' + esc(t('wait')) + '</b> ' + rt(C.wait) + '</label>' + area('wait' + k, past) + '<p class="small-note">' + esc(t('notMarked')) + '</p></div></div></div>' +
         (ok || past ? '' : teacherBox()) + '</section>';
       wire(); wireTeacher();
     }
     function reading(past) {
-      return past ? '<p class="viewing">' + esc(t('reading')) + ' <button type="button" class="btn btn-small btn-ghost" data-next="' + S.at + '">' + esc(t('backTo', { x: S.at === SENT ? 'your report' : name(S.at) })) + '</button></p>' : '';
+      return past ? '<p class="viewing">' + esc(t('reading')) + ' <button type="button" class="btn btn-small btn-ghost" data-next="' + S.at + '">' + esc(t('backTo', { x: S.at === SENT ? UI.sentBack || 'your report' : name(S.at) })) + '</button></p>' : '';
     }
     function resumeHTML() {
       if (!resumed) return '';
@@ -1428,14 +1503,15 @@
       var s = ref && ls(ref[0]);
       return s && s.ok && s.entry && s.entry[ref[1]] ? s.entry[ref[1]] : null;
     }
-    function fillBoxes() {   // a Collect box whose value is already on this device's board opens by itself
-      rows().forEach(function (r) {
-        (r.collect || []).forEach(function (L) {
-          var v = isOpen(L) ? null : from((L.fill || {})[S.player]);
-          if (v != null) { S.locks[L.id] = { ok: true, filled: true, entry: [v] }; rsave(); }
-        });
+    function fillIn(Ls) {   // a box whose value (or every value) is already on this device's board opens by itself
+      Ls.forEach(function (L) {
+        var ref = isOpen(L) ? null : (L.fill || {})[S.player];
+        if (!ref) return;
+        var v = (Array.isArray(ref[0]) ? ref : [ref]).map(from);
+        if (v.every(function (x) { return x != null; })) { S.locks[L.id] = { ok: true, filled: true, entry: v }; rsave(); }
       });
     }
+    function fillBoxes() { rows().forEach(function (r) { fillIn((r.collect || []).concat(r.lock)); }); }
     function renderReport() {
       var P = rep(), past = S.at > REP, ok = isOpen(P.code.lock), wait = t('sectionWaits');
       if (ok) fillBoxes();
@@ -1453,18 +1529,18 @@
       }).join('');
       var eok = ok && rows().every(function (r) { return isOpen(r.lock); });
       html += sec(E.title, tx('rp-ev', E.text) + evid, eok, !ok);
-      var B = P.budget, tk = isOpen(B.ticks), V3 = sealed(B.after), bok = tk && V3 && isOpen(V3.lock);
-      html += sec(B.title, tx('rp-tick', B.text) + lockHTML(B.ticks, { label: 'rp-tick' }) + (V3 ? tx('rp-val', V3.text) + lockHTML(V3.lock, {}) : ''), bok, !eok);
+      var B = P.budget, tk = B && isOpen(B.ticks), V3 = B && sealed(B.after), bok = B ? tk && V3 && isOpen(V3.lock) : eok;
+      if (B) html += sec(B.title, tx('rp-tick', B.text) + lockHTML(B.ticks, { label: 'rp-tick' }) + (V3 ? tx('rp-val', V3.text) + lockHTML(V3.lock, {}) : ''), bok, !eok);
       var V = P.verdict, A = sealed(V.after);
-      html += sec(V.title, lockHTML(V.lock, {}).replace('<fieldset', '<p class="step-text">' + esc(V.judge) + '</p><fieldset') + (A ? '<p class="code-piece note">' + esc(A.accepted) + '</p>' : ''), isOpen(V.lock), !bok);
+      html += sec(V.title, (V.text ? tx('rp-verdict', V.text) : '') + (V.judge ? lockHTML(V.lock, {}).replace('<fieldset', '<p class="step-text">' + esc(V.judge) + '</p><fieldset') : lockHTML(V.lock, {})) + (A ? '<p class="code-piece note">' + esc(A.accepted) + '</p>' : ''), isOpen(V.lock), !bok);
       if (A) {
-        var done = isOpen(A.back.lock);
-        html += sec(A.back.title, tx('rp-back', A.back.text) + lockHTML(A.back.lock, { label: 'rp-back' }), done, false);
+        var done = !A.back || isOpen(A.back.lock);
+        if (A.back) html += sec(A.back.title, tx('rp-back', A.back.text) + lockHTML(A.back.lock, { label: 'rp-back' }), done, false);
         html += '<div class="lock waitbox words"><h3 class="lock-prompt">' + esc(A.words.title) + '</h3><label for="tx-words">' + A.words.text + '</label>' + area('words', past) + '</div>';
         if (done && !past) html += '<div class="done-box"><button type="button" class="btn btn-go" data-next="' + SENT + '">' + esc(A.send) + '</button></div>';
       }
       app.innerHTML = '<section class="screen question" aria-labelledby="q-title">' + resumeHTML() + '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(P.title) + '</h2>' + reading(past) +
-        '<div class="cols report-cols"><div class="briefing stay"><h3 class="subhead board-h">' + esc(R.board.title) + '</h3>' + boardHTML() + '</div><div class="console">' + html + '</div></div>' + (past || A && isOpen(A.back.lock) ? '' : teacherBox()) + '</section>';
+        '<div class="cols report-cols"><div class="briefing stay">' + scene('review') + '<h3 class="subhead board-h">' + esc(R.board.title) + '</h3>' + boardHTML() + '</div><div class="console">' + html + '</div></div>' + (past || A && (!A.back || isOpen(A.back.lock)) ? '' : teacherBox()) + '</section>';
       wire(); wireTeacher();
     }
 
@@ -1496,7 +1572,8 @@
       var out = '', P = rep();
       for (var k = 1; k <= N; k++) steps(k).forEach(function (st) { if (st) st.locks.forEach(function (L) { if (L.id === id) out = t('stepName', { r: k, n: st.n }); }); });
       if (out) return out;
-      var b = sealed(P.budget.after), v = sealed(P.verdict.after), part = id === P.code.lock.id ? P.code : id === P.verdict.lock.id ? P.verdict : v && id === v.back.lock.id ? v.back : id === P.budget.ticks.id || b && id === b.lock.id ? P.budget : P.evidence;
+      var B = P.budget, b = B && sealed(B.after), v = sealed(P.verdict.after), part = id === P.code.lock.id ? P.code : id === P.verdict.lock.id ? P.verdict : v && v.back && id === v.back.lock.id ? v.back : B && (id === B.ticks.id || b && id === b.lock.id) ? B : P.evidence;
+      for (var x in v && v.extras) if (extraSteps(v.extras[x]).some(function (st) { return st.locks.some(function (L) { return L.id === id; }); })) return v.extras[x].title;
       return t('safety') + ', ' + part.title.replace(/^\d\. /, '').replace(/^T/, 't');
     }
     function stageLocks(k) { var o = []; if (k <= N) steps(k).forEach(function (st) { if (st) o = o.concat(st.locks); }); else o = repLocks(); return o; }
@@ -1507,7 +1584,7 @@
       for (var k = 1; k <= N; k++) stageLocks(k).forEach(function (L) {
         if (!L.chk) return;
         if (ls(L.id).teacher || !S.keys[L.id]) { out.push('T'); return; }
-        JSON.parse(unseal(S.keys[L.id], L.ans)).forEach(function (a) { out.push(String(firstNumber(a))); });
+        JSON.parse(unseal(S.keys[L.id], L.ans)).forEach(function (a, i) { if (L.parts[i].k === 'number') out.push(String(firstNumber(a))); });
       });
       var hex = hsh.apply(null, [R.salt, 'check', S.version, S.size, S.player].concat(out)), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
       for (var i = 0; i < 6; i++) c += A[parseInt(hex.substr(i * 2, 2), 16) % 32];
@@ -1515,7 +1592,7 @@
     }
     function said(key) { var x = (S.texts[key] || '').trim(); return x ? esc(x).replace(/\n/g, '<br>') : '<span class="nothing">' + esc(t('nothing')) + '</span>'; }
     function renderSent() {
-      var F = R.final, tries = '', waits = '', row = function (k, v, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(t(k)) + '</th><td>' + v + '</td></tr>'; };
+      var F = (sealed(rep().verdict.after) || {}).final || R.final, tries = '', waits = '', row = function (k, v, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(t(k)) + '</th><td>' + v + '</td></tr>'; };
       for (var k = 1; k <= REP; k++) tries += '<span class="try"><b>' + esc(k <= N ? t('round', { n: k }) : t('safety')) + '</b> ' + stageTries(k) + '</span>';
       for (k = 1; k <= N; k++) waits += '<p><b>' + esc(t('round', { n: k })) + '.</b> <span class="asked">' + rt(card(k).wait) + '</span><br>' + said('wait' + k) + '</p>';
       app.innerHTML = '<section class="screen report" aria-labelledby="q-title"><h2 id="q-title" class="q-title" tabindex="-1">' + esc(F.title) + '</h2>' +
@@ -1523,11 +1600,36 @@
         row('rTeam', esc(S.team)) + row('rName', esc(S.name) + ' &middot; ' + esc(t('playerOption', { p: S.player }))) + row('rVersion', esc(S.version)) + row('rSize', String(S.size)) +
         row('rFinished', esc(when(S.finished))) + row('rTime', esc(duration(S.finished - S.started))) + row('rTries', '<span class="tries">' + tries + '</span>') +
         row('rTeacher', esc(S.teacher.length ? S.teacher.map(whereIs).filter(function (x, i, a) { return a.indexOf(x) === i; }).join('; ') : t('none')), S.teacher.length ? 'flag' : '') +
-        row('rCode', '<span class="check-code">' + roundsCode() + '</span>') + '</table></div>' +
-        '<div class="briefing">' + scene('final') + '<div class="beside"><div><h3 class="subhead">' + esc(t('rPrediction')) + '</h3><p>' + said('prediction') + '</p></div><div><h3 class="subhead">' + esc(t('rWords')) + '</h3><p>' + said('words') + '</p></div></div>' +
+        row('rCode', '<span class="check-code">' + roundsCode() + '</span>') + '</table>' + (F.more ? '<div class="done-box more"><p>' + F.more.text + '</p>' + F.more.buttons.map(function (b) { return '<button type="button" class="btn btn-go" data-extra="' + b[0] + '">' + esc(b[1]) + '</button> '; }).join('') + '</div>' : '') + '</div>' +
+        '<div class="briefing">' + scene('final') + '<div class="beside"><div><h3 class="subhead">' + esc(t('rPrediction')) + '</h3><p>' + said('prediction') + '</p></div><div><h3 class="subhead">' + esc(t('rWords')) + '</h3><p>' + said('words') + '</p></div></div>' + (F.found ? '<p class="code-piece note found">' + F.found + '</p>' : '') +
         '<h3 class="subhead">' + esc(t('rWaits')) + '</h3>' + waits +
         '<div class="words extension"><label for="tx-extension"><b>' + esc(F.extensionHead) + '</b> ' + rt(F.extension) + '</label>' + area('extension', false) + '</div></div></div></section>';
       wire();
+    }
+
+    /* ---- extra screens, opened from the last one: optional, sealed with the verdict's key, never needed for the check code ---- */
+    function extraSteps(X) { return X.steps.filter(function (st) { return !st.who || st.who.indexOf(S.player) >= 0; }); }
+    function renderExtra() {
+      var X = sealed(rep().verdict.after).extras[S.extra], sts = extraSteps(X), ok = true, card = (X.cards || []).filter(function (c) { return c.who.indexOf(S.player) >= 0; })[0];
+      var html = sts.map(function (st, i) {
+        if (ok) fillIn(st.locks);
+        var q = {}, k, done = ok && stepOpen(st);
+        if (!ok && st.hide) return '';
+        for (k in st) q[k] = st[k];
+        q.n = i + 1;
+        var h = stepHTML(q, ok ? null : t('stepWaits', { p: i })) + (done && st.sums ? '<p class="code-piece note sums">' + sums(st) + '</p>' : '');
+        ok = done;
+        return h;
+      }).join('');
+      app.innerHTML = '<section class="screen question" aria-labelledby="q-title">' + resumeHTML() + '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(X.title) + '</h2>' +
+        '<div class="cols"><div class="briefing stay">' + scene(X.scene) + blocks(X.body) + (card ? blocks(card.body) : '') + '</div><div class="console">' + html + '<div class="done-box"><button type="button" class="btn btn-go" data-next="' + SENT + '">' + esc(t('backTo', { x: UI.sentBack })) + '</button></div></div></div>' + (ok ? '' : teacherBox()) + '</section>';
+      wire(); wireTeacher();
+    }
+    function sums(st) {   // the page adds the values in the boxes: {0}, {1} ... are the groups' sums and {t} the total of the groups in total
+      var tenth = function (x) { return String(Math.round(x * 10) / 10); };
+      var g = st.sums.of.map(function (a) { return a.reduce(function (s, i) { return s + firstNumber(ls(st.locks[i].id).entry[0]); }, 0); }), out = st.sums.text;
+      g.forEach(function (x, i) { out = out.replace('{' + i + '}', tenth(x)); });
+      return out.replace('{t}', tenth(st.sums.total.reduce(function (s, i) { return s + g[i]; }, 0)));
     }
 
     /* ---- live progress to the teacher screen (12d): stages 1 to N are the rounds, N + 1 the report once it is sent ---- */
@@ -1554,6 +1656,7 @@
       else if (!S.at) renderBrief();
       else if (S.screen <= N) renderRound(S.screen);
       else if (S.screen === REP) renderReport();
+      else if (S.extra) renderExtra();
       else renderSent();
       var tools = document.getElementById('room-tools');
       tools.hidden = !S.player;
@@ -1584,7 +1687,7 @@
         var b = e.target.closest('[data-sheet]');
         if (!b) return;
         if (b.dataset.sheet === 'board') sheet(R.board.title, boardHTML());
-        else if (b.dataset.sheet === 'formula') sheet(R.formula.title, formulaHTML());
+        else if (b.dataset.sheet === 'formula') sheet(R.formula.title, formulaHTML(), !!R.formula.blocks);
         else { var H = briefHTML(); sheet(R.brief.title, '<div class="cols"><div>' + H[0] + '</div><div>' + H[1] + '</div></div>', true); }
       });
       var box = tl.querySelector('.confirm'), rb = tl.querySelector('[data-restart]');
