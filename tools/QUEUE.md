@@ -335,7 +335,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
   - To review: 14 build choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Roller Coaster Revision Task\HTML build\README.md`
 - [x] 12aw **[Opus medium]** Roller Coaster: Word files (done, Group tasks, 23 Dec 2026: eleven files, a Student Text for each version and team size, one answer key and one help sheet; all checks pass; 12w is ready) *after 12v*
   - To review: 7 choices taken as recommended, numbers 15 to 21 under "Taken as recommended (two-day run)" in `Group Work\Roller Coaster Revision Task\HTML build\README.md`
-- [ ] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat *after 12aw*
+- [>] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat (running, Group tasks, 23 Dec 2026) *after 12aw*
 - [ ] 12ax **[Opus high]** Roller Coaster: apply the integrity check *after 12w*
 
 **Deep-space probe**
