@@ -330,7 +330,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 - [x] 12am **[Fable high / Opus high]** Roller Coaster: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) (done, Group tasks, 22 Dec 2026: the numbers, ranges and planned slips all hold and the two docs agree; 12 findings, 3 to fix before the build; nothing changed, 12av applies it) *after 12u* (the 12 decisions accepted by Alex, 22 Dec 2026)
 - [x] 12av **[Opus high]** Roller Coaster: apply the written-design check (done, Group tasks, 23 Dec 2026: decisions 1 to 10 and finding 12 in both v2 docs; no answer or range changed; both check scripts extended, all checks pass; 12v is ready) *after 12am*
   - To review: 4 small choices taken as recommended, numbers 12 to 15 under "Taken as recommended (two-day run)" in `Group Work\Roller Coaster Revision Task\Roller Coaster Online - Master Map v2.md`
-- [ ] 12v **[Opus high]** Roller Coaster: build and tests *after 12av and 12t*
+- [>] 12v **[Opus high]** Roller Coaster: build and tests (running, Group tasks, 23 Dec 2026) *after 12av and 12t*
 - [ ] 12aw **[Opus medium]** Roller Coaster: Word files *after 12v*
 - [ ] 12w **[Opus high]** Roller Coaster: integrity check, fresh chat *after 12aw*
 - [ ] 12ax **[Opus high]** Roller Coaster: apply the integrity check *after 12w*
