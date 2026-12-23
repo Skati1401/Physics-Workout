@@ -299,6 +299,8 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
+**PAUSED until Alex says to carry on (24 Dec 2026): 15fu (M3) finishes first, then nothing is claimed.** When it carries on, this run does only the maths first builds 15fx, 15ga and 15gd, then stops.
+
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
 Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and maths rules: `Ced\Maths\Maths Card Plan.md` (read it before any job here). Alex agreed the plan on 24 Dec 2026: all 42 cards, and the final answers in one small line on the backs (maths only). Builds, fact checks and rebuilds are here; **the ChatGPT step of each set is its own job in the Maths ChatGPT checks lane below, which only Alex starts (Alex, 23 Dec 2026), so nothing in this lane uses Chrome.** When a set's ChatGPT job is `[x]`, its fact check here is free. **Don't wait for that lane:** always take the first free job from the top, so a free maths job goes first, and the restyles carry on while maths waits. If every job left waits on that lane, don't poll: tell Alex which ChatGPT jobs are ready and stop. The runner starts the Fable final check in each rebuild, as in the Card rebuilds lane. **All six sets are built straight away, one after another (Alex, 23 Dec 2026), so that he can do the six ChatGPT checks in one sitting;** M2 no longer waits for M1 to be finished. M1 is still the first set finished: when 15fq is done, add a "To review:" line for Alex to look at it with Ced. M2 to M6 don't wait for his answer, but take in any change he asks for.
