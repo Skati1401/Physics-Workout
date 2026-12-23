@@ -441,7 +441,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
   - To review: 10 choices taken as recommended, numbers 19 to 28 under "Taken as recommended (two-day run)" in `Group Work\Space Probe\HTML build\README.md`
 - [x] 12ac **[Opus high]** Space probe: integrity check, fresh chat (done, Group tasks, 23 Dec 2026: the room, the follow-up sheets and the Word files are right; 11 small findings for 12ba, no answer or check code changes; 12ba is ready) *after 12az*
   - To review: 13 decisions taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Space Probe\Space Probe - Integrity Check (12ac).md`; number 12 is the length of the Flight Review (kept; a two-row cut is ready)
-- [ ] 12ba **[Opus high]** Space probe: apply the integrity check *after 12ac*
+- [>] 12ba **[Opus high]** Space probe: apply the integrity check (running, Group tasks, 23 Dec 2026) *after 12ac*
 
 **Riverside Bank Job**
 
