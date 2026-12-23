@@ -3,7 +3,7 @@
    room's source on Alex's PC) plus its pictures. The room page loads engine.css, room.js, then this.
    Locks hold salted SHA-256 hashes only. The clean-up of an answer here must match build_room.py:
      number: the first number once spaces and thousands commas are removed (any other comma is a
-             decimal point: 81,28), as floor(x*10^dp + 0.5 + 1e-9)
+             decimal point: 12,34), as floor(x*10^dp + 0.5 + 1e-9)
      code:   digits only        pick: the chosen letters in order
      hash:   first 16 hex of sha256(salt|lockId|canon), lockId = size-player-question-lock
    Progress is saved on the device (localStorage), never sent anywhere. */
@@ -61,11 +61,11 @@
   function hsh() { return sha256hex(Array.prototype.join.call(arguments, '|')); }
 
   /* ---------- answers ---------- */
-  function numText(s) {   // the first number in an entry, as text: '-8.20'
-    s = String(s).replace(/−/g, '-').replace(/\s/g, '');
+  function numText(s) {   // the first number in an entry, as text, with its sign and every figure typed
+    s = String(s).replace(/[−–—]/g, '-').replace(/\s/g, '');   // a dash typed for a minus sign is one
     // a comma straight after a single leading 0 is a decimal comma (0,125), because no grouped number starts that way
     s = s.replace(/(^|[^\d.,])0,(?=\d)/g, function (m, before) { return before + '0.'; });
-    // a comma followed by exactly three digits is a thousands comma (1,012.6); any other comma is a decimal point (81,28)
+    // a comma followed by exactly three digits is a thousands comma (1,234.5); any other comma is a decimal point (12,34)
     s = s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.');
     var m = s.match(/-?(?:\d+\.?\d*|\.\d+)/);
     return m ? m[0] : null;
@@ -1162,10 +1162,10 @@
     function table2(T) {   // rows with their label first; on a phone each row stands on end, beside the next
       return '<table class="flip">' + T.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
     }
-    function shownNumber(raw) {   // as the papers print it: 6000, 30 000, −4800
-      var s = String(raw).replace(/−/g, '-').replace(/\s/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.');
+    function shownNumber(raw) {   // as the papers print it: no space in four figures, a space before each three in a longer number, a true minus sign
+      var s = numText(raw);          // the number the page read, so 0,125 shows as 0.125
+      if (s === null) return esc(raw);
       var m = s.match(/(-?)0*(\d+\.?\d*|\.\d+)/);
-      if (!m) return esc(raw);
       var p = m[2].replace(/\.$/, '').split('.'), w = p[0] || '0';
       if (w.length > 4) w = w.replace(/(\d)(?=(\d{3})+$)/g, '$1\u00a0');
       return (m[1] ? '−' : '') + w + (p[1] ? '.' + p[1] : '');
