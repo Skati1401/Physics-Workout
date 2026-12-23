@@ -48,7 +48,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done, `[p]` par
 | CS cards | Ced's Computer Science first builds (CS8 to CS14) | "CS cards: run the lane" |
 | Card checks | Ced's 1b checks, the ones with no Chrome step first | "Card checks: run the lane" |
 | Card rebuilds | Ced's step 2 rebuilds and apply jobs, each freed by its check (no Chrome since 15dx) | "Card rebuilds: run the lane" |
-| Card restyles | Ced's Maths cards first (15fn to 15gf, no Chrome), and the 33 older finished sets redone in the own style; paused until Alex says so | "Card restyles: run the lane" |
+| Card restyles | Ced's Maths cards first (15fn to 15gf, no Chrome), and the 33 older finished sets redone in the own style | "Card restyles: run the lane" |
 | Maths ChatGPT checks | The ChatGPT step of each maths set (15gg to 15gl), in Chrome; only Alex starts it | "Maths ChatGPT checks: run the lane" |
 | Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
 | Odds | Small jobs that fit nowhere else | "Odds: run the lane" |
@@ -302,11 +302,9 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (23 Dec 2026: he asked for the lane to be added but not started). Claim nothing: see "Pausing" above.**
-
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
-Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and maths rules: `Ced\Maths\Maths Card Plan.md` (read it before any job here). Alex's go-ahead for the plan is his telling this lane to carry on; any change he makes goes into the plan first. Builds, fact checks and rebuilds are here; **the ChatGPT step of each set is its own job in the Maths ChatGPT checks lane below, which only Alex starts (Alex, 23 Dec 2026), so nothing in this lane uses Chrome.** When a set's ChatGPT job is `[x]`, its fact check here is free. **Don't wait for that lane:** always take the first free job from the top, so a free maths job goes first, and the restyles carry on while maths waits. If every job left waits on that lane, don't poll: tell Alex which ChatGPT jobs are ready and stop. The runner starts the Fable final check in each rebuild, as in the Card rebuilds lane. **All six sets are built straight away, one after another (Alex, 23 Dec 2026), so that he can do the six ChatGPT checks in one sitting;** M2 no longer waits for M1 to be finished. M1 is still the first set finished: when 15fq is done, add a "To review:" line for Alex to look at it with Ced. M2 to M6 don't wait for his answer, but take in any change he asks for.
+Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and maths rules: `Ced\Maths\Maths Card Plan.md` (read it before any job here). Alex agreed the plan on 24 Dec 2026: all 42 cards, and the final answers in one small line on the backs (maths only). Builds, fact checks and rebuilds are here; **the ChatGPT step of each set is its own job in the Maths ChatGPT checks lane below, which only Alex starts (Alex, 23 Dec 2026), so nothing in this lane uses Chrome.** When a set's ChatGPT job is `[x]`, its fact check here is free. **Don't wait for that lane:** always take the first free job from the top, so a free maths job goes first, and the restyles carry on while maths waits. If every job left waits on that lane, don't poll: tell Alex which ChatGPT jobs are ready and stop. The runner starts the Fable final check in each rebuild, as in the Card rebuilds lane. **All six sets are built straight away, one after another (Alex, 23 Dec 2026), so that he can do the six ChatGPT checks in one sitting;** M2 no longer waits for M1 to be finished. M1 is still the first set finished: when 15fq is done, add a "To review:" line for Alex to look at it with Ced. M2 to M6 don't wait for his answer, but take in any change he asks for.
 
 - [ ] 15fn **[Opus high]** Maths: equation tools (fractions, powers and roots on fronts and Word backs)
 - [ ] 15fo **[Opus high]** Maths: M1 Formulae, facts and wording: first build (9 cards) *after 15fn*
