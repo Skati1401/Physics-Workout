@@ -455,7 +455,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
   - To review: 9 choices taken as recommended, numbers 18 to 26 under "Taken as recommended (two-day run)" in `Group Work\Riverside Bank Job\Riverside Whodunnit - Master Map v2.md`
 - [x] 12ah **[Opus high]** Riverside: build and tests (done, Group tasks, 23 Dec 2026: `escape-rooms/riverside-bank-job/`, card hidden from students; the shared engine did not change; all tests pass and 40 planted faults were all caught; 12ai is ready) *after 12bb and 12af*
   - To review: 16 build choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Riverside Bank Job\HTML build\README.md`
-- [>] 12ai **[Opus medium]** Riverside: Word files (running, Group tasks, 23 Dec 2026) *after 12ah*
+- [x] 12ai **[Opus medium]** Riverside: Word files (done, Group tasks, 23 Dec 2026: twelve files written from the room source, all checks pass, 51 of 51 planted faults caught; 12aj is ready) *after 12ah*
+  - To review: 12ai's nine choices, 17 to 25 in `HTML build\README.md` in the task's folder on the PC, above all 18 (the record sheets are kept back from the student pages, as well as the finale) and 17 (one Student Text for each case and team size, not one with three columns).
 - [ ] 12aj **[Opus high]** Riverside: integrity check, fresh chat *after 12ai*
 - [ ] 12bc **[Opus high]** Riverside: apply the integrity check *after 12aj*
 
