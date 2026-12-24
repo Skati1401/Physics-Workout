@@ -431,7 +431,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12ac **[Opus high]** Space probe: integrity check, fresh chat (done, Group tasks, 23 Dec 2026: the room, the follow-up sheets and the Word files are right; 11 small findings for 12ba, no answer or check code changes; 12ba is ready) *after 12az*
 - [x] 12ba **[Opus high]** Space probe: apply the integrity check (done, Group tasks, 23 Dec 2026: all 11 findings in the room, the engine, both v2 docs, the Word files and the tests, and the Roller Coaster's Results Board fault fixed; no answer, range or code changed; all tests of all four rooms pass; 12ad, Alex's play-through, is ready) *after 12ac*
   - To review: numbers 14 to 16 under "Taken as recommended in 12ba (two-day run)" in `Group Work\Space Probe\Space Probe - Integrity Check (12ac).md`: small ones (a long dash read as a minus sign everywhere; a power sum to 1 decimal place; no × before a letter). 17 is settled: "telemetry" is now explained on Controller 5's card (Alex, 24 Dec 2026; applied)
-- [ ] 12be **[Sonnet low]** Space probe: put the updated integrity check (12ac), Student Text and Master Map into the Project (PC on, Escape Rooms and Group Work project)
+- [x] 12be **[Sonnet low]** Space probe: put the updated integrity check (12ac), Student Text and Master Map into the Project (done, 25 Dec 2026: Alex added the two long docs by hand)
 
 **Riverside Bank Job**
 
