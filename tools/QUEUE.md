@@ -335,7 +335,8 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: look at `Ced\Maths\Maths M5 Shape and trigonometry methods Revision Cards.docx` in Word before printing: on the back of card 5, the fractions and column vectors, and that a and b are bold)
 - [x] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga* (done, Card restyles, 26 Dec 2026: 4 cards, Draft v1; every example, answer and graph worked out in code; 15gl is ready; all 42 maths cards drafted)
   - To review: 9 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Cards - Check.md` (quartiles from n/4 on a graph and (n + 1)/4 in a list; one tree diagram, without replacement)
-- [>] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane) (running, Card restyles, 27 Dec 2026)
+- [x] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts, graphs or answers; 17 changes ready to apply; frees 15gf)
+  - To review: 21 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Revision Cards - Duet check.md` (card 2 says how to compare two sets for the marks; card 3 asks for a proportion as well as a probability; card 4 has three picks and listing pairs)
 - [ ] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge*
 
 *Part 2: the restyles, taken whenever no maths job above is free*
