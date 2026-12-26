@@ -329,7 +329,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: look at `Ced\Maths\Maths M4 Graphs, functions and calculus Revision Cards.docx` in Word before printing: the fractions on the backs of cards 2, 6 and 7)
 - [x] 15ga **[Opus high]** Maths: M5 Shape and trigonometry methods: first build (6 cards) *after 15fx* (done, Card restyles, 26 Dec 2026: 6 cards, Draft v1; every example, answer and drawing worked out in code; 15gk is ready)
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M5 Shape and trigonometry methods Cards - Check.md` (only the obtuse answer from the sine rule, not both possible triangles; "no ratio given" vector questions are included)
-- [ ] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: fact check *after 15gk* (the Maths ChatGPT checks lane)
+- [>] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: fact check *after 15gk* (the Maths ChatGPT checks lane) (running, Card restyles, 27 Dec 2026)
 - [ ] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb*
 - [x] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga* (done, Card restyles, 26 Dec 2026: 4 cards, Draft v1; every example, answer and graph worked out in code; 15gl is ready; all 42 maths cards drafted)
   - To review: 9 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Cards - Check.md` (quartiles from n/4 on a graph and (n + 1)/4 in a list; one tree diagram, without replacement)
