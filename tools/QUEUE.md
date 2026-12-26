@@ -313,7 +313,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: 8 decisions taken as recommended, in `Ced\Maths\Maths M3 Number and sequences Cards - Check.md` (finding the rate, percentage profit and "a suitable degree of accuracy" are added to the plan's list)
 - [ ] 15fv **[Opus high]** Maths: M3 Number and sequences: fact check *after 15gi* (the Maths ChatGPT checks lane)
 - [ ] 15fw **[Opus medium]** Maths: M3 Number and sequences: finished fronts and Word file *after 15fv*
-- [ ] 15fx **[Opus high]** Maths: M4 Graphs, functions and calculus: first build (8 cards) *after 15fu*
+- [>] 15fx **[Opus high]** Maths: M4 Graphs, functions and calculus: first build (8 cards) *after 15fu* (running, Card restyles, 26 Dec 2026)
 - [ ] 15fy **[Opus high]** Maths: M4 Graphs, functions and calculus: fact check *after 15gj* (the Maths ChatGPT checks lane)
 - [ ] 15fz **[Opus medium]** Maths: M4 Graphs, functions and calculus: finished fronts and Word file *after 15fy*
 - [ ] 15ga **[Opus high]** Maths: M5 Shape and trigonometry methods: first build (6 cards) *after 15fx*
