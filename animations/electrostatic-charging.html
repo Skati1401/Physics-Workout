@@ -798,6 +798,36 @@ function expKey(x, y, upLabel, downLabel){
   // and in measure and Experiment mode the student goes by what they see
   function showForce(){ return !predict() && !MEAS && !exp(); }
   function forceWord(x, y, o, anchor, op){ return TALL ? '' : '<g opacity="'+op.toFixed(2)+'">'+lab(x, y, o<0 ? 'repelled' : 'attracted', {a:anchor, c:'var(--accent)', w:600})+'</g>'; }
+  // ---- a close-up of an uncharged thing (the stream, a piece of paper) with the charged rod near it. It stays uncharged: electrons only shift
+  // inside it, so the side nearest the rod gets the opposite charge to the rod and the far side the same charge, in equal amounts (the
+  // mark schemes' "induced" charge: 'top' positive, 'bottom' negative). The nearer side is attracted more than the far side is repelled.
+  // C = centre, R = radius, F = the place on the picture it enlarges, (nx, ny) = the way to the rod, q = the rod's charge, body = what fills it
+  function closeUp(C, R, F, nx, ny, q, p, body){
+    if(!charges() || !q) return '';
+    var s=Math.max(0,Math.min(1,(p.app-0.5)/0.5)), tx=-ny, ty=nx, g='', k, d=Math.hypot(C.x-F.x,C.y-F.y)||1, ux=(C.x-F.x)/d, uy=(C.y-F.y)/d;
+    if(s<=0) return '';
+    var op=Math.min(1,s*4).toFixed(2);
+    g+='<g opacity="'+op+'">';
+    // the ring round the place it enlarges, and the two lines out to the close-up
+    g+='<circle cx="'+f1(F.x)+'" cy="'+f1(F.y)+'" r="8" fill="none" stroke="var(--ink-soft)" stroke-width="1.3"/>';
+    g+=ln(F.x-uy*8,F.y+ux*8,C.x-uy*R,C.y+ux*R,'var(--ink-faint)',1.1)+ln(F.x+uy*8,F.y-ux*8,C.x+uy*R,C.y-ux*R,'var(--ink-faint)',1.1);
+    g+='<clipPath id="ch-cu"><circle cx="'+f1(C.x)+'" cy="'+f1(C.y)+'" r="'+f1(R-1)+'"/></clipPath>';
+    g+='<circle cx="'+f1(C.x)+'" cy="'+f1(C.y)+'" r="'+f1(R)+'" fill="var(--panel)" stroke="var(--ink-soft)" stroke-width="1.6"/><g clip-path="url(#ch-cu)">'+body+'</g>';
+    function at(side, k){ return {x:C.x+nx*13*side+tx*(k-1)*24, y:C.y+ny*13*side+ty*(k-1)*24}; }   // side: 1 nearest the rod, -1 furthest
+    var done=Math.min(3,Math.floor(s*3+0.001));
+    for(k=0;k<3;k++){
+      var u=s*3-k, a=at(q<0?1:-1,k), b=at(q<0?-1:1,k);   // an electron goes from a to b: away from a negative rod, towards a positive one
+      if(k<done){ g+=sign(a.x,a.y,1,6.5)+sign(b.x,b.y,-1,6.5); }
+      else if(u>0) g+=edot(a.x+(b.x-a.x)*u, a.y+(b.y-a.y)*u);
+    }
+    // the two forces: the nearer side is pulled towards the rod, the further side is pushed away less strongly
+    if(p.resp>0.05){ var e=R>48 ? 25 : 22;
+      g+=arrowTo(C.x+nx*e,C.y+ny*e,C.x+nx*(R-5),C.y+ny*(R-5),'var(--accent)',3.2,p.resp)+arrowTo(C.x-nx*e,C.y-ny*e,C.x-nx*(e+(R-5-e)*0.55),C.y-ny*(e+(R-5-e)*0.55),'var(--accent)',3.2,p.resp); }
+    g+='</g>';
+    // what it shows, in words (not on a phone, where there is no room, and not in Questions, where the note gives the reason)
+    if(!TALL && !predict() && done>=3) ['Still uncharged.','The nearer side is','attracted more.'].forEach(function(t,i){ g+=lab(C.x, C.y-R-40+i*15, t, {a:'middle', fs:12, c:'var(--ink)'}); });
+    return g;
+  }
   function rodColour(r){ return r==='acet' ? ['var(--acet-soft)','var(--acet)'] : r==='metal' ? ['var(--metal-soft)','var(--metal)'] : ['var(--poly-soft)','var(--poly)']; }
   // the rod in your hand. top: the scene is seen from above, so the rod and the hand cast a shadow on the bench under them
   function heldRod(tx, ty, r, nq, top){
@@ -870,7 +900,9 @@ function expKey(x, y, upLabel, downLabel){
     });
     if(TALL) g+=lab(470, 30, 'small pieces of paper', {a:'middle'});
     else g+=lab(500, 263, 'small pieces')+lab(500, 278, 'of paper')+lead(497,270,487,278);
-    if(showForce() && o && p.resp>0.05) g+=arrowTo(338, BENCH-5, 338, BENCH-33, 'var(--accent)', 4.5, p.resp)+forceWord(328, BENCH-13, o, 'end', p.resp);
+    // one piece of paper, enlarged: the rod is above it, so its top is the side nearest the rod
+    if(o){ var C={x:540,y:166}, lf=ease(p.resp*1.6-(9%4)*0.18), F={x:478, y:(BENCH-5)+((tip.y+RW/2+5)-(BENCH-5))*lf};
+      g+=closeUp(C, 44, F, 0, -1, qRod(run.rod), p, rect(C.x-34,C.y-19.5,68,39,'var(--paper)',' rx="2" stroke="var(--ink-soft)" stroke-width="1.2"')); }
     return g;
   }
   function drawWater(p){
@@ -886,10 +918,10 @@ function expKey(x, y, upLabel, downLabel){
     var pts=[];
     for(var y=42;y<=BENCH-30;y+=4) pts.push(sx(y).toFixed(1)+','+y);
     g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--water)" stroke-width="6" stroke-linecap="round" opacity="0.9"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.55" transform="translate(-1.1,0)"/>';
-    g+=lab(596, 96, 'thin stream', {a:'end'})+lab(596, 96+15*FS, 'of water', {a:'end'})+lead(596-(TALL?132:96),97,X+7,104);
-    // the induced charge on the stream: opposite to the rod, on the side nearest it
-    if(charges() && o && p.app>0.95){ var q=-qRod(run.rod); [144,165,186].forEach(function(y){ g+=sign(sx(y)-1, y, q, 7); }); }
-    if(showForce() && o && p.resp>0.05) g+=arrowTo(X+30, 214, sx(214)+9, 214, 'var(--accent)', 4.5, p.resp)+forceWord(X+38, 218.5, o, 'start', p.resp);
+    g+=lab(X-20, 62, 'thin stream', {a:'end'})+lab(X-20, 62+15*FS, 'of water', {a:'end'})+lead(X-17,64,X-5,70);
+    // a piece of the stream, enlarged: the rod is on its left, so its left side is the side nearest the rod
+    if(o){ var C={x:538,y:146};
+      g+=closeUp(C, 52, {x:sx(150), y:150}, -1, 0, qRod(run.rod), p, rect(C.x-22,C.y-60,44,120,'var(--water)',' opacity=".45"')+rect(C.x-17,C.y-60,3,120,'#fff',' opacity=".5"')); }
     return g;
   }
   function drawScope(p){
@@ -1089,7 +1121,10 @@ function expKey(x, y, upLabel, downLabel){
     else why.push('A rod that has not been rubbed has equal numbers of protons and electrons, so it is uncharged.');
     why.push('Only electrons move. The protons stay in the nuclei of the atoms.');
     if(t==='hang') why.push(o ? (o<0 ? 'The two rods have the same type of charge. Like charges repel, so the hanging rod turns away.' : 'The two rods have opposite charges. Unlike charges attract, so the hanging rod turns towards the rod.') : 'An uncharged rod exerts no electrostatic force, so the hanging rod does not move.');
-    else if(t==='paper' || t==='water') why.push(o ? 'The charged rod attracts the opposite charge to the near side of the '+(t==='paper'?'paper':'water')+' (an induced charge). Unlike charges attract, so the '+(t==='paper'?'pieces jump up':'stream bends towards the rod')+'. This works for either type of charge, so it shows the rod is charged, but not which type.' : 'No charge on the rod, so nothing is attracted.');
+    else if(t==='paper' || t==='water'){ var th=t==='paper'?'paper':'water', neg=qRod(r)<0;
+      if(o){ why.push('The '+th+' stays uncharged overall: it has equal amounts of positive and negative charge. The '+(neg ? 'negative rod repels electrons in the '+th+' to the side furthest from it, so the side nearest the rod is left positive' : 'positive rod attracts electrons in the '+th+' to the side nearest it, so that side becomes negative and the far side is left positive')+'. This is an induced charge.');
+        why.push('Opposite charges attract. The nearer side is attracted more strongly than the further side is repelled, so the '+(t==='paper'?'pieces jump up to the rod':'stream bends towards the rod')+'. This works for either type of charge, so it shows the rod is charged, but not which type.'); }
+      else why.push('No charge on the rod, so nothing is attracted.'); }
     else why.push(scope()==='neg' ? 'The electroscope already has a negative charge, so its leaf and stem repel. A negative rod pushes more electrons down to the leaf: it rises further. A positive rod pulls electrons up to the cap: the leaf falls. So this shows which type of charge the rod has.' : (o ? 'The rod pushes or pulls electrons in the metal, so the leaf and stem get the same charge as each other. Like charges repel, so the leaf rises, whichever type of charge the rod has.' : 'No charge on the rod, so the leaf does not move.'));
 
     var PR=predict();
@@ -1102,7 +1137,7 @@ function expKey(x, y, upLabel, downLabel){
         : 'Choose the rod in your hand, then press <b>'+(r==='none'?'Bring near':'Rub and bring near')+'</b> and watch the '+(t==='paper' ? 'pieces of paper' : t==='water' ? 'stream of water' : 'gold leaf')+'.';
     } else if(PR){
       if(busy) note = p.rubbing ? 'Rubbing the rod with the dry cloth.' : p.app<1 ? 'Bringing the rod close, without touching.' : 'Watch what happens.';
-      else if(doneNow) note=(Q.ok?'✓ <b>Correct.</b> ':'✗ <b>Not this time.</b> ')+'The '+(t==='hang' ? 'hanging rod '+seen(t, run.rod) : t==='paper' ? 'pieces of paper '+(o?'jump up to the rod':'do not move') : t==='water' ? 'stream '+seen(t, run.rod) : seen(t, run.rod).replace(/^leaf/,'gold leaf').replace(/^no change/,'gold leaf does not move'))+'. '+why[why.length-1]+' ('+Q.right+' of '+Q.tried+' right so far.) Press <b>Next question</b>.';
+      else if(doneNow) note=(Q.ok?'✓ <b>Correct.</b> ':'✗ <b>Not this time.</b> ')+'The '+(t==='hang' ? 'hanging rod '+seen(t, run.rod) : t==='paper' ? 'pieces of paper '+(o?'jump up to the rod':'do not move') : t==='water' ? 'stream '+seen(t, run.rod) : seen(t, run.rod).replace(/^leaf/,'gold leaf').replace(/^no change/,'gold leaf does not move'))+'. '+((t==='paper' || t==='water') && o ? why.slice(-2).join(' ') : why[why.length-1])+' ('+Q.right+' of '+Q.tried+' right so far.) Press <b>Next question</b>.';
       else note='<b>Question '+Q.n+'.</b> '+rodWords()+' is brought near '+nearWords()+'. '+askWords()+' Click an arrow on the picture (or the ring, for no movement), then press <b>'+(r==='none'?'Bring near':'Rub and bring near')+'</b>.';
       $('#ch-explain').hidden=!doneNow; $('#ch-stats').hidden=!doneNow;
       $('#ch-s1').textContent = doneNow ? qTxt(qRod(run.rod)) : '–';
