@@ -337,7 +337,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: 9 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Cards - Check.md` (quartiles from n/4 on a graph and (n + 1)/4 in a list; one tree diagram, without replacement)
 - [x] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts, graphs or answers; 17 changes ready to apply; frees 15gf)
   - To review: 21 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Revision Cards - Duet check.md` (card 2 says how to compare two sets for the marks; card 3 asks for a proportion as well as a probability; card 4 has three picks and listing pairs)
-- [ ] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge*
+- [>] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge* (running, Card restyles, 27 Dec 2026)
 
 *Part 2: the restyles, taken whenever no maths job above is free*
 
