@@ -481,6 +481,22 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 12bv **[Opus high]** Unit 4 Energy room: integrity check, fresh chat *after 12bu*
 - [ ] 12bw **[Opus high]** Unit 4 Energy room: apply the integrity check *after 12bv*
 
+**IB C waves room** (IB Theme C, with a Y10 Unit 3 level; Alex, 27 Dec 2026: before the castle crossbow room; the plan is at the top of its section in `TODO.md`)
+
+- [ ] 12ci **[Fable high]** IB C waves room: one-page design for Alex's sign-off, IB and Y10 levels together. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
+- [ ] 12cj **[Fable high]** ★ IB C waves room: design logic check *after 12ci*
+- [ ] 12ck **[Opus medium + Fable high]** IB C waves room: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12cj*
+- [ ] 12cl **[Fable high]** IB C waves room: write, IB SL and HL (Opus high from 10 Jan 2027) *after 12cj*
+- [ ] 12cm **[Fable high]** IB C waves room: write the Y10 Unit 3 level (Opus high from 10 Jan 2027) *after 12cl*
+- [ ] 12cn **[Fable high / Opus high]** IB C waves room: written-design check, both courses, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12cm*
+- [ ] 12co **[Opus high]** IB C waves room: apply the written-design check *after 12cn*
+- [ ] 12cp **[Opus high]** IB C waves room: IB levels: build, tests and Word files *after 12co and 12ck*
+- [ ] 12cq **[Opus high]** IB C waves room: IB levels: integrity check, fresh chat *after 12cp*
+- [ ] 12cr **[Opus high]** IB C waves room: IB levels: apply the integrity check *after 12cq*
+- [ ] 12ct **[Opus high]** IB C waves room: Y10 level: build, tests and Word files *after 12cr*
+- [ ] 12cu **[Opus high]** IB C waves room: Y10 level: integrity check, fresh chat *after 12ct*
+- [ ] 12cv **[Opus high]** IB C waves room: Y10 level: apply the integrity check *after 12cu*
+
 **Castle crossbow murder** (IAL Unit 1 and IB A.1, projectile motion; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
 - [ ] 12by **[Fable high]** Castle crossbow murder: one-page design for Alex's sign-off. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
