@@ -457,8 +457,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 - [x] 12bf **[Opus high]** Power Lab Lockdown: build, pictures, tests and Teacher Sheet (done, 27 Dec 2026: `escape-rooms/power-lab-lockdown/`, card hidden from students; the engine did not change)
 - [x] 12bg **[Fable high / Opus high]** Power Lab Lockdown: independent check, fresh chat (done, 27 Dec 2026: the room, its locks, its check codes and the Teacher Sheet are right; 13 findings, 4 in the design to fix before the play-through; nothing changed, 12bl applies it) *after 12bf*
-- [?] 12bl **[Opus high]** Power Lab Lockdown: apply the independent check *after 12bg*
-  - For Alex: 13 decisions, each with its recommended option first, in the table "Decisions for Alex" of `Group Work\Power Lab Lockdown\Power Lab Lockdown - Independent Check (12bg).md` (also in the Project). Say "all as recommended" or the numbers to change. 1 to 4 change Questions 3, 4 and 5 and the check codes; 5 to 12 are small; 13 is yours alone (the original author's terms of use, before the card is shown).
+- [ ] 12bl **[Opus high]** Power Lab Lockdown: apply the independent check *after 12bg* (Alex, 27 Dec 2026: all 13 decisions as recommended; the credit to the original author comes off the student page and stays on the Teacher Sheet)
 
 **The Motion Vault** (IAL Unit 1 motion)
 
