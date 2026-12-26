@@ -296,7 +296,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (26 Dec 2026).** Nothing is running. All six maths sets have a first draft (42 cards); their ChatGPT checks (15gg to 15gl) are ready in the Maths ChatGPT checks lane.
+**Order for now (Alex, 27 Dec 2026):** the six ChatGPT checks first (one session does both lanes), then the maths fact checks and finished cards. The older sets in part 2 are not started until Alex says so.
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
@@ -379,7 +379,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **Only Alex starts this lane, when he chooses (Alex, 23 Dec 2026).** It holds just the ChatGPT step of Ced's Maths cards, split out of the Card restyles lane because it needs approvals in Chrome. Say "Maths ChatGPT checks: run the lane". It does every job that is ready, one at a time, saves ChatGPT's reply in the set's Duet check doc and ticks the job, which frees that set's fact check in the Card restyles lane. When no job is ready it stops: no waiting and no check-ins. It counts toward the Chrome limit in the run rules. No other session takes a job from here.
 
-- [ ] 15gg **[Opus high]** Maths: M1 Formulae, facts and wording: ChatGPT check (9 cards) *after 15fo*
+- [>] 15gg **[Opus high]** Maths: M1 Formulae, facts and wording: ChatGPT check (9 cards) *after 15fo* (running, Maths ChatGPT checks, 27 Dec 2026)
 - [ ] 15gh **[Opus high]** Maths: M2 Algebra methods: ChatGPT check (9 cards) *after 15fr*
 - [ ] 15gi **[Opus high]** Maths: M3 Number and sequences: ChatGPT check (6 cards) *after 15fu*
 - [ ] 15gj **[Opus high]** Maths: M4 Graphs, functions and calculus: ChatGPT check (8 cards) *after 15fx*
