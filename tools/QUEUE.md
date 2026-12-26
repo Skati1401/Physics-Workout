@@ -383,7 +383,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 15gh **[Opus high]** Maths: M2 Algebra methods: ChatGPT check (9 cards) *after 15fr* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15fs: no wrong answers, five wording points; frees 15fs)
 - [x] 15gi **[Opus high]** Maths: M3 Number and sequences: ChatGPT check (6 cards) *after 15fu* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15fv: no wrong answers, wording points on cards 1, 4 and 5; frees 15fv)
 - [x] 15gj **[Opus high]** Maths: M4 Graphs, functions and calculus: ChatGPT check (8 cards) *after 15fx* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15fy: no wrong answers, points on cards 2, 4 and 8; frees 15fy)
-- [ ] 15gk **[Opus high]** Maths: M5 Shape and trigonometry methods: ChatGPT check (6 cards) *after 15ga*
+- [>] 15gk **[Opus high]** Maths: M5 Shape and trigonometry methods: ChatGPT check (6 cards) *after 15ga* (running, Maths ChatGPT checks, 27 Dec 2026)
 - [ ] 15gl **[Opus high]** Maths: M6 Statistics and probability: ChatGPT check (4 cards) *after 15gd*
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
