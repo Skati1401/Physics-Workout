@@ -458,6 +458,11 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12bf **[Opus high]** Power Lab Lockdown: build, pictures, tests and Teacher Sheet (done, 27 Dec 2026: `escape-rooms/power-lab-lockdown/`, card hidden from students; the engine did not change)
 - [ ] 12bg **[Fable high / Opus high]** Power Lab Lockdown: independent check, fresh chat *after 12bf*
 
+**The Motion Vault** (IAL Unit 1 motion)
+
+- [x] 12bi **[Opus high]** The Motion Vault: build, tests and Word files (done, 27 Dec 2026: `escape-rooms/motion-vault/`, card hidden from students; two lock kinds added to the engine)
+- [ ] 12bj **[Fable high / Opus high]** The Motion Vault: independent check, fresh chat *after 12bi*
+
 ## Odds lane (personal account, home PC linked)
 
 **PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**

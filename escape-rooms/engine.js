@@ -5,6 +5,7 @@
      number: the first number once spaces and thousands commas are removed (any other comma is a
              decimal point: 12,34), as floor(x*10^dp + 0.5 + 1e-9)
      code:   digits only        pick: the chosen letters in order
+     word:   letters only, in capitals        choice: the chosen option of each set, joined with /
      hash:   first 16 hex of sha256(salt|lockId|canon), lockId = size-player-question-lock
    Progress is saved on the device (localStorage), never sent anywhere. */
 (function () {
@@ -77,6 +78,7 @@
       return x === null ? null : String(Math.floor(x * Math.pow(10, lock.dp) + 0.5 + 1e-9));
     }
     if (lock.kind === 'code') { var d = String(raw).replace(/\D/g, ''); return d || null; }
+    if (lock.kind === 'word') { var w = String(raw).toUpperCase().replace(/[^A-Z]/g, ''); return w || null; }
     return raw;
   }
   function checkCode(size, player, canons) {
@@ -310,11 +312,18 @@
           }).join('') + '</div></fieldset>';
       }
       input += '</div>';
+    } else if (L.kind === 'choice') {   // one row of options per set, each set with its own label (blank for none)
+      input = '<div class="pickers choices">' + L.sets.map(function (S, j) {
+        return '<fieldset class="picker">' + (S.label ? '<legend>' + esc(S.label) + '</legend>' : '') + '<div class="seg">' + S.options.map(function (o) {
+          return '<label class="seg-opt"><input type="radio" name="' + dom + '-' + j + '" value="' + esc(o) + '"' + (s.entry && s.entry[j] === o ? ' checked' : '') + (done ? ' disabled' : '') + '><span>' + esc(o) + '</span></label>';
+        }).join('') + '</div></fieldset>';
+      }).join('') + '</div>';
     } else {
-      input = '<input id="' + dom + '" class="answer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + esc(s.entry || '') + '"' + (done ? ' disabled' : '') + '>';
+      // 'signed': an answer on this card can be negative, and an iPhone's number pad has no minus sign
+      input = '<input id="' + dom + '" class="answer" type="text" ' + (L.kind === 'word' ? 'autocapitalize="characters" maxlength="20"' : 'inputmode="' + (L.signed ? 'text' : 'decimal') + '"') + ' autocomplete="off" spellcheck="false" value="' + esc(s.entry || '') + '"' + (done ? ' disabled' : '') + '>';
     }
     return '<div class="lock' + (done ? ' is-open' : '') + '" data-li="' + li + '">' +
-      '<div class="lock-head">' + (done ? SVG_OPEN : SVG_LOCK) + '<label class="lock-prompt"' + (L.kind === 'pick' ? '' : ' for="' + dom + '"') + '>' + L.prompt + '</label></div>' +
+      '<div class="lock-head">' + (done ? SVG_OPEN : SVG_LOCK) + '<label class="lock-prompt"' + (L.kind === 'pick' || L.kind === 'choice' ? '' : ' for="' + dom + '"') + '>' + L.prompt + '</label></div>' +
       '<div class="lock-row">' + input + (done ? '' : '<button type="button" class="btn btn-unlock" data-unlock="' + li + '">' + esc(t('unlock')) + '</button>') + '</div>' +
       '<p class="lock-msg' + (done ? ' ok' : (s.hint ? ' bad' : '')) + '" aria-live="polite">' +
       (done ? esc(s.teacher ? t('openedByTeacher') : t('unlocked')) : (s.hint ? esc(L.hint) : '')) + '</p></div>';
@@ -387,21 +396,23 @@
 
   function tryLock(q, L, li, box) {
     var id = lockId(q, li), msg = box.querySelector('.lock-msg'), raw, c;
-    if (L.kind === 'pick') {
+    var many = L.kind === 'pick' || L.kind === 'choice', picked;
+    if (many) {
       raw = [];
-      for (var j = 0; j < L.count; j++) {
+      for (var j = 0; j < (L.sets ? L.sets.length : L.count); j++) {
         var r = box.querySelector('input[name="lk-' + q.n + '-' + li + '-' + j + '"]:checked');
         if (!r) { msg.className = 'lock-msg'; msg.textContent = t('pickAll'); return; }
         raw.push(r.value);
       }
-      raw = raw.join('');
+      picked = L.kind === 'choice' ? raw : raw.join('');
+      raw = raw.join(L.kind === 'choice' ? '/' : '');
     } else {
       raw = box.querySelector('input.answer').value;
     }
     c = String(raw).trim() ? canon(L, raw) : null;
     if (c === null) { msg.className = 'lock-msg'; msg.textContent = t('empty'); return; }
     var s = st.locks[id] || {};
-    s.entry = L.kind === 'pick' ? raw : raw.trim();
+    s.entry = many ? picked : raw.trim();
     if (L.hashes.indexOf(hsh(R.salt, id, c).slice(0, 16)) >= 0) {
       s.ok = true; s.canon = c; delete s.hint;
       st.locks[id] = s; save();
