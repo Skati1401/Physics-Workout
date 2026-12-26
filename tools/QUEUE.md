@@ -467,6 +467,18 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 12bn **[Opus high]** The Motion Vault and Power Lab Lockdown: check both rooms against IAL and IB, then relabel them for both *after 12bl and 12bm*
 - [ ] 12bj **[Fable high / Opus high]** ★ The Motion Vault: independent check, fresh chat (★ Fable high if by 9 Jan 2027, otherwise Opus high) *after 12bm and 12bn*
 
+**Unit 4 Energy room** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
+
+- [ ] 12bo **[Fable high]** Unit 4 Energy room: one-page design for Alex's sign-off. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
+- [ ] 12bp **[Fable high]** ★ Unit 4 Energy room: design logic check *after 12bo*
+- [ ] 12bq **[Opus medium + Fable high]** Unit 4 Energy room: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12bp*
+- [ ] 12br **[Fable high]** Unit 4 Energy room: write *after 12bp* (Opus high from 10 Jan 2027)
+- [ ] 12bs **[Fable high / Opus high]** Unit 4 Energy room: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12br*
+- [ ] 12bt **[Opus high]** Unit 4 Energy room: apply the written-design check *after 12bs*
+- [ ] 12bu **[Opus high]** Unit 4 Energy room: build, tests and Word files *after 12bt and 12bq*
+- [ ] 12bv **[Opus high]** Unit 4 Energy room: integrity check, fresh chat *after 12bu*
+- [ ] 12bw **[Opus high]** Unit 4 Energy room: apply the integrity check *after 12bv*
+
 ## Odds lane (personal account, home PC linked)
 
 **PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
@@ -643,7 +655,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 **Ced's English cards** (Maths came back on 23 Dec 2026: its plan is done and its jobs are in the Card restyles lane; the rest of this note is about English only) (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or anything from the 15ao session stopped on 22 Dec 2026) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
 
 
-Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21c to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a and 21b were done on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad and 12ak, each after its integrity check has been applied.
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21c to 21g and 21i (Battleships setup, tests, question cull, first lesson; 21a and 21b were done on 22 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
 
 - [ ] 15ed **[Opus medium]** Your check of the finished P6 to P9 physics cards, as a test of the build process *after 15dz, 15ea, 15eb and 15ec*
 
