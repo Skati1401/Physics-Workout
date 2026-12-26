@@ -470,7 +470,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 12bn **[Opus high]** The Motion Vault and Power Lab Lockdown: check both rooms against IAL and IB, then relabel them for both *after 12bl and 12bm*
 - [ ] 12bj **[Fable high / Opus high]** ★ The Motion Vault: independent check, fresh chat (★ Fable high if by 9 Jan 2027, otherwise Opus high) *after 12bm and 12bn* (first pass done 27 Dec 2026 on the 12bi build: findings doc in the Project and the PC folder, Alex: all decisions as recommended, applied by 12bm; the second pass checks the new Question 6, the IAL and IB fit and what the decisions changed)
 
-**Unit 4 Energy room** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
+**Unit 4 Energy room, "Whiteout"** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
 - [ ] 12bo **[Fable high]** Unit 4 Energy room: one-page design for Alex's sign-off. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
 - [ ] 12bp **[Fable high]** ★ Unit 4 Energy room: design logic check *after 12bo*
