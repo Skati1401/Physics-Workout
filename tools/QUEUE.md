@@ -331,7 +331,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M5 Shape and trigonometry methods Cards - Check.md` (only the obtuse answer from the sine rule, not both possible triangles; "no ratio given" vector questions are included)
 - [x] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: fact check *after 15gk* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts, answers or drawings; 24 changes ready to apply; frees 15gc)
   - To review: 26 decisions taken as recommended, in `Ced\Maths\Maths M5 Shape and trigonometry methods Revision Cards - Duet check.md` (card 1 finds an angle from an area and the bearing back; card 3 the surface area of a bowl; card 4 percentages; card 6 the centre of a 180° rotation)
-- [ ] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb*
+- [>] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb* (running, Card restyles, 27 Dec 2026)
 - [x] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga* (done, Card restyles, 26 Dec 2026: 4 cards, Draft v1; every example, answer and graph worked out in code; 15gl is ready; all 42 maths cards drafted)
   - To review: 9 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Cards - Check.md` (quartiles from n/4 on a graph and (n + 1)/4 in a list; one tree diagram, without replacement)
 - [ ] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane)
