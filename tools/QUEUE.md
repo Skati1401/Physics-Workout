@@ -481,6 +481,18 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 12bv **[Opus high]** Unit 4 Energy room: integrity check, fresh chat *after 12bu*
 - [ ] 12bw **[Opus high]** Unit 4 Energy room: apply the integrity check *after 12bv*
 
+**Earthquake room** (IB C.1 and C.2 with B.5, Y12, with an HL switch; Alex, 27 Dec 2026: before the IB C waves room; the plan is at the top of its section in `TODO.md`)
+
+- [ ] 12cx **[Fable high]** Earthquake room: one-page design for Alex's sign-off. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
+- [ ] 12cy **[Fable high]** ★ Earthquake room: design logic check *after 12cx*
+- [ ] 12cz **[Opus medium + Fable high]** Earthquake room: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12cy*
+- [ ] 12da **[Fable high]** Earthquake room: write, with the HL swap (Opus high from 10 Jan 2027) *after 12cy*
+- [ ] 12db **[Fable high / Opus high]** Earthquake room: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12da*
+- [ ] 12dc **[Opus high]** Earthquake room: apply the written-design check *after 12db*
+- [ ] 12dd **[Opus high]** Earthquake room: build, tests and Word files *after 12dc and 12cz*
+- [ ] 12de **[Opus high]** Earthquake room: integrity check, fresh chat *after 12dd*
+- [ ] 12df **[Opus high]** Earthquake room: apply the integrity check *after 12de*
+
 **IB C waves room** (IB Theme C, with a Y10 Unit 3 level; Alex, 27 Dec 2026: before the castle crossbow room; the plan is at the top of its section in `TODO.md`)
 
 - [ ] 12ci **[Fable high]** IB C waves room: one-page design for Alex's sign-off, IB and Y10 levels together. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
