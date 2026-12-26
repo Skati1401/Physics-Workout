@@ -325,7 +325,6 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
 - [ ] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb*
 - [x] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga* (done, Card restyles, 26 Dec 2026: 4 cards, Draft v1; every example, answer and graph worked out in code; 15gl is ready; all 42 maths cards drafted)
   - To review: 9 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Cards - Check.md` (quartiles from n/4 on a graph and (n + 1)/4 in a list; one tree diagram, without replacement)
-  - To review: the choices in M1 to M6 that change what Ced learns, each settled in that set's fact check unless Alex says otherwise: (1) M2, no equations with x in the denominator and no proof by completing the square; (2) M2, factorise by splitting the middle term; (3) M2, shade the wanted region; (4) M3, both the Venn diagram and the powers method for HCF and LCM; (5) M4, no equation of a tangent (three papers ask); (6) M5, only the obtuse answer from the sine rule; (7) M6, no bag with x in total (nine papers ask)
 - [ ] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane)
 - [ ] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge*
 
