@@ -463,7 +463,9 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 **The Motion Vault** (IAL Unit 1 motion)
 
 - [x] 12bi **[Opus high]** The Motion Vault: build, tests and Word files (done, 27 Dec 2026: `escape-rooms/motion-vault/`, card hidden from students; two lock kinds added to the engine)
-- [ ] 12bj **[Fable high / Opus high]** The Motion Vault: independent check, fresh chat *after 12bi*
+- [ ] 12bm **[Opus high]** The Motion Vault: replace Question 6 with a two-route question *after 12bi*
+- [ ] 12bn **[Opus high]** The Motion Vault and Power Lab Lockdown: check both rooms against IAL and IB, then relabel them for both *after 12bl and 12bm*
+- [ ] 12bj **[Fable high / Opus high]** ★ The Motion Vault: independent check, fresh chat (★ Fable high if by 9 Jan 2027, otherwise Opus high) *after 12bm and 12bn*
 
 ## Odds lane (personal account, home PC linked)
 
