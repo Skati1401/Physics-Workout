@@ -321,7 +321,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M5 Shape and trigonometry methods Cards - Check.md` (only the obtuse answer from the sine rule, not both possible triangles; "no ratio given" vector questions are included)
 - [ ] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: fact check *after 15gk* (the Maths ChatGPT checks lane)
 - [ ] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb*
-- [ ] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga*
+- [>] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga* (running, Card restyles, 26 Dec 2026)
 - [ ] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane)
 - [ ] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge*
 
