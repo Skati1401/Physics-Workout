@@ -470,9 +470,10 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 **The Motion Vault** (IAL Unit 1 motion)
 
 - [x] 12bi **[Opus high]** The Motion Vault: build, tests and Word files (done, 27 Dec 2026: `escape-rooms/motion-vault/`, card hidden from students; two lock kinds added to the engine)
-- [>] 12bm **[Opus high]** The Motion Vault: replace Question 6 with a two-route question *after 12bi* (running, Group tasks, 27 Dec 2026) (it also applies Alex's answers to the 12bj first-pass decisions, 27 Dec 2026: all as recommended)
+- [x] 12bm **[Opus high]** The Motion Vault: replace Question 6 with a two-route question *after 12bi* (done, Group tasks, 27 Dec 2026: the new Question 6 and all the 12bj decisions in the room, the tests and the five Word files; two of the seven check codes changed; the engine did not change; all tests pass) (it also applies Alex's answers to the 12bj first-pass decisions, 27 Dec 2026: all as recommended)
+  - To review: 6 choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Motion Vault\Motion Vault - Master Map v1.md`: the shared lock as a number in two halves, two small extra steps so that everyone has to ask, *g* = 10 accepted, the old picture cut down, the version kept at v1, and the time given as 50 to 55 minutes
 - [ ] 12bn **[Opus high]** The Motion Vault and Power Lab Lockdown: check both rooms against IAL and IB, then relabel them for both *after 12bl and 12bm*
-- [ ] 12bj **[Fable high / Opus high]** ★ The Motion Vault: independent check, fresh chat (★ Fable high if by 9 Jan 2027, otherwise Opus high) *after 12bm and 12bn* (first pass done 27 Dec 2026 on the 12bi build: findings doc in the Project and the PC folder, Alex: all decisions as recommended, applied by 12bm; the second pass checks the new Question 6, the IAL and IB fit and what the decisions changed)
+- [ ] 12bj **[Fable high / Opus high]** ★ The Motion Vault: independent check, fresh chat (★ Fable high if by 9 Jan 2027, otherwise Opus high) *after 12bm and 12bn* (first pass done 27 Dec 2026 on the 12bi build: findings doc in the Project and the PC folder, Alex: all decisions as recommended, applied by 12bm, done; the second pass checks the new Question 6, the IAL and IB fit and what the decisions changed)
 
 **Unit 4 Energy room, "Whiteout"** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
