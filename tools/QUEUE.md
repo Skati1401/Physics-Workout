@@ -296,7 +296,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**Order for now (Alex, 27 Dec 2026):** the six ChatGPT checks are done; now the maths fact checks and finished cards. The older sets in part 2 are not started until Alex says so.
+**PAUSED until Alex says to carry on (27 Dec 2026).** Nothing is running. All 42 maths cards are finished (15fn to 15gf). What is left is part 2, the 33 older sets, which start only when Alex says so.
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
@@ -337,7 +337,8 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: 9 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Cards - Check.md` (quartiles from n/4 on a graph and (n + 1)/4 in a list; one tree diagram, without replacement)
 - [x] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts, graphs or answers; 17 changes ready to apply; frees 15gf)
   - To review: 21 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Revision Cards - Duet check.md` (card 2 says how to compare two sets for the marks; card 3 asks for a proportion as well as a probability; card 4 has three picks and listing pairs)
-- [>] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge* (running, Card restyles, 27 Dec 2026)
+- [x] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge* (done, Card restyles, 27 Dec 2026: 4 cards, Word file 4 pages, index Final; Fable check: nothing wrong, 7 small improvements in; all 42 maths cards finished)
+  - To review: look at `Ced\Maths\Maths M6 Statistics and probability Revision Cards.docx` in Word before printing: the fractions in the answers line of card 4's back)
 
 *Part 2: the restyles, taken whenever no maths job above is free*
 
