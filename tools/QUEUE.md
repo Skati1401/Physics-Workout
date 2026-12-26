@@ -317,7 +317,8 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: look at `Ced\Maths\Maths M2 Algebra methods Revision Cards.docx` in Word before printing: the size of the fractions on the backs of cards 6, 7 and 8)
 - [x] 15fu **[Opus high]** Maths: M3 Number and sequences: first build (6 cards) *after 15fr* (done, Card restyles, 24 Dec 2026: 6 cards, Draft v1; every example and answer worked out in code; 15gi is ready)
   - To review: 8 decisions taken as recommended, in `Ced\Maths\Maths M3 Number and sequences Cards - Check.md` (finding the rate, percentage profit and "a suitable degree of accuracy" are added to the plan's list)
-- [>] 15fv **[Opus high]** Maths: M3 Number and sequences: fact check *after 15gi* (the Maths ChatGPT checks lane) (running, Card restyles, 27 Dec 2026)
+- [x] 15fv **[Opus high]** Maths: M3 Number and sequences: fact check *after 15gi* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong maths; 16 changes ready to apply; frees 15fw)
+  - To review: 18 decisions taken as recommended, in `Ced\Maths\Maths M3 Number and sequences Revision Cards - Duet check.md` (card 2 gains an LCM word problem, card 3 bounds from significant figures, card 5 a three-digit repeat, card 6 a sum given instead of a term)
 - [ ] 15fw **[Opus medium]** Maths: M3 Number and sequences: finished fronts and Word file *after 15fv*
 - [x] 15fx **[Opus high]** Maths: M4 Graphs, functions and calculus: first build (8 cards) *after 15fu* (done, Card restyles, 26 Dec 2026: 8 cards, Draft v1; every example, answer and marked point worked out in code; 15gj is ready)
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M4 Graphs, functions and calculus Cards - Check.md` (finding a, b and c in a cos (x + b)° + c, reflections of graphs, and the inverse of a quadratic are included)
