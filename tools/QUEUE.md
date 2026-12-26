@@ -453,6 +453,11 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12bc **[Opus high]** Riverside: apply the integrity check (done, Group tasks, 23 Dec 2026: all 11 decisions in the room, both v2 docs, the Word files and the tests; two answers and two check codes changed, in one case only; the engine and the other rooms not changed; all tests pass; 12ak, Alex's play-through, is ready) *after 12aj*
   - To review: 4 small choices taken as recommended, numbers 26 to 29 under "Taken as recommended (two-day run)" in `Group Work\Riverside Bank Job\HTML build\README.md`
 
+**Power Lab Lockdown** (IB B.5)
+
+- [x] 12bf **[Opus high]** Power Lab Lockdown: build, pictures, tests and Teacher Sheet (done, 27 Dec 2026: `escape-rooms/power-lab-lockdown/`, card hidden from students; the engine did not change)
+- [ ] 12bg **[Fable high / Opus high]** Power Lab Lockdown: independent check, fresh chat *after 12bf*
+
 ## Odds lane (personal account, home PC linked)
 
 **PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
