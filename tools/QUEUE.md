@@ -307,7 +307,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: 8 decisions taken as recommended, in `Ced\Maths\Maths M1 Formulae, facts and wording Cards - Check.md` (card 1 names the formulae to learn, not all written out)
 - [x] 15fp **[Opus high]** Maths: M1 Formulae, facts and wording: fact check *after 15gg* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts or answers; 5 drawing or layout faults, 14 changes ready to apply; frees 15fq)
   - To review: 18 decisions taken as recommended, in `Ced\Maths\Maths M1 Formulae, facts and wording Revision Cards - Duet check.md` (card 5 now uses powers too big for a calculator, as the papers do; card 1 loses its cone example, which is on M5)
-- [ ] 15fq **[Opus medium]** Maths: M1 Formulae, facts and wording: finished fronts and Word file *after 15fp*
+- [>] 15fq **[Opus medium]** Maths: M1 Formulae, facts and wording: finished fronts and Word file *after 15fp* (running, Card restyles, 27 Dec 2026)
 - [x] 15fr **[Opus high]** Maths: M2 Algebra methods: first build (9 cards) *after 15fo* (done, Card restyles, 24 Dec 2026: 9 cards, Draft v1; every example and answer worked out in code; 15gh is ready)
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M2 Algebra methods Cards - Check.md` (the wanted region is shaded, and no equations with x in the denominator)
 - [ ] 15fs **[Opus high]** Maths: M2 Algebra methods: fact check *after 15gh* (the Maths ChatGPT checks lane)
