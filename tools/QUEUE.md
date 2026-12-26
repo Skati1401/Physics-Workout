@@ -317,7 +317,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M4 Graphs, functions and calculus Cards - Check.md` (finding a, b and c in a cos (x + b)° + c, reflections of graphs, and the inverse of a quadratic are included)
 - [ ] 15fy **[Opus high]** Maths: M4 Graphs, functions and calculus: fact check *after 15gj* (the Maths ChatGPT checks lane)
 - [ ] 15fz **[Opus medium]** Maths: M4 Graphs, functions and calculus: finished fronts and Word file *after 15fy*
-- [ ] 15ga **[Opus high]** Maths: M5 Shape and trigonometry methods: first build (6 cards) *after 15fx*
+- [>] 15ga **[Opus high]** Maths: M5 Shape and trigonometry methods: first build (6 cards) *after 15fx* (running, Card restyles, 26 Dec 2026)
 - [ ] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: fact check *after 15gk* (the Maths ChatGPT checks lane)
 - [ ] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb*
 - [ ] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga*
