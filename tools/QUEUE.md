@@ -480,6 +480,18 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 12bv **[Opus high]** Unit 4 Energy room: integrity check, fresh chat *after 12bu*
 - [ ] 12bw **[Opus high]** Unit 4 Energy room: apply the integrity check *after 12bv*
 
+**Castle crossbow murder** (IAL Unit 1 and IB A.1, projectile motion; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
+
+- [ ] 12by **[Fable high]** Castle crossbow murder: one-page design for Alex's sign-off. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
+- [ ] 12bz **[Fable high]** ★ Castle crossbow murder: design logic check *after 12by*
+- [ ] 12ca **[Opus medium + Fable high]** Castle crossbow murder: pictures: ChatGPT scenes and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12bz*
+- [ ] 12cb **[Fable high]** Castle crossbow murder: write *after 12bz* (Opus high from 10 Jan 2027)
+- [ ] 12cc **[Fable high / Opus high]** Castle crossbow murder: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12cb*
+- [ ] 12cd **[Opus high]** Castle crossbow murder: apply the written-design check *after 12cc*
+- [ ] 12ce **[Opus high]** Castle crossbow murder: build, tests and Word files *after 12cd and 12ca*
+- [ ] 12cf **[Opus high]** Castle crossbow murder: integrity check, fresh chat *after 12ce*
+- [ ] 12cg **[Opus high]** Castle crossbow murder: apply the integrity check *after 12cf*
+
 ## Odds lane (personal account, home PC linked)
 
 **PAUSED until Alex says to carry on (22 Dec 2026; this replaces the 07:50 UTC restart). Finish the job that is running, then claim nothing: see "Pausing" above.**
