@@ -323,7 +323,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
   - To review: look at `Ced\Maths\Maths M3 Number and sequences Revision Cards.docx` in Word before printing: the fractions and roots on the backs of cards 3, 4 and 5)
 - [x] 15fx **[Opus high]** Maths: M4 Graphs, functions and calculus: first build (8 cards) *after 15fu* (done, Card restyles, 26 Dec 2026: 8 cards, Draft v1; every example, answer and marked point worked out in code; 15gj is ready)
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M4 Graphs, functions and calculus Cards - Check.md` (finding a, b and c in a cos (x + b)° + c, reflections of graphs, and the inverse of a quadratic are included)
-- [ ] 15fy **[Opus high]** Maths: M4 Graphs, functions and calculus: fact check *after 15gj* (the Maths ChatGPT checks lane)
+- [>] 15fy **[Opus high]** Maths: M4 Graphs, functions and calculus: fact check *after 15gj* (the Maths ChatGPT checks lane) (running, Card restyles, 27 Dec 2026)
 - [ ] 15fz **[Opus medium]** Maths: M4 Graphs, functions and calculus: finished fronts and Word file *after 15fy*
 - [x] 15ga **[Opus high]** Maths: M5 Shape and trigonometry methods: first build (6 cards) *after 15fx* (done, Card restyles, 26 Dec 2026: 6 cards, Draft v1; every example, answer and drawing worked out in code; 15gk is ready)
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M5 Shape and trigonometry methods Cards - Check.md` (only the obtuse answer from the sine rule, not both possible triangles; "no ratio given" vector questions are included)
