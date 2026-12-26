@@ -296,7 +296,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**Order for now (Alex, 27 Dec 2026):** the six ChatGPT checks first (one session does both lanes), then the maths fact checks and finished cards. The older sets in part 2 are not started until Alex says so.
+**Order for now (Alex, 27 Dec 2026):** the six ChatGPT checks are done; now the maths fact checks and finished cards. The older sets in part 2 are not started until Alex says so.
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
@@ -384,7 +384,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 15gi **[Opus high]** Maths: M3 Number and sequences: ChatGPT check (6 cards) *after 15fu* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15fv: no wrong answers, wording points on cards 1, 4 and 5; frees 15fv)
 - [x] 15gj **[Opus high]** Maths: M4 Graphs, functions and calculus: ChatGPT check (8 cards) *after 15fx* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15fy: no wrong answers, points on cards 2, 4 and 8; frees 15fy)
 - [x] 15gk **[Opus high]** Maths: M5 Shape and trigonometry methods: ChatGPT check (6 cards) *after 15ga* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15gb: no wrong answers, three wording points; frees 15gb)
-- [>] 15gl **[Opus high]** Maths: M6 Statistics and probability: ChatGPT check (4 cards) *after 15gd* (running, Maths ChatGPT checks, 27 Dec 2026)
+- [x] 15gl **[Opus high]** Maths: M6 Statistics and probability: ChatGPT check (4 cards) *after 15gd* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15ge: no wrong answers; card 2 must say its table is cut short; frees 15ge)
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
