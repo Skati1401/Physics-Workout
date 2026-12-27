@@ -628,7 +628,7 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [x] 13h **[Opus high]** Rebuild the E1 & E2 Topic Test HL (topic-test skill). Needs Alex's new Pack Builder order: paste it with "PC: next job" (done, 22 Dec 2026: `E1 & E2 Topic Test HL v2`)
 - [x] Swap **[Opus high]** (`TODO.md` 15ef) in any new index or Revision Card Index file a cloud job saved (closed as not needed, Alex, 27 Dec 2026: no new copies waiting)
 - [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
-- [ ] 21m **[Fable high]** Territory game: the design only (ready now, Alex 27 Dec 2026; stops for his sign-off; the build is 21q in the School lane)
+- [>] 21m **[Fable high]** Territory game: the design only (running, PC, 27 Dec 2026) (ready now, Alex 27 Dec 2026; stops for his sign-off; the build is 21q in the School lane)
 - [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026)
 - [ ] 21o **[Opus high]** Battleships pictures from ChatGPT: backgrounds, and won, lost and draw screens (Chrome; Alex at the PC; last in the lane, Alex 27 Dec 2026)
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
