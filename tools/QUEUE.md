@@ -390,7 +390,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
-**PAUSED until Alex says to carry on (27 Dec 2026), with one exception.** Finish the job that is running (12cy), then do 12by only, which stops for Alex's sign-off; claim nothing else. When he says to carry on, delete this line and take the jobs that need Fable first, in the order the queue allows.
+**Alex, 27 and 28 Dec 2026:** the pause is over (he signed off 12by). Take the jobs that need Fable first, in the order the queue allows. For a pictures job that is its Fable part; its ChatGPT part can come later.
 
 **Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
 
@@ -474,6 +474,10 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
   - To review: 7 decisions taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Motion Vault\Motion Vault - Independent Check, Second Pass (12bj).md`: a sentence in Question 6 asking for both heights before a number is tried, more minutes for Question 6, a confident student at Star in a team of 3, a sentence in Question 4 saying where displacement is measured from, a word list for Question 6, the "mean width" prompt left as it is, and three small points in the teacher documents
 - [ ] 12dh **[Opus high]** The Motion Vault: apply the second pass *after 12bj* (PC linked: the 7 decisions of the second-pass doc in the room's PC folder; two sentences of student text and the teacher documents; no lock or check code changes)
 
+**Every room**
+
+- [>] 12di **[Opus high]** Every room: the hint about significant figures (running, Group tasks, 28 Dec 2026; the lane runner itself, beside the Fable jobs) (Alex, 28 Dec 2026: it comes up only when the value is right and the number of figures is wrong, in every room, built and unbuilt)
+
 **Unit 4 Energy room, "Whiteout"** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
 - [x] 12bo **[Fable high]** Unit 4 Energy room: one-page design for Alex's sign-off. (done, Group tasks, 27 Dec 2026: Master Map v1 (design) in the Project and on the PC, signed off by Alex, 27 Dec 2026: all 7 decisions as recommended; 12bp is next)
@@ -495,7 +499,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12cx **[Fable high]** Earthquake room: one-page design for Alex's sign-off. (done, Group tasks, 27 Dec 2026: Master Map v1 (design) in the Project and on the PC, signed off by Alex, 27 Dec 2026: all 8 decisions as recommended; 12cy is next)
 - [x] 12cy **[Fable high]** ★ Earthquake room: design logic check (done, Group tasks, 27 Dec 2026: "Earthquake - Logic Check (design)" and the checker's script are on the PC; the numbers and the teamwork hold at both team sizes, and SL, HL and mixed teams play the same room; 18 findings, 6 to fix before the write, each with its fix; about 44 minutes for a typical team; 13 decisions taken as recommended; 12cz and 12da are next) *after 12cx*
   - To review: 13 decisions taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Earthquake\Earthquake - Logic Check (design).md`. None overturns one of your eight choices. Look first at 1 and 2 (they adjust how your choice 6 is carried out: Question 4 gains an order, and the wait is on seven kinds of lock, 15 seconds on each (Alex, 28 Dec 2026: never longer than 15 s); two students can still place the earthquake without the third circle if they spend a few minutes on it), 5 (one number on a card that you signed changes, to stop two wrong routes that opened a lock), 7 and 8 (your choice 1: four questions stay, but they take a typical team about 44 minutes with nothing in hand, so Question 1 is opened by the clock and leaves the check code: say if you would now rather shorten it), and 3 (two locks now refuse an answer typed to fewer figures than the prompt asks for, with a hint that says so)
-- [ ] 12cz **[Opus medium + Fable high]** Earthquake room: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12cy*
+- [>] 12cz **[Opus medium + Fable high]** Earthquake room: pictures (part 2, the Fable diagram, running, Group tasks, 28 Dec 2026): ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12cy*
 - [ ] 12da **[Fable high]** Earthquake room: write, with the HL swap (Opus high from 10 Jan 2027) *after 12cy*
 - [ ] 12db **[Fable high / Opus high]** Earthquake room: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) *after 12da*
 - [ ] 12dc **[Opus high]** Earthquake room: apply the written-design check *after 12db*
@@ -521,8 +525,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **Castle crossbow murder** (IAL Unit 1 and IB A.1, projectile motion; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
-- [?] 12by **[Fable high]** Castle crossbow murder: one-page design for Alex's sign-off (design ready, Group tasks, 27 Dec 2026: "The Thornmere Bolt", a case room for IAL Unit 1 and IB A.1 with four experts, three cases and teams of 4 and 3; about 30 minutes at a typical pace, about 38 with a quarter added; the checking script ends "0 problems"). **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** nothing after it starts until he has answered.
-  - For Alex: 9 decisions on page 1 of "Crossbow Murder - Master Map v1 (design)" in `D:\Claude\Group Work\Crossbow Murder\` (option 1 of each is recommended): (1) how much help on the key step; (2) how the time of flight is known; (3) air resistance, asked in words or not; (4) "how did your teammate find it?" picks, none or some; (5) the ending with waits of 15 s at most; (6) four record sheets or one; (7) how a team of 3 is split; (8) each case with its own castle measurements; (9) the title and the names. Say "all as recommended" or give the numbers to change. Page 1 also says where it is weakest. The doc is in the Project too.
+- [x] 12by **[Fable high]** Castle crossbow murder: one-page design for Alex's sign-off. (done, Group tasks, 28 Dec 2026: "The Thornmere Bolt", Master Map v1 (design) in the Project and on the PC, signed off by Alex, 28 Dec 2026: all 9 decisions as recommended; 12bz is next)
 - [ ] 12bz **[Fable high]** ★ Castle crossbow murder: design logic check *after 12by*
 - [ ] 12ca **[Opus medium + Fable high]** Castle crossbow murder: pictures: ChatGPT scenes and portraits through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12bz*
 - [ ] 12cb **[Fable high]** Castle crossbow murder: write *after 12bz* (Opus high from 10 Jan 2027)
