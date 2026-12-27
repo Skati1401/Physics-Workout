@@ -390,6 +390,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
+**PAUSED until Alex says to carry on (28 Dec 2026).** Only 12di, already running, is being finished; claim nothing else. When he says to carry on, delete this line.
+
 **Alex, 27 and 28 Dec 2026:** the pause is over (he signed off 12by). Take the jobs that need Fable first, in the order the queue allows. For a pictures job that is its Fable part; its ChatGPT part can come later.
 
 **Group tasks, grouped by game (Alex, 22 Dec 2026), one job per step in step order;** detail in `TODO.md` section 12, "How these tasks run". Alex plans to finish all four, so Riverside is not left to the end of the lane. **★ = Fable, by 9 Jan 2027** (no Fable from 10 Jan 2027). **Until then, take the first free job below that is ★ or that a later ★ job in its game waits for (directly or through other jobs); if none is free, take the first free job.** From 10 Jan, just the first free job. Logic checks run in the Escape Rooms and Group Work project.
