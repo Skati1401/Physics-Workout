@@ -626,7 +626,7 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [x] 6af **[Opus high]** 6 Mark Linkage Questions from the 9PH0/01 papers (done, School, 17 Dec 2026: 11 questions added)
 - [x] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a) (done, PC, 20 Dec 2026: two pages fixed, nothing for Alex)
 - [x] 13h **[Opus high]** Rebuild the E1 & E2 Topic Test HL (topic-test skill). Needs Alex's new Pack Builder order: paste it with "PC: next job" (done, 22 Dec 2026: `E1 & E2 Topic Test HL v2`)
-- [ ] Swap **[Opus high]** (`TODO.md` 15ef) in any new index or Revision Card Index file a cloud job saved
+- [x] Swap **[Opus high]** (`TODO.md` 15ef) in any new index or Revision Card Index file a cloud job saved (closed as not needed, Alex, 27 Dec 2026: no new copies waiting)
 - [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
 - [ ] 21m **[Fable high]** Territory game: the design only (ready now, Alex 27 Dec 2026; stops for his sign-off; the build is 21q in the School lane)
 - [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026)
