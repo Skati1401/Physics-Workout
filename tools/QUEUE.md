@@ -154,7 +154,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - For Alex: answer each with a number; option 1 is the recommended one. 1. Switching the engine on (TODO 21s, about 10 minutes; Territory needs it): (1) do it when you next sit down with Battleships, or (2) wait until Territory is built. 2. If the trial copy of Battleships in 21s plays well: (1) say yes, and 21t makes it the live version, so that a fix is made once for every game, or (2) keep Battleships on its own code. 3. The loader for the MCQ Practice app (new versions with no pasting, as Battleships has): (1) yes, as its own to-do item, for the next time that app needs a change, or (2) leave it as it is.
   - To review: 9 choices taken as recommended, in `Games engine decisions.md` in the `Games\Games Engine` folder (who is left over, tables, dropping out, one Sheet and Firebase project for every game, ties)
 - [ ] 21q **[Opus high]** Territory game: the build (ready: 21l is done and Alex signed off 21m on 27 Dec 2026; build `Territory - Design v3.md`, which has the Double move and the free wall; no PC needed; does not wait for 21p; Alex can open it only after 21s)
-- [ ] 21t **[Opus medium]** Battleships onto the games engine: make 1.14 live *after 21s and Alex's yes* (no PC needed)
+- [ ] 21t **[Opus medium]** Battleships onto the games engine: bring in the 1.15 pictures first, then publish as 1.16 *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
 - [ ] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only *after 21q* (no PC needed; stops for Alex's sign-off)
 
 ## Decks lane (personal account, home PC linked)
