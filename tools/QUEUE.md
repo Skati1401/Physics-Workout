@@ -92,7 +92,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, then 21h once 21d is done | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h (all done), then 21j after 21e, 21f and 21i, then 21l after 21j | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
@@ -148,6 +148,8 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 18w **[Opus medium]** One question on 7.17 in the Fission and Fusion Workout (from 18p) (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
 - [x] 18v **[Sonnet medium]** Fraction bars across the site (from 18t): run it alone, as it touches every page (done, School, 22 Dec 2026)
 - [x] 18x **[Opus high]** IGCSE plan-an-experiment trainer (18f 34, from 18q) (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
+- [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i* (from the PC lane, Alex 27 Dec 2026: no PC needed; source through Drive, changed files home as a handover)
+- [ ] 21l **[Opus high]** Games engine split out of Battleships *after 21j* (from the PC lane, Alex 27 Dec 2026: the same way; the skill is 21p)
 
 ## Decks lane (personal account, home PC linked)
 
@@ -623,9 +625,8 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [x] 19a **[Opus medium]** Browser and mark-scheme checks left by finished jobs (9p, 6j, 4q, 5f, 6a) (done, PC, 20 Dec 2026: two pages fixed, nothing for Alex)
 - [x] 13h **[Opus high]** Rebuild the E1 & E2 Topic Test HL (topic-test skill). Needs Alex's new Pack Builder order: paste it with "PC: next job" (done, 22 Dec 2026: `E1 & E2 Topic Test HL v2`)
 - [ ] Swap **[Opus high]** (`TODO.md` 15ef) in any new index or Revision Card Index file a cloud job saved
-- [ ] 21l **[Opus high]** Games engine split out of Battleships, then the classroom games skill *after 21j*
-- [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i*
 - [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
+- [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026)
 - [ ] 21m **[Fable high + Opus high]** Territory game *after 21l*
 - [ ] 21o **[Opus high]** Battleships pictures from ChatGPT: backgrounds, and won, lost and draw screens (Chrome; Alex at the PC; last in the lane, Alex 27 Dec 2026)
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
