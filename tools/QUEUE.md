@@ -464,20 +464,21 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12bc **[Opus high]** Riverside: apply the integrity check (done, Group tasks, 23 Dec 2026: all 11 decisions in the room, both v2 docs, the Word files and the tests; two answers and two check codes changed, in one case only; the engine and the other rooms not changed; all tests pass; 12ak, Alex's play-through, is ready) *after 12aj*
   - To review: 4 small choices taken as recommended, numbers 26 to 29 under "Taken as recommended (two-day run)" in `Group Work\Riverside Bank Job\HTML build\README.md`
 
-**Power Lab Lockdown** (IB B.5)
+**Power Lab Lockdown** (IAL Unit 2 and IB B.5)
 
 - [x] 12bf **[Opus high]** Power Lab Lockdown: build, pictures, tests and Teacher Sheet (done, 27 Dec 2026: `escape-rooms/power-lab-lockdown/`, card hidden from students; the engine did not change)
 - [x] 12bg **[Fable high / Opus high]** Power Lab Lockdown: independent check, fresh chat (done, 27 Dec 2026: the room, its locks, its check codes and the Teacher Sheet are right; 13 findings, 4 in the design to fix before the play-through; nothing changed, 12bl applies it) *after 12bf*
 - [x] 12bl **[Opus high]** Power Lab Lockdown: apply the independent check *after 12bg* (done, Group tasks, 27 Dec 2026: all 13 decisions in the room, the tests and the Teacher Sheet; all seven check codes changed; the engine did not change; all tests pass) (Alex, 27 Dec 2026: all 13 decisions as recommended; the credit to the original author comes off the student page and stays on the Teacher Sheet)
   - To review: 3 choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Power Lab Lockdown\Power Lab Lockdown - Independent Check (12bg).md`: Question 6's second hint reworded, the version kept at v1, and the minutes for each question on the Teacher Sheet
 
-**The Motion Vault** (IAL Unit 1 motion)
+**The Motion Vault** (IAL Unit 1 and IB A.1 motion)
 
 - [x] 12bi **[Opus high]** The Motion Vault: build, tests and Word files (done, 27 Dec 2026: `escape-rooms/motion-vault/`, card hidden from students; two lock kinds added to the engine)
 - [x] 12bm **[Opus high]** The Motion Vault: replace Question 6 with a two-route question *after 12bi* (done, Group tasks, 27 Dec 2026: the new Question 6 and all the 12bj decisions in the room, the tests and the five Word files; two of the seven check codes changed; the engine did not change; all tests pass) (it also applies Alex's answers to the 12bj first-pass decisions, 27 Dec 2026: all as recommended)
   - To review: 6 choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Motion Vault\Motion Vault - Master Map v1.md`: the shared lock as a number in two halves, two small extra steps so that everyone has to ask, *g* = 10 accepted, the old picture cut down, the version kept at v1, and the time given as 50 to 55 minutes
-- [>] 12bn **[Opus high]** The Motion Vault and Power Lab Lockdown: check both rooms against IAL and IB, then relabel them for both *after 12bl and 12bm* (running, Group tasks, 27 Dec 2026)
-- [ ] 12bj **[Fable high / Opus high]** ★ The Motion Vault: independent check, fresh chat (★ Fable high if by 9 Jan 2027, otherwise Opus high) *after 12bm and 12bn* (first pass done 27 Dec 2026 on the 12bi build: findings doc in the Project and the PC folder, Alex: all decisions as recommended, applied by 12bm, done; the second pass checks the new Question 6, the IAL and IB fit and what the decisions changed)
+- [x] 12bn **[Opus high]** The Motion Vault and Power Lab Lockdown: check both rooms against IAL and IB, then relabel them for both *after 12bl and 12bm* (done, Group tasks, 27 Dec 2026: both rooms fit both courses; five small changes of wording in Power Lab Lockdown, none in The Motion Vault's student text; both relabelled; no answer or check code changed; the engine did not change; all tests pass; 12bj and 12bh are ready)
+  - To review: 5 choices taken as recommended, under "Taken as recommended (two-day run)" in `Group Work\Motion Vault\IAL and IB Fit Check (12bn).md`: "data booklet or formulae sheet", "ideal" dropped from the meters, "electromotive force (emf)" spelt out, *g* kept at 9.81 for everyone, and how the labels read
+- [ ] 12bj **[Fable high / Opus high]** ★ The Motion Vault: independent check, fresh chat (★ Fable high if by 9 Jan 2027, otherwise Opus high) *after 12bm and 12bn* (first pass done 27 Dec 2026 on the 12bi build: findings doc in the Project and the PC folder, Alex: all decisions as recommended, applied by 12bm, done; 12bn done, so the second pass is ready: it checks the new Question 6, the IAL and IB fit and what the decisions changed)
 
 **Unit 4 Energy room, "Whiteout"** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
