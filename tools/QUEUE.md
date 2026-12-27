@@ -150,7 +150,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 18x **[Opus high]** IGCSE plan-an-experiment trainer (18f 34, from 18q) (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
 - [x] 21j **[Opus high]** Battleships fixes from 21f (done, 27 Dec 2026: the pair test passed, nothing to fix)
 - [x] 21r **[Opus high]** (done 27 Dec 2026: version 1.12) Battleships questions: balance the two levels and write extra ones (ready now, Alex 27 Dec 2026; no PC needed; stops for Alex's OK on the list before the Sheet is changed)
-- [ ] 21l **[Opus high]** Games engine split out of Battleships (ready now, Alex 27 Dec 2026; no PC needed: source through Drive, changed files home as a handover; the skill is 21p)
+- [>] 21l **[Opus high]** Games engine split out of Battleships (running, School IGCSE runner, 27 Dec 2026) (ready now, Alex 27 Dec 2026; no PC needed: source through Drive, changed files home as a handover; the skill is 21p)
 - [ ] 21q **[Opus high]** Territory game: the build *after 21l and 21m* (21m is ticked when Alex signs off the design; no PC needed; does not wait for 21p)
 
 ## Decks lane (personal account, home PC linked)
