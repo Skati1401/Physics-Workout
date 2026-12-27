@@ -126,7 +126,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 5j **[Opus high]** IAL CP3 (nice to have) (done, School, 20 Dec 2026; Alex chose A1 and B1 on 20 Dec: the starting load is in, with its reason, and there are no questions on the animation)
 - [x] 19e **[Sonnet medium]** command-words.html: match cards too wide at phone width (done, School, 20 Dec 2026)
 - [x] 9af **[Sonnet medium]** Frame the IB games (done, School, 20 Dec 2026: the C.4 half is framed, and Power the Town is IGCSE only, so no IB A.3 frame is needed)
-- [ ] 21h **[Sonnet medium]** Battleships card on the site *after 21d* (needs the /exec URL)
+- [x] 21h **[Sonnet medium]** Battleships card on the site (done, School, 27 Dec 2026: on `year-9.html`, hidden from students until 21e and 21f pass)
 - [x] 5o **[Opus high]** IAL CP10 (nice to have) (done, School, 20 Dec 2026)
 - [x] 5p **[Opus high]** IAL CP11 (nice to have) (done, School, 20 Dec 2026; Alex chose 1.1 and 2.1 on 20 Dec: no questions on the animation this year, and the plot keeps its half-a-small-square tolerance)
 - [x] 10i **[Opus high]** Practical Paper trainer, IAL and IB: merge Data Skills and Uncertainties, add the missing kinds (18l) (done, School, 21 Dec 2026; to check: its row in `tools/REVIEW.md`)
