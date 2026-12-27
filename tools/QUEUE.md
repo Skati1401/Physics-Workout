@@ -92,7 +92,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h (all done), then 21j after 21e, 21f and 21i, then 21l after 21j | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h (all done), then 21l (ready now), 21j after 21f, and 21q after 21l and Alex's sign-off of 21m | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
@@ -126,7 +126,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 5j **[Opus high]** IAL CP3 (nice to have) (done, School, 20 Dec 2026; Alex chose A1 and B1 on 20 Dec: the starting load is in, with its reason, and there are no questions on the animation)
 - [x] 19e **[Sonnet medium]** command-words.html: match cards too wide at phone width (done, School, 20 Dec 2026)
 - [x] 9af **[Sonnet medium]** Frame the IB games (done, School, 20 Dec 2026: the C.4 half is framed, and Power the Town is IGCSE only, so no IB A.3 frame is needed)
-- [x] 21h **[Sonnet medium]** Battleships card on the site (done, School, 27 Dec 2026: on `year-9.html`, hidden from students until 21e and 21f pass)
+- [x] 21h **[Sonnet medium]** Battleships card on the site (done, School, 27 Dec 2026: on `year-9.html`, hidden from students until 21f passes)
 - [x] 5o **[Opus high]** IAL CP10 (nice to have) (done, School, 20 Dec 2026)
 - [x] 5p **[Opus high]** IAL CP11 (nice to have) (done, School, 20 Dec 2026; Alex chose 1.1 and 2.1 on 20 Dec: no questions on the animation this year, and the plot keeps its half-a-small-square tolerance)
 - [x] 10i **[Opus high]** Practical Paper trainer, IAL and IB: merge Data Skills and Uncertainties, add the missing kinds (18l) (done, School, 21 Dec 2026; to check: its row in `tools/REVIEW.md`)
@@ -148,8 +148,9 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 18w **[Opus medium]** One question on 7.17 in the Fission and Fusion Workout (from 18p) (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
 - [x] 18v **[Sonnet medium]** Fraction bars across the site (from 18t): run it alone, as it touches every page (done, School, 22 Dec 2026)
 - [x] 18x **[Opus high]** IGCSE plan-an-experiment trainer (18f 34, from 18q) (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
-- [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i* (from the PC lane, Alex 27 Dec 2026: no PC needed; source through Drive, changed files home as a handover)
-- [ ] 21l **[Opus high]** Games engine split out of Battleships *after 21j* (from the PC lane, Alex 27 Dec 2026: the same way; the skill is 21p)
+- [ ] 21l **[Opus high]** Games engine split out of Battleships (ready now, Alex 27 Dec 2026; no PC needed: source through Drive, changed files home as a handover; the skill is 21p)
+- [ ] 21j **[Opus high]** Battleships fixes *after 21f* (Alex's pair test on school devices; if it finds nothing to fix, tick this; any fixes go into both Battleships and the engine; no PC needed, as 21l)
+- [ ] 21q **[Opus high]** Territory game: the build *after 21l and 21m* (21m is ticked when Alex signs off the design; no PC needed; does not wait for 21p)
 
 ## Decks lane (personal account, home PC linked)
 
@@ -627,8 +628,8 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [x] 13h **[Opus high]** Rebuild the E1 & E2 Topic Test HL (topic-test skill). Needs Alex's new Pack Builder order: paste it with "PC: next job" (done, 22 Dec 2026: `E1 & E2 Topic Test HL v2`)
 - [ ] Swap **[Opus high]** (`TODO.md` 15ef) in any new index or Revision Card Index file a cloud job saved
 - [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
+- [ ] 21m **[Fable high]** Territory game: the design only (ready now, Alex 27 Dec 2026; stops for his sign-off; the build is 21q in the School lane)
 - [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026)
-- [ ] 21m **[Fable high + Opus high]** Territory game *after 21l*
 - [ ] 21o **[Opus high]** Battleships pictures from ChatGPT: backgrounds, and won, lost and draw screens (Chrome; Alex at the PC; last in the lane, Alex 27 Dec 2026)
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [x] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys) (done, PC, 20 Dec 2026: v12.3 written, not yet deployed)
@@ -696,7 +697,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 **Ced's English cards** (Maths came back on 23 Dec 2026: its plan is done and its jobs are in the Card restyles lane; the rest of this note is about English only) (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or anything from the 15ao session stopped on 22 Dec 2026) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
 
 
-Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21e to 21g and 21i (Battleships tests, question cull, first lesson; the setup, 21a to 21d, is done); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21f and 21g (Battleships pair test on school devices; question cull and difficulty; the setup and the solo test, 21a to 21e, are done), and signing off the Territory design once 21m has written it; 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
 
 - [ ] 15ed **[Opus medium]** Your check of the finished P6 to P9 physics cards, as a test of the build process *after 15dz, 15ea, 15eb and 15ec*
 
