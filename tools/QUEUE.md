@@ -479,7 +479,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **Earthquake room** (IB C.1 and C.2 with B.5, Y12, with an HL switch; Alex, 27 Dec 2026: before the IB C waves room; the plan is at the top of its section in `TODO.md`)
 
-- [ ] 12cx **[Fable high]** Earthquake room: one-page design for Alex's sign-off. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
+- [>] 12cx **[Fable high]** Earthquake room: one-page design for Alex's sign-off. (running, Group tasks, 27 Dec 2026) **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
 - [ ] 12cy **[Fable high]** ★ Earthquake room: design logic check *after 12cx*
 - [ ] 12cz **[Opus medium + Fable high]** Earthquake room: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12cy*
 - [ ] 12da **[Fable high]** Earthquake room: write, with the HL swap (Opus high from 10 Jan 2027) *after 12cy*
