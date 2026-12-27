@@ -154,7 +154,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - For Alex: answer each with a number; option 1 is the recommended one. 1. Switching the engine on (TODO 21s, about 10 minutes; Territory needs it): (1) do it when you next sit down with Battleships, or (2) wait until Territory is built. 2. If the trial copy of Battleships in 21s plays well: (1) say yes, and 21t makes it the live version, so that a fix is made once for every game, or (2) keep Battleships on its own code. 3. The loader for the MCQ Practice app (new versions with no pasting, as Battleships has): (1) yes, as its own to-do item, for the next time that app needs a change, or (2) leave it as it is.
   - To review: 9 choices taken as recommended, in `Games engine decisions.md` in the `Games\Games Engine` folder (who is left over, tables, dropping out, one Sheet and Firebase project for every game, ties)
 - [>] 21q **[Opus high]** Territory game: the build (running, School IGCSE runner, 28 Dec 2026) (ready: 21l is done and Alex signed off 21m on 27 Dec 2026; build `Territory - Design v3.md`, which has the Double move and the free wall; no PC needed; does not wait for 21p; Alex can open it only after 21s)
-- [ ] 21t **[Opus medium]** Battleships onto the games engine: bring in the 1.15 pictures first, then publish as 1.16 *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
+- [ ] 21t **[Opus medium]** Battleships onto the games engine: publish 1.16, which has the 1.15 pictures (built in 21o, 28 Dec 2026) *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
 - [ ] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only *after 21q* (no PC needed; stops for Alex's sign-off)
 
 ## Decks lane (personal account, home PC linked)
@@ -644,7 +644,7 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
 - [x] 21m **[Fable high]** Territory game: the design only (done, PC, 27 Dec 2026: Alex chose option 1 for all four decisions; the design to build is `Territory - Design v2.md`)
 - [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026)
-- [>] 21o **[Opus high]** Battleships pictures from ChatGPT: backgrounds, and won, lost and draw screens (Chrome; Alex at the PC; last in the lane, Alex 27 Dec 2026) (running, PC, 27 Dec 2026: started ahead of 21p at Alex's word; the lane stays paused)
+- [x] 21o **[Opus high]** Battleships pictures from ChatGPT: front page, sea background, and won, lost and draw screens (done, PC, 28 Dec 2026: painted set, live as 1.15; also in games engine 1.1)
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [x] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys) (done, PC, 20 Dec 2026: v12.3 written, not yet deployed)
 
