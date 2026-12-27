@@ -92,7 +92,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r (all done), then 21l (ready now), and 21q after 21l and Alex's sign-off of 21m | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l (all done), then 21q after Alex's sign-off of 21m, and 21t after 21s (both wait for him) | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
@@ -150,8 +150,11 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 18x **[Opus high]** IGCSE plan-an-experiment trainer (18f 34, from 18q) (done, School, 22 Dec 2026; to check: its row in `tools/REVIEW.md`)
 - [x] 21j **[Opus high]** Battleships fixes from 21f (done, 27 Dec 2026: the pair test passed, nothing to fix)
 - [x] 21r **[Opus high]** (done 27 Dec 2026: version 1.12) Battleships questions: balance the two levels and write extra ones (ready now, Alex 27 Dec 2026; no PC needed; stops for Alex's OK on the list before the Sheet is changed)
-- [>] 21l **[Opus high]** Games engine split out of Battleships (running, School IGCSE runner, 27 Dec 2026) (ready now, Alex 27 Dec 2026; no PC needed: source through Drive, changed files home as a handover; the skill is 21p)
-- [ ] 21q **[Opus high]** Territory game: the build *after 21l and 21m* (21m is ticked when Alex signs off the design; no PC needed; does not wait for 21p)
+- [x] 21l **[Opus high]** Games engine split out of Battleships (done, School IGCSE runner, 27 Dec 2026: engine 1.0 on Drive, groups of 2 to 4, goes in turn or all at once; Battleships rebuilt on it as 1.14, not live; tested with stand-ins only)
+  - For Alex: answer each with a number; option 1 is the recommended one. 1. Switching the engine on (TODO 21s, about 10 minutes; Territory needs it): (1) do it when you next sit down with Battleships, or (2) wait until Territory is built. 2. If the trial copy of Battleships in 21s plays well: (1) say yes, and 21t makes it the live version, so that a fix is made once for every game, or (2) keep Battleships on its own code. 3. The loader for the MCQ Practice app (new versions with no pasting, as Battleships has): (1) yes, as its own to-do item, for the next time that app needs a change, or (2) leave it as it is.
+  - To review: 9 choices taken as recommended, in `Games engine decisions.md` in the `Games\Games Engine` folder (who is left over, tables, dropping out, one Sheet and Firebase project for every game, ties)
+- [ ] 21q **[Opus high]** Territory game: the build *after 21m* (21l is done; 21m is ticked when Alex signs off the design; no PC needed; does not wait for 21p; Alex can open it only after 21s)
+- [ ] 21t **[Opus medium]** Battleships onto the games engine: make 1.14 live *after 21s and Alex's yes* (no PC needed)
 
 ## Decks lane (personal account, home PC linked)
 
@@ -699,7 +702,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 **Ced's English cards** (Maths came back on 23 Dec 2026: its plan is done and its jobs are in the Card restyles lane; the rest of this note is about English only) (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or anything from the 15ao session stopped on 22 Dec 2026) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
 
 
-Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.12 updates the Sheet, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design once 21m has written it; 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.12 updates the Sheet, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design (21m), 21s (switch the games engine on: 10 minutes, steps in the engine's README); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
 
 - [ ] 15ed **[Opus medium]** Your check of the finished P6 to P9 physics cards, as a test of the build process *after 15dz, 15ea, 15eb and 15ec*
 
