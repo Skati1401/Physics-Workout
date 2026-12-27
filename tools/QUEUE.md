@@ -296,7 +296,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (27 Dec 2026).** Nothing is running. All 42 maths cards are finished (15fn to 15gf). What is left is part 2, the 33 older sets, which start only when Alex says so.
+**PAUSED until Alex says to carry on (27 Dec 2026).** Nothing is running. All 42 maths cards are finished (15fn to 15gf); Alex looked at them and they look good, no changes (27 Dec 2026). What is left is part 2, the 33 older sets, which start only when Alex says so.
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
@@ -308,37 +308,31 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
 - [x] 15fp **[Opus high]** Maths: M1 Formulae, facts and wording: fact check *after 15gg* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts or answers; 5 drawing or layout faults, 14 changes ready to apply; frees 15fq)
   - To review: 18 decisions taken as recommended, in `Ced\Maths\Maths M1 Formulae, facts and wording Revision Cards - Duet check.md` (card 5 now uses powers too big for a calculator, as the papers do; card 1 loses its cone example, which is on M5)
 - [x] 15fq **[Opus medium]** Maths: M1 Formulae, facts and wording: finished fronts and Word file *after 15fp* (done, Card restyles, 27 Dec 2026: 9 cards, Word file 10 pages, index Final; Fable check: nothing wrong, 8 small improvements in)
-  - To review: M1 is the first finished maths set. Look at `Ced\Maths\Maths M1 Formulae, facts and wording Revision Cards.docx` with Ced before printing: the look; the size of the fractions on the backs of cards 5 and 9 in Word; the small grey answers line. Any change goes into M2 to M6 too (they do not wait)
 - [x] 15fr **[Opus high]** Maths: M2 Algebra methods: first build (9 cards) *after 15fo* (done, Card restyles, 24 Dec 2026: 9 cards, Draft v1; every example and answer worked out in code; 15gh is ready)
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M2 Algebra methods Cards - Check.md` (the wanted region is shaded, and no equations with x in the denominator)
 - [x] 15fs **[Opus high]** Maths: M2 Algebra methods: fact check *after 15gh* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts or answers; 17 changes ready to apply; frees 15ft)
   - To review: 22 decisions taken as recommended, in `Ced\Maths\Maths M2 Algebra methods Revision Cards - Duet check.md` (card 6 gains an equation with x in the denominator, which at least 6 of 54 papers need; card 7's example has the subject twice under a root; card 9 adds consecutive multiples of 4)
 - [x] 15ft **[Opus medium]** Maths: M2 Algebra methods: finished fronts and Word file *after 15fs* (done, Card restyles, 27 Dec 2026: 9 cards, Word file 10 pages, index Final; Fable check: nothing wrong, 7 small improvements in)
-  - To review: look at `Ced\Maths\Maths M2 Algebra methods Revision Cards.docx` in Word before printing: the size of the fractions on the backs of cards 6, 7 and 8)
 - [x] 15fu **[Opus high]** Maths: M3 Number and sequences: first build (6 cards) *after 15fr* (done, Card restyles, 24 Dec 2026: 6 cards, Draft v1; every example and answer worked out in code; 15gi is ready)
   - To review: 8 decisions taken as recommended, in `Ced\Maths\Maths M3 Number and sequences Cards - Check.md` (finding the rate, percentage profit and "a suitable degree of accuracy" are added to the plan's list)
 - [x] 15fv **[Opus high]** Maths: M3 Number and sequences: fact check *after 15gi* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong maths; 16 changes ready to apply; frees 15fw)
   - To review: 18 decisions taken as recommended, in `Ced\Maths\Maths M3 Number and sequences Revision Cards - Duet check.md` (card 2 gains an LCM word problem, card 3 bounds from significant figures, card 5 a three-digit repeat, card 6 a sum given instead of a term)
 - [x] 15fw **[Opus medium]** Maths: M3 Number and sequences: finished fronts and Word file *after 15fv* (done, Card restyles, 27 Dec 2026: 6 cards, Word file 6 pages, index Final; Fable check: nothing wrong, 5 small improvements in)
-  - To review: look at `Ced\Maths\Maths M3 Number and sequences Revision Cards.docx` in Word before printing: the fractions and roots on the backs of cards 3, 4 and 5)
 - [x] 15fx **[Opus high]** Maths: M4 Graphs, functions and calculus: first build (8 cards) *after 15fu* (done, Card restyles, 26 Dec 2026: 8 cards, Draft v1; every example, answer and marked point worked out in code; 15gj is ready)
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M4 Graphs, functions and calculus Cards - Check.md` (finding a, b and c in a cos (x + b)° + c, reflections of graphs, and the inverse of a quadratic are included)
 - [x] 15fy **[Opus high]** Maths: M4 Graphs, functions and calculus: fact check *after 15gj* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts, graphs or answers; 24 changes ready to apply; frees 15fz)
   - To review: 26 decisions taken as recommended, in `Ced\Maths\Maths M4 Graphs, functions and calculus Revision Cards - Duet check.md` (card 7 gains the equation of a tangent and where the gradient is positive; card 6 has harder inverses; card 5 halves the equation first; card 8 finds the displacement at rest)
 - [x] 15fz **[Opus medium]** Maths: M4 Graphs, functions and calculus: finished fronts and Word file *after 15fy* (done, Card restyles, 27 Dec 2026: 8 cards, Word file 8 pages, index Final; Fable check: nothing wrong, 7 small improvements in)
-  - To review: look at `Ced\Maths\Maths M4 Graphs, functions and calculus Revision Cards.docx` in Word before printing: the fractions on the backs of cards 2, 6 and 7)
 - [x] 15ga **[Opus high]** Maths: M5 Shape and trigonometry methods: first build (6 cards) *after 15fx* (done, Card restyles, 26 Dec 2026: 6 cards, Draft v1; every example, answer and drawing worked out in code; 15gk is ready)
   - To review: 10 decisions taken as recommended, in `Ced\Maths\Maths M5 Shape and trigonometry methods Cards - Check.md` (only the obtuse answer from the sine rule, not both possible triangles; "no ratio given" vector questions are included)
 - [x] 15gb **[Opus high]** Maths: M5 Shape and trigonometry methods: fact check *after 15gk* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts, answers or drawings; 24 changes ready to apply; frees 15gc)
   - To review: 26 decisions taken as recommended, in `Ced\Maths\Maths M5 Shape and trigonometry methods Revision Cards - Duet check.md` (card 1 finds an angle from an area and the bearing back; card 3 the surface area of a bowl; card 4 percentages; card 6 the centre of a 180° rotation)
 - [x] 15gc **[Opus medium]** Maths: M5 Shape and trigonometry methods: finished fronts and Word file *after 15gb* (done, Card restyles, 27 Dec 2026: 6 cards, Word file 6 pages, index Final; Fable check: nothing wrong, 9 small improvements in)
-  - To review: look at `Ced\Maths\Maths M5 Shape and trigonometry methods Revision Cards.docx` in Word before printing: on the back of card 5, the fractions and column vectors, and that a and b are bold)
 - [x] 15gd **[Opus high]** Maths: M6 Statistics and probability: first build (4 cards) *after 15ga* (done, Card restyles, 26 Dec 2026: 4 cards, Draft v1; every example, answer and graph worked out in code; 15gl is ready; all 42 maths cards drafted)
   - To review: 9 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Cards - Check.md` (quartiles from n/4 on a graph and (n + 1)/4 in a list; one tree diagram, without replacement)
 - [x] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts, graphs or answers; 17 changes ready to apply; frees 15gf)
   - To review: 21 decisions taken as recommended, in `Ced\Maths\Maths M6 Statistics and probability Revision Cards - Duet check.md` (card 2 says how to compare two sets for the marks; card 3 asks for a proportion as well as a probability; card 4 has three picks and listing pairs)
 - [x] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge* (done, Card restyles, 27 Dec 2026: 4 cards, Word file 4 pages, index Final; Fable check: nothing wrong, 7 small improvements in; all 42 maths cards finished)
-  - To review: look at `Ced\Maths\Maths M6 Statistics and probability Revision Cards.docx` in Word before printing: the fractions in the answers line of card 4's back)
 
 *Part 2: the restyles, taken whenever no maths job above is free*
 
