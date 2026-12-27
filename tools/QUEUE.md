@@ -638,6 +638,7 @@ Its open jobs moved to the CS cards and Card checks lanes. The note below is kep
 - [ ] 21j **[Opus high]** Battleships fixes *after 21e, 21f and 21i*
 - [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
 - [ ] 21m **[Fable high + Opus high]** Territory game *after 21l*
+- [ ] 21o **[Opus high]** Battleships pictures from ChatGPT: backgrounds, and won, lost and draw screens (Chrome; Alex at the PC; last in the lane, Alex 27 Dec 2026)
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [x] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys) (done, PC, 20 Dec 2026: v12.3 written, not yet deployed)
 
