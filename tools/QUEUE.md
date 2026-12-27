@@ -494,7 +494,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **IB C waves room** (IB Theme C, with a Y10 Unit 3 level; Alex, 27 Dec 2026: before the castle crossbow room; the plan is at the top of its section in `TODO.md`)
 
-- [ ] 12ci **[Fable high]** IB C waves room: one-page design for Alex's sign-off, IB and Y10 levels together. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
+- [>] 12ci **[Fable high]** IB C waves room: one-page design for Alex's sign-off, IB and Y10 levels together. (running, Group tasks, 27 Dec 2026) **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
 - [ ] 12cj **[Fable high]** ★ IB C waves room: design logic check *after 12ci*
 - [ ] 12ck **[Opus medium + Fable high]** IB C waves room: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12cj*
 - [ ] 12cl **[Fable high]** IB C waves room: write, IB SL and HL (Opus high from 10 Jan 2027) *after 12cj*
