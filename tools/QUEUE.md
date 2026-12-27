@@ -390,7 +390,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
-**PAUSED until Alex says to carry on (28 Dec 2026).** Only 12di, already running, is being finished; claim nothing else. When he says to carry on, delete this line.
+**PAUSED until Alex says to carry on (28 Dec 2026).** 12db and 12di are done and nothing is running; claim nothing. When he says to carry on, delete this line.
 
 **Alex, 27 and 28 Dec 2026:** the pause is over (he signed off 12by). Take the jobs that need Fable first, in the order the queue allows. For a pictures job that is its Fable part; its ChatGPT part can come later.
 
@@ -478,7 +478,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **Every room**
 
-- [>] 12di **[Opus high]** Every room: the hint about significant figures (running, Group tasks, 28 Dec 2026; the lane runner itself, beside the Fable jobs) (Alex, 28 Dec 2026: it comes up only when the value is right and the number of figures is wrong, in every room, built and unbuilt)
+- [x] 12di **[Opus high]** Every room: the hint about significant figures (done, Group tasks, 28 Dec 2026: a right value typed to too few figures gets a message of its own in Reactor Meltdown, Power Lab Lockdown, The Motion Vault and every Tea Room box that asks for 1 decimal place; reminders about figures are out of the ordinary hints in those rooms, Halcyon and the Roller Coaster; Riverside needed no change; no answer, range or check code changed; all seven rooms' tests pass) (Alex, 28 Dec 2026: it comes up only when the value is right and the number of figures is wrong, in every room, built and unbuilt)
 
 **Unit 4 Energy room, "Whiteout"** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 

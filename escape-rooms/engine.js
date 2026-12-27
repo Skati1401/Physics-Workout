@@ -7,6 +7,10 @@
      code:   digits only        pick: the chosen letters in order
      word:   letters only, in capitals        choice: the chosen option of each set, joined with /
      hash:   first 16 hex of sha256(salt|lockId|canon), lockId = size-player-question-lock
+   A lock may also have figs {h, m} (TODO 12di, Alex, 28 Dec 2026): h holds a hash of each right value rounded to fewer
+     figures than the lock takes (salt|lockId|f|figures|value in millionths; for a code lock salt|lockId|f|code), and m is
+     the message for such an entry. Every other wrong entry gets the lock's own hint, which does not mention figures.
+     A case room's step has a list of them, each with p, its part (lockId is then the step's id and -p with the part).
    Progress is saved on the device (localStorage), never sent anywhere. */
 (function () {
   'use strict';
@@ -72,6 +76,20 @@
     return m ? m[0] : null;
   }
   function firstNumber(s) { var m = numText(s); return m === null ? null : parseFloat(m); }
+  function sigFigs(s) {   // how many significant figures an entry may have been given to: zeros at the end of a whole number are doubtful
+    var d = s.replace(/[-.]/g, '').replace(/^0+/, ''), out = [];
+    if (s.indexOf('.') >= 0) return [d.length];
+    for (var n = Math.max(1, d.replace(/0+$/, '').length); n <= d.length; n++) out.push(n);
+    return out;
+  }
+  function roundedTooFar(F, id, raw, c) {   // a right value with too few figures (F: figs; c: a code lock's digits, null for a number)
+    if (!F) return false;
+    function has() { return F.h.indexOf(hsh.apply(null, [R.salt, id, 'f'].concat([].slice.call(arguments))).slice(0, 16)) >= 0; }
+    if (c !== null) return has(c);
+    var s = numText(raw);
+    return s !== null && sigFigs(s).some(function (n) { return has(n, Math.floor(parseFloat(s) * 1e6 + 0.5 + 1e-9)); });
+  }
+  function lockHint(L, s) { return s.hint === 'f' && L.figs ? L.figs.m : L.hint; }
   function canon(lock, raw) {
     if (lock.kind === 'number') {
       var x = firstNumber(raw);
@@ -326,7 +344,7 @@
       '<div class="lock-head">' + (done ? SVG_OPEN : SVG_LOCK) + '<label class="lock-prompt"' + (L.kind === 'pick' || L.kind === 'choice' ? '' : ' for="' + dom + '"') + '>' + L.prompt + '</label></div>' +
       '<div class="lock-row">' + input + (done ? '' : '<button type="button" class="btn btn-unlock" data-unlock="' + li + '">' + esc(t('unlock')) + '</button>') + '</div>' +
       '<p class="lock-msg' + (done ? ' ok' : (s.hint ? ' bad' : '')) + '" aria-live="polite">' +
-      (done ? esc(s.teacher ? t('openedByTeacher') : t('unlocked')) : (s.hint ? esc(L.hint) : '')) + '</p></div>';
+      (done ? esc(s.teacher ? t('openedByTeacher') : t('unlocked')) : (s.hint ? esc(lockHint(L, s)) : '')) + '</p></div>';
   }
 
   function renderQuestion(i) {
@@ -422,9 +440,9 @@
       if (open) open.classList.add('just-opened');
       if (next) next.focus();
     } else {
-      s.hint = true; st.locks[id] = s;
+      s.hint = roundedTooFar(L.figs, id, raw, L.kind === 'number' ? null : c) ? 'f' : true; st.locks[id] = s;
       st.tries[q.n] = (st.tries[q.n] || 0) + 1; save(); report('wrong');
-      msg.className = 'lock-msg bad'; msg.textContent = L.hint;
+      msg.className = 'lock-msg bad'; msg.textContent = lockHint(L, s);
       box.classList.remove('wrong'); void box.offsetWidth; box.classList.add('wrong');
     }
   }
@@ -807,6 +825,7 @@
         if (u) hint = u;
         return !!u;
       });
+      (L.figs || []).forEach(function (F) { if (roundedTooFar(F, L.id + '-p' + F.p, got.entry[F.p], null)) hint = F.m; });   // 12di: before a slip, because a slip may round to the same whole number
       (L.replies || []).forEach(function (rp) {
         if (h16(R.salt, L.id, 'r', keyIn, canon) === rp[0]) { var u = unseal(hsh(R.salt, 'rk', L.id, keyIn, canon).slice(0, 32), rp[1]); if (u) hint = u; }
       });
