@@ -92,7 +92,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l (all done), then 21q after Alex's sign-off of 21m, and 21t after 21s (both wait for him) | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l (all done), then 21q (ready), 21u after 21q, and 21t after 21s (waits for Alex) | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
@@ -155,6 +155,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - To review: 9 choices taken as recommended, in `Games engine decisions.md` in the `Games\Games Engine` folder (who is left over, tables, dropping out, one Sheet and Firebase project for every game, ties)
 - [ ] 21q **[Opus high]** Territory game: the build (ready: 21l is done and Alex signed off 21m on 27 Dec 2026; build `Territory - Design v2.md`; no PC needed; does not wait for 21p; Alex can open it only after 21s)
 - [ ] 21t **[Opus medium]** Battleships onto the games engine: make 1.14 live *after 21s and Alex's yes* (no PC needed)
+- [ ] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only *after 21q* (no PC needed; stops for Alex's sign-off)
 
 ## Decks lane (personal account, home PC linked)
 
