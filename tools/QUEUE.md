@@ -478,7 +478,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **Unit 4 Energy room, "Whiteout"** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
-- [ ] 12bo **[Fable high]** Unit 4 Energy room: one-page design for Alex's sign-off. **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
+- [>] 12bo **[Fable high]** Unit 4 Energy room: one-page design for Alex's sign-off. (running, Group tasks, 27 Dec 2026) **Stops for Alex even while the two-day run's "Go ahead as recommended" stands:** mark it `[?]` with a "For Alex:" line
 - [ ] 12bp **[Fable high]** ★ Unit 4 Energy room: design logic check *after 12bo*
 - [ ] 12bq **[Opus medium + Fable high]** Unit 4 Energy room: pictures: ChatGPT scenes through Chrome, then ★ Fable only for exact-position SVG diagrams, if any *after 12bp*
 - [ ] 12br **[Fable high]** Unit 4 Energy room: write *after 12bp* (Opus high from 10 Jan 2027)
