@@ -159,7 +159,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [?] 16j **[Opus high]** MCQ Practice app: the loader (no more pasting), the link that opens a game, and what KS4 Territory needs from the app (stopped 28 Dec 2026 before anything was built; no PC needed; nothing live is changed: Alex pastes it)
   - For Alex: this job was stopped just after it started. (1) start it again, or (2) leave it for now. KS4 Territory (21w) waits for it.
 - [ ] 21t **[Opus medium]** Battleships onto the games engine: publish 1.16, which has the 1.15 pictures (built in 21o, 28 Dec 2026) *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
-- [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v2.md`)
+- [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v3.md`)
   - To review: 19 smaller choices, in section 2 of the design. A class would notice numbers 1 to 9: 60 s for an easy claim (75 s in IB) and 1.5 times that for medium and hard, rounds of 10 to 30 minutes with 20 picked at first, the Small map up to 15 minutes, groups of 4, the question shown again with its answer while waiting, the question taking over the map's space, how the 50:50 works, 10 league points for a right answer, and no appeals
 - [ ] 21v **[Opus medium]** Territory: make it live for students *after 21s and Alex's yes to the trial* (no PC needed)
 - [ ] 21w **[Opus high]** Territory for KS4: the build *after 21s and 16j* (no PC needed; 16j is out of Parked, 28 Dec 2026)
