@@ -157,7 +157,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - For Alex: answer with a number; option 1 is the recommended one. 1. After you have played the trial of Territory (21s): (1) say yes, and 21v makes it live for students, or (2) say what to change first. 2. Play by yourself has a time limit, which the design did not have: (1) keep 10 minutes on the small map and 15 on the large, or (2) no limit, so a game goes on until the map is full (over half an hour).
   - To review: 15 choices taken as recommended, in `Territory 1.0 - build notes and choices (21q).md` in the `Games\KS3\Territory` folder. A class would notice numbers 1 to 5: the time limit above, who gets the New game button, harder questions in the next game, no halfway boost in a round with no time limit, and where the rules are shown
 - [ ] 21t **[Opus medium]** Battleships onto the games engine: publish 1.16, which has the 1.15 pictures (built in 21o, 28 Dec 2026) *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
-- [ ] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (ready: 21q is done; no PC needed; stops for Alex's sign-off)
+- [>] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (running, School IGCSE runner, 28 Dec 2026) (ready: 21q is done; no PC needed; stops for Alex's sign-off)
 - [ ] 21v **[Opus medium]** Territory: make it live for students *after 21s and Alex's yes to the trial* (no PC needed)
 
 ## Decks lane (personal account, home PC linked)
