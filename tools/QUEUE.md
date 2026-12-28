@@ -92,7 +92,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 16j (running), 21u (one number left for Alex, then Design v2), then 21t and 21v after 21s, and 21w after 21u, 21s and 16j | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u (all done), 16j (stopped, waits for Alex), then 21t and 21v after 21s, and 21w after 21s and 16j | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
@@ -156,13 +156,13 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 21q **[Opus high]** Territory game: the build (done, School IGCSE runner, 28 Dec 2026: Territory 1.0 saved as a trial, with the Double move, free wall and halfway boost; games engine 1.2; all 13 checks pass, with stand-ins for Google and Firebase only; to open it, 21s first, then `?game=territory-trial`)
   - For Alex: answer with a number; option 1 is the recommended one. 1. After you have played the trial of Territory (21s): (1) say yes, and 21v makes it live for students, or (2) say what to change first. (2, the time limit in Play by yourself: Alex, 28 Dec 2026: keep 10 and 15 minutes.)
   - To review: 15 choices taken as recommended, in `Territory 1.0 - build notes and choices (21q).md` in the `Games\KS3\Territory` folder. A class would notice numbers 1 to 5: the time limit above, who gets the New game button, harder questions in the next game, no halfway boost in a round with no time limit, and where the rules are shown
-- [>] 16j **[Opus high]** MCQ Practice app: the loader (no more pasting), the link that opens a game, and what KS4 Territory needs from the app (running, School IGCSE runner, 28 Dec 2026) (no PC needed; nothing live is changed: Alex pastes it)
+- [?] 16j **[Opus high]** MCQ Practice app: the loader (no more pasting), the link that opens a game, and what KS4 Territory needs from the app (stopped 28 Dec 2026 before anything was built; no PC needed; nothing live is changed: Alex pastes it)
+  - For Alex: this job was stopped just after it started. (1) start it again, or (2) leave it for now. KS4 Territory (21w) waits for it.
 - [ ] 21t **[Opus medium]** Battleships onto the games engine: publish 1.16, which has the 1.15 pictures (built in 21o, 28 Dec 2026) *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
-- [?] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (Alex answered all four decisions on 28 Dec 2026, option 1 each time; one number left, then Design v2; the build is 21w)
-  - For Alex: one number. How many questions should a game load? You said 52 for 20 minutes looks too many. (1) 40 for 20 minutes (22, 32, 40, 50 and 60 for 10 to 30 minutes), which still covers the most one student may need, or (2) keep 52.
+- [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v2.md`)
   - To review: 19 smaller choices, in section 2 of the design. A class would notice numbers 1 to 9: 60 s for an easy claim (75 s in IB) and 1.5 times that for medium and hard, rounds of 10 to 30 minutes with 20 picked at first, the Small map up to 15 minutes, groups of 4, the question shown again with its answer while waiting, the question taking over the map's space, how the 50:50 works, 10 league points for a right answer, and no appeals
 - [ ] 21v **[Opus medium]** Territory: make it live for students *after 21s and Alex's yes to the trial* (no PC needed)
-- [ ] 21w **[Opus high]** Territory for KS4: the build *after 21u is signed off, 21s and 16j* (no PC needed; 16j is out of Parked, 28 Dec 2026)
+- [ ] 21w **[Opus high]** Territory for KS4: the build *after 21s and 16j* (no PC needed; 16j is out of Parked, 28 Dec 2026)
 
 ## Decks lane (personal account, home PC linked)
 
