@@ -187,7 +187,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [ ] 21z **[Opus high]** Battleships for KS4, IAL and IB, with the MCQ app's questions *after 21w* (no PC needed; stops for Alex's OK on a one-page design before the build; one version for all three courses)
 
 **Six new games (Alex, 30 Dec 2026): 21aa to 21af, one at a time and in this order, which is his.** Each is for KS3 and for KS4, IAL and IB, and each stops for Alex's OK on a one-page design before its build. They share the games engine's files, so no two run at once.
-- [ ] 21aa **[Opus high]** Blockbusters (Alex's idea): 2 players, a chain of hexes across or down, both answer at once, harder questions only for gold hexes *after 21w and 21z* (no PC needed; stops for Alex's OK on a one-page design before the build)
+- [ ] 21aa **[Opus high]** Blockbusters (Alex's idea): 2 players, a chain of hexes across or down, both answer at once, harder questions only for gold hexes *after 21w, 21z and 21p* (21p is in the PC lane: Alex, 31 Dec 2026, wants the classroom games skill made first) (no PC needed; stops for Alex's OK on a one-page design before the build)
 - [ ] 21ab **[Opus high]** Four in a row: 2 players, alternate moves *after 21aa* (no PC needed; stops for Alex's OK on a one-page design before the build)
 - [ ] 21ac **[Opus high]** Tug of war: whole class, two teams, on the projector; ask Alex first how he wants it run, and measure the speed with 30 stand-in players before the design *after 21ab* (no PC needed; stops for Alex's OK on a one-page design before the build)
 - [ ] 21ad **[Opus high]** Reactor (working name): a group of 3 or 4 against the game, winning or losing together *after 21ac* (no PC needed; stops for Alex's OK on a one-page design before the build)
@@ -685,7 +685,7 @@ The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026.
 - [ ] 21al **[Opus high]** Reactor: pictures from ChatGPT *after 21ad* (Chrome, counts toward the 2; only when Alex is at the PC and asks for it: "do 21al")
 - [ ] 21am **[Opus high]** Rocket race: pictures from ChatGPT *after 21ae* (Chrome, counts toward the 2; only when Alex is at the PC and asks for it: "do 21am")
 - [ ] 21an **[Opus high]** Stake it: pictures from ChatGPT *after 21af* (Chrome, counts toward the 2; only when Alex is at the PC and asks for it: "do 21an")
-- [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026)
+- [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026) (before 21aa Blockbusters, which waits for it: Alex, 31 Dec 2026)
 - [x] 21o **[Opus high]** Battleships pictures from ChatGPT: front page, sea background, and won, lost and draw screens (done, PC, 28 Dec 2026: painted set, live as 1.15; also in games engine 1.1)
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [x] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys) (done, PC, 20 Dec 2026: v12.3 written, not yet deployed)
