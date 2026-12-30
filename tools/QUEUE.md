@@ -677,6 +677,7 @@ The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026.
 - [x] Swap **[Opus high]** (`TODO.md` 15ef) in any new index or Revision Card Index file a cloud job saved (closed as not needed, Alex, 27 Dec 2026: no new copies waiting)
 - [x] 21n **[Opus medium]** Battleships: no more pasting. clasp was refused at the school sign-in; the loader (the script reads the game from Drive) was built 22 Dec 2026 and passed its first run on Google (done, Alex ran testLoader, 22 Dec 2026: "Loader OK."; 21c and 21d are next, both Alex's)
 - [x] 21m **[Fable high]** Territory game: the design only (done, PC, 27 Dec 2026: Alex chose option 1 for all four decisions; the design to build is `Territory - Design v2.md`)
+- [ ] 21ah **[Opus high]** Territory pictures from ChatGPT: front page, background, and won, lost and draw screens (Chrome, counts toward the 2; only when Alex is at the PC and asks for it: "do 21ah")
 - [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026)
 - [x] 21o **[Opus high]** Battleships pictures from ChatGPT: front page, sea background, and won, lost and draw screens (done, PC, 28 Dec 2026: painted set, live as 1.15; also in games engine 1.1)
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
