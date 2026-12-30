@@ -95,7 +95,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w after 21s and 16n | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w after 21s and 16n, then 21z after 21w | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 | School help pages | 16m only, as many pages as Alex says | "School help pages: run the lane, 100" |
 
@@ -184,6 +184,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - From the run of 600, 7 questions still have no page: 6 IAL ones whose pictures were cropped badly, and IB May 2019 TZ2 Q29, whose key was copied wrongly from the mark scheme. The key and 11 pictures are the handover `2026-12-30 MCQ app one IB key and 11 pictures`; the list, and what to put in `SKIP=`, is `Help pages - answers to check 2026-12-30 c.md` in the app folder on Drive. The 2 doubtful IAL questions stay in as they are (Alex, 30 Dec 2026; the `d` file) and have their pages: batch 37, index `help index IAL 20261230-1837.json`.
   - For Alex: run `setupIGCSE` and `setupIAL` once now, and `setupIB` once when home says the handover above is in. The 12 new IAL pictures and `questions v6.json` are in the app's own IAL pictures folder (uploaded by the school chat, 30 Dec 2026). When he has run them, the next run starts with the questions left out for these fixes.
 - [ ] 21w **[Opus high]** Territory for KS4: the build *after 21s and 16n* (no PC needed; the app's part is built in 16j, and the pool and question limit in engine 1.3 by 21x) **Alex, 30 Dec 2026:** the longest round is 20 minutes, as in the KS3 game; the students' orders are as in KS3 Territory 1.1 (21x), not all 35 shuffled together
+- [ ] 21z **[Opus high]** Battleships for KS4, IAL and IB, with the MCQ app's questions *after 21w* (no PC needed; stops for Alex's OK on a one-page design before the build; one version for all three courses)
 
 ## Decks lane (personal account, home PC linked)
 
