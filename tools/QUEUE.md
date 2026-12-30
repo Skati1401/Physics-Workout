@@ -341,7 +341,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (31 Dec 2026).** Nothing is running. Alex asked for the first three of the 11 earliest sets only (15eg, 15eh, 15em: done), to see how many tokens a set takes. When he says to carry on, do the 8 left at the top of part 2, from 15ez on, one at a time; the other 22 are held. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
+**PAUSED until Alex says to carry on (31 Dec 2026).** Nothing is running. Alex asked for the first three of the 11 earliest sets only (15eg, 15eh, 15em: done), to see how many tokens a set takes. **Tokens for the three (22 cards):** about 40 million counting every re-read (the runner's 8.3 million is measured, the helpers' about 30 to 38 million is estimated from their size and number of calls), so roughly 13 million a set. When he says to carry on, do the 8 left at the top of part 2, from 15ez on, one at a time; the other 22 are held. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
