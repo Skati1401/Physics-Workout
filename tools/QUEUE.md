@@ -568,6 +568,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 19b **[Opus medium]** Sweep the "left for later" notes in ticked items: tick what is built, queue what is needed, decisions list for Alex (done, Odds, 22 Dec 2026: nearly all was already built; no new build job needed)
 - [x] 19f **[Alex]** Three decisions left from finished jobs (answered 22 Dec 2026: no IB workouts for topics not taught, 6s out of the School lane, yes to the Stars graph question, now 19g in the School lane)
 - [x] 11i **[Opus medium]** Student notes skill: IB SL/HL notes (already done: IB part 16 Dec 2026, KS3 part 20 Dec 2026, ticked in `TODO.md`; stale line closed by the Odds runner, 22 Dec 2026)
+- [?] 16q **[Opus medium]** Apply the two handovers of 31 Dec 2026 from 16o: `2026-12-31 MCQ app one IAL key` (first: it matters most) and `2026-12-31 IAL index Pearson corrections`, both in `_handover\to apply` (home PC; the `apply-school-handovers` skill)
+  - For Alex: (1) say yes in Duet to Claude putting `questions v7.json` in the app's own IAL pictures folder on the school Drive, or copy it there from the first handover's folder; (2) then press Super > Updates > IAL in the MCQ app, which also covers the IAL press asked for under 16m; (3) at home, ask for the two handovers to be applied
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
 
@@ -618,8 +620,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Duet lane (closed, Alex 22 Dec 2026; open again for 16o, Alex 30 Dec 2026)
 
-- [?] 16o **[Opus high]** (search done, Duet, 30 Dec 2026; waits for Alex's answers) Errata search: exam questions whose official answer looks wrong. It reads its list on the school Drive, searches the web, saves one new results file beside the list and pushes only its tick here and in `TODO.md`. It can run beside any lane, School help pages included
-  - For Alex: answer the 5 numbered decisions at the end of `Errata search results 2026-12-30.md` (`Tests\MCQ Practice App\app` on the school Drive), recommendation first: reply "all as recommended" or the numbers to change. Number 3 matters most, because it touches the live app. The changes to the app list and the indexes are then made by handovers, not before
+- [x] 16o **[Opus high]** (done, Duet, 31 Dec 2026; Alex agreed all 5 decisions, and two handovers are written: 16q applies them) Errata search: exam questions whose official answer looks wrong. It reads its list on the school Drive, searches the web, saves one new results file beside the list and pushes only its tick here and in `TODO.md`. It can run beside any lane, School help pages included
 
 The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026. The note below is kept for the record.
 
