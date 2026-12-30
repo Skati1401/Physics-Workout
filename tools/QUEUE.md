@@ -171,7 +171,6 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 16j **[Opus high]** MCQ Practice app: the loader (no more pasting), the link that opens a game, and what KS4 Territory needs from the app (done, School IGCSE runner, 28 Dec 2026: version 12.5 is on Drive, installed by Alex, 30 Dec 2026, 16k)
   - Alex, 30 Dec 2026: option 1. He installs 12.5 (16k): part 1, the separate copy, in the holiday, and part 2, the real app, before lessons start again.
 - [x] 21t **[Opus medium]** Battleships onto the games engine (done, Alex's own chat with the PC, 30 Dec 2026: Battleships 1.22 is live, with both players shooting at once, no steals, and a full set of questions each; all tests pass, with stand-ins for Google and Firebase)
-  - For Alex: play one round of Battleships 1.22 with a second tab before a class uses it (21y).
 - [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v3.md`)
 - [x] 21v **[Opus medium]** Territory: make it live for students (done, Escape Rooms and Group Work project chat, 31 Dec 2026: Alex said yes to the trial; Territory 1.4, without the 30 minute round, is live at `?game=territory`) *after 21s and Alex's yes to the trial*
 - [ ] 16m **[Opus high]** MCQ help pages *only when Alex asks: "School help pages: run the lane, 100"* (no PC needed; no other runner and no "School: next job" session takes it)
