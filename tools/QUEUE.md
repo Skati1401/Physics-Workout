@@ -743,9 +743,9 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 
 Also yours: 16n (MCQ app: the two settings for KS4 Territory, 5 minutes, after 21s; part 3 of `Setup steps v12.5.txt`), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.17 adds the 70 new multiple choice questions, and read them, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design (21m), playing the trials of Battleships and Territory (21s, switching the games engine on, was done 30 Dec 2026); 21ac (Tug of war: think about how you want it set up as a regular game; its design starts by asking you); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
 
-- [ ] 15ed **[Opus medium]** Your check of the finished P6 to P9 physics cards, as a test of the build process *after 15dz, 15ea, 15eb and 15ec*
+- [x] 15ed **[Opus medium]** Your check of the finished P6 to P9 physics cards, as a test of the build process *after 15dz, 15ea, 15eb and 15ec* (done, 31 Dec 2026: Alex checked the five cards picked out for him; P7 cards 4, 5 and 8 corrected and the Word file rebuilt)
 
-Fillers while a batch is processing: 15ed (your check of the finished P6 to P9 cards, once they are ready), a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
+Fillers while a batch is processing: a page from `tools/REVIEW.md`, the 18f and 18l findings, and any `[?]` "For Alex:" line above.
 
 ## Parked (Alex, 23 Dec 2026)
 
