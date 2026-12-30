@@ -430,7 +430,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
-**Alex, 31 Dec 2026:** carry on, but do these first, in this order: 12dh, 12dj, 12bt, 12bu, **12cj, 12bz** (the two Fable design checks, moved up by Alex later the same day, because most of the other Fable jobs wait for them), 12bv, 12bw, 12dc. This wins over the ★ order below. **When 12dc is done, the lane pauses:** the runner claims nothing more and puts the line "PAUSED until Alex says to carry on" back here; the ★ order starts again when he says so. The ChatGPT pictures (12ck and 12ca; 12cz is done) wait until he says he is at the PC. Every sub-agent runs on the model and effort in square brackets on its job's line; if that can't be done, tell him.
+**Alex, 31 Dec 2026:** carry on, but do these first, in this order: 12dh, 12dj, 12bt, 12bu, **12cj, 12bz** (the two Fable design checks, moved up by Alex later the same day, because most of the other Fable jobs wait for them), 12bv, 12bw, 12dc. This wins over the ★ order below. **When 12dc is done, the lane carries on** with the ★ order below, with no pause (Alex, 31 Dec 2026; this replaces the pause he asked for earlier that day). The ChatGPT pictures (12ck and 12ca; 12cz is done) wait until he says he is at the PC. Every sub-agent runs on the model and effort in square brackets on its job's line; if that can't be done, tell him.
 
 **Alex, 27 and 28 Dec 2026:** the pause is over (he signed off 12by). Take the jobs that need Fable first, in the order the queue allows. For a pictures job that is its Fable part; its ChatGPT part can come later.
 
