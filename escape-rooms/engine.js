@@ -11,6 +11,9 @@
      figures than the lock takes (salt|lockId|f|figures|value in millionths; for a code lock salt|lockId|f|code), and m is
      the message for such an entry. Every other wrong entry gets the lock's own hint, which does not mention figures.
      A case room's step has a list of them, each with p, its part (lockId is then the step's id and -p with the part).
+   A room in the first flow can seal its finale (TODO 12dj, Alex, 30 Dec 2026): R.finale is then {sealed}, one entry for each team
+     size, {t: the sealed {title, body}, w: its key under the teacher passphrase}, and the lock that seals it has fin: the key
+     under each answer it takes, in the order of its hashes. See finale(). Without it R.finale is the plain {title, body}.
    Progress is saved on the device (localStorage), never sent anywhere. */
 (function () {
   'use strict';
@@ -166,7 +169,7 @@
     return text ? '<div class="alarm" role="alert"><span class="alarm-dot" aria-hidden="true"></span><span>' + text + '</span></div>' : '';
   }
 
-  /* ---------- sealed data and packed lists, used by case rooms and rounds rooms ---------- */
+  /* ---------- sealed data and packed lists, used by case rooms, rounds rooms and a sealed finale ---------- */
   function hx(a, b) {   // xor of two 32-hex strings
     var o = '';
     for (var i = 0; i < 32; i += 8) o += ('00000000' + ((parseInt(a.substr(i, 8), 16) ^ parseInt(b.substr(i, 8), 16)) >>> 0).toString(16)).slice(-8);
@@ -401,7 +404,9 @@
         }
         card.locks.forEach(function (L, li) {
           var id = lockId(q, li);
-          if (!(st.locks[id] || {}).ok) st.locks[id] = { ok: true, teacher: true, canon: 'T' };
+          if ((st.locks[id] || {}).ok) return;
+          st.locks[id] = { ok: true, teacher: true, canon: 'T' };
+          if (L.fin) st.locks[id].pad = hsh(R.salt, 'finale', 'teacher', st.size, tp.value.trim().toLowerCase()).slice(0, 32);   // opens the sealed finale, after a reload too
         });
         if (st.teacher.indexOf(q.n) < 0) st.teacher.push(q.n);
         save(); render(false); report('teacher');
@@ -456,8 +461,22 @@
     var d = new Date(ms), M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ', ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
+  function finale() {   // {title, body}; a sealed one is null until its lock is open on this device
+    var F = R.finale, X = F.sealed && F.sealed[sizeKey()], out = null;
+    if (!F.sealed) return F;
+    QS.forEach(function (q) {
+      myCard(q).locks.forEach(function (L, li) {
+        var id = lockId(q, li), s = st.locks[id] || {};
+        if (!L.fin || !s.ok) return;
+        try {
+          out = JSON.parse(unseal(s.teacher ? hx(X.w, s.pad) : hx(L.fin[L.hashes.indexOf(h16(R.salt, id, s.canon))], hsh(R.salt, 'finale', id, s.canon).slice(0, 32)), X.t));
+        } catch (e) {}   // saved progress that doesn't hold a right answer opens nothing
+      });
+    });
+    return out;
+  }
   function renderReport() {
-    var canons = [];
+    var canons = [], F = finale() || { title: t('reportTitle'), body: '' };
     (R.checkQuestions || []).forEach(function (n) {
       var q = QS[n - 1];
       myCard(q).locks.forEach(function (L, li) { canons.push((st.locks[lockId(q, li)] || {}).canon || 'T'); });
@@ -468,8 +487,8 @@
     var row = function (k, v, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(t(k)) + '</th><td>' + v + '</td></tr>'; };
     app.innerHTML =
       '<section class="screen report" aria-labelledby="q-title">' +
-      '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(R.finale.title) + '</h2>' +
-      '<div class="cols"><div class="briefing finale">' + scene('finale') + rich(R.finale.body) + '</div>' +
+      '<h2 id="q-title" class="q-title" tabindex="-1">' + esc(F.title) + '</h2>' +
+      '<div class="cols"><div class="briefing finale">' + scene('finale') + rich(F.body) + '</div>' +
       '<div class="console"><h3 class="console-head">' + esc(t('reportTitle')) + '</h3><p class="report-show">' + esc(t('reportShow')) + '</p>' +
       '<table class="report-table">' +
       row('reportTeam', esc(st.team)) +
