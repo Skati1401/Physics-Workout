@@ -95,7 +95,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w after 21s and 16n, then 21z after 21w | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w after 21s and 16n, then 21z after 21w, then the six new games in Alex's order: 21aa, 21ab, 21ac, 21ad, 21ae, 21af | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 | School help pages | 16m only, as many pages as Alex says | "School help pages: run the lane, 100" |
 
@@ -185,6 +185,14 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - For Alex: run `setupIGCSE` and `setupIAL` once now, and `setupIB` once when home says the handover above is in. The 12 new IAL pictures and `questions v6.json` are in the app's own IAL pictures folder (uploaded by the school chat, 30 Dec 2026). When he has run them, the next run starts with the questions left out for these fixes.
 - [ ] 21w **[Opus high]** Territory for KS4: the build *after 21s and 16n* (no PC needed; the app's part is built in 16j, and the pool and question limit in engine 1.3 by 21x) **Alex, 30 Dec 2026:** the longest round is 20 minutes, as in the KS3 game; the students' orders are as in KS3 Territory 1.1 (21x), not all 35 shuffled together
 - [ ] 21z **[Opus high]** Battleships for KS4, IAL and IB, with the MCQ app's questions *after 21w* (no PC needed; stops for Alex's OK on a one-page design before the build; one version for all three courses)
+
+**Six new games (Alex, 30 Dec 2026): 21aa to 21af, one at a time and in this order, which is his.** Each is for KS3 and for KS4, IAL and IB, and each stops for Alex's OK on a one-page design before its build. They share the games engine's files, so no two run at once.
+- [ ] 21aa **[Opus high]** Blockbusters (Alex's idea): 2 players, a chain of hexes across or down, both answer at once, harder questions only for gold hexes *after 21w and 21z* (no PC needed; stops for Alex's OK on a one-page design before the build)
+- [ ] 21ab **[Opus high]** Four in a row: 2 players, alternate moves *after 21aa* (no PC needed; stops for Alex's OK on a one-page design before the build)
+- [ ] 21ac **[Opus high]** Tug of war: whole class, two teams, on the projector; ask Alex first how he wants it run, and measure the speed with 30 stand-in players before the design *after 21ab* (no PC needed; stops for Alex's OK on a one-page design before the build)
+- [ ] 21ad **[Opus high]** Reactor (working name): a group of 3 or 4 against the game, winning or losing together *after 21ac* (no PC needed; stops for Alex's OK on a one-page design before the build)
+- [ ] 21ae **[Opus high]** Rocket race: whole class (Alex), on Tug of war's whole-class parts; it has to be fast *after 21ad* (no PC needed; stops for Alex's OK on a one-page design before the build)
+- [ ] 21af **[Opus high]** Stake it: whole class (Alex), students bet points before the question; it has to be fast *after 21ae* (no PC needed; stops for Alex's OK on a one-page design before the build)
 
 ## Decks lane (personal account, home PC linked)
 
@@ -732,7 +740,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 **Ced's English cards** (Maths came back on 23 Dec 2026: its plan is done and its jobs are in the Card restyles lane; the rest of this note is about English only) (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or anything from the 15ao session stopped on 22 Dec 2026) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
 
 
-Also yours: 16n (MCQ app: the two settings for KS4 Territory, 5 minutes, after 21s; part 3 of `Setup steps v12.5.txt`), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.17 adds the 70 new multiple choice questions, and read them, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design (21m), playing the trials of Battleships and Territory (21s, switching the games engine on, was done 30 Dec 2026); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
+Also yours: 16n (MCQ app: the two settings for KS4 Territory, 5 minutes, after 21s; part 3 of `Setup steps v12.5.txt`), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.17 adds the 70 new multiple choice questions, and read them, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design (21m), playing the trials of Battleships and Territory (21s, switching the games engine on, was done 30 Dec 2026); 21ac (Tug of war: think about how you want it set up as a regular game; its design starts by asking you); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
 
 - [ ] 15ed **[Opus medium]** Your check of the finished P6 to P9 physics cards, as a test of the build process *after 15dz, 15ea, 15eb and 15ec*
 
