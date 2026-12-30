@@ -623,7 +623,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Duet lane (closed, Alex 22 Dec 2026; open again for 16o, Alex 30 Dec 2026, and for 16r)
 
-- [ ] 16r **[Opus high]** Errata search, part 2: the 3 new questions in `Help pages - answers to check 2026-12-31.md` (sections A and B). The same job as 16o; it can run beside any lane
+- [>] 16r **[Opus high]** (running, Duet, 31 Dec 2026) Errata search, part 2: the 3 new questions in `Help pages - answers to check 2026-12-31.md` (sections A and B). The same job as 16o; it can run beside any lane
 - [x] 16o **[Opus high]** (done, Duet, 31 Dec 2026; Alex agreed all 5 decisions, and two handovers are written: 16q applies them) Errata search: exam questions whose official answer looks wrong. It reads its list on the school Drive, searches the web, saves one new results file beside the list and pushes only its tick here and in `TODO.md`. It can run beside any lane, School help pages included
 
 The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026. The note below is kept for the record.
