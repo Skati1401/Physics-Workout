@@ -94,7 +94,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), then 21t and 21v after 21s, and 21w after 21s and 16k | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), then 21t and 21v after 21s, and 21w after 21s and 16n | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
@@ -158,12 +158,14 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - For Alex: answer with a number; option 1 is the recommended one. 1. After you have played the trial of Territory (21s): (1) say yes, and 21v makes it live for students, or (2) say what to change first. (2, the time limit in Play by yourself: Alex, 28 Dec 2026: keep 10 and 15 minutes.)
 - [x] 21x **[Opus high]** KS3 Territory: one shared pool of 35 questions and a question limit (done, School IGCSE runner, 28 Dec 2026: Territory 1.1 saved as a trial in place of 1.0, on games engine 1.3; tested with stand-ins for Google and Firebase only; to open it, 21s first, then `?game=territory-trial`)
   - Alex, 30 Dec 2026: option 1 for both. KS3 Territory keeps the students' orders as built (everyone's first 10 normal and first 8 harder questions are the same ones, each student in their own order), and KS4 Territory (21w) does the same.
-- [x] 16j **[Opus high]** MCQ Practice app: the loader (no more pasting), the link that opens a game, and what KS4 Territory needs from the app (done, School IGCSE runner, 28 Dec 2026: version 12.5 is on Drive, tested with stand-ins for Google only, NOT installed; installing it is 16k, Alex's)
+- [x] 16j **[Opus high]** MCQ Practice app: the loader (no more pasting), the link that opens a game, and what KS4 Territory needs from the app (done, School IGCSE runner, 28 Dec 2026: version 12.5 is on Drive, installed by Alex, 30 Dec 2026, 16k)
   - Alex, 30 Dec 2026: option 1. He installs 12.5 (16k): part 1, the separate copy, in the holiday, and part 2, the real app, before lessons start again.
 - [ ] 21t **[Opus medium]** Battleships onto the games engine: publish 1.16, which has the 1.15 pictures (built in 21o, 28 Dec 2026) *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
 - [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v3.md`)
 - [ ] 21v **[Opus medium]** Territory: make it live for students *after 21s and Alex's yes to the trial (1.1)* (no PC needed) **Alex, 30 Dec 2026:** the longest round in KS3 Territory is 20 minutes: take the 30 minute choice (35 questions) out before it goes live
-- [ ] 21w **[Opus high]** Territory for KS4: the build *after 21s and 16k* (no PC needed; the app's part is built in 16j, and the pool and question limit in engine 1.3 by 21x) **Alex, 30 Dec 2026:** the longest round is 20 minutes, as in the KS3 game; the students' orders are as in KS3 Territory 1.1 (21x), not all 35 shuffled together
+- [ ] 16m **[Opus high]** MCQ help pages *only when Alex asks, with a number* ("School: help pages, 50"; no PC needed; a lane runner never starts it by itself)
+  - Done so far: none yet
+- [ ] 21w **[Opus high]** Territory for KS4: the build *after 21s and 16n* (no PC needed; the app's part is built in 16j, and the pool and question limit in engine 1.3 by 21x) **Alex, 30 Dec 2026:** the longest round is 20 minutes, as in the KS3 game; the students' orders are as in KS3 Territory 1.1 (21x), not all 35 shuffled together
 
 ## Decks lane (personal account, home PC linked)
 
@@ -708,7 +710,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 **Ced's English cards** (Maths came back on 23 Dec 2026: its plan is done and its jobs are in the Card restyles lane; the rest of this note is about English only) (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or anything from the 15ao session stopped on 22 Dec 2026) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
 
 
-Also yours: 16k (MCQ app 12.5: install it, 15 minutes for the separate copy, then 10 for the real app when no class is using it; `Setup steps v12.5.txt`), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.12 updates the Sheet, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design (21m), 21s (switch the games engine on: 10 minutes, steps in the engine's README; then play the trials of Battleships and Territory); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
+Also yours: 16n (MCQ app: the two settings for KS4 Territory, 5 minutes, after 21s; part 3 of `Setup steps v12.5.txt`), 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.12 updates the Sheet, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design (21m), 21s (switch the games engine on: 10 minutes, steps in the engine's README; then play the trials of Battleships and Territory); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
 
 - [ ] 15ed **[Opus medium]** Your check of the finished P6 to P9 physics cards, as a test of the build process *after 15dz, 15ea, 15eb and 15ec*
 
