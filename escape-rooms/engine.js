@@ -14,6 +14,11 @@
    A room in the first flow can seal its finale (TODO 12dj, Alex, 30 Dec 2026): R.finale is then {sealed}, one entry for each team
      size, {t: the sealed {title, body}, w: its key under the teacher passphrase}, and the lock that seals it has fin: the key
      under each answer it takes, in the order of its hashes. See finale(). Without it R.finale is the plain {title, body}.
+   Two more things a lock in the first flow can ask for (TODO 12bu, 31 Dec 2026), both off unless it does:
+     lockout: seconds it stays closed after a wrong try (15 at most: Alex, 28 Dec 2026). Kept in the saved progress, so a reload
+       doesn't open it. The room's ui has closedFor ({s} counts down) and closedForOne (the last second).
+     same: for a lock of a check question that takes more than one answer (50 or 0.5). It holds one value sealed under each
+       answer, in the order of its hashes, and the check code uses that value, so it doesn't depend on which answer was typed.
    Progress is saved on the device (localStorage), never sent anywhere. */
 (function () {
   'use strict';
@@ -347,8 +352,26 @@
       '<div class="lock-head">' + (done ? SVG_OPEN : SVG_LOCK) + '<label class="lock-prompt"' + (L.kind === 'pick' || L.kind === 'choice' ? '' : ' for="' + dom + '"') + '>' + L.prompt + '</label></div>' +
       '<div class="lock-row">' + input + (done ? '' : '<button type="button" class="btn btn-unlock" data-unlock="' + li + '">' + esc(t('unlock')) + '</button>') + '</div>' +
       '<p class="lock-msg' + (done ? ' ok' : (s.hint ? ' bad' : '')) + '" aria-live="polite">' +
-      (done ? esc(s.teacher ? t('openedByTeacher') : t('unlocked')) : (s.hint ? esc(lockHint(L, s)) : '')) + '</p></div>';
+      (done ? esc(s.teacher ? t('openedByTeacher') : t('unlocked')) : (s.hint ? esc(lockHint(L, s)) : '')) + '</p>' +
+      (L.lockout && !done ? '<p class="lock-wait" hidden></p>' : '') + '</div>';
   }
+
+  /* a lock that closes for some seconds after a wrong try (L.lockout) */
+  var waits = [];   // [lock, its id, its box] for each such lock on the screen
+  function closedLeft(L, s) {   // seconds left; a clock put back can't keep a lock closed for longer than its wait
+    var n = s.until ? Math.ceil((s.until - Date.now()) / 1000) : 0;
+    return n > 0 && n < L.lockout + 5 ? Math.min(n, L.lockout) : 0;   // the device's clock may step back a little
+  }
+  function showWaits() {
+    waits.forEach(function (w) {
+      var n = closedLeft(w[0], st.locks[w[1]] || {}), b = w[2].querySelector('[data-unlock]'), p = w[2].querySelector('.lock-wait');
+      if (!b) return;
+      if (n) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');   // not 'disabled', which would drop the focus
+      p.hidden = !n;
+      p.textContent = n ? t(n === 1 && UI.closedForOne ? 'closedForOne' : 'closedFor', { s: n }) : '';
+    });
+  }
+  if (QS.some(function (q) { return Object.keys(q.players).some(function (z) { return q.players[z].some(function (c) { return c.locks.some(function (L) { return L.lockout; }); }); }); })) setInterval(showWaits, 250);
 
   function renderQuestion(i) {
     var q = QS[i], card = myCard(q), size = sizeKey(), review = i !== st.at, done = qDone(q);
@@ -380,12 +403,15 @@
 
   function wireQuestion(q, i) {
     var card = myCard(q);
+    waits = [];
     app.querySelectorAll('[data-unlock]').forEach(function (b) {
       var li = +b.dataset.unlock, box = b.closest('.lock');
+      if (card.locks[li].lockout) waits.push([card.locks[li], lockId(q, li), box]);
       b.addEventListener('click', function () { tryLock(q, card.locks[li], li, box); });
       var inp = box.querySelector('input.answer');
       if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryLock(q, card.locks[li], li, box); } });
     });
+    showWaits();
     var nx = app.querySelector('[data-next]');
     if (nx) nx.addEventListener('click', function () {
       st.at = i + 1; st.view = null;
@@ -420,6 +446,7 @@
   function tryLock(q, L, li, box) {
     var id = lockId(q, li), msg = box.querySelector('.lock-msg'), raw, c;
     var many = L.kind === 'pick' || L.kind === 'choice', picked;
+    if (L.lockout && closedLeft(L, st.locks[id] || {})) return;   // still closed after a wrong try
     if (many) {
       raw = [];
       for (var j = 0; j < (L.sets ? L.sets.length : L.count); j++) {
@@ -437,7 +464,7 @@
     var s = st.locks[id] || {};
     s.entry = many ? picked : raw.trim();
     if (L.hashes.indexOf(hsh(R.salt, id, c).slice(0, 16)) >= 0) {
-      s.ok = true; s.canon = c; delete s.hint;
+      s.ok = true; s.canon = c; delete s.hint; delete s.until;
       st.locks[id] = s; save();
       render(false); report('ok');
       var next = app.querySelector('.lock:not(.is-open) input:not([disabled]), [data-next]');
@@ -446,9 +473,11 @@
       if (next) next.focus();
     } else {
       s.hint = roundedTooFar(L.figs, id, raw, L.kind === 'number' ? null : c) ? 'f' : true; st.locks[id] = s;
+      if (L.lockout) s.until = Date.now() + L.lockout * 1000;
       st.tries[q.n] = (st.tries[q.n] || 0) + 1; save(); report('wrong');
       msg.className = 'lock-msg bad'; msg.textContent = lockHint(L, s);
       box.classList.remove('wrong'); void box.offsetWidth; box.classList.add('wrong');
+      showWaits();
     }
   }
 
@@ -475,11 +504,15 @@
     });
     return out;
   }
+  function codePart(L, id) {   // what this lock gives the check code: the answer, or the one value behind all its answers (L.same)
+    var s = st.locks[id] || {}, i = L.same && s.ok && !s.teacher ? L.hashes.indexOf(h16(R.salt, id, s.canon)) : -1;
+    return i < 0 ? s.canon || 'T' : hx(L.same[i], hsh(R.salt, 'same', id, s.canon).slice(0, 32));
+  }
   function renderReport() {
     var canons = [], F = finale() || { title: t('reportTitle'), body: '' };
     (R.checkQuestions || []).forEach(function (n) {
       var q = QS[n - 1];
-      myCard(q).locks.forEach(function (L, li) { canons.push((st.locks[lockId(q, li)] || {}).canon || 'T'); });
+      myCard(q).locks.forEach(function (L, li) { canons.push(codePart(L, lockId(q, li))); });
     });
     var code = checkCode(st.size, st.player, canons);
     var tries = QS.map(function (q) { return '<span class="try"><b>Q' + q.n + '</b> ' + (st.tries[q.n] || 0) + '</span>'; }).join('');
