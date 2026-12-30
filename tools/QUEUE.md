@@ -341,7 +341,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (27 Dec 2026).** Nothing is running. All 42 maths cards are finished (15fn to 15gf); Alex looked at them and they look good, no changes (27 Dec 2026). What is left is part 2, the 33 older sets, which start only when Alex says so.
+**PAUSED until Alex says to carry on (27 Dec 2026).** Nothing is running. All 42 maths cards are finished (15fn to 15gf); Alex looked at them and they look good, no changes (27 Dec 2026). What is left is part 2, the 33 older sets. When Alex says to carry on, do only the 11 earliest sets, now at the top of part 2 (Alex, 31 Dec 2026); the other 22 are held.
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
@@ -380,13 +380,26 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 5. **Fable final check, started by the runner** (a sub-agent can't start a helper), as in the Card rebuilds lane; then the sub-agent fixes and finishes.
 6. Back up the old Word file, then rebuild it. The index stays Final.
 
+**First (Alex, 31 Dec 2026): the 11 earliest sets, in this order.** Their words are read against today's standard as well (step 2 of the method). When the last of them is done, the lane stops and puts its PAUSED line back.
+
 - [ ] 15eg **[Opus medium]** Biology: Biology 1 Cells and Transport, 7 cards: new-style fronts (refresh first)
 - [ ] 15eh **[Opus medium]** Biology: Human nutrition, 7 cards: new-style fronts (refresh first)
+- [ ] 15em **[Opus medium]** Chemistry: 1a–1b Principles of Chemistry, 8 cards: new-style fronts (refresh first)
+- [ ] 15ez **[Opus medium]** DT: Polymers, 5 cards: new-style fronts (refresh first)
+- [ ] 15fa **[Opus medium]** DT: Timbers and boards, 7 cards: new-style fronts (refresh first)
+- [ ] 15fb **[Opus medium]** DT: Metals, 6 cards: new-style fronts (refresh first)
+- [ ] 15fc **[Opus medium]** DT: Composites, 3 cards: new-style fronts (refresh first)
+- [ ] 15fj **[Opus medium]** History: Weimar Republic 1918–23, 10 cards: new-style fronts (refresh first)
+- [ ] 15fk **[Opus medium]** History: Recovery 1924–29, 6 cards: new-style fronts (refresh first)
+- [ ] 15fl **[Opus medium]** History: Rise of Hitler 1919–33, 9 cards: new-style fronts (refresh first)
+- [ ] 15fm **[Opus medium]** History: Nazi Germany 1933–39, 14 cards: new-style fronts (refresh first)
+
+**Held (Alex, 31 Dec 2026): the other 22 sets.** Only the look changes in these, so none starts until Alex asks for it.
+
 - [ ] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts
 - [ ] 15ej **[Opus medium]** Biology: Variety of organisms and photosynthesis, 9 cards: new-style fronts
 - [ ] 15ek **[Opus medium]** Biology: B6 Transport and excretion, 11 cards: new-style fronts
 - [ ] 15el **[Opus medium]** Biology: B8 Reproduction, 12 cards: new-style fronts
-- [ ] 15em **[Opus medium]** Chemistry: 1a–1b Principles of Chemistry, 8 cards: new-style fronts (refresh first)
 - [ ] 15en **[Opus medium]** Chemistry: 1c–2b Atoms, Periodic Table and Groups, 10 cards: new-style fronts
 - [ ] 15eo **[Opus medium]** Chemistry: 1e Formulae, equations and moles, 9 cards: new-style fronts
 - [ ] 15ep **[Opus medium]** Chemistry: 1f–1g Ionic and covalent bonding, 11 cards: new-style fronts
@@ -399,20 +412,12 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 15ew **[Opus medium]** Computer Science: CS4 Data structures, strings and random numbers, 6 cards: new-style fronts
 - [ ] 15ex **[Opus medium]** Computer Science: CS5 Subroutines, robust programming and testing, 7 cards: new-style fronts
 - [ ] 15ey **[Opus medium]** Computer Science: CS6 Number bases, units and binary arithmetic, 7 cards: new-style fronts
-- [ ] 15ez **[Opus medium]** DT: Polymers, 5 cards: new-style fronts (refresh first)
-- [ ] 15fa **[Opus medium]** DT: Timbers and boards, 7 cards: new-style fronts (refresh first)
-- [ ] 15fb **[Opus medium]** DT: Metals, 6 cards: new-style fronts (refresh first)
-- [ ] 15fc **[Opus medium]** DT: Composites, 3 cards: new-style fronts (refresh first)
 - [ ] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts
 - [ ] 15fe **[Opus medium]** Physics: Forces 1b, 4 cards: new-style fronts
 - [ ] 15ff **[Opus medium]** Physics: Energy, 12 cards: new-style fronts
 - [ ] 15fg **[Opus medium]** Physics: Waves, 13 cards: new-style fronts
 - [ ] 15fh **[Opus medium]** Physics: Electricity, 12 cards: new-style fronts
 - [ ] 15fi **[Opus medium]** Physics: Forces 1a, 10 cards: new-style fronts
-- [ ] 15fj **[Opus medium]** History: Weimar Republic 1918–23, 10 cards: new-style fronts (refresh first)
-- [ ] 15fk **[Opus medium]** History: Recovery 1924–29, 6 cards: new-style fronts (refresh first)
-- [ ] 15fl **[Opus medium]** History: Rise of Hitler 1919–33, 9 cards: new-style fronts (refresh first)
-- [ ] 15fm **[Opus medium]** History: Nazi Germany 1933–39, 14 cards: new-style fronts (refresh first)
 
 ## Maths ChatGPT checks lane (personal account, home PC linked, Alex at the PC)
 
