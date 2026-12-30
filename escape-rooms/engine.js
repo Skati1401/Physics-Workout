@@ -19,6 +19,8 @@
        doesn't open it. The room's ui has closedFor ({s} counts down) and closedForOne (the last second).
      same: for a lock of a check question that takes more than one answer (50 or 0.5). It holds one value sealed under each
        answer, in the order of its hashes, and the check code uses that value, so it doesn't depend on which answer was typed.
+   When a lock in the first flow opens, what is typed or chosen in the other boxes stays (TODO 12bw, 31 Dec 2026). It isn't saved until
+     its own Unlock is pressed, so a reload still clears it.
    Progress is saved on the device (localStorage), never sent anywhere. */
 (function () {
   'use strict';
@@ -466,7 +468,16 @@
     if (L.hashes.indexOf(hsh(R.salt, id, c).slice(0, 16)) >= 0) {
       s.ok = true; s.canon = c; delete s.hint; delete s.until;
       st.locks[id] = s; save();
+      var typed = [];   // what is typed or chosen but not checked yet in the other boxes, kept while the screen is drawn again
+      app.querySelectorAll('.lock:not(.is-open)').forEach(function (b) {
+        if (+b.dataset.li !== li) b.querySelectorAll('input').forEach(function (e, k) { typed.push([b.dataset.li, k, e.value, e.checked]); });
+      });
       render(false); report('ok');
+      typed.forEach(function (x) {
+        var e = app.querySelectorAll('.lock[data-li="' + x[0] + '"] input')[x[1]];
+        if (!e || e.disabled) return;
+        if (e.type === 'radio') e.checked = x[3]; else e.value = x[2];
+      });
       var next = app.querySelector('.lock:not(.is-open) input:not([disabled]), [data-next]');
       var open = app.querySelector('.lock[data-li="' + li + '"]');
       if (open) open.classList.add('just-opened');
