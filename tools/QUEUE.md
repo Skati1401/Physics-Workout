@@ -528,7 +528,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12bu **[Opus high]** Unit 4 Energy room: build, tests and Word files (done, Group tasks, 31 Dec 2026: Whiteout is on the site with its card hidden, and its five Word files are on the PC; the engine gained a wait after a wrong try and a check code that takes either form of an answer, both off unless a lock asks; all eight rooms' tests pass; 12bv is next) *after 12bt, 12bq and 12dj*
   - To review: 12 build choices in "HTML build\README.md" in the room's PC folder. The two to look at: Question 1's diagrams are all one colour, so that no colour picks out the useful arrow, and a student who uses a screen reader can't count their squares alone
 - [x] 12bv **[Opus high]** Unit 4 Energy room: integrity check, fresh chat (done, Group tasks, 31 Dec 2026: "Unit 4 Energy - Integrity Check (12bv)" is on the PC; every answer worked from the screens before the key was opened, and all agree; the room is right; 2 small fixes, one of them an old engine fault in all four rooms on this flow, and 4 small points; 6 decisions taken as recommended; 12bw is next) *after 12bu*
-- [ ] 12bw **[Opus high]** Unit 4 Energy room: apply the integrity check *after 12bv*
+- [>] 12bw (running, Group tasks, 31 Dec 2026) **[Opus high]** Unit 4 Energy room: apply the integrity check *after 12bv*
 
 **Earthquake room** (IB C.1 and C.2 with B.5, Y12, with an HL switch; Alex, 27 Dec 2026: before the IB C waves room; the plan is at the top of its section in `TODO.md`)
 
