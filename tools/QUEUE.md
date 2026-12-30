@@ -341,8 +341,6 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (27 Dec 2026).** Nothing is running. All 42 maths cards are finished (15fn to 15gf); Alex looked at them and they look good, no changes (27 Dec 2026). What is left is part 2, the 33 older sets. When Alex says to carry on, do only the 11 earliest sets, now at the top of part 2 (Alex, 31 Dec 2026); the other 22 are held.
-
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
 Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and maths rules: `Ced\Maths\Maths Card Plan.md` (read it before any job here). Alex agreed the plan on 24 Dec 2026: all 42 cards, and the final answers in one small line on the backs (maths only). Builds, fact checks and rebuilds are here; **the ChatGPT step of each set is its own job in the Maths ChatGPT checks lane below, which only Alex starts (Alex, 23 Dec 2026), so nothing in this lane uses Chrome.** When a set's ChatGPT job is `[x]`, its fact check here is free. **Don't wait for that lane:** always take the first free job from the top, so a free maths job goes first, and the restyles carry on while maths waits. If every job left waits on that lane, don't poll: tell Alex which ChatGPT jobs are ready and stop. The runner starts the Fable final check in each rebuild, as in the Card rebuilds lane. **All six sets are built straight away, one after another (Alex, 23 Dec 2026), so that he can do the six ChatGPT checks in one sitting;** M2 no longer waits for M1 to be finished. M1 is still the first set finished: when 15fq is done, add a "To review:" line for Alex to look at it with Ced. M2 to M6 don't wait for his answer, but take in any change he asks for. **For the next builds (lessons from M1 to M3, 24 Dec 2026):** copy `maths_m2_cards.py` for how much goes on a card (at most two worked examples side by side; a scratch own-style trial should reach 26 px or more) and `flat()` from `maths_m3_check.py`; measure the backs on the PC with `build_cards_docx.py` (three fraction answers overfill one); draw small graphs at their real pixel size; commit PNGs one per call.
@@ -382,7 +380,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **First (Alex, 31 Dec 2026): the 11 earliest sets, in this order.** Their words are read against today's standard as well (step 2 of the method). When the last of them is done, the lane stops and puts its PAUSED line back.
 
-- [ ] 15eg **[Opus medium]** Biology: Biology 1 Cells and Transport, 7 cards: new-style fronts (refresh first)
+- [>] 15eg **[Opus medium]** Biology: Biology 1 Cells and Transport, 7 cards: new-style fronts (refresh first) (running, Card restyles, 31 Dec 2026)
 - [ ] 15eh **[Opus medium]** Biology: Human nutrition, 7 cards: new-style fronts (refresh first)
 - [ ] 15em **[Opus medium]** Chemistry: 1a–1b Principles of Chemistry, 8 cards: new-style fronts (refresh first)
 - [ ] 15ez **[Opus medium]** DT: Polymers, 5 cards: new-style fronts (refresh first)
