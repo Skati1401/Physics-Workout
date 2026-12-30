@@ -164,7 +164,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v3.md`)
 - [ ] 21v **[Opus medium]** Territory: make it live for students *after 21s and Alex's yes to the trial (1.1)* (no PC needed) **Alex, 30 Dec 2026:** the longest round in KS3 Territory is 20 minutes: take the 30 minute choice (35 questions) out before it goes live
 - [ ] 16m **[Opus high]** MCQ help pages *only when Alex asks, with a number* ("School: help pages, 50"; no PC needed; a lane runner never starts it by itself)
-  - Done so far: batch 1, 30 Dec 2026, a trial of 20 hard questions (10 IB, 10 IGCSE), all answers agreed with the key. Waiting for Alex to say the style is right before batch 2. How to add a batch: `Help page tools.zip` in `Tests\MCQ Practice App\app` (README inside); the newest index in the help folder lists the questions done
+  - Done so far: batch 1, 30 Dec 2026, a trial of 20 hard questions (10 IB, 10 IGCSE), all answers agreed with the key. Waiting for Alex to say the style is right before batch 2. How to add a batch: `Help page tools v2.zip` in `Tests\MCQ Practice App\app` (README inside); the newest index in the help folder lists the questions done
 - [ ] 21w **[Opus high]** Territory for KS4: the build *after 21s and 16n* (no PC needed; the app's part is built in 16j, and the pool and question limit in engine 1.3 by 21x) **Alex, 30 Dec 2026:** the longest round is 20 minutes, as in the KS3 game; the students' orders are as in KS3 Territory 1.1 (21x), not all 35 shuffled together
 
 ## Decks lane (personal account, home PC linked)
