@@ -427,7 +427,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Group tasks lane (personal account, home PC linked, in the Escape Rooms and Group Work project)
 
-**PAUSED until Alex says to carry on (28 Dec 2026).** 12db and 12di are done and nothing is running; claim nothing. When he says to carry on, delete this line.
+**Alex, 31 Dec 2026:** carry on, but do these first, in this order: 12dh, 12dj, 12bt, 12bu, 12bv, 12bw, 12dc. This wins over the ★ order below; when they are done, go back to it. The ChatGPT pictures (12cz, 12ck and 12ca) wait until he says he is at the PC. Every sub-agent runs on the model and effort in square brackets on its job's line; if that can't be done, tell him.
 
 **Alex, 27 and 28 Dec 2026:** the pause is over (he signed off 12by). Take the jobs that need Fable first, in the order the queue allows. For a pictures job that is its Fable part; its ChatGPT part can come later.
 
@@ -502,7 +502,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12bm **[Opus high]** The Motion Vault: replace Question 6 with a two-route question *after 12bi* (done, Group tasks, 27 Dec 2026: the new Question 6 and all the 12bj decisions in the room, the tests and the five Word files; two of the seven check codes changed; the engine did not change; all tests pass) (it also applies Alex's answers to the 12bj first-pass decisions, 27 Dec 2026: all as recommended)
 - [x] 12bn **[Opus high]** The Motion Vault and Power Lab Lockdown: check both rooms against IAL and IB, then relabel them for both *after 12bl and 12bm* (done, Group tasks, 27 Dec 2026: both rooms fit both courses; five small changes of wording in Power Lab Lockdown, none in The Motion Vault's student text; both relabelled; no answer or check code changed; the engine did not change; all tests pass; 12bj and 12bh are ready)
 - [x] 12bj **[Fable high / Opus high]** ★ The Motion Vault: independent check, fresh chat (second pass done, Group tasks, 27 Dec 2026: the room is right and can be played; every lock swept, all 7 corridors played at three widths, all tests pass; 7 findings in words and teacher documents, none in an answer, a lock or a check code; nothing changed, 12dh applies it) (★ Fable high if by 9 Jan 2027, otherwise Opus high) *after 12bm and 12bn* (first pass done 27 Dec 2026 on the 12bi build: findings doc in the Project and the PC folder, Alex: all decisions as recommended, applied by 12bm, done; 12bn done, so the second pass is ready: it checks the new Question 6, the IAL and IB fit and what the decisions changed)
-- [ ] 12dh **[Opus high]** The Motion Vault: apply the second pass *after 12bj* (PC linked: the 7 decisions of the second-pass doc in the room's PC folder; two sentences of student text and the teacher documents; no lock or check code changes)
+- [>] 12dh (running, Group tasks, 31 Dec 2026) **[Opus high]** The Motion Vault: apply the second pass *after 12bj* (PC linked: the 7 decisions of the second-pass doc in the room's PC folder; two sentences of student text and the teacher documents; no lock or check code changes)
 
 **Every room**
 
