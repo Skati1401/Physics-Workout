@@ -572,7 +572,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 11i **[Opus medium]** Student notes skill: IB SL/HL notes (already done: IB part 16 Dec 2026, KS3 part 20 Dec 2026, ticked in `TODO.md`; stale line closed by the Odds runner, 22 Dec 2026)
 - [?] 16q **[Opus medium]** Apply the two handovers of 31 Dec 2026 from 16o: `2026-12-31 MCQ app one IAL key` (first: it matters most) and `2026-12-31 IAL index Pearson corrections`, both in `_handover\to apply` (home PC; the `apply-school-handovers` skill)
   - Two more from the help pages run (16m, 31 Dec 2026), any order: `2026-12-31 MCQ app 7 pictures and one question out` and `2026-12-31 Question indexes one out and IB crop cells`. One rebuild of the Pack Builder does for all. `questions v8.json` in the first of them holds the key change of v7 too, so v7 is not needed if v8 goes in
-  - For Alex: (1) press Super > Updates > IAL in the MCQ app now: `questions v7.json` is in the app's own IAL pictures folder (added on Alex's yes, Duet, 31 Dec 2026; read back and checked), and the correction is live only after that press. IAL needs one more press later, when v8 is in (16m); (2) at home, ask for the handovers to be applied
+  - Home part done 31 Dec 2026: all four handovers applied and checked, Pack Builder rebuilt once and pushed
+  - For Alex: in the MCQ app, (1) press Super > Updates > IAL now: `questions v7.json` is in the app's own IAL pictures folder (added on Alex's yes, Duet, 31 Dec 2026; read back and checked), and the correction is live only after that press. IAL needs one more press later, when v8 is in (16m); (2) press Super > Updates > IB and > IGCSE, once Drive has synced the home PC's new files
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
 
