@@ -171,8 +171,8 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - Alex, 30 Dec 2026: option 1 for both. KS3 Territory keeps the students' orders as built (everyone's first 10 normal and first 8 harder questions are the same ones, each student in their own order), and KS4 Territory (21w) does the same.
 - [x] 16j **[Opus high]** MCQ Practice app: the loader (no more pasting), the link that opens a game, and what KS4 Territory needs from the app (done, School IGCSE runner, 28 Dec 2026: version 12.5 is on Drive, installed by Alex, 30 Dec 2026, 16k)
   - Alex, 30 Dec 2026: option 1. He installs 12.5 (16k): part 1, the separate copy, in the holiday, and part 2, the real app, before lessons start again.
-- [x] 21t **[Opus medium]** Battleships onto the games engine (done, Alex's own chat with the PC, 30 Dec 2026: Battleships 1.21 is live, with both players shooting at once and no steals; all tests pass, with stand-ins for Google and Firebase)
-  - For Alex: play one round of Battleships 1.21 with a second tab before a class uses it (21y).
+- [x] 21t **[Opus medium]** Battleships onto the games engine (done, Alex's own chat with the PC, 30 Dec 2026: Battleships 1.22 is live, with both players shooting at once, no steals, and a full set of questions each; all tests pass, with stand-ins for Google and Firebase)
+  - For Alex: play one round of Battleships 1.22 with a second tab before a class uses it (21y).
 - [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v3.md`)
 - [ ] 21v **[Opus medium]** Territory: make it live for students *after 21s and Alex's yes to the trial (1.1)* (no PC needed) **Alex, 30 Dec 2026:** the longest round in KS3 Territory is 20 minutes: take the 30 minute choice (35 questions) out before it goes live
 - [ ] 16m **[Opus high]** MCQ help pages *only when Alex asks: "School help pages: run the lane, 100"* (no PC needed; no other runner and no "School: next job" session takes it)
