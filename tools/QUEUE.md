@@ -7,6 +7,7 @@ The order the open items in [`TODO.md`](../TODO.md) are run in, split into lanes
 Alex says one line in a new session with this repo attached:
 
 - **"School IGCSE: run the lane"** or **"School IB: run the lane"** on the school account, with this repo attached (no PC needed): the session becomes that lane's runner ("Lane runners on the school account" in the School lane; Alex, 22 Dec 2026). **"School: next job"** does one job and stops
+- **"School help pages: run the lane, 100"** (any number; 50 if he gives none) on the school account: the session writes that many help pages for the MCQ app, 25 at a time ("The School help pages lane" in the School lane; Alex, 30 Dec 2026). "School: help pages, 50" means the same
 - **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the nine run lanes (Alex, 22 Dec 2026; Card restyles and Maths ChatGPT checks added 23 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Card rebuilds**, **Card restyles**, **Maths ChatGPT checks**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
 - **"Home: next job"** on the personal account, for the few jobs still in the Home lane
 - The Duet lane is closed (Alex, 22 Dec 2026: its free credit is not needed); its jobs are in the CS cards and Card checks lanes.
@@ -90,12 +91,13 @@ One runner per lane, and never two sub-agents at once in a lane.
 - 18m to 18u (the site review fixes, split from R-site on 22 Dec 2026): one IGCSE and KS3 job (18m, 18n, 18o, 18p, 18q, 18w, 18x) can run alongside one IB and IAL job (18r, 18s, 18t, 18u), but never two from the same group: they change the same pages and lists.
 - A session that would break one of these rules skips to the next free job.
 
-**Lane runners on the school account (Alex, 22 Dec 2026).** Two runners, one per group, because two jobs from the same group change the same pages:
+**Lane runners on the school account (Alex, 22 Dec 2026).** Two runners, one per group, because two jobs from the same group change the same pages (the third, School help pages, has its own rules below):
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
 | School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), then 21t and 21v after 21s, and 21w after 21s and 16n | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
+| School help pages | 16m only, as many pages as Alex says | "School help pages: run the lane, 100" |
 
 They work as "How a lane runner works" and the run rules in "The two-day run" say (one fresh sub-agent per job on its `MODEL` model and effort, one at a time, "Go ahead as recommended", "To review:" lines, waiting with `send_later` instead of stopping), with these differences:
 
@@ -104,6 +106,16 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - **The site is live.** Every sub-agent follows `CLAUDE.md` ("Check before you commit" included) and sets each changed page's row in `tools/REVIEW.md` to 🔍 with what to look at. The runner checks after each job that the commit is on `main`, that the rows are there and that the "build-sets" workflow run on that push has not failed. A job that would remove a page, a tab or a question kind that Alex's recorded answers don't already cover stops with `[?]`.
 - **Pushing.** Both runners push to `main`, so pull and rebase before every push, and never force-push. In a file both change (`TODO.md`, this file, `tools/todo.html`, `tools/REVIEW.md`, `tools/PAGE-NOTES.md`), keep both sides.
 - **Follow-on jobs** go in this lane, and in the table above under the right group.
+
+**The School help pages lane (Alex, 30 Dec 2026).** One job, 16m, done in batches. It touches no page of the site, so it can run beside the other lanes, but **never two sessions of it at once**, in a chat or in Duet: two would give their files the same numbers. It works as "How a lane runner works" says, with these differences:
+
+1. **Claim.** The runner marks 16m `[>] (running, School help pages runner, <date>, <pages asked for>)` and pushes. If it is `[>]` already and Alex has not said the other session has stopped, it does nothing and tells him.
+2. **Set-up.** The runner does part A of the README in the newest `Help page tools v….zip` (`Tests\MCQ Practice App\app`) and splits the list into batches of 25. If Alex named a course or topics, only those.
+3. **One fresh sub-agent (Opus, high) for each batch, one after another.** It gets its 25 lines (no answers in them), the work folder, part B of the README and the rule never to change or delete a file on Drive. It works every answer out from the picture before any list is opened. The pictures stay in its context, never in the runner's.
+4. **After each batch** the runner checks on Drive that the new index is there with the right size and lists every earlier file, updates "Done so far" under 16m (date, pages for each course, index names; never a question or an answer) and pushes. Then the next batch.
+5. **Answers that differ from the key, or pictures that can't be read:** no page. The runner saves them, with the working, as a new file `Help pages - answers to check <date>.md` in the app folder on Drive, and adds one "For Alex:" line here with the number and the file's name. pick.py lists those questions again next time: leave out any that such a file names, until Alex has answered.
+6. **Stopping.** At the number Alex gave, or when a batch fails its test (its index is not uploaded). 16m goes back to `[ ]`, because there are always more. After a stop part-way (usage limit), the check-in carries on: whatever the newest index lists is done, and the rest of that batch is done again.
+7. **The last message:** pages written for each course, the date of the counts, how many differ and where the list is, and how many often-wrong and hard questions are left.
 
 - [x] 2y **[Opus medium]** Carbon dating questions (Y11 Unit 7) (done, School at home, 16 Dec 2026)
 - [x] 9n **[Opus high]** Electric Fields: browser check, IB wording (done, PC, 16 Dec 2026)
@@ -163,8 +175,8 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [ ] 21t **[Opus medium]** Battleships onto the games engine: publish 1.16, which has the 1.15 pictures (built in 21o, 28 Dec 2026) *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
 - [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v3.md`)
 - [ ] 21v **[Opus medium]** Territory: make it live for students *after 21s and Alex's yes to the trial (1.1)* (no PC needed) **Alex, 30 Dec 2026:** the longest round in KS3 Territory is 20 minutes: take the 30 minute choice (35 questions) out before it goes live
-- [ ] 16m **[Opus high]** MCQ help pages *only when Alex asks, with a number* ("School: help pages, 50"; no PC needed; a lane runner never starts it by itself)
-  - Done so far: batch 1, 30 Dec 2026, a trial of 20 hard questions (10 IB, 10 IGCSE), all answers agreed with the key. Waiting for Alex to say the style is right before batch 2. How to add a batch: `Help page tools v2.zip` in `Tests\MCQ Practice App\app` (README inside); the newest index in the help folder lists the questions done
+- [ ] 16m **[Opus high]** MCQ help pages *only when Alex asks: "School help pages: run the lane, 100"* (no PC needed; no other runner and no "School: next job" session takes it)
+  - Done so far: batch 1, 30 Dec 2026, a trial of 20 hard questions (10 IB, 10 IGCSE), all answers agreed with the key. How to add a batch: `Help page tools v3.zip` in `Tests\MCQ Practice App\app` (README inside); the newest index in the help folder lists the questions done
 - [ ] 21w **[Opus high]** Territory for KS4: the build *after 21s and 16n* (no PC needed; the app's part is built in 16j, and the pool and question limit in engine 1.3 by 21x) **Alex, 30 Dec 2026:** the longest round is 20 minutes, as in the KS3 game; the students' orders are as in KS3 Territory 1.1 (21x), not all 35 shuffled together
 
 ## Decks lane (personal account, home PC linked)
