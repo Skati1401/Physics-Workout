@@ -95,7 +95,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), then 21t and 21v after 21s, and 21w after 21s and 16n | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w after 21s and 16n | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 | School help pages | 16m only, as many pages as Alex says | "School help pages: run the lane, 100" |
 
@@ -165,14 +165,14 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 21j **[Opus high]** Battleships fixes from 21f (done, 27 Dec 2026: the pair test passed, nothing to fix)
 - [x] 21r **[Opus high]** (done 27 Dec 2026: version 1.12) Battleships questions: balance the two levels and write extra ones (ready now, Alex 27 Dec 2026; no PC needed; stops for Alex's OK on the list before the Sheet is changed)
 - [x] 21l **[Opus high]** Games engine split out of Battleships (done, School IGCSE runner, 27 Dec 2026: engine 1.0 on Drive, groups of 2 to 4, goes in turn or all at once; Battleships rebuilt on it as 1.14, not live; tested with stand-ins only)
-  - For Alex: answer with a number; option 1 is the recommended one. If the trial copy of Battleships in 21s plays well: (1) say yes, and 21t makes it the live version, so that a fix is made once for every game, or (2) keep Battleships on its own code. (Switching the engine on: 21s, done by Alex, 30 Dec 2026. The loader for the MCQ Practice app is 16j, done.)
 - [x] 21q **[Opus high]** Territory game: the build (done, School IGCSE runner, 28 Dec 2026: Territory 1.0 saved as a trial, with the Double move, free wall and halfway boost; games engine 1.2; all 13 checks pass, with stand-ins for Google and Firebase only; to open it, 21s first, then `?game=territory-trial`)
   - For Alex: answer with a number; option 1 is the recommended one. 1. After you have played the trial of Territory (21s): (1) say yes, and 21v makes it live for students, or (2) say what to change first. (2, the time limit in Play by yourself: Alex, 28 Dec 2026: keep 10 and 15 minutes.)
 - [x] 21x **[Opus high]** KS3 Territory: one shared pool of 35 questions and a question limit (done, School IGCSE runner, 28 Dec 2026: Territory 1.1 saved as a trial in place of 1.0, on games engine 1.3; tested with stand-ins for Google and Firebase only; to open it, 21s first, then `?game=territory-trial`)
   - Alex, 30 Dec 2026: option 1 for both. KS3 Territory keeps the students' orders as built (everyone's first 10 normal and first 8 harder questions are the same ones, each student in their own order), and KS4 Territory (21w) does the same.
 - [x] 16j **[Opus high]** MCQ Practice app: the loader (no more pasting), the link that opens a game, and what KS4 Territory needs from the app (done, School IGCSE runner, 28 Dec 2026: version 12.5 is on Drive, installed by Alex, 30 Dec 2026, 16k)
   - Alex, 30 Dec 2026: option 1. He installs 12.5 (16k): part 1, the separate copy, in the holiday, and part 2, the real app, before lessons start again.
-- [>] 21t **[Opus medium]** Battleships onto the games engine: publish 1.16, which has the 1.15 pictures (built in 21o, 28 Dec 2026) (running, Alex's own chat with the PC, 30 Dec 2026: now with both players shooting at once) *after 21s and Alex's yes* (no PC needed; never publish 1.14 as it is: it has no pictures)
+- [x] 21t **[Opus medium]** Battleships onto the games engine (done, Alex's own chat with the PC, 30 Dec 2026: Battleships 1.21 is live, with both players shooting at once and no steals; all tests pass, with stand-ins for Google and Firebase)
+  - For Alex: play one round of Battleships 1.21 with a second tab before a class uses it (21y).
 - [x] 21u **[Opus high]** Territory for KS4, with IAL and IB in mind: the design only (done, 28 Dec 2026: Alex signed it off; the design to build is `Territory KS4 - Design v3.md`)
 - [ ] 21v **[Opus medium]** Territory: make it live for students *after 21s and Alex's yes to the trial (1.1)* (no PC needed) **Alex, 30 Dec 2026:** the longest round in KS3 Territory is 20 minutes: take the 30 minute choice (35 questions) out before it goes live
 - [ ] 16m **[Opus high]** MCQ help pages *only when Alex asks: "School help pages: run the lane, 100"* (no PC needed; no other runner and no "School: next job" session takes it)
