@@ -382,7 +382,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 - [x] 15eg **[Opus medium]** Biology: Biology 1 Cells and Transport, 7 cards: new-style fronts (refresh first) (done, Card restyles, 31 Dec 2026: 7 cards in the new style, Word file rebuilt, index Final; Fable check: nothing wrong)
   - To review: 11 small changes to the words, colours and diagrams (no fact changed), numbered in "Biology 1 Cells and Transport Revision Cards - Duet check.md" (`Ced\Biology`). The one to look at: number 2, the Watch out box on card 4 is cut because boxes 1 and 2 say the same.
-- [>] 15eh **[Opus medium]** Biology: Human nutrition, 7 cards: new-style fronts (refresh first) (running, Card restyles, 31 Dec 2026)
+- [x] 15eh **[Opus medium]** Biology: Human nutrition, 7 cards: new-style fronts (refresh first) (done, Card restyles, 31 Dec 2026: 7 cards in the new style, Word file rebuilt, index Final; Fable check: nothing had to be fixed)
+  - To review: 29 changes to the words, questions and diagrams (no wrong fact found), in the table in "Biology Human Nutrition Revision Cards - Duet check.md" (`Ced\Biology`). The ones to look at: the repeat boxes cut on cards 3, 4 and 6, and card 5's table, which now gives only where each enzyme is made (the diagram shows the reactions).
 - [ ] 15em **[Opus medium]** Chemistry: 1a–1b Principles of Chemistry, 8 cards: new-style fronts (refresh first)
 - [ ] 15ez **[Opus medium]** DT: Polymers, 5 cards: new-style fronts (refresh first)
 - [ ] 15fa **[Opus medium]** DT: Timbers and boards, 7 cards: new-style fronts (refresh first)
