@@ -609,7 +609,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Duet lane (closed, Alex 22 Dec 2026; open again for 16o, Alex 30 Dec 2026)
 
-- [>] 16o **[Opus high]** (running, Duet, 30 Dec 2026) Errata search: exam questions whose official answer looks wrong. It reads its list on the school Drive, searches the web, saves one new results file beside the list and pushes only its tick here and in `TODO.md`. It can run beside any lane, School help pages included
+- [?] 16o **[Opus high]** (search done, Duet, 30 Dec 2026; waits for Alex's answers) Errata search: exam questions whose official answer looks wrong. It reads its list on the school Drive, searches the web, saves one new results file beside the list and pushes only its tick here and in `TODO.md`. It can run beside any lane, School help pages included
+  - For Alex: answer the 5 numbered decisions at the end of `Errata search results 2026-12-30.md` (`Tests\MCQ Practice App\app` on the school Drive), recommendation first: reply "all as recommended" or the numbers to change. Number 3 matters most, because it touches the live app. The changes to the app list and the indexes are then made by handovers, not before
 
 The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026. The note below is kept for the record.
 
