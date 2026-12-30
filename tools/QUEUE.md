@@ -380,7 +380,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **First (Alex, 31 Dec 2026): the 11 earliest sets, in this order.** Their words are read against today's standard as well (step 2 of the method). When the last of them is done, the lane stops and puts its PAUSED line back.
 
-- [>] 15eg **[Opus medium]** Biology: Biology 1 Cells and Transport, 7 cards: new-style fronts (refresh first) (running, Card restyles, 31 Dec 2026)
+- [x] 15eg **[Opus medium]** Biology: Biology 1 Cells and Transport, 7 cards: new-style fronts (refresh first) (done, Card restyles, 31 Dec 2026: 7 cards in the new style, Word file rebuilt, index Final; Fable check: nothing wrong)
+  - To review: 11 small changes to the words, colours and diagrams (no fact changed), numbered in "Biology 1 Cells and Transport Revision Cards - Duet check.md" (`Ced\Biology`). The one to look at: number 2, the Watch out box on card 4 is cut because boxes 1 and 2 say the same.
 - [ ] 15eh **[Opus medium]** Biology: Human nutrition, 7 cards: new-style fronts (refresh first)
 - [ ] 15em **[Opus medium]** Chemistry: 1a–1b Principles of Chemistry, 8 cards: new-style fronts (refresh first)
 - [ ] 15ez **[Opus medium]** DT: Polymers, 5 cards: new-style fronts (refresh first)
