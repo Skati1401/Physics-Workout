@@ -516,6 +516,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 - [x] 12di **[Opus high]** Every room: the hint about significant figures (done, Group tasks, 28 Dec 2026: a right value typed to too few figures gets a message of its own in Reactor Meltdown, Power Lab Lockdown, The Motion Vault and every Tea Room box that asks for 1 decimal place; reminders about figures are out of the ordinary hints in those rooms, Halcyon and the Roller Coaster; Riverside needed no change; no answer, range or check code changed; all seven rooms' tests pass) (Alex, 28 Dec 2026: it comes up only when the value is right and the number of figures is wrong, in every room, built and unbuilt)
 - [x] 12dj **[Opus high]** Every room: a sealed finale in the Reactor flow, so that Whiteout and Earthquake can print their closing lines (Alex, 30 Dec 2026) *before 12bu and 12dd* (PC linked: `engine.js` and `build_room.py`; off unless a room asks for it; the three built rooms' `room.js` files must not change; every room's tests rerun) (done, Group tasks, 31 Dec 2026: a room can seal its finale with one lock's key, one text for each team size; off unless asked for; the three built rooms' `room.js` files are the same; all seven rooms' tests pass; what 12bu and 12dd write in the source is in their entries)
+- [ ] 12dk **[Opus high]** Every room: the live progress screen shows a group that is falling behind its target times (Alex, 31 Dec 2026)
+- [ ] 12dl **[Opus high]** Every room: a stronger hint for the teacher to say, for each lock, on the Teacher Help Sheet (Alex, 31 Dec 2026)
 
 **Unit 4 Energy room, "Whiteout"** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
