@@ -592,9 +592,11 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
   - Home part done 31 Dec 2026: all four handovers applied and checked, Pack Builder rebuilt once and pushed
   - For Alex: in the MCQ app, (1) press Super > Updates > IAL now: `questions v7.json` is in the app's own IAL pictures folder (added on Alex's yes, Duet, 31 Dec 2026; read back and checked), and the correction is live only after that press. IAL needs one more press later, when v8 is in (16m); (2) press Super > Updates > IB and > IGCSE, once Drive has synced the home PC's new files
 - [?] 16s **[Opus medium]** Apply the handover `2026-12-31 IB May 2007 TZ2 Q7 out of the app and index`, in `_handover\to apply` (home PC; the `apply-school-handovers` skill; from 16r)
-  - For Alex: at home, paste the text for 16s that Duet gave you ("Apply school handovers" does the same). Then press Super > Updates > IB in the MCQ app
+  - For Alex: at home, paste the one text from Duet that covers 16s, 16t and 16u, in that order (it replaces the earlier one for 16s). When home has finished and Drive has synced, press Super > Updates > IB in the MCQ app once
 - [ ] 16t **[Opus medium]** Apply the handover `2026-12-31 IB answer keys put right in the MCQ app and index`, in `_handover\to apply` *after 16s* (home PC; the `apply-school-handovers` skill; from 16m)
   - Afterwards Alex presses Super > Updates > IB once; one press does for 16s and 16t
+- [?] 16u **[Opus medium]** Apply the handover `2026-12-31 IAL six corrected Pearson questions out`, in `_handover\to apply` *after 16t* (home PC; the `apply-school-handovers` skill; from 16r). One rebuild of the Pack Builder, after the last of the three, does for 16s, 16t and 16u
+  - For Alex: (1) say yes or no to Duet about putting `questions v9.json` in the live app's own IAL pictures folder (it is v8 without one question); (2) if yes, press Super > Updates > IAL once after it is in. That does for v8 too
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
 
@@ -645,7 +647,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 ## Duet lane (closed, Alex 22 Dec 2026; open again for 16o, Alex 30 Dec 2026, and for 16r)
 
-- [x] 16r **[Opus high]** (done, Duet, 31 Dec 2026; Alex agreed: IB P1 HL May 2007 TZ2 Q7 comes out, Q20 stays; 16s applies it) Errata search, part 2: the 3 new questions in `Help pages - answers to check 2026-12-31.md` (sections A and B). The same job as 16o; it can run beside any lane
+- [x] 16r **[Opus high]** (done, Duet, 31 Dec 2026; Alex agreed: IB P1 HL May 2007 TZ2 Q7 comes out, Q20 stays; 16s applies it. He also chose to take out the six Edexcel questions kept under 16o: 16u) Errata search, part 2: the 3 new questions in `Help pages - answers to check 2026-12-31.md` (sections A and B). The same job as 16o; it can run beside any lane
 - [x] 16o **[Opus high]** (done, Duet, 31 Dec 2026; Alex agreed all 5 decisions, and two handovers are written: 16q applies them) Errata search: exam questions whose official answer looks wrong. It reads its list on the school Drive, searches the web, saves one new results file beside the list and pushes only its tick here and in `TODO.md`. It can run beside any lane, School help pages included
 
 The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026. The note below is kept for the record.
