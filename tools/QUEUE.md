@@ -97,7 +97,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w (ready: 21s and 16n are done), then 16v (ready), 21z after 21w (waiting for Alex), and 21ap after 16v and 21ao (Alex tries the KS4 trial), then 16w after 16v, then the six new games in Alex's order: 21aa, 21ab, 21ac, 21ad, 21ae, 21af | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w (ready: 21s and 16n are done), then 16v (ready), 21z after 21w (waiting for Alex), and 21ap after 16v and 21ao (Alex tries the KS4 trial), then the six new games in Alex's order: 21aa, 21ab, 21ac, 21ad, 21ae, 21af | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 | School help pages | 16m only, as many pages as Alex says | "School help pages: run the lane, 100" |
 
@@ -193,7 +193,6 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [>] 16v **[Opus high]** MCQ Practice app: keep it fast as the Answers tab grows (running totals, and only the student's own rows read) (running, School, 31 Dec 2026) (no PC needed; before 21ap; changes the same app files as 21z, so never both at once)
 - [ ] 21z **[Opus high]** Battleships for KS4, IAL and IB, with the MCQ app's questions: the build (design signed off by Alex, 31 Dec 2026: (1) to (4) as recommended, 3 and 6 shots; times to adjust after play-throughs; aim for about 10 minute games; see 21z in `TODO.md`) *after 21w* (no PC needed; stops for Alex's OK on a one-page design before the build; one version for all three courses; 21w is done: what it can reuse, and the app change it still needs, are in its `TODO.md` entry)
 - [ ] 21ap **[Opus medium]** KS4 Territory: make it live for students, with its cards *after 16v, 21ao and Alex's yes to the trial* (no PC needed)
-- [ ] 16w **[Opus high]** MCQ Practice app: archive Year 11 and Year 13 at the end of the year, keeping only counts for each question *after 16v* (no PC needed; needed by the end of the summer exams in 2027)
 
 **Six new games (Alex, 30 Dec 2026): 21aa to 21af, one at a time and in this order, which is his.** **Alex, 31 Dec 2026: ideally each game takes about 10 minutes** (he doubts every one will), so each design aims for it and says how close it gets. Each is for KS3 and for KS4, IAL and IB, and each stops for Alex's OK on a one-page design before its build. They share the games engine's files, so no two run at once.
 - [ ] 21aa **[Opus high]** Blockbusters (Alex's idea): 2 players, a chain of hexes across or down, both answer at once, harder questions only for gold hexes *after 21w, 21z and 21p* (21p is in the PC lane: Alex, 31 Dec 2026, wants the classroom games skill made first) (no PC needed; stops for Alex's OK on a one-page design before the build)
@@ -787,6 +786,7 @@ No lane claims these, whatever a note elsewhere in this file says. The full list
 
 - [p] 12ap **[Opus high]** Progress screen for teachers outside school: direct connection, quick test first (nice to have, very low priority: always the last job in this lane) *after 12aq* (back when the lesson trial of the progress screen (12aq) is done and you still want it)
 - [p] 11h **[Opus medium]** Revision spider diagram skill *when the next spider diagram is made* (back when the next revision spider diagram is made)
+- [p] 16w **[Opus high]** MCQ Practice app: archive Year 11 and Year 13 at the end of the year, keeping only counts for each question *after 16v* (no PC needed) (back in May 2027, ready for when Year 11 and Year 13 finish their exams)
 - [p] 15dm **[Opus high]** EL1 Answering the Modern Prose essay, first build (5 cards; English Literature Card Plan.md) (back when you give the information to plan the English cards)
 - [p] 15dn **[Opus high]** EL2 to EL5 *Klara and the Sun*: plot, characters, themes, context and essay plans (English Literature Card Plan.md) (back when you save the two Pearson PDFs and ask for it by name)
   - For Alex: save two Pearson PDFs (the knowledge organiser and the sample assessment materials; addresses in 15dn in TODO.md) in `Ced\English\English Literature 4ET1\Klara and the Sun\`; that is enough to start all four sets. To finish EL3 and EL4, add from Ced's copy a photo of the copyright page and about 30 short quotations with page numbers and speakers. School notes too, if there are any.
