@@ -97,7 +97,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w (ready: 21s and 16n are done), then 16v (done), 21z after 21w. **21ap, the six new games (21aa to 21af) and 16y moved to the School Duet lane (Alex, 31 Dec 2026)** | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w (ready: 21s and 16n are done), then 16v (done), 21z (done, 31 Dec 2026). **21ap, 21ar, the six new games (21aa to 21af) and 16y moved to the School Duet lane (Alex, 31 Dec 2026)** | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 | School help pages | 16m only, as many pages as Alex says | "School help pages: run the lane, 100" |
 
@@ -192,7 +192,8 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
   - To review: 12 choices taken as recommended, in `Territory KS4 1.0 - build notes and choices (21w).md` (`Claude\Games\Territory KS4` on Drive).
 - [x] 16v **[Opus high]** MCQ Practice app: keep it fast as the Answers tab grows (running totals, and only the student's own rows read) (done, School, 31 Dec 2026: version 13.0 is live, `MCQ app live 20261231-1355 v13.0.gz`; see 16v in `TODO.md`)
 - [x] 16x **[Opus medium]** MCQ app 13.0: time it on Google, and the teacher pages that still read every row (answered, Alex, 31 Dec 2026: the timing on Google is skipped; the teacher pages are 16y, at the very end of this lane)
-- [>] 21z **[Opus high]** Battleships for KS4, IAL and IB, with the MCQ app's questions: the build (running, School, 31 Dec 2026; design signed off by Alex, 31 Dec 2026: (1) to (4) as recommended, 3 and 6 shots; times to adjust after play-throughs; aim for about 10 minute games; see 21z in `TODO.md`) *after 21w* (no PC needed; stops for Alex's OK on a one-page design before the build; one version for all three courses; 21w is done: what it can reuse, and the app change it still needs, are in its `TODO.md` entry)
+- [x] 21z **[Opus high]** Battleships for KS4, IAL and IB, with the MCQ app's questions: the build (done, School, 31 Dec 2026: KS4 Battleships 1.0 saved as a trial, `?game=battleships-mcq-trial` on the MCQ app's address, teachers only; the app's 13.1 saved NOT LIVE, which the trial needs; engine 1.7; tested with stand-ins for Google and Firebase only; Alex decides on 13.1 and tries the trial in 21aq, live is 21ar in the School Duet lane) *after 21w* (no PC needed)
+  - To review: 12 choices taken as recommended, in `Battleships KS4 1.0 - build notes and choices (21z).md` (`Claude\Games\Battleships KS4` on Drive).
 
 ## Decks lane (personal account, home PC linked)
 
@@ -634,7 +635,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - **Opus only.** Duet's credit does not cover Fable (Alex checked). Duet does the work itself and does not start a Claude Code session for it, because the credit is said not to cover those either.
 - **No PC and no Chrome on the PC.** It reads the synced Claude folder on the school Drive (10 MB a file) and saves **new files only**. A change to an existing file goes home as a handover in `_handover\to apply`. If it needs a skill the account doesn't have, it reads the zip in `Claude\Skills`. A job that can't reach a file it needs is marked `[?]` and says which file.
 - **Alex is asked nothing on the way** except where a line says so. "Go ahead as recommended" and the "To review:" and "For Alex:" lines work as in the two-day run. This repo is public: no question, answer, room text or student detail goes in it.
-- **Games: one at a time.** 21ap and 21aa to 21af share the games engine's files, so no two run at once, and none runs while 21z (School IGCSE) is running.
+- **Games: one at a time.** 21ap, 21ar and 21aa to 21af share the games engine's files, so no two run at once. 21z (School IGCSE) is done (31 Dec 2026): the engine's newest source is `Games engine 1.7 source.zip` until home has put it into `source\`.
 
 *Ready now*
 
@@ -648,6 +649,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 - [ ] 12de **[Opus high]** Earthquake room: integrity check, fresh chat *after 12dd* (12dd is in the Group tasks lane)
 - [ ] 21ap **[Opus medium]** KS4 Territory: make it live for students, with its cards *after 16v, 21z, 21ao and Alex's yes to the trial* (no PC needed)
+- [ ] 21ar **[Opus medium]** KS4 Battleships: make it live for students, with its cards *after 21aq: the app's 13.1 live and Alex's yes to the trial* (no PC needed)
 
 **Six new games (Alex, 30 Dec 2026): 21aa to 21af, one at a time and in this order, which is his.** **Alex, 31 Dec 2026: ideally each game takes about 10 minutes** (he doubts every one will), so each design aims for it and says how close it gets. Each is for KS3 and for KS4, IAL and IB, and each stops for Alex's OK on a one-page design before its build. They share the games engine's files, so no two run at once.
 - [ ] 21aa **[Opus high]** Blockbusters (Alex's idea): 2 players, a chain of hexes across or down, both answer at once, harder questions only for gold hexes *after 21w, 21z and 21p* (21p is in the PC lane: Alex, 31 Dec 2026, wants the classroom games skill made first) (no PC needed; stops for Alex's OK on a one-page design before the build)
@@ -811,7 +813,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 
 **Ced's English cards** (Maths came back on 23 Dec 2026: its plan is done and its jobs are in the Card restyles lane; the rest of this note is about English only) (taken out of the card lanes: Alex, 22 Dec 2026: we don't have the information to plan them). On hold. No lane runs these, and no job adds an English card job to a run lane. A session starts one only when Alex asks for it by name and has given it the information. Any plan already written (15ap, or anything from the 15ao session stopped on 22 Dec 2026) is not agreed and is not to be built from. **Parked (Alex, 23 Dec 2026): see "Parked" at the end of this file.**
 
-Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.17 adds the 70 new multiple choice questions, and read them, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design (21m), playing the trials of Battleships and Territory (21s, switching the games engine on, was done 30 Dec 2026); 21ao (try the KS4 Territory trial: the MCQ app's address with `?game=territory-mcq-trial`, then yes or what to change); 21ac (Tug of war: think about how you want it set up as a regular game; its design starts by asking you); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
+Also yours: 2o (5.3 Oscillations: O84, O30 and the four SHM videos in PowerPoint), 21g (open the Battleships teacher screen once so 1.17 adds the 70 new multiple choice questions, and read them, then Question stats after a few lessons; the Battleships setup and tests, 21a to 21f, are done), and signing off the Territory design (21m), playing the trials of Battleships and Territory (21s, switching the games engine on, was done 30 Dec 2026); 21ao (try the KS4 Territory trial: the MCQ app's address with `?game=territory-mcq-trial`, then yes or what to change); 21aq (KS4 Battleships: yes to the MCQ app's 13.1 going live, then try the trial with `?game=battleships-mcq-trial`, then yes or what to change); 21ac (Tug of war: think about how you want it set up as a regular game; its design starts by asking you); 12aq (trial the live progress screen in a lesson, after 12o); 12a (retire the Reactor Meltdown Forms once 12c has been played through); the group-task play-throughs 12o (Tea Room Cold Case, January), 12r, 12x, 12ad, 12ak and 12bx, each after its integrity check has been applied.
 
 - [x] 15ed **[Opus medium]** Your check of the finished P6 to P9 physics cards, as a test of the build process *after 15dz, 15ea, 15eb and 15ec* (done, 31 Dec 2026: Alex checked the five cards picked out for him; P7 cards 4, 5 and 8 corrected and the Word file rebuilt)
 
