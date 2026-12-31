@@ -694,7 +694,9 @@ The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026.
 
 **15fd first, by itself,** as the smallest: Alex looks at what it used in Settings > Usage before the others start.
 
-- [>] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts (running, Home Duet, 31 Dec 2026)
+- [?] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts (stopped, Home Duet, 31 Dec 2026: no fronts made, nothing saved on Drive)
+  - For Alex: should the nine card sets in this lane go back to the home PC (Card restyles lane)? Recommended: yes. The card tools (`own_shot.js`, `own_check.js`) draw and check the cards in Chromium, and Duet's computer has none and may not install one, so no set in this lane can be made in Duet
+  - Done for whoever makes them: step 1 of the method for 15fd, 15ei, 15et and 15eu (31 Dec 2026). Every front and back in the four Word files was compared with its card script: the words match, and the corrections of 15bp, 15bq and 15br are in the scripts, so no wording has to be corrected first. One drawing fault: in `dt_smart_cards.py`, `modern_svg()` draws the first of its two labels once per atom instead of once, because that line is indented inside the loop; take it out of the loop before making card 3
 - [ ] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts *after 15fd and Alex's "carry on"*
 - [ ] 15et **[Opus medium]** Computer Science: CS1 Representing algorithms and efficiency, 5 cards: new-style fronts *after 15fd and Alex's "carry on"*
 - [ ] 15eu **[Opus medium]** Computer Science: CS2 Searching and sorting, 6 cards: new-style fronts *after 15fd and Alex's "carry on"*
