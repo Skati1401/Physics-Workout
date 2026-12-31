@@ -10,7 +10,7 @@ Alex says one line in a new session with this repo attached:
 - **"School help pages: run the lane, 100"** (any number; 50 if he gives none) on the school account: the session writes that many help pages for the MCQ app, 25 at a time ("The School help pages lane" in the School lane; Alex, 30 Dec 2026). "School: help pages, 50" means the same
 - **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the nine run lanes (Alex, 22 Dec 2026; Card restyles and Maths ChatGPT checks added 23 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Card rebuilds**, **Card restyles**, **Maths ChatGPT checks**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
 - **"Home: next job"** on the personal account, for the few jobs still in the Home lane
-- **"Duet: next job"** in Claude Duet, with this repo attached: now **"School Duet: next job"**, in Claude Duet on the school account: one job from the School Duet lane (Alex, 31 Dec 2026). **"Home Duet: next job"** does the same on the personal account, from the Home Duet lane
+- **"Duet: next job"** in Claude Duet, with this repo attached: now **"School Duet: next job"**, in Claude Duet on the school account: one job from the School Duet lane (Alex, 31 Dec 2026). **"Home Duet: next job"** does the same on the personal account, from the Home Duet lane (empty since 31 Dec 2026)
 - **"PC: next job"** on the personal account with the home PC linked, for the few jobs still in the PC lane
 
 The session then:
@@ -344,7 +344,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (31 Dec 2026).** Nothing is running. Alex asked for the first three of the 11 earliest sets only (15eg, 15eh, 15em: done), to see how many tokens a set takes. **Tokens for the three (22 cards):** about 40 million counting every re-read (the runner's 8.3 million is measured, the helpers' about 30 to 38 million is estimated from their size and number of calls), so roughly 13 million a set. When he says to carry on, do the 8 left at the top of part 2, from 15ez on, one at a time; 9 of the other 22 are in the Home Duet lane and 13 are held. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
+**PAUSED until Alex says to carry on (31 Dec 2026).** Nothing is running. Alex asked for the first three of the 11 earliest sets only (15eg, 15eh, 15em: done), to see how many tokens a set takes. **Tokens for the three (22 cards):** about 40 million counting every re-read (the runner's 8.3 million is measured, the helpers' about 30 to 38 million is estimated from their size and number of calls), so roughly 13 million a set. When he says to carry on, do the 8 left at the top of part 2, from 15ez on, one at a time, then stop. The nine sets under "Back from Home Duet" start when he says to carry on after those 8, or names them; the other 13 are held. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
@@ -397,9 +397,21 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 15fl **[Opus medium]** History: Rise of Hitler 1919–33, 9 cards: new-style fronts (refresh first)
 - [ ] 15fm **[Opus medium]** History: Nazi Germany 1933–39, 14 cards: new-style fronts (refresh first)
 
-**From Home Duet (Alex, 31 Dec 2026).** Nine of the 22 held sets are now in the Home Duet lane, which makes their fronts and leaves a package for each. This job finishes them; it is not covered by this lane's PAUSED line, and only Alex starts it: "do 15gm".
+**Back from Home Duet (Alex, 31 Dec 2026).** Nine sets that Duet could not draw, because its computer has no browser. Only the look changes in these. They start when Alex says to carry on after the 8 above, or sooner if he names them. Each job does the whole set, Fable final check and Word file included, as in the method.
 
-- [ ] 15gm **[Opus medium + Fable high]** Finish the card sets that Home Duet has made: Fable final check, fixes, Word file and index *when at least one package is there* (home PC; every package there is done in one go, then back to `[ ]` until all nine are in)
+- [ ] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts
+- [ ] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts
+- [ ] 15et **[Opus medium]** Computer Science: CS1 Representing algorithms and efficiency, 5 cards: new-style fronts
+- [ ] 15eu **[Opus medium]** Computer Science: CS2 Searching and sorting, 6 cards: new-style fronts
+- [ ] 15ev **[Opus medium]** Computer Science: CS3 Programming basics, 7 cards: new-style fronts
+- [ ] 15ew **[Opus medium]** Computer Science: CS4 Data structures, strings and random numbers, 6 cards: new-style fronts
+- [ ] 15ex **[Opus medium]** Computer Science: CS5 Subroutines, robust programming and testing, 7 cards: new-style fronts
+- [ ] 15ey **[Opus medium]** Computer Science: CS6 Number bases, units and binary arithmetic, 7 cards: new-style fronts
+- [ ] 15fe **[Opus medium]** Physics: Forces 1b, 4 cards: new-style fronts
+
+- **Already done for 15fd, 15ei, 15et and 15eu (Home Duet, 31 Dec 2026):** step 1 of the method. Every front and back in the four Word files was compared with its card script: the words match, and the corrections of 15bp, 15bq and 15br are in the scripts, so no wording has to be corrected first. Skip step 1 for these four unless the script or the Word file has changed since. The other five still need it.
+- **Drawing fault in 15fd, card 3:** in `dt_smart_cards.py`, `modern_svg()` draws the first of its two labels once per atom instead of once, because that line is indented inside the loop. Take it out of the loop first.
+- [x] 15gm **[Opus medium + Fable high]** Finish the card sets that Home Duet has made (closed, not needed, 31 Dec 2026: Duet made no packages, and each set's own job finishes it)
 
 **Held (Alex, 31 Dec 2026): the other 13 sets.** Only the look changes in these, so none starts until Alex asks for it.
 
@@ -684,28 +696,7 @@ The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026.
 
 ## Home Duet lane (personal account, Claude Duet)
 
-**Opened by Alex, 31 Dec 2026, to use the personal account's free Duet credit.** Say "Home Duet: next job" in Claude Duet on the personal account. The rules of the School Duet lane hold here too: Opus only (no Fable in Duet's credit), no PC and no Chrome, up to 3 jobs at once, each claimed first, new files only, and Duet does the work itself.
-
-**The nine card sets.** Only the look changes, not the words. Follow steps 1, 3 and 4 of the method in the Card restyles lane, and `Ced\_scripts\own_style\README.md`; the `ced-revision-cards` skill has the rest. Everything is read from the synced Claude folder on the school Drive. For each set:
-
-1. Make the fronts, run the checks (`own_check.js` must end in ALL OK) and look at every card.
-2. Pack them as `finish_set.py` (in `own_style`) asks at its top, `finish.json` and `note.md` included. Take the script's md5 from the copy the job started from. Try the pack on copies as far as that works without the PC.
-3. Save the pack as a new file, `Ced\_from Duet\<job ID> <set>.zip`, under 10 MB (split off the contact sheets if it is bigger), and write its md5 on the job's line here. Change no other file: the Word file, the index and the Duet check doc are done by 15gm.
-4. Mark the job `[x]`: "fronts made; 15gm finishes it".
-
-**15fd first, by itself,** as the smallest: Alex looks at what it used in Settings > Usage before the others start.
-
-- [?] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts (stopped, Home Duet, 31 Dec 2026: no fronts made, nothing saved on Drive)
-  - For Alex: should the nine card sets in this lane go back to the home PC (Card restyles lane)? Recommended: yes. The card tools (`own_shot.js`, `own_check.js`) draw and check the cards in Chromium, and Duet's computer has none and may not install one, so no set in this lane can be made in Duet
-  - Done for whoever makes them: step 1 of the method for 15fd, 15ei, 15et and 15eu (31 Dec 2026). Every front and back in the four Word files was compared with its card script: the words match, and the corrections of 15bp, 15bq and 15br are in the scripts, so no wording has to be corrected first. One drawing fault: in `dt_smart_cards.py`, `modern_svg()` draws the first of its two labels once per atom instead of once, because that line is indented inside the loop; take it out of the loop before making card 3
-- [ ] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts *after 15fd and Alex's "carry on"*
-- [ ] 15et **[Opus medium]** Computer Science: CS1 Representing algorithms and efficiency, 5 cards: new-style fronts *after 15fd and Alex's "carry on"*
-- [ ] 15eu **[Opus medium]** Computer Science: CS2 Searching and sorting, 6 cards: new-style fronts *after 15fd and Alex's "carry on"*
-- [ ] 15ev **[Opus medium]** Computer Science: CS3 Programming basics, 7 cards: new-style fronts *after 15fd and Alex's "carry on"*
-- [ ] 15ew **[Opus medium]** Computer Science: CS4 Data structures, strings and random numbers, 6 cards: new-style fronts *after 15fd and Alex's "carry on"*
-- [ ] 15ex **[Opus medium]** Computer Science: CS5 Subroutines, robust programming and testing, 7 cards: new-style fronts *after 15fd and Alex's "carry on"*
-- [ ] 15ey **[Opus medium]** Computer Science: CS6 Number bases, units and binary arithmetic, 7 cards: new-style fronts *after 15fd and Alex's "carry on"*
-- [ ] 15fe **[Opus medium]** Physics: Forces 1b, 4 cards: new-style fronts *after 15fd and Alex's "carry on"*
+**Empty: nothing to run (Alex, 31 Dec 2026).** Opened that day for the personal account's free Duet credit. Its nine card sets went back to the Card restyles lane the same day, on Alex's word ("Move them"): the card tools draw and check in Chromium, and Duet's computer has no browser and may not install one. **Before a job is put in this lane, check that it needs no browser on Duet's own computer:** nothing that draws cards, takes screenshots or tests a page. The rules of the School Duet lane hold here too: Opus only, no PC and no Chrome, up to 3 jobs at once, each claimed first, new files only, and Duet does the work itself.
 
 ## PC lane (personal account, home PC on; what is left after the run lanes were split off, 22 Dec 2026)
 
