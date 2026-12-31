@@ -582,7 +582,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 16u **[Opus medium]** (done, home PC, 31 Dec 2026) Apply the handover `2026-12-31 IAL six corrected Pearson questions out`, in `_handover\to apply` *after 16t* (home PC; the `apply-school-handovers` skill; from 16r). One rebuild of the Pack Builder, after the last of the three, does for 16s, 16t and 16u
   - `questions v9.json` (v8 without one question) is in the live app's own IAL pictures folder: added on Alex's yes, Duet, 31 Dec 2026; read back and checked. Home does not copy it
   - The press of Super > Updates > IAL is in the "For Alex" line under 16q; it does for v7 and v8 too
-- [ ] 16ab **[Opus medium]** Apply the handover `2026-12-31 IB two May 2021 questions out of the app and index`, in `_handover\to apply` (home PC; the `apply-school-handovers` skill; from 16m), and rebuild the Pack Builder
+- [x] 16ab **[Opus medium]** (done, home PC, 31 Dec 2026) Apply the handover `2026-12-31 IB two May 2021 questions out of the app and index`, in `_handover\to apply` (home PC; the `apply-school-handovers` skill; from 16m), and rebuild the Pack Builder
   - For Alex, once it is applied and Drive has synced: press Super > Updates > IB in the MCQ app
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
