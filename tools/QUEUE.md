@@ -694,7 +694,7 @@ The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026.
 
 **15fd first, by itself,** as the smallest: Alex looks at what it used in Settings > Usage before the others start.
 
-- [ ] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts
+- [>] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts (running, Home Duet, 31 Dec 2026)
 - [ ] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts *after 15fd and Alex's "carry on"*
 - [ ] 15et **[Opus medium]** Computer Science: CS1 Representing algorithms and efficiency, 5 cards: new-style fronts *after 15fd and Alex's "carry on"*
 - [ ] 15eu **[Opus medium]** Computer Science: CS2 Searching and sorting, 6 cards: new-style fronts *after 15fd and Alex's "carry on"*
