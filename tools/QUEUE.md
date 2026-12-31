@@ -643,7 +643,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 *Ready now*
 
-- [ ] 16z **[Opus high]** MCQ Practice app: compare every IGCSE and IAL Physics answer key with the mark schemes, as was done for IB (report and a handover)
+- [>] 16z **[Opus high]** (running, School Duet, 31 Dec 2026) MCQ Practice app: compare every IGCSE and IAL Physics answer key with the mark schemes, as was done for IB (report and a handover)
 - [>] 16aa **[Opus high]** (running, School Duet, 31 Dec 2026) Errata search, part 3: the two doubtful IB questions in section A of `Help pages - answers to check 2026-12-31 b.md`, and the third in section A and the two in section B of the `c` file from the last help pages run
 - [ ] 12co **[Opus high]** IB C waves room: apply the written-design check *after 12cn* (saves the changed documents as v3)
 - [ ] 12dk **[Opus high]** Every room: the live progress screen shows a group that is falling behind its target times (Alex, 31 Dec 2026)
