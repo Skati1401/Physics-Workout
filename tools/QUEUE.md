@@ -660,7 +660,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
   - For Alex (31 Dec 2026): `Errata search results 2026-12-31 b.md` (`Tests\MCQ Practice App\app`). Take out HL May 2019 TZ2 Q10 and HL Nov 2013 Q29, and keep HL Nov 2015 Q35 with its official answer? Recommended: yes. The two May 2021 questions stay out. After the answer: home takes out what Alex picks (app lists and IB index), and any question that stays comes off `SKIP=` and gets its help page.
 - [>] 12co **[Opus high]** IB C waves room: apply the written-design check *after 12cn* (saves the changed documents as v3) (running, School Duet, 31 Dec 2026, on the personal account)
 - [>] 12dk **[Opus high]** (running, School Duet, 31 Dec 2026) Every room: the live progress screen shows a group that is falling behind its target times (Alex, 31 Dec 2026)
-- [ ] 18y **[Opus high]** Site pages marked To review: check them first for Alex, 15 rows a run (report only; back to `[ ]` after each run until none are left)
+- [>] 18y **[Opus high]** (running, School Duet lane, run from the personal account, 31 Dec 2026) Site pages marked To review: check them first for Alex, 15 rows a run (report only; back to `[ ]` after each run until none are left)
 
 *Waiting*
 
