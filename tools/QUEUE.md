@@ -744,7 +744,7 @@ The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026.
 - [ ] 21al **[Opus high]** Reactor: pictures from ChatGPT *after 21ad* (Chrome, counts toward the 2; only when Alex is at the PC and asks for it: "do 21al")
 - [ ] 21am **[Opus high]** Rocket race: pictures from ChatGPT *after 21ae* (Chrome, counts toward the 2; only when Alex is at the PC and asks for it: "do 21am")
 - [ ] 21an **[Opus high]** Stake it: pictures from ChatGPT *after 21af* (Chrome, counts toward the 2; only when Alex is at the PC and asks for it: "do 21an")
-- [ ] 21p **[Opus high]** Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026) (before 21aa Blockbusters, which waits for it: Alex, 31 Dec 2026)
+- [>] 21p **[Opus high]** (running, PC, 31 Dec 2026) Classroom games skill, made from the 21l engine *after 21l* (split out of 21l, Alex 27 Dec 2026) (before 21aa Blockbusters, which waits for it: Alex, 31 Dec 2026)
 - [x] 21o **[Opus high]** Battleships pictures from ChatGPT: front page, sea background, and won, lost and draw screens (done, PC, 28 Dec 2026: painted set, live as 1.15; also in games engine 1.1)
 - [x] 11j **[Opus medium]** Equipment slides: the first model slide (done, 20 Dec 2026: Equipment Orders table, 5.3 Oscillations slides 2–3)
 - [x] 16h **[Opus high]** MCQ app admin panel: Reports tab for all courses, count badge, Fixed button (Alex pastes and deploys) (done, PC, 20 Dec 2026: v12.3 written, not yet deployed)
