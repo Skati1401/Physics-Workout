@@ -10,7 +10,7 @@ Alex says one line in a new session with this repo attached:
 - **"School help pages: run the lane, 100"** (any number; 50 if he gives none) on the school account: the session writes that many help pages for the MCQ app, 25 at a time ("The School help pages lane" in the School lane; Alex, 30 Dec 2026). "School: help pages, 50" means the same
 - **"<Lane>: run the lane"** on the personal account, with this repo attached and the home PC linked, for the nine run lanes (Alex, 22 Dec 2026; Card restyles and Maths ChatGPT checks added 23 Dec 2026): **Decks**, **DT cards**, **CS cards**, **Card checks**, **Card rebuilds**, **Card restyles**, **Maths ChatGPT checks**, **Group tasks** and **Odds**. The session becomes that lane's runner ("The two-day run" below). "<Lane>: next job" does one job from the lane and stops.
 - **"Home: next job"** on the personal account, for the few jobs still in the Home lane
-- **"Duet: next job"** in Claude Duet, with this repo attached: now **"School Duet: next job"**, in Claude Duet on the school account: one job from the School Duet lane (Alex, 31 Dec 2026)
+- **"Duet: next job"** in Claude Duet, with this repo attached: now **"School Duet: next job"**, in Claude Duet on the school account: one job from the School Duet lane (Alex, 31 Dec 2026). **"Home Duet: next job"** does the same on the personal account, from the Home Duet lane
 - **"PC: next job"** on the personal account with the home PC linked, for the few jobs still in the PC lane
 
 The session then:
@@ -341,7 +341,7 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**PAUSED until Alex says to carry on (31 Dec 2026).** Nothing is running. Alex asked for the first three of the 11 earliest sets only (15eg, 15eh, 15em: done), to see how many tokens a set takes. **Tokens for the three (22 cards):** about 40 million counting every re-read (the runner's 8.3 million is measured, the helpers' about 30 to 38 million is estimated from their size and number of calls), so roughly 13 million a set. When he says to carry on, do the 8 left at the top of part 2, from 15ez on, one at a time; the other 22 are held. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
+**PAUSED until Alex says to carry on (31 Dec 2026).** Nothing is running. Alex asked for the first three of the 11 earliest sets only (15eg, 15eh, 15em: done), to see how many tokens a set takes. **Tokens for the three (22 cards):** about 40 million counting every re-read (the runner's 8.3 million is measured, the helpers' about 30 to 38 million is estimated from their size and number of calls), so roughly 13 million a set. When he says to carry on, do the 8 left at the top of part 2, from 15ez on, one at a time; 9 of the other 22 are in the Home Duet lane and 13 are held. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
@@ -394,9 +394,12 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 15fl **[Opus medium]** History: Rise of Hitler 1919–33, 9 cards: new-style fronts (refresh first)
 - [ ] 15fm **[Opus medium]** History: Nazi Germany 1933–39, 14 cards: new-style fronts (refresh first)
 
-**Held (Alex, 31 Dec 2026): the other 22 sets.** Only the look changes in these, so none starts until Alex asks for it.
+**From Home Duet (Alex, 31 Dec 2026).** Nine of the 22 held sets are now in the Home Duet lane, which makes their fronts and leaves a package for each. This job finishes them; it is not covered by this lane's PAUSED line, and only Alex starts it: "do 15gm".
 
-- [ ] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts
+- [ ] 15gm **[Opus medium + Fable high]** Finish the card sets that Home Duet has made: Fable final check, fixes, Word file and index *when at least one package is there* (home PC; every package there is done in one go, then back to `[ ]` until all nine are in)
+
+**Held (Alex, 31 Dec 2026): the other 13 sets.** Only the look changes in these, so none starts until Alex asks for it.
+
 - [ ] 15ej **[Opus medium]** Biology: Variety of organisms and photosynthesis, 9 cards: new-style fronts
 - [ ] 15ek **[Opus medium]** Biology: B6 Transport and excretion, 11 cards: new-style fronts
 - [ ] 15el **[Opus medium]** Biology: B8 Reproduction, 12 cards: new-style fronts
@@ -406,14 +409,6 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 15eq **[Opus medium]** Chemistry: 2c–2d Air and the reactivity series, 11 cards: new-style fronts
 - [ ] 15er **[Opus medium]** Chemistry: 2f–2h Acids, salts and chemical tests, 11 cards: new-style fronts
 - [ ] 15es **[Opus medium]** Chemistry: 3a–3c Energetics, rates and reversible reactions, 11 cards: new-style fronts
-- [ ] 15et **[Opus medium]** Computer Science: CS1 Representing algorithms and efficiency, 5 cards: new-style fronts
-- [ ] 15eu **[Opus medium]** Computer Science: CS2 Searching and sorting, 6 cards: new-style fronts
-- [ ] 15ev **[Opus medium]** Computer Science: CS3 Programming basics, 7 cards: new-style fronts
-- [ ] 15ew **[Opus medium]** Computer Science: CS4 Data structures, strings and random numbers, 6 cards: new-style fronts
-- [ ] 15ex **[Opus medium]** Computer Science: CS5 Subroutines, robust programming and testing, 7 cards: new-style fronts
-- [ ] 15ey **[Opus medium]** Computer Science: CS6 Number bases, units and binary arithmetic, 7 cards: new-style fronts
-- [ ] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts
-- [ ] 15fe **[Opus medium]** Physics: Forces 1b, 4 cards: new-style fronts
 - [ ] 15ff **[Opus medium]** Physics: Energy, 12 cards: new-style fronts
 - [ ] 15fg **[Opus medium]** Physics: Waves, 13 cards: new-style fronts
 - [ ] 15fh **[Opus medium]** Physics: Electricity, 12 cards: new-style fronts
@@ -679,6 +674,29 @@ The lane's card jobs moved to the CS cards and Card checks lanes on 22 Dec 2026.
 - [x] R3 (dropped, Alex 22 Dec 2026: lane runners replace it, and "To review:" and "For Alex:" lines show on the to-do page) Dispatcher (once a day): start Home lane jobs so 2 or 3 are running, gather every "For Alex:" line, and send Alex one short summary.
 - [x] 15aw **[Opus medium]** CS6, 1b (done, Duet, 20 Dec 2026: no fact errors, 10 decisions; Alex answered all as recommended 21 Dec)
 - [x] 15z **[Opus high]** CS7 (done, Duet, 20 Dec 2026: 8 cards, Draft v1, drafts on Drive; 1b is 15bt)
+
+## Home Duet lane (personal account, Claude Duet)
+
+**Opened by Alex, 31 Dec 2026, to use the personal account's free Duet credit.** Say "Home Duet: next job" in Claude Duet on the personal account. The rules of the School Duet lane hold here too: Opus only (no Fable in Duet's credit), no PC and no Chrome, up to 3 jobs at once, each claimed first, new files only, and Duet does the work itself.
+
+**The nine card sets.** Only the look changes, not the words. Follow steps 1, 3 and 4 of the method in the Card restyles lane, and `Ced\_scripts\own_style\README.md`; the `ced-revision-cards` skill has the rest. Everything is read from the synced Claude folder on the school Drive. For each set:
+
+1. Make the fronts, run the checks (`own_check.js` must end in ALL OK) and look at every card.
+2. Pack them as `finish_set.py` (in `own_style`) asks at its top, `finish.json` and `note.md` included. Take the script's md5 from the copy the job started from. Try the pack on copies as far as that works without the PC.
+3. Save the pack as a new file, `Ced\_from Duet\<job ID> <set>.zip`, under 10 MB (split off the contact sheets if it is bigger), and write its md5 on the job's line here. Change no other file: the Word file, the index and the Duet check doc are done by 15gm.
+4. Mark the job `[x]`: "fronts made; 15gm finishes it".
+
+**15fd first, by itself,** as the smallest: Alex looks at what it used in Settings > Usage before the others start.
+
+- [ ] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts
+- [ ] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts *after 15fd and Alex's "carry on"*
+- [ ] 15et **[Opus medium]** Computer Science: CS1 Representing algorithms and efficiency, 5 cards: new-style fronts *after 15fd and Alex's "carry on"*
+- [ ] 15eu **[Opus medium]** Computer Science: CS2 Searching and sorting, 6 cards: new-style fronts *after 15fd and Alex's "carry on"*
+- [ ] 15ev **[Opus medium]** Computer Science: CS3 Programming basics, 7 cards: new-style fronts *after 15fd and Alex's "carry on"*
+- [ ] 15ew **[Opus medium]** Computer Science: CS4 Data structures, strings and random numbers, 6 cards: new-style fronts *after 15fd and Alex's "carry on"*
+- [ ] 15ex **[Opus medium]** Computer Science: CS5 Subroutines, robust programming and testing, 7 cards: new-style fronts *after 15fd and Alex's "carry on"*
+- [ ] 15ey **[Opus medium]** Computer Science: CS6 Number bases, units and binary arithmetic, 7 cards: new-style fronts *after 15fd and Alex's "carry on"*
+- [ ] 15fe **[Opus medium]** Physics: Forces 1b, 4 cards: new-style fronts *after 15fd and Alex's "carry on"*
 
 ## PC lane (personal account, home PC on; what is left after the run lanes were split off, 22 Dec 2026)
 
