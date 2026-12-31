@@ -97,7 +97,7 @@ One runner per lane, and never two sub-agents at once in a lane.
 
 | Lane | Its jobs, in order | Say |
 |---|---|---|
-| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w (ready: 21s and 16n are done), then 16v (done), 21z after 21w (waiting for Alex), and 21ap after 16v and 21ao (Alex tries the KS4 trial), then the six new games in Alex's order: 21aa, 21ab, 21ac, 21ad, 21ae, 21af | "School IGCSE: run the lane" |
+| School IGCSE | 18n, 18o, 18p, 18q, 18w, 18v (only while School IB runs nothing), 18x, 21h, 21j, 21r, 21l, 21q (all done), 21u, 21x, 16j (all done), 21t (done), then 21v after 21s, and 21w (ready: 21s and 16n are done), then 16v (done), 21z after 21w (waiting for Alex), and 21ap after 16v and 21ao (Alex tries the KS4 trial), then the six new games in Alex's order: 21aa, 21ab, 21ac, 21ad, 21ae, 21af, and last of all 16y (very low priority) | "School IGCSE: run the lane" |
 | School IB | 18t, 18s | "School IB: run the lane" |
 | School help pages | 16m only, as many pages as Alex says | "School help pages: run the lane, 100" |
 
@@ -191,9 +191,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [x] 21w **[Opus high]** Territory for KS4: the build (done, School IGCSE runner, 31 Dec 2026: KS4 Territory 1.0 saved as a trial, `?game=territory-mcq-trial` on the MCQ app's address, teachers only; no app change; tested with stand-ins for Google and Firebase only; Alex tries it in 21ao, live is 21ap) *after 21s and 16n* (both done, 31 Dec 2026: ready; the test log's numbers are in 16n, `TODO.md`) (no PC needed; the app's part is built in 16j, and the pool and question limit in engine 1.3 by 21x) **Alex, 30 Dec 2026:** the longest round is 20 minutes, as in the KS3 game; the students' orders are as in KS3 Territory 1.1 (21x), not all 35 shuffled together
   - To review: 12 choices taken as recommended, in `Territory KS4 1.0 - build notes and choices (21w).md` (`Claude\Games\Territory KS4` on Drive).
 - [x] 16v **[Opus high]** MCQ Practice app: keep it fast as the Answers tab grows (running totals, and only the student's own rows read) (done, School, 31 Dec 2026: version 13.0 is live, `MCQ app live 20261231-1355 v13.0.gz`; see 16v in `TODO.md`)
-- [?] 16x **[Opus medium]** MCQ app 13.0: time it on Google, and the teacher pages that still read every row (from 16v; nothing waits on it)
-  - For Alex: (1) Time 13.0 on Google with 40,000 made-up answers (recommended, about 5 minutes; 16v's figures are worked out from the stand-ins): in the test copy's loader put `testTotals` between the quotes of `RUN_OTHER`, save, run `runOther`, paste the log into a School chat, then bin the spreadsheet it made. (2) Skip it.
-  - For Alex: the Admin tab, the Class tab, Most missed and Recalculate difficulties still read every row (16v allowed it): about 9 s each at 40,000 answers by the estimate, under a second today. (1) Leave them; 16w's yearly archive keeps the tab small (recommended). (2) Add a job to move them onto the totals too.
+- [x] 16x **[Opus medium]** MCQ app 13.0: time it on Google, and the teacher pages that still read every row (answered, Alex, 31 Dec 2026: the timing on Google is skipped; the teacher pages are 16y, at the very end of this lane)
 - [>] 21z **[Opus high]** Battleships for KS4, IAL and IB, with the MCQ app's questions: the build (running, School, 31 Dec 2026; design signed off by Alex, 31 Dec 2026: (1) to (4) as recommended, 3 and 6 shots; times to adjust after play-throughs; aim for about 10 minute games; see 21z in `TODO.md`) *after 21w* (no PC needed; stops for Alex's OK on a one-page design before the build; one version for all three courses; 21w is done: what it can reuse, and the app change it still needs, are in its `TODO.md` entry)
 - [ ] 21ap **[Opus medium]** KS4 Territory: make it live for students, with its cards *after 16v, 21ao and Alex's yes to the trial* (no PC needed)
 
@@ -204,6 +202,7 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 - [ ] 21ad **[Opus high]** Reactor (working name): a group of 3 or 4 against the game, winning or losing together *after 21ac* (no PC needed; stops for Alex's OK on a one-page design before the build)
 - [ ] 21ae **[Opus high]** Rocket race: whole class (Alex), on Tug of war's whole-class parts; it has to be fast *after 21ad* (no PC needed; stops for Alex's OK on a one-page design before the build)
 - [ ] 21af **[Opus high]** Stake it: whole class (Alex), students bet points before the question; it has to be fast *after 21ae* (no PC needed; stops for Alex's OK on a one-page design before the build)
+- [ ] 16y **[Opus high]** MCQ Practice app: move the teacher pages that still read every row onto the running totals *after 21af and 21ap* (very low priority: Alex, 31 Dec 2026, at the very end of this lane; no PC needed)
 
 ## Decks lane (personal account, home PC linked)
 
