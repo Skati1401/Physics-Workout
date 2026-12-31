@@ -590,13 +590,14 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [?] 16q **[Opus medium]** Apply the two handovers of 31 Dec 2026 from 16o: `2026-12-31 MCQ app one IAL key` (first: it matters most) and `2026-12-31 IAL index Pearson corrections`, both in `_handover\to apply` (home PC; the `apply-school-handovers` skill)
   - Two more from the help pages run (16m, 31 Dec 2026), any order: `2026-12-31 MCQ app 7 pictures and one question out` and `2026-12-31 Question indexes one out and IB crop cells`. One rebuild of the Pack Builder does for all. `questions v8.json` in the first of them holds the key change of v7 too, so v7 is not needed if v8 goes in
   - Home part done 31 Dec 2026: all four handovers applied and checked, Pack Builder rebuilt once and pushed
-  - For Alex: in the MCQ app, (1) press Super > Updates > IAL now: `questions v7.json` is in the app's own IAL pictures folder (added on Alex's yes, Duet, 31 Dec 2026; read back and checked), and the correction is live only after that press. IAL needs one more press later, when v8 is in (16m); (2) press Super > Updates > IB and > IGCSE, once Drive has synced the home PC's new files
+  - For Alex: in the MCQ app, (1) press Super > Updates > IAL now: `questions v7.json` is in the app's own IAL pictures folder (added on Alex's yes, Duet, 31 Dec 2026; read back and checked), and the correction is live only after that press. one press now does for v7, v8 and v9 (16u); (2) press Super > Updates > IB and > IGCSE, once Drive has synced the home PC's new files
 - [?] 16s **[Opus medium]** Apply the handover `2026-12-31 IB May 2007 TZ2 Q7 out of the app and index`, in `_handover\to apply` (home PC; the `apply-school-handovers` skill; from 16r)
   - For Alex: at home, paste the one text from Duet that covers 16s, 16t and 16u, in that order (it replaces the earlier one for 16s). When home has finished and Drive has synced, press Super > Updates > IB in the MCQ app once
 - [ ] 16t **[Opus medium]** Apply the handover `2026-12-31 IB answer keys put right in the MCQ app and index`, in `_handover\to apply` *after 16s* (home PC; the `apply-school-handovers` skill; from 16m)
   - Afterwards Alex presses Super > Updates > IB once; one press does for 16s and 16t
 - [?] 16u **[Opus medium]** Apply the handover `2026-12-31 IAL six corrected Pearson questions out`, in `_handover\to apply` *after 16t* (home PC; the `apply-school-handovers` skill; from 16r). One rebuild of the Pack Builder, after the last of the three, does for 16s, 16t and 16u
-  - For Alex: (1) say yes or no to Duet about putting `questions v9.json` in the live app's own IAL pictures folder (it is v8 without one question); (2) if yes, press Super > Updates > IAL once after it is in. That does for v8 too
+  - `questions v9.json` (v8 without one question) is in the live app's own IAL pictures folder: added on Alex's yes, Duet, 31 Dec 2026; read back and checked. Home does not copy it
+  - For Alex: press Super > Updates > IAL once, now. That does for v7 and v8 too, and does not wait for home
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
 
