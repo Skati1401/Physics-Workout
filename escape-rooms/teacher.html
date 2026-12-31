@@ -26,6 +26,7 @@
   table.groups td:first-child{border-left:1px solid var(--panel-border);border-radius:10px 0 0 10px}
   table.groups td:last-child{border-right:1px solid var(--panel-border);border-radius:0 10px 10px 0}
   tr.help td{border-color:var(--alarm);background:var(--alarm-soft)}
+  tr.behind td{border-color:var(--accent);background:var(--accent-soft)}
   tr.fin td{border-color:var(--good)}
   .team{font:800 22px/1.1 var(--font-display);color:var(--ink)}
   .team small{display:block;font:500 12px var(--font-mono);color:var(--ink-faint)}
@@ -39,8 +40,9 @@
   .pl .tr{font:500 12px var(--font-mono);color:var(--ink-faint)}
   .pl .tr.many{color:var(--bad);font-weight:600}
   .status{font:600 14px var(--font-body)}
-  .status.ok{color:var(--good)} .status.quiet{color:var(--bad)} .status.off{color:var(--ink-faint)} .status.work{color:var(--ink-soft)}
+  .status.ok{color:var(--good)} .status.quiet{color:var(--bad)} .status.off{color:var(--ink-faint)} .status.work{color:var(--ink-soft)} .status.behind{color:var(--accent)}
   .status small{display:block;font:500 12px var(--font-mono);color:var(--ink-faint)}
+  .status small.also{color:var(--accent)}
   .msg{margin:10px 0;font:500 14px var(--font-mono);color:var(--ink-soft)}
   .msg.bad{color:var(--bad)}
   .empty{padding:30px;text-align:center;color:var(--ink-faint);border:1px dashed var(--panel-border);border-radius:10px}
@@ -60,16 +62,22 @@
 (function () {
   'use strict';
   var URL_ = window.PW_PROGRESS_URL || '';
-  var ROOMS = { 'reactor-meltdown': { title: 'Reactor Meltdown', questions: 6 },
-    'motion-vault': { title: 'The Motion Vault', questions: 9 },
-    'tea-room-cold-case': { title: 'The Tea Room Cold Case', questions: 5, label: 'Stage' },
-    'roller-coaster-load-test': { title: 'The Roller Coaster Load Test', questions: 4, label: 'Stage' },
-    'halcyon': { title: 'Halcyon: Go for Orbit', questions: 4, label: 'Stage' },
-    'riverside-bank-job': { title: 'The Riverside Bank Job', questions: 5, label: 'Stage' },
-    'power-lab-lockdown': { title: 'Power Lab Lockdown', questions: 6 },
-    'whiteout': { title: 'Whiteout', questions: 6 } };   // add a line for each new room (label: what a pip counts; Question if left out)
+  /* One line for each new room. label: what a pip counts ("Question" if left out). by: the minute each question or stage is
+     due to be finished, counted from the group's own start; minutes only, from the checkpoints on the room's Teacher Help Sheet
+     or, with none, its table of minutes (12dk, 31 Dec 2026). Nobody has timed a class yet, so change them after a lesson.
+     A room with no "by" never shows as behind. */
+  var ROOMS = {
+    'reactor-meltdown': { title: 'Reactor Meltdown', questions: 6, by: [10, 20, 30, 39, 45, 50] },   // its papers give only "about 50 minutes": shared out by the work in each question
+    'motion-vault': { title: 'The Motion Vault', questions: 9, by: [7, 12, 18, 27, 30, 40, 44, 51, 58] },
+    'tea-room-cold-case': { title: 'The Tea Room Cold Case', questions: 5, label: 'Stage', by: [10, 15, 20, 30, 34],   // printed: 20 and 30; the others are spread between
+      byUpper: [12, 18, 25, 35, 39] },   // a team with anyone on IAL or IB (printed: 25 and 35)
+    'roller-coaster-load-test': { title: 'The Roller Coaster Load Test', questions: 4, label: 'Stage', by: [12, 24, 35, 50], by7: [12, 24, 35, 55] },   // by7: a team of 7
+    'halcyon': { title: 'Halcyon: Go for Orbit', questions: 4, label: 'Stage', by: [17, 31, 44, 53] },   // the printed checkpoints count from Round 1, 6 minutes after the start
+    'riverside-bank-job': { title: 'The Riverside Bank Job', questions: 5, label: 'Stage', by: [12, 19, 25, 28, 32] },   // printed: 25, 28 and 32
+    'power-lab-lockdown': { title: 'Power Lab Lockdown', questions: 6, by: [8, 18, 24, 33, 41, 45] },
+    'whiteout': { title: 'Whiteout', questions: 6, by: [13, 21, 30, 36, 45, 49] } };
   var KEYK = 'pw-teacher-key', LESK = 'pw-teacher-lesson';
-  var STUCK_MIN = 5, OFFLINE_S = 90, MANY_TRIES = 6;
+  var STUCK_MIN = 5, OFFLINE_S = 90, MANY_TRIES = 6, WAIT_MIN = 3, MAX_AGE_MIN = 180;
   var app = document.getElementById('app');
   var key = ls(KEYK) || window.PW_TEACHER_KEY || '', lesson = ls(LESK), timer = null, last = null, lessons = [], note = '', noteBad = false;
 
@@ -171,6 +179,27 @@
       last = r; draw(r);
     });
   }
+  /* Minutes since the group started. Each device sends its own start time, so take the second earliest (the earlier of two):
+     one wrong clock or one late device changes nothing. A game begun before this lesson was opened counts from the opening.
+     null when no start is usable (more than 3 hours ago, or none sent). */
+  function minutesIn(g, now, opened) {
+    var ages = g.players.map(function (p) { return +p.started ? (now - Math.max(+p.started, opened || 0)) / 60000 : NaN; })
+      .filter(function (m) { return m > -10 && m < MAX_AGE_MIN; }).sort(function (a, b) { return b - a; });
+    return ages.length ? Math.max(0, ages[Math.floor((ages.length - 1) / 2)]) : null;
+  }
+  /* The first question that is past its target and that some player has not finished, or null. Once a teammate has finished it,
+     the others may only be waiting to be told a value, so they get WAIT_MIN more minutes. */
+  function behindOf(g, mins) {
+    var room = ROOMS[g.room] || {}, by = room.by;
+    if (room.by7 && +g.size === 7) by = room.by7;
+    if (room.byUpper && g.players.some(function (p) { return / (IAL|SL|HL)$/.test(p.system || ''); })) by = room.byUpper;
+    if (!by || mins === null) return null;
+    for (var k = 1; k <= by.length; k++) {
+      var left = g.players.filter(function (p) { return !(p.at >= g.N) && (p.done || []).indexOf(k) < 0; }).length;
+      if (left && mins > by[k - 1] + (left < g.players.length ? WAIT_MIN : 0)) return { q: k, due: by[k - 1] };
+    }
+    return null;
+  }
   function draw(r) {
     var live = document.getElementById('live');
     if (!live) return;
@@ -195,10 +224,13 @@
       });
       g.N = N; g.quiet = quiet; g.online = online; g.fin = allDone && g.players.length >= g.size; g.tries = tries; g.minAt = minAt; g.since = ago_;
       g.help = quiet || (!g.fin && !online);
+      g.mins = minutesIn(g, r.now, r.lesson && r.lesson.opened);
+      g.behind = online && !g.fin ? behindOf(g, g.mins) : null;
+      g.rank = g.help ? 0 : g.behind ? 1 : g.fin ? 3 : 2;   // red, amber, working, finished
       return g;
     });
-    groups.sort(function (a, b) { return (b.help - a.help) || (a.fin - b.fin) || (a.minAt - b.minAt) || a.team.localeCompare(b.team); });
-    var nFin = groups.filter(function (g) { return g.fin; }).length, nQuiet = groups.filter(function (g) { return g.quiet; }).length, nOn = groups.filter(function (g) { return g.online; }).length;
+    groups.sort(function (a, b) { return (a.rank - b.rank) || (a.minAt - b.minAt) || a.team.localeCompare(b.team); });
+    var nFin = groups.filter(function (g) { return g.fin; }).length, nQuiet = groups.filter(function (g) { return g.quiet; }).length, nOn = groups.filter(function (g) { return g.online; }).length, nBehind = groups.filter(function (g) { return g.behind; }).length;
     var dist = {};
     groups.forEach(function (g) { if (!g.fin) dist[g.minAt + 1] = (dist[g.minAt + 1] || 0) + 1; });
     var modal = Object.keys(dist).sort(function (a, b) { return dist[b] - dist[a]; })[0];
@@ -206,6 +238,7 @@
       '<div class="stat"><b>' + nOn + '</b><span>online now</span></div>' +
       '<div class="stat"><b>' + nFin + '</b><span>finished</span></div>' +
       '<div class="stat"><b' + (nQuiet ? ' style="color:var(--bad)"' : '') + '>' + nQuiet + '</b><span>quiet for ' + STUCK_MIN + '+ min</span></div>' +
+      '<div class="stat"><b' + (nBehind ? ' style="color:var(--accent)"' : '') + '>' + nBehind + '</b><span>behind target</span></div>' +
       (modal ? '<div class="stat"><b>Q' + modal + '</b><span>where most groups are</span></div>' : '') + '</div>';
     if (!groups.length) h += '<p class="empty">No groups yet. They appear here as soon as a student starts, on a page opened with this lesson’s link.</p>';
     else {
@@ -221,14 +254,16 @@
           return '<div class="pl"><span class="who">P' + p.player + (p.system ? ' · ' + esc(p.system) : '') + '</span><span class="pips">' + pips + '</span>' +
             '<span class="tr' + (tr >= MANY_TRIES ? ' many' : '') + '">' + tr + ' wrong</span></div>';
         }).join('');
-        var st, cls;
+        var st, cls, late = g.behind ? ((ROOMS[g.room] || {}).label || 'Question') + ' ' + g.behind.q + ' was due by minute ' + g.behind.due : '';
         if (g.fin) { st = 'Finished'; cls = 'ok'; }
         else if (g.quiet) { st = 'Quiet ' + ago(Math.max.apply(null, g.players.filter(function (p) { return p.quiet; }).map(function (p) { return p.still; }))); cls = 'quiet'; }
         else if (!g.online) { st = 'Offline'; cls = 'off'; }
+        else if (g.behind) { st = 'Behind: ' + late; cls = 'behind'; }
         else { st = 'Working'; cls = 'work'; }
         var missing = g.size - g.players.length;
-        h += '<tr class="' + (g.help ? 'help' : g.fin ? 'fin' : '') + '"><td><span class="team">' + esc(g.team) + '<small>' + g.size + ' players' + (missing > 0 ? ' · ' + missing + ' not started' : '') + '</small></span></td><td>' + rows +
-          '</td><td><span class="status ' + cls + '">' + st + '<small>seen ' + ago(g.since) + ' ago</small></span></td></tr>';
+        h += '<tr class="' + (g.help ? 'help' : g.behind ? 'behind' : g.fin ? 'fin' : '') + '"><td><span class="team">' + esc(g.team) + '<small>' + g.size + ' players' + (missing > 0 ? ' · ' + missing + ' not started' : '') + '</small></span></td><td>' + rows +
+          '</td><td><span class="status ' + cls + '">' + st + (g.help && late ? '<small class="also">Also behind: ' + late + '</small>' : '') +
+          '<small>' + (late ? 'now minute ' + Math.floor(g.mins) + ' · ' : '') + 'seen ' + ago(g.since) + ' ago</small></span></td></tr>';
       });
       h += '</tbody></table>';
     }
