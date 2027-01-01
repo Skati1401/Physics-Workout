@@ -72,19 +72,19 @@ Items from the claude.ai PPT-review projects go here, one line each: deck, slide
 | | IAL | Unit 1 (1A to 1E) | – | – | – | not reviewed | Not reviewed yet |
 | | IAL | 5.1 Thermodynamics | ✓ | batch 1 of 4 ✓ | rebuild after stage 2 | not reviewed | Stage 2, batch 2 (2z) |
 | | IAL | 5.2 Nuclear Decay | ✓ | batch A of 2 ✓ | update after stage 2 | ✓ | Stage 2, batch B (2aa) |
-| ✅ | IAL | 5.3 Oscillations | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
+| ✅ | IAL | 5.3 Oscillations | ✓ | ✓ | ✓ | ✓ | – |
 | | IAL | 5.4a Gravitational Fields | ✓ | – | – | not reviewed | Stage 2 (2p) |
 | | IAL | 5.4b Astrophysics | ✓ | – | – | not reviewed | Stage 2 (2q) |
 | | IB | A5 Relativity | scanned | – | – | not reviewed | Alex: 20 choices (2n) |
-| ✅ | IB | B5 Current and Circuits | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
+| ✅ | IB | B5 Current and Circuits | ✓ | ✓ | ✓ | ✓ | – |
 | | IB | C1 SHM | ✓ | ✓ | ✓ | ✓ | Close-off, end of January or later (2f) |
 | | IB | C2 Wave Model | ✓ | – | – | none yet | Build the pack, then stage 2 (2g) |
 | | IB | C3 Wave Phenomena | ✓ | – | – | not reviewed | Stage 2 (2h) |
 | | IB | C4 Standing Waves | ✓ | – | – | not reviewed | Stage 2 (2i) |
 | | IB | C5 Doppler Effect | ✓ | – | redo after stage 2 | not reviewed | Pack review, then stage 2 (2j) |
-| ✅ | IB | E1 Structure of the Atom | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
-| ✅ | IB | E2 Quantum | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
-| ✅ | IB | E3 Radioactive Decay | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
+| ✅ | IB | E1 Structure of the Atom | ✓ | ✓ | ✓ | ✓ | – |
+| ✅ | IB | E2 Quantum | ✓ | ✓ | ✓ | ✓ | – |
+| ✅ | IB | E3 Radioactive Decay | ✓ | ✓ | ✓ | ✓ | – |
 | | IB | E4 Fission | scanned | – | – | not reviewed | Alex: 14 choices (2l) |
 | | IB | E5 Fusion and Stars | scanned | – | – | not reviewed | Alex: 24 choices (2m) |
 
