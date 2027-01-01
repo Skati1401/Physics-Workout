@@ -132,6 +132,17 @@ table.units td{padding:6px 8px;border-bottom:1px solid var(--panel-border);heigh
 table.units tr:last-child td{border-bottom:0}
 table.units td.given{font-weight:600;padding-left:10px;background:var(--accent-soft);color:var(--ink)}
 table.units .blank{width:100%;min-width:100px;margin:0}
+/* narrow screens: each row of a table to fill in becomes a small block with every cell named, so nothing is off the side */
+@media (max-width:760px){
+.table-scroll:has(>table.stack){overflow-x:visible}
+table.units.stack{min-width:0}
+table.stack,table.stack tbody,table.stack td{display:block}
+table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:6px 8px 8px;border-bottom:1px solid var(--panel-border)}
+table.stack tr:last-child{border-bottom:0}
+table.units.stack td{height:auto;padding:4px 6px;border-bottom:0;border-radius:6px}
+table.stack td::before{content:attr(data-th);display:block;font:500 11px var(--f-mono);color:var(--ink-soft);margin-bottom:3px}
+}
 .bins{display:grid;gap:12px}
 .bins-2{grid-template-columns:repeat(2,minmax(0,1fr))} .bins-3{grid-template-columns:repeat(3,minmax(0,1fr))} .bins-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:640px){.bins-3,.bins-4{grid-template-columns:minmax(0,1fr)}}
@@ -1295,7 +1306,8 @@ function createReorder(cfg){
     sync();
   }
   function sync(){order.forEach((id,i)=>{list.appendChild(rows[id]);rows[id].querySelector('.reorder-pos').textContent=i+1;});}
-  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();}
+  // moving a row in the page drops the focus, so it goes back on the button that was pressed (keyboard users)
+  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();rows[id].querySelectorAll('.mv button')[d<0?0:1].focus();}
   function check(){
     if(done)return;
     const n=valid(order),t=cfg.constraints.length;
@@ -1604,14 +1616,14 @@ window.addEventListener('message',e=>{
   function unitTable(panel,title,intro,rows,extras){
     const body=act(panel,'Quantity, symbol, unit',title,intro);
     const KEYS=['q','s','u','us'],NAMES={q:'quantity',s:'symbol',u:'unit',us:'unit symbol'};
-    const wrap=mk('div','table-scroll'),tbl=mk('table','units');
+    const wrap=mk('div','table-scroll'),tbl=mk('table','units stack');
     tbl.innerHTML='<thead><tr><th>Quantity</th><th>Symbol</th><th>Unit</th><th>Unit symbol</th></tr></thead>';
     const tb=mk('tbody');tbl.appendChild(tb);wrap.appendChild(tbl);
     const slots=[],chips=[];
     rows.forEach((r,i)=>{
       const tr=mk('tr');
       KEYS.forEach(k=>{
-        const td=mk('td');
+        const td=mk('td');td.dataset.th=NAMES[k][0].toUpperCase()+NAMES[k].slice(1);
         if(r.g===k){td.className='given';td.textContent=r[k];if(r.ta)td.insertAdjacentHTML('beforeend',' <b class="ta" title="Triple Award only">TA</b>');}
         else{const s=mk('div','blank');td.appendChild(s);slots.push({id:i+'-'+k,el:s,answer:r[k],label:r[r.g]+': '+NAMES[k]});chips.push({id:'u'+i+k,text:r[k]});}
         tr.appendChild(td);

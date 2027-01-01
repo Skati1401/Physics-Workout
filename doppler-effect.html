@@ -382,6 +382,17 @@ table.units tr:last-child td{border-bottom:0}
 table.units td.given{font-weight:600;padding-left:10px;background:var(--accent-soft);color:var(--ink)}
 table.units td.given b.ta{font:500 11px var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 table.units .blank{width:100%;min-width:100px;margin:0}
+/* narrow screens: each row of a table to fill in becomes a small block with every cell named, so nothing is off the side */
+@media (max-width:760px){
+.table-scroll:has(>table.stack){overflow-x:visible}
+table.units.stack{min-width:0}
+table.stack,table.stack tbody,table.stack td{display:block}
+table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:6px 8px 8px;border-bottom:1px solid var(--panel-border)}
+table.stack tr:last-child{border-bottom:0}
+table.units.stack td{height:auto;padding:4px 6px;border-bottom:0;border-radius:6px}
+table.stack td::before{content:attr(data-th);display:block;font:500 11px var(--f-mono);color:var(--ink-soft);margin-bottom:3px}
+}
 .bins{display:grid;gap:12px}
 .bins-2{grid-template-columns:repeat(2,minmax(0,1fr))} .bins-3{grid-template-columns:repeat(3,minmax(0,1fr))} .bins-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:640px){.bins-3,.bins-4{grid-template-columns:minmax(0,1fr)}}
@@ -599,6 +610,7 @@ svg text{font-family:var(--f-mono)}
 .graph-split{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:16px 22px;align-items:start}
 @media (max-width:900px){.graph-split{grid-template-columns:minmax(0,1fr)}.graph-split>.graph-fig{max-width:520px}}
 .graph-split .calc-inputs{grid-template-columns:minmax(0,1fr)}
+.graph-split .calc-inputs~.bar{margin-top:12px}
 .graph-split:has(.diag),.graph-split:has(.data-wrap){grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
 @media (max-width:900px){.graph-split:has(.diag),.graph-split:has(.data-wrap){grid-template-columns:minmax(0,1fr)}}
 .graph-fig .diag{width:300px;max-width:100%}
@@ -1481,7 +1493,8 @@ function createReorder(cfg){
     sync();
   }
   function sync(){order.forEach((id,i)=>{list.appendChild(rows[id]);rows[id].querySelector('.reorder-pos').textContent=i+1;});}
-  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();}
+  // moving a row in the page drops the focus, so it goes back on the button that was pressed (keyboard users)
+  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();rows[id].querySelectorAll('.mv button')[d<0?0:1].focus();}
   function check(){
     if(done)return;
     const n=valid(order),t=cfg.constraints.length;
@@ -1839,14 +1852,14 @@ function clozeAct(panel,title,intro,parts,distractors,o){
 function unitsAct(panel,intro,rows,extras){
   const body=act(panel,'Quantity, symbol, unit','Complete the table',intro);
   const KEYS=['q','s','u','us'],NAMES={q:'quantity',s:'symbol',u:'unit',us:'unit symbol'};
-  const wrap=mk('div','table-scroll'),tbl=mk('table','units');
+  const wrap=mk('div','table-scroll'),tbl=mk('table','units stack');
   tbl.innerHTML='<thead><tr><th>Quantity</th><th>Symbol</th><th>Unit</th><th>Unit symbol</th></tr></thead>';
   const tb=mk('tbody');tbl.appendChild(tb);wrap.appendChild(tbl);
   const slots=[],chips=[];
   rows.forEach((r,i)=>{
     const tr=mk('tr');
     KEYS.forEach(k=>{
-      const td=mk('td');
+      const td=mk('td');td.dataset.th=NAMES[k][0].toUpperCase()+NAMES[k].slice(1);
       if(r.g===k){td.className='given';td.textContent=r[k];if(r.ta)td.insertAdjacentHTML('beforeend',' <b class="ta" title="Triple Award only">TA</b>');}
       else{const s=mk('div','blank');td.appendChild(s);slots.push({id:i+'-'+k,el:s,answer:r[k],label:r[r.g]+': '+NAMES[k]});chips.push({id:'u'+i+k,text:r[k]});}
       tr.appendChild(td);
@@ -2061,24 +2074,27 @@ const dp_s=(x,s)=>{const t=(x*(1+1e-12)).toExponential((s||3)-1).split('e');retu
 const DL='[[Δf|f]] = [[Δλ|λ]] ≈ [[v|c]]';
 
 // Light, SL. The first kind: a spectral line from a galaxy or star, shifted; find its speed (and say which way).
-const dl_q1=rnd=>{const L=calcPick(rnd,[['hydrogen',656.3],['hydrogen',486.1],['hydrogen',434.0],['calcium',393.4]]),
-    who=calcPick(rnd,['a distant galaxy','a star in our galaxy','a galaxy in a nearby cluster']),
-    v0=calcPick(rnd,[1.5,2.4,3.6,4.5,6.0,7.2])*1e6,away=rnd()<0.6,l0=L[1],
-    l1=+(l0*(1+(away?1:-1)*v0/3e8)).toFixed(1),dl=+Math.abs(l1-l0).toFixed(1),v=dl/l0*3e8;
-  return {q:'A line in the spectrum of '+L[0]+' in the lab has a wavelength of '+l0.toFixed(1)+' nm. In the light from '+who+' the same line has a wavelength of '+l1.toFixed(1)+' nm. The speed of '+who.replace(/^a /,'the ')+' relative to the Earth is',unit:'m s⁻¹',answer:dp_r(v),
-    hints:['Δλ is the change in wavelength: '+l1.toFixed(1)+' − '+l0.toFixed(1)+'. Both wavelengths are in nm, so the units cancel in [[Δλ|λ]].'],
-    working:'λ = '+l0.toFixed(1)+' nm (lab)<br>received: '+l1.toFixed(1)+' nm<br>c = 3.00 × 10⁸ m s⁻¹<br>v = ?||Δλ = '+(away?l1.toFixed(1)+' − '+l0.toFixed(1):l0.toFixed(1)+' − '+l1.toFixed(1))+' = '+dl.toFixed(1)+' nm<br>[[Δλ|λ]] ≈ [[v|c]]<br>v = [[Δλ|λ]] × c<br>v = [['+dl.toFixed(1)+'|'+l0.toFixed(1)+']] × 3.00 × 10⁸<br>v = '+dp_s(v)+' m s⁻¹, '+(away?'away from the Earth (a red-shift: the wavelength is longer)':'towards the Earth (a blue-shift: the wavelength is shorter)')};};
+// Only nearby objects can move towards the Earth, at up to a few hundred km s⁻¹ (wavelengths to 0.01 nm); a distant galaxy
+// always moves away, at thousands of km s⁻¹ (to 0.1 nm).
+const dl_q1=rnd=>{const L=calcPick(rnd,[['hydrogen',656.3],['hydrogen',486.1],['hydrogen',434.0],['calcium',393.4]]),far=rnd()<0.5,p=far?1:2,
+    who=calcPick(rnd,far?['a distant galaxy','a galaxy in a distant cluster']:['a star in our galaxy','a nearby galaxy']),
+    v0=far?calcPick(rnd,[1.5,2.4,3.6,4.5,6.0,7.2])*1e6:calcPick(rnd,[1.2,1.5,1.8,2.1,2.4,3.0])*1e5,away=far||rnd()<0.4,l0=L[1],
+    l1=+(l0*(1+(away?1:-1)*v0/3e8)).toFixed(p),dl=+Math.abs(l1-l0).toFixed(p),v=dl/l0*3e8;
+  return {q:'A line in the spectrum of '+L[0]+' in the lab has a wavelength of '+l0.toFixed(p)+' nm. In the light from '+who+' the same line has a wavelength of '+l1.toFixed(p)+' nm. The speed of '+who.replace(/^a /,'the ')+' relative to the Earth is',unit:'m s⁻¹',answer:dp_r(v),
+    hints:['Δλ is the change in wavelength: '+l1.toFixed(p)+' − '+l0.toFixed(p)+'. Both wavelengths are in nm, so the units cancel in [[Δλ|λ]].'],
+    working:'λ = '+l0.toFixed(p)+' nm (lab)<br>received: '+l1.toFixed(p)+' nm<br>c = 3.00 × 10⁸ m s⁻¹<br>v = ?||Δλ = '+(away?l1.toFixed(p)+' − '+l0.toFixed(p):l0.toFixed(p)+' − '+l1.toFixed(p))+' = '+dl.toFixed(p)+' nm<br>[[Δλ|λ]] ≈ [[v|c]]<br>[['+dl.toFixed(p)+'|'+l0.toFixed(p)+']] = [[v|3.00 × 10⁸]]<br>v = [['+dl.toFixed(p)+'|'+l0.toFixed(p)+']] × 3.00 × 10⁸<br>v = '+dp_s(v)+' m s⁻¹, '+(away?'away from the Earth (a red-shift: the wavelength is longer)':'towards the Earth (a blue-shift: the wavelength is shorter)')};};
 // The second kind needs a change of units first: a space probe's radio signal (GHz, km s⁻¹, the shift in kHz) or the edge
 // of the rotating Sun (a shift in pm, the speed in km s⁻¹).
 const dl_q2=rnd=>{if(rnd()<0.5){const f=calcPick(rnd,[2.30,8.40,8.45,32.0]),u=calcPick(rnd,[12.0,15.0,18.0,24.0,30.0]),df=f*1e9*u*1e3/3e8/1e3,fs=dp_f(f),us=u.toFixed(1),
       who=calcPick(rnd,['A space probe','A spacecraft heading for Mars','A probe sent to Jupiter']);
     return {q:who+' moves away from the Earth at '+us+' km s⁻¹ and sends radio signals at a frequency of '+fs+' GHz. The change in frequency of the signal received on the Earth is',unit:'kHz',answer:dp_r(df),
-      hints:['Change GHz into Hz (× 10⁹) and km s⁻¹ into m s⁻¹ (× 10³).','Rearrange [[Δf|f]] ≈ [[v|c]] for Δf, then change Hz into kHz.'],
-      working:'f = '+fs+' GHz = '+fs+' × 10⁹ Hz<br>v = '+us+' km s⁻¹ = '+us+' × 10³ m s⁻¹<br>Δf = ?||[[Δf|f]] ≈ [[v|c]]<br>Δf = f × [[v|c]]<br>Δf = '+fs+' × 10⁹ × [['+us+' × 10³|3.00 × 10⁸]]<br>Δf = '+dp_s(df*1e3)+' Hz = '+dp_f(df)+' kHz (the received frequency is lower: it is moving away)'};}
-  const l0=calcPick(rnd,[656.3,589.0,486.1]),d=calcPick(rnd,[3.2,3.9,4.4]),v=d*1e-3/l0*3e8/1e3,ds=d.toFixed(1);
+      hints:['Change GHz into Hz (× 10⁹) and km s⁻¹ into m s⁻¹ (× 10³).','Put the numbers into [[Δf|f]] ≈ [[v|c]] and find Δf, then change Hz into kHz.'],
+      working:'f = '+fs+' GHz = '+fs+' × 10⁹ Hz<br>v = '+us+' km s⁻¹ = '+us+' × 10³ m s⁻¹<br>Δf = ?||[[Δf|f]] ≈ [[v|c]]<br>[[Δf|'+fs+' × 10⁹]] = [['+us+' × 10³|3.00 × 10⁸]]<br>Δf = [['+us+' × 10³|3.00 × 10⁸]] × '+fs+' × 10⁹<br>Δf = '+dp_s(df*1e3)+' Hz = '+dp_f(df)+' kHz (the received frequency is lower: it is moving away)'};}
+  // the edge of the Sun's equator moves at about 2.0 km s⁻¹, so each line has its own shift
+  const P=calcPick(rnd,[[656.3,4.4],[589.0,3.9],[486.1,3.2]]),l0=P[0],d=P[1],v=d*1e-3/l0*3e8/1e3,ds=d.toFixed(1);
   return {q:'Light from one edge of the Sun’s equator is blue-shifted, because that edge is moving towards the Earth as the Sun rotates. A line of wavelength '+l0.toFixed(1)+' nm is shifted by '+ds+' pm. The speed of that edge of the Sun is',unit:'km s⁻¹',answer:dp_r(v),
-    hints:['1 pm = 10⁻³ nm, so the shift is '+ds+' × 10⁻³ nm.','Rearrange [[Δλ|λ]] ≈ [[v|c]] for v, then change m s⁻¹ into km s⁻¹.'],
-    working:'λ = '+l0.toFixed(1)+' nm<br>Δλ = '+ds+' pm = '+ds+' × 10⁻³ nm<br>c = 3.00 × 10⁸ m s⁻¹<br>v = ?||[[Δλ|λ]] ≈ [[v|c]]<br>v = [[Δλ|λ]] × c<br>v = [['+ds+' × 10⁻³|'+l0.toFixed(1)+']] × 3.00 × 10⁸<br>v = '+dp_f(v*1e3)+' m s⁻¹ = '+dp_f(v)+' km s⁻¹'};};
+    hints:['1 pm = 10⁻³ nm, so the shift is '+ds+' × 10⁻³ nm.','Put the numbers into [[Δλ|λ]] ≈ [[v|c]] and find v, then change m s⁻¹ into km s⁻¹.'],
+    working:'λ = '+l0.toFixed(1)+' nm<br>Δλ = '+ds+' pm = '+ds+' × 10⁻³ nm<br>c = 3.00 × 10⁸ m s⁻¹<br>v = ?||[[Δλ|λ]] ≈ [[v|c]]<br>[['+ds+' × 10⁻³|'+l0.toFixed(1)+']] = [[v|3.00 × 10⁸]]<br>v = [['+ds+' × 10⁻³|'+l0.toFixed(1)+']] × 3.00 × 10⁸<br>v = '+dp_f(v*1e3)+' m s⁻¹ = '+dp_f(v)+' km s⁻¹'};};
 
 // HL: a moving source, f′ = f v/(v ± uₛ): minus when it moves towards the observer, plus when it moves away. v = 340 m s⁻¹.
 const SRC=['An ambulance’s siren','A train’s horn','A drone’s buzzer','A racing car’s horn'];
@@ -2090,17 +2106,17 @@ const ms_q1=rnd=>{const f=calcPick(rnd,[400,480,500,600,750,850]),u=calcPick(rnd
 const ms_q2=rnd=>{if(rnd()<0.5){const f=calcPick(rnd,[400,500,600,800]),u0=calcPick(rnd,[12.0,18.0,24.0,30.0,36.0]),to=rnd()<0.5,who=calcPick(rnd,SRC),
       fp=Math.round(f*340/(to?340-u0:340+u0)),u=to?340*(1-f/fp):340*(f/fp-1);
     return {q:who+' sends out a sound of frequency '+f+' Hz. A person standing still hears a frequency of '+fp+' Hz. The speed of the source is',unit:'m s⁻¹',answer:dp_r(u),
-      hints:['The person hears a '+(to?'higher':'lower')+' frequency, so the source is moving '+(to?'towards':'away from')+' them: f′ = f([[v|v '+(to?'−':'+')+' uₛ]]).','Rearrange: v '+(to?'−':'+')+' uₛ = [[fv|f′]].'],
+      hints:['The person hears a '+(to?'higher':'lower')+' frequency, so the source is moving '+(to?'towards':'away from')+' them: f′ = f([[v|v '+(to?'−':'+')+' uₛ]]).','Put in the numbers first, then multiply both sides by (340 '+(to?'−':'+')+' uₛ).'],
       working:'f = '+f+' Hz<br>f′ = '+fp+' Hz ('+(to?'higher: moving towards':'lower: moving away')+')<br>v = 340 m s⁻¹<br>uₛ = ?||f′ = f([[v|v '+(to?'−':'+')+' uₛ]])<br>'+fp+' = '+f+' × [[340|340 '+(to?'−':'+')+' uₛ]]<br>340 '+(to?'−':'+')+' uₛ = [['+f+' × 340|'+fp+']]<br>340 '+(to?'−':'+')+' uₛ = '+dp_f(f*340/fp,4)+'<br>uₛ = '+dp_f(u)+' m s⁻¹'};}
   const fp=calcPick(rnd,[380,410,420,450,500]),u=calcPick(rnd,[12.0,15.0,20.0,25.0]),us=u.toFixed(1),f=fp*(340+u)/340,
     who=calcPick(rnd,['A car moving away from Hugo at '+us+' m s⁻¹ plays a note through its loudspeaker. Hugo, standing still, hears','A drone flying away from Priya at '+us+' m s⁻¹ gives out a steady note. Priya, standing still, hears']);
   return {q:who+' a frequency of '+fp+' Hz. The frequency of the note the source sends out is',unit:'Hz',answer:dp_r(f),
-    hints:['Moving away, use v + uₛ. Rearrange f′ = f([[v|v + uₛ]]) for f.'],
-    working:'f′ = '+fp+' Hz<br>uₛ = '+us+' m s⁻¹ (away)<br>v = 340 m s⁻¹<br>f = ?||f′ = f([[v|v + uₛ]])<br>f = f′ × [[v + uₛ|v]]<br>f = '+fp+' × [[340 + '+us+'|340]]<br>f = '+dp_f(f)+' Hz'};};
+    hints:['Moving away, use v + uₛ. Put the numbers into f′ = f([[v|v + uₛ]]), then find f.'],
+    working:'f′ = '+fp+' Hz<br>uₛ = '+us+' m s⁻¹ (away)<br>v = 340 m s⁻¹<br>f = ?||f′ = f([[v|v + uₛ]])<br>'+fp+' = f × [[340|340 + '+us+']]<br>f = '+fp+' × [[340 + '+us+'|340]]<br>f = '+dp_f(f)+' Hz'};};
 
 // HL: a moving observer, f′ = f (v ± uₒ)/v: plus moving towards the source, minus moving away.
-const mo_q1=rnd=>{const f=calcPick(rnd,[440,500,600,750,850,1000]),u=calcPick(rnd,[6.0,8.0,12.0,20.0,25.0]),to=rnd()<0.5,us=u.toFixed(1),
-    who=calcPick(rnd,['Erik cycles','Sofia drives','A drone carrying a microphone flies','Arjun runs']),src=calcPick(rnd,['a loudspeaker','a siren on a pole','a factory hooter']),
+const mo_q1=rnd=>{const f=calcPick(rnd,[440,500,600,750,850,1000]),W=calcPick(rnd,[['Erik cycles',[6.0,8.0,10.0,12.0]],['Sofia drives',[12.0,20.0,25.0]],['A drone carrying a microphone flies',[12.0,20.0,25.0]],['Arjun runs',[4.0,6.0,8.0]]]),
+    who=W[0],u=calcPick(rnd,W[1]),to=rnd()<0.5,us=u.toFixed(1),src=calcPick(rnd,['a loudspeaker','a siren on a pole','a factory hooter']),
     fp=f*(to?340+u:340-u)/340;
   return {q:who+' at '+us+' m s⁻¹ '+(to?'towards':'away from')+' '+src+' that sends out a sound of frequency '+f+' Hz. The frequency received is',unit:'Hz',answer:dp_r(fp),
     hints:['Moving '+(to?'towards':'away from')+' the source, the observer crosses the wavefronts '+(to?'more':'less')+' often: use v '+(to?'+':'−')+' uₒ.'],
@@ -2109,7 +2125,7 @@ const mo_q2=rnd=>{const f=calcPick(rnd,[500,680,850,1000,1200]),u0=calcPick(rnd,
     fp=Math.round(f*(to?340+u0:340-u0)/340),u=to?340*(fp/f-1):340*(1-fp/f),
     who=calcPick(rnd,['A microphone on a moving trolley','A microphone on a drone','A detector on a model train']);
   return {q:'A loudspeaker at rest sends out a sound of frequency '+f+' Hz. '+who+' records a frequency of '+fp+' Hz. The speed of the microphone is',unit:'m s⁻¹',answer:dp_r(u),
-    hints:['The recorded frequency is '+(to?'higher':'lower')+', so the microphone is moving '+(to?'towards':'away from')+' the loudspeaker: f′ = f([[v '+(to?'+':'−')+' uₒ|v]]).','Rearrange: v '+(to?'+':'−')+' uₒ = [[f′v|f]].'],
+    hints:['The recorded frequency is '+(to?'higher':'lower')+', so the microphone is moving '+(to?'towards':'away from')+' the loudspeaker: f′ = f([[v '+(to?'+':'−')+' uₒ|v]]).','Put in the numbers first, then multiply both sides by 340 and divide by '+f+'.'],
     working:'f = '+f+' Hz<br>f′ = '+fp+' Hz ('+(to?'higher: moving towards':'lower: moving away')+')<br>v = 340 m s⁻¹<br>uₒ = ?||f′ = f([[v '+(to?'+':'−')+' uₒ|v]])<br>'+fp+' = '+f+' × [[340 '+(to?'+':'−')+' uₒ|340]]<br>340 '+(to?'+':'−')+' uₒ = [['+fp+' × 340|'+f+']]<br>340 '+(to?'+':'−')+' uₒ = '+dp_f(fp*340/f,4)+'<br>uₒ = '+dp_f(u)+' m s⁻¹, '+(to?'towards':'away from')+' the loudspeaker'};};
 {
   const NX='';
@@ -2121,7 +2137,7 @@ const mo_q2=rnd=>{const f=calcPick(rnd,[500,680,850,1000,1200]),u0=calcPick(rnd,
     {q:'A radar gun sends microwaves of frequency 24.0 GHz towards a car approaching at 31.0 m s⁻¹. The change in frequency of the reflected waves is',unit:'kHz',answer:4.96,
       working:'f = 24.0 GHz = 24.0 × 10⁹ Hz<br>v = 31.0 m s⁻¹<br>Δf = ?||Δf = [[2fv|c]]<br>Δf = [[2 × 24.0 × 10⁹ × 31.0|3.00 × 10⁸]]<br>Δf = 4960 Hz = 4.96 kHz (higher: the car is approaching)'},
     {q:'The same radar gun measures a change in frequency of 4.20 kHz for another car. The speed of that car is',unit:'m s⁻¹',answer:26.3,
-      working:'f = 24.0 × 10⁹ Hz<br>Δf = 4.20 kHz = 4.20 × 10³ Hz<br>v = ?||Δf = [[2fv|c]]<br>v = [[Δf c|2f]]<br>v = [[4.20 × 10³ × 3.00 × 10⁸|2 × 24.0 × 10⁹]]<br>v = 26.3 m s⁻¹'},
+      working:'f = 24.0 × 10⁹ Hz<br>Δf = 4.20 kHz = 4.20 × 10³ Hz<br>v = ?||Δf = [[2fv|c]]<br>4.20 × 10³ = [[2 × 24.0 × 10⁹ × v|3.00 × 10⁸]]<br>v = [[4.20 × 10³ × 3.00 × 10⁸|2 × 24.0 × 10⁹]]<br>v = 26.3 m s⁻¹'},
     {q:'<b>HL.</b> An ultrasound scanner sends 5.00 MHz ultrasound into an artery. The blood moves towards the probe at 0.300 m s⁻¹, and the speed of sound in the body is 1540 m s⁻¹. The change in frequency of the reflected ultrasound is',unit:'kHz',answer:1.95,
       working:'f = 5.00 MHz = 5.00 × 10⁶ Hz<br>v = 0.300 m s⁻¹<br>speed of sound = 1540 m s⁻¹<br>Δf = ?||Δf = [[2fv|speed of sound]]<br>Δf = [[2 × 5.00 × 10⁶ × 0.300|1540]]<br>Δf = 1950 Hz = 1.95 kHz'}
   ],null,'Δf = [[2fv|c]]',['The wave is Doppler-shifted twice, which is where the 2 comes from.']);
@@ -2132,8 +2148,8 @@ const mo_q2=rnd=>{const f=calcPick(rnd,[500,680,850,1000,1200]),u0=calcPick(rnd,
   calcAct('calc',HLB+' One train, two frequencies','HL only. Mateo stands beside a straight railway line. A train sounds its horn at a steady frequency as it comes towards him, passes him and goes away, at a constant speed. Mateo hears 500 Hz as it approaches and 420 Hz as it moves away.',[
     {q:'The speed of the train is',unit:'m s⁻¹',answer:29.6,hints:['Write f′ = f([[v|v − uₛ]]) for 500 Hz and f′ = f([[v|v + uₛ]]) for 420 Hz, then divide one by the other: f cancels.','[[500|420]] = [[v + uₛ|v − uₛ]]. Cross-multiply and collect the uₛ terms.'],
       working:'approaching: 500 Hz<br>moving away: 420 Hz<br>v = 340 m s⁻¹<br>uₛ = ?||500 = f([[340|340 − uₛ]]) and 420 = f([[340|340 + uₛ]])<br>[[500|420]] = [[340 + uₛ|340 − uₛ]]<br>500(340 − uₛ) = 420(340 + uₛ)<br>170 000 − 500uₛ = 142 800 + 420uₛ<br>920uₛ = 27 200<br>uₛ = 29.6 m s⁻¹'},
-    {q:'The frequency of the horn is',unit:'Hz',answer:457,working:'f′ = 500 Hz (approaching)<br>uₛ = 29.57 m s⁻¹<br>f = ?||f′ = f([[v|v − uₛ]])<br>f = f′ × [[v − uₛ|v]]<br>f = 500 × [[340 − 29.57|340]]<br>f = 457 Hz'},
-    {q:'The wavelength of the sound reaching Mateo as the train approaches is',unit:'m',answer:0.68,working:'f′ = 500 Hz<br>v = 340 m s⁻¹<br>λ′ = ?||v = f′λ′<br>λ′ = [[v|f′]]<br>λ′ = [[340|500]]<br>λ′ = 0.680 m (the speed of sound is the same; the wavelength is shorter than [[340|457]] = 0.744 m)'}
+    {q:'The frequency of the horn is',unit:'Hz',answer:457,working:'f′ = 500 Hz (approaching)<br>uₛ = 29.57 m s⁻¹<br>f = ?||f′ = f([[v|v − uₛ]])<br>500 = f × [[340|340 − 29.57]]<br>f = 500 × [[340 − 29.57|340]]<br>f = 457 Hz'},
+    {q:'The wavelength of the sound reaching Mateo as the train approaches is',unit:'m',answer:0.68,working:'f′ = 500 Hz<br>v = 340 m s⁻¹<br>λ′ = ?||v = f′λ′<br>340 = 500λ′<br>λ′ = [[340|500]]<br>λ′ = 0.680 m (the speed of sound is the same; the wavelength is shorter than [[340|457]] = 0.744 m)'}
   ],null,'f′ = f([[v|v ± uₛ]])');
   pairActs('calc',2,3);
 }

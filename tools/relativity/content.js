@@ -96,7 +96,7 @@ const td_q2=rnd=>{
 const lc_q1=rnd=>{
   const b=calcPick(rnd,V4),g=f4(gam(b)),bs=b.toFixed(2);
   if(rnd()<0.5){
-    const L=calcPick(rnd,[36.0,48.0,60.0,72.0,90.0,120]),a=R3(L*g),what=calcPick(rnd,['A spaceship','A rocket','An interstellar probe']);
+    const L=calcPick(rnd,[36.0,48.0,60.0,72.0,90.0,120]),a=R3(L*g),what=calcPick(rnd,['A spaceship','A rocket','A spacecraft']);
     return {q:what+' flies past a space station at '+bs+'c. The station’s crew measure its length as '+L.toPrecision(3)+' m. The length measured by people on board is',unit:'m',answer:a,
       working:wk(['v = '+bs+'c','L = '+L.toPrecision(3)+' m','L₀ = ?'],gamLines(b).concat(['L = [[L₀|γ]]',L.toPrecision(3)+' = [[L₀|'+g+']]','L₀ = '+L.toPrecision(3)+' × '+g,'L₀ = '+f3(a)+' m']))};}
   const L=calcPick(rnd,[3.0,4.5,6.0,7.5,9.0]),a=R3(L*g);
@@ -254,7 +254,7 @@ const iv_q1=rnd=>{
 /* The light clock (time-dilation.html part=clock) is not framed: it is not in the A.5 guide (Alex, 14 Dec 2026). */
 
 /* ================= 2. THE MUON EXPERIMENT (frame) ================= */
-exploreFrameQ('muons','Muons from a mountain top to sea level','Muons pass detector 1 on a mountain top and fall to detector 2 at sea level. Compare the Earth’s frame (left), where the muons’ half-life is dilated, with the muons’ frame (right), where the atmosphere is contracted, and follow the trip on the space–time diagram. Switch <b>Relativity</b> to Galilean to see how few would arrive without it, and change the speed and the height. Then press <b>Experiment</b> to count the muons at both detectors and compare the counts with the two predictions.',
+exploreFrameQ('muons','Muons from a mountain top to sea level','Muons pass detector 1 on a mountain top and fall to detector 2 at sea level. Compare the Earth’s frame, where the muons’ half-life is dilated, with the muons’ frame, where the atmosphere is contracted, and follow the trip on the space–time diagram. Switch <b>Relativity</b> to Galilean to see how few would arrive without it, and change the speed and the height. Then press <b>Experiment</b> to count the muons at both detectors and compare the counts with the two predictions.',
   'animations/time-dilation.html','part=muon&level=ib','Muon experiment animation: muons falling from a mountain top to sea level, in the Earth’s frame and in the muons’ frame','muon experiment');
 
 /* ================= 3. SPACE–TIME DIAGRAMS (frame, with its Show row and Questions) ================= */
@@ -337,7 +337,7 @@ const stD=o=>{
       options:[{text:'3.0 years',correct:true},
         {text:'3.75 years',why:'That is ct of E in the Earth’s frame, read across to the ct axis. The ship’s clock reads ct′, which the curve through E gives.'},
         {text:'2.25 years',why:'That is x of E, in light-years: a distance in S, not a time on the ship.'},
-        {text:'2.4 years',why:'That divides by γ a second time, 3.0 ÷ 1.25. The curve through E meets the ct axis at 3.0 ly, and the interval is the same in both frames.'}],
+        {text:'2.4 years',why:'That divides by γ a second time, [[3.0|1.25]]. The curve through E meets the ct axis at 3.0 ly, and the interval is the same in both frames.'}],
       explain:'Every point on one curve has the same interval. The curve through E meets the ct axis at ct = 3.0 ly, where x = 0, so (Δs)² = 9 ly². On the ship’s world line x′ = 0, so (ct′)² = 9: the ship’s clock reads 3.0 years. (Check: Δt = γΔt₀ = 1.25 × 3.0 = 3.75 years in S.)'},
     {title:'The interval',ctx:'The diagram shows two events P and Q in frame S, with x and ct in light-years.',
       pre:stD({X:5,Y:5,ev:[{x:1,c:1,l:'P',dx:8,dy:4},{x:4,c:5,l:'Q',dx:8,dy:12}],lab:'Space–time diagram, x and ct from 0 to 5 light-years. Event P at x = 1, ct = 1; event Q at x = 4, ct = 5.'}),

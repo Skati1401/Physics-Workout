@@ -379,7 +379,7 @@ quickCheck('expression','Which expression?',[
     options:[{text:'[[4L|3]]',correct:true},
       {text:'[[3L|4]]',why:'The pipe holds three quarter wavelengths, L = [[3λ|4]]; rearranged, λ = [[4L|3]], not [[3L|4]].'},
       {text:'L',why:'That is a pipe open at both ends with two nodes. Closed at one end, there is a node at the closed end and an antinode at the open end.'},
-      {text:'[[2L|3]]',why:'Two loops would need two nodes and three antinodes, with antinodes at both ends: that is an open pipe, not a closed one.'}],
+      {text:'[[2L|3]]',why:'That is a pipe open at both ends in its third harmonic, with three nodes.'}],
     explain:'From the closed end: node, antinode, node, antinode at the open end. Node to antinode is [[λ|4]], so the pipe holds three of them: L = [[3λ|4]] and λ = [[4L|3]] (the third harmonic).'},
   {title:'Powder heaps',q:'A loudspeaker of frequency f sends sound into a horizontal tube closed at the far end. Fine powder in the tube collects in small heaps a distance d apart. What is the speed of sound in the air?',
     options:[{text:'2fd',correct:true},

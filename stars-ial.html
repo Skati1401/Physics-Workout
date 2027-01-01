@@ -382,6 +382,17 @@ table.units tr:last-child td{border-bottom:0}
 table.units td.given{font-weight:600;padding-left:10px;background:var(--accent-soft);color:var(--ink)}
 table.units td.given b.ta{font:500 11px var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 table.units .blank{width:100%;min-width:100px;margin:0}
+/* narrow screens: each row of a table to fill in becomes a small block with every cell named, so nothing is off the side */
+@media (max-width:760px){
+.table-scroll:has(>table.stack){overflow-x:visible}
+table.units.stack{min-width:0}
+table.stack,table.stack tbody,table.stack td{display:block}
+table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:6px 8px 8px;border-bottom:1px solid var(--panel-border)}
+table.stack tr:last-child{border-bottom:0}
+table.units.stack td{height:auto;padding:4px 6px;border-bottom:0;border-radius:6px}
+table.stack td::before{content:attr(data-th);display:block;font:500 11px var(--f-mono);color:var(--ink-soft);margin-bottom:3px}
+}
 .bins{display:grid;gap:12px}
 .bins-2{grid-template-columns:repeat(2,minmax(0,1fr))} .bins-3{grid-template-columns:repeat(3,minmax(0,1fr))} .bins-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:640px){.bins-3,.bins-4{grid-template-columns:minmax(0,1fr)}}
@@ -599,6 +610,7 @@ svg text{font-family:var(--f-mono)}
 .graph-split{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:16px 22px;align-items:start}
 @media (max-width:900px){.graph-split{grid-template-columns:minmax(0,1fr)}.graph-split>.graph-fig{max-width:520px}}
 .graph-split .calc-inputs{grid-template-columns:minmax(0,1fr)}
+.graph-split .calc-inputs~.bar{margin-top:12px}
 .graph-split:has(.diag),.graph-split:has(.data-wrap){grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
 @media (max-width:900px){.graph-split:has(.diag),.graph-split:has(.data-wrap){grid-template-columns:minmax(0,1fr)}}
 .graph-fig .diag{width:300px;max-width:100%}
@@ -1486,7 +1498,8 @@ function createReorder(cfg){
     sync();
   }
   function sync(){order.forEach((id,i)=>{list.appendChild(rows[id]);rows[id].querySelector('.reorder-pos').textContent=i+1;});}
-  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();}
+  // moving a row in the page drops the focus, so it goes back on the button that was pressed (keyboard users)
+  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();rows[id].querySelectorAll('.mv button')[d<0?0:1].focus();}
   function check(){
     if(done)return;
     const n=valid(order),t=cfg.constraints.length;
@@ -1844,14 +1857,14 @@ function clozeAct(panel,title,intro,parts,distractors,o){
 function unitsAct(panel,intro,rows,extras){
   const body=act(panel,'Quantity, symbol, unit','Complete the table',intro);
   const KEYS=['q','s','u','us'],NAMES={q:'quantity',s:'symbol',u:'unit',us:'unit symbol'};
-  const wrap=mk('div','table-scroll'),tbl=mk('table','units');
+  const wrap=mk('div','table-scroll'),tbl=mk('table','units stack');
   tbl.innerHTML='<thead><tr><th>Quantity</th><th>Symbol</th><th>Unit</th><th>Unit symbol</th></tr></thead>';
   const tb=mk('tbody');tbl.appendChild(tb);wrap.appendChild(tbl);
   const slots=[],chips=[];
   rows.forEach((r,i)=>{
     const tr=mk('tr');
     KEYS.forEach(k=>{
-      const td=mk('td');
+      const td=mk('td');td.dataset.th=NAMES[k][0].toUpperCase()+NAMES[k].slice(1);
       if(r.g===k){td.className='given';td.textContent=r[k];if(r.ta)td.insertAdjacentHTML('beforeend',' <b class="ta" title="Triple Award only">TA</b>');}
       else{const s=mk('div','blank');td.appendChild(s);slots.push({id:i+'-'+k,el:s,answer:r[k],label:r[r.g]+': '+NAMES[k]});chips.push({id:'u'+i+k,text:r[k]});}
       tr.appendChild(td);
@@ -2026,7 +2039,7 @@ const SUN=IB?'☉':'Sun',LS='L<sub>'+SUN+'</sub>',RR=IB?'R':'r',RS=RR+'<sub>'+SU
 const WB=IB?2.9e-3:2.898e-3,WBS=IB?'2.9 × 10⁻³':'2.898 × 10⁻³';
 const LM='λ<sub>max</sub>';
 const rowQ=o=>{const n=o.cols.length,row=c=>'<span class="row-opt" style="--nc:'+n+'">'+c.map(x=>'<span>'+x+'</span>').join('')+'</span>';
-  return {title:o.title,ctx:o.ctx,q:o.q,pre:(o.pre||'')+'<div class="row-head" style="--nc:'+n+'" aria-hidden="true">'+o.cols.map(x=>'<span>'+x+'</span>').join('')+'</div>',
+  return {title:o.title,ctx:o.ctx,q:o.q,pre:(o.pre||'')+'<div class="row-head" style="--nc:'+n+'" aria-hidden="true">'+o.cols.map(x=>'<span>'+FR(x)+'</span>').join('')+'</div>',
     options:o.rows.map(r=>({text:row(r.c),correct:r.ok,why:r.why})),explain:o.explain};};
 
 /* ---- the HR diagram: luminosity (log, 10⁻⁴ to 10⁶ times the Sun's) against surface temperature (log, 40 000 K on the left
@@ -2113,12 +2126,12 @@ const SIG=5.67e-8,SIGS='5.67 × 10⁻⁸',LY=9.46e15;
 const STARS_T=[['Rigel',12100],['Sirius A',9940],['Vega',9600],['Procyon A',6530],['Arcturus',4290],['Aldebaran',3910],['Betelgeuse',3600],['Proxima Centauri',3040]];
 const wn_q1=rnd=>{const s=calcPick(rnd,STARS_T),T=s[1],l=st_r(WB/T*1e9);
   return {q:'The surface temperature of '+s[0]+' is '+st_f(T,4)+' K. The wavelength at the peak of its spectrum is',unit:'nm',answer:l,
-    working:'T = '+st_f(T,4)+' K<br>'+LM+' = ?||'+LM+'T = '+WBS+' m K<br>'+LM+' = [['+WBS+'|'+st_f(T,4)+']]<br>'+LM+' = '+st_s(l*1e-9)+' m = '+st_f(l)+' nm'};};
+    working:'T = '+st_f(T,4)+' K<br>'+LM+' = ?||'+LM+'T = '+WBS+' m K<br>'+LM+' × '+st_f(T,4)+' = '+WBS+'<br>'+LM+' = [['+WBS+'|'+st_f(T,4)+']]<br>'+LM+' = '+st_s(l*1e-9)+' m = '+st_f(l)+' nm'};};
 const wn_q2=rnd=>{const k=calcPick(rnd,['nm','um','f']);
   if(k==='f'){const f=calcPick(rnd,[3.10,3.60,4.20,5.50,6.40]),fs=f.toFixed(2),l=3e8/(f*1e14),T=st_r(WB/l);
     return {q:'The radiation from a star has its peak intensity at a frequency of '+fs+' × 10¹⁴ Hz. The surface temperature of the star is',unit:'K',answer:T,
       hints:['First find the peak wavelength from c = fλ, with c = 3.00 × 10⁸ m s⁻¹.','Then '+LM+'T = '+WBS+' m K.'],
-      working:'f = '+fs+' × 10¹⁴ Hz<br>c = 3.00 × 10⁸ m s⁻¹<br>T = ?||'+LM+' = [[c|f]] = [[3.00 × 10⁸|'+fs+' × 10¹⁴]]<br>'+LM+' = '+st_s(l)+' m<br>'+LM+'T = '+WBS+'<br>T = [['+WBS+'|'+st_s(l)+']]<br>T = '+st_f(T)+' K'};}
+      working:'f = '+fs+' × 10¹⁴ Hz<br>c = 3.00 × 10⁸ m s⁻¹<br>T = ?||c = f'+LM+'<br>3.00 × 10⁸ = '+fs+' × 10¹⁴ × '+LM+'<br>'+LM+' = [[3.00 × 10⁸|'+fs+' × 10¹⁴]]<br>'+LM+' = '+st_s(l)+' m<br>'+LM+'T = '+WBS+'<br>T = [['+WBS+'|'+st_s(l)+']]<br>T = '+st_f(T)+' K'};}
   if(k==='um'){const P=calcPick(rnd,[['A space probe measures the infrared radiation from the icy surface of a moon. Its peak is at',[24.0,32.0,40.0]],['A thermal camera on a drone finds that the radiation from a warm roof peaks at',[9.40,9.80,10.2]],['A rover on Mars measures the radiation from the ground. Its peak is at',[11.5,12.5,13.5]]]),
       l=calcPick(rnd,P[1]),ls=st_f(l),T=st_r(WB/(l*1e-6));
     return {q:P[0]+' '+ls+' μm. Treating the surface as a black body, its temperature is',unit:'K',answer:T,
@@ -2137,8 +2150,8 @@ const sb_q1=rnd=>{const s=calcPick(rnd,[['Proxima Centauri',1.07e8,3040],['Siriu
 const sb_q2=rnd=>{const s=calcPick(rnd,[['Rigel',4.6e31,12100],['Aldebaran',1.7e29,3910],['Vega',1.5e28,9600],['Polaris',4.8e29,6000],['Betelgeuse',4.8e31,3600]]),
     L=s[1],T=s[2],A=st_r(L/(SIG*Math.pow(T,4))),r=st_r(Math.sqrt(A/(4*Math.PI)));
   return {q:s[0]+' has a luminosity of '+st_s(L,2)+' W and a surface temperature of '+st_f(T,4)+' K. Its radius is',unit:'m',answer:r,
-    hints:['Rearrange L = σAT⁴ for the surface area A.','Then A = 4π'+RR+'², so '+RR+' = √(A ÷ 4π).'],
-    working:'L = '+st_s(L,2)+' W<br>T = '+st_f(T,4)+' K<br>σ = '+SIGS+' W m⁻² K⁻⁴<br>'+RR+' = ?||L = σAT⁴<br>A = [[L|σT⁴]] = [['+st_s(L,2)+'|'+SIGS+' × '+st_f(T,4)+'⁴]]<br>A = '+st_s(A)+' m²<br>A = 4π'+RR+'²<br>'+RR+' = √([[A|4π]]) = √([['+st_s(A)+'|4π]])<br>'+RR+' = '+st_s(r)+' m'};};
+    hints:['Put the numbers into L = σAT⁴ and find the surface area A.','Then use A = 4π'+RR+'² to find '+RR+'.'],
+    working:'L = '+st_s(L,2)+' W<br>T = '+st_f(T,4)+' K<br>σ = '+SIGS+' W m⁻² K⁻⁴<br>'+RR+' = ?||L = σAT⁴<br>'+st_s(L,2)+' = '+SIGS+' × A × '+st_f(T,4)+'⁴<br>A = [['+st_s(L,2)+'|'+SIGS+' × '+st_f(T,4)+'⁴]]<br>A = '+st_s(A)+' m²<br>A = 4π'+RR+'²<br>'+st_s(A)+' = 4π'+RR+'²<br>'+RR+' = √([['+st_s(A)+'|4π]])<br>'+RR+' = '+st_s(r)+' m'};};
 
 // Ratios with the Sun (T of the Sun 5800 K): L/LSun from r/rSun and T, then r/rSun from L/LSun and T.
 const rs_q1=rnd=>{const P=calcPick(rnd,[['A red giant',20,4500],['A red giant',50,4000],['A red supergiant',600,3500],['A blue main-sequence star',4.0,15000],['A white dwarf',0.012,9000]]),
@@ -2146,11 +2159,11 @@ const rs_q1=rnd=>{const P=calcPick(rnd,[['A red giant',20,4500],['A red giant',5
   return {q:P[0]+' has a radius '+st_g(k)+' times the Sun’s and a surface temperature of '+st_f(T,4)+' K. The surface temperature of the Sun is 5800 K. Its luminosity is how many times the Sun’s?',unit:'× the Sun’s',answer:L,
     hints:['L = σ4π'+RR+'²T⁴, so σ and 4π cancel in the ratio [[L|'+LS+']].','[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴.'],
     working:'[['+RR+'|'+RS+']] = '+st_g(k)+'<br>T = '+st_f(T,4)+' K<br>'+TS+' = 5800 K<br>[[L|'+LS+']] = ?||L = σ4π'+RR+'²T⁴<br>[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴<br>[[L|'+LS+']] = '+st_g(k)+'² × ([['+st_f(T,4)+'|5800]])⁴<br>[[L|'+LS+']] = '+st_n(k*k,3)+' × '+st_n(Math.pow(T/5800,4),3)+'<br>[[L|'+LS+']] = '+st_n(L)};};
-const rs_q2=rnd=>{const P=calcPick(rnd,[['Star X is on the main sequence. Its luminosity is',35,10000],['A red giant has a luminosity of',150,4300],['A blue supergiant has a luminosity of',1.0e4,20000],['A red dwarf has a luminosity of',0.0020,3100],['A white dwarf has a luminosity of',0.0030,12000]]),
-    k=P[1],T=P[2],r=st_r(Math.sqrt(k)*Math.pow(5800/T,2));
+const rs_q2=rnd=>{const P=calcPick(rnd,[['Star X is on the main sequence. Its luminosity is',35,10000],['A red giant has a luminosity of',150,4300],['A blue supergiant has a luminosity of',2.0e5,20000],['A red dwarf has a luminosity of',0.0020,3100],['A white dwarf has a luminosity of',0.0030,12000]]),
+    k=P[1],T=P[2],t4=Math.pow(T/5800,4),r=st_r(Math.sqrt(k)*Math.pow(5800/T,2));
   return {q:P[0]+' '+st_g(k)+' times the Sun’s, and its surface temperature is '+st_f(T,4)+' K. The surface temperature of the Sun is 5800 K. Its radius is how many times the Sun’s?',unit:'× the Sun’s',answer:r,
-    hints:['L = σ4π'+RR+'²T⁴, so σ and 4π cancel in the ratio [[L|'+LS+']].','[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴. Rearrange for [['+RR+'|'+RS+']].'],
-    working:'[[L|'+LS+']] = '+st_g(k)+'<br>T = '+st_f(T,4)+' K<br>'+TS+' = 5800 K<br>[['+RR+'|'+RS+']] = ?||[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴<br>[['+RR+'|'+RS+']] = √([[L|'+LS+']]) × ([['+TS+'|T]])²<br>[['+RR+'|'+RS+']] = √'+st_g(k)+' × ([[5800|'+st_f(T,4)+']])²<br>[['+RR+'|'+RS+']] = '+st_n(Math.sqrt(k),4)+' × '+st_n(Math.pow(5800/T,2),4)+'<br>[['+RR+'|'+RS+']] = '+st_n(r)};};
+    hints:['L = σ4π'+RR+'²T⁴, so σ and 4π cancel in the ratio [[L|'+LS+']].','[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴. Put in the numbers, then find [['+RR+'|'+RS+']].'],
+    working:'[[L|'+LS+']] = '+st_g(k)+'<br>T = '+st_f(T,4)+' K<br>'+TS+' = 5800 K<br>[['+RR+'|'+RS+']] = ?||[[L|'+LS+']] = ([['+RR+'|'+RS+']])² × ([[T|'+TS+']])⁴<br>'+st_g(k)+' = ([['+RR+'|'+RS+']])² × ([['+st_f(T,4)+'|5800]])⁴<br>'+st_g(k)+' = ([['+RR+'|'+RS+']])² × '+st_n(t4,4)+'<br>([['+RR+'|'+RS+']])² = [['+st_g(k)+'|'+st_n(t4,4)+']]<br>([['+RR+'|'+RS+']])² = '+st_n(k/t4,4)+'<br>[['+RR+'|'+RS+']] = '+st_n(r)};};
 
 // IB: b = L/4πd². The first kind finds b from L and d (in light years); the second rearranges for d, in light years.
 const br_q1=rnd=>{const s=calcPick(rnd,[['Sirius A',9.7e27,8.60],['Vega',1.5e28,25.0],['Arcturus',6.5e28,36.7],['Proxima Centauri',6.5e23,4.24],['Altair',4.1e27,16.7]]),
@@ -2161,8 +2174,8 @@ const br_q1=rnd=>{const s=calcPick(rnd,[['Sirius A',9.7e27,8.60],['Vega',1.5e28,
 const br_q2=rnd=>{const s=calcPick(rnd,[['A star',3.8e28,42],['A red giant',1.6e29,65],['A main-sequence star',2.4e27,18],['A blue giant',8.0e30,310]]),
     L=s[1],b=st_r(L/(4*Math.PI*Math.pow(s[2]*LY,2)),2),dm=st_r(Math.sqrt(L/(4*Math.PI*b))),d=st_r(dm/LY);
   return {q:s[0]+' of luminosity '+st_s(L,2)+' W has an apparent brightness of '+st_s(b,2)+' W m⁻² at the Earth. Its distance from the Earth is',unit:'ly',answer:d,
-    hints:['Rearrange b = [[L|4πd²]] for d: d = √([[L|4πb]]).','Then change metres into light years: 1 ly = 9.46 × 10¹⁵ m.'],
-    working:'L = '+st_s(L,2)+' W<br>b = '+st_s(b,2)+' W m⁻²<br>d = ?||b = [[L|4πd²]]<br>d = √([[L|4πb]]) = √([['+st_s(L,2)+'|4π × '+st_s(b,2)+']])<br>d = '+st_s(dm)+' m<br>d = [['+st_s(dm)+'|9.46 × 10¹⁵]] ly<br>d = '+st_f(d)+' ly'};};
+    hints:['Put the numbers into b = [[L|4πd²]], find d², then take the square root.','Then change metres into light years: 1 ly = 9.46 × 10¹⁵ m.'],
+    working:'L = '+st_s(L,2)+' W<br>b = '+st_s(b,2)+' W m⁻²<br>d = ?||b = [[L|4πd²]]<br>'+st_s(b,2)+' = [['+st_s(L,2)+'|4πd²]]<br>d² = [['+st_s(L,2)+'|4π × '+st_s(b,2)+']]<br>d² = '+st_s(L/(4*Math.PI*b),4)+' m²<br>d = '+st_s(dm)+' m<br>d = [['+st_s(dm)+'|9.46 × 10¹⁵]] ly<br>d = '+st_f(d)+' ly'};};
 
 // IB: d (parsec) = 1/p (arc-second). The first kind goes between p and d in parsecs; the second gives d in light years or metres.
 const px_q1=rnd=>{if(rnd()<0.5){const p=calcPick(rnd,[0.0500,0.0800,0.125,0.200,0.250,0.0400]),d=st_r(1/p);
@@ -2170,7 +2183,7 @@ const px_q1=rnd=>{if(rnd()<0.5){const p=calcPick(rnd,[0.0500,0.0800,0.125,0.200,
       working:'p = '+st_f(p)+' arc-second<br>d = ?||d = [[1|p]]<br>d = [[1|'+st_f(p)+']]<br>d = '+st_f(d)+' pc'};}
   const d=calcPick(rnd,[12.5,16.0,25.0,40.0,50.0,80.0]),p=st_r(1/d);
   return {q:'A star is '+st_f(d)+' pc from the Earth. Its parallax angle is',unit:'arc-second',answer:p,
-    working:'d = '+st_f(d)+' pc<br>p = ?||d = [[1|p]]<br>p = [[1|d]] = [[1|'+st_f(d)+']]<br>p = '+st_f(p)+' arc-second'};};
+    working:'d = '+st_f(d)+' pc<br>p = ?||d = [[1|p]]<br>'+st_f(d)+' = [[1|p]]<br>p = [[1|'+st_f(d)+']]<br>p = '+st_f(p)+' arc-second'};};
 const px_q2=rnd=>{const p=calcPick(rnd,[0.0950,0.152,0.286,0.0430,0.0620,0.198]),d=1/p;
   if(rnd()<0.5){const ly=st_r(d*3.26);
     return {q:'The parallax angle of a star is '+st_f(p)+' arc-second. Its distance from the Earth in light years is',unit:'ly',answer:ly,hints:['1 pc = 3.26 ly.'],
@@ -2195,12 +2208,12 @@ const fu_q2=rnd=>{if(rnd()<0.5){const s=calcPick(rnd,[['The Sun',3.83e26],['Siri
       E=26.7*1.60e-13,n=st_r(s[1]/E);
     return {q:s[0]+' has a luminosity of '+st_s(s[1],s[1]===3.83e26?3:2)+' W. Each helium nucleus it makes from four protons releases 26.7 MeV. The number of helium nuclei made each second is',unit:'s⁻¹',answer:n,
       hints:['Change MeV into J: 1 MeV = 1.60 × 10⁻¹³ J.','The luminosity is the energy given out each second.'],
-      working:'L = '+st_s(s[1],s[1]===3.83e26?3:2)+' W<br>E = 26.7 MeV = 26.7 × 1.60 × 10⁻¹³ J<br>E = '+st_s(E)+' J<br>n = ?||n = [[L|E]]<br>n = [['+st_s(s[1],s[1]===3.83e26?3:2)+'|'+st_s(E)+']]<br>n = '+st_s(n)+' s⁻¹'};}
+      working:'L = '+st_s(s[1],s[1]===3.83e26?3:2)+' W<br>E = 26.7 MeV = 26.7 × 1.60 × 10⁻¹³ J<br>E = '+st_s(E)+' J<br>n = ?||L = nE<br>'+st_s(s[1],s[1]===3.83e26?3:2)+' = n × '+st_s(E)+'<br>n = [['+st_s(s[1],s[1]===3.83e26?3:2)+'|'+st_s(E)+']]<br>n = '+st_s(n)+' s⁻¹'};}
   const s=calcPick(rnd,[['The Sun',1.5e30,0.10,3.83e26],['A star of twice the Sun’s mass',3.0e30,0.12,6.5e27],['A red dwarf',2.4e29,0.40,1.2e25]]),
     E=st_r(s[1]*s[2]*6.4e14),t=st_r(E/s[3]),y=st_r(t/3.16e7);
   return {q:s[0]+' contains '+st_s(s[1],2)+' kg of hydrogen, and '+Math.round(s[2]*100)+'% of it will be fused into helium while the star is on the main sequence. Fusing 1 kg of hydrogen into helium releases 6.4 × 10¹⁴ J. The star’s luminosity is '+st_s(s[3],s[3]===3.83e26?3:2)+' W and stays about the same. 1 year = 3.16 × 10⁷ s. The time the star spends on the main sequence is',unit:'years',answer:y,
-    hints:['Find the total energy released: the mass fused × 6.4 × 10¹⁴ J kg⁻¹.','Time = energy ÷ luminosity (the energy given out each second), then change seconds into years.'],
-    working:'mass fused = '+Math.round(s[2]*100)+'% of '+st_s(s[1],2)+' kg<br>L = '+st_s(s[3],s[3]===3.83e26?3:2)+' W<br>t = ?||E = '+s[2]+' × '+st_s(s[1],2)+' × 6.4 × 10¹⁴<br>E = '+st_s(E)+' J<br>t = [[E|L]] = [['+st_s(E)+'|'+st_s(s[3],s[3]===3.83e26?3:2)+']]<br>t = '+st_s(t)+' s<br>t = [['+st_s(t)+'|3.16 × 10⁷]]<br>t = '+st_s(y)+' years'};};
+    hints:['Find the total energy released: the mass fused × 6.4 × 10¹⁴ J kg⁻¹.','Luminosity = [[energy|time]] (the energy given out each second). Find the time in seconds, then change it into years.'],
+    working:'mass fused = '+Math.round(s[2]*100)+'% of '+st_s(s[1],2)+' kg<br>L = '+st_s(s[3],s[3]===3.83e26?3:2)+' W<br>t = ?||E = '+s[2]+' × '+st_s(s[1],2)+' × 6.4 × 10¹⁴<br>E = '+st_s(E)+' J<br>L = [[E|t]]<br>'+st_s(s[3],s[3]===3.83e26?3:2)+' = [['+st_s(E)+'|t]]<br>t = [['+st_s(E)+'|'+st_s(s[3],s[3]===3.83e26?3:2)+']]<br>t = '+st_s(t)+' s<br>t = [['+st_s(t)+'|3.16 × 10⁷]]<br>t = '+st_s(y)+' years'};};
 {
   $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> σ = '+SIGS+' W m⁻² K⁻⁴; '+LM+'T = '+WBS+' m K; c = 3.00 × 10⁸ m s⁻¹'+(IB?'; 1 ly = 9.46 × 10¹⁵ m; 1 pc = 3.26 ly; 1 u = 931.5 MeV c⁻²; 1 MeV = 1.60 × 10⁻¹³ J':'')+'.<br>Where an answer has a × 10 box, type the power of ten in it. Give answers to 3 s.f.</p>');
   calcAct('calc',IB?'Wien’s displacement law':'Wien’s law','',Object.assign([calcFix(wn_q1,1)],{cycle:[wn_q1,wn_q2]}),null,LM+'T = '+WBS+' m K');
@@ -2293,7 +2306,7 @@ if(IB)quickCheck('explain','Which statement is correct?',[
       {text:'The high density gives the nuclei enough kinetic energy, and the high temperature makes collisions frequent.',why:'That is the wrong way round: temperature is a measure of the kinetic energy of the nuclei; density is how many there are in each cubic metre.'},
       {text:'The high temperature removes the electrons from the atoms, which lets the nuclei attract each other.',why:'Nuclei are all positive, so they always repel. Only at a very high speed can two of them get close enough for the strong force to join them.'}],
     explain:'Nuclei are positive, so they repel. At a high temperature they move fast enough (high kinetic energy) to overcome the repulsion and get close enough to fuse. A high density means many nuclei in each cubic metre, so collisions are frequent and fusion is likely.'},
-  {title:'Heavier elements',q:'Why are elements heavier than carbon made by fusion only in the cores of very massive stars?',
+  {title:'Heavier elements',q:'Why are elements heavier than oxygen made by fusion only in the cores of very massive stars?',
     options:[{text:'Heavier nuclei have a larger charge, so they repel more strongly and need a higher core temperature, which only a very massive star reaches.',correct:true},
       {text:'Heavier nuclei are slower at the same temperature, so they need a longer time in the core than a star like the Sun has.',why:'The problem is the repulsion between nuclei of larger charge, which needs a much higher temperature, not more time.'},
       {text:'Only a very massive star has heavy elements in it when it forms.',why:'Stars form mostly from hydrogen and helium. Massive stars make the heavier elements themselves, by fusion at very high core temperatures.'},
@@ -2323,17 +2336,17 @@ if(IB)quickCheck('explain','Which statement is correct?',[
     return '<span class="qc-graph">'+mgraph({xMin:0,xMax:2000,yMin:0,yMax:1.2,pts:P,xTicks:[0,500,1000,1500,2000],yTicks:[],W:440,H:250,extra:ex,
       xLabel:'wavelength / nm',yLabel:'intensity at the Earth',label:'Intensity against wavelength for stars P and Q: P peaks at about 360 nanometres and is lower; Q peaks at about 580 nanometres and is higher'}).svg+'</span>';})();
   const qs=[
-    rowQ({title:'A red supergiant',ctx:'Antares is a red supergiant. It is about 10 000 times as luminous as the Sun.',q:'Which row compares Antares with the Sun?',cols:['Surface temperature','Surface area'],
+    rowQ({title:'A red supergiant',ctx:'Antares is a red supergiant. It is about 75 000 times as luminous as the Sun.',q:'Which row compares Antares with the Sun?',cols:['Surface temperature','Surface area'],
       rows:[{c:['lower','larger'],ok:true},
         {c:['higher','larger'],why:'Antares is red, so the peak of its spectrum is at a longer wavelength than the Sun’s: by Wien’s law its surface is cooler.'},
         {c:['lower','smaller'],why:'Antares is far more luminous than the Sun even though it is cooler, so by L = σAT⁴ its surface area must be much larger.'},
         {c:['the same','larger'],why:'A star’s colour depends on its surface temperature: a red star is cooler than the yellow-white Sun.'}],
-      explain:'Red means a long peak wavelength, so a low surface temperature ('+LM+'T is constant). Each square metre of a cooler surface gives out less power (σT⁴), so to be 10 000 times as luminous Antares must have a far larger surface area.'}),
+      explain:'Red means a long peak wavelength, so a low surface temperature ('+LM+'T is constant). Each square metre of a cooler surface gives out less power (σT⁴), so to be 75 000 times as luminous Antares must have a far larger surface area.'}),
     rowQ({title:'From red giant to white dwarf',ctx:'At the end of its life a red giant loses its outer layers and becomes a white dwarf.',q:'Which row shows what happens to the star?',cols:['Diameter','Surface temperature'],
       rows:[{c:['decreases','increases'],ok:true},
         {c:['decreases','decreases'],why:'The white dwarf is the hot, exposed core. Its surface is much hotter than the red giant’s cool outer layers: white, not red.'},
         {c:['increases','increases'],why:'The outer layers drift away into space, and the core that is left is tiny, about the size of the Earth.'},
-        {c:['stays the same','increases'],why:'A red giant is hundreds of times the diameter of a white dwarf: the star shrinks enormously.'}],
+        {c:['stays the same','increases'],why:'A red giant is thousands of times the diameter of a white dwarf: the star shrinks enormously.'}],
       explain:'The outer layers drift away and the hot, dense core is left: a white dwarf, about the size of the Earth. So the diameter decreases and the surface temperature increases; its luminosity is far lower because its surface area is so small.'}),
     rowQ({title:'Up the main sequence',ctx:'Star M is near the top of the main sequence.',q:'Which row compares star M with the Sun?',cols:['Mass','Surface temperature','Time on the main sequence'],
       rows:[{c:['greater','higher','shorter'],ok:true},
@@ -2348,7 +2361,7 @@ if(IB)quickCheck('explain','Which statement is correct?',[
         {c:['higher','higher'],why:'The two stars are the same distance away, so the one that gives out more power gives the larger area under its curve: Q.'},
         {c:['the same','lower'],why:'The peaks are at different wavelengths, so the temperatures are different: the shorter the peak wavelength, the hotter the star.'}],
       explain:'P peaks at a shorter wavelength, so by '+(IB?'Wien’s displacement law':'Wien’s law')+' P is hotter. At the same distance, the area under each curve shows the power received, so P, with the smaller area, has the lower luminosity. Hotter but less luminous means P must be smaller than Q.'}),
-    IB?rowQ({title:'Same temperature, more luminous',ctx:'Stars X and Y have the same surface temperature. X is 100 times as luminous as Y.',q:'Which row is correct?',cols:['Radius of X ÷ radius of Y','Peak wavelength of X'],
+    IB?rowQ({title:'Same temperature, more luminous',ctx:'Stars X and Y have the same surface temperature. X is 100 times as luminous as Y.',q:'Which row is correct?',cols:['[[radius of X|radius of Y]]','Peak wavelength of X'],
       rows:[{c:['10','the same as Y’s'],ok:true},
         {c:['100','the same as Y’s'],why:'L = σ4πR²T⁴ with T the same, so L ∝ R². R increases by √100 = 10.'},
         {c:['10','shorter than Y’s'],why:'The peak wavelength depends only on the temperature ('+LM+'T is constant), and the temperatures are the same.'},
@@ -2370,16 +2383,16 @@ const fq=qs=>qs.map(q=>Object.assign(q,{q:FR(q.q)}));
 quickCheck('ratio','Ratios',fq(IB?[
   {title:'Radius from luminosity and temperature',ctx:'Star X has luminosity L, surface temperature T and radius R.',q:'Star Y has luminosity 100L and surface temperature 2T. What is the radius of Y?',
     options:[{text:'2.5R',correct:true},
-      {text:'25R',why:'L ∝ R²T⁴, so R ∝ √L ÷ T². √100 = 10, and T² gives 2² = 4: 10 ÷ 4 = 2.5.'},
-      {text:'5R',why:'The temperature is squared in R ∝ √L ÷ T²: divide √100 = 10 by 2² = 4, not by 2.'},
-      {text:'6.25R',why:'That is 100 ÷ 2⁴ = 6.25, which is R². Take the square root: R ∝ √L ÷ T².'}],
-    explain:'L = σ4πR²T⁴, so R ∝ √L ÷ T². R<sub>Y</sub> = R × √100 ÷ 2² = R × 10 ÷ 4 = 2.5R.'},
+      {text:'25R',why:'L ∝ R²T⁴, so R ∝ [[√L|T²]]. √100 = 10, and T² gives 2² = 4: [[10|4]] = 2.5.'},
+      {text:'5R',why:'The temperature is squared in R ∝ [[√L|T²]]: divide √100 = 10 by 2² = 4, not by 2.'},
+      {text:'6.25R',why:'That is [[100|2⁴]] = 6.25, which is R². Take the square root: R ∝ [[√L|T²]].'}],
+    explain:'L = σ4πR²T⁴, so R ∝ [[√L|T²]]. R<sub>Y</sub> = R × [[√100|2²]] = R × [[10|4]] = 2.5R.'},
   {title:'A small rise in temperature',q:'A star’s surface temperature rises from 3000 K to 3300 K. By what factor does the power it gives out from each square metre increase?',
     options:[{text:'1.46',correct:true},
       {text:'1.10',why:'The power per square metre is σT⁴, not σT: 1.1⁴ = 1.46.'},
       {text:'1.21',why:'That is 1.1². The power per square metre goes as T⁴: 1.1⁴ = 1.46.'},
-      {text:'0.68',why:'That is 3000⁴ ÷ 3300⁴, upside down. The hotter star gives out more: (3300/3000)⁴.'}],
-    explain:'Power per square metre = σT⁴, so the factor is (3300 ÷ 3000)⁴ = 1.1⁴ = 1.46.'},
+      {text:'0.68',why:'That is [[3000⁴|3300⁴]], upside down. The hotter star gives out more: ([[3300|3000]])⁴.'}],
+    explain:'Power per square metre = σT⁴, so the factor is ([[3300|3000]])⁴ = 1.1⁴ = 1.46.'},
   {title:'Three times as hot',q:'Star A has a surface temperature three times that of star B. What is [['+LM+' of A|'+LM+' of B]]?',
     options:[{text:'[[1|3]]',correct:true},
       {text:'3',why:LM+'T is constant, so the hotter star has the shorter peak wavelength.'},
@@ -2415,8 +2428,8 @@ quickCheck('ratio','Ratios',fq(IB?[
     options:[{text:'1.46',correct:true},
       {text:'1.10',why:'The power per square metre is σT⁴, not σT: 1.1⁴ = 1.46.'},
       {text:'1.21',why:'That is 1.1². The power per square metre goes as T⁴: 1.1⁴ = 1.46.'},
-      {text:'0.68',why:'That is 3000⁴ ÷ 3300⁴, upside down. The hotter star gives out more: (3300/3000)⁴.'}],
-    explain:'Power per square metre = σT⁴, so the factor is (3300 ÷ 3000)⁴ = 1.1⁴ = 1.46.'},
+      {text:'0.68',why:'That is [[3000⁴|3300⁴]], upside down. The hotter star gives out more: ([[3300|3000]])⁴.'}],
+    explain:'Power per square metre = σT⁴, so the factor is ([[3300|3000]])⁴ = 1.1⁴ = 1.46.'},
   {title:'Three times as hot',q:'Star A has a surface temperature three times that of star B. What is [['+LM+' of A|'+LM+' of B]]?',
     options:[{text:'[[1|3]]',correct:true},
       {text:'3',why:LM+'T is constant, so the hotter star has the shorter peak wavelength.'},

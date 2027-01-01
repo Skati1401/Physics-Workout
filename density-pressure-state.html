@@ -1344,7 +1344,8 @@ function createReorder(cfg){
     sync();
   }
   function sync(){order.forEach((id,i)=>{list.appendChild(rows[id]);rows[id].querySelector('.reorder-pos').textContent=i+1;});}
-  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();}
+  // moving a row in the page drops the focus, so it goes back on the button that was pressed (keyboard users)
+  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();rows[id].querySelectorAll('.mv button')[d<0?0:1].focus();}
   function check(){
     if(done)return;
     const n=valid(order),t=cfg.constraints.length;
@@ -1939,6 +1940,8 @@ function wordBox(panel,title,parts,extras){
    on, Check marks it as the mark scheme does (one note per marking point), Show answer appears after a wrong Check.
    cfg.kind gives the drawing: init(task) → state, draw(g, task, state, api), check(task, state) → {ok, notes:[[ok, text]]}, answer(task) → state.
    Saved: which tasks are right (1) or shown (2). */
+// The source shows to students only when no reserved 4PH1 paper (2021 on) is in it (Alex, 1 Jan 2027); in reviewer mode it always shows.
+const REVIEWER=(()=>{try{return localStorage.getItem('pw-reviewer')==='1';}catch(e){return false;}})();
 function createDrawTasks(cfg){
   const host=cfg.host,tasks=cfg.tasks,K=cfg.kind,NS='http://www.w3.org/2000/svg';
   host.classList.add('dt');
@@ -1959,7 +1962,7 @@ function createDrawTasks(cfg){
   }
   function go(i){
     cur=(i+tasks.length)%tasks.length;T=tasks[cur];locked=status[cur]>0;st=locked?K.answer(T):K.init(T);
-    q.innerHTML=FR(T.q)+(T.src?'<span class="dt-src">Modelled on '+T.src+'</span>':'');
+    q.innerHTML=FR(T.q)+(T.src&&(REVIEWER||!/\b20(2[1-9]|[3-9]\d)\b/.test(T.src))?'<span class="dt-src">Modelled on '+T.src+'</span>':'');
     notes.innerHTML='';ans.off();
     b.say(status[cur]===1?'Done: this one was right.':status[cur]===2?'Answer shown.':'',status[cur]===1?'good':'');
     svg.setAttribute('aria-label',T.aria||'The diagram');render();

@@ -379,6 +379,17 @@ table.units tr:last-child td{border-bottom:0}
 table.units td.given{font-weight:600;padding-left:10px;background:var(--accent-soft);color:var(--ink)}
 table.units td.given b.ta{font:500 11px var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 table.units .blank{width:100%;min-width:100px;margin:0}
+/* narrow screens: each row of a table to fill in becomes a small block with every cell named, so nothing is off the side */
+@media (max-width:760px){
+.table-scroll:has(>table.stack){overflow-x:visible}
+table.units.stack{min-width:0}
+table.stack,table.stack tbody,table.stack td{display:block}
+table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:6px 8px 8px;border-bottom:1px solid var(--panel-border)}
+table.stack tr:last-child{border-bottom:0}
+table.units.stack td{height:auto;padding:4px 6px;border-bottom:0;border-radius:6px}
+table.stack td::before{content:attr(data-th);display:block;font:500 11px var(--f-mono);color:var(--ink-soft);margin-bottom:3px}
+}
 .bins{display:grid;gap:12px}
 .bins-2{grid-template-columns:repeat(2,minmax(0,1fr))} .bins-3{grid-template-columns:repeat(3,minmax(0,1fr))} .bins-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:640px){.bins-3,.bins-4{grid-template-columns:minmax(0,1fr)}}
@@ -596,6 +607,7 @@ svg text{font-family:var(--f-mono)}
 .graph-split{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:16px 22px;align-items:start}
 @media (max-width:900px){.graph-split{grid-template-columns:minmax(0,1fr)}.graph-split>.graph-fig{max-width:520px}}
 .graph-split .calc-inputs{grid-template-columns:minmax(0,1fr)}
+.graph-split .calc-inputs~.bar{margin-top:12px}
 .graph-split:has(.diag),.graph-split:has(.data-wrap){grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
 @media (max-width:900px){.graph-split:has(.diag),.graph-split:has(.data-wrap){grid-template-columns:minmax(0,1fr)}}
 .graph-fig .diag{width:300px;max-width:100%}
@@ -1444,7 +1456,8 @@ function createReorder(cfg){
     sync();
   }
   function sync(){order.forEach((id,i)=>{list.appendChild(rows[id]);rows[id].querySelector('.reorder-pos').textContent=i+1;});}
-  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();}
+  // moving a row in the page drops the focus, so it goes back on the button that was pressed (keyboard users)
+  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();rows[id].querySelectorAll('.mv button')[d<0?0:1].focus();}
   function check(){
     if(done)return;
     const n=valid(order),t=cfg.constraints.length;
@@ -1791,14 +1804,14 @@ function clozeAct(panel,title,intro,parts,distractors,o){
 function unitsAct(panel,intro,rows,extras){
   const body=act(panel,'Quantity, symbol, unit','Complete the table',intro);
   const KEYS=['q','s','u','us'],NAMES={q:'quantity',s:'symbol',u:'unit',us:'unit symbol'};
-  const wrap=mk('div','table-scroll'),tbl=mk('table','units');
+  const wrap=mk('div','table-scroll'),tbl=mk('table','units stack');
   tbl.innerHTML='<thead><tr><th>Quantity</th><th>Symbol</th><th>Unit</th><th>Unit symbol</th></tr></thead>';
   const tb=mk('tbody');tbl.appendChild(tb);wrap.appendChild(tbl);
   const slots=[],chips=[];
   rows.forEach((r,i)=>{
     const tr=mk('tr');
     KEYS.forEach(k=>{
-      const td=mk('td');
+      const td=mk('td');td.dataset.th=NAMES[k][0].toUpperCase()+NAMES[k].slice(1);
       if(r.g===k){td.className='given';td.textContent=r[k];if(r.ta)td.insertAdjacentHTML('beforeend',' <b class="ta" title="Triple Award only">TA</b>');}
       else{const s=mk('div','blank');td.appendChild(s);slots.push({id:i+'-'+k,el:s,answer:r[k],label:r[r.g]+': '+NAMES[k]});chips.push({id:'u'+i+k,text:r[k]});}
       tr.appendChild(td);
@@ -2113,7 +2126,7 @@ const hl_chain=(a,n)=>{const out=[a];for(let k=0;k<n;k++){a/=2;out.push(a);}retu
 // a starting value that halves n times to a whole number
 const hl_start=(rnd,n,list)=>calcPick(rnd,list.filter(a=>a%Math.pow(2,n)===0));
 const HL_UNITS=[['min','min',[2,3,4,5,6,8,10,15,20]],['hours','hours',[2,3,4,5,6,8,12]],['days','days',[2,3,4,5,6,8]],['s','s',[10,15,20,30,40]]];
-const HL_WHAT=['A source’s','A sample’s','A radioactive tracer’s','The school source’s'];
+const HL_WHAT=['A source’s','A sample’s','A radioactive tracer’s','A radioactive gas’s'];
 // Two questions (11 Nov 2026): the first finds the half-life, or the time to fall to a value, from the number of halvings;
 // the second needs a unit change (minutes to seconds, days to hours) or works backwards to the start. New problems changes
 // the numbers, the units and which quantity is asked for.
@@ -2128,7 +2141,7 @@ const hl_q2=rnd=>{if(rnd()<0.5){const c=calcPick(rnd,[[10,1],[15,1],[20,1],[30,2
     return {q:calcPick(rnd,['A sample','A small source','A sample of a radioactive gas'])+' has '+hl_n(N0)+' undecayed nuclei. Its half-life is '+T+' s. The number left after '+tw+' is',unit:'',answer:Nl,
       hints:['Change '+tw+' into seconds.','Number of half-lives = [[time|half-life]].','Halve the number once for each half-life.'],
       working:hl_w(['nuclei at the start = '+hl_n(N0),'half-life = '+T+' s','time = '+hl_n(tm)+' min = '+ts+' s','number left = ?'],['number of half-lives = [['+ts+'|'+T+']]','number of half-lives = '+n,hl_chain(N0,n),'number left = '+hl_n(Nl)])};}
-  const c=calcPick(rnd,[[6,1],[8,2],[12,2],[12,1.5],[6,2],[8,1]]),T=c[0],d=c[1],th=d*24,n=th/T,A=calcPick(rnd,[25,50,60,75,100,125]),A0=A*Math.pow(2,n),dw=d===1?'1 day':hl_n(d)+' days';
+  const c=calcPick(rnd,[[6,1],[8,2],[12,2],[12,1.5],[8,1]]),T=c[0],d=c[1],th=d*24,n=th/T,A=calcPick(rnd,[25,50,60,75,100,125]),A0=A*Math.pow(2,n),dw=d===1?'1 day':hl_n(d)+' days';
   return {q:'A medical tracer has a half-life of '+T+' hours. '+dw[0].toUpperCase()+dw.slice(1)+' after it is made, its activity is '+hl_n(A)+' MBq. Its activity when it was made was',unit:'MBq',answer:A0,
     hints:['Change '+dw+' into hours.','Number of half-lives = [[time|half-life]].','Work backwards: double the activity once for each half-life.'],
     working:hl_w(['half-life = '+T+' h','time = '+hl_n(d)+' × 24 = '+th+' h','activity now = '+hl_n(A)+' MBq','activity at the start = ?'],['number of half-lives = [['+th+'|'+T+']]','number of half-lives = '+n,'double '+n+' times: '+Array.from({length:n+1},(_,i)=>hl_n(A*Math.pow(2,i))).join(' → '),'activity at the start = '+hl_n(A0)+' MBq'])};};
@@ -2158,7 +2171,7 @@ predictAct('uses','The most dangerous inside the body','Decide first, then see t
   ],
   explain:'Inside the body, alpha particles are absorbed by nearby cells and are the most strongly ionising, so they cause the most damage. Outside the body, alpha is stopped by the skin, and gamma is the bigger danger.'});
 { // Which Isotope? (TODO 9f): the game, framed from animations/isotope-choice.html, opening on its Questions
-  const body=act('uses','Explore','Which isotope?','Read the job, pick the isotope from the cards (what it emits and its half-life) and press Check to watch it do the job, or go wrong. Then choose the reasons that would score marks.');
+  const body=act('uses','Explore','Which isotope?','Three rounds: choose the radiation, then the half-life, then the isotope, and give the reasons that score marks.');
   body.innerHTML='<iframe class="anim-frame" src="animations/isotope-choice.html?embed&level=igcse&show=predict" title="Which Isotope? game: pick the radioactive isotope for a job, watch it work, then give the reasons" loading="lazy"></iframe><p class="anim-open"><a href="animations/isotope-choice.html?level=igcse">Open the Which Isotope? animation full screen &rarr;</a></p>';
 }
 // 22 Dec 2026 (18n): the Match “Uses of radioactivity” was cut: the game deals the same five jobs and marks the reasons.

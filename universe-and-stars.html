@@ -404,6 +404,17 @@ table.units tr:last-child td{border-bottom:0}
 table.units td.given{font-weight:600;padding-left:10px;background:var(--accent-soft);color:var(--ink)}
 table.units td.given b.ta{font:500 11px var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
 table.units .blank{width:100%;min-width:100px;margin:0}
+/* narrow screens: each row of a table to fill in becomes a small block with every cell named, so nothing is off the side */
+@media (max-width:760px){
+.table-scroll:has(>table.stack){overflow-x:visible}
+table.units.stack{min-width:0}
+table.stack,table.stack tbody,table.stack td{display:block}
+table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:6px 8px 8px;border-bottom:1px solid var(--panel-border)}
+table.stack tr:last-child{border-bottom:0}
+table.units.stack td{height:auto;padding:4px 6px;border-bottom:0;border-radius:6px}
+table.stack td::before{content:attr(data-th);display:block;font:500 11px var(--f-mono);color:var(--ink-soft);margin-bottom:3px}
+}
 .bins{display:grid;gap:12px}
 .bins-2{grid-template-columns:repeat(2,minmax(0,1fr))} .bins-3{grid-template-columns:repeat(3,minmax(0,1fr))} .bins-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:640px){.bins-3,.bins-4{grid-template-columns:minmax(0,1fr)}}
@@ -611,6 +622,7 @@ svg text{font-family:var(--f-mono)}
 .graph-split{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:16px 22px;align-items:start}
 @media (max-width:900px){.graph-split{grid-template-columns:minmax(0,1fr)}.graph-split>.graph-fig{max-width:520px}}
 .graph-split .calc-inputs{grid-template-columns:minmax(0,1fr)}
+.graph-split .calc-inputs~.bar{margin-top:12px}
 .graph-split:has(.diag),.graph-split:has(.data-wrap){grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
 @media (max-width:900px){.graph-split:has(.diag),.graph-split:has(.data-wrap){grid-template-columns:minmax(0,1fr)}}
 .graph-fig .diag{width:300px;max-width:100%}
@@ -758,7 +770,7 @@ const raf=f=>requestAnimationFrame(f);
 
 // Unit 8's Units and Key Terms tabs moved to unit-8-units-and-terms.html (Alex, 12 Nov 2026), so old links go there.
 try{const to={units:'unit-8-units-and-terms.html#units',terms:'unit-8-units-and-terms.html#terms'}[location.hash.slice(1)];if(to){location.replace(to);return;}}catch(e){}
-const STORE_KEY='unit8a-v6',OLD_STORE_KEY='unit8a-v5';
+const STORE_KEY='unit8a-v7',OLD_STORE_KEY='unit8a-v6';
 const TAB_IDS=['overview','universe','orbits','orbital','colour','lifecycle','hr','sumup'];
 let activeTab='overview';
 const reflowers=[];
@@ -1415,7 +1427,8 @@ function createReorder(cfg){
     sync();
   }
   function sync(){order.forEach((id,i)=>{list.appendChild(rows[id]);rows[id].querySelector('.reorder-pos').textContent=i+1;});}
-  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();}
+  // moving a row in the page drops the focus, so it goes back on the button that was pressed (keyboard users)
+  function move(id,d){if(done)return;const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;order.splice(i,1);order.splice(j,0,id);sync();rows[id].querySelectorAll('.mv button')[d<0?0:1].focus();}
   function check(){
     if(done)return;
     const n=valid(order),t=cfg.constraints.length;
@@ -1773,14 +1786,14 @@ function clozeAct(panel,title,intro,parts,distractors,o){
 function unitsAct(panel,intro,rows,extras){
   const body=act(panel,'Quantity, symbol, unit','Complete the table',intro);
   const KEYS=['q','s','u','us'],NAMES={q:'quantity',s:'symbol',u:'unit',us:'unit symbol'};
-  const wrap=mk('div','table-scroll'),tbl=mk('table','units');
+  const wrap=mk('div','table-scroll'),tbl=mk('table','units stack');
   tbl.innerHTML='<thead><tr><th>Quantity</th><th>Symbol</th><th>Unit</th><th>Unit symbol</th></tr></thead>';
   const tb=mk('tbody');tbl.appendChild(tb);wrap.appendChild(tbl);
   const slots=[],chips=[];
   rows.forEach((r,i)=>{
     const tr=mk('tr');
     KEYS.forEach(k=>{
-      const td=mk('td');
+      const td=mk('td');td.dataset.th=NAMES[k][0].toUpperCase()+NAMES[k].slice(1);
       if(r.g===k){td.className='given';td.textContent=r[k];if(r.ta)td.insertAdjacentHTML('beforeend',' <b class="ta" title="Triple Award only">TA</b>');}
       else{const s=mk('div','blank');td.appendChild(s);slots.push({id:i+'-'+k,el:s,answer:r[k],label:r[r.g]+': '+NAMES[k]});chips.push({id:'u'+i+k,text:r[k]});}
       tr.appendChild(td);
@@ -1990,19 +2003,19 @@ const or_sf=(x,n)=>+(+x).toPrecision(n);
 const ov_q1=rnd=>{const c=calcPick(rnd,[['The International Space Station',7700,6.77],['The Hubble Space Telescope',7590,6.92],['A weather satellite',7450,7.18],['An Earth-observation satellite',7500,7.08]]);
   const r=c[2]*1e6,T=2*Math.PI*r/c[1],Ts=Math.round(T);
   if(rnd()<0.5)return {q:c[0]+' moves at '+or_n(c[1])+' m/s at an orbital radius of '+or_sci(c[2],6)+' m. Its time period is',unit:'s',answer:Ts,
-    working:or_w(['v = '+or_n(c[1])+' m/s','r = '+or_sci(c[2],6)+' m','T = ?'],['v = [[2 × π × r|T]]',or_n(c[1])+' = [[2 × π × '+or_sci(c[2],6)+'|T]]',or_n(c[1])+'T = 2 × π × '+or_sci(c[2],6),'T = [[2 × π × '+or_sci(c[2],6)+'|'+or_n(c[1])+']]','T = '+or_n(Ts)+' s'])};
+    working:or_w(['v = '+or_n(c[1])+' m/s','r = '+or_sci(c[2],6)+' m','T = ?'],['v = [[2πr|T]]',or_n(c[1])+' = [[2 × π × '+or_sci(c[2],6)+'|T]]',or_n(c[1])+'T = 2 × π × '+or_sci(c[2],6),'T = [[2 × π × '+or_sci(c[2],6)+'|'+or_n(c[1])+']]','T = '+or_n(Ts)+' s'])};
   const T2=calcPick(rnd,[5400,5600,6000]),v=c[1],r2=v*T2/(2*Math.PI),rs=or_sf(r2/1e6,3);
   return {q:c[0]+' moves at '+or_n(v)+' m/s and takes '+or_n(T2)+' s to go once round the Earth. Its orbital radius is',unit:'× 10⁶ m',answer:rs,
-    working:or_w(['v = '+or_n(v)+' m/s','T = '+or_n(T2)+' s','r = ?'],['v = [[2 × π × r|T]]',or_n(v)+' = [[2 × π × r|'+or_n(T2)+']]',or_n(v)+' × '+or_n(T2)+' = 2 × π × r','r = [['+or_n(v*T2)+'|2 × π]]','r = '+rs+' × 10⁶ m'])};};
+    working:or_w(['v = '+or_n(v)+' m/s','T = '+or_n(T2)+' s','r = ?'],['v = [[2πr|T]]',or_n(v)+' = [[2πr|'+or_n(T2)+']]',or_n(v)+' × '+or_n(T2)+' = 2πr','r = [['+or_n(v*T2)+'|2 × π]]','r = '+rs+' × 10⁶ m'])};};
 const ov_q2=rnd=>{if(rnd()<0.5){const c=calcPick(rnd,[['A geostationary satellite',24,4.22,7],['A GPS satellite',12,2.66,7],['A satellite',8,2.03,7],['A satellite',6,1.28,7]]);
     const T=c[1]*3600,v=Math.round(2*Math.PI*c[2]*Math.pow(10,c[3])/T);
     return {q:c[0]+' orbits once every '+c[1]+' hours at a radius of '+or_sci(c[2],c[3])+' m. Its orbital speed is',unit:'m/s',answer:v,
-      hints:['Change '+c[1]+' hours into seconds: × 60 × 60.','Then v = [[2 × π × r|T]].'],
-      working:or_w(['T = '+c[1]+' h = '+c[1]+' × 60 × 60 = '+or_n(T)+' s','r = '+or_sci(c[2],c[3])+' m','v = ?'],['v = [[2 × π × r|T]]','v = [[2 × π × '+or_sci(c[2],c[3])+'|'+or_n(T)+']]','v = '+or_n(v)+' m/s'])};}
+      hints:['Change '+c[1]+' hours into seconds: × 60 × 60.','Then v = [[2πr|T]].'],
+      working:or_w(['T = '+c[1]+' h = '+c[1]+' × 60 × 60 = '+or_n(T)+' s','r = '+or_sci(c[2],c[3])+' m','v = ?'],['v = [[2πr|T]]','v = [[2 × π × '+or_sci(c[2],c[3])+'|'+or_n(T)+']]','v = '+or_n(v)+' m/s'])};}
   const p=calcPick(rnd,[['The Moon',1.02,27.3],['Io, a moon of Jupiter,',17.3,1.77],['Titan, a moon of Saturn,',5.57,15.9],['Europa, a moon of Jupiter,',13.7,3.55]]),vk=p[1],Td=p[2],Ts=Td*86400,r=vk*1000*Ts/(2*Math.PI),rs=or_sf(r/1e8,3);
   return {q:p[0]+' orbits at '+vk+' km/s and takes '+Td+' days to go round once. Its orbital radius is',unit:'× 10⁸ m',answer:rs,
-    hints:['Change km/s into m/s (× 1000) and days into seconds (× 24 × 60 × 60).','Rearrange v = [[2 × π × r|T]] for r.'],
-    working:or_w(['v = '+vk+' km/s = '+or_n(vk*1000)+' m/s','T = '+Td+' days = '+Td+' × 24 × 60 × 60 = '+or_n(Math.round(Ts))+' s','r = ?'],['v = [[2 × π × r|T]]',or_n(vk*1000)+' = [[2 × π × r|'+or_n(Math.round(Ts))+']]',or_n(vk*1000)+' × '+or_n(Math.round(Ts))+' = 2 × π × r','r = [['+or_n(vk*1000)+' × '+or_n(Math.round(Ts))+'|2 × π]]','r = '+rs+' × 10⁸ m'])};};
+    hints:['Change km/s into m/s (× 1000) and days into seconds (× 24 × 60 × 60).','Put the numbers into v = [[2πr|T]], then rearrange for r.'],
+    working:or_w(['v = '+vk+' km/s = '+or_n(vk*1000)+' m/s','T = '+Td+' days = '+Td+' × 24 × 60 × 60 = '+or_n(Math.round(Ts))+' s','r = ?'],['v = [[2πr|T]]',or_n(vk*1000)+' = [[2πr|'+or_n(Math.round(Ts))+']]',or_n(vk*1000)+' × '+or_n(Math.round(Ts))+' = 2πr','r = [['+or_n(vk*1000)+' × '+or_n(Math.round(Ts))+'|2 × π]]','r = '+rs+' × 10⁸ m'])};};
 calcAct('orbital','Orbital speed','',[calcFix(ov_q1,1),calcFix(ov_q2,2)],null,'orbital speed = [[2 × π × orbital radius|time period]]',['Radius in metres and time period in seconds.']);
 
 /* ================= Three Year 9 animations at their IGCSE level (21 Nov 2026, TODO 4r) =================
@@ -2019,7 +2032,7 @@ frameFirst('universe','Zoom out to the Universe','Press <b>Play</b> to zoom out 
 frameFirst('orbits','Weight on other worlds','Choose a world and watch the scales: the astronaut&rsquo;s mass stays the same, but his weight changes with g. Press <b>Jump</b> to feel the difference. Then press <b>Questions</b>.',
   'animations/weight-on-planets.html','Weight on other worlds animation: an astronaut on scales on the Earth, the Moon and the planets, with W = mg','weight on other worlds');
 pairActs('orbits',1,2);
-frameFirst('orbital','Orbits','Choose an orbit and press <b>Play</b>: see the pull of gravity and the direction of motion, and turn gravity off. Open <b>Show working</b> for v = [[2 × π × r|T]]. Then press <b>Questions</b>.',
+frameFirst('orbital','Orbits','Choose an orbit and press <b>Play</b>: see the pull of gravity and the direction of motion, and turn gravity off. Open <b>Show working</b> for v = [[2πr|T]]. Then press <b>Questions</b>.',
   'animations/orbits.html','Orbits animation: a planet, the Moon, a comet and a satellite in their orbits, with the pull of gravity, and the orbital speed worked out','orbits');
 
 /* ================= 5. STAR COLOUR ================= */
@@ -2027,9 +2040,9 @@ createReorder({host:act('colour','Order','Star colours','Put the star colours in
   steps:[{id:'r',text:'Red'},{id:'o',text:'Orange'},{id:'y',text:'Yellow'},{id:'w',text:'White'},{id:'b',text:'Blue'}],
   constraints:chain(['r','o','y','w','b']),why:'Red stars are the coolest (about 3000 °C) and blue stars the hottest (over 10 000 °C).'});
 /* ================= 6. LIFE CYCLE OF STARS ================= */
-// The star life cycle animation (13 Nov 2026) is framed here once; the HR Diagram tab links to its HR view.
-exploreFrameQ('lifecycle','The life of a star','Choose a mass, then press <b>Play its life</b> or step through with <b>Next stage</b>. Watch the star, the life-cycle chart and its path across the HR diagram (Triple Award only) at each stage. <b>Star data</b> shows its temperature, diameter and brightness instead. Then press <b>Questions</b>.',
-  'animations/star-life-cycle.html','','Life cycle of a star animation: a star drawn to scale at each stage, the life-cycle chart and its temperature, diameter and brightness','star life cycle');
+// The star life cycle animation (13 Nov 2026) is framed here once, on Star data (Alex, 1 Jan 2027: the tab is for everyone); the HR Diagram tab links to its HR view.
+exploreFrameQ('lifecycle','The life of a star','Choose a mass, then press <b>Play its life</b> or step through with <b>Next stage</b>. Watch the star, the life-cycle chart and its temperature, diameter and brightness at each stage. Triple Award: press <b>HR diagram</b> to see its path across the HR diagram instead. Then press <b>Questions</b>.',
+  'animations/star-life-cycle.html','show=data','Life cycle of a star animation: a star drawn to scale at each stage, the life-cycle chart and its temperature, diameter and brightness','star life cycle');
 createReorder({host:act('lifecycle','Order','A star like the Sun','Put the stages in order. Drag a row or use the arrows.'),
   steps:[{id:'n',text:'Nebula: a cloud of gas and dust'},{id:'m',text:'Main sequence star'},{id:'r',text:'Red giant'},{id:'w',text:'White dwarf'}],
   constraints:chain(['n','m','r','w']),why:'A Sun-sized star forms when gravity pulls the gas and dust of a nebula together, spends most of its life on the main sequence, swells into a red giant, then shrinks to a white dwarf.'});
@@ -2044,6 +2057,8 @@ pairActs('lifecycle',1,2);
    on, Check marks it as the mark scheme does (one note per marking point), Show answer appears after a wrong Check.
    cfg.kind gives the drawing: init(task) → state, draw(g, task, state, api), check(task, state) → {ok, notes:[[ok, text]]}, answer(task) → state.
    Saved: which tasks are right (1) or shown (2). */
+// The source shows to students only when no reserved 4PH1 paper (2021 on) is in it (Alex, 1 Jan 2027); in reviewer mode it always shows.
+const REVIEWER=(()=>{try{return localStorage.getItem('pw-reviewer')==='1';}catch(e){return false;}})();
 function createDrawTasks(cfg){
   const host=cfg.host,tasks=cfg.tasks,K=cfg.kind,NS='http://www.w3.org/2000/svg';
   host.classList.add('dt');
@@ -2064,7 +2079,7 @@ function createDrawTasks(cfg){
   }
   function go(i){
     cur=(i+tasks.length)%tasks.length;T=tasks[cur];locked=status[cur]>0;st=locked?K.answer(T):K.init(T);
-    q.innerHTML=FR(T.q)+(T.src?'<span class="dt-src">Modelled on '+T.src+'</span>':'');
+    q.innerHTML=FR(T.q)+(T.src&&(REVIEWER||!/\b20(2[1-9]|[3-9]\d)\b/.test(T.src))?'<span class="dt-src">Modelled on '+T.src+'</span>':'');
     notes.innerHTML='';ans.off();
     b.say(status[cur]===1?'Done: this one was right.':status[cur]===2?'Answer shown.':'',status[cur]===1?'good':'');
     svg.setAttribute('aria-label',T.aria||'The diagram');render();
@@ -2109,29 +2124,30 @@ const MARK_KIND={
     return {ok:ok,notes:[ok?[1,t.ok]:[0,t.why]]};
   }
 };
-/* Mark it on the HR diagram (TODO 4f, 14 Nov 2026; redrawn 10 Dec 2026 to match the papers): the 4PH1 Paper 2
-   "mark / circle on the HR diagram" questions from the IGCSE Question Index. Both diagrams run from −5 (top) to +15
-   (bottom) like the papers. hrColour: Jan 2021 Q6, a "Colour" axis (blue, white, yellow, red at ticks), the Sun as a dot
-   and no main sequence drawn. hrTemp: Nov 2024 Q4, a "Temperature" axis with no labels, a curved grey main sequence band
-   and the red giant and white dwarf areas. */
+/* Mark it on the HR diagram (TODO 4f, 14 Nov 2026; new stars, values and answers 1 Jan 2027, Alex: the earlier tasks were
+   too close to reserved papers): the kind is the 4PH1 Paper 2 "mark / circle on the HR diagram" question, the diagrams and
+   the stars are our own. Absolute magnitude runs from −10 (top) to +15 (bottom). hrTemp: a surface temperature axis in K
+   (equal steps are equal ratios: x = 70 + 450 ln(40 000/T)/ln 16), with the main sequence band and the red giant and white
+   dwarf areas. hrColour: a colour axis, the Sun as a dot and no band. Real stars: Sirius (9900 K, +1.4), Arcturus (4290 K,
+   −0.3, about 1.1 Suns of mass), Betelgeuse (about −6), Barnard's Star (3200 K, +13, 0.16 Suns of mass). */
 const HRD={x0:70,x1:520,yTop:30,yBot:300,
-  y:M=>30+(M+5)*13.5,                  // absolute magnitude → y
-  tick:66,                             // colour axis: a tick every 66, labels on every other one
-  sunC:[334,165],                      // the Sun on the colour diagram (yellow, +5)
-  ms:[[122,30],[167,86],[214,130],[262,147],[321,162],[380,181],[428,202],[463,231],[484,268]],  // band centre line
-  rg:[439,97,69,19,-4],wd:[214,232,85,17,14],  // red giant / white dwarf areas: cx, cy, rx, ry, tilt (deg)
-  sunT:[315,158]};
+  y:M=>30+(M+10)*10.8,                 // absolute magnitude → y
+  tx:T=>70+450*Math.log(40000/T)/Math.log(16),   // surface temperature in K → x
+  cx:i=>115+90*i,                      // colour axis: blue, white, yellow, orange, red
+  sunC:[295,190],                      // the Sun on the colour diagram (yellow, about +5)
+  ms:[[117,95],[182,116],[252,134],[300,146],[335,161],[358,171],[383,189],[411,207],[436,224],[459,244],[477,270],[490,291]],  // band centre line
+  rg:[436,135,56,21,-8],wd:[238,269,98,12,11.6],  // red giant / white dwarf areas: cx, cy, rx, ry, tilt (deg)
+  arc:[432,135]};                      // Arcturus
 function hrAxes(xLab){
   const H=HRD;let s='<rect x="'+H.x0+'" y="'+H.yTop+'" width="'+(H.x1-H.x0)+'" height="'+(H.yBot-H.yTop)+'" class="hr-bg"/>';
-  [-5,0,5,10,15].forEach(M=>{const y=H.y(M);s+='<line x1="'+(H.x0-5)+'" y1="'+y+'" x2="'+H.x0+'" y2="'+y+'" class="hr-tick"/><text x="'+(H.x0-9)+'" y="'+(y+4)+'" class="hr-num" text-anchor="end">'+(M>0?'+':M<0?'−':'')+Math.abs(M)+'</text>';});
+  [-10,-5,0,5,10,15].forEach(M=>{const y=H.y(M);s+='<line x1="'+(H.x0-5)+'" y1="'+y+'" x2="'+H.x0+'" y2="'+y+'" class="hr-tick"/><text x="'+(H.x0-9)+'" y="'+(y+4)+'" class="hr-num" text-anchor="end">'+(M>0?'+':M<0?'−':'')+Math.abs(M)+'</text>';});
   s+='<line x1="'+H.x0+'" y1="'+H.yTop+'" x2="'+H.x0+'" y2="'+H.yBot+'" class="hr-axis"/><line x1="'+H.x0+'" y1="'+H.yBot+'" x2="'+H.x1+'" y2="'+H.yBot+'" class="hr-axis"/>';
   s+='<text transform="translate(18 165) rotate(-90)" class="hr-ax" text-anchor="middle">Absolute magnitude</text><text x="295" y="'+(H.yBot+36)+'" class="hr-ax" text-anchor="middle">'+xLab+'</text>';
   return s;
 }
 function hrColour(){
   const H=HRD;let s=hrAxes('Colour');
-  for(let i=0;i<=6;i++){const x=H.x0+H.tick*i;s+='<line x1="'+x+'" y1="'+H.yBot+'" x2="'+x+'" y2="'+(H.yBot+5)+'" class="hr-tick"/>';
-    if(i%2===0)s+='<text x="'+x+'" y="'+(H.yBot+18)+'" class="hr-num" text-anchor="middle">'+['blue','white','yellow','red'][i/2]+'</text>';}
+  ['blue','white','yellow','orange','red'].forEach((c,i)=>{const x=H.cx(i);s+='<line x1="'+x+'" y1="'+H.yBot+'" x2="'+x+'" y2="'+(H.yBot+5)+'" class="hr-tick"/><text x="'+x+'" y="'+(H.yBot+18)+'" class="hr-num" text-anchor="middle">'+c+'</text>';});
   s+='<circle cx="'+H.sunC[0]+'" cy="'+H.sunC[1]+'" r="4.5" class="hr-sun"/><text x="'+(H.sunC[0]+10)+'" y="'+(H.sunC[1]+5)+'" class="hr-in">Sun</text>';
   return s;
 }
@@ -2141,12 +2157,12 @@ function hrSmooth(P){ // Catmull-Rom through the points, as cubic Béziers
     d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0]+','+p2[1];}
   return d;
 }
-function hrTemp(sun){
-  const H=HRD;let s=hrAxes('Temperature');
-  for(let i=1;i<=6;i++){const x=H.x0+75*i;s+='<line x1="'+x+'" y1="'+H.yBot+'" x2="'+x+'" y2="'+(H.yBot+5)+'" class="hr-tick"/>';}
+function hrTemp(arc){
+  const H=HRD;let s=hrAxes('Surface temperature in K');
+  [[25000,'25 000'],[10000,'10 000'],[6000,'6000'],[3000,'3000']].forEach(c=>{const x=H.tx(c[0]).toFixed(1);s+='<line x1="'+x+'" y1="'+H.yBot+'" x2="'+x+'" y2="'+(H.yBot+5)+'" class="hr-tick"/><text x="'+x+'" y="'+(H.yBot+18)+'" class="hr-num" text-anchor="middle">'+c[1]+'</text>';});
   s+='<path d="'+hrSmooth(H.ms)+'" class="hr-band"/>';
   [H.rg,H.wd].forEach(e=>{s+='<ellipse cx="'+e[0]+'" cy="'+e[1]+'" rx="'+e[2]+'" ry="'+e[3]+'" transform="rotate('+e[4]+' '+e[0]+' '+e[1]+')" class="hr-blob"/>';});
-  if(sun)s+='<circle cx="'+H.sunT[0]+'" cy="'+H.sunT[1]+'" r="4.5" class="hr-sun"/><text x="'+(H.sunT[0]+8)+'" y="'+(H.sunT[1]+18)+'" class="hr-in">Sun</text>';
+  if(arc)s+='<circle cx="'+H.arc[0]+'" cy="'+H.arc[1]+'" r="4.5" class="hr-sun"/><text x="'+H.arc[0]+'" y="'+(H.arc[1]-28)+'" class="hr-in" text-anchor="middle">Arcturus</text>';
   return s;
 }
 const hrOnMS=(x,y)=>{const P=HRD.ms;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));
@@ -2154,14 +2170,18 @@ const hrOnMS=(x,y)=>{const P=HRD.ms;for(let i=0;i<P.length-1;i++){const a=P[i],b
 const hrIn=(e,x,y,k)=>{const c=Math.cos(e[4]*Math.PI/180),sn=Math.sin(e[4]*Math.PI/180),u=(x-e[0])*c+(y-e[1])*sn,v=-(x-e[0])*sn+(y-e[1])*c;return (u/e[2])**2+(v/e[3])**2<=k*k;};
 const HR_AREA=[HRD.x0+2,HRD.yTop+2,HRD.x1-2,HRD.yBot-2];
 const HR_TASKS=[
-  {q:'The long shaded band is the main sequence. Mark the position of the Sun with a cross.',src:'4PH1/2P Nov 2024 Q4(a)(i)',base:hrTemp(false),area:HR_AREA,lab:'',
-   test:(x,y)=>x>=200&&x<=370&&hrOnMS(x,y),ans:HRD.sunT,ok:'The Sun is a yellow main sequence star, absolute magnitude about +5.',why:'The Sun is a main sequence star with a yellow colour: on the band, in the middle of the diagram, left of the red giants.'},
-  {q:'Put a cross where the Sun will be at the next stage of its life cycle.',src:'4PH1/2P Nov 2024 Q4(a)(ii)',base:hrTemp(true),area:HR_AREA,lab:'',
-   test:(x,y)=>hrIn(HRD.rg,x,y,1.4),ans:[HRD.rg[0],HRD.rg[1]],ok:'Next the Sun becomes a red giant: cooler (redder) but much brighter, in the area at the top right.',why:'After the main sequence the Sun becomes a red giant: cooler, so further right, and much brighter, so near the top: the area at the top right.'},
-  {q:'Mark the position of a white dwarf with a cross and the letter W.',src:'4PH1/2P Jan 2021 Q6(a) and May 2021 Q1(a)(ii)',base:hrColour(),area:HR_AREA,lab:'W',
-   test:(x,y)=>x<=HRD.sunC[0]&&y>=HRD.y(10),ans:[170,265],ok:'A white dwarf is hot (white or blue-white) but very dim: bottom left.',why:'A white dwarf is hot, so towards the left, but very dim because it is so small: below the main sequence, bottom left (about +10 to +15).'},
-  {q:'Mark Y: a main sequence star much more massive than the Sun.',src:'4PH1/2P Jan 2021 Q6(c)',base:hrColour(),area:HR_AREA,lab:'Y',
-   test:(x,y)=>x<=HRD.sunC[0]-15&&y<=HRD.sunC[1]-15,ans:[220,80],ok:'A more massive main sequence star is hotter and brighter: up and to the left of the Sun.',why:'A more massive main sequence star is still on the main sequence, but hotter and brighter than the Sun: up and to the left of it.'},
+  {q:'The long shaded band is the main sequence. Sirius is a main sequence star with a surface temperature of about 10 000 K. Mark its position with a cross.',src:'4PH1/2P Nov 2024 Q4(a)(i) (kind)',base:hrTemp(false),area:HR_AREA,lab:'',
+   aria:'A Hertzsprung–Russell diagram: absolute magnitude from −10 at the top to +15 at the bottom against surface temperature, hottest on the left, with the main sequence band and the red giant and white dwarf areas',
+   test:(x,y)=>Math.abs(x-HRD.tx(10000))<=25&&hrOnMS(x,y),ans:[295,147],ok:'Sirius is on the main sequence above 10 000 K: hotter and brighter than the Sun.',why:'Read up from 10 000 K on the temperature axis until you reach the main sequence band.'},
+  {q:'Arcturus is a red giant with about the same mass as the Sun. Put a cross where Arcturus will be at the next stage of its life cycle.',src:'4PH1/2P Nov 2024 Q4(a)(ii) (kind)',base:hrTemp(true),area:HR_AREA,lab:'',
+   aria:'The same Hertzsprung–Russell diagram, with Arcturus marked in the red giant area',
+   test:(x,y)=>hrIn(HRD.wd,x,y,1.3),ans:[HRD.wd[0],HRD.wd[1]],ok:'Next Arcturus becomes a white dwarf: hotter but much dimmer, in the area at the bottom left.',why:'After the red giant stage, a star with a mass like the Sun becomes a white dwarf: hotter, so further left, but much dimmer, so near the bottom: the area at the bottom left.'},
+  {q:'Betelgeuse is a red supergiant with an absolute magnitude of about −6. Mark its position with a cross and the letter J.',src:'4PH1/2P Jan 2021 Q6(b) (kind)',base:hrColour(),area:HR_AREA,lab:'J',
+   aria:'A Hertzsprung–Russell diagram: absolute magnitude from −10 at the top to +15 at the bottom against colour, from blue on the left to red on the right, with the Sun marked',
+   test:(x,y)=>x>=HRD.cx(3.5)&&Math.abs(y-HRD.y(-6))<=16,ans:[HRD.cx(4),Math.round(HRD.y(-6))],ok:'A red supergiant is cool (red) but very bright: the top right, level with −6.',why:'Its colour is red, so it goes on the right. Its absolute magnitude is −6, so it is very bright: between −5 and −10, near the top.'},
+  {q:'Barnard’s Star is a main sequence star with much less mass than the Sun. Mark where it could be with a cross and the letter K.',src:'4PH1/2P Jan 2021 Q6(c) (kind)',base:hrColour(),area:HR_AREA,lab:'K',
+   aria:'The same Hertzsprung–Russell diagram of absolute magnitude against colour, with the Sun marked',
+   test:(x,y)=>x>=HRD.sunC[0]+45&&y>=HRD.sunC[1]+30,ans:[HRD.cx(4),Math.round(HRD.y(13))],ok:'A less massive main sequence star is cooler and dimmer: down and to the right of the Sun.',why:'A less massive main sequence star is still on the main sequence, but cooler and dimmer than the Sun: down and to the right of it.'},
 ];
 
 /* ================= 7. HR DIAGRAM ================= */
@@ -2173,7 +2193,7 @@ const HR_TASKS=[
   const msCol=['#a9c8ff','#bcd4ff','#d6e4ff','#eef2ff','#fffbe8','#fff4c2','#ffeaa0','#ffdc8a','#ffcd7a','#ffbd70','#ffad68','#ff9e62','#ff905c','#ff8458'];
   ms.forEach((p,i)=>{st+='<circle class="hr-star" style="fill:'+msCol[i]+'" cx="'+p[0]+'" cy="'+(p[1]+((i*37)%11)-5)+'" r="4"/>';});
   [[380,110],[405,120],[420,98],[395,135],[440,115]].forEach(p=>{st+='<circle class="hr-star hr-red" cx="'+p[0]+'" cy="'+p[1]+'" r="6"/>';});
-  [[300,40],[350,48],[420,44],[250,52]].forEach(p=>{st+='<circle class="hr-star hr-red" cx="'+p[0]+'" cy="'+p[1]+'" r="8"/>';});
+  [[372,42],[400,34],[428,48],[452,36]].forEach(p=>{st+='<circle class="hr-star hr-red" cx="'+p[0]+'" cy="'+p[1]+'" r="8"/>';});
   [[110,282],[130,295],[150,288],[125,305]].forEach(p=>{st+='<circle class="hr-star hr-wd" cx="'+p[0]+'" cy="'+p[1]+'" r="3"/>';});
   const svg='<svg class="graph hr-pic" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="A Hertzsprung–Russell diagram with lettered groups of stars">'+
     '<line class="g-axis" x1="40" y1="16" x2="40" y2="326"/><line class="g-axis" x1="40" y1="326" x2="500" y2="326"/>'+
@@ -2301,7 +2321,8 @@ byId('tab-overview').parentNode.addEventListener('keydown',e=>{
 // 11 Nov 2026: repeated activities cut (tools/WORKOUTS.md section 5); answers to the activities that did not change carry over.
 // 12 Nov 2026: fixed-explanation chains added; answers to the activities that did not change carry over.
 // 22 Dec 2026 (18n): repeated activities cut or changed; answers to the activities that did not change carry over (old key -> new key).
-const CARRY={"overview-0":"overview-0","sumup-0":"sumup-0","sumup-1":"sumup-1","orbits-0":"orbits-0","orbits-2":"orbits-2","orbital-0":"orbital-0","colour-0":"colour-0","lifecycle-0":"lifecycle-0","lifecycle-1":"lifecycle-1","hr-0":"hr-0","hr-1":"hr-1","hr-2":"hr-2"};
+// 1 Jan 2027: the HR diagram drawing tasks have new stars (hr-2), so they start fresh; all the other answers carry over.
+const CARRY={"overview-0":"overview-0","sumup-0":"sumup-0","sumup-1":"sumup-1","orbits-0":"orbits-0","orbits-1":"orbits-1","orbital-0":"orbital-0","colour-0":"colour-0","lifecycle-0":"lifecycle-0","lifecycle-1":"lifecycle-1","hr-0":"hr-0","hr-1":"hr-1"};
 function readSaved(){
   try{const s=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(s&&typeof s==='object')return s;}catch(e){}
   try{const s=JSON.parse(localStorage.getItem(OLD_STORE_KEY)||'null');

@@ -708,11 +708,11 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function circ(cx,cy,r,fill,extra){ return '<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+r+'" fill="'+fill+'"'+(extra||'')+'/>'; }
   function dbl(x1,x2,y,col){ var m=(x1+x2)/2; return arrow(m,y,x2,y,col,1.3)+arrow(m,y,x1,y,col,1.3); }
   function benchSVG(){
-    var L=LY, g=box(L.gx-2,L.BY,X(RULE)-8-(L.gx-2),24,12,-10,'var(--sw-bench)'), i, x, big;
+    var L=LY, g=box(L.gx-2,L.BY,X(RULE)-8-(L.gx-2),24,12,-10,'var(--sw-bench)'), i, x, big, nar=L.VW<500;
     g+=rect(X(0),L.BY+3,RULE*L.SX-12,17,'var(--rule)',' stroke="var(--rule-s)" stroke-width="1"');
     for(i=0;i<=24;i++){ x=X(i*0.05); big=i%4===0; g+=ln(x,L.BY+3,x,L.BY+(big?9:6),'#3d2f10',big?1.2:0.7);
-      if(big) g+=txt(x+(i?0:3),L.BY+18.5,i?(i*0.05).toFixed(1):'0',{a:i?'middle':'start',fs:11,c:'#3d2f10'}); }
-    return g+txt(X(1.2)+15,L.BY+18.5,'m',{fs:11,c:'#3d2f10'});
+      if(big && !(nar && i===24)) g+=txt(x+(i?0:3),L.BY+18.5,i?(i*0.05).toFixed(1):'0',{a:i?'middle':'start',fs:11,c:'#3d2f10'}); }
+    return g+(nar?txt(X(RULE)-15,L.BY+18.5,'1.2 m',{a:'end',fs:11,c:'#3d2f10'}):txt(X(1.2)+15,L.BY+18.5,'m',{fs:11,c:'#3d2f10'}));   // narrow: the last label ends inside the rule
   }
   function appSVG(s,c){
     var L=LY, g='', x0=X(0), xb=X(c.L), ys=L.YS, co=Math.cos(2*PI*t), am=L.AM*c.amp, str=s.kind==='ss', gy=L.BY-52, i, x, tx=L.gx+L.gw, vx=str?x0-13:x0-34;
@@ -721,7 +721,8 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     g+=circ(L.gx+16,gy+40,6,'#222b36',' stroke="#cfd6de" stroke-width="1.2"')+ln(L.gx+16,gy+40,L.gx+19,gy+36,'#cfd6de',1.4)+circ(tx-22,gy+41,3,'#c92a2a')+circ(tx-11,gy+41,3,'#161b22');
     g+='<path d="M'+f1(tx-22)+','+f1(gy+43)+' Q'+f1(tx+2)+','+f1(L.BY+4)+' '+f1(vx+1)+','+f1(L.BY-10)+'" fill="none" stroke="#c92a2a" stroke-width="2"/>';
     g+='<path d="M'+f1(tx-11)+','+f1(gy+43)+' Q'+f1(tx+8)+','+f1(L.BY)+' '+f1(vx+1)+','+f1(L.BY-16)+'" fill="none" stroke="#161b22" stroke-width="2"/>';
-    g+=txt(L.gx,gy-12,'Signal generator',{fs:11.5,halo:1})+txt(L.gx,gy-28,str?'Vibration generator':'Loudspeaker',{fs:11.5,halo:1});
+    if(!str && L.VW<500) g+=txt(L.gx,gy-25,'Signal',{fs:11.5,halo:1})+txt(L.gx,gy-12,'generator',{fs:11.5,halo:1})+txt(L.gx+50,gy-29,'Loudspeaker',{fs:11.5,halo:1});   // narrow: clear of the loudspeaker
+    else g+=txt(L.gx,gy-12,'Signal generator',{fs:11.5,halo:1})+txt(L.gx,gy-28,str?'Vibration generator':'Loudspeaker',{fs:11.5,halo:1});
     if(str){
       g+=ln(x0-8,gy-24,x0-2,ys-6,'var(--ink-faint)',1);
       // pulley, hanger and masses
@@ -833,15 +834,16 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
   function strS(L,M,mu,n){ return {kind:'ss',L:L,M:M,mu:mu,f:n*vOf(M,mu)/(2*L)}; }
   function pipeS(kind,L,n){ return {kind:kind,L:L,f:n*VS/((kind==='co'?4:2)*L)}; }
   function pipeIs(kind){ return kind==='co'?'This pipe is closed at its right-hand end. ':'This pipe is open at both ends. '; }
+  // IB: the questions follow the Part switch, String or Pipe (?part=pipe), so C.4's Strings tab never asks about pipes (1 Jan 2027)
   GEN.mark=function(B){
-    var up=B&&Math.random()<0.5, kd=up?pk(['oo','co']):'ss', n=up?(kd==='co'?3:pk([1,2,3])):pk([2,3,4]), s=up?pipeS(kd,pk([0.6,0.8,1.0]),n):strS(pk([0.8,1.0,1.2]),pk([200,300,400]),pk([1,2]),n);
+    var up=B&&pipe(), kd=up?pk(['oo','co']):'ss', n=up?(kd==='co'?3:pk([1,2,3])):pk([2,3,4]), s=up?pipeS(kd,pk([0.6,0.8,1.0]),n):strS(pk([0.8,1.0,1.2]),pk([200,300,400]),pk([1,2]),n);
     var c=sysOf(s), q=c.lamn/4, cand=[], ans={}, what=pk(['node','antinode']), i;
     for(i=0;i*q<=s.L+1e-6;i++){ cand.push(i*q); if((what==='node')===((kd==='ss')===(i%2===0))) ans[i]=1; }
     return {s:s,cand:cand,ans:ans,text:(up?pipeIs(kd):'')+'On the exam diagram, click every <b>'+(up?'displacement ':'')+what+'</b> of this standing wave, then press Go.',
       why:'A node never moves; an antinode, halfway between two nodes, has the largest amplitude. Neighbouring nodes are half a wavelength apart.'+(up?' An open end is an antinode and a closed end is a node.':' The fixed ends of a string are nodes.')};
   };
   GEN.draw=function(B){
-    var up=B&&Math.random()<0.5, kd=up?pk(['oo','co']):'ss', n=up?(kd==='co'?3:pk([2,3])):pk([2,3,4]), s=up?pipeS(kd,1.0,1):strS(1.2,pk([200,300,400]),pk([1,2]),1), cand=[], ans={}, i, m, F=fShow(s);
+    var up=B&&pipe(), kd=up?pk(['oo','co']):'ss', n=up?(kd==='co'?3:pk([2,3])):pk([2,3,4]), s=up?pipeS(kd,1.0,1):strS(1.2,pk([200,300,400]),pk([1,2]),1), cand=[], ans={}, i, m, F=fShow(s);
     for(i=(up?0:1);i<=(up?12:11);i++) cand[i]=s.L*i/12;
     if(kd==='ss') for(m=1;m<n;m++) ans[12*m/n]=1; else if(kd==='oo') for(m=1;m<=n;m++) ans[(2*m-1)*6/n]=1; else { ans[4]=1; ans[12]=1; }
     return {s:s,cand:cand,ans:ans,n:n,f0:s.f,text:(up?pipeIs(kd)+'It shows its first harmonic, at '+F+' Hz. Click every place where there is a displacement node for <b>the '+HN[n]+' harmonic</b>, then press Go.'
@@ -869,7 +871,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
           :'v = '+RT('[[T|μ]]')+', so the speed halves. At the same frequency the wavelength halves too')+': '+loops(n1)+(n1===1?' fits':' fit')+' on the string.'};
   };
   GEN.calc=function(B){
-    var k=pk(B?['lam','v','pipe']:['lam','f','v','mu']), n=pk([2,3,4]), L=pk([0.6,0.8,0.9,1.2]), M=pk([200,300,400,500]), mu=pk([1,2,4]), s=strS(L,M,mu,n), o={s:s}, lam=2*L/n, v=vOf(M,mu), T=M/1000*G;
+    var k=pk(B?(pipe()?['pipe']:['lam','v']):['lam','f','v','mu']), n=pk([2,3,4]), L=pk([0.6,0.8,0.9,1.2]), M=pk([200,300,400,500]), mu=pk([1,2,4]), s=strS(L,M,mu,n), o={s:s}, lam=2*L/n, v=vOf(M,mu), T=M/1000*G;
     var wl='Each loop is half a wavelength: L = '+n+' × [[λ|2]], so λ = [[2 × '+L.toFixed(2)+'|'+n+']] = '+sig(lam,4)+' m. ';
     if(k==='lam'){ o.ans=lam; o.unit='m'; o.text='Read the length of the vibrating string on the rule. What is the <b>wavelength</b> of the waves on the string?'; o.work=wl.replace(sig(lam,4)+' m. ',sig(lam,3)+' m.'); }
     else if(k==='v'){ o.ans=s.f*lam; o.unit='m s⁻¹'; o.text='Read the frequency on the signal generator and the length on the rule. What is the <b>speed</b> of the waves on the string?'; o.work=wl+'v = fλ = '+s.f.toFixed(1)+' × '+sig(lam,4)+' = '+sig(o.ans,3)+' m s⁻¹.'; }
@@ -903,7 +905,7 @@ var PW_LEVEL=(location.search.match(/[?&]level=(igcse|ial|ib)\b/)||[])[1]||(/[?&
     setKeepFocus(picksG,g);
   }
   function newQ(){
-    stop(); var ks=['mark','change','calc','draw'], k=ks[qn%ks.length]; qn++;
+    stop(); var ks=ib()&&pipe()?['mark','calc','draw']:['mark','change','calc','draw'], k=ks[qn%ks.length]; qn++;
     Q=GEN[k](ib()); Q.kind=k; Q.phase='ask'; Q.choice=null; Q.sel={}; Q.el=0; ansIn.value=''; t=0; refresh(); drawPicks();
   }
   function go(){
