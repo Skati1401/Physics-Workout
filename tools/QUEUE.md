@@ -645,7 +645,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - **Opus only.** Duet's credit does not cover Fable (Alex checked). Duet does the work itself and does not start a Claude Code session for it, because the credit is said not to cover those either.
 - **No PC and no Chrome on the PC.** It reads the synced Claude folder on the school Drive (10 MB a file) and saves **new files only**. A change to an existing file goes home as a handover in `_handover\to apply`. If it needs a skill the account doesn't have, it reads the zip in `Claude\Skills`. A job that can't reach a file it needs is marked `[?]` and says which file.
 - **Alex is asked nothing on the way** except where a line says so. "Go ahead as recommended" and the "To review:" and "For Alex:" lines work as in the two-day run. This repo is public: no question, answer, room text or student detail goes in it.
-- **Games: one at a time.** 21ap, 21ar, 21as, 21au and 21ab to 21af share the games engine's files, so no two run at once. 21aa is done (1 Jan 2027): the engine's newest source is `Games engine 1.8 source.zip` until home has put it into `source\`.
+- **Games: one at a time.** 21ap, 21ar, 21as, 21au and 21ab to 21af share the games engine's files, so no two run at once. 21aa is done (1 Jan 2027): engine 1.8 is in `source\` since 2 Jan 2027.
 
 *Ready now*
 
@@ -667,13 +667,13 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 12de **[Opus high]** Earthquake room: integrity check, fresh chat *after 12dd* (12dd is in the Group tasks lane)
 - [ ] 21ap **[Opus medium]** KS4 Territory: make it live for students, with its cards *after 16v, 21z, 21ao and Alex's yes to the trial* (no PC needed)
 - [ ] 21ar **[Opus medium]** KS4 Battleships: make it live for students, with its cards *after 21aq: the app's 13.1 live and Alex's yes to the trial* (no PC needed)
-- [ ] 21au **[Opus medium]** Link Up: make it live for students, with its cards *after 21at (Alex's yes to the trials), home's browser tests (the 21aa handover, step 4) and, for the exam version, the app's 13.2 live* (no PC needed)
+- [ ] 21au **[Opus medium]** Link Up: make it live for students, with its cards *after 21at (Alex's yes to the trials) and, for the exam version, the app's 13.2 live; home's browser tests passed 2 Jan 2027* (no PC needed)
 - [ ] 21av **[Opus medium]** Hide the trial games on the Games door (`data-trial` on `games.html`) before term starts *only when Alex asks* (Alex, 1 Jan 2027: on the door for now; no PC needed)
 - [ ] 21as **[Opus high]** Games engine: students set up their own games and share the code (up to 5 open games each) *one at a time with the other engine jobs* (no PC needed; stops for Alex's OK on a one-page design before the build)
 
 **Six new games (Alex, 30 Dec 2026): 21aa to 21af, one at a time and in this order, which is his.** **Alex, 31 Dec 2026: ideally each game takes about 10 minutes** (he doubts every one will), so each design aims for it and says how close it gets. Each is for KS3 and for KS4, IAL and IB, and each stops for Alex's OK on a one-page design before its build. They share the games engine's files, so no two run at once.
 - [x] 21aa **[Opus high]** Blockbusters, called **Link Up** on screen: 2 players, a chain of hexes across or down, both answer at once, harder questions only for gold hexes (done, School Duet, 1 Jan 2027: Link Up 1.0 saved as two trials, KS3's `?game=link-up-trial` and the exam courses' `?game=link-up-mcq-trial`, which needs the app's 13.2, saved NOT LIVE; engine 1.8; tested with stand-ins only, and **no browser test was run**: home runs them from the handover; Alex tries it in 21at, live is 21au)
-  - For Alex (1 Jan 2027): try the KS3 trial now, and decide about the app's 13.2 for the exam version. Recommended: wait for home's browser tests, then put 13.2 live. The steps are in 21at.
+  - For Alex (1 Jan 2027): try the KS3 trial now, and decide about the app's 13.2 for the exam version. Home's browser tests passed on 2 Jan 2027, so the recommendation is now: yes, put 13.2 live. The steps are in 21at.
   - To review: the nine choices in `Link Up 1.0 - build notes and choices (21aa).md` (`Claude\Games\Blockbusters`). Numbers 1 (the most questions in a round on the exam courses), 3 (small sub-topics share a label such as "1b+") and 7 (the question takes the board's place) are the ones you will notice.
 - [ ] 21ab **[Opus high]** Four in a row: 2 players, alternate moves *after 21aa* (no PC needed; stops for Alex's OK on a one-page design before the build)
 - [ ] 21ac **[Opus high]** Tug of war: whole class, two teams, on the projector; ask Alex first how he wants it run, and measure the speed with 30 stand-in players before the design *after 21ab* (no PC needed; stops for Alex's OK on a one-page design before the build)
