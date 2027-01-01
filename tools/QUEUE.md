@@ -213,7 +213,7 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 - [x] R-thermal-c **[Fable high]** IB B.5: refresh scan (scan done, Decks, 22 Dec 2026; Alex chose all 13 rows and they were fixed 25 Dec 2026; B5 finished 1 Jan 2027)
 - [?] R-nuclear-a **[Fable high]** Unit 7 Lessons 1 to 5 (IG): refresh scan (the whole deck was rescanned with the newer skills and fixed on 21 and 22 Dec 2026, item 2u, so this may find nothing: then tick it) (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 3 rows on the Unit 7 Lessons 1 to 5 Refresh Scan review page, https://claude.ai/artifact/RmMZnyC3JFFtWjXTpHveeM (U01 first: the To Do slides for Lessons 3 to 5 still say “7a Workout” for Background and Half-Life, which moved to the new 7b page when the site was split on 22 Dec; then U02: two short notes lines, for spec 7.8 on slide 50 and 7.12 on slide 87; U03 is the Auto-fix row; no physics errors were found); then the fixes are made in R-nuclear (Alex lane)
-- [x] R-nuclear-b **[Fable high]** IAL Nuclear Decay: refresh scan (scan done, Decks, 22 Dec 2026; Alex chose the rows and 15 of the 16 were fixed 1 Jan 2027, the Student Notes row waits for stage 2; review page https://claude.ai/artifact/XPUxeMxC7SNJHertxpai2X)
+- [x] R-nuclear-b **[Fable high]** IAL Nuclear Decay: refresh scan (scan done, Decks, 22 Dec 2026; Alex chose the rows and all 16 were fixed 1 Jan 2027; 5.2 finished that day; review page https://claude.ai/artifact/XPUxeMxC7SNJHertxpai2X)
 - [?] R-magnetism-a **[Fable high]** Unit 6 Magnetism and Electromagnetism (IG): refresh scan (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 13 rows on the Unit 6 Magnetism and Electromagnetism review page, https://claude.ai/artifact/KK4gG2qBo8oTJGNnKAKsQQ (M101 first: Lesson 6, Transformers, is two lessons, as your contents line “Lesson 06 & 7” already says, and the contents and Spec lines in the Auto-fix row depend on it; then the one priority 1 row: M112 the Transformers worksheet's answer list gives 3 V where VpIp = VsIs gives 8.3 V, and no slide links the sheet any more; then M102 the To Do slides still say “6a Workout” and “6b Workout” for tabs that moved to 6b and 6c when the site was split on 22 Dec, M107 three spec points in Lesson 2 have no notes text (the fields of wires and coils, why the force acts, the left-hand rule), M103 the hidden Equipment Orders table is missing (four practicals and ten demos), and M104 the Student Notes need the Equation Booklet section and lose their Key words section; no physics errors were found on the slides); then the fixes are made in R-magnetism (Alex lane)
 - [x] R-oscillations-a **[Fable high]** 5.3 Oscillations (IAL): refresh scan (done, Decks, 22 Dec 2026; fixes made 1 Jan 2027)
@@ -791,7 +791,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 
 Finish each deck's stage 2, notes and close-off before opening the next.
 
-**Open now (1 Jan 2027):** 5.1 Thermodynamics (R-thermal) and 5.2 Nuclear Decay (R-nuclear), both part-way through stage 2. Finished: B5, E1, E2, E3, 5.3. The list below follows once these two are done.
+**Open now (1 Jan 2027):** 5.1 Thermodynamics (R-thermal), part-way through stage 2. Finished: B5, E1, E2, E3, 5.2, 5.3. The list below follows once 5.1 is done.
 
 1. Nuclear: 2u Unit 7 student notes, then 2l E4 (2k E3 finished, 1 Jan 2027)
 2. Close-off: 2w 8L
@@ -808,9 +808,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 - [?] R-thermal **[Opus high]** (`TODO.md` 2z) 5.1 Thermodynamics (IAL), in progress: stage 2 batch 2 scanned. Then Unit 5 Solids, Liquids and Gases (IG) *after Alex's choices, R-thermal-a*
   - For Alex: choose the 18 rows S21 to S38 (stage 2 batch 2, slides 38 to 69) on the 5.1 review page, https://claude.ai/artifact/7YkfQXQxa4E1NhQLjeCLWC
   - For Alex: check these 5.1 slides in PowerPoint: 20 (the clip starts by itself and loops); 28 (y = mx + c lines up over the ln R equation); 32 to 34 (fractions, “=” signs, nothing runs into the cartoons); 53, 54, 68, 124, 125 and 142 (fractions and answer circles); 43, 82, 87, 115, 116, 130 to 132 and 134 (equations); and correct the equipment lists on hidden slides 2 to 4.
-- [?] R-nuclear **[Opus high]** (`TODO.md` 2aa) 5.2 Nuclear Decay (IAL), in progress: stage 2 batch B scanned. Then Unit 7 Lessons 1 to 5 (IG) *after Alex's choices, R-nuclear-a*
-  - For Alex: choose the 30 rows S22 to S51 (stage 2 batch B, slides 58 to 139) on the 5.2 review page, https://claude.ai/artifact/XPUxeMxC7SNJHertxpai2X
-  - For Alex: check these 5.2 slides in PowerPoint: 12, 28 and 42 (each clip starts by itself and loops); 16, 17, 30, 44 and 45 (equations line up and fit); 19 (the red strokes through c²); 54 (pie chart labels don't overlap); 93 and 116 (text clears the bottom bar); 118 (the film opens).
+- [?] R-nuclear **[Opus high]** (`TODO.md` 2aa) Unit 7 Lessons 1 to 5 (IG): the fixes Alex chooses (5.2 Nuclear Decay finished, 1 Jan 2027) *after Alex's choices, R-nuclear-a*
 - [ ] R-magnetism **[Opus high]** (`TODO.md` 2ab) Unit 6 (IG) *after R-magnetism-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [x] R-oscillations **[Opus high]** (`TODO.md` 2ac) 5.3 Oscillations (IAL) *after R-oscillations-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack (done, PC, 1 Jan 2027: 5.3 finished)
 - [x] R-quantum **[Opus high]** (`TODO.md` 2ad) IB E.1 and E.2: the fixes Alex chose, then the notes and the pack (done, 25 Dec 2026: E.2 on 24 Dec, E.1 on 25 Dec, with stage 2 of the E.1 deck, its notes and new HL and SL packs)
