@@ -806,7 +806,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 
 - [?] R-thermal **[Opus high]** (`TODO.md` 2z) 5.1 Thermodynamics (IAL), in progress: stage 2 batches 1 and 2 done, batch 3 chosen. Then Unit 5 Solids, Liquids and Gases (IG) *after Alex's choices, R-thermal-a*
   - For Alex: check these 5.1 slides in PowerPoint if you haven't yet (numbers as on 1 Jan, 143 slides): 20 and 56 (each clip starts by itself and loops); 28 (y = mx + c lines up over the ln R equation); 32 to 34 (fractions and “=” signs clear the cartoons); 42, 44, 47, 50, 62, 63 and 67 (alignment, and the circle on D). Slide 50's Bunsen readings are made up: put in real ones. Correct the equipment lists on hidden slides 2 to 4
-- [ ] R-nuclear **[Opus high]** (`TODO.md` 2aa) Unit 7 Lessons 1 to 5 (IG): the 3 fixes Alex chose on 1 Jan 2027 (5.2 Nuclear Decay finished, 1 Jan 2027)
+- [x] R-nuclear **[Opus high]** (`TODO.md` 2aa) Unit 7 Lessons 1 to 5 (IG): the 3 fixes Alex chose (done, PC, 1 Jan 2027; 5.2 Nuclear Decay finished the same day)
 - [ ] R-magnetism **[Opus high]** (`TODO.md` 2ab) Unit 6 (IG) *after R-magnetism-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [x] R-oscillations **[Opus high]** (`TODO.md` 2ac) 5.3 Oscillations (IAL) *after R-oscillations-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack (done, PC, 1 Jan 2027: 5.3 finished)
 - [x] R-quantum **[Opus high]** (`TODO.md` 2ad) IB E.1 and E.2: the fixes Alex chose, then the notes and the pack (done, 25 Dec 2026: E.2 on 24 Dec, E.1 on 25 Dec, with stage 2 of the E.1 deck, its notes and new HL and SL packs)
