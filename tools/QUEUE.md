@@ -201,10 +201,9 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 
 Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report-and-fix`), **scan only**: the review doc and the review page rows, nothing in the deck changed. One at a time, never two at once (Alex, 17 Dec 2026). A refresh scan (the R- lines, split from the Home lane's refresh jobs on 22 Dec 2026) is the same pass on a deck that is already taught: it reads the deck's existing review doc first and reports only what falls short of today's skills and House style, never a row that is already settled. **Equipment (Alex, 20 Dec 2026):** every deck gets one hidden “Equipment Orders” table after the contents slide, not a slide after each practical; E4's page (scanned 16 Dec) predates this, so its batch adds the table too.
 
-- [?] 2l **[Fable high]** E4 Fission, stage 1 review only (the scan was already done on 16 Dec 2026, in another project, and never recorded here: nothing left for this lane)
-  - For Alex: choose the 14 rows on the E4 Fission review page, https://claude.ai/artifact/FGJK5GSXZDywkL4Q4t5HbF (D02, the section split, and D12, the IGCSE leftovers, first); then a session makes the stage 1 batch
-- [?] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review only (scan done, Decks, 22 Dec 2026)
-  - For Alex: choose the 24 rows on the E5 Fusion and Stars review page, https://claude.ai/artifact/KizPpB9yxs8Z5VjmE9ahkf (F01, the six sections, and F02, the 41 slides outside the guide or repeated, first; then the five priority 1 rows: F10 Sirius's temperature, F16 three wrong facts on the nebula slides, F17 “fission” for fusion and the CNO changeover, F22 the r-process line, F07 Chandrasekhar's flag and medal); then a session makes the stage 1 batch
+- [x] 2l **[Fable high]** E4 Fission, stage 1 review only (scan done 16 Dec 2026; Alex's choices fixed 2 Jan 2027; review page https://claude.ai/artifact/FGJK5GSXZDywkL4Q4t5HbF; stage 2 is in the Alex lane)
+- [?] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review (scan done, Decks, 22 Dec 2026; Alex chose all 24 rows 2 Jan 2027; review page https://claude.ai/artifact/KizPpB9yxs8Z5VjmE9ahkf)
+  - For Alex: one answer left, the HR diagram picture for row F14. (a) Claude's new one, `E5 HR Diagram regions.png` in the E5 folder's `Claude outputs` (recommended); (b) the ChatGPT one, whose scales are wrong. Then say the deck is saved and closed, and a session makes the stage 1 batch
 - [?] 2n **[Fable high]** A5 Relativity, stage 1 review only (scan done, Decks, 22 Dec 2026)
   - For Alex: choose the 20 rows on the A5 Relativity review page, https://claude.ai/artifact/8hgTmEDuzbtcLfPLfGPQxg (G01, the eight sections, G02, the slides outside the guide, and G03, the 14 multiple-choice questions, none from an IB paper, first; then the four priority 1 rows: G10 a working line on 58 that gives the wrong number, G12 the interval written with the opposite sign to the data booklet, G13 the twin paradox “resolved by general relativity”, G16 a wrong answer on 112 and a wrong formula on 125); then a session makes the stage 1 batch
 - [x] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan (scan done, Decks, 22 Dec 2026; the fixes are parked until next school year, Alex 2 Jan 2027)
@@ -795,7 +794,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 
 Finish each deck's stage 2, notes and close-off before opening the next.
 
-**Open now (2 Jan 2027):** 5.1 Thermodynamics (R-thermal), built and waiting for Alex's checks; 5.4a Gravitational Fields (2p), stage 2 batch 2 scanned; 5.4b Astrophysics (2q), stage 2 batch 1 scanned, pack built. Finished: 4 Energy, B5, E1, E2, E3, 5.2, 5.3. Parked until next school year: IGCSE Units 1, 5 and 6. Not being reviewed: IAL Unit 1.
+**Open now (2 Jan 2027):** 5.1 Thermodynamics (R-thermal), built and waiting for Alex's checks; 5.4a Gravitational Fields (2p), stage 2 batches 1 and 2 done, batch 3 next; 5.4b Astrophysics (2q), stage 2 batch 1 done, batch 2 next; E4 Fission (2l), stage 1 done; E5 Fusion and Stars (2m), choices made, one picture to settle. Finished: 4 Energy, B5, E1, E2, E3, 5.2, 5.3. Parked until next school year: IGCSE Units 1, 5 and 6. Not being reviewed: IAL Unit 1.
 
 1. Nuclear: 2l E4 (2u Unit 7 notes built and approved 1 Jan 2027, only Alex's PowerPoint check left) (2k E3 finished, 1 Jan 2027)
 2. Close-off: 2w 8L
@@ -807,11 +806,14 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 8. Relativity: 2n A5
 9. *Not before the end of January 2027* (Alex, 21 Dec 2026): 2f C1 SHM close-off, whatever else is left above
 
-- [?] 2p **[Opus medium]** 5.4a Gravitational Fields (IAL): stage 2, batch 2, Gravitational Potential (scanned 2 Jan 2027)
-  - For Alex: choose the 19 rows on the 5.4a review page, https://claude.ai/artifact/GdWURjEH9F3EUnKG7Uz2tb (the three priority 1 rows first: P01 Warm Up question 2 has two correct answers, P02 the definition of potential has the wrong sign, P03 why equipotentials never cross), then say the deck is saved and closed
-  - For Alex: from batch 1, check slides 17, 18, 29, 37, 39, 41–43, 49, 50, 54 and 91 in PowerPoint and correct the kit on hidden slide 2. Look through the new pack (39 questions, 156 marks; it should end on page 24 in Word) and Test A v2 before printing
-- [?] 2q **[Opus medium]** 5.4b Astrophysics (IAL): stage 2, batch 1, slides 4–74 (scanned 2 Jan 2027; 33 of the 35 rows are "You fix")
-  - For Alex: slides 6, 44 and 45 (rows S05 and S19): hide them at the end (recommended), delete them, or leave them? Then say the deck is saved and closed. Also look through the new pack (52 questions, 200 marks) and Test A v2 before printing
+- [?] 2p **[Opus medium]** 5.4a Gravitational Fields (IAL): stage 2, batch 3, Orbiting, slides 94–154 (batches 1 and 2 done, 2 Jan 2027)
+  - For Alex: slides 65–67 (sports car, human cannonball, mixed questions) were made for row G22 before you had chosen it: keep them, or put the old Questions slide back?
+  - For Alex: check slides 17, 18, 29, 37, 39, 41–43, 49, 50, 54, 62, 65, 66, 89, 92 and 97 in PowerPoint and correct the kit on hidden slide 2. Look through the new pack (39 questions, 156 marks; it should end on page 24 in Word) and Test A v2 before printing. None of this holds up batch 3
+- [?] 2q **[Opus medium]** 5.4b Astrophysics (IAL): stage 2, batch 2, HR Diagrams and Life Cycle of a Star, slides 83–155 (batch 1 done, 2 Jan 2027)
+  - For Alex: use 3.85 × 10²⁶ W for the Sun's luminosity on slides 74 and 75 as well, to match 25 and 26? Recommended: yes, the answers stay the same
+  - For Alex: check in PowerPoint the equations on 17–19, 23, 25, 28, 30, 33–35, 48, 52–54, 59, 73–76 and 80, the clips on 15, 50 and 71, and row D33 (168, 172, 186, 190, 193 and 201); correct the kit on hidden slide 2. Look through the new pack (52 questions, 200 marks) and Test A v2 before printing. None of this holds up batch 2
+- [?] 2l **[Opus medium]** E4 Fission (IB): stage 1 fixed 2 Jan 2027, stage 2 is next
+  - For Alex: check the equations on slides 5, 9, 10 and 11 in PowerPoint, and that one click on 22 fades the photo into the cross-section. None of this holds up stage 2
 - [?] 2u **[Opus medium]** Unit 7 Radioactivity (IG): everything is built
   - For Alex: check the deck in PowerPoint (row R157: the stacked symbols, clips and answer circles), then say it's fine or what to change
 - [?] 2r **[Opus medium]** Unit 2 Electricity (IG): stage 1 fixed 1 Jan 2027, stage 2 is next
