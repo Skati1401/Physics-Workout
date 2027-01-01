@@ -300,7 +300,7 @@ const stD=o=>{
     g+='<path d="'+d+'" stroke="var(--ink-soft)" stroke-width="1.3" fill="none"/>';});
   if(o.v){const v=o.v,tc=Math.min(Y,X/v),tx=Math.min(X,Y/v);
     g+='<path d="M'+P(0,0)+'L'+P(v*tc,tc)+(o.noX?'':'M'+P(0,0)+'L'+P(tx,v*tx))+'" stroke="var(--accent)" stroke-width="2" fill="none"/>';
-    g+='<text x="'+(ox+v*tc*s+5)+'" y="'+(oy-tc*s+12)+'" font-size="13" fill="var(--accent)">ct′</text>'+(o.noX?'':'<text x="'+(ox+tx*s-14)+'" y="'+(oy-v*tx*s+17)+'" font-size="13" fill="var(--accent)">x′</text>');}
+    g+='<text x="'+(ox+v*tc*s+(o.hyp?-3:5))+'" y="'+(oy-tc*s+(o.hyp?-6:12))+'" font-size="13" fill="var(--accent)">ct′</text>'+(o.noX?'':'<text x="'+(ox+tx*s-14)+'" y="'+(oy-v*tx*s+17)+'" font-size="13" fill="var(--accent)">x′</text>');}
   (o.lines||[]).forEach(l=>{g+='<path d="M'+P(l.a[0],l.a[1])+'L'+P(l.b[0],l.b[1])+'" stroke="var(--accent)" stroke-width="'+(sm?2.5:2.2)+'" stroke-linecap="round" fill="none"/>';});
   (o.ev||[]).forEach(e=>{g+='<circle cx="'+(ox+e.x*s).toFixed(1)+'" cy="'+(oy-e.c*s).toFixed(1)+'" r="4" fill="var(--ink)"/>';
     if(e.l)g+='<text x="'+(ox+e.x*s+(e.dx==null?7:e.dx)).toFixed(1)+'" y="'+(oy-e.c*s+(e.dy==null?-6:e.dy)).toFixed(1)+'" font-size="14" font-weight="700" fill="var(--ink)">'+e.l+'</text>';});
