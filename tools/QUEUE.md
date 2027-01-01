@@ -816,8 +816,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
   - For Alex: check the deck in PowerPoint (row R157: the stacked symbols, clips and answer circles), then say it's fine or what to change
 - [?] 2r **[Opus medium]** Unit 2 Electricity (IG): stage 1 fixed 1 Jan 2027, stage 2 is next
   - For Alex: check slides 1, 46, 66, 77 and the Settle slides in PowerPoint, correct the kit lists on hidden slides 2 to 5, and put the two missing movies (row 28) in the folder. None of this holds up stage 2
-- [?] 2ai **[Sonnet medium]** 4 Energy (IG): two small leftovers in the DA question pack
-  - For Alex: the front page says “Questions 30–35 are Triple Award (TA) only”, but the pack stops at question 29. Remove the line (recommended) or leave it? Then export `Energy - QP DA.pdf` again from Word, as it still has the old labels
+- [x] 2ai **[Sonnet medium]** 4 Energy (IG): leftovers in the question packs (done, 2 Jan 2027: DA front page line off, TA files renamed, new PDFs)
 
 **Refresh of decks you have already taught** (moved from the Home lane, Alex 22 Dec 2026; no session starts one until Alex asks for it by name). After the list above, in whatever order Alex chooses. Each waits for its scan in the Decks lane and his choices on the review page; then the fixes he chose with deck-review-whole-deck, then lesson-student-notes and question-pack, only where the deck falls short of today's standard.
 
