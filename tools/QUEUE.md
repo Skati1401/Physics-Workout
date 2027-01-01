@@ -668,6 +668,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 12de **[Opus high]** Earthquake room: integrity check, fresh chat *after 12dd* (12dd is in the Group tasks lane)
 - [ ] 21ap **[Opus medium]** KS4 Territory: make it live for students, with its cards *after 16v, 21z, 21ao and Alex's yes to the trial* (no PC needed)
 - [ ] 21ar **[Opus medium]** KS4 Battleships: make it live for students, with its cards *after 21aq: the app's 13.1 live and Alex's yes to the trial* (no PC needed)
+- [ ] 21as **[Opus high]** Games engine: students set up their own games and share the code (up to 5 open games each) *one at a time with the other engine jobs* (no PC needed; stops for Alex's OK on a one-page design before the build)
 
 **Six new games (Alex, 30 Dec 2026): 21aa to 21af, one at a time and in this order, which is his.** **Alex, 31 Dec 2026: ideally each game takes about 10 minutes** (he doubts every one will), so each design aims for it and says how close it gets. Each is for KS3 and for KS4, IAL and IB, and each stops for Alex's OK on a one-page design before its build. They share the games engine's files, so no two run at once.
 - [ ] 21aa **[Opus high]** Blockbusters (Alex's idea): 2 players, a chain of hexes across or down, both answer at once, harder questions only for gold hexes *after 21w, 21z and 21p* (21p is in the PC lane: Alex, 31 Dec 2026, wants the classroom games skill made first) (no PC needed; stops for Alex's OK on a one-page design before the build)
