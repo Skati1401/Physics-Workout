@@ -669,6 +669,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [ ] 21ap **[Opus medium]** KS4 Territory: make it live for students, with its cards *after 16v, 21z, 21ao and Alex's yes to the trial* (no PC needed)
 - [ ] 21ar **[Opus medium]** KS4 Battleships: make it live for students, with its cards *after 21aq: the app's 13.1 live and Alex's yes to the trial* (no PC needed)
 - [ ] 21au **[Opus medium]** Link Up: make it live for students, with its cards *after 21at (Alex's yes to the trials), home's browser tests (the 21aa handover, step 4) and, for the exam version, the app's 13.2 live* (no PC needed)
+- [ ] 21av **[Opus medium]** Hide the trial games on the Games door (`data-trial` on `games.html`) before term starts *only when Alex asks* (Alex, 1 Jan 2027: on the door for now; no PC needed)
 - [ ] 21as **[Opus high]** Games engine: students set up their own games and share the code (up to 5 open games each) *one at a time with the other engine jobs* (no PC needed; stops for Alex's OK on a one-page design before the build)
 
 **Six new games (Alex, 30 Dec 2026): 21aa to 21af, one at a time and in this order, which is his.** **Alex, 31 Dec 2026: ideally each game takes about 10 minutes** (he doubts every one will), so each design aims for it and says how close it gets. Each is for KS3 and for KS4, IAL and IB, and each stops for Alex's OK on a one-page design before its build. They share the games engine's files, so no two run at once.
