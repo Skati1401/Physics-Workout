@@ -811,8 +811,6 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 - [?] R-nuclear **[Opus high]** (`TODO.md` 2aa) 5.2 Nuclear Decay (IAL), in progress: stage 2 batch B scanned. Then Unit 7 Lessons 1 to 5 (IG) *after Alex's choices, R-nuclear-a*
   - For Alex: choose the 30 rows S22 to S51 (stage 2 batch B, slides 58 to 139) on the 5.2 review page, https://claude.ai/artifact/XPUxeMxC7SNJHertxpai2X
   - For Alex: check these 5.2 slides in PowerPoint: 12, 28 and 42 (each clip starts by itself and loops); 16, 17, 30, 44 and 45 (equations line up and fit); 19 (the red strokes through c²); 54 (pie chart labels don't overlap); 93 and 116 (text clears the bottom bar); 118 (the film opens).
-- [?] 2af **[no Claude needed]** Copy the finished decks to main storage
-  - For Alex: copy B5, E1, E2, E3 and 5.3 from `Checking` to your main storage, then remove them from `Checking`. Say “2af is done” to clear this
 - [ ] R-magnetism **[Opus high]** (`TODO.md` 2ab) Unit 6 (IG) *after R-magnetism-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack
 - [x] R-oscillations **[Opus high]** (`TODO.md` 2ac) 5.3 Oscillations (IAL) *after R-oscillations-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack (done, PC, 1 Jan 2027: 5.3 finished)
 - [x] R-quantum **[Opus high]** (`TODO.md` 2ad) IB E.1 and E.2: the fixes Alex chose, then the notes and the pack (done, 25 Dec 2026: E.2 on 24 Dec, E.1 on 25 Dec, with stage 2 of the E.1 deck, its notes and new HL and SL packs)
