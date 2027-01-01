@@ -338,13 +338,23 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 ## Card restyles lane (personal account, home PC linked)
 
-**Running again (Alex, 2 Jan 2027): the 8 sets at the top of part 2, 15ez to 15fm, and no others.** Opus work is done here on his plan; the Fable final check of these 8 runs on his API credit, in PowerShell. So each of the 8 is done in three parts:
+**H5 goes first (Alex, 2 Jan 2027):** before the next restyle, do 15gn, just below. 15gp and 15gq come before any restyle too, as soon as each is free; nothing waits for them. They are done the ordinary way, in this lane on the plan (the three parts below are only for the 8 restyles).
+
+**Running again (Alex, 2 Jan 2027): after H5, the 8 sets at the top of part 2, 15ez to 15fm, and no others.** Opus work is done here on his plan; the Fable final check of these 8 runs on his API credit, in PowerShell. So each of the 8 is done in three parts:
 
 1. **Restyle** ("Card restyles: run the lane"): steps 1 to 4 of the method below, one set at a time. Save the finished fronts as `NN_name own.png` in the set's drafts folder (section 7 of the skill). Then, in `D:\Claude\Ced\_scripts\fable checks\` (make it if it isn't there), save `<ID> cards.json` (the backs) and `<ID> handoff.md`: the set's name, the full paths of the fronts folder, the card script and the Duet check doc, and what was changed in this job. Don't start a Fable helper, and don't touch the Word file or the index yet. Mark the job `[?]` with "fronts ready" and the line "For Alex: run the Fable check on the API credit, then say \"Card restyles: finish the checked sets\"", and take the next of the 8.
 2. **Fable check** (Alex, in PowerShell): one report for each set, `<ID> Fable check.md`, in the same folder.
 3. **Finish** ("Card restyles: finish the checked sets"): for each of the 8 that is `[?]` with "fronts ready" and has a Fable check report, one fresh Opus medium sub-agent checks each finding itself, fixes what is wrong or clearly worth fixing, looks again at every changed card, records what was fixed and what was left in the Duet check doc, backs up and rebuilds the Word file, marks the index Final, and ticks the job here and in `TODO.md`. A second Fable look is needed only if a fact or a whole diagram changed: a helper on the plan does it.
 
 If a set has no report by the evening of 9 Jan 2027, or the credit has run out, the runner starts the Fable check on the plan as in step 5 (no Fable after 11 am on 11 Jan 2027; then Opus high). **When all 8 have their fronts ready, the runner stops**; when all 8 are finished, it puts a line starting "PAUSED until Alex says to carry on" (in bold) back here. The nine sets under "Back from Home Duet" and the 13 held sets wait for Alex. **Tokens for the first three sets (22 cards, 31 Dec 2026):** about 40 million counting every re-read, roughly 13 million a set. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
+
+*First of all: H5, Germany in the Second World War (Alex, 2 Jan 2027: front of the lane)*
+
+The one key topic of Ced's Germany depth study with no cards. The ChatGPT step (15go) is in the Maths ChatGPT checks lane below, which only Alex starts. Don't wait for it: take the next free job.
+
+- [ ] 15gn **[Opus high]** History: H5 Germany in the Second World War: first build
+- [ ] 15gp **[Opus high]** History: H5 Germany in the Second World War: fact check *after 15go* (the Maths ChatGPT checks lane)
+- [ ] 15gq **[Opus medium]** History: H5 Germany in the Second World War: finished fronts and Word file *after 15gp*
 
 *Part 1: Maths cards, before the restyles (Alex, 23 Dec 2026)*
 
@@ -433,6 +443,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **Only Alex starts this lane, when he chooses (Alex, 23 Dec 2026).** It holds just the ChatGPT step of Ced's Maths cards, split out of the Card restyles lane because it needs approvals in Chrome. Say "Maths ChatGPT checks: run the lane". It does every job that is ready, one at a time, saves ChatGPT's reply in the set's Duet check doc and ticks the job, which frees that set's fact check in the Card restyles lane. When no job is ready it stops: no waiting and no check-ins. It counts toward the Chrome limit in the run rules. No other session takes a job from here.
 
+- [ ] 15go **[Opus high]** History: H5 Germany in the Second World War: ChatGPT check *after 15gn* (in this lane because it also needs Chrome and Alex; Alex, 2 Jan 2027)
 - [x] 15gg **[Opus high]** Maths: M1 Formulae, facts and wording: ChatGPT check (9 cards) *after 15fo* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15fp: no wrong answers, three wording points; Pearson's page does not affect 2028; frees 15fp)
 - [x] 15gh **[Opus high]** Maths: M2 Algebra methods: ChatGPT check (9 cards) *after 15fr* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15fs: no wrong answers, five wording points; frees 15fs)
 - [x] 15gi **[Opus high]** Maths: M3 Number and sequences: ChatGPT check (6 cards) *after 15fu* (done, Maths ChatGPT checks, 27 Dec 2026: reply saved for 15fv: no wrong answers, wording points on cards 1, 4 and 5; frees 15fv)
