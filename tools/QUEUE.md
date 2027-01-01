@@ -793,7 +793,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 
 **Open now (1 Jan 2027):** 5.1 Thermodynamics (R-thermal), part-way through stage 2. Finished: B5, E1, E2, E3, 5.2, 5.3. The list below follows once 5.1 is done.
 
-1. Nuclear: 2u Unit 7 student notes, then 2l E4 (2k E3 finished, 1 Jan 2027)
+1. Nuclear: 2l E4 (2u Unit 7 notes built 1 Jan 2027, only Alex's checks left) (2k E3 finished, 1 Jan 2027)
 2. Close-off: 2w 8L
 3. Astrophysics: 2v Unit 8, then 2q 5.4b, then 2m E5
 4. Energy: Unit 4 Lessons 10 to 12
