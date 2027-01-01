@@ -52,41 +52,41 @@ Items from the claude.ai PPT-review projects go here, one line each: deck, slide
 
 **Deck stages (moved from the pinned "Lesson resources: To-do" page, 11 Dec 2026; statuses as on 5 Dec 2026, with later changes where known).** One item per deck still open; it says where each stage is and the next step. Stage 1 = whole-deck pass (`deck-review-whole-deck`, Opus high; Fable high in the Decks lane until 11 am on 11 Jan 2027, Alex 22 Dec 2026); Stage 2 = a few lessons at a time (`deck-review-lesson-pass`, Opus medium); Notes = student notes (`lesson-student-notes`) once the deck is settled; QP and Test from the Pack Builder. Row IDs (D05, W36 …) are on each deck's PowerPoint Review doc in the Lesson Resources project. When a stage is done, update the line; tick the item when the deck is finished. Finished (nothing to do but copy the folder, 2af): B5, E1, E2, E3, 5.3 (1 Jan 2027). Taught, with refresh work still open: 5.1 and Unit 5 (2z), 5.2 (2aa), Unit 6 (2ab), Unit 1 (2ae). Each item's start line for a new chat is in its row on `tools/todo.html`.
 
-**Where every topic is (1 Jan 2027).** A summary of the items below; the items hold the detail, so change a topic's row when its stage changes. ✓ done, – not started.
+**Where every topic is (1 Jan 2027).** A summary of the items below; the items hold the detail, so change a topic's row when its stage changes. ✅ whole topic finished, ✓ that stage done, – not started.
 
-| Course | Topic | Stage 1 | Stage 2 | Student notes | Question pack | Next step |
-|---|---|---|---|---|---|---|
-| KS3 | 8K Energy Transfers | – | – | – | not needed | Not reviewed yet |
-| KS3 | 8L Earth and Space | ✓ | Lessons 2–6 ✓ | – | not needed | Stage 2, Lesson 1 and revision (2w) |
-| KS3 | 9I Forces and Motion | – | – | – | not needed | Not reviewed yet |
-| KS3 | 9J Electricity and Magnetism | – | – | – | not needed | Not reviewed yet |
-| IGCSE | 1a Forces | scanned | – | – | ✓ | Alex: 19 choices (2ae) |
-| IGCSE | 1b Forces | ✓, rescanned | – | – | ✓ | Alex: 15 choices (2ae) |
-| IGCSE | 2 Electricity | scanned | – | – | ✓ | Alex: 31 choices (2r) |
-| IGCSE | 3 Waves | ✓ | – | – | ✓ | Stage 2 (2s) |
-| IGCSE | 4 Energy | ✓ | ✓ | ✓ | ✓ | Closed |
-| IGCSE | 5 Solids, Liquids and Gases | rescanned | – | – | ✓ | Alex: 18 choices (2z) |
-| IGCSE | 6 Magnetism | ✓, rescanned | ✓ | needs update | ✓ | Alex: 13 choices (2ab) |
-| IGCSE | 7 Radioactivity | ✓ | ✓ | – | ✓ | Student notes (2u); Alex: 3 choices (2aa) |
-| IGCSE | 8 Astrophysics | ✓ | – | – | ✓ | Stage 2 (2v) |
-| IAL | Unit 1 (1A to 1E) | – | – | – | not reviewed | Not reviewed yet |
-| IAL | 5.1 Thermodynamics | ✓ | batch 1 of 4 ✓ | rebuild after stage 2 | not reviewed | Stage 2, batch 2 (2z) |
-| IAL | 5.2 Nuclear Decay | ✓ | batch A of 2 ✓ | update after stage 2 | ✓ | Stage 2, batch B (2aa) |
-| IAL | 5.3 Oscillations | ✓ | ✓ | ✓ | ✓ | Finished; copy to main storage (2af) |
-| IAL | 5.4a Gravitational Fields | ✓ | – | – | not reviewed | Stage 2 (2p) |
-| IAL | 5.4b Astrophysics | ✓ | – | – | not reviewed | Stage 2 (2q) |
-| IB | A5 Relativity | scanned | – | – | not reviewed | Alex: 20 choices (2n) |
-| IB | B5 Current and Circuits | ✓ | ✓ | ✓ | ✓ | Finished; copy to main storage (2af) |
-| IB | C1 SHM | ✓ | ✓ | ✓ | ✓ | Close-off, end of January or later (2f) |
-| IB | C2 Wave Model | ✓ | – | – | none yet | Build the pack, then stage 2 (2g) |
-| IB | C3 Wave Phenomena | ✓ | – | – | not reviewed | Stage 2 (2h) |
-| IB | C4 Standing Waves | ✓ | – | – | not reviewed | Stage 2 (2i) |
-| IB | C5 Doppler Effect | ✓ | – | redo after stage 2 | not reviewed | Pack review, then stage 2 (2j) |
-| IB | E1 Structure of the Atom | ✓ | ✓ | ✓ | ✓ | Finished; copy to main storage (2af) |
-| IB | E2 Quantum | ✓ | ✓ | ✓ | ✓ | Finished; copy to main storage (2af) |
-| IB | E3 Radioactive Decay | ✓ | ✓ | ✓ | ✓ | Finished; copy to main storage (2af) |
-| IB | E4 Fission | scanned | – | – | not reviewed | Alex: 14 choices (2l) |
-| IB | E5 Fusion and Stars | scanned | – | – | not reviewed | Alex: 24 choices (2m) |
+| Done | Course | Topic | Stage 1 | Stage 2 | Student notes | Question pack | Next step |
+|:-:|---|---|---|---|---|---|---|
+| | KS3 | 8K Energy Transfers | – | – | – | not needed | Not reviewed yet |
+| | KS3 | 8L Earth and Space | ✓ | Lessons 2–6 ✓ | – | not needed | Stage 2, Lesson 1 and revision (2w) |
+| | KS3 | 9I Forces and Motion | – | – | – | not needed | Not reviewed yet |
+| | KS3 | 9J Electricity and Magnetism | – | – | – | not needed | Not reviewed yet |
+| | IGCSE | 1a Forces | scanned | – | – | ✓ | Alex: 19 choices (2ae) |
+| | IGCSE | 1b Forces | ✓, rescanned | – | – | ✓ | Alex: 15 choices (2ae) |
+| | IGCSE | 2 Electricity | scanned | – | – | ✓ | Alex: 31 choices (2r) |
+| | IGCSE | 3 Waves | ✓ | – | – | ✓ | Stage 2 (2s) |
+| ✅ | IGCSE | 4 Energy | ✓ | ✓ | ✓ | ✓ | – |
+| | IGCSE | 5 Solids, Liquids and Gases | rescanned | – | – | ✓ | Alex: 18 choices (2z) |
+| | IGCSE | 6 Magnetism | ✓, rescanned | ✓ | needs update | ✓ | Alex: 13 choices (2ab) |
+| | IGCSE | 7 Radioactivity | ✓ | ✓ | – | ✓ | Student notes (2u); Alex: 3 choices (2aa) |
+| | IGCSE | 8 Astrophysics | ✓ | – | – | ✓ | Stage 2 (2v) |
+| | IAL | Unit 1 (1A to 1E) | – | – | – | not reviewed | Not reviewed yet |
+| | IAL | 5.1 Thermodynamics | ✓ | batch 1 of 4 ✓ | rebuild after stage 2 | not reviewed | Stage 2, batch 2 (2z) |
+| | IAL | 5.2 Nuclear Decay | ✓ | batch A of 2 ✓ | update after stage 2 | ✓ | Stage 2, batch B (2aa) |
+| ✅ | IAL | 5.3 Oscillations | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
+| | IAL | 5.4a Gravitational Fields | ✓ | – | – | not reviewed | Stage 2 (2p) |
+| | IAL | 5.4b Astrophysics | ✓ | – | – | not reviewed | Stage 2 (2q) |
+| | IB | A5 Relativity | scanned | – | – | not reviewed | Alex: 20 choices (2n) |
+| ✅ | IB | B5 Current and Circuits | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
+| | IB | C1 SHM | ✓ | ✓ | ✓ | ✓ | Close-off, end of January or later (2f) |
+| | IB | C2 Wave Model | ✓ | – | – | none yet | Build the pack, then stage 2 (2g) |
+| | IB | C3 Wave Phenomena | ✓ | – | – | not reviewed | Stage 2 (2h) |
+| | IB | C4 Standing Waves | ✓ | – | – | not reviewed | Stage 2 (2i) |
+| | IB | C5 Doppler Effect | ✓ | – | redo after stage 2 | not reviewed | Pack review, then stage 2 (2j) |
+| ✅ | IB | E1 Structure of the Atom | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
+| ✅ | IB | E2 Quantum | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
+| ✅ | IB | E3 Radioactive Decay | ✓ | ✓ | ✓ | ✓ | Copy to main storage (2af) |
+| | IB | E4 Fission | scanned | – | – | not reviewed | Alex: 14 choices (2l) |
+| | IB | E5 Fusion and Stars | scanned | – | – | not reviewed | Alex: 24 choices (2m) |
 
 - [ ] **2f** **C1 SHM** (IB HL). Stage 1: done 17 Nov. Stage 2: done (last batches 4 Dec; rescan fixes 21 Dec, 133 slides). Notes: built 5 Dec (whole deck; checked 12 Dec 2026: the deck's notes text hasn't changed since, so they are current). QP: done 17 Nov (40 Qs). Test: HL done 17 Nov. **Next:** Alex decides on the pack order: the pack is in spec order, the deck teaches SHM Equations HL before Pendulum and Mass on a Spring, so the two blocks are swapped (pack Q33–35 and Q36–38, plus their MCQs). Rebuild the pack in the deck's order (and renumber Question Pack slides 77 and 105), or leave it as it is and tick 2f (added 11 Dec 2026). **Alex, 20 Dec 2026: leave the pack as it is for now (students already have the booklet, so no renumbering now); rebuild it in the deck's order and renumber Question Pack slides 77 and 105 only as part of closing off the unit (`project-housekeeping`, finish a topic).** **Not before the end of January 2027 (Alex, 21 Dec 2026):** that is when C1 is closed off; don't offer it as a next job before then.
 - [ ] **2g** **C2 Wave Model** (IB). Stage 1: done 29 Nov (batch 30 Nov, 95 slides). Stage 2: not started. Notes: not started. QP: no C2 pack yet (D05 Later). Test: C1 & C2 Wave Test B (Jan 2026), not reviewed. **Next:** build the C2 question pack, then stage 2 a few sections at a time. Alex: copy in the linked files (D22) (added 11 Dec 2026)
