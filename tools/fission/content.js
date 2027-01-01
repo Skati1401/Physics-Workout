@@ -42,7 +42,7 @@
 const LV='%%LV%%',IB=LV==='ib';
 const LQ='level='+LV;
 const R3=x=>+(+x).toPrecision(3),R4=x=>+(+x).toPrecision(4);
-const c3=x=>calcNum(R3(x)),c4=x=>calcNum(R4(x));
+const c3=x=>{const t=(+x).toPrecision(3);return /e/.test(t)?calcNum(R3(x)):t.replace('-','\u2212');},c4=x=>calcNum(R4(x));
 const wk=(g,st)=>g.join('<br>')+'||'+st.join('<br>');
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 // sci(x, sf): 2.40 × 10¹⁸ for a number in a question or working
@@ -75,7 +75,7 @@ const u6=x=>(+x).toFixed(6);
 if(IB)exploreFrameQ('chain','Chain reactions in a reactor','Choose the fuel and the moderator, set the control rods and press <b>Play</b>. Each fission gives out two or three fast neutrons; the moderator slows them down so that they are more likely to cause another fission, and the control rods absorb some of them. The graph shows the number of fissions in each generation. Find the rod setting that keeps the chain steady (critical), then pull the rods out or take the moderator away and watch what happens.',
   'animations/chain-reaction.html',LQ,'Chain reaction animation: neutrons from each fission cause more fissions in a reactor core with a moderator and control rods','chain reaction');
 exploreFrameQ('binding',IB?'Energy from fission':'Binding energy, fission and fusion',
-  IB?'Press <b>Play</b> and watch uranium-235 split: the two products move up the binding energy per nucleon curve, and the mass meter shows the mass lost as energy is released. Try the other reaction, then switch <b>Show</b> to <b>One nucleus</b> and pull a nucleus apart to see its mass defect and binding energy. Then switch to <b>Questions</b>: find the most stable nucleus, read energies off the curve and calculate the energy released from the masses.'
+  IB?'Press <b>Play</b> and watch uranium-235 split: the two products move up the binding energy per nucleon curve, and the mass meter shows the mass lost as energy is released. Try the other two reactions, then switch <b>Show</b> to <b>One nucleus</b> and pull a nucleus apart to see its mass defect and binding energy. Then switch to <b>Questions</b>: find the most stable nucleus, read energies off the curve and calculate the energy released from the masses.'
     :'Drag the marker along the curve and press <b>Pull apart</b>: the separate nucleons have more mass than the nucleus, and that mass deficit is its binding energy. Then switch <b>Show</b> to <b>Fission</b> and <b>Fusion</b> and watch the products move up the curve. Then switch to <b>Questions</b>: find the most stable nucleus, sketch the curve, and calculate binding energies and the energy released from the masses and from the curve.',
   'animations/binding-energy.html',LQ+(IB?'&view=fis':''),'Binding energy animation: the binding energy per nucleon curve beside the nuclei, with fission and fusion moving the products up the curve and a meter showing the mass lost','binding energy');
 if(!IB){

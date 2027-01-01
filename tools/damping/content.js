@@ -71,7 +71,7 @@
 const LV='%%LV%%',IB=LV==='ib';
 const LQ='&level='+LV;
 const R3=x=>+(+x).toPrecision(3),R4=x=>+(+x).toPrecision(4);
-const g2=x=>Number(x).toPrecision(2),c3=x=>calcNum(R3(x)),c4=x=>calcNum(R4(x));
+const g2=x=>Number(x).toPrecision(2),c3=x=>{const t=(+x).toPrecision(3);return /e/.test(t)?calcNum(R3(x)):t.replace('-','\u2212');},c4=x=>calcNum(R4(x));
 const wk=(g,st)=>g.join('<br>')+'||'+st.join('<br>');
 const fr=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
 const RT=s=>'<span class="rtw">√<span class="rt">'+s+'</span></span>';

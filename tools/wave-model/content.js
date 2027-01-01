@@ -50,7 +50,7 @@ function wRope(marks,label){
   const W=440,H=160,x0=30,x1=430,mid=80,A=48,lam=200,X=x=>x0+x,Y=y=>mid-y;
   let d='';for(let i=0;i<=200;i++){const x=(x1-x0)*i/200;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(A*Math.sin(2*Math.PI*x/lam)).toFixed(1);}
   let s='<svg class="graph" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+label+'"><line class="g-zero" x1="'+x0+'" x2="'+x1+'" y1="'+mid+'" y2="'+mid+'"/><path d="'+d+'" fill="none" stroke="var(--ink)" stroke-width="3"/>';
-  marks.forEach(m=>{const x=m.f*lam,y=A*Math.sin(2*Math.PI*m.f);s+='<circle cx="'+X(x).toFixed(1)+'" cy="'+Y(y).toFixed(1)+'" r="6" fill="var(--accent)"/><text x="'+(X(x)+(y>0?-18:16)).toFixed(1)+'" y="'+(Y(y)+(y>0?-6:20)).toFixed(1)+'" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">'+m.L+'</text>';});
+  marks.forEach(m=>{const x=m.f*lam,y=A*Math.sin(2*Math.PI*m.f);s+='<circle cx="'+X(x).toFixed(1)+'" cy="'+Y(y).toFixed(1)+'" r="6" fill="var(--accent)"/><text x="'+(X(x)-18).toFixed(1)+'" y="'+(Y(y)+(y>0?-6:20)).toFixed(1)+'" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">'+m.L+'</text>';});
   return '<span class="qc-graph">'+s+'</svg></span>';
 }
 
