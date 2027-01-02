@@ -828,19 +828,19 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 
 Finish each deck's stage 2, notes and close-off before opening the next.
 
-**Open now (2 Jan 2027):** 5.1 Thermodynamics (R-thermal) and Unit 7 Radioactivity (2u), close-off next; 5.4a Gravitational Fields (2p), stage 2 finished, student notes next; 5.4b Astrophysics (2q), stage 2 batch 1 done, batch 2 next. Finished: 4 Energy, B5, E1, E2, E3, E4, E5, 5.2, 5.3. Parked until next school year: IGCSE Units 1, 5 and 6. Not being reviewed: IAL Unit 1.
+**Open now (2 Jan 2027):** 5.1 Thermodynamics (R-thermal) and Unit 7 Radioactivity (2u), close-off next; 5.4b Astrophysics (2q), stage 2 batch 1 done, batch 2 next. Finished: 4 Energy, B5, E1, E2, E3, E4, E5, 5.2, 5.3, 5.4a. Parked until next school year: IGCSE Units 1, 5 and 6. Not being reviewed: IAL Unit 1.
 
 1. Nuclear: 2u Unit 7, close-off only (2k E3 finished, 1 Jan 2027; 2l E4 finished, 2 Jan 2027)
 2. Close-off: 2w 8L
 3. Astrophysics: 2v Unit 8, then 2q 5.4b (2m E5 finished, 2 Jan 2027)
 4. Energy: nothing left (4 Energy is finished)
 5. Waves: 2s Unit 3, then 2g C2, 2h C3, 2i C4, 2j C5
-6. Fields: 2p 5.4a
+6. Fields: nothing left (2p 5.4a finished, 2 Jan 2027)
 7. Electricity: 2r Unit 2
 8. Relativity: 2n A5
 9. *Not before the end of January 2027* (Alex, 21 Dec 2026): 2f C1 SHM close-off, whatever else is left above
 
-- [ ] 2p **[Opus medium]** 5.4a Gravitational Fields (IAL): stage 3, student notes and close-off (stage 2 finished 2 Jan 2027)
+- [x] 2p **[Opus medium]** 5.4a Gravitational Fields (IAL): stage 3, student notes and close-off (done, 2 Jan 2027; 5.4a finished)
 - [?] 2q **[Opus medium]** 5.4b Astrophysics (IAL): stage 2, batch 2, HR Diagrams and Life Cycle of a Star, slides 83–155 (batch 1 done, 2 Jan 2027)
   - For Alex: 5.4b Test A v2 Q6(b) (2 marks) is wholly from 5.2 and Unit 1: keep it or swap it? This doesn't hold up stage 2. (For 5.4a Test A v2, check the class has covered circular motion first)
 - [x] 2l **[Opus medium]** E4 Fission (IB): slide 8 and 20 edits and close-off (done, 2 Jan 2027; E4 finished)
