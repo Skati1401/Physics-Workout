@@ -226,11 +226,11 @@ const nr_q2=rnd=>{
   $('#panel-calc .acts').insertAdjacentHTML('beforebegin','<p class="consts"><b>Constants:</b> '+(IB?'h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C, k = 8.99 × 10⁹ N m² C⁻², R₀ = 1.20 × 10⁻¹⁵ m. 1 fm = 10⁻¹⁵ m.':'k = 8.99 × 10⁹ N m² C⁻², ε₀ = 8.85 × 10⁻¹² F m⁻¹, e = 1.60 × 10⁻¹⁹ C.')+'<br>Where an answer has a × 10 box, type the power of ten in it. Give answers to 3 s.f.</p>');
   if(IB){
     calcAct('calc','Photons from energy levels','',Object.assign([calcFix(pl_a,41)],{cycle:[pl_a,pl_b]}),null,null,['The photon energy equals the difference in energy between the levels.']);
-    calcAct('calc',HLB+' The Bohr model of hydrogen','HL only.',Object.assign([calcFix(bo_a,43)],{cycle:[bo_a,bo_b]}),null,'E = −[[13.6|n²]] eV and mvr = [[nh|2π]]');
+    calcAct('calc',HLB+' The Bohr model of hydrogen','',Object.assign([calcFix(bo_a,43)],{cycle:[bo_a,bo_b]}),null,'E = −[[13.6|n²]] eV and mvr = [[nh|2π]]');
   }
-  calcAct('calc',HLT+'Distance of closest approach',(IB?'HL only.':''),Object.assign([calcFix(ca_q1,21)],{cycle:[ca_q1,ca_q2]}));
+  calcAct('calc',HLT+'Distance of closest approach','',Object.assign([calcFix(ca_q1,21)],{cycle:[ca_q1,ca_q2]}));
   if(IB){
-    calcAct('calc',HLB+' Nuclear radius and density','HL only.',Object.assign([calcFix(nr_q1,31)],{cycle:[nr_q1,nr_q2]}));
+    calcAct('calc',HLB+' Nuclear radius and density','',Object.assign([calcFix(nr_q1,31)],{cycle:[nr_q1,nr_q2]}));
     pairActs('calc',0,1);   // the two energy-level cards
     pairActs('calc',0,1);   // closest approach and nuclear size (the first two cards are now one pair, so these are 0 and 1)
   }

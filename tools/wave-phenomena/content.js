@@ -138,7 +138,7 @@ const pd_q2=rnd=>{
   const who=calcPick(rnd,['Two loudspeakers are joined to the same signal generator','Two speakers on a drone-racing stage play the same note from one amplifier','Two sirens on a Mars base’s test rig are driven by one oscillator']);
   return {q:who+', so they emit sound in phase. Point P is '+k[0]+', and the path difference to P is '+pd.toFixed(2)+' m. The speed of sound is '+v+' m s⁻¹. The frequency of the sound is',unit:'Hz',answer:f,
     hints:['Write the path difference as nλ (loud) or (n + ½)λ (quiet), with the right n for this point.','Then f = [[v|λ]].'],
-    working:wk(['path difference = '+pd.toFixed(2)+' m','v = '+v+' m s⁻¹','f = ?'],['path difference = '+k[2],pd.toFixed(2)+' = '+(k[1]===1?'λ':k[1]+'λ'),'λ = '+(k[1]===1?pd.toFixed(2):'[['+pd.toFixed(2)+'|'+k[1]+']]'),'λ = '+calcNum(lam)+' m','v = fλ','f = [['+v+'|'+calcNum(lam)+']]','f = '+c3(f)+' Hz'])};
+    working:wk(['path difference = '+pd.toFixed(2)+' m','v = '+v+' m s⁻¹','f = ?'],['path difference = '+k[2],pd.toFixed(2)+' = '+(k[1]===1?'λ':k[1]+'λ'),...(k[1]===1?[]:['λ = [['+pd.toFixed(2)+'|'+k[1]+']]']),'λ = '+calcNum(lam)+' m','v = fλ','f = [['+v+'|'+calcNum(lam)+']]','f = '+c3(f)+' Hz'])};
 };
 
 // Young's double slit. Q1: the wavelength from the distance across several fringes. Q2: the slit separation, or the

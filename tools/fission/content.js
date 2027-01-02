@@ -397,7 +397,7 @@ if(IB){
   const dot=(g,A,v,t,dx,dy)=>'<circle cx="'+g.gx(A)+'" cy="'+g.gy(v)+'" r="5" fill="var(--accent)"/><text class="g-lab2" x="'+(g.gx(A)+(dx||8))+'" y="'+(g.gy(v)+(dy||-8))+'">'+t+'</text>';
   const G=s=>'<span class="qc-graph">'+s+'</span>';
   const g0=curve();
-  const gHe=curve(dot(g0,4,7.07,'helium-4',10,4));
+  const gHe=curve(dot(g0,4,7.07,'helium-4',26,18));
   const gOrd=curve(dot(g0,7,5.61,'P',8,14)+dot(g0,238,7.57,'Q',-6,-12)+dot(g0,16,7.98,'R',6,-10)+dot(g0,56,8.79,'S',0,-12));
   quickCheck('readgraph','Read the graph',[
     {title:'Pulling helium-4 apart',ctx:'The graph shows how the binding energy per nucleon varies with nucleon number.',pre:G(gHe.svg),q:'Use the graph to find the energy needed to separate a helium-4 nucleus into its nucleons.',
