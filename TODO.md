@@ -52,7 +52,7 @@ Items from the claude.ai PPT-review projects go here, one line each: deck, slide
 
 **Deck stages (moved from the pinned "Lesson resources: To-do" page, 11 Dec 2026; statuses as on 5 Dec 2026, with later changes where known).** One item per deck still open; it says where each stage is and the next step. Stage 1 = whole-deck pass (`deck-review-whole-deck`, Opus high; Fable high in the Decks lane until 11 am on 11 Jan 2027, Alex 22 Dec 2026); Stage 2 = a few lessons at a time (`deck-review-lesson-pass`, Opus medium); Notes = student notes (`lesson-student-notes`) once the deck is settled; QP and Test from the Pack Builder. Row IDs (D05, W36 …) are on each deck's PowerPoint Review doc in the Lesson Resources project. When a stage is done, update the line; tick the item when the deck is finished. Finished (nothing to do): 4 Energy, B5, E1, E2, E3, 5.2, 5.3 (1 Jan 2027). Taught, with refresh work still open: 5.1 (2z). Parked until next school year: Unit 5 (2ah), Unit 6 (2ab), Unit 1 (2ae). Each item's start line for a new chat is in its row on `tools/todo.html`.
 
-**Where every topic is (2 Jan 2027, fifth update).** A summary of the items below; the items hold the detail, so change a topic's row when its stage changes. ✅ whole topic finished, ✓ that stage done, – not started, "Scanned" reviewed but not fixed, "You:" waiting for Alex. **Left out on purpose (Alex, 2 Jan 2027), so don't add them back:** IGCSE 1a, 1b, 5 and 6 are parked until next school year (2ae, 2ah and 2ab in "Parked"); the IAL Unit 1 decks (1A to 1E) will not be reviewed. **Alex took his own checks (PowerPoint checks, look-throughs of packs and tests) off this list on 2 Jan 2027:** they are not recorded as done, and the lists stay in the review docs; don't add them back here.
+**Where every topic is (2 Jan 2027, sixth update).** A summary of the items below; the items hold the detail, so change a topic's row when its stage changes. ✅ whole topic finished, ✓ that stage done, – not started, "Scanned" reviewed but not fixed, "You:" waiting for Alex. **Left out on purpose (Alex, 2 Jan 2027), so don't add them back:** IGCSE 1a, 1b, 5 and 6 are parked until next school year (2ae, 2ah and 2ab in "Parked"); the IAL Unit 1 decks (1A to 1E) will not be reviewed. **Alex took his own checks (PowerPoint checks, look-throughs of packs and tests) off this list on 2 Jan 2027:** they are not recorded as done, and the lists stay in the review docs; don't add them back here.
 
 | Done | Course | Topic | Stage 1 | Stage 2 | Student notes | Question pack | Next step |
 |:-:|---|---|---|---|---|---|---|
@@ -74,7 +74,7 @@ Items from the claude.ai PPT-review projects go here, one line each: deck, slide
 | ✅ | IB | **B5 Current and Circuits** | ✓ | ✓ | ✓ | ✓ | – |
 | | IB | C1 SHM | ✓ | ✓ | ✓ | ✓ | Close-off, end of January or later (2f) |
 | | IB | C2 Wave Model | ✓ | – | – | none yet | Build the pack, then stage 2 (2g) |
-| | IB | C3 Wave Phenomena | ✓ | – | – | not reviewed | Stage 2 (2h) |
+| | IB | C3 Wave Phenomena | ✓ | – | – | not reviewed | You: copy in the linked files (W36), then stage 2 (2h) |
 | | IB | C4 Standing Waves | ✓ | – | – | not reviewed | Stage 2 (2i) |
 | | IB | C5 Doppler Effect | ✓ | – | redo after stage 2 | not reviewed | Pack review, then stage 2 (2j) |
 | ✅ | IB | **E1 Structure of the Atom** | ✓ | ✓ | ✓ | ✓ | – |
