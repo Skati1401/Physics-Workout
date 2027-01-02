@@ -213,8 +213,8 @@ Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report
 
 - [x] 2l **[Fable high]** E4 Fission, stage 1 review only (scan done 16 Dec 2026; Alex's choices fixed 2 Jan 2027; review page https://claude.ai/artifact/FGJK5GSXZDywkL4Q4t5HbF; stage 2 is in the Alex lane)
 - [x] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review (scan done, Decks, 22 Dec 2026; Alex chose all 24 rows and they were fixed 2 Jan 2027; stage 2 is in the Alex lane)
-- [?] 2n **[Fable high]** A5 Relativity, stage 1 review only (scan done, Decks, 22 Dec 2026)
-  - For Alex: choose the 20 rows on the A5 Relativity review page, https://claude.ai/artifact/8hgTmEDuzbtcLfPLfGPQxg (G01, the eight sections, G02, the slides outside the guide, and G03, the 14 multiple-choice questions, none from an IB paper, first; then the four priority 1 rows: G10 a working line on 58 that gives the wrong number, G12 the interval written with the opposite sign to the data booklet, G13 the twin paradox “resolved by general relativity”, G16 a wrong answer on 112 and a wrong formula on 125); then a session makes the stage 1 batch
+- [ ] 2n **[Fable high]** A5 Relativity, stage 1 review only (scan done, Decks, 22 Dec 2026)
+  - Alex chose all 20 rows "You fix" on the review page (3 Jan 2027): make the stage 1 batch
 - [x] R-thermal-a **[Fable high]** Unit 5 Solids, Liquids and Gases (IG): refresh scan (scan done, Decks, 22 Dec 2026; the fixes are parked until next school year, Alex 2 Jan 2027)
   - Next school year, not now: choose the 18 rows on the Unit 5 Solids, Liquids and Gases review page, https://claude.ai/artifact/PMXuGeuFCHdviXTTAT6EeF (S01 first: Lesson 2, Pressure, is too long and Lesson 3, Hydraulics, is off the spec, and S03, S05 and the contents lines depend on it; then the two priority 1 rows: S12 the notes say “Pressure is the same at all points in a fluid”, S14 the specific heat capacity practical finds c as gradient × mass, when it is gradient ÷ mass); then the fixes are made in R-thermal (Alex lane)
 - [x] R-thermal-b **[Fable high]** IAL Thermodynamics: refresh scan (scan done, Decks, 22 Dec 2026; Alex chose the rows and 17 of the 18 were fixed 1 Jan 2027, the Student Notes row waits for stage 2; review page https://claude.ai/artifact/7YkfQXQxa4E1NhQLjeCLWC)
@@ -628,7 +628,6 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
   - `questions v9.json` (v8 without one question) is in the live app's own IAL pictures folder: added on Alex's yes, Duet, 31 Dec 2026; read back and checked. Home does not copy it
   - The press of Super > Updates > IAL is in the "For Alex" line under 16q; it does for v7 and v8 too
 - [x] 16ab **[Opus medium]** (done, home PC, 31 Dec 2026) Apply the handover `2026-12-31 IB two May 2021 questions out of the app and index`, in `_handover\to apply` (home PC; the `apply-school-handovers` skill; from 16m), and rebuild the Pack Builder
-  - For Alex, once it is applied and Drive has synced: press Super > Updates > IB in the MCQ app
 
 ## Home lane (personal account; what is left after the run lanes were split off, 22 Dec 2026)
 
@@ -692,7 +691,6 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 16z **[Opus high]** (done, School Duet, 31 Dec 2026: every key matches, nothing to put right) MCQ Practice app: compare every IGCSE and IAL Physics answer key with the mark schemes, as was done for IB (report and a handover)
 - [x] 16aa **[Opus high]** (done, home PC, 2 Jan 2027) Errata search, part 3: the two doubtful IB questions in section A of `Help pages - answers to check 2026-12-31 b.md`, and the third in section A and the two in section B of the `c` file from the last help pages run
   - Alex, 2 Jan 2027: yes, all as recommended. HL May 2019 TZ2 Q10 and HL Nov 2013 Q29 are out of the app's lists, the IB index and the Pack Builder. HL Nov 2015 Q35 stays.
-  - For Alex, once Drive has synced: press Super > Updates > IB in the MCQ app
 - [x] 12co **[Opus high]** (done, School Duet lane, run from the personal account, 31 Dec 2026: both rooms written again as v3 on the school Drive with all of Alex's changes; v2 untouched; all three checks end "0 problems" and 69 planted faults were caught) IB C waves room: apply the written-design check
   - To review (31 Dec 2026): the writer's own choices, in the table at the top of each Master Map v3 (`Claude\Group Work\IB C Waves`). IB room: rows 1 to 3 first (the thump lock's window, the distance and mark windows, the four test sounds). Year 10 room: rows 1 to 4 first (the lamp's angle, the four critical angles, how wide the lamp's window is, the four test sounds); each of these differs from a number Alex gave as a start. **12dm has judged each one:** the reasons hold, except half of the reason for the lamp's angle, and one end of one lamp window is moved in v4. The table "The changed numbers" in its findings is the short way to read them.
 - [x] 12dm **[Opus high]** (done, School Duet lane, run from the personal account, 31 Dec 2026: both rooms are ready to build, **from v4**, on the school Drive; every answer agrees; no number changed in the IB room and one window in the Year 10 room; findings in `IB C Waves - Recheck (12dm).md`) IB C waves room: recheck both rooms as rewritten, a fresh chat that wrote none of it (no PC) *after 12co*
@@ -855,19 +853,17 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 9. *Not before the end of January 2027* (Alex, 21 Dec 2026): 2f C1 SHM close-off, whatever else is left above
 
 - [x] 2p **[Opus medium]** 5.4a Gravitational Fields (IAL): stage 3, student notes and close-off (done, 2 Jan 2027; 5.4a finished)
-- [?] 2q **[Opus medium]** 5.4b Astrophysics (IAL): stage 2, batch 2, HR Diagrams and Life Cycle of a Star, slides 83–155 (batch 1 done, 2 Jan 2027)
-  - For Alex: 5.4b Test A v2 Q6(b) (2 marks) is wholly from 5.2 and Unit 1: keep it or swap it? This doesn't hold up stage 2.
+- [ ] 2q **[Opus medium]** 5.4b Astrophysics (IAL): stage 2, batch 2, HR Diagrams and Life Cycle of a Star, slides 83–155 (batch 1 done, 2 Jan 2027)
 - [x] 2l **[Opus medium]** E4 Fission (IB): slide 8 and 20 edits and close-off (done, 2 Jan 2027; E4 finished)
 - [x] 2m **[Opus medium]** E5 Fusion and Stars (IB): stage 2, student notes and close-off (done, 2 Jan 2027; E5 finished)
 - [ ] 2u **[Opus medium]** Unit 7 Radioactivity (IG): close-off (deck, notes and pack are done)
-- [?] 2r **[Opus medium]** Unit 2 Electricity (IG): stage 1 fixed 1 Jan 2027, stage 2 is next
-  - For Alex: put the two missing movies (row 28) in the folder. This doesn't hold up stage 2
+- [ ] 2r **[Opus medium]** Unit 2 Electricity (IG): stage 1 fixed 1 Jan 2027, stage 2 is next
 - [x] 2ai **[Sonnet medium]** 4 Energy (IG): leftovers in the question packs (done, 2 Jan 2027: DA front page line off, TA files renamed, new PDFs)
 
 **Refresh of decks you have already taught** (moved from the Home lane, Alex 22 Dec 2026; no session starts one until Alex asks for it by name). After the list above, in whatever order Alex chooses. Each waits for its scan in the Decks lane and his choices on the review page; then the fixes he chose with deck-review-whole-deck, then lesson-student-notes and question-pack, only where the deck falls short of today's standard.
 
 - [?] R-thermal **[Opus high]** (`TODO.md` 2z) 5.1 Thermodynamics (IAL): deck, notes, new question pack and Test A v2 built 1 Jan 2027, close-off next. (Unit 5 is parked: 2ah)
-  - For Alex: the Bunsen readings in the specific heat capacity section are made up: put in real ones when you have them. Ask for 5.1 to be finished off when you want it closed
+  - For Alex: ask for 5.1 to be finished off when you want it closed (the sample Bunsen readings stay, 3 Jan 2027)
 - [x] R-nuclear **[Opus high]** (`TODO.md` 2aa) Unit 7 Lessons 1 to 5 (IG): the 3 fixes Alex chose (done, PC, 1 Jan 2027; 5.2 Nuclear Decay finished the same day)
 - [x] R-oscillations **[Opus high]** (`TODO.md` 2ac) 5.3 Oscillations (IAL) *after R-oscillations-a (Decks lane) and Alex's choices on each review page:* the fixes he chooses, then the notes and the pack (done, PC, 1 Jan 2027: 5.3 finished)
 - [x] R-quantum **[Opus high]** (`TODO.md` 2ad) IB E.1 and E.2: the fixes Alex chose, then the notes and the pack (done, 25 Dec 2026: E.2 on 24 Dec, E.1 on 25 Dec, with stage 2 of the E.1 deck, its notes and new HL and SL packs)
