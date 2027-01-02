@@ -167,7 +167,7 @@ frameAct('divider','animations/thermistor.html','measure&part=pd','Thermistor po
 {
   const body=act('divider','Calculate','Your results table','Write each voltage as the voltmeter shows it, in V. The current is the same through both parts, so R<sub>T</sub> = R × V<sub>T</sub> / V<sub>R</sub>; give it in kΩ to 2 decimal places. Press Check.');
   measTable(body,{n:3,next:'Now find the temperature below.',
-    hint:'R<sub>T</sub> = R × V<sub>T</sub> / V<sub>R</sub>: at 2.0 kΩ, 2.0 × 3.77 / 2.21 = 3.41 kΩ.'.replace(/<\/?sub>/g,''),
+    hint:'Copy each voltage exactly as the voltmeter shows it. For the last column, divide the voltage across the thermistor by the voltage across R in the same row, then multiply by R.',
     cols:[
       {c:'rv',head:'R (kΩ)',given:k=>TH_RV[k].toFixed(1)},
       {c:'vr',head:'V across R (V)',val:k=>TH_VR[k],tol:0.005,show:k=>TH_VR[k].toFixed(2),lab:k=>'Voltage across the variable resistor at '+TH_RV[k]+' kilohms'},
@@ -184,7 +184,7 @@ frameAct('divider','animations/thermistor.html','measure&part=pd','Thermistor po
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
     {q:'What is the mean resistance of the thermistor?',unit:'kΩ',answer:3.41,working:'R<sub>T</sub> = 3.41, 3.40, 3.42 kΩ<br>mean = ?||mean = [[3.41 + 3.40 + 3.42|3]]<br>mean = 3.41 kΩ'},
-    {q:'Use the calibration curve to find the temperature of the water.',unit:'°C',answer:34,working:'R<sub>T</sub> = 3.41 kΩ<br>θ = ?||Read across from 3.41 kΩ to the curve, then down.<br>θ = 34 °C'}
+    {q:'Use the calibration curve to find the temperature of the water.',unit:'°C',answer:34,tol:1,working:'R<sub>T</sub> = 3.41 kΩ<br>θ = ?||Read across from 3.41 kΩ to the curve, then down.<br>θ = 34 °C'}
   ]});
 }
 {

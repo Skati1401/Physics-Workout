@@ -243,10 +243,10 @@ frameAct('experiment','animations/penetrating-power.html','','Penetrating power 
 /* ================= RESULTS: what the readings show ================= */
 {
   const body=act('results','Calculate','Complete the results for source P','The mean background count is 30 counts per minute. Two corrected counts are missing.');
-  body.appendChild(resTable(['Absorber','Count in 1 min','Corrected count'],[['None','1250','1220'],['Paper','1238',null],['Aluminium, 5 mm','85',null],['Lead, 2 cm','31','1']]));
+  body.appendChild(resTable(['Absorber','Count in 1 min','Corrected count'],[['None','1250','1220'],['Paper','1238',null],['Aluminium, 5 mm','35',null],['Lead, 2 cm','31','1']]));
   createCalc({host:body,questions:[
     {q:'Corrected count with paper:',unit:'counts per minute',answer:1208,working:'corrected count = count − background<br>corrected count = 1238 − 30<br>corrected count = 1208'},
-    {q:'Corrected count with aluminium:',unit:'counts per minute',answer:55,working:'corrected count = count − background<br>corrected count = 85 − 30<br>corrected count = 55'}
+    {q:'Corrected count with aluminium:',unit:'counts per minute',answer:5,working:'corrected count = count − background<br>corrected count = 35 − 30<br>corrected count = 5'}
   ]});
 }
 {
@@ -254,9 +254,9 @@ frameAct('experiment','animations/penetrating-power.html','','Penetrating power 
   createPredict({host:body,q:'Use the table for source P. Which radiation does it emit?',options:[
     {text:'Beta',correct:true},
     {text:'Alpha',why:'Alpha would be stopped by the paper, but the count with paper is almost the same as with no absorber.'},
-    {text:'Gamma',why:'Gamma would pass through 5 mm of aluminium. The count drops sharply with aluminium.'},
+    {text:'Gamma',why:'Gamma would pass through 5 mm of aluminium. The count drops to about background with aluminium.'},
     {text:'Alpha and gamma',why:'There is no big drop with paper (so no alpha), and lead takes the count to background (so no gamma).'}
-  ],explain:'Paper hardly changes the count, so there is no alpha. Aluminium cuts the count sharply, so the source emits beta. With lead the count (31) is the same as background, so there is no gamma either: the 1 left is random variation.'});
+  ],explain:'Paper hardly changes the count, so there is no alpha. With aluminium the count (35) is close to the background of 30, so the aluminium stops the radiation: it is beta. With lead the count (31) is still about background, so there is no gamma either. The 5 and the 1 left over are random variation.'});
 }
 {
   const body=act('results','Multiple choice','Below zero','');

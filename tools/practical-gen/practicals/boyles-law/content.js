@@ -56,7 +56,7 @@ function splitDo(tab,turnTitle){
   const body=act('overview','Fill in the blanks','The practical in one passage','Drag a word into each gap, or tap a word and then tap a gap. Some words are not needed.');
   const parts=[
     'A fixed mass of air is trapped at the top of a sealed glass tube, above some ',['b1','oil'],'. A hand pump raises the pressure, which is read on a ',['b2','pressure gauge'],
-    ' in kPa, and the volume of the air is read from the scale beside the tube. Pump to the maximum safe pressure, then release the pressure in ',['b3','25 kPa'],' steps. Squashing the air warms it, so ',
+    ' in kPa, and the volume of the air is read from the scale beside the tube. Pump to the maximum safe pressure, then release the pressure in ',['b3','25 kPa'],' steps. Changing the pressure changes the temperature, so ',
     ['b4','wait'],' before each reading until the air is back at room ',['b5','temperature'],'. Plot p against ',['b6','1/V'],'. A straight line through the ',['b7','origin'],
     ' shows that pressure is ',['b8','inversely proportional'],' to volume, so pV is ',['b9','constant'],': Boyle’s law. It only holds for a fixed ',['b10','mass'],
     ' of gas at a fixed temperature. Since pV = NkT, the gradient of the line is NkT, so it gives the ',['b11','number of molecules'],', N.'
@@ -275,7 +275,7 @@ calcCards('calculate',[
   body.appendChild(d1);
   body.appendChild(mk('p','sub','(c) 3 marks'));
   createCalc({host:body,questions:[
-    {q:'Calculate the number of air molecules trapped in the tube. k = 1.38 × 10⁻²³ J K⁻¹. Type 6.0 × 10²⁰ as 6.0e20.',unit:'molecules',answer:5.94e20,working:'T = 20 + 273 = 293 K<br>pV = 2400 kPa cm³ = 2400 × 10³ × 10⁻⁶ = 2.40 J<br>pV = NkT<br>2.40 = N × 1.38 × 10⁻²³ × 293<br>2.40 = N × 4.043 × 10⁻²¹<br>N = [[2.40|4.043 × 10⁻²¹]]<br>N = 5.94 × 10²⁰'}
+    {q:'Calculate the number of air molecules trapped in the tube. k = 1.38 × 10⁻²³ J K⁻¹. Type the power of ten in the × 10 box.',unit:'molecules',answer:5.94e20,working:'T = 20 + 273 = 293 K<br>pV = 2400 kPa cm³ = 2400 × 10³ × 10⁻⁶ = 2.40 J<br>pV = NkT<br>2.40 = N × 1.38 × 10⁻²³ × 293<br>2.40 = N × 4.043 × 10⁻²¹<br>N = [[2.40|4.043 × 10⁻²¹]]<br>N = 5.94 × 10²⁰'}
   ]});
   body.appendChild(mk('p','sub','(d) 2 marks'));
   body.appendChild(mk('p','','After each change of pressure, Fariha waits before reading the volume. Explain why.'));

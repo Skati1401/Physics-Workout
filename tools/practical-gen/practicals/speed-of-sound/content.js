@@ -277,7 +277,7 @@ function henryGraph(label){
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
     {q:'Use the gradient of the line to find the speed of sound.',unit:'m/s',answer:333,working:'Two points on the line: (0.35 s, 100 m) and (1.25 s, 400 m)<br>gradient = [[change in distance|change in time]]<br>gradient = [[400 − 100|1.25 − 0.35]]<br>gradient = [[300|0.90]]<br>speed = 333 m/s'},
-    {q:'At what time does the line cross the time axis?',unit:'s',answer:0.05,working:'Read along the time axis where the line starts: t = 0.05 s'},
+    {q:'At what time does the line cross the time axis?',unit:'s',answer:0.05,tol:0.0101,working:'Read along the time axis where the line starts: t = 0.05 s'},
     {q:'Work out the speed from the 400 m point alone.',eq:'speed = [[distance|time]]',unit:'m/s',answer:320,working:'speed = [[distance|time]]<br>speed = [[400|1.25]]<br>speed = 320 m/s'}
   ]});
 }
@@ -299,9 +299,13 @@ function henryGraph(label){
     {text:'Neither: they should be the same if he did it right',why:'They differ because of the systematic error in every timing. The gradient removes it.'}
   ],explain:'A gradient uses the change in time between two points, so an error that is the same in every timing cancels. [[distance|time]] for one point includes that error.'});
 }
-const GR2={xMin:0,xMax:1.7,yMin:0,yMax:5,xTicks:[0,0.34,0.68,1.02,1.36,1.7],yTicks:[0,1,2,3,4,5],xLabel:'distance between microphones (m)',yLabel:'time between pulses (ms)',W:560,H:340};
+// 3.0 ms for each metre (333 m/s), on an ordinary scale with small squares of 0.04 m by 0.2 ms (Alex, 2 Jan 2027)
+const GR2={xMin:0,xMax:1.6,yMin:0,yMax:5,xTicks:[0,0.2,0.4,0.6,0.8,'1.0',1.2,1.4,1.6],yTicks:[0,1,2,3,4,5],xLabel:'distance between microphones (m)',yLabel:'time between pulses (ms)',W:560,H:340};
 function micGraph(label){
-  return lineGraph(Object.assign({label:label,segments:[{pts:[[0,0],[1.7,5]],cls:'g-line-c'}]},GR2)).svg;
+  const g0=lineGraph(Object.assign({points:[[0,0]]},GR2));let m='';
+  for(let i=1;i<40;i++)if(i%5)m+='<line class="g-grid" style="opacity:.45" x1="'+g0.gx(i*0.04)+'" x2="'+g0.gx(i*0.04)+'" y1="'+g0.gy(5)+'" y2="'+g0.gy(0)+'"/>';
+  for(let i=1;i<25;i++)if(i%5)m+='<line class="g-grid" style="opacity:.45" y1="'+g0.gy(i*0.2)+'" y2="'+g0.gy(i*0.2)+'" x1="'+g0.gx(0)+'" x2="'+g0.gx(1.6)+'"/>';
+  return lineGraph(Object.assign({label:label,segments:[{pts:[[0,0],[1.6,4.8]],cls:'g-line-c'}],extra:m},GR2)).svg;
 }
 {
   const body=act('graphs','Calculate','The axes the other way round','Some exam questions plot time up the side. Freya moves one microphone to change the distance between them, and plots the time between the pulses against that distance.');
@@ -309,8 +313,8 @@ function micGraph(label){
   split.appendChild(mk('div','graph-box',micGraph('Time between the pulses against distance between the microphones')));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'What is the time between the pulses when the microphones are 1.02 m apart?',unit:'ms',answer:3,working:'Read up from 1.02 m to the line, then across.<br>Δt = 3.0 ms'},
-    {q:'Use this to work out the speed of sound.',unit:'m/s',answer:340,working:'3.0 ms = 0.0030 s<br>speed = [[distance|time]]<br>speed = [[1.02|0.0030]]<br>speed = 340 m/s'}
+    {q:'What is the time between the pulses when the microphones are 1.2 m apart?',unit:'ms',answer:3.6,tol:0.101,working:'Read up from 1.2 m to the line, then across.<br>Δt = 3.6 ms'},
+    {q:'Use this to work out the speed of sound.',unit:'m/s',answer:333,tol:10,working:'3.6 ms = 0.0036 s<br>speed = [[distance|time]]<br>speed = [[1.2|0.0036]]<br>speed = 333 m/s'}
   ]});
 }
 {

@@ -159,11 +159,11 @@ let riRows=()=>{};
 {
   const body=act('do','Predict','Each 10° more','');
   createPredict({host:body,q:'Look at your table. i goes up by 10° each time. What happens to the angle of refraction?',options:[
-    {text:'It goes up by a smaller amount each time',correct:true},
+    {text:'It goes up, by smaller steps at bigger angles',correct:true},
     {text:'It goes up by the same amount each time',why:'From 10° to 20° r goes up by 6°, but from 60° to 70° only by 4°.'},
-    {text:'It goes up by a bigger amount each time',why:'Look at your readings: the steps in r get smaller as i gets bigger.'},
+    {text:'It goes up, by bigger steps at bigger angles',why:'Look at your readings: the steps in r get smaller as i gets bigger.'},
     {text:'It goes down as the ray gets more slanted',why:'A bigger angle of incidence always gives a bigger angle of refraction.'}
-  ],explain:'r increases at a decreasing rate: i and r are not proportional, so a graph of r against i curves. sin i and sin r are proportional, which is why we plot those.'});
+  ],explain:'In the table r goes up by about 6° each time at first, but only by 4° at the biggest angles. r increases at a decreasing rate: i and r are not proportional, so a graph of r against i curves. sin i and sin r are proportional, which is why we plot those.'});
 }
 
 /* ================= SHOW: the readings taken for you ================= */

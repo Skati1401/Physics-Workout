@@ -225,16 +225,21 @@ frameAct('experiment','animations/electrostatic-charging.html','','Charging by f
   createSortGame({host:body,cats:[
     {id:'c',label:'Shows the rod is charged',hint:'Either type of charge',color:'--c1',soft:'--c1-soft'},
     {id:'t',label:'Shows which type of charge',hint:'Positive or negative',color:'--c3',soft:'--c3-soft'},
-    {id:'n',label:'Shows nothing',hint:'',color:'--c2',soft:'--c2-soft'}
+    {id:'n',label:'Shows nothing',hint:'An uncharged rod could do this too',color:'--c2',soft:'--c2-soft'}
   ],items:[
     {id:'1',text:'Small pieces of paper jump up to the rod',cat:'c'},
     {id:'2',text:'A thin stream of water bends towards the rod',cat:'c'},
     {id:'3',text:'The leaf of an uncharged electroscope rises',cat:'c'},
     {id:'4',text:'A hanging charged polythene rod turns away from it',cat:'t'},
-    {id:'5',text:'A negatively charged electroscope’s leaf falls',cat:'t'},
+    {id:'5',text:'A negatively charged electroscope’s leaf rises further',cat:'t'},
+    {id:'8',text:'A negatively charged electroscope’s leaf falls a little',cat:'n'},
     {id:'6',text:'The rod feels slightly warm after rubbing',cat:'n'},
     {id:'7',text:'The rod looks shiny after rubbing',cat:'n'}
   ]});
+  // a falling leaf proves nothing by itself, as turning towards the rod does not (Alex, 2 Jan 2027)
+  const d=mk('details','');
+  d.innerHTML='<summary>Why</summary><div><ul><li>Paper, water and an uncharged electroscope react to either type of charge, so they show that the rod is charged, but not which type it has.</li><li>Only repulsion shows which type. The hanging rod turns away from a rod with the same charge, and a negative leaf rises further only for a negative rod.</li><li>A negative leaf falls near a positive rod, but it falls a little near an uncharged object too. So a falling leaf alone does not show that the rod is charged.</li></ul></div>';
+  body.appendChild(d);
 }
 {
   const body=act('results','Predict','A positive rod and water','');

@@ -167,7 +167,7 @@ frameAct('experiment','animations/resistivity.html','','Resistivity animation: a
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
 const GR={xMin:0,xMax:1,yMin:0,yMax:12,xTicks:[0,0.2,0.4,0.6,0.8,1],yTicks:[0,2,4,6,8,10,12],xLabel:'L (m)',yLabel:'R (Ω)',W:560,H:340};
 {
-  const body=act('graphs','Calculate','Two wires','The graph shows R against L for two wires of the same metal: P has a diameter of 0.25 mm, and Q is thicker. Use two points on each line.');
+  const body=act('graphs','Calculate','Two wires','The graph shows R against L for two wires of the same metal: P has a diameter of 0.25 mm, and Q is thicker.');
   const split=mk('div','graph-split');body.appendChild(split);
   const g0=lineGraph(Object.assign({points:[[0,0]]},GR));
   split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'R against L for two wires of the same metal, line P steeper than line Q',segments:[{pts:[[0,0.2],[1,10.2]]},{pts:[[0,0.2],[1,2.7]],cls:'g-line-b'}],

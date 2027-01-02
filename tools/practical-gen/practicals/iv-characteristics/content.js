@@ -70,7 +70,7 @@ function sideBySide(panel,tableActs){
 const LAMP=[[0,0],[1,0.13],[2,0.22],[3,0.285],[4,0.335],[5,0.372],[6,0.4]];
 const LAMP4=LAMP.slice(1).reverse().map(p=>[-p[0],-p[1]]).concat(LAMP);   // reversed: the same curve rotated 180° about the origin
 function quadGraph(o){
-  const W=o.W||560,H=o.H||400,sk=!!o.sketch,pl=sk?14:58,pr=sk?14:18,pt=sk?14:16,pb=sk?14:50;
+  const W=o.W||560,H=o.H||400,sk=!!o.sketch,pl=sk?14:o.pl||58,pr=sk?14:18,pt=sk?14:16,pb=sk?14:50;
   const gx=x=>pl+(x-o.xMin)/(o.xMax-o.xMin)*(W-pl-pr), gy=y=>H-pb-(y-o.yMin)/(o.yMax-o.yMin)*(H-pt-pb);
   const n=t=>String(t).replace('-','−');
   let s='<svg class="graph" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(o.label||'Graph')+'">';
@@ -113,7 +113,7 @@ function quadGraph(o){
     {text:'The current through the wire',why:'She measures the current (and the voltage) to work out the resistance. It is not what she chooses to change.'},
     {text:'The resistance of the wire',why:'The resistance is what she works out from her readings, so it depends on the length.'},
     {text:'The thickness of the wire',why:'She must keep the thickness the same, so it is a control variable.'}
-  ],explain:'The independent variable is the one she changes on purpose: the length. She keeps the thickness, the material and the temperature the same, and works out the resistance for each length from V = I × R.'});
+  ],explain:'The independent variable is the one she changes on purpose: the length. She keeps the thickness, the material and the temperature the same, and works out the resistance for each length from V = IR.'});
 }
 {
   const body=act('variables','Multiple choice','Where the voltmeter goes','');
@@ -217,7 +217,7 @@ function iv29CircuitSVG(fixed){
     {id:'6',text:'Use a protective resistor in series with a diode',cat:'s'},
     {id:'7',text:'Keep the supply voltage low',cat:'s'},
     {id:'8',text:'Switch off if a wire starts to get hot',cat:'s'},
-    {id:'10',text:'Use a wire long enough that it does not get too hot',cat:'s'}
+    {id:'10',text:'Use a long wire, so the current stays too small to burn anyone',cat:'s'}
   ]});
 }
 {
@@ -258,7 +258,7 @@ const ivTables={},ivBodies=[];
 const IV_FRAME=k=>'animations/iv-characteristics.html?embed&show=measure&comp='+k;
 {
   const w=mk('div','method-pick');
-  w.innerHTML='<span class="method-lab" id="ml-ivc">Component</span><div class="seg" role="group" aria-labelledby="ml-ivc">'+
+  w.innerHTML='<span class="method-lab" id="ml-ivc">Choose one component</span><div class="seg" role="group" aria-labelledby="ml-ivc">'+
     IV_KEYS.map(k=>'<button type="button" data-c="'+k+'">'+IV_DATA[k].name+'</button>').join('')+'</div>';
   $('#panel-do .acts').prepend(w);
   w.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)setComp(b.dataset.c);});
@@ -272,7 +272,7 @@ function setComp(k){
   const f=$('#panel-do iframe.anim-frame');if(f&&!f.src.endsWith(IV_FRAME(k)))f.src=IV_FRAME(k);
 }
 {
-  const body=act('do','Your turn','Take your own readings','With the slider at position 0, read the voltmeter and the ammeter in the close-up and write both in the table. Drag the slider of the variable resistor to each position from 1 to 6 and read both meters each time. Then press Reverse the battery and do positions 1 to 6 again: <span id="iv-rev"></span> Plot current against voltage.');
+  const body=act('do','Your turn','Take your own readings','Choose <b>one</b> component above and test it here. You watch the other two in Show Experiment. With the slider at position 0, read the voltmeter and the ammeter in the close-up and write both in the table. Drag the slider of the variable resistor to each position from 1 to 6 and read both meters each time. Then press Reverse the battery and do positions 1 to 6 again: <span id="iv-rev"></span> Plot current against voltage.');
 }
 frameAct('do','animations/iv-characteristics.html','measure&comp='+ivComp,'I–V experiment: read the ammeter and the voltmeter','current–voltage characteristics',false);
 IV_KEYS.forEach(k=>{
@@ -327,18 +327,18 @@ ivRows=()=>{IV_KEYS.forEach(k=>{
 {
   const body=act('do','Predict','Reading your results','');forComp(body,'diode');
   createPredict({host:body,q:'Use your table and graph. What do your results show about the diode?',options:[
-    {text:'Current flows one way only, above about 0.7 V',correct:true},
-    {text:'Current is directly proportional to the voltage',why:'Below about 0.7 V almost no current flows, then it rises steeply, so the graph is not a straight line through the origin.'},
+    {text:'Current flows one way only, above about 0.6 V',correct:true},
+    {text:'Current is directly proportional to the voltage',why:'Below about 0.6 V almost no current flows, then it rises steeply, so the graph is not a straight line through the origin.'},
     {text:'Its resistance is the same both ways round',why:'Reversed, it lets no current through at all: a very high resistance. Forwards, once it conducts, its resistance is low.'},
     {text:'It conducts best when it is reversed',why:'Reversed, your ammeter reads 0.000 A at every position.'}
-  ],explain:'Forwards, almost no current flows until about 0.7 V, then the current rises steeply: the resistance falls sharply. Reversed, the current is zero: the diode has a very high resistance that way. A diode lets current flow in one direction only.'});
+  ],explain:'Forwards, almost no current flows until about 0.6 V, then the current rises steeply: the resistance falls sharply. Reversed, the current is zero: the diode has a very high resistance that way. A diode lets current flow in one direction only.'});
 }
 sideBySide('do',ivBodies);
 setComp(ivComp);
 
 /* ================= SHOW THE EXPERIMENT: the readings taken for you ================= */
 {
-  act('experiment','Your turn','Watch the readings','Press Experiment and choose a component: here the results table and graph fill in as you drag the potentiometer to each voltage and press Take reading. Take readings from 0 to 6 V, then reverse the battery and take them again, for the fixed resistor, the filament lamp and the diode. Which one has a constant resistance, which one’s resistance rises, and which one only conducts one way?');
+  act('experiment','Your turn','Watch the readings','Watch the two components you did not test in Do Experiment (or all three, if you left it out). Press Experiment and choose a component: here the results table and graph fill in as you drag the potentiometer to each voltage and press Take reading. Take readings from 0 to 6 V, then reverse the battery and take them again. Of the fixed resistor, the filament lamp and the diode, which one has a constant resistance, which one’s resistance rises, and which one only conducts one way?');
 }
 frameAct('experiment','animations/iv-characteristics.html','','Current–voltage characteristics animation: a resistor, filament lamp or diode with its I–V graph','current–voltage characteristics',false);
 {
@@ -383,8 +383,8 @@ frameAct('experiment','animations/iv-characteristics.html','','Current–voltage
   tbl.innerHTML='<table class="units res-tbl"><thead><tr><th>Voltage (V)</th><th>Current (A)</th><th>Resistance (Ω)</th></tr></thead><tbody>'+
     [['1.0','0.10','10'],['2.0','0.16','?'],['3.0','0.21','14.3'],['4.0','0.25','?'],['5.0','0.28','17.9'],['6.0','0.30','?']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table>';
   body.appendChild(tbl);
-  const w=(V,I,R)=>'V = I × R<br>'+V+' = '+I+' × R<br>R = [['+V+'|'+I+']]<br>R = '+R+' Ω';
-  createCalc({host:body,eq:'V = I × R',questions:[
+  const w=(V,I,R)=>'V = IR<br>'+V+' = '+I+'R<br>R = [['+V+'|'+I+']]<br>R = '+R+' Ω';
+  createCalc({host:body,eq:'V = IR',questions:[
     {q:'Resistance at 2.0 V',unit:'Ω',answer:12.5,working:w('2.0','0.16','12.5')},
     {q:'Resistance at 4.0 V',unit:'Ω',answer:16,working:w('4.0','0.25','16')},
     {q:'Resistance at 6.0 V',unit:'Ω',answer:20,working:w('6.0','0.30','20')}
@@ -431,24 +431,24 @@ frameAct('experiment','animations/iv-characteristics.html','','Current–voltage
 }
 
 /* ================= 4. GRAPHS ================= */
-const GR={xMin:-6,xMax:6,yMin:-0.6,yMax:0.6,xTicks:[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6],yTicks:[-0.6,-0.5,-0.4,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.5,0.6],xLabel:'voltage (V)',yLabel:'current (A)',W:560,H:420};
+const GR={xMin:-6,xMax:6,yMin:-0.6,yMax:0.6,xTicks:[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6],yTicks:[-0.6,-0.5,-0.4,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.5,0.6],xLabel:'voltage (V)',yLabel:'current (A)',W:560,H:420,pl:70};
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
 function ivGraph(label){
   // readings with the connections forwards (positive) and reversed (negative)
   const A=[[-6,-0.6],[6,0.6]], B=[[-6,-0.24],[6,0.24]];
   return quadGraph(Object.assign({label:label,segments:[{pts:A},{pts:B,cls:'g-line-b'},{pts:LAMP4,cls:'g-line-c'}],
-    extra:(gx,gy)=>{const g0={gx:gx,gy:gy};return lab(g0,'A',4.6,0.52)+lab(g0,'B',5.5,0.15)+lab(g0,'C',5.5,0.36);}},GR)).svg;
+    extra:(gx,gy)=>{const g0={gx:gx,gy:gy};return lab(g0,'A',4.6,0.52)+lab(g0,'B',5.5,0.15)+lab(g0,'C',5.5,0.31);}},GR)).svg;
 }
 {
   const body=act('graphs','Calculate','Read the graph','The graph shows current against voltage for two resistors and a filament lamp, with the connections forwards (positive) and reversed (negative). Read values off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);
   split.appendChild(mk('div','graph-box',ivGraph('Current against voltage from −6 V to +6 V for lines A, B and C. A and B are straight lines through the origin. C is a curve through the origin, with the same shape in the negative quadrant as in the positive one')));
   const side=mk('div','graph-side');split.appendChild(side);
-  createCalc({host:side,eq:'V = I × R',questions:[
-    {q:'Resistor A: what is its resistance?',unit:'Ω',answer:10,working:'At 5.0 V, I = 0.50 A<br>V = I × R<br>5.0 = 0.50 × R<br>R = [[5.0|0.50]]<br>R = 10 Ω'},
-    {q:'Resistor B: what is its resistance?',unit:'Ω',answer:25,working:'At 5.0 V, I = 0.20 A<br>V = I × R<br>5.0 = 0.20 × R<br>R = [[5.0|0.20]]<br>R = 25 Ω'},
+  createCalc({host:side,eq:'V = IR',questions:[
+    {q:'Resistor A: what is its resistance?',unit:'Ω',answer:10,working:'At 5.0 V, I = 0.50 A<br>V = IR<br>5.0 = 0.50R<br>R = [[5.0|0.50]]<br>R = 10 Ω'},
+    {q:'Resistor B: what is its resistance?',unit:'Ω',answer:25,working:'At 5.0 V, I = 0.20 A<br>V = IR<br>5.0 = 0.20R<br>R = [[5.0|0.20]]<br>R = 25 Ω'},
     {q:'Lamp C: what is the current at 6.0 V?',unit:'A',answer:0.4,working:'Read up from 6.0 V to line C, then across.<br>I = 0.40 A'},
-    {q:'Lamp C: what is its resistance at 6.0 V?',unit:'Ω',answer:15,working:'V = I × R<br>6.0 = 0.40 × R<br>R = [[6.0|0.40]]<br>R = 15 Ω'}
+    {q:'Lamp C: what is its resistance at 6.0 V?',unit:'Ω',answer:15,working:'V = IR<br>6.0 = 0.40R<br>R = [[6.0|0.40]]<br>R = 15 Ω'}
   ]});
 }
 {
@@ -483,7 +483,7 @@ function swapGraph(label){
   split.appendChild(mk('div','graph-box',swapGraph('Voltage against current for resistors P and Q')));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'Resistor P: what is its resistance?',unit:'Ω',answer:40,working:'At 0.20 A, V = 8.0 V<br>V = I × R<br>8.0 = 0.20 × R<br>R = [[8.0|0.20]]<br>R = 40 Ω'},
+    {q:'Resistor P: what is its resistance?',unit:'Ω',answer:40,working:'At 0.20 A, V = 8.0 V<br>V = IR<br>8.0 = 0.20R<br>R = [[8.0|0.20]]<br>R = 40 Ω'},
     {q:'Resistor Q: what current flows with 3.0 V across it?',unit:'A',answer:0.3,working:'Read across from 3.0 V to line Q, then down.<br>I = 0.30 A'}
   ]});
 }
