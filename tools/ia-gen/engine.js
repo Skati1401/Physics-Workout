@@ -34,7 +34,10 @@ function iaSf(s){
   return t.length;
 }
 const iaClose=(a,b,rel,abs)=>Math.abs(a-b)<=Math.abs(b)*(rel||0)+(abs||0)+1e-12;
-function iaUSf(u){return String(Math.abs(u).toExponential(6)).charAt(0)==='1'?2:1;}   // an uncertainty has 1 s.f., or 2 if it starts with a 1
+// An uncertainty is right to 1 s.f., and to 2 s.f. as well when it starts with a 1 (Alex, 2 Jan 2027). s is the text typed.
+function iaUncSf(s){const n=iaSf(s);return n===1||(n===2&&/^[^1-9]*1/.test(String(s)));}
+// u matches the worked-out uncertainty x: within the usual allowance, or x rounded to 1 s.f. (0.149 → 0.1, 15 → 20)
+function iaUncOk(u,x,rel,abs){return iaClose(u,x,rel,abs)||iaClose(u,+(x*(1+1e-9)).toPrecision(1),1e-6);}
 const iaFmt=(x,sf)=>{x=+x;if(!isFinite(x))return '?';return String(+x.toPrecision(sf||3));};
 const iaFix=(x,dp)=>isFinite(x)?(+x).toFixed(Math.max(0,dp)):'';
 function iaNums(t){

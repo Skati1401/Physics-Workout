@@ -45,7 +45,8 @@ function plotLabels(body,fn){$$('.plot-row',body).forEach((li,i)=>{const s=li.fi
 const near=(v,a,t)=>Math.abs(v-a)<=t+1e-9;
 const dp=(v,n)=>Number(v).toFixed(n);
 
-/* What you see, chosen from a list (the prism observations): o.rows [{label, ans}], o.options [text…] */
+/* What you see, chosen from a list (the prism observations): o.rows [{label, ans, also}], o.options [text…].
+   also: other options that are true for that row, marked right too (Fill in gives ans) */
 function obsTable(body,o){
   const wrap=mk('div','table-scroll');body.appendChild(wrap);
   wrap.innerHTML='<table class="units res-tbl obs-tbl"><thead><tr><th>'+o.cols[0]+'</th><th>'+o.cols[1]+'</th></tr></thead><tbody>'+
@@ -55,8 +56,8 @@ function obsTable(body,o){
   const b=bar(body,[{label:'Check',primary:true,fn:check},{label:'Fill in',fn:fill},{label:'Clear',fn:reset}]);
   const lock=(s,shown)=>{s.disabled=true;s.classList.remove('is-wrong');s.classList.add(shown?'is-shown':'pop');};
   function check(){let ok=0,bad=0,blank=0;
-    sels.forEach((s,i)=>{if(s.disabled){ok++;return;}if(!s.value){blank++;return;}if(s.value===o.rows[i].ans){lock(s);ok++;}else{bad++;s.classList.add('is-wrong');}});
-    if(ok===sels.length){b.say('All '+ok+' correct.','good');celebrate(b.msg);}
+    sels.forEach((s,i)=>{if(s.disabled){ok++;return;}if(!s.value){blank++;return;}if(s.value===o.rows[i].ans||(o.rows[i].also||[]).includes(s.value)){lock(s);ok++;}else{bad++;s.classList.add('is-wrong');}});
+    if(ok===sels.length){b.say('All '+ok+' correct.'+(o.done?' '+o.done:''),'good');celebrate(b.msg);}
     else b.say(ok+' of '+sels.length+' correct'+(blank?', '+blank+' not chosen':'')+'.'+(bad?' '+o.hint:''),bad?'bad':'');}
   function fill(){sels.forEach((s,i)=>{if(s.disabled)return;s.value=o.rows[i].ans;lock(s,true);});b.say('Filled in (dashed). Try each one in the animation to see it.','');}
   function reset(){sels.forEach(s=>{s.value='';s.disabled=false;s.classList.remove('is-wrong','is-shown','pop');});b.say('','');}
@@ -64,7 +65,7 @@ function obsTable(body,o){
   if(o.beside){const a=body.closest('.act'),fr=a.previousElementSibling;if(fr&&fr.classList.contains('anim-wrap')){const sp=mk('div','mt-split');fr.parentNode.insertBefore(sp,fr);sp.appendChild(fr);sp.appendChild(a);}}
   track(body,{reset:reset,
     getState:()=>({v:sels.map(s=>s.value),ok:sels.map(s=>s.disabled),sh:sels.map(s=>s.classList.contains('is-shown'))}),
-    setState:st=>{reset();sels.forEach((s,i)=>{if(!st||!st.v||typeof st.v[i]!=='string')return;s.value=st.v[i];if(st.ok&&st.ok[i]){s.disabled=true;if(st.sh&&st.sh[i])s.classList.add('is-shown');}});if(sels.every(s=>s.disabled))b.say('All '+sels.length+' correct.','good');},
+    setState:st=>{reset();sels.forEach((s,i)=>{if(!st||!st.v||typeof st.v[i]!=='string')return;s.value=st.v[i];if(st.ok&&st.ok[i]){s.disabled=true;if(st.sh&&st.sh[i])s.classList.add('is-shown');}});if(sels.every(s=>s.disabled))b.say('All '+sels.length+' correct.'+(o.done?' '+o.done:''),'good');},
     isDone:()=>sels.every(s=>s.disabled)});
 }
 
@@ -196,10 +197,11 @@ frameAct('do','animations/refraction.html','measure','Refraction experiment: tra
     rows:[
       {label:'60° prism, one colour, ray in at about 50° to the normal',ans:'Refracted out of the second face'},
       {label:'60° prism, one colour, ray in at about 20° to the normal',ans:'Totally internally reflected inside'},
-      {label:'60° prism, white light, ray in at about 50° to the normal',ans:'Spreads out into colours'},
-      {label:'45° prism, ray in through a short side, along the normal',ans:'Turned through 90°'},
-      {label:'45° prism, ray in through the long side, along the normal',ans:'Turned back through 180°'}
-    ],hint:'Set each one up in the animation and trace the ray: look at what it does at the second face.'});
+      {label:'60° prism, white light, ray in at about 50° to the normal',ans:'Spreads out into colours',also:['Refracted out of the second face']},
+      {label:'45° prism, ray in through a short side, along the normal',ans:'Turned through 90°',also:['Totally internally reflected inside']},
+      {label:'45° prism, ray in through the long side, along the normal',ans:'Turned back through 180°',also:['Totally internally reflected inside']}
+    ],hint:'Set each one up in the animation and trace the ray: look at what it does at the second face.',
+    done:'White light is refracted out and spreads into colours. In the 45° prism, total internal reflection turns the ray through 90°, or twice, back through 180°.'});
 }
 
 /* ================= SHOW: the readings taken for you ================= */

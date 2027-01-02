@@ -1193,6 +1193,8 @@ const calcPick=(rnd,arr)=>arr[Math.floor(rnd()*arr.length)];
 // same rules as every new set (11 Nov 2026: two questions per card, the first a rearrangement, the second harder).
 const calcNum=x=>{const v=+(+x).toPrecision(10),q=String(Math.abs(v)).split('.');if(q[0].length>4)q[0]=q[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0?'\u2212':'')+q.join('.');};
 const calcFix=(gen,seed)=>Object.assign(gen(calcRnd(seed)),{make:gen,fresh:true});
+// q.tol (2 Jan 2027, as on the IAL and IB workouts): how far from the answer is still right, in the question's own unit, in place of
+// the usual 2% (e.g. tol:0.01 for a time read off a graph). A question made by make or gen returns its own tol.
 function createCalc(cfg){
   const host=cfg.host,qs=cfg.questions,id='calc'+(++calcN);
   // × 10 box (Alex, 11 Dec 2026): shown when the answer needs a power of ten; marked on the value, so 44 × 10⁻²⁰ is as right
@@ -1260,7 +1262,7 @@ function createCalc(cfg){
     seed=s;const rnd=calcRnd(s||1);
     qs.forEach((q,i)=>{
       const m=cyc?cyc[s%cyc.length]:makers[i];
-      Object.assign(q,{hint:undefined,hints:undefined,eq:undefined},s&&m?m(rnd):fixed[i]);
+      Object.assign(q,{hint:undefined,hints:undefined,eq:undefined,tol:undefined},s&&m?m(rnd):fixed[i]);
       const row=wrap.children[i],inp=row.querySelector('.calc-num-input');hintLabel(row,q,true);
       row.querySelector('label').innerHTML=q.q;row.querySelector('.calc-input-unit').textContent=q.unit;
       row.querySelector('.cw').innerHTML=calcWork(q.working);inp.inputMode=q.answer<0?'text':'decimal';row.querySelector('.calc-x10').hidden=!needPow(q.answer);
@@ -1294,7 +1296,7 @@ function createCalc(cfg){
       const pi=pw(i),pr=needPow(q.answer)?pi.value.trim().replace(/[\u2212\u2013]/g,'-').replace(/\s/g,''):'';
       const p=pr===''?0:/^[-+]?\d+$/.test(pr)?parseInt(pr,10):NaN;
       const v=/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(clean)?parseFloat(clean)*Math.pow(10,p):NaN;
-      if(isFinite(v)&&numClose(v,q.answer)){[inp,pi].forEach(e=>{e.disabled=true;e.classList.remove('is-wrong');});inp.classList.add('pop');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
+      if(isFinite(v)&&(q.tol!=null?Math.abs(v-q.answer)<=q.tol:numClose(v,q.answer))){[inp,pi].forEach(e=>{e.disabled=true;e.classList.remove('is-wrong');});inp.classList.add('pop');fb.textContent='Correct.';fb.className='calc-fb good';ok++;}
       else{bad++;inp.classList.add('is-wrong');if(pr!=='')pi.classList.add('is-wrong');inp.closest('.calc-input-row').querySelector('.calc-show').hidden=false;fb.textContent=q.hint||'Not quite. Check the rearrangement and the units, then try again.';fb.className='calc-fb bad';}
     });
     if(ok===qs.length){b.say(qs.length===1?'Correct.':'All '+qs.length+' correct.','good');celebrate(b.msg);}

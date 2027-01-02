@@ -326,8 +326,8 @@ const X={
         if(!isFinite(T)||!isFinite(dT)||!isFinite(v))return iaBad('Fill in all three numbers.');
         if(!iaClose(T,r.T,0.002,0.0006))return iaBad('That is not T for your shortest length ('+r.xs+' m): the average time divided by 10.');
         if(!iaClose(dT,r.dT,0.05,0.0006))return iaBad('That is not ΔT for your shortest length: Δt divided by 10.');
-        if(!iaClose(v,r.dT2,0.15,0.0051))return iaBad(iaClose(v,2*r.dT,0.1,0.0006)?'You have 2 × ΔT. Multiply by T as well.':'Work it out again: 2 × T × ΔT.');
-        if(iaSf(g('v'))!==iaUSf(v))return iaBad('Right size. Round an uncertainty to 1 significant figure (2 if it starts with a 1).');
+        if(!iaUncOk(v,r.dT2,0.15,0.0051))return iaBad(iaClose(v,2*r.dT,0.1,0.0006)?'You have 2 × ΔT. Multiply by T as well.':'Work it out again: 2 × T × ΔT.');
+        if(!iaUncSf(g('v')))return iaBad('Right size. Round an uncertainty to 1 significant figure (2 is also right if it starts with a 1).');
         return iaOk('Sample calculation: Δ(T²) = 2 × '+g('T')+' × '+g('dT')+' = '+g('v')+' s².');}});
 
     /* step 4: the questions that open each Excel step */
@@ -357,8 +357,8 @@ const X={
       check:g=>{const R=iaRes(),t=g('a'),p=iaParseUnc(t);
         if(!p)return iaBad('Write g as value ± uncertainty, e.g. g = … ± … m s⁻².');
         const v=iaN(p.v),u=iaN(p.u);
-        if(!iaClose(u,R.dg,0.25,0.006))return iaBad('That uncertainty is not your Δg from step 6 ('+iaFmt(R.dg,3)+' m s⁻²).');
-        if(iaSf(p.u)!==iaUSf(u))return iaBad('Round Δg to 1 significant figure (2 if it starts with a 1).');
+        if(!iaUncOk(u,R.dg,0.25,0.006))return iaBad('That uncertainty is not your Δg from step 6 ('+iaFmt(R.dg,3)+' m s⁻²).');
+        if(!iaUncSf(p.u))return iaBad('Round Δg to 1 significant figure (2 is also right if it starts with a 1).');
         if(iaDp(p.v)!==iaDp(p.u))return iaBad('Give g to the same number of decimal places as Δg.');
         if(Math.abs(v-R.g)>Math.pow(10,-iaDp(p.u))*0.51+1e-9)return iaBad('That value is not your g from step 6, rounded to the decimal places of Δg.');
         if(!X.result.unitRx.test(t))return iaBad('Add the unit of g.');

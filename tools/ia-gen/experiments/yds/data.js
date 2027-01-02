@@ -320,18 +320,19 @@ const X={
         return iaOk('The largest and smallest gradients your data allow, so the uncertainty in λ.');}});
 
     /* step 7: the conclusion, one sentence at a time, each with your own numbers (no sentence starters) */
-    const place=u=>Math.pow(10,Math.floor(Math.log10(Math.abs(u)))-(iaUSf(u)-1));   // the place value an uncertainty is rounded to
     iaQ({id:'c.lam',step:'s7',sec:'cc',ck:['C1'],own:true,fuzzy:true,need:needAn,prompt:'Answer the research question: your value of λ with its uncertainty and unit, rounded correctly.',
       fields:[{k:'a',t:'area',rows:2}],
       check:g=>{const R=iaRes(),t=g('a'),p=iaParseUnc(t);
         if(!p)return iaBad('Write λ as value ± uncertainty with its unit.');
         const v=iaN(p.v),u=iaN(p.u);
         if(!X.result.unitRx.test(t))return iaBad('Give λ in nm.');
-        if(!iaClose(u,R.dg,0.25,0.6))return iaBad('That uncertainty is not your Δλ from step 6.');
-        if(iaSf(p.u)!==iaUSf(u))return iaBad('Round Δλ to 1 significant figure (2 if it starts with a 1).');
-        const pl=place(u);
-        if(Math.abs(v/pl-Math.round(v/pl))>1e-6)return iaBad('Round λ to the same place value as Δλ.');
-        if(Math.abs(v-R.g)>pl*0.51+1e-9)return iaBad('That value is not your λ from step 6, rounded to the same place as Δλ.');
+        if(!iaUncOk(u,R.dg,0.25,0.6))return iaBad('That uncertainty is not your Δλ from step 6.');
+        if(!iaUncSf(p.u))return iaBad('Round Δλ to 1 significant figure (2 is also right if it starts with a 1).');
+        // the place values Δλ may be rounded to: ± 20 is to the nearest 10; ± 12 to the nearest 1; ± 10 could be either
+        const top=Math.pow(10,Math.floor(Math.log10(Math.abs(u))+1e-9)),lead=Math.round(u/top*1e6)/1e6,pls=(Number.isInteger(lead)?[top]:[]).concat(lead<2?[top/10]:[]);
+        const on=pls.filter(pl=>Math.abs(v/pl-Math.round(v/pl))<=1e-6);
+        if(!on.length)return iaBad('Round λ to the same place value as Δλ.');
+        if(!on.some(pl=>Math.abs(v-R.g)<=pl*0.51+1e-9))return iaBad('That value is not your λ from step 6, rounded to the same place as Δλ.');
         return iaOk('Your answer to the research question, rounded consistently.');}});
     iaQ({id:'c.cmp',step:'s7',sec:'cc',ck:['C2'],own:true,fuzzy:true,need:()=>needAn()||(iaIsOk('c.lam')?null:'Write the first sentence first.'),
       prompt:'Compare your λ with the wavelength on the laser\'s label, 650 nm: give the range your uncertainty allows, say whether 650 nm lies inside it, and give the percentage difference.',

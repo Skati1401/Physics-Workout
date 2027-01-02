@@ -192,8 +192,8 @@ calcCards('calculate',[
    gen:rnd=>{
      const l=calcPick(rnd,[0.500,0.600,0.800,1.000,1.200]),dl=calcPick(rnd,[0.001,0.002,0.005]),T=+(2*Math.PI*Math.sqrt(l/9.81)).toFixed(2),dT=calcPick(rnd,[0.01,0.02,0.05]);
      const pl=dl/l*100,pT=dT/T*100,pg=pl+2*pT;
-     return {q:`A student measures l = (${l.toFixed(3)} ± ${dl}) m and T = (${T.toFixed(2)} ± ${dT}) s. What is the percentage uncertainty in g?`,unit:'%',answer:+pg.toPrecision(2),
-       working:`l = (${l.toFixed(3)} ± ${dl}) m<br>T = (${T.toFixed(2)} ± ${dT}) s<br>% in g = ?||% in l = [[${dl}|${l.toFixed(3)}]] × 100<br>% in l = ${g3(pl)} %<br>% in T = [[${dT}|${T.toFixed(2)}]] × 100<br>% in T = ${g3(pT)} %<br>% in g = ${g3(pl)} + 2 × ${g3(pT)}<br>% in g = ${calcNum(+pg.toPrecision(2))} %`};}},
+     return {q:`A student measures l = (${l.toFixed(3)} ± ${dl}) m and T = (${T.toFixed(2)} ± ${dT}) s. What is the percentage uncertainty in g?`,unit:'%',answer:+pg.toPrecision(3),tol:Math.max(0.02*pg,Math.abs(+pg.toPrecision(3)-+pg.toPrecision(2))+1e-9), // 2 or 3 s.f. is right
+       working:`l = (${l.toFixed(3)} ± ${dl}) m<br>T = (${T.toFixed(2)} ± ${dT}) s<br>% in g = ?||% in l = [[${dl}|${l.toFixed(3)}]] × 100<br>% in l = ${g3(pl)} %<br>% in T = [[${dT}|${T.toFixed(2)}]] × 100<br>% in T = ${g3(pT)} %<br>% in g = ${g3(pl)} + 2 × ${g3(pT)}<br>% in g = ${g3(pg)} %${+pg.toPrecision(3)===+pg.toPrecision(2)?'':' ('+calcNum(+pg.toPrecision(2))+' % to 2 s.f.)'}`};}},
   {title:'g with its uncertainty',eq:'g = [[4π²l|T²]]',intro:'Give the absolute uncertainty to one significant figure, as the IB mark schemes ask.',hints:['Work out g = [[4π²l|T²]] first.','[[Δg|g]] = [[Δl|l]] + 2 × [[ΔT|T]].','Δg = g × [[Δg|g]], then round Δg to 1 significant figure.'],
    gen:rnd=>{
      let l,dl,T,dT,g,fr,dg;
