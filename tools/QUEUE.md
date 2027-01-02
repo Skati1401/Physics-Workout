@@ -365,7 +365,7 @@ A set with no report stays `[?]` until Alex has run the check; the runner never 
 
 The one key topic of Ced's Germany depth study with no cards. The ChatGPT step (15go) is in the Maths ChatGPT checks lane below, which only Alex starts. Don't wait for it: take the next free job.
 
-- [ ] 15gn **[Opus high]** History: H5 Germany in the Second World War: first build
+- [>] 15gn **[Opus high]** History: H5 Germany in the Second World War: first build (running, Card restyles, 3 Jan 2027)
 - [ ] 15gp **[Opus high]** History: H5 Germany in the Second World War: fact check *after 15go* (the Maths ChatGPT checks lane)
 - [ ] 15gq **[Opus medium]** History: H5 Germany in the Second World War: finished fronts and Word file *after 15gp*
 
