@@ -21,6 +21,17 @@
        answer, in the order of its hashes, and the check code uses that value, so it doesn't depend on which answer was typed.
    When a lock in the first flow opens, what is typed or chosen in the other boxes stays (TODO 12bw, 31 Dec 2026). It isn't saved until
      its own Unlock is pressed, so a reload still clears it.
+   Six more things a room in the first flow can ask for (TODO 12dd, 2 Jan 2027: Epicentre), each off unless its data has them:
+     levels (the room): ['SL', 'HL']. The welcome screen asks for the level, which goes on the report and to the live teacher screen. A card
+       may have levels {SL, HL}, a text that follows its body, and a link under it that changes the level; a lock may have hints {SL, HL}.
+       The lock's id, hashes and check code are the same at every level.
+     after (a lock): the locks of its question that have to be open first, by number. Until then it shows ui.waiting and no box.
+     when (a lock): {q, li}. The lock is on the card only if the teacher's passphrase opened lock li of question q.
+     figures (a question or a card): several pictures, placed in the text by [[name figure]]; a picture may have phone, a second file for
+       a narrow screen.
+     map (a question): a picture with circles drawn on it by the page. See "the map" below. A lock's circle is the place its circle goes round.
+     figs.sf (a lock): a value that opens the lock once it is rounded to sf significant figures gets the message figs.m (too many figures).
+   A hint or a message may hold <sup> and <sub>.
    Progress is saved on the device (localStorage), never sent anywhere. */
 (function () {
   'use strict';
@@ -92,14 +103,20 @@
     for (var n = Math.max(1, d.replace(/0+$/, '').length); n <= d.length; n++) out.push(n);
     return out;
   }
-  function roundedTooFar(F, id, raw, c) {   // a right value with too few figures (F: figs; c: a code lock's digits, null for a number)
+  function roundedTooFar(L, id, raw, c) {   // a right value with too few figures, or with too many (L: the lock, for its figs and hashes; c: a code lock's digits, null for a number)
+    var F = L.figs;
     if (!F) return false;
+    if (F.sf) {
+      var x = firstNumber(raw), f = x ? Math.pow(10, F.sf - 1 - Math.floor(Math.log(Math.abs(x)) / Math.LN10 + 1e-9)) : 0;
+      if (f && x > 0 && L.hashes.indexOf(hsh(R.salt, id, numCanon(Math.floor(x * f + 0.5 + 1e-9) / f, L.dp)).slice(0, 16)) >= 0) return true;
+    }
+    if (!F.h) return false;
     function has() { return F.h.indexOf(hsh.apply(null, [R.salt, id, 'f'].concat([].slice.call(arguments))).slice(0, 16)) >= 0; }
     if (c !== null) return has(c);
     var s = numText(raw);
     return s !== null && sigFigs(s).some(function (n) { return has(n, Math.floor(parseFloat(s) * 1e6 + 0.5 + 1e-9)); });
   }
-  function lockHint(L, s) { return s.hint === 'f' && L.figs ? L.figs.m : L.hint; }
+  function lockHint(L, s) { return s.hint === 'f' && L.figs ? L.figs.m : L.hints && L.hints[st.level] || L.hint; }
   function canon(lock, raw) {
     if (lock.kind === 'number') {
       var x = firstNumber(raw);
@@ -136,9 +153,13 @@
   function sizeKey() { return String(st.size); }
   function lockId(q, li) { return st.size + '-' + st.player + '-' + q.n + '-' + li; }
   function myCard(q) { return q.players[sizeKey()][st.player - 1]; }
+  function onCard(L) { return !L.when || !!(st.locks[lockId(QS[L.when.q - 1], L.when.li)] || {}).teacher; }   // a lock that is there only after a teacher's opening
+  function waiting(q, L) {   // does this lock still wait for others of its question?
+    return !!L.after && L.after.some(function (i) { return onCard(myCard(q).locks[i]) && !(st.locks[lockId(q, i)] || {}).ok; });
+  }
   function qDone(q) {
     var c = myCard(q);
-    for (var i = 0; i < c.locks.length; i++) if (!(st.locks[lockId(q, i)] || {}).ok) return false;
+    for (var i = 0; i < c.locks.length; i++) if (onCard(c.locks[i]) && !(st.locks[lockId(q, i)] || {}).ok) return false;
     return true;
   }
   var SVG_LOCK = '<svg class="lock-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
@@ -152,13 +173,15 @@
     }).join('') + '</tbody></table></div>';
     return h;
   }
-  /* Source text: blocks split by blank lines, lines by \n; [[name table]] places a table;
+  /* Source text: blocks split by blank lines, lines by \n; [[name table]] places a table and [[name figure]] a picture;
      a line that is only "Something:" becomes a small sub-head. Room text is trusted (it comes from the source). */
-  function rich(text, tables) {
+  function rich(text, tables, figs) {
     if (!text) return '';
     return text.split(/\n\n+/).map(function (block) {
       var m = block.trim().match(/^\[\[(\w+) table\]\]$/);
       if (m) return tables && tables[m[1]] ? table(tables[m[1]]) : '';
+      m = figs && block.trim().match(/^\[\[([\w-]+) figure\]\]$/);
+      if (m) return figure(figs[m[1]]);
       var lines = block.split('\n'), head = '';
       if (/^[A-Z][^.]{0,40}:$/.test(lines[0].trim())) head = '<h4 class="subhead">' + lines.shift() + '</h4>';
       return head + (lines.length ? '<p>' + lines.join('<br>') + '</p>' : '');
@@ -166,7 +189,9 @@
   }
   function figure(F) {
     if (!F) return '';
-    return '<figure class="datasheet"><figcaption>' + F.caption + '</figcaption><img src="' + F.src + '" alt="' + esc(F.alt || '') + '" loading="lazy" decoding="async"></figure>';
+    var img = '<img src="' + F.src + '" alt="' + esc(F.alt || '') + '" loading="lazy" decoding="async">';
+    if (F.phone) img = '<picture><source media="(max-width:640px)" srcset="' + F.phone + '">' + img + '</picture>';
+    return '<figure class="datasheet"><figcaption>' + F.caption + '</figcaption>' + img + '</figure>';
   }
   function scene(key) {
     var src = R.art && R.art[key];
@@ -227,7 +252,7 @@
     if (!LESSON || !st.player) return;
     var body = JSON.stringify({
       lesson: LESSON, room: R.room, ev: ev, team: st.team, size: st.size, player: st.player,
-      system: (R.systems[sizeKey()] || [])[st.player - 1] || '', at: st.at,
+      system: ((R.systems[sizeKey()] || [])[st.player - 1] || '') + (R.levels && st.level ? ' ' + st.level : ''), at: st.at,
       done: QS.filter(qDone).map(function (q) { return q.n; }), tries: st.tries, teacher: st.teacher,
       started: st.started || 0, finished: st.finished || 0
     });
@@ -290,6 +315,9 @@
     var players = R.systems[String(size)].map(function (sys, i) {
       return '<label class="pick-player"><input type="radio" name="player" value="' + (i + 1) + '"><span>' + t('playerOption', { p: i + 1, system: sys }) + '</span></label>';
     }).join('');
+    var levels = !R.levels ? '' : '<fieldset class="field"><legend>' + esc(t('level')) + '</legend><div class="seg">' + R.levels.map(function (v) {
+      return '<label class="seg-opt"><input type="radio" name="level" value="' + v + '"' + (v === st.draftLevel ? ' checked' : '') + '><span>' + esc(t('level' + v)) + '</span></label>';
+    }).join('') + '</div></fieldset>';
     app.innerHTML =
       '<section class="screen welcome">' + alarm(W.alarm) +
       '<div class="cols"><div class="briefing">' + scene('welcome') + rich(W.text) +
@@ -297,7 +325,7 @@
       '<form class="console signin" novalidate>' +
       '<label class="field"><span>' + esc(t('teamName')) + '</span><input name="team" autocomplete="off" maxlength="40" value="' + esc(st.draftTeam || '') + '"></label>' +
       '<label class="field"><span>' + esc(t('yourName')) + '</span><input name="name" autocomplete="off" maxlength="40" value="' + esc(st.draftName || '') + '"></label>' +
-      '<fieldset class="field"><legend>' + esc(t('teamSize')) + '</legend><div class="seg">' + sizes + '</div></fieldset>' +
+      '<fieldset class="field"><legend>' + esc(t('teamSize')) + '</legend><div class="seg">' + sizes + '</div></fieldset>' + levels +
       '<fieldset class="field"><legend>' + esc(t('player')) + '</legend><div class="players">' + players + '</div></fieldset>' +
       '<p class="form-msg" aria-live="polite"></p>' +
       '<button type="submit" class="btn btn-go">' + esc(t('start')) + '</button></form></div></section>';
@@ -306,6 +334,7 @@
     form.addEventListener('change', function (e) {
       if (e.target.name === 'size') {
         st.pickSize = +e.target.value; st.draftTeam = form.team.value; st.draftName = form.name.value;
+        if (R.levels) st.draftLevel = (form.querySelector('input[name=level]:checked') || {}).value;
         renderWelcome();
         var r = app.querySelector('input[name=size]:checked'); if (r) r.focus();
       }
@@ -313,15 +342,16 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('.form-msg'), team = form.team.value.trim(), name = form.name.value.trim();
-      var p = form.querySelector('input[name=player]:checked');
-      var bad = !team ? ['team', 'needTeam'] : !name ? ['name', 'needName'] : !p ? [null, 'needPlayer'] : null;
+      var p = form.querySelector('input[name=player]:checked'), lv = R.levels && form.querySelector('input[name=level]:checked');
+      var bad = !team ? ['team', 'needTeam'] : !name ? ['name', 'needName'] : R.levels && !lv ? ['level', 'needLevel'] : !p ? [null, 'needPlayer'] : null;
       if (bad) {
         msg.textContent = t(bad[1]);
-        (bad[0] ? form[bad[0]] : form.querySelector('input[name=player]')).focus();
+        (bad[0] === 'level' ? form.querySelector('input[name=level]') : bad[0] ? form[bad[0]] : form.querySelector('input[name=player]')).focus();
         return;
       }
       st = fresh();
       st.team = team; st.name = name; st.size = size; st.player = +p.value; st.started = Date.now();
+      if (lv) st.level = lv.value;
       save(); render(true); report('start');
     });
   }
@@ -330,6 +360,8 @@
   function lockHTML(q, L, li) {
     var id = lockId(q, li), s = st.locks[id] || {}, done = !!s.ok, dom = 'lk-' + q.n + '-' + li;
     var input;
+    if (!onCard(L)) return '';
+    if (!done && waiting(q, L)) return '<div class="lock is-waiting" data-li="' + li + '"><div class="lock-head">' + SVG_LOCK + '<span class="lock-prompt">' + L.prompt + '</span></div><p class="step-wait">' + esc(t('waiting')) + '</p></div>';
     if (L.kind === 'pick') {
       input = '<div class="pickers">';
       for (var j = 0; j < L.count; j++) {
@@ -354,7 +386,7 @@
       '<div class="lock-head">' + (done ? SVG_OPEN : SVG_LOCK) + '<label class="lock-prompt"' + (L.kind === 'pick' || L.kind === 'choice' ? '' : ' for="' + dom + '"') + '>' + L.prompt + '</label></div>' +
       '<div class="lock-row">' + input + (done ? '' : '<button type="button" class="btn btn-unlock" data-unlock="' + li + '">' + esc(t('unlock')) + '</button>') + '</div>' +
       '<p class="lock-msg' + (done ? ' ok' : (s.hint ? ' bad' : '')) + '" aria-live="polite">' +
-      (done ? esc(s.teacher ? t('openedByTeacher') : t('unlocked')) : (s.hint ? esc(lockHint(L, s)) : '')) + '</p>' +
+      (done ? esc(s.teacher ? t('openedByTeacher') : t('unlocked')) : (s.hint ? msgHTML(lockHint(L, s)) : '')) + '</p>' +
       (L.lockout && !done ? '<p class="lock-wait" hidden></p>' : '') + '</div>';
   }
 
@@ -387,13 +419,62 @@
       alarm(q.alarm && q.alarm[size]) +
       '<h2 id="q-title" class="q-title" tabindex="-1">' + q.title + '</h2>' +
       (review ? '<p class="viewing">' + esc(t('viewing')) + '</p>' : '') +
-      '<div class="cols"><div class="briefing">' + scene('q' + q.n) + rich(q.intro[size], q.tables) + figure(q.figure) + '</div>' +
+      '<div class="cols"><div class="briefing">' + scene('q' + q.n) + rich(q.intro[size], q.tables, q.figures) + figure(q.figure) + mapHTML(q.map) + '</div>' +
       '<div class="console"><h3 class="console-head">' + esc(t('yourStation')) + '</h3>' +
-      '<div class="station">' + rich(card.body, card.tables) + figure(card.figure) + '</div>' +
+      '<div class="station">' + rich(card.body, card.tables, card.figures) + (card.levels ? rich(card.levels[st.level || R.levels[0]], card.tables, card.figures) : '') + figure(card.figure) + '</div>' +
+      (card.levels ? '<p class="level-row"><button type="button" class="link-btn" data-level="' + otherLevel() + '">' + esc(t('changeLevel', { level: otherLevel() })) + '</button></p>' : '') +
       card.locks.map(function (L, li) { return lockHTML(q, L, li); }).join('') +
       '<div class="next-row">' + next + '</div></div></div>' +
       (review || done ? '' : teacherHTML()) + '</section>';
     wireQuestion(q, i);
+  }
+
+  function otherLevel() { return R.levels[(R.levels.indexOf(st.level) + 1 || 1) % R.levels.length]; }
+
+  /* ---------- the map (TODO 12dd) ----------
+     q.map: fig (the picture), size [w, h] (the picture's own units), box [x, y, w, h] (the grid on it, in the same units), km [w, h], cols and
+     rows (the squares' names; row 1 is at the bottom), places [{n, x, y}] in km from the bottom left corner. Each lock with circle: k draws a
+     circle round place k once it is open, with the radius typed; card.own {at, q, li} does the same from a lock of an earlier question. A lock
+     opened by the teacher has no typed value, so it draws none. A choice lock with tap: true has two sets, column and row, and a tap fills both. */
+  function mapHTML(M) {
+    if (!M) return '';
+    return '<figure class="datasheet map"><figcaption>' + M.fig.caption + '</figcaption><div class="map-pic"><img src="' + M.fig.src + '" alt="' + esc(M.fig.alt || '') + '" decoding="async">' +
+      '<svg viewBox="0 0 ' + M.size.join(' ') + '" role="img"></svg></div><p class="map-tip" hidden>' + esc(t('mapTip')) + '</p></figure>';
+  }
+  function drawMap(q) {
+    var M = q.map, card = myCard(q), svg = app.querySelector('.map-pic svg'), B = M.box, k = B[2] / M.km[0], said = [], at = -1;
+    var out = '<defs><clipPath id="map-clip"><rect x="' + B[0] + '" y="' + B[1] + '" width="' + B[2] + '" height="' + B[3] + '"/></clipPath></defs>';
+    card.locks.forEach(function (L, li) { if (L.tap) at = li; });
+    var box = app.querySelector('.lock[data-li="' + at + '"]'), on = [0, 1].map(function (j) {
+      var e = box && box.querySelector('input[name="lk-' + q.n + '-' + at + '-' + j + '"]:checked');
+      return e ? card.locks[at].sets[j].options.indexOf(e.value) : -1;
+    });
+    if (on[0] >= 0 && on[1] >= 0) out += '<rect class="map-sq" x="' + (B[0] + on[0] * B[2] / M.cols.length) + '" y="' + (B[1] + B[3] - (on[1] + 1) * B[3] / M.rows) + '" width="' + B[2] / M.cols.length + '" height="' + B[3] / M.rows + '"/>';
+    function circle(n, id) {
+      var s = st.locks[id] || {}, r = s.ok && !s.teacher ? firstNumber(s.entry) : null, P = M.places[n];
+      if (!r) return;
+      var c = ' cx="' + (B[0] + P.x * k).toFixed(2) + '" cy="' + (B[1] + B[3] - P.y * k).toFixed(2) + '" r="' + (r * k).toFixed(2) + '"/>';
+      out += '<g clip-path="url(#map-clip)"><circle class="map-halo"' + c + '<circle class="map-c map-c' + n + '" data-km="' + r + '"' + c + '</g>';
+      said.push(t('mapCircle', { name: P.n, r: r }));
+    }
+    if (card.own) circle(card.own.at, lockId(QS[card.own.q - 1], card.own.li));
+    card.locks.forEach(function (L, li) { if (L.circle != null) circle(L.circle, lockId(q, li)); });
+    svg.innerHTML = out; svg.setAttribute('aria-label', said.join(' ') || t('mapNone'));
+    var free = !!box && !box.classList.contains('is-open') && !box.classList.contains('is-waiting');
+    svg.classList.toggle('can-tap', free); app.querySelector('.map-tip').hidden = !free;
+  }
+  function wireMap(q) {
+    var M = q.map, B = M.box, svg = app.querySelector('.map-pic svg');
+    drawMap(q);
+    app.querySelectorAll('.lock input[type=radio]').forEach(function (e) { e.addEventListener('change', function () { drawMap(q); }); });
+    svg.addEventListener('click', function (e) {
+      if (!svg.classList.contains('can-tap')) return;
+      var r = svg.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width * M.size[0] - B[0]) / B[2], y = ((e.clientY - r.top) / r.height * M.size[1] - B[1]) / B[3];
+      if (x < 0 || y < 0 || x >= 1 || y >= 1) return;
+      var li = myCard(q).locks.map(function (L) { return !!L.tap; }).indexOf(true);
+      [Math.floor(x * M.cols.length), M.rows - 1 - Math.floor(y * M.rows)].forEach(function (n, j) { app.querySelectorAll('input[name="lk-' + q.n + '-' + li + '-' + j + '"]')[n].checked = true; });
+      drawMap(q);
+    });
   }
 
   function teacherHTML() {
@@ -414,6 +495,13 @@
       if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryLock(q, card.locks[li], li, box); } });
     });
     showWaits();
+    if (q.map) wireMap(q);
+    var lb = app.querySelector('[data-level]');
+    if (lb) lb.addEventListener('click', function () {
+      st.level = lb.dataset.level; save();
+      keepTyped(-1, function () { render(false); }); report('level');
+      app.querySelector('[data-level]').focus();
+    });
     var nx = app.querySelector('[data-next]');
     if (nx) nx.addEventListener('click', function () {
       st.at = i + 1; st.view = null;
@@ -432,7 +520,7 @@
         }
         card.locks.forEach(function (L, li) {
           var id = lockId(q, li);
-          if ((st.locks[id] || {}).ok) return;
+          if ((st.locks[id] || {}).ok || !onCard(L)) return;
           st.locks[id] = { ok: true, teacher: true, canon: 'T' };
           if (L.fin) st.locks[id].pad = hsh(R.salt, 'finale', 'teacher', st.size, tp.value.trim().toLowerCase()).slice(0, 32);   // opens the sealed finale, after a reload too
         });
@@ -445,6 +533,19 @@
     }
   }
 
+  function keepTyped(li, redraw) {   // what is typed or chosen but not checked yet in the boxes other than li, kept while the screen is drawn again
+    var typed = [];
+    app.querySelectorAll('.lock:not(.is-open)').forEach(function (b) {
+      if (+b.dataset.li !== li) b.querySelectorAll('input').forEach(function (e, k) { typed.push([b.dataset.li, k, e.value, e.checked]); });
+    });
+    redraw();
+    typed.forEach(function (x) {
+      var e = app.querySelectorAll('.lock[data-li="' + x[0] + '"] input')[x[1]];
+      if (!e || e.disabled) return;
+      if (e.type === 'radio') e.checked = x[3]; else e.value = x[2];
+    });
+    if (app.querySelector('.map-pic')) drawMap(QS[st.view != null ? st.view : st.at]);
+  }
   function tryLock(q, L, li, box) {
     var id = lockId(q, li), msg = box.querySelector('.lock-msg'), raw, c;
     var many = L.kind === 'pick' || L.kind === 'choice', picked;
@@ -468,25 +569,16 @@
     if (L.hashes.indexOf(hsh(R.salt, id, c).slice(0, 16)) >= 0) {
       s.ok = true; s.canon = c; delete s.hint; delete s.until;
       st.locks[id] = s; save();
-      var typed = [];   // what is typed or chosen but not checked yet in the other boxes, kept while the screen is drawn again
-      app.querySelectorAll('.lock:not(.is-open)').forEach(function (b) {
-        if (+b.dataset.li !== li) b.querySelectorAll('input').forEach(function (e, k) { typed.push([b.dataset.li, k, e.value, e.checked]); });
-      });
-      render(false); report('ok');
-      typed.forEach(function (x) {
-        var e = app.querySelectorAll('.lock[data-li="' + x[0] + '"] input')[x[1]];
-        if (!e || e.disabled) return;
-        if (e.type === 'radio') e.checked = x[3]; else e.value = x[2];
-      });
+      keepTyped(li, function () { render(false); report('ok'); });
       var next = app.querySelector('.lock:not(.is-open) input:not([disabled]), [data-next]');
       var open = app.querySelector('.lock[data-li="' + li + '"]');
       if (open) open.classList.add('just-opened');
       if (next) next.focus();
     } else {
-      s.hint = roundedTooFar(L.figs, id, raw, L.kind === 'number' ? null : c) ? 'f' : true; st.locks[id] = s;
+      s.hint = roundedTooFar(L, id, raw, L.kind === 'number' ? null : c) ? 'f' : true; st.locks[id] = s;
       if (L.lockout) s.until = Date.now() + L.lockout * 1000;
       st.tries[q.n] = (st.tries[q.n] || 0) + 1; save(); report('wrong');
-      msg.className = 'lock-msg bad'; msg.textContent = lockHint(L, s);
+      msg.className = 'lock-msg bad'; msg.innerHTML = msgHTML(lockHint(L, s));
       box.classList.remove('wrong'); void box.offsetWidth; box.classList.add('wrong');
       showWaits();
     }
@@ -538,6 +630,7 @@
       row('reportTeam', esc(st.team)) +
       row('reportPlayer', esc(st.name) + ' &middot; ' + t('playerOption', { p: st.player, system: R.systems[sizeKey()][st.player - 1] })) +
       row('reportSize', esc(t('sizeOption', { n: st.size }))) +
+      (R.levels ? row('reportLevel', esc(st.level || R.levels[0])) : '') +
       row('reportTime', esc(duration((st.finished || Date.now()) - st.started))) +
       (st.finished && UI.reportFinished ? row('reportFinished', esc(when(st.finished))) : '') +
       row('reportTries', '<span class="tries">' + tries + '</span>') +
@@ -888,7 +981,7 @@
         if (u) hint = u;
         return !!u;
       });
-      (L.figs || []).forEach(function (F) { if (roundedTooFar(F, L.id + '-p' + F.p, got.entry[F.p], null)) hint = F.m; });   // 12di: before a slip, because a slip may round to the same whole number
+      (L.figs || []).forEach(function (F) { if (roundedTooFar({ figs: F }, L.id + '-p' + F.p, got.entry[F.p], null)) hint = F.m; });   // 12di: before a slip, because a slip may round to the same whole number
       (L.replies || []).forEach(function (rp) {
         if (h16(R.salt, L.id, 'r', keyIn, canon) === rp[0]) { var u = unseal(hsh(R.salt, 'rk', L.id, keyIn, canon).slice(0, 32), rp[1]); if (u) hint = u; }
       });
