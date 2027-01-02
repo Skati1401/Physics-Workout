@@ -817,7 +817,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 
 Finish each deck's stage 2, notes and close-off before opening the next.
 
-**Open now (2 Jan 2027):** 5.1 Thermodynamics (R-thermal) and Unit 7 Radioactivity (2u), close-off next; 5.4a Gravitational Fields (2p), stage 2 batches 1 and 2 done, batch 3 next; 5.4b Astrophysics (2q), stage 2 batch 1 done, batch 2 next; E4 Fission (2l), stage 1 and pack done, stage 2 next; E5 Fusion and Stars (2m), stage 2 batch 2 scanned. Finished: 4 Energy, B5, E1, E2, E3, 5.2, 5.3. Parked until next school year: IGCSE Units 1, 5 and 6. Not being reviewed: IAL Unit 1.
+**Open now (2 Jan 2027):** 5.1 Thermodynamics (R-thermal) and Unit 7 Radioactivity (2u), close-off next; 5.4a Gravitational Fields (2p), stage 2 batches 1 and 2 done, batch 3 next; 5.4b Astrophysics (2q), stage 2 batch 1 done, batch 2 next; E4 Fission (2l), stages 1 and 2 and pack done, notes next; E5 Fusion and Stars (2m), stage 2 batch 2 scanned. Finished: 4 Energy, B5, E1, E2, E3, 5.2, 5.3. Parked until next school year: IGCSE Units 1, 5 and 6. Not being reviewed: IAL Unit 1.
 
 1. Nuclear: 2l E4 (2u Unit 7, close-off only) (2k E3 finished, 1 Jan 2027)
 2. Close-off: 2w 8L
@@ -831,7 +831,7 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 
 - [ ] 2p **[Opus medium]** 5.4a Gravitational Fields (IAL): stage 2, batch 3, Orbiting, slides 94–154 (batches 1 and 2 done, 2 Jan 2027)
 - [ ] 2q **[Opus medium]** 5.4b Astrophysics (IAL): stage 2, batch 2, HR Diagrams and Life Cycle of a Star, slides 83–155 (batch 1 done, 2 Jan 2027)
-- [ ] 2l **[Opus medium]** E4 Fission (IB): stage 2 (stage 1 fixed and the new pack built, 2 Jan 2027)
+- [ ] 2l **[Opus medium]** E4 Fission (IB): student notes, after Alex's check in PowerPoint (stages 1 and 2 and the pack done, 2 Jan 2027)
 - [?] 2m **[Opus medium]** E5 Fusion and Stars (IB): stage 2, batch 2, Luminosity and Stellar Radii and Stellar Spectra, slides 36–67 (scanned 2 Jan 2027; stage 1 and batch 1 done)
   - For Alex: choose the 21 rows (S10–S30) on the E5 review page, https://claude.ai/artifact/KizPpB9yxs8Z5VjmE9ahkf (S23 first, the one priority 1 row: the table gives M stars the wrong mass; then S15, S17 and S20), then say the deck is saved and closed
 - [ ] 2u **[Opus medium]** Unit 7 Radioactivity (IG): close-off (deck, notes and pack are done)
