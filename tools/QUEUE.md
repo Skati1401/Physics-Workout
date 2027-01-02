@@ -57,7 +57,7 @@ Marks: `[ ]` to do, `[>]` running, `[?]` waiting for Alex, `[x]` done, `[p]` par
 | CS cards | Ced's Computer Science first builds (CS8 to CS14) | "CS cards: run the lane" |
 | Card checks | Ced's 1b checks, the ones with no Chrome step first | "Card checks: run the lane" |
 | Card rebuilds | Ced's step 2 rebuilds and apply jobs, each freed by its check (no Chrome since 15dx) | "Card rebuilds: run the lane" |
-| Card restyles | Ced's Maths cards first (15fn to 15gf, no Chrome), and the 33 older finished sets redone in the own style | "Card restyles: run the lane" |
+| Card restyles | Now only the new History set, H5 (15gn, 15gp, 15gq). The Maths cards are finished, and the restyles of older sets are paused (Alex, 2 Jan 2027) | "Card restyles: run the lane" |
 | Maths ChatGPT checks | The ChatGPT step of each maths set (15gg to 15gl), in Chrome; only Alex starts it | "Maths ChatGPT checks: run the lane" |
 | Group tasks | The four group tasks, step by step; in the Escape Rooms and Group Work project | "Group tasks: run the lane" |
 | Odds | Small jobs that fit nowhere else | "Odds: run the lane" |
@@ -339,15 +339,17 @@ Ced's step 2 rebuilds and apply jobs (split from Card checks, Alex 22 Dec 2026).
 
 **No Fable check runs in this lane (Alex, 2 Jan 2027).** The runner never starts a Fable helper for a card set, whatever a job line, `TODO.md`, the method below or the `ced-revision-cards` skill (section 7a) says. Every set that needs the Fable final check, H5 included, goes through the three parts below: Alex runs the check himself, on his API credit, in PowerShell.
 
-**H5 goes first (Alex, 2 Jan 2027):** before the next restyle, do 15gn, just below. 15gp and 15gq come before any restyle too, as soon as each is free; nothing waits for them. 15gq stops with its fronts ready, in the three parts below, like the restyles.
+**Only H5 runs here now (Alex, 2 Jan 2027): 15gn, 15gp and 15gq, each as soon as it is free.** 15gq stops with its fronts ready, in the three parts below. When no H5 job is free, the runner stops.
 
-**Running again (Alex, 2 Jan 2027): after H5, the 8 sets at the top of part 2, 15ez to 15fm, and no others.** Opus work is done here on his plan; the Fable final check runs on his API credit, in PowerShell. So each of the 8, and 15gq, is done in three parts:
+**All 30 restyles are paused (Alex, 2 Jan 2027): redoing cards Ced already has is not a priority.** They are marked `[p]`, so no session claims one, whatever a note below or in `TODO.md` says, until Alex asks for it by name. This replaces the earlier order of the same day (the 8 sets 15ez to 15fm after H5).
+
+**The three parts.** Opus work is done here on his plan; the Fable final check runs on his API credit, in PowerShell. So 15gq, and any restyle he brings back, is done in three parts:
 
 1. **Restyle** ("Card restyles: run the lane"): steps 1 to 4 of the method below, one set at a time. Save the finished fronts as `NN_name own.png` in the set's drafts folder (section 7 of the skill). Then, in `D:\Claude\Ced\_scripts\fable checks\` (make it if it isn't there), save `<ID> cards.json` (the backs) and `<ID> handoff.md`: the set's name, the full paths of the fronts folder, the card script and the Duet check doc, and what was changed in this job. Don't start a Fable helper, and don't touch the Word file or the index yet. Mark the job `[?]` with "fronts ready" and the line "For Alex: run the Fable check on the API credit, then say \"Card restyles: finish the checked sets\"", and take the next job.
 2. **Fable check** (Alex, in PowerShell): one report for each set, `<ID> Fable check.md`, in the same folder.
 3. **Finish** ("Card restyles: finish the checked sets"): for each set that is `[?]` with "fronts ready" and has a Fable check report, one fresh Opus medium sub-agent checks each finding itself, fixes what is wrong or clearly worth fixing, looks again at every changed card, records what was fixed and what was left in the Duet check doc, backs up and rebuilds the Word file, marks the index Final, and ticks the job here and in `TODO.md`. If a fact or a whole diagram changed, a fresh Opus high helper looks at that card again (not Fable).
 
-A set with no report stays `[?]` until Alex has run the check; the runner never starts it instead. If a set still has none on 9 Jan 2027, or the credit has run out, ask Alex what he wants. **When all 8 have their fronts ready, the runner stops**; when all 8 are finished, it puts a line starting "PAUSED until Alex says to carry on" (in bold) back here. The nine sets under "Back from Home Duet" and the 13 held sets wait for Alex. **Tokens for the first three sets (22 cards, 31 Dec 2026):** about 40 million counting every re-read, roughly 13 million a set. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
+A set with no report stays `[?]` until Alex has run the check; the runner never starts it instead. If a set still has none on 9 Jan 2027, or the credit has run out, ask Alex what he wants. **Tokens for the first three sets (22 cards, 31 Dec 2026):** about 40 million counting every re-read, roughly 13 million a set. All 42 maths cards are finished (15fn to 15gf; Alex looked at them, no changes, 27 Dec 2026).
 
 *First of all: H5, Germany in the Second World War (Alex, 2 Jan 2027: front of the lane)*
 
@@ -381,7 +383,7 @@ Ced's Maths cards (Edexcel 4MA1 Higher): 6 sets, 42 cards. Plan, card lists and 
 - [x] 15ge **[Opus high]** Maths: M6 Statistics and probability: fact check *after 15gl* (the Maths ChatGPT checks lane) (done, Card restyles, 27 Dec 2026: no wrong facts, graphs or answers; 17 changes ready to apply; frees 15gf)
 - [x] 15gf **[Opus medium]** Maths: M6 Statistics and probability: finished fronts and Word file *after 15ge* (done, Card restyles, 27 Dec 2026: 4 cards, Word file 4 pages, index Final; Fable check: nothing wrong, 7 small improvements in; all 42 maths cards finished)
 
-*Part 2: the restyles, taken whenever no maths job above is free*
+*Part 2: the restyles, all paused (Alex, 2 Jan 2027)*
 
 The 33 older finished card sets (275 cards) redone in the own style, one job per set (Alex, 23 Dec 2026: yes to 15dw), with the refresh of Ced's 11 earliest sets (R-cards, 15ee) folded in, so no set is rebuilt twice. **All on Claude: no ChatGPT, no Chrome and no questions to Alex.** One set at a time.
 
@@ -394,31 +396,31 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 5. **Fable final check: not in this lane.** Alex runs it on his API credit; stop with the fronts ready (the three parts at the top of the lane).
 6. Back up the old Word file, then rebuild it. The index stays Final.
 
-**First (Alex, 31 Dec 2026): the 11 earliest sets, in this order.** Their words are read against today's standard as well (step 2 of the method). When the last of them is done, the lane stops and puts its PAUSED line back.
+**Paused: what is left of the 11 earliest sets.** If Alex brings them back, they come first, in this order, and their words are read against today's standard as well (step 2 of the method).
 
 - [x] 15eg **[Opus medium]** Biology: Biology 1 Cells and Transport, 7 cards: new-style fronts (refresh first) (done, Card restyles, 31 Dec 2026: 7 cards in the new style, Word file rebuilt, index Final; Fable check: nothing wrong)
 - [x] 15eh **[Opus medium]** Biology: Human nutrition, 7 cards: new-style fronts (refresh first) (done, Card restyles, 31 Dec 2026: 7 cards in the new style, Word file rebuilt, index Final; Fable check: nothing had to be fixed)
 - [x] 15em **[Opus medium]** Chemistry: 1a–1b Principles of Chemistry, 8 cards: new-style fronts (refresh first) (done, Card restyles, 31 Dec 2026: 8 cards in the new style, Word file rebuilt, index Final; Fable check: condenser drawings fixed, no wrong fact)
-- [ ] 15ez **[Opus medium]** DT: Polymers, 5 cards: new-style fronts (refresh first)
-- [ ] 15fa **[Opus medium]** DT: Timbers and boards, 7 cards: new-style fronts (refresh first)
-- [ ] 15fb **[Opus medium]** DT: Metals, 6 cards: new-style fronts (refresh first)
-- [ ] 15fc **[Opus medium]** DT: Composites, 3 cards: new-style fronts (refresh first)
-- [ ] 15fj **[Opus medium]** History: Weimar Republic 1918–23, 10 cards: new-style fronts (refresh first)
-- [ ] 15fk **[Opus medium]** History: Recovery 1924–29, 6 cards: new-style fronts (refresh first)
-- [ ] 15fl **[Opus medium]** History: Rise of Hitler 1919–33, 9 cards: new-style fronts (refresh first)
-- [ ] 15fm **[Opus medium]** History: Nazi Germany 1933–39, 14 cards: new-style fronts (refresh first)
+- [p] 15ez **[Opus medium]** DT: Polymers, 5 cards: new-style fronts (refresh first)
+- [p] 15fa **[Opus medium]** DT: Timbers and boards, 7 cards: new-style fronts (refresh first)
+- [p] 15fb **[Opus medium]** DT: Metals, 6 cards: new-style fronts (refresh first)
+- [p] 15fc **[Opus medium]** DT: Composites, 3 cards: new-style fronts (refresh first)
+- [p] 15fj **[Opus medium]** History: Weimar Republic 1918–23, 10 cards: new-style fronts (refresh first)
+- [p] 15fk **[Opus medium]** History: Recovery 1924–29, 6 cards: new-style fronts (refresh first)
+- [p] 15fl **[Opus medium]** History: Rise of Hitler 1919–33, 9 cards: new-style fronts (refresh first)
+- [p] 15fm **[Opus medium]** History: Nazi Germany 1933–39, 14 cards: new-style fronts (refresh first)
 
-**Back from Home Duet (Alex, 31 Dec 2026).** Nine sets that Duet could not draw, because its computer has no browser. Only the look changes in these. They start when Alex says to carry on after the 8 above, or sooner if he names them. Each job does the whole set, in the three parts at the top of the lane.
+**Back from Home Duet (Alex, 31 Dec 2026).** Nine sets that Duet could not draw, because its computer has no browser. Only the look changes in these. Paused with the rest (Alex, 2 Jan 2027). Each job does the whole set, in the three parts at the top of the lane.
 
-- [ ] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts
-- [ ] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts
-- [ ] 15et **[Opus medium]** Computer Science: CS1 Representing algorithms and efficiency, 5 cards: new-style fronts
-- [ ] 15eu **[Opus medium]** Computer Science: CS2 Searching and sorting, 6 cards: new-style fronts
-- [ ] 15ev **[Opus medium]** Computer Science: CS3 Programming basics, 7 cards: new-style fronts
-- [ ] 15ew **[Opus medium]** Computer Science: CS4 Data structures, strings and random numbers, 6 cards: new-style fronts
-- [ ] 15ex **[Opus medium]** Computer Science: CS5 Subroutines, robust programming and testing, 7 cards: new-style fronts
-- [ ] 15ey **[Opus medium]** Computer Science: CS6 Number bases, units and binary arithmetic, 7 cards: new-style fronts
-- [ ] 15fe **[Opus medium]** Physics: Forces 1b, 4 cards: new-style fronts
+- [p] 15fd **[Opus medium]** DT: Smart, modern and alternative materials, 4 cards: new-style fronts
+- [p] 15ei **[Opus medium]** Biology: Biology 2b Molecules and Enzymes, 5 cards: new-style fronts
+- [p] 15et **[Opus medium]** Computer Science: CS1 Representing algorithms and efficiency, 5 cards: new-style fronts
+- [p] 15eu **[Opus medium]** Computer Science: CS2 Searching and sorting, 6 cards: new-style fronts
+- [p] 15ev **[Opus medium]** Computer Science: CS3 Programming basics, 7 cards: new-style fronts
+- [p] 15ew **[Opus medium]** Computer Science: CS4 Data structures, strings and random numbers, 6 cards: new-style fronts
+- [p] 15ex **[Opus medium]** Computer Science: CS5 Subroutines, robust programming and testing, 7 cards: new-style fronts
+- [p] 15ey **[Opus medium]** Computer Science: CS6 Number bases, units and binary arithmetic, 7 cards: new-style fronts
+- [p] 15fe **[Opus medium]** Physics: Forces 1b, 4 cards: new-style fronts
 
 - **Already done for 15fd, 15ei, 15et and 15eu (Home Duet, 31 Dec 2026):** step 1 of the method. Every front and back in the four Word files was compared with its card script: the words match, and the corrections of 15bp, 15bq and 15br are in the scripts, so no wording has to be corrected first. Skip step 1 for these four unless the script or the Word file has changed since. The other five still need it.
 - **Drawing fault in 15fd, card 3:** in `dt_smart_cards.py`, `modern_svg()` draws the first of its two labels once per atom instead of once, because that line is indented inside the loop. Take it out of the loop first.
@@ -426,19 +428,19 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **Held (Alex, 31 Dec 2026): the other 13 sets.** Only the look changes in these, so none starts until Alex asks for it.
 
-- [ ] 15ej **[Opus medium]** Biology: Variety of organisms and photosynthesis, 9 cards: new-style fronts
-- [ ] 15ek **[Opus medium]** Biology: B6 Transport and excretion, 11 cards: new-style fronts
-- [ ] 15el **[Opus medium]** Biology: B8 Reproduction, 12 cards: new-style fronts
-- [ ] 15en **[Opus medium]** Chemistry: 1c–2b Atoms, Periodic Table and Groups, 10 cards: new-style fronts
-- [ ] 15eo **[Opus medium]** Chemistry: 1e Formulae, equations and moles, 9 cards: new-style fronts
-- [ ] 15ep **[Opus medium]** Chemistry: 1f–1g Ionic and covalent bonding, 11 cards: new-style fronts
-- [ ] 15eq **[Opus medium]** Chemistry: 2c–2d Air and the reactivity series, 11 cards: new-style fronts
-- [ ] 15er **[Opus medium]** Chemistry: 2f–2h Acids, salts and chemical tests, 11 cards: new-style fronts
-- [ ] 15es **[Opus medium]** Chemistry: 3a–3c Energetics, rates and reversible reactions, 11 cards: new-style fronts
-- [ ] 15ff **[Opus medium]** Physics: Energy, 12 cards: new-style fronts
-- [ ] 15fg **[Opus medium]** Physics: Waves, 13 cards: new-style fronts
-- [ ] 15fh **[Opus medium]** Physics: Electricity, 12 cards: new-style fronts
-- [ ] 15fi **[Opus medium]** Physics: Forces 1a, 10 cards: new-style fronts
+- [p] 15ej **[Opus medium]** Biology: Variety of organisms and photosynthesis, 9 cards: new-style fronts
+- [p] 15ek **[Opus medium]** Biology: B6 Transport and excretion, 11 cards: new-style fronts
+- [p] 15el **[Opus medium]** Biology: B8 Reproduction, 12 cards: new-style fronts
+- [p] 15en **[Opus medium]** Chemistry: 1c–2b Atoms, Periodic Table and Groups, 10 cards: new-style fronts
+- [p] 15eo **[Opus medium]** Chemistry: 1e Formulae, equations and moles, 9 cards: new-style fronts
+- [p] 15ep **[Opus medium]** Chemistry: 1f–1g Ionic and covalent bonding, 11 cards: new-style fronts
+- [p] 15eq **[Opus medium]** Chemistry: 2c–2d Air and the reactivity series, 11 cards: new-style fronts
+- [p] 15er **[Opus medium]** Chemistry: 2f–2h Acids, salts and chemical tests, 11 cards: new-style fronts
+- [p] 15es **[Opus medium]** Chemistry: 3a–3c Energetics, rates and reversible reactions, 11 cards: new-style fronts
+- [p] 15ff **[Opus medium]** Physics: Energy, 12 cards: new-style fronts
+- [p] 15fg **[Opus medium]** Physics: Waves, 13 cards: new-style fronts
+- [p] 15fh **[Opus medium]** Physics: Electricity, 12 cards: new-style fronts
+- [p] 15fi **[Opus medium]** Physics: Forces 1a, 10 cards: new-style fronts
 
 ## Maths ChatGPT checks lane (personal account, home PC linked, Alex at the PC)
 
