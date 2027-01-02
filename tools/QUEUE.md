@@ -201,6 +201,16 @@ They work as "How a lane runner works" and the run rules in "The two-day run" sa
 
 Stage 1 = the whole-deck pass (`deck-review-whole-deck` with `deck-review-report-and-fix`), **scan only**: the review doc and the review page rows, nothing in the deck changed. One at a time, never two at once (Alex, 17 Dec 2026). A refresh scan (the R- lines, split from the Home lane's refresh jobs on 22 Dec 2026) is the same pass on a deck that is already taught: it reads the deck's existing review doc first and reports only what falls short of today's skills and House style, never a row that is already settled. **Equipment (Alex, 20 Dec 2026):** every deck gets one hidden “Equipment Orders” table after the contents slide, not a slide after each practical; E4's page (scanned 16 Dec) predates this, so its batch adds the table too.
 
+*Ready now (Alex, 2 Jan 2027: the three KS3 decks that have never been reviewed; Fable, so by 11 am on 11 Jan 2027)*
+
+- [ ] 2aj **[Fable high]** 8K Energy Transfers (KS3): stage 1 review only
+- [ ] 2ak **[Fable high]** 9I Forces and Motion (KS3): stage 1 review only
+- [ ] 2al **[Fable high]** 9J Electricity and Magnetism (KS3): stage 1 review only
+
+**No stage 2 scan is added to this lane (Alex, 2 Jan 2027):** he chooses those decks himself.
+
+*Done, or waiting for Alex*
+
 - [x] 2l **[Fable high]** E4 Fission, stage 1 review only (scan done 16 Dec 2026; Alex's choices fixed 2 Jan 2027; review page https://claude.ai/artifact/FGJK5GSXZDywkL4Q4t5HbF; stage 2 is in the Alex lane)
 - [x] 2m **[Fable high]** E5 Fusion and Stars, stage 1 review (scan done, Decks, 22 Dec 2026; Alex chose all 24 rows and they were fixed 2 Jan 2027; stage 2 is in the Alex lane)
 - [?] 2n **[Fable high]** A5 Relativity, stage 1 review only (scan done, Decks, 22 Dec 2026)
@@ -460,7 +470,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 1. 12dl, step 2.
 2. The Fable parts of 12ck and then 12ca: the exact SVG diagrams only. When one is done, put "(Fable part done; ChatGPT part left)" on its line, set it back to `[ ]` and go on. The ChatGPT parts start only when Alex says he is at the PC ("Group tasks: pictures").
-3. 12df, as soon as 12de is `[x]`.
+3. 12de as soon as 12dd is `[x]`, done by a fresh sub-agent that built none of it; then 12df.
 
 **12dd is run by Alex on his API credit, in PowerShell: no lane claims it.** A session in the app then checks the result, runs every room's tests and pushes. **One room at a time:** 12cp doesn't start until Earthquake is finished (12df), nor 12ce until the IB levels of the waves room are finished (12cr). When nothing in the list above is free, don't take a job from further down: wait with check-ins while 12dd or 12de is on its way, otherwise stop.
 
@@ -568,6 +578,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 12db **[Fable high / Opus high]** Earthquake room: written-design check, a session that wrote none of it (★ Fable high if by 9 Jan 2027, otherwise Opus high, fresh chat) (done, Group tasks, 28 Dec 2026: "Earthquake - Written-Design Check (12db)" and the checker's script `epicentre_12db_check.py` are in the room's PC folder; every answer worked out from the Student Text alone agrees with the answer key at both team sizes and both levels, and the room holds; 15 findings, 3 to fix before the build, each with its exact fix; all 16 of the writer's choices kept, three with a rider; about 47 minutes for a typical team; 10 decisions taken as recommended; 12dc is next) *after 12da*
 - [x] 12dc **[Opus high]** Earthquake room: apply the written-design check (done, Group tasks, 31 Dec 2026: findings 1 to 9 and Alex's finale are in both v2 documents on the PC; one lock takes one more value, and no answer, lock or mark changed; both check scripts end "0 problems"; 12dd is next) *after 12db* **Alex, 30 Dec 2026:** the design's closing lines go back into the finale (it will be sealed, 12dj); this replaces 12da's choice 9
 - [ ] 12dd **[Opus high]** Earthquake room: build, tests and Word files *after 12dc, 12cz and 12dj* (**Alex runs it on his API credit: no lane claims it**, 2 Jan 2027)
+- [ ] 12de **[Opus high]** Earthquake room: integrity check, fresh chat *after 12dd is checked and pushed* (here, not in Duet, because it needs a browser at phone width: Alex, 2 Jan 2027)
 - [ ] 12df **[Opus high]** Earthquake room: apply the integrity check *after 12de*
 
 **IB C waves room** (IB Theme C, with a Y10 Unit 3 level; Alex, 27 Dec 2026: before the castle crossbow room; the plan is at the top of its section in `TODO.md`)
@@ -676,7 +687,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - **Alex is asked nothing on the way** except where a line says so. "Go ahead as recommended" and the "To review:" and "For Alex:" lines work as in the two-day run. This repo is public: no question, answer, room text or student detail goes in it.
 - **Games: one at a time.** 21ap, 21ar, 21as, 21au and 21ab to 21af share the games engine's files, so no two run at once. 21aa is done (1 Jan 2027): engine 1.8 is in `source\` since 2 Jan 2027.
 
-**Order (Alex, 2 Jan 2027: finish games, no half builds):** first the three that are built, each as soon as he has said yes to its trial (21ap, 21ar, 21au), then 21ab once he has signed off its design. 21as and 21ac to 21af wait until those four are live, even if their lines look free. 18y is in the Home Duet lane now.
+**Order (Alex, 2 Jan 2027: finish games, no half builds):** first the three that are built, each as soon as he has said yes to its trial (21ap, 21ar, 21au), then 21ab (its design is signed off). If none of the three has his yes yet, 21ab is the next job. 21as and 21ac to 21af wait until those four are live, even if their lines look free. 18y is in the Home Duet lane now.
 
 *Ready now*
 
@@ -692,7 +703,6 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 *Waiting*
 
-- [ ] 12de **[Opus high]** Earthquake room: integrity check, fresh chat *after 12dd* (12dd is in the Group tasks lane)
 - [ ] 21ap **[Opus medium]** KS4 Territory: make it live for students, with its cards *after 16v, 21z, 21ao and Alex's yes to the trial* (no PC needed)
 - [ ] 21ar **[Opus medium]** KS4 Battleships: make it live for students, with its cards *after 21aq: the app's 13.1 live and Alex's yes to the trial* (no PC needed)
 - [ ] 21au **[Opus medium]** Link Up: make it live for students, with its cards *after 21at (Alex's yes to the trials); first move the picked-hex marker off the topic names; browser tests passed and the app's 13.2 live, 2 Jan 2027* (no PC needed)
@@ -703,8 +713,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 - [x] 21aa **[Opus high]** Blockbusters, called **Link Up** on screen: 2 players, a chain of hexes across or down, both answer at once, harder questions only for gold hexes (done, School Duet, 1 Jan 2027: Link Up 1.0 saved as two trials, KS3's `?game=link-up-trial` and the exam courses' `?game=link-up-mcq-trial`, which needs the app's 13.2, saved NOT LIVE; engine 1.8; tested with stand-ins only, and **no browser test was run**: home runs them from the handover; Alex tries it in 21at, live is 21au)
   - For Alex (1 Jan 2027): try both trials now. The app's 13.2 is live since 2 Jan 2027, so the exam version's trial works too. The steps are in 21at.
   - To review: the nine choices in `Link Up 1.0 - build notes and choices (21aa).md` (`Claude\Games\Blockbusters`). Numbers 1 (the most questions in a round on the exam courses), 3 (small sub-topics share a label such as "1b+") and 7 (the question takes the board's place) are the ones you will notice.
-- [?] 21ab **[Opus high]** (design written, School Duet lane, run from the personal account, 2 Jan 2027; waits for Alex to sign it off, nothing is built) Four in a row: 2 players, alternate moves *after 21aa* (no PC needed; stops for Alex's OK on a one-page design before the build)
-  - For Alex: sign off `Claude/Games/Four in a row/Four in a row - Design v1 (21ab).md` by answering three questions (1a means the recommendation). (1) During the other player's go: (a) recommended: both answer their own question at the same time, then drop in turn, so you choose your column after your answer; (b) one whole go at a time while the other player watches (each waits half the round, and an exam-course game takes 17 to 19 minutes). (2) Harder questions: (a) recommended: every third round is harder for both players and wins nothing extra; (b) none; (c) only when your next counter could complete a four. (3) Clock and who wins at zero: (a) recommended: 12 minutes, then more open threes, then more counters, then a draw; (b) 12 minutes, counters only; (c) 10 minutes with (a)'s rule.
+- [ ] 21ab **[Opus high]** Four in a row: 2 players, alternate moves: build (design signed off by Alex, 2 Jan 2027: 1a, 2a, 3a; no PC needed)
+  - Signed off by Alex, 2 Jan 2027, all three as recommended (1a, 2a, 3a). The design: `Claude/Games/Four in a row/Four in a row - Design v1 (21ab).md`. The three questions were: (1) During the other player's go: (a) recommended: both answer their own question at the same time, then drop in turn, so you choose your column after your answer; (b) one whole go at a time while the other player watches (each waits half the round, and an exam-course game takes 17 to 19 minutes). (2) Harder questions: (a) recommended: every third round is harder for both players and wins nothing extra; (b) none; (c) only when your next counter could complete a four. (3) Clock and who wins at zero: (a) recommended: 12 minutes, then more open threes, then more counters, then a draw; (b) 12 minutes, counters only; (c) 10 minutes with (a)'s rule.
 - [ ] 21ac **[Opus high]** Tug of war: whole class, two teams, on the projector; ask Alex first how he wants it run, and measure the speed with 30 stand-in players before the design *after 21ab* (no PC needed; stops for Alex's OK on a one-page design before the build)
 - [ ] 21ad **[Opus high]** Reactor (working name): a group of 3 or 4 against the game, winning or losing together *after 21ac* (no PC needed; stops for Alex's OK on a one-page design before the build)
 - [ ] 21ae **[Opus high]** Rocket race: whole class (Alex), on Tug of war's whole-class parts; it has to be fast *after 21ad* (no PC needed; stops for Alex's OK on a one-page design before the build)
