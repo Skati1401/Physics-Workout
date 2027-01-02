@@ -469,7 +469,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 **Order from 2 Jan 2027 (Alex: finish rooms, no half builds; get the Fable steps done while there is Fable). This wins over every order below.** While his plan counts at half rate (until midnight UK time at the end of 3 Jan 2027) the lane runs without him:
 
-1. 12dl, step 2.
+1. 12dl, step 2 (done, 3 Jan 2027).
 2. The Fable parts of 12ck and then 12ca: the exact SVG diagrams only. When one is done, put "(Fable part done; ChatGPT part left)" on its line, set it back to `[ ]` and go on. The ChatGPT parts start only when Alex says he is at the PC ("Group tasks: pictures").
 3. 12de (free: 12dd is done), by a fresh sub-agent that built none of it; then 12df.
 
@@ -556,7 +556,8 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 
 - [x] 12di **[Opus high]** Every room: the hint about significant figures (done, Group tasks, 28 Dec 2026: a right value typed to too few figures gets a message of its own in Reactor Meltdown, Power Lab Lockdown, The Motion Vault and every Tea Room box that asks for 1 decimal place; reminders about figures are out of the ordinary hints in those rooms, Halcyon and the Roller Coaster; Riverside needed no change; no answer, range or check code changed; all seven rooms' tests pass) (Alex, 28 Dec 2026: it comes up only when the value is right and the number of figures is wrong, in every room, built and unbuilt)
 - [x] 12dj **[Opus high]** Every room: a sealed finale in the Reactor flow, so that Whiteout and Earthquake can print their closing lines (Alex, 30 Dec 2026) *before 12bu and 12dd* (PC linked: `engine.js` and `build_room.py`; off unless a room asks for it; the three built rooms' `room.js` files must not change; every room's tests rerun) (done, Group tasks, 31 Dec 2026: a room can seal its finale with one lock's key, one text for each team size; off unless asked for; the three built rooms' `room.js` files are the same; all seven rooms' tests pass; what 12bu and 12dd write in the source is in their entries)
-- [>] 12dl **[Opus high]** Every room: a stronger hint for the teacher to say, for each lock, on the Teacher Help Sheet (Alex, 31 Dec 2026) (running, Group tasks, 3 Jan 2027) (step 1, the words, done on Alex's API credit, 2 Jan 2027; step 2 is free)
+- [x] 12dl **[Opus high]** Every room: a stronger hint for the teacher to say, for each lock, on the Teacher Help Sheet (Alex, 31 Dec 2026) (done, Group tasks, 3 Jan 2027: the Help Sheets of all 8 rooms end with a question to ask at each lock, beside its usual mistake; `room.js` and the check codes did not change; all document checks pass; the skill change is offered to Alex as a card)
+  - To review: 10 choices taken as recommended, in "Teacher hints (12dl) - Taken as recommended" in `D:\Claude\Group Work\`.
 
 **Unit 4 Energy room, "Whiteout"** (IGCSE Y10 wrap-up; Alex, 27 Dec 2026; the plan is at the top of its section in `TODO.md`)
 
