@@ -137,7 +137,7 @@ frameAct('do','animations/boyles-law.html','measure','Boyle’s law experiment: 
   createPlot({host:body,next:' Now find N from the line of best fit below.',
     points:BL_IV.map((x,k)=>({x:+x.toFixed(4),y:BL_P[k]})),
     rowText:p=>rowT(BL_P.indexOf(p.y)),
-    graph:{xMin:0,xMax:0.1,yMin:0,yMax:300,xTicks:[0,0.02,0.04,0.06,0.08,0.1],yTicks:[0,50,100,150,200,250,300],minor:[0.004,10],snap:[0.002,5],xLabel:'1/V (cm⁻³)',yLabel:'p (kPa)',W:560,H:340}});
+    graph:{xMin:0,xMax:0.1,yMin:0,yMax:300,xTicks:[0,0.02,0.04,0.06,0.08,0.1],yTicks:[0,50,100,150,200,250,300],minor:[0.004,10],snap:[0.001,5],tol:[0.002,5],xLabel:'1/V (cm⁻³)',yLabel:'p (kPa)',W:560,H:340}});
   splitDo('do','Take your own readings');
   blPlotRows=()=>{$$('.plot-row',body).forEach((li,k)=>{const s=li.firstElementChild;if(s)s.textContent=rowT(k);});};
   blPlotRows();
@@ -157,12 +157,17 @@ frameAct('do','animations/boyles-law.html','measure','Boyle’s law experiment: 
 frameAct('experiment','animations/boyles-law.html','','Boyle’s law animation: trapped air, a pressure gauge and a hand pump','Boyle’s law',false);
 /* ================= ANALYSIS ================= */
 const GP={xMin:0,xMax:40,yMin:0,yMax:300,xTicks:[0,10,20,30,40],yTicks:[0,50,100,150,200,250,300],xLabel:'V (cm³)',yLabel:'p (kPa)',W:560,H:340};
+// small squares on a graph that is read (18y run 4, 2 Jan 2027): every dx along, dy up; its questions carry tol, half a small square
+function minorGrid(g0,o,dx,dy){let s='';
+  for(let i=0,x=o.xMin;x<=o.xMax+1e-9;x=o.xMin+(++i)*dx)s+='<line class="g-minor" x1="'+g0.gx(x)+'" x2="'+g0.gx(x)+'" y1="'+g0.gy(o.yMax)+'" y2="'+g0.gy(o.yMin)+'"/>';
+  for(let i=0,y=o.yMin;y<=o.yMax+1e-9;y=o.yMin+(++i)*dy)s+='<line class="g-minor" y1="'+g0.gy(y)+'" y2="'+g0.gy(y)+'" x1="'+g0.gx(o.xMin)+'" x2="'+g0.gx(o.xMax)+'"/>';
+  return s;}
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
 function iso(c,v0,v1){const p=[];for(let i=0;i<=40;i++){const v=v0+(v1-v0)*i/40;p.push([v,c/v]);}return p;}
 function isoGraph(label){
   const g0=lineGraph(Object.assign({points:[[0,0]]},GP));
   return lineGraph(Object.assign({label:label,segments:[{pts:iso(2400,8,40)},{pts:iso(3600,12,40),cls:'g-line-b'}],
-    extra:lab(g0,'A',37,2400/37-24)+lab(g0,'B',37,3600/40+24)},GP)).svg;
+    extra:minorGrid(g0,GP,2,10)+lab(g0,'A',37,2400/37-24)+lab(g0,'B',37,3600/40+24)},GP)).svg;
 }
 {
   const body=act('graphs','Calculate','Two temperatures','The graph shows p against V for the same trapped air at two temperatures. Line A is at 300 K. Read your answers off the graph.');
@@ -170,9 +175,9 @@ function isoGraph(label){
   split.appendChild(mk('div','graph-box',isoGraph('Pressure against volume for the same gas at two temperatures, lines A and B')));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'Line A: what is the pressure when V = 12 cm³?',unit:'kPa',answer:200,working:'Read up from 12 cm³ to line A, then across.<br>p = 200 kPa'},
-    {q:'Line B: what is the volume at 150 kPa?',unit:'cm³',answer:24,working:'Read across from 150 kPa to line B, then down.<br>V = 24 cm³'},
-    {q:'Line A is at 300 K. What is the temperature of line B?',unit:'K',answer:450,working:'pV = NkT, and N is the same, so pV ∝ T<br>line A: pV = 200 × 12 = 2400 kPa cm³<br>line B: pV = 150 × 24 = 3600 kPa cm³<br>[[T<sub>B</sub>|300]] = [[3600|2400]]<br>T<sub>B</sub> = [[3600|2400]] × 300<br>T<sub>B</sub> = 450 K'}
+    {q:'Line A: what is the pressure when V = 12 cm³?',unit:'kPa',answer:200,tol:5,working:'Read up from 12 cm³ to line A, then across.<br>p = 200 kPa'},
+    {q:'Line B: what is the volume at 150 kPa?',unit:'cm³',answer:24,tol:1,working:'Read across from 150 kPa to line B, then down.<br>V = 24 cm³'},
+    {q:'Line A is at 300 K. What is the temperature of line B?',unit:'K',answer:450,tol:31,working:'pV = NkT, and N is the same, so pV ∝ T<br>line A: pV = 200 × 12 = 2400 kPa cm³<br>line B: pV = 150 × 24 = 3600 kPa cm³<br>[[T<sub>B</sub>|300]] = [[3600|2400]]<br>T<sub>B</sub> = [[3600|2400]] × 300<br>T<sub>B</sub> = 450 K'}
   ]});
 }
 /* the same data with the axes the other way round: V against 1/p */
@@ -180,7 +185,7 @@ const GV={xMin:0,xMax:10,yMin:0,yMax:40,xTicks:[0,2,4,6,8,10],yTicks:[0,10,20,30
 function vGraph(label){
   const g0=lineGraph(Object.assign({points:[[0,0]]},GV));
   return lineGraph(Object.assign({label:label,segments:[{pts:[[0,0],[10,24]],cls:'g-line-c'},{pts:[[0,0],[10,36]],cls:'g-line-b'}],
-    extra:lab(g0,'P',9.4,22.6-6)+lab(g0,'Q',9.4,33.8-6)},GV)).svg;
+    extra:minorGrid(g0,GV,0.5,2)+lab(g0,'P',9.4,22.6-6)+lab(g0,'Q',9.4,33.8-6)},GV)).svg;
 }
 {
   const body=act('graphs','Calculate','The axes the other way round','Some exam questions plot V up the side and 1/p along the bottom. Lines P and Q are two samples of air at room temperature.');
@@ -188,8 +193,8 @@ function vGraph(label){
   split.appendChild(mk('div','graph-box',vGraph('Volume against 1 over pressure for samples P and Q')));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'Line P: what is the volume at p = 200 kPa?',unit:'cm³',answer:12,working:'[[1|p]] = [[1|200]] = 0.005 kPa⁻¹ = 5 × 10⁻³ kPa⁻¹<br>Read up from 5 to line P.<br>V = 12 cm³'},
-    {q:'Line Q: what is its gradient, pV?',unit:'kPa cm³',answer:3600,working:'gradient = [[change in V|change in 1/p]]<br>gradient = [[36 − 0|(10 − 0) × 10⁻³]]<br>gradient = 3600 kPa cm³'}
+    {q:'Line P: what is the volume at p = 200 kPa?',unit:'cm³',answer:12,tol:1,working:'[[1|p]] = [[1|200]] = 0.005 kPa⁻¹ = 5 × 10⁻³ kPa⁻¹<br>Read up from 5 to line P.<br>V = 12 cm³'},
+    {q:'Line Q: what is its gradient, pV?',unit:'kPa cm³',answer:3600,tol:100,working:'gradient = [[change in V|change in 1/p]]<br>gradient = [[36 − 0|(10 − 0) × 10⁻³]]<br>gradient = 3600 kPa cm³'}
   ]});
 }
 {
@@ -215,8 +220,8 @@ function vGraph(label){
 calcCards('calculate',[
   {title:'Boyle’s law: the new pressure',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>, so p<sub>2</sub> = [[p<sub>1</sub>V<sub>1</sub>|V<sub>2</sub>]].','The units of volume cancel, so p<sub>2</sub> comes out in kPa.'],q:{q:'Air at 120 kPa has a volume of 25.0 cm³. It is squashed to 15.0 cm³. What is its new pressure?',unit:'kPa',answer:200,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>120 × 25.0 = p<sub>2</sub> × 15.0<br>3000 = p<sub>2</sub> × 15.0<br>p<sub>2</sub> = [[3000|15.0]]<br>p<sub>2</sub> = 200 kPa'}},
   {title:'Boyle’s law: the new volume',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>, so V<sub>2</sub> = [[p<sub>1</sub>V<sub>1</sub>|p<sub>2</sub>]].','The units of pressure cancel, so V<sub>2</sub> comes out in cm³.'],q:{q:'Air at 180 kPa has a volume of 20.0 cm³. The pressure is let down to 100 kPa. What is its new volume?',unit:'cm³',answer:36,working:'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub><br>180 × 20.0 = 100 × V<sub>2</sub><br>3600 = 100 × V<sub>2</sub><br>V<sub>2</sub> = [[3600|100]]<br>V<sub>2</sub> = 36.0 cm³'}},
-  {title:'The number of molecules',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['Change cm³ to m³: 1 cm³ = 10⁻⁶ m³.','pV = NkT, so N = [[pV|kT]].'],q:{q:'Trapped air at 1.00 × 10⁵ Pa has a volume of 30.0 cm³ at 293 K. How many molecules are there?',unit:'molecules',answer:7.42e20,working:'30.0 cm³ = 3.00 × 10⁻⁵ m³<br>pV = NkT<br>(1.00 × 10⁵) × (3.00 × 10⁻⁵) = N × 1.38 × 10⁻²³ × 293<br>3.00 = N × 4.043 × 10⁻²¹<br>N = [[3.00|4.043 × 10⁻²¹]]<br>N = 7.42 × 10²⁰'}},
-  {title:'The temperature from pV',intro:'The temperature stays the same in each question. k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['Work out pV, then Nk.','pV = NkT, so T = [[pV|Nk]].'],q:{q:'9.00 × 10²⁰ molecules of a gas are at 1.20 × 10⁵ Pa in a volume of 3.00 × 10⁻⁵ m³. What is their temperature?',unit:'K',answer:290,working:'pV = NkT<br>(1.20 × 10⁵) × (3.00 × 10⁻⁵) = 9.00 × 10²⁰ × 1.38 × 10⁻²³ × T<br>3.60 = 1.242 × 10⁻² × T<br>T = [[3.60|1.242 × 10⁻²]]<br>T = 290 K'}}
+  {title:'The number of molecules',intro:'k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['Change cm³ to m³: 1 cm³ = 10⁻⁶ m³.','pV = NkT, so N = [[pV|kT]].'],q:{q:'Trapped air at 1.00 × 10⁵ Pa has a volume of 30.0 cm³ at 293 K. How many molecules are there?',unit:'molecules',answer:7.42e20,working:'30.0 cm³ = 3.00 × 10⁻⁵ m³<br>pV = NkT<br>(1.00 × 10⁵) × (3.00 × 10⁻⁵) = N × 1.38 × 10⁻²³ × 293<br>3.00 = N × 4.043 × 10⁻²¹<br>N = [[3.00|4.043 × 10⁻²¹]]<br>N = 7.42 × 10²⁰'}},
+  {title:'The temperature from pV',intro:'k = 1.38 × 10⁻²³ J K⁻¹. Where an answer has a × 10 box, type the power of ten in it.',hints:['Work out pV, then Nk.','pV = NkT, so T = [[pV|Nk]].'],q:{q:'9.00 × 10²⁰ molecules of a gas are at 1.20 × 10⁵ Pa in a volume of 3.00 × 10⁻⁵ m³. What is their temperature?',unit:'K',answer:290,working:'pV = NkT<br>(1.20 × 10⁵) × (3.00 × 10⁻⁵) = 9.00 × 10²⁰ × 1.38 × 10⁻²³ × T<br>3.60 = 1.242 × 10⁻² × T<br>T = [[3.60|1.242 × 10⁻²]]<br>T = 290 K'}}
 ]);
 /* ================= ACCURACY AND SAFETY ================= */
 {

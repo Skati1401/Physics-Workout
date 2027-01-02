@@ -262,7 +262,7 @@ calcCards('calculate',[
     {text:'It failed, because 2.9 V is not 3.0 V',why:'No measurement is exact. He needs to see whether the difference is bigger than his uncertainties.'},
     {text:'Repeat until a reading of exactly 3.0 V appears',why:'Repeating until you get the answer you want is not fair testing. Compare the difference with the uncertainty instead.'},
     {text:'Change the supply voltage until it reads 3.0 V',why:'That changes the design to fit the result. The supply must stay at 6.0 V.'}
-  ],explain:'2.9 V is about 3% below 3.0 V. A 1 °C error in temperature changes R<sub>T</sub> by about 4%, but V<sub>out</sub> by only about 2%, because R<sub>T</sub> and R share the supply equally. So a 0.1 V difference needs about 2 °C of temperature error, or a few per cent of error in setting R. If his uncertainties are that big or bigger, the design works within experimental error. He can also check how straight his ln R graph is.'});
+  ],explain:'2.9 V is about 3% below 3.0 V. A 1 °C error in temperature changes R<sub>T</sub> by about 4%, but V<sub>out</sub> by only about 2%, because R<sub>T</sub> and R share the supply equally. So a 0.1 V difference needs about 2 °C of temperature error, or a few per cent of error in setting R. If his uncertainties are that big or bigger, the design works within experimental error.'});
 }
 /* ================= EXAM PRACTICE ================= */
 {

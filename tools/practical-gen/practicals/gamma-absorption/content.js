@@ -136,7 +136,7 @@ frameAct('do','animations/gamma-radiation.html','measure','Gamma absorption expe
   createPlot({host:body,next:' Now find μ from the line of best fit below.',
     points:GA_X.map((x,k)=>({x:x,y:+GA_LN[k].toFixed(3)})),
     rowText:p=>{const k=GA_X.indexOf(p.x),e=gaTable&&gaTable.ln(k);return p.x+' mm, '+(e?'ln I = '+e:'your ln I');},
-    graph:{xMin:0,xMax:24,yMin:4.4,yMax:6.2,xTicks:[0,4,8,12,16,20,24],yTicks:[4.4,4.6,4.8,5.0,5.2,5.4,5.6,5.8,6.0,6.2],minor:[1,0.04],snap:[1,0.02],xLabel:'x (mm)',yLabel:'ln (I / min⁻¹)',W:560,H:340}});
+    graph:{xMin:0,xMax:24,yMin:4.4,yMax:6.2,xTicks:[0,4,8,12,16,20,24],yTicks:[4.4,4.6,4.8,5.0,5.2,5.4,5.6,5.8,6.0,6.2],minor:[1,0.04],snap:[1,0.01],tol:[0.5,0.02],xLabel:'x (mm)',yLabel:'ln (I / min⁻¹)',W:560,H:340}});
   // the animation and the results table side by side, so students read and write without scrolling
   // the Your turn card sits above the animation in the left column, so the results table starts at the top on the right
   {const fr=$('#panel-do .anim-wrap'),tb=$('#panel-do .ga-tbl').closest('.act'),yt=$('#panel-do .act[data-title="Take your own readings"]');
@@ -161,17 +161,23 @@ frameAct('experiment','animations/gamma-radiation.html','abs','Gamma absorption 
 
 /* ================= 5. GRAPHS ================= */
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
+// small squares on a graph that is read (18y run 4, 2 Jan 2027): every dx along, dy up; its questions carry tol, half a small square
+function minorGrid(g0,o,dx,dy){let s='';
+  for(let i=0,x=o.xMin;x<=o.xMax+1e-9;x=o.xMin+(++i)*dx)s+='<line class="g-minor" x1="'+g0.gx(x)+'" x2="'+g0.gx(x)+'" y1="'+g0.gy(o.yMax)+'" y2="'+g0.gy(o.yMin)+'"/>';
+  for(let i=0,y=o.yMin;y<=o.yMax+1e-9;y=o.yMin+(++i)*dy)s+='<line class="g-minor" y1="'+g0.gy(y)+'" y2="'+g0.gy(y)+'" x1="'+g0.gx(o.xMin)+'" x2="'+g0.gx(o.xMax)+'"/>';
+  return s;}
 const GI={xMin:0,xMax:30,yMin:0,yMax:500,xTicks:[0,5,10,15,20,25,30],yTicks:[0,100,200,300,400,500],xLabel:'x (mm)',yLabel:'I (min⁻¹)',W:560,H:340};
 {
   const body=act('graphs','Calculate','A graph of I against x','The graph shows the corrected count rate, I, through lead. Read your answers off the graph.');
   const split=mk('div','graph-split');body.appendChild(split);
   const pts=[];for(let i=0;i<=60;i++){const x=i/2;pts.push([x,480*Math.pow(0.5,x/10)]);}
-  split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'Corrected count rate against thickness of lead, a curve falling from 480 per minute',segments:[{pts:pts}]},GI)).svg));
+  const g0=lineGraph(Object.assign({points:[[0,0]]},GI));
+  split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'Corrected count rate against thickness of lead, a curve falling from 480 per minute',segments:[{pts:pts}],extra:minorGrid(g0,GI,1,20)},GI)).svg));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'What is I with no lead?',unit:'min⁻¹',answer:480,working:'Read the value where x = 0.<br>I<sub>0</sub> = 480 min⁻¹'},
-    {q:'What thickness of lead halves I?',unit:'mm',answer:10,working:'Half of 480 is 240.<br>Read across from 240 to the curve, then down.<br>x<sub>½</sub> = 10 mm'},
-    {q:'Use your half-thickness to find μ.',unit:'mm⁻¹',answer:0.0693,working:'x<sub>½</sub> = 10 mm<br>μ = ?||x<sub>½</sub> = [[ln 2|μ]]<br>10 = [[0.6931|μ]]<br>μ = [[0.6931|10]]<br>μ = 0.0693 mm⁻¹'}
+    {q:'What is I with no lead?',unit:'min⁻¹',answer:480,tol:10,working:'Read the value where x = 0.<br>I<sub>0</sub> = 480 min⁻¹'},
+    {q:'What thickness of lead halves I?',unit:'mm',answer:10,tol:0.5,working:'Half of 480 is 240.<br>Read across from 240 to the curve, then down.<br>x<sub>½</sub> = 10 mm'},
+    {q:'Use your half-thickness to find μ.',unit:'mm⁻¹',answer:0.0693,tol:0.0037,working:'x<sub>½</sub> = 10 mm<br>μ = ?||x<sub>½</sub> = [[ln 2|μ]]<br>10 = [[0.6931|μ]]<br>μ = [[0.6931|10]]<br>μ = 0.0693 mm⁻¹'}
   ]});
 }
 const GL={xMin:0,xMax:40,yMin:3,yMax:6.5,xTicks:[0,10,20,30,40],yTicks:[3,3.5,4,4.5,5,5.5,6,6.5],xLabel:'x (mm)',yLabel:'ln (I / min⁻¹)',W:560,H:340};
@@ -180,11 +186,11 @@ const GL={xMin:0,xMax:40,yMin:3,yMax:6.5,xTicks:[0,10,20,30,40],yTicks:[3,3.5,4,
   const split=mk('div','graph-split');body.appendChild(split);
   const g0=lineGraph(Object.assign({points:[[0,0]]},GL));
   split.appendChild(mk('div','graph-box',lineGraph(Object.assign({label:'ln I against thickness for lead, line P, and aluminium, line Q',segments:[{pts:[[0,6.0],[40,3.2]]},{pts:[[0,6.0],[40,5.4]],cls:'g-line-b'}],
-    extra:lab(g0,'P',34,3.62-0.35)+lab(g0,'Q',34,5.49+0.3)},GL)).svg));
+    extra:minorGrid(g0,GL,2,0.1)+lab(g0,'P',34,3.62-0.35)+lab(g0,'Q',34,5.49+0.3)},GL)).svg));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
     {q:'Line P: what is μ for lead?',unit:'mm⁻¹',answer:0.07,working:'first point = (0, 6.0)<br>second point = (40, 3.2)<br>μ = ?||gradient = [[change in ln I|change in x]]<br>gradient = [[3.2 − 6.0|40 − 0]]<br>gradient = −0.070 mm⁻¹<br>gradient = −μ<br>μ = 0.070 mm⁻¹'},
-    {q:'Line Q: what is μ for aluminium?',unit:'mm⁻¹',answer:0.015,working:'first point = (0, 6.0)<br>second point = (40, 5.4)<br>μ = ?||gradient = [[change in ln I|change in x]]<br>gradient = [[5.4 − 6.0|40 − 0]]<br>gradient = −0.015 mm⁻¹<br>gradient = −μ<br>μ = 0.015 mm⁻¹'},
+    {q:'Line Q: what is μ for aluminium?',unit:'mm⁻¹',answer:0.015,tol:0.00125,working:'first point = (0, 6.0)<br>second point = (40, 5.4)<br>μ = ?||gradient = [[change in ln I|change in x]]<br>gradient = [[5.4 − 6.0|40 − 0]]<br>gradient = −0.015 mm⁻¹<br>gradient = −μ<br>μ = 0.015 mm⁻¹'},
     {q:'What is I with no absorber?',unit:'min⁻¹',answer:403,working:'intercept = 6.0<br>I<sub>0</sub> = ?||ln I<sub>0</sub> = intercept<br>ln I<sub>0</sub> = 6.0<br>I<sub>0</sub> = e<sup>6.0</sup><br>I<sub>0</sub> = 403 min⁻¹'}
   ]});
 }

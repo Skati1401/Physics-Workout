@@ -188,7 +188,7 @@ frameAct('do','animations/latent-heat.html',LH_FRAME(lhPart).slice(5),'Latent he
   createPlot({host:body,next:' Now find the specific latent heat from the line of best fit below.',
     points:LH_DM.map((x,k)=>({x:x,y:LH_E[k]/1000})),
     rowText:p=>rowT(LH_E.indexOf(Math.round(p.y*1000))),
-    graph:{xMin:0,xMax:80,yMin:0,yMax:28,xTicks:[0,10,20,30,40,50,60,70,80],yTicks:[0,4,8,12,16,20,24,28],minor:[2,0.8],snap:[0.5,0.4],xLabel:'Δm (g)',yLabel:'ΔE (kJ)',W:560,H:340}});
+    graph:{xMin:0,xMax:80,yMin:0,yMax:28,xTicks:[0,10,20,30,40,50,60,70,80],yTicks:[0,4,8,12,16,20,24,28],minor:[2,0.8],snap:[0.5,0.4],tol:[1,0.4],xLabel:'Δm (g)',yLabel:'ΔE (kJ)',W:560,H:340}});
   lhPlotRows=()=>{$$('.plot-row',body).forEach((li,k)=>{const s=li.firstElementChild;if(s)s.textContent=rowT(k);});};
   lhPlotRows();
 }
@@ -231,7 +231,7 @@ frameAct('do','animations/latent-heat.html',LH_FRAME(lhPart).slice(5),'Latent he
   createPlot({host:body,next:' Now find the specific latent heat from the line of best fit below.',
     points:LH_DV.map((x,k)=>({x:x,y:LH_EV[k]/1000})),
     rowText:p=>rowT(LH_EV.indexOf(Math.round(p.y*1000))),
-    graph:{xMin:0,xMax:30,yMin:0,yMax:70,xTicks:[0,5,10,15,20,25,30],yTicks:[0,10,20,30,40,50,60,70],minor:[1,2],snap:[0.5,1],xLabel:'Δm (g)',yLabel:'ΔE (kJ)',W:560,H:340}});
+    graph:{xMin:0,xMax:30,yMin:0,yMax:70,xTicks:[0,5,10,15,20,25,30],yTicks:[0,10,20,30,40,50,60,70],minor:[1,2],snap:[0.5,1],tol:[0.5,1],xLabel:'Δm (g)',yLabel:'ΔE (kJ)',W:560,H:340}});
   lvPlotRows=()=>{$$('.plot-row',body).forEach((li,k)=>{const s=li.firstElementChild;if(s)s.textContent=rowT(k);});};
   lvPlotRows();
 }
@@ -252,12 +252,17 @@ setPart(lhPart);
 frameAct('experiment','animations/latent-heat.html','fus','Specific latent heat animation: melting ice in two funnels','fusion',false);
 frameAct('experiment','animations/latent-heat.html','vap','Specific latent heat animation: boiling water on a balance','vaporisation',false);
 /* ================= ANALYSIS ================= */
+// small squares on a graph that is read (18y run 4, 2 Jan 2027): every dx along, dy up; its questions carry tol, half a small square
+function minorGrid(g0,o,dx,dy){let s='';
+  for(let i=0,x=o.xMin;x<=o.xMax+1e-9;x=o.xMin+(++i)*dx)s+='<line class="g-minor" x1="'+g0.gx(x)+'" x2="'+g0.gx(x)+'" y1="'+g0.gy(o.yMax)+'" y2="'+g0.gy(o.yMin)+'"/>';
+  for(let i=0,y=o.yMin;y<=o.yMax+1e-9;y=o.yMin+(++i)*dy)s+='<line class="g-minor" y1="'+g0.gy(y)+'" y2="'+g0.gy(y)+'" x1="'+g0.gx(o.xMin)+'" x2="'+g0.gx(o.xMax)+'"/>';
+  return s;}
 function lab(g0,t,x,y){return '<circle cx="'+g0.gx(x)+'" cy="'+g0.gy(y)+'" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="'+g0.gx(x)+'" y="'+(g0.gy(y)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)">'+t+'</text>';}
 const GE={xMin:0,xMax:20,yMin:0,yMax:45,xTicks:[0,4,8,12,16,20],yTicks:[0,5,10,15,20,25,30,35,40,45],xLabel:'mass boiled away, Δm (g)',yLabel:'energy supplied, ΔE (kJ)',W:560,H:340};
 function boilGraph(){
   const g0=lineGraph(Object.assign({points:[[0,0]]},GE));
   return lineGraph(Object.assign({label:'Energy supplied against mass boiled away for liquids A, B and C',segments:[{pts:[[0,0],[20,45]]},{pts:[[0,0],[20,18]],cls:'g-line-b'},{pts:[[0,0],[20,8]],cls:'g-line-c'}],
-    extra:lab(g0,'A',19,45-2.25*1-1)+lab(g0,'B',20,18+3.2)+lab(g0,'C',20,8+3.2)},GE)).svg;
+    extra:minorGrid(g0,GE,1,1)+lab(g0,'A',19,45-2.25*1-1)+lab(g0,'B',20,18+3.2)+lab(g0,'C',20,8+3.2)},GE)).svg;
 }
 {
   const body=act('graphs','Calculate','Read the graph','Three liquids, A, B and C, are each kept boiling by a heater with a joulemeter. The graph shows the energy supplied against the mass boiled away. Read your answers off the graph.');
@@ -265,10 +270,10 @@ function boilGraph(){
   split.appendChild(mk('div','graph-box',boilGraph()));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'Liquid A: how much energy boils away 8 g?',unit:'kJ',answer:18,working:'Read up from 8 g to line A, then across.<br>ΔE = 18 kJ'},
-    {q:'Liquid A: use your answer to find L<sub>v</sub>.',unit:'kJ kg⁻¹',answer:2250,working:'ΔE = 18 kJ = 18 000 J<br>Δm = 8 g = 0.008 kg<br>ΔE = LΔm<br>18 000 = L<sub>v</sub> × 0.008<br>L<sub>v</sub> = [[18 000|0.008]]<br>L<sub>v</sub> = 2 250 000 J kg⁻¹<br>L<sub>v</sub> = 2250 kJ kg⁻¹'},
-    {q:'Liquid B: what mass boils away when 18 kJ is supplied?',unit:'g',answer:20,working:'Read across from 18 kJ to line B, then down.<br>Δm = 20 g'},
-    {q:'Liquid C: find L<sub>v</sub> from the gradient of its line.',unit:'kJ kg⁻¹',answer:400,working:'gradient = [[ΔE|Δm]]<br>gradient = [[8 kJ|20 g]]<br>gradient = 0.40 kJ g⁻¹<br>L<sub>v</sub> = 400 kJ kg⁻¹'}
+    {q:'Liquid A: how much energy boils away 8 g?',unit:'kJ',answer:18,tol:0.5,working:'Read up from 8 g to line A, then across.<br>ΔE = 18 kJ'},
+    {q:'Liquid A: use your answer to find L<sub>v</sub>.',unit:'kJ kg⁻¹',answer:2250,tol:63,working:'ΔE = 18 kJ = 18 000 J<br>Δm = 8 g = 0.008 kg<br>ΔE = LΔm<br>18 000 = L<sub>v</sub> × 0.008<br>L<sub>v</sub> = [[18 000|0.008]]<br>L<sub>v</sub> = 2 250 000 J kg⁻¹<br>L<sub>v</sub> = 2250 kJ kg⁻¹'},
+    {q:'Liquid B: what mass boils away when 18 kJ is supplied?',unit:'g',answer:20,tol:0.5,working:'Read across from 18 kJ to line B, then down.<br>Δm = 20 g'},
+    {q:'Liquid C: find L<sub>v</sub> from the gradient of its line.',unit:'kJ kg⁻¹',answer:400,tol:25,working:'gradient = [[ΔE|Δm]]<br>gradient = [[8 kJ|20 g]]<br>gradient = 0.40 kJ g⁻¹<br>L<sub>v</sub> = 400 kJ kg⁻¹'}
   ]});
 }
 {
@@ -285,7 +290,7 @@ const GM={xMin:0,xMax:10,yMin:0,yMax:40,xTicks:[0,2,4,6,8,10],yTicks:[0,5,10,15,
 function meltGraph(){
   const g0=lineGraph(Object.assign({points:[[0,0]]},GM));
   return lineGraph(Object.assign({label:'Mass melted against energy supplied for solids P and Q',segments:[{pts:[[0,0],[10,40]],cls:'g-line-c'},{pts:[[0,0],[10,20]],cls:'g-line-b'}],
-    extra:lab(g0,'P',9.3,40)+lab(g0,'Q',10,20+3)},GM)).svg;
+    extra:minorGrid(g0,GM,0.5,1)+lab(g0,'P',9.3,40)+lab(g0,'Q',10,20+3)},GM)).svg;
 }
 {
   const body=act('graphs','Calculate','The axes the other way round','This graph has the mass melted up the side. Solids P and Q are each melted at their melting point by a heater with a joulemeter. Read your answers off the graph.');
@@ -293,8 +298,8 @@ function meltGraph(){
   split.appendChild(mk('div','graph-box',meltGraph()));
   const side=mk('div','graph-side');split.appendChild(side);
   createCalc({host:side,questions:[
-    {q:'Solid P: what mass melts when 5 kJ is supplied?',unit:'g',answer:20,working:'Read up from 5 kJ to line P, then across.<br>Δm = 20 g'},
-    {q:'Solid Q: use the point at 10 kJ to find its L<sub>f</sub>.',unit:'kJ kg⁻¹',answer:500,working:'At 10 kJ, Δm = 20 g = 0.020 kg<br>ΔE = LΔm<br>10 000 = L<sub>f</sub> × 0.020<br>L<sub>f</sub> = [[10 000|0.020]]<br>L<sub>f</sub> = 500 000 J kg⁻¹<br>L<sub>f</sub> = 500 kJ kg⁻¹'}
+    {q:'Solid P: what mass melts when 5 kJ is supplied?',unit:'g',answer:20,tol:0.5,working:'Read up from 5 kJ to line P, then across.<br>Δm = 20 g'},
+    {q:'Solid Q: use the point at 10 kJ to find its L<sub>f</sub>.',unit:'kJ kg⁻¹',answer:500,tol:13,working:'At 10 kJ, Δm = 20 g = 0.020 kg<br>ΔE = LΔm<br>10 000 = L<sub>f</sub> × 0.020<br>L<sub>f</sub> = [[10 000|0.020]]<br>L<sub>f</sub> = 500 000 J kg⁻¹<br>L<sub>f</sub> = 500 kJ kg⁻¹'}
   ]});
 }
 {
