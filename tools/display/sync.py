@@ -24,11 +24,17 @@ tools/practical-gen/gen.py and tools/sets/build.py call add_block() for the page
 import os
 import re
 import sys
+from urllib.parse import quote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 START, END = '<!-- pw-display -->', '<!-- /pw-display -->'
 SKIP = {'6-mark-linkage-questions.html', 'six-mark-reasoning-trainer.html'}  # own panel (key trainer-display-v1)
+# Raised 0, 4 to 9, + and − are not in Google's usual IBM Plex files (only ¹²³ are), so the device drew them in another, heavier
+# font. A page that holds any of them asks Google for just those characters, in the same font (2 Jan 2027).
+RAISED = '⁰⁴⁵⁶⁷⁸⁹⁺⁻'
+RAISED_LINK = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;'
+               'family=IBM+Plex+Mono:wght@400;500;600&amp;text=' + quote(RAISED) + '&amp;display=swap">\n')
 FONT_TOKEN = re.compile(r'--(font-body|f-body|fb)\s*:')
 
 
@@ -56,7 +62,9 @@ def add_block(s, page, dark=None):
     """Return page text s with the display block (re)written for PAGE (path from the repo root)."""
     if dark is None:
         dark = page in dark_pages()
-    block = START + '\n' + ('<meta name="pw-dark" content="ok">\n' if dark else '') + read(os.path.join(HERE, 'snippet.html')).strip() + '\n' + END
+    body = s[:s.index(START)] + s[s.index(END):] if START in s else s
+    raised = RAISED_LINK if any(c in body for c in RAISED) else ''
+    block = START + '\n' + ('<meta name="pw-dark" content="ok">\n' if dark else '') + raised + read(os.path.join(HERE, 'snippet.html')).strip() + '\n' + END
     if START in s:
         a, b = s.index(START), s.index(END) + len(END)
         return s[:a] + block + s[b:]
