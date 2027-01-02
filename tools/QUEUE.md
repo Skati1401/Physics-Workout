@@ -706,7 +706,7 @@ The 33 older finished card sets (275 cards) redone in the own style, one job per
 *Waiting*
 
 - [ ] 21ap **[Opus medium]** KS4 Territory: make it live for students, with its cards *after 16v, 21z, 21ao and Alex's yes to the trial* (no PC needed)
-- [ ] 21ar **[Opus medium]** KS4 Battleships: make it live for students, with its cards *after 21aq: the app's 13.1 live and Alex's yes to the trial* (no PC needed)
+- [>] 21ar **[Opus medium]** KS4 Battleships: make it live for students, with its cards *after 21aq: the app's 13.1 live and Alex's yes to the trial* (no PC needed) (running, School Duet, 2 Jan 2027; Alex said yes to 1.1)
 - [ ] 21au **[Opus medium]** Link Up: make it live for students, with its cards *after 21at (Alex's yes to the trials); first move the picked-hex marker off the topic names; browser tests passed and the app's 13.2 live, 2 Jan 2027* (no PC needed)
 - [ ] 21ax **[Opus medium]** Four in a row: make it live for students, with its cards *after 21aw (Alex's yes to the trials), home's browser tests from the 21ab handover, the app's 13.3 live since 2 Jan 2027* (no PC needed)
 - [x] 21ay **[Opus high]** KS4 Battleships trial: a round can't be made (Create goes round and round), and pick several primary and secondary topics, two at least (done, School Duet, 2 Jan 2027: the round was saved with no group size, which Firebase refuses; 1.1 saved as the trial, at least one primary and one secondary topic; the other exam games don't have the fault; no browser test yet; engine 1.10 waits in a handover; Alex tries 1.1 in 21aq)
