@@ -817,7 +817,7 @@ One chat per group, in this order. To run one, open a new chat in the claude.ai 
 
 Finish each deck's stage 2, notes and close-off before opening the next.
 
-**Open now (2 Jan 2027):** 5.1 Thermodynamics (R-thermal) and Unit 7 Radioactivity (2u), close-off next; 5.4a Gravitational Fields (2p), stage 2 batches 1 and 2 done, batch 3 next; 5.4b Astrophysics (2q), stage 2 batch 1 done, batch 2 next; E4 Fission (2l), stages 1 and 2 and pack done, notes next; E5 Fusion and Stars (2m), stage 2 batch 2 scanned. Finished: 4 Energy, B5, E1, E2, E3, 5.2, 5.3. Parked until next school year: IGCSE Units 1, 5 and 6. Not being reviewed: IAL Unit 1.
+**Open now (2 Jan 2027):** 5.1 Thermodynamics (R-thermal) and Unit 7 Radioactivity (2u), close-off next; 5.4a Gravitational Fields (2p), stage 2 batches 1 and 2 done, batch 3 next; 5.4b Astrophysics (2q), stage 2 batch 1 done, batch 2 next; E4 Fission (2l), notes done, close-off waits for Alex; E5 Fusion and Stars (2m), stage 2 batch 3 done, last batch next. Finished: 4 Energy, B5, E1, E2, E3, 5.2, 5.3. Parked until next school year: IGCSE Units 1, 5 and 6. Not being reviewed: IAL Unit 1.
 
 1. Nuclear: 2l E4 (2u Unit 7, close-off only) (2k E3 finished, 1 Jan 2027)
 2. Close-off: 2w 8L
@@ -830,10 +830,11 @@ Finish each deck's stage 2, notes and close-off before opening the next.
 9. *Not before the end of January 2027* (Alex, 21 Dec 2026): 2f C1 SHM close-off, whatever else is left above
 
 - [ ] 2p **[Opus medium]** 5.4a Gravitational Fields (IAL): stage 2, batch 3, Orbiting, slides 94–154 (batches 1 and 2 done, 2 Jan 2027)
-- [ ] 2q **[Opus medium]** 5.4b Astrophysics (IAL): stage 2, batch 2, HR Diagrams and Life Cycle of a Star, slides 83–155 (batch 1 done, 2 Jan 2027)
-- [ ] 2l **[Opus medium]** E4 Fission (IB): student notes, after Alex's check in PowerPoint (stages 1 and 2 and the pack done, 2 Jan 2027)
-- [?] 2m **[Opus medium]** E5 Fusion and Stars (IB): stage 2, batch 2, Luminosity and Stellar Radii and Stellar Spectra, slides 36–67 (scanned 2 Jan 2027; stage 1 and batch 1 done)
-  - For Alex: choose the 21 rows (S10–S30) on the E5 review page, https://claude.ai/artifact/KizPpB9yxs8Z5VjmE9ahkf (S23 first, the one priority 1 row: the table gives M stars the wrong mass; then S15, S17 and S20), then say the deck is saved and closed
+- [?] 2q **[Opus medium]** 5.4b Astrophysics (IAL): stage 2, batch 2, HR Diagrams and Life Cycle of a Star, slides 83–155 (batch 1 done, 2 Jan 2027)
+  - For Alex: 5.4b Test A v2 Q6(b) (2 marks) is wholly from 5.2 and Unit 1: keep it or swap it? This doesn't hold up stage 2. (For 5.4a Test A v2, check the class has covered circular motion first)
+- [?] 2l **[Opus medium]** E4 Fission (IB): slide 8 and 20 edits and close-off (stages 1 and 2, pack and student notes done, 2 Jan 2027)
+  - For Alex: answer the 8 questions in the E4 notes chat (or reply "all as recommended, 7 checked")
+- [ ] 2m **[Opus medium]** E5 Fusion and Stars (IB): stage 2, batch 4 (last), After the Main Sequence, slides 115–147 (stage 1 and batches 1 to 3 done, 2 Jan 2027)
 - [ ] 2u **[Opus medium]** Unit 7 Radioactivity (IG): close-off (deck, notes and pack are done)
 - [?] 2r **[Opus medium]** Unit 2 Electricity (IG): stage 1 fixed 1 Jan 2027, stage 2 is next
   - For Alex: put the two missing movies (row 28) in the folder. This doesn't hold up stage 2
